@@ -72,8 +72,10 @@ export function LineChecks({ checks, actions: a }: { checks: Check[]; actions: P
 export function LineCrossings({ view, crossingSource }: { view: LineView; crossingSource?: string | null }) {
   const { t } = useI18n();
   return (
-    <Section title={`${t("rail.levelCrossings")} · ${view.level_crossings.length}`}>
-      <p className="text-xs text-slate-600">{t("street.crossingsNote")}</p>
+    <Section
+      title={`${t("rail.levelCrossings")} · ${view.level_crossings.length}`}
+      note={t("street.crossingsNote")}
+    >
       {view.level_crossings.length > 0 && (
         <ul className="flex flex-col gap-1.5" aria-label={t("street.crossingsOnLine")}>
           {view.level_crossings.map((x) => (

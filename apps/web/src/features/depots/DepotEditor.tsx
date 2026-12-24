@@ -1,7 +1,7 @@
 import { ScenarioField } from "../scenarios/ScenarioField";
 import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import { useEngineValue } from "../../shell/useEngineValue";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useEngineText, engineErrorText } from "../../i18n/engine";
 import { useI18n } from "../../i18n/i18n";
@@ -27,6 +27,7 @@ import {
 import {
   ALL_MODES,
   depotFit,
+  MIN_CORNERS,
   depotInput,
   inRing,
   lineFleet,
@@ -40,6 +41,7 @@ import {
   ringArea,
   scaledOutline,
   snapToRing,
+  withCornerEdit,
   withOutline,
   ZONE_COLOR,
   ZONE_KINDS,
@@ -63,6 +65,28 @@ import { withUnit } from "../../i18n/units";
 import { typingKey } from "../../shell/typing";
 import { useConsoleMessage } from "../../shell/messageConsole";
 import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
+import { HintButton } from "../../shell/HintButton";
+import {
+  AngleIcon,
+  BoltIcon,
+  BusIcon,
+  CheckIcon,
+  CloseIcon,
+  CopyIcon,
+  DrawAreaIcon,
+  GateBothIcon,
+  GateInIcon,
+  GateOutIcon,
+  HelpIcon,
+  LaneIcon,
+  LayoutIcon,
+  MoveIcon,
+  PlusIcon,
+  RulerIcon,
+  TrashIcon,
+  WholeAreaIcon,
+} from "../../shell/icons";
+import { type CornerEdit, useOutlineCorners } from "./useOutlineCorners";
 
 /** No swept path: one value, so the map is not redrawn on each render. */
 const NO_PATH: never[] = [];
@@ -73,7 +97,9 @@ type Tool =
   | { kind: "zone"; points: LonLat[] }
   | { kind: "gate"; gate: GateKind }
   | { kind: "move" }
-  | { kind: "copy" };
+  | { kind: "copy" }
+  /** A corner of the outline is picked: a click on the map moves it there. */
+  | { kind: "corner"; index: number };
 
 /** The map's pointer with each depot tool (none: the map's grab hand). */
 const DEPOT_TOOL_CURSOR: Record<Tool["kind"], string | null> = {
@@ -83,6 +109,7 @@ const DEPOT_TOOL_CURSOR: Record<Tool["kind"], string | null> = {
   gate: MAP_CURSOR.aim,
   move: MAP_CURSOR.move,
   copy: MAP_CURSOR.copy,
+  corner: MAP_CURSOR.aim,
 };
 
 const GATE_LABEL: Record<GateKind, MessageKey> = {
@@ -261,6 +288,9 @@ export function DepotEditor({
           if (Math.hypot(p.x - ev.point.x, p.y - ev.point.y) < 10) return finish(tl);
         }
         setTool({ ...tl, points: [...tl.points, at] });
+      } else if (tl.kind === "corner" && d) {
+        save(d.id, withCornerEdit(d, { kind: "move", i: tl.index, to: at }));
+        setTool({ kind: "idle" });
       } else if (tl.kind === "gate" && d) {
         const lonlat = d.boundary.length >= 3 ? snapToRing(d.boundary, at) : at;
         save(d.id, { ...d, gates: [...d.gates, { id: newId("g"), kind: tl.gate, lonlat }] });
@@ -302,6 +332,24 @@ export function DepotEditor({
 
   useMapCursor(map, "tool", DEPOT_TOOL_CURSOR[tool.kind]);
 
+  // The outline's corners: moved, added and removed on the map while no other tool is in use.
+  const editCorner = (e: CornerEdit) => {
+    const d = latest.current.selected;
+    if (!d) return;
+    save(d.id, withCornerEdit(d, e));
+    setTool(e.kind === "add" ? { kind: "corner", index: e.i + 1 } : { kind: "idle" });
+  };
+  useOutlineCorners({
+    map,
+    ring:
+      selected && selected.boundary.length >= 3 && (tool.kind === "idle" || tool.kind === "corner")
+        ? selected.boundary
+        : null,
+    picked: tool.kind === "corner" ? tool.index : null,
+    onPick: (i) => setTool(i === null ? { kind: "idle" } : { kind: "corner", index: i }),
+    onEdit: editCorner,
+  });
+
   // Escape stops drawing; Enter finishes an outline or a zone.
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
@@ -309,6 +357,8 @@ export function DepotEditor({
       const tl = latest.current.tool;
       if (ev.key === "Escape") setTool({ kind: "idle" });
       else if (ev.key === "Enter" && (tl.kind === "outline" || tl.kind === "zone")) finish(tl);
+      else if ((ev.key === "Delete" || ev.key === "Backspace") && tl.kind === "corner")
+        editCorner({ kind: "remove", i: tl.index });
       else if ((ev.key === "Delete" || ev.key === "Backspace") && latest.current.lane) removeLane();
     };
     window.addEventListener("keydown", onKey);
@@ -345,8 +395,33 @@ export function DepotEditor({
     setLaneId(null);
   }
 
+  // The open depot as it was when opened (null: made new), so Cancel puts it back or removes it.
+  const before = useRef<{ id: string; depot: SavedDepot | null } | null>(null);
+  useEffect(() => {
+    if (!selectedId) before.current = null;
+    else if (before.current?.id !== selectedId)
+      before.current = {
+        id: selectedId,
+        depot: latest.current.depots.find((d) => d.id === selectedId) ?? null,
+      };
+  }, [selectedId]);
+  /** Purpose: back to the list of depots, keeping the changes made (`keep`) or undoing them. */
+  // Saves a name still waiting for its pause, before the depot is put back or deleted.
+  const flushName = useRef<(() => boolean) | null>(null);
+  const closeDepot = (keep: boolean) => {
+    const named = flushName.current?.() ?? false;
+    const b = before.current;
+    const now = b && latest.current.depots.find((d) => d.id === b.id);
+    // Put back only when something changed, so Cancel on an untouched depot is not a change.
+    if (!keep && b && (named || JSON.stringify(now ?? null) !== JSON.stringify(b.depot))) save(b.id, b.depot);
+    setSelectedId(null);
+    setLaneId(null);
+    setTool({ kind: "idle" });
+  };
+
   const addDepot = () => {
     const d = newDepot(t("depot.newName", { n: depots.length + 1 }));
+    before.current = { id: d.id, depot: null };
     onDoc({ depots: [...depots, d] });
     setSelectedId(d.id);
     setLaneId(null);
@@ -515,11 +590,15 @@ export function DepotEditor({
       ? t(tool.kind === "outline" ? "depot.hint.outline" : "depot.hint.zone")
       : tool.kind === "gate"
         ? t("depot.hint.gate")
-        : lane && (tool.kind === "move" || tool.kind === "copy")
-          ? t("depot.hint.place")
-          : !lane && selected.layout
-            ? t("depot.hint.pick")
-            : null;
+        : tool.kind === "corner"
+          ? t("depot.hint.corner", { n: tool.index + 1 })
+          : lane && (tool.kind === "move" || tool.kind === "copy")
+            ? t("depot.hint.place")
+            : !lane && selected.layout
+              ? `${t("depot.hint.pick")} ${t("depot.hint.corners")}`
+              : selected.boundary.length >= 3
+                ? t("depot.hint.corners")
+                : null;
   useConsoleMessage("tool", source, hint);
   useConsoleMessage("system", source, busy ? t(busy) : null);
   useConsoleMessage("error", source, error ? t("depot.failed", { error }) : null);
@@ -528,42 +607,47 @@ export function DepotEditor({
 
   const body = (
     <div className="flex flex-col gap-4 px-4 pt-1 pb-6 text-sm md:px-5">
-      <div>
-        <h2 className="text-lg font-semibold">{t("depot.title")}</h2>
-        <p className="mt-1 text-slate-600">{t("depot.intro")}</p>
-      </div>
+      <h2 className="flex min-h-10 items-center text-lg font-semibold">{t("depot.title")}</h2>
 
-      <section>
-        <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">{t("depot.list")}</h3>
-        {depots.length === 0 && <p className="mt-1 text-slate-600">{t("depot.none")}</p>}
-        <ul className="mt-1 flex flex-col">
-          {depots.map((d) => (
-            <li key={d.id}>
-              <button
-                type="button"
-                aria-current={d.id === selectedId}
-                onClick={() => {
-                  setSelectedId(d.id);
-                  setLaneId(null);
-                  setSizing(null);
-                  setLayoutIssues([]);
-                  if (map && d.boundary.length >= 3) fitDepot(map, d.boundary);
-                }}
-                className="flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-left hover:bg-slate-100 aria-[current=true]:bg-amber-50"
-              >
-                <span className="bidi-name min-w-0 flex-1 truncate font-medium">{d.name}</span>
-                <span className="shrink-0 text-xs text-slate-500">
-                  {t("depot.slotsN", { n: (d.layout?.lanes ?? []).reduce((s, l) => s + l.slots.length, 0) })}
-                </span>
-                <CommentBadge type="depot" id={d.id} />
-              </button>
-            </li>
-          ))}
-        </ul>
-        <button type="button" className="btn mt-2 min-h-10" onClick={addDepot}>
-          {t("depot.add")}
-        </button>
-      </section>
+      {!selected && (
+        <section>
+          <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">{t("depot.list")}</h3>
+          <ul className="mt-1 flex flex-col">
+            {depots.map((d) => (
+              <li key={d.id}>
+                <button
+                  type="button"
+                  aria-current={d.id === selectedId}
+                  onClick={() => {
+                    setSelectedId(d.id);
+                    setLaneId(null);
+                    setSizing(null);
+                    setLayoutIssues([]);
+                    if (map && d.boundary.length >= 3) fitDepot(map, d.boundary);
+                  }}
+                  className="flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-left hover:bg-slate-100 aria-[current=true]:bg-amber-50"
+                >
+                  <span className="bidi-name min-w-0 flex-1 truncate font-medium">{d.name}</span>
+                  <span className="shrink-0 text-xs text-slate-500">
+                    {t("depot.slotsN", {
+                      n: (d.layout?.lanes ?? []).reduce((s, l) => s + l.slots.length, 0),
+                    })}
+                  </span>
+                  <CommentBadge type="depot" id={d.id} />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="btn mt-2 inline-flex min-h-10 items-center gap-1.5"
+            onClick={addDepot}
+          >
+            <PlusIcon size={18} />
+            {t("depot.add")}
+          </button>
+        </section>
+      )}
 
       {selected && (
         <section
@@ -573,24 +657,13 @@ export function DepotEditor({
           <div className="flex items-end gap-2">
             <label className="block min-w-0 flex-1">
               <span className="font-medium">{t("depot.name")}</span>
-              <input
-                className="input mt-1 w-full"
+              <NameInput
+                key={selected.id}
                 value={selected.name}
-                onChange={(e) => patch((d) => ({ ...d, name: e.target.value }))}
+                onCommit={(name) => save(selected.id, { ...selected, name })}
+                flush={flushName}
               />
             </label>
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label={t("common.close")}
-              onClick={() => {
-                setSelectedId(null);
-                setLaneId(null);
-                setTool({ kind: "idle" });
-              }}
-            >
-              ✕
-            </button>
           </div>
           <ScenarioField object={{ kind: "depots", list: "depots", key: selected.id }} className="mt-0" />
           <fieldset>
@@ -616,12 +689,30 @@ export function DepotEditor({
 
           {/* Outline */}
           <div>
-            <h3 className="font-medium">{t("depot.outline")}</h3>
-            <p className="text-slate-600">
-              {selected.boundary.length >= 3
-                ? t("depot.area", { area: Math.round(ringArea(selected.boundary)).toLocaleString() })
-                : t("depot.noOutline")}
-            </p>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+              <h3 className="font-medium">{t("depot.outline")}</h3>
+              <span className="text-slate-600">
+                {selected.boundary.length >= 3
+                  ? t("depot.area", { area: Math.round(ringArea(selected.boundary)).toLocaleString() })
+                  : t("depot.noOutline")}
+              </span>
+            </div>
+            {tool.kind === "corner" && (
+              <div className="mt-1 flex items-center gap-2">
+                <span className="min-w-0 flex-1">{t("depot.corner", { n: tool.index + 1 })}</span>
+                <HintButton
+                  label={t("depot.removeCorner")}
+                  icon={<TrashIcon />}
+                  disabled={selected.boundary.length <= MIN_CORNERS}
+                  onClick={() => editCorner({ kind: "remove", i: tool.index })}
+                />
+                <HintButton
+                  label={t("depot.cornerDone", { n: tool.index + 1 })}
+                  icon={<CheckIcon />}
+                  onClick={() => setTool({ kind: "idle" })}
+                />
+              </div>
+            )}
             {drawing ? (
               <div className="mt-1 flex flex-wrap items-center gap-2">
                 <button
@@ -636,25 +727,39 @@ export function DepotEditor({
                   {t("depot.cancel")}
                 </button>
               </div>
-            ) : (
+            ) : selected.boundary.length < 3 ? (
               <button
                 type="button"
-                className="btn mt-1 min-h-10"
+                className="btn btn-pri mt-1 inline-flex min-h-10 items-center gap-1.5"
                 onClick={() => setTool({ kind: "outline", points: [] })}
               >
-                {selected.boundary.length >= 3 ? t("depot.redrawOutline") : t("depot.drawOutline")}
+                <DrawAreaIcon size={18} />
+                {t("depot.drawOutline")}
               </button>
-            )}
+            ) : null}
           </div>
 
           {/* Gates */}
           <div>
-            <h3 className="font-medium">{t("depot.gates")}</h3>
-            <p className="text-slate-600">{t("depot.gatesNote")}</p>
+            <SectionHead title={t("depot.gates")} note={t("depot.gatesNote")}>
+              {tool.kind !== "gate" &&
+                (Object.keys(GATE_LABEL) as GateKind[]).map((k) => (
+                  <HintButton
+                    key={k}
+                    label={t("depot.addGate", { kind: t(GATE_LABEL[k]) })}
+                    icon={<GateIcon kind={k} />}
+                    disabled={selected.boundary.length < 3}
+                    onClick={() => setTool({ kind: "gate", gate: k })}
+                  />
+                ))}
+            </SectionHead>
             <ul className="mt-1 flex flex-col gap-1">
               {selected.gates.map((g, i) => (
                 <li key={g.id} className="flex items-center gap-2">
-                  <span className="w-6 text-slate-500">{i + 1}</span>
+                  <span className="flex w-10 shrink-0 items-center gap-1 text-slate-500">
+                    <GateIcon kind={g.kind} size={16} />
+                    {i + 1}
+                  </span>
                   <select
                     aria-label={t("depot.gateKind")}
                     value={g.kind}
@@ -674,37 +779,45 @@ export function DepotEditor({
                       </option>
                     ))}
                   </select>
-                  <button
-                    type="button"
-                    className="rounded border border-slate-300 px-2 py-0.5 hover:bg-slate-100"
+                  <HintButton
+                    label={t("depot.removeGate", { n: i + 1 })}
+                    icon={<TrashIcon size={18} />}
                     onClick={() => patch((d) => ({ ...d, gates: d.gates.filter((x) => x.id !== g.id) }))}
-                  >
-                    {t("depot.remove")}
-                  </button>
+                  />
                 </li>
               ))}
             </ul>
-            {tool.kind === "gate" ? null : (
-              <div className="mt-1 flex flex-wrap gap-2">
-                {(Object.keys(GATE_LABEL) as GateKind[]).map((k) => (
-                  <button
-                    key={k}
-                    type="button"
-                    className="btn min-h-10"
-                    disabled={selected.boundary.length < 3}
-                    onClick={() => setTool({ kind: "gate", gate: k })}
-                  >
-                    {t("depot.addGate", { kind: t(GATE_LABEL[k]) })}
-                  </button>
-                ))}
+            {tool.kind === "gate" && (
+              <div className="mt-1 flex items-center gap-2">
+                <GateIcon kind={tool.gate} size={18} />
+                <span className="min-w-0 flex-1">{t("depot.hint.gate")}</span>
+                <button type="button" className="btn min-h-10" onClick={() => setTool({ kind: "idle" })}>
+                  {t("depot.cancel")}
+                </button>
               </div>
             )}
           </div>
 
           {/* Zones */}
           <div>
-            <h3 className="font-medium">{t("depot.zones")}</h3>
-            <p className="text-slate-600">{t("depot.zonesNote")}</p>
+            <SectionHead title={t("depot.zones")} note={t("depot.zonesNote")}>
+              {!drawing && (
+                <>
+                  <HintButton
+                    label={t("depot.drawZone")}
+                    icon={<DrawAreaIcon />}
+                    disabled={selected.boundary.length < 3}
+                    onClick={() => setTool({ kind: "zone", points: [] })}
+                  />
+                  <HintButton
+                    label={t("depot.wholeZone")}
+                    icon={<WholeAreaIcon />}
+                    disabled={selected.boundary.length < 3}
+                    onClick={() => finish({ kind: "zone", points: selected.boundary })}
+                  />
+                </>
+              )}
+            </SectionHead>
             <ul className="mt-1 flex flex-col gap-2">
               {selected.zones.map((z, i) => (
                 <ZoneRow
@@ -719,38 +832,21 @@ export function DepotEditor({
                 />
               ))}
             </ul>
-            {!drawing && (
-              <div className="mt-1 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  className="btn min-h-10"
-                  disabled={selected.boundary.length < 3}
-                  onClick={() => setTool({ kind: "zone", points: [] })}
-                >
-                  {t("depot.drawZone")}
-                </button>
-                <button
-                  type="button"
-                  className="btn min-h-10"
-                  disabled={selected.boundary.length < 3}
-                  onClick={() => finish({ kind: "zone", points: selected.boundary })}
-                >
-                  {t("depot.wholeZone")}
-                </button>
-              </div>
-            )}
           </div>
 
           {/* Layout */}
           <div>
-            <h3 className="font-medium">{t("depot.layout")}</h3>
-            <p className="text-slate-600">{t("depot.layoutNote")}</p>
+            <SectionHead
+              title={t("depot.layout")}
+              note={`${t("depot.layoutNote")} ${t("depot.sweptNote")}`}
+            />
             <button
               type="button"
-              className="btn btn-pri mt-1 min-h-10"
+              className="btn btn-pri mt-1 inline-flex min-h-10 items-center gap-1.5"
               disabled={!engine || selected.boundary.length < 3 || busy !== null}
               onClick={autoLayout}
             >
+              <LayoutIcon size={18} />
               {selected.layout ? t("depot.relayout") : t("depot.autoLayout")}
             </button>
             {lane ? (
@@ -770,12 +866,14 @@ export function DepotEditor({
                 {laneReach && (!laneReach.from_entrance || !laneReach.to_exit) && (
                   <p className="text-red-700">{t("depot.laneUnreached")}</p>
                 )}
-                <p className="text-xs text-slate-600">{t("depot.sweptNote")}</p>
-                <div className="mt-1 flex flex-wrap items-center gap-2">
-                  <span>{t("depot.slots")}</span>
+                <div
+                  role="group"
+                  aria-label={t("depot.slots")}
+                  className="mt-1 flex flex-wrap items-center gap-1"
+                >
                   <button
                     type="button"
-                    className="rounded border border-slate-300 px-2 hover:bg-white"
+                    className="icon-btn"
                     aria-label={t("depot.fewer")}
                     disabled={lane.slots.length <= 1}
                     onClick={() =>
@@ -786,10 +884,10 @@ export function DepotEditor({
                   >
                     −
                   </button>
-                  <span className="font-mono">{lane.slots.length}</span>
+                  <span className="min-w-6 text-center font-mono">{lane.slots.length}</span>
                   <button
                     type="button"
-                    className="rounded border border-slate-300 px-2 hover:bg-white"
+                    className="icon-btn"
                     aria-label={t("depot.more")}
                     onClick={() =>
                       setLanes((ls) =>
@@ -799,27 +897,24 @@ export function DepotEditor({
                   >
                     +
                   </button>
-                  <label className="flex items-center gap-1">
-                    <input
-                      type="checkbox"
-                      checked={lane.slots.every((s) => s.charger)}
-                      onChange={(e) =>
-                        setLanes((ls) =>
-                          ls.map((x) =>
-                            x.id === lane.id
-                              ? { ...x, slots: x.slots.map((s) => ({ ...s, charger: e.target.checked })) }
-                              : x,
-                          ),
-                        )
-                      }
-                    />
-                    {t("depot.chargers")}
-                  </label>
-                </div>
-                <label className="mt-1 flex flex-wrap items-center gap-2">
-                  <span>{t("depot.ends")}</span>
+                  <HintButton
+                    label={t("depot.chargers")}
+                    icon={<BoltIcon />}
+                    aria-pressed={lane.slots.every((s) => s.charger)}
+                    className="icon-btn aria-pressed:bg-green-100 aria-pressed:text-green-800"
+                    onClick={() => {
+                      const on = !lane.slots.every((s) => s.charger);
+                      setLanes((ls) =>
+                        ls.map((x) =>
+                          x.id === lane.id ? { ...x, slots: x.slots.map((s) => ({ ...s, charger: on })) } : x,
+                        ),
+                      );
+                    }}
+                  />
                   <select
-                    className="rounded border border-slate-300 bg-white px-1"
+                    aria-label={t("depot.ends")}
+                    title={t("depot.ends")}
+                    className="ms-1 min-h-10 rounded border border-slate-300 bg-white px-1 dark:bg-slate-800"
                     value={lane.dead_end ?? ""}
                     onChange={(e) => {
                       const v = e.target.value;
@@ -831,21 +926,25 @@ export function DepotEditor({
                     <option value="back_in">{t("depot.backIn")}</option>
                     <option value="back_out">{t("depot.backOut")}</option>
                   </select>
-                </label>
+                </div>
                 {tool.kind === "move" || tool.kind === "copy" ? null : (
-                  <div className="mt-1 flex flex-wrap gap-2">
-                    <button type="button" className="btn min-h-10" onClick={() => setTool({ kind: "move" })}>
-                      {t("depot.move")}
-                    </button>
-                    <button type="button" className="btn min-h-10" onClick={() => setTool({ kind: "copy" })}>
-                      {t("depot.copy")}
-                    </button>
-                    <button type="button" className="btn min-h-10" onClick={removeLane}>
-                      {t("depot.removeLane")}
-                    </button>
-                    <button type="button" className="btn min-h-10" onClick={() => setLaneId(null)}>
-                      {t("depot.done")}
-                    </button>
+                  <div className="mt-1 flex flex-wrap gap-1">
+                    <HintButton
+                      label={t("depot.move")}
+                      icon={<MoveIcon />}
+                      onClick={() => setTool({ kind: "move" })}
+                    />
+                    <HintButton
+                      label={t("depot.copy")}
+                      icon={<CopyIcon />}
+                      onClick={() => setTool({ kind: "copy" })}
+                    />
+                    <HintButton label={t("depot.removeLane")} icon={<TrashIcon />} onClick={removeLane} />
+                    <HintButton
+                      label={t("depot.laneDone")}
+                      icon={<CheckIcon />}
+                      onClick={() => setLaneId(null)}
+                    />
                   </div>
                 )}
               </div>
@@ -901,7 +1000,7 @@ export function DepotEditor({
 
           {/* Lines */}
           <div>
-            <h3 className="font-medium">{t("depot.lines")}</h3>
+            <SectionHead title={t("depot.lines")} note={t("depot.linesNote")} />
             {using.length === 0 ? (
               <p className="text-slate-600">{t("depot.noLines")}</p>
             ) : (
@@ -925,19 +1024,18 @@ export function DepotEditor({
                 })}
               </ul>
             )}
-            <p className="mt-1 text-xs text-slate-500">{t("depot.linesNote")}</p>
           </div>
 
           {/* Sizing */}
           <div>
-            <h3 className="font-medium">{t("depot.sizing")}</h3>
-            <p className="text-slate-600">{t("depot.sizingNote")}</p>
+            <SectionHead title={t("depot.sizing")} note={t("depot.sizingNote")} />
             <button
               type="button"
-              className="btn mt-1 min-h-10"
+              className="btn mt-1 inline-flex min-h-10 items-center gap-1.5"
               disabled={!engine || busy !== null}
               onClick={size}
             >
+              <RulerIcon size={18} />
               {t("depot.size")}
             </button>
             {sizing && (
@@ -1017,18 +1115,41 @@ export function DepotEditor({
             </div>
           )}
 
-          <button
-            type="button"
-            className="btn min-h-10 w-fit text-red-700"
-            onClick={() => {
-              save(selected.id, null);
-              setSelectedId(depots.find((d) => d.id !== selected.id)?.id ?? null);
-              setLaneId(null);
-            }}
-          >
-            {t("depot.delete")}
-          </button>
+          {before.current?.depot !== null && (
+            <button
+              type="button"
+              className="btn inline-flex min-h-10 w-fit items-center gap-1.5 text-red-700"
+              onClick={() => {
+                flushName.current?.();
+                save(selected.id, null);
+                before.current = null;
+                closeDepot(true);
+              }}
+            >
+              <TrashIcon size={18} />
+              {t("depot.delete")}
+            </button>
+          )}
           <ObjectComments type="depot" id={selected.id} />
+          {/* Back to the list: keep the changes, or undo them (a depot made new is removed). */}
+          <div className="sticky bottom-0 -mx-3 -mb-3 flex gap-2 rounded-b-xl border-t border-slate-200 bg-white p-3 dark:bg-slate-900">
+            <button
+              type="button"
+              className="btn btn-pri inline-flex min-h-10 items-center gap-1.5"
+              onClick={() => closeDepot(true)}
+            >
+              <CheckIcon size={18} />
+              {t("depot.accept")}
+            </button>
+            <button
+              type="button"
+              className="btn inline-flex min-h-10 items-center gap-1.5"
+              onClick={() => closeDepot(false)}
+            >
+              <CloseIcon size={18} />
+              {before.current?.depot === null ? t("depot.discardNew") : t("depot.cancel")}
+            </button>
+          </div>
         </section>
       )}
       <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
@@ -1080,59 +1201,200 @@ function ZoneRow({
           ))}
         </select>
         <span className="text-xs text-slate-500">{Math.round(ringArea(zone.ring)).toLocaleString()} m²</span>
-        <button
-          type="button"
-          className="rounded border border-slate-300 px-2 py-0.5 hover:bg-slate-100"
+        <HintButton
+          label={t("depot.removeZone", { n: index + 1 })}
+          icon={<TrashIcon size={18} />}
           onClick={onRemove}
-        >
-          {t("depot.remove")}
-        </button>
+        />
       </div>
       {slots && (
-        <div className="mt-1 grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1">
-          <span>{t("depot.angle")}</span>
-          <select
-            value={zone.angle_deg}
-            onChange={(e) => onChange({ ...zone, angle_deg: Number(e.target.value) as LaneAngle })}
-            className="rounded border border-slate-300 p-0.5"
-          >
-            {ANGLES.map((a) => (
-              <option key={a} value={a}>
-                {a === 90 ? t("depot.straight") : t("depot.angled", { a })}
-              </option>
-            ))}
-          </select>
-          <span>{t("depot.perLane")}</span>
-          <select
-            value={zone.vehicles_per_lane ?? ""}
-            onChange={(e) =>
-              onChange({ ...zone, vehicles_per_lane: e.target.value ? Number(e.target.value) : null })
-            }
-            className="rounded border border-slate-300 p-0.5"
-          >
-            <option value="">{t("depot.auto")}</option>
-            {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
-          <span>{t("depot.sizedFor")}</span>
-          <select
-            value={zone.vehicle ?? ""}
-            onChange={(e) => onChange({ ...zone, vehicle: e.target.value || null })}
-            className="min-w-0 rounded border border-slate-300 p-0.5"
-          >
-            <option value="">{t("depot.longest")}</option>
-            {vehicles.map(([k, name]) => (
-              <option key={k} value={k}>
-                {name}
-              </option>
-            ))}
-          </select>
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <ZoneField icon={<AngleIcon size={18} />} label={t("depot.angle")}>
+            <select
+              aria-label={t("depot.angle")}
+              title={t("depot.angle")}
+              value={zone.angle_deg}
+              onChange={(e) => onChange({ ...zone, angle_deg: Number(e.target.value) as LaneAngle })}
+              className="rounded border border-slate-300 p-0.5"
+            >
+              {ANGLES.map((a) => (
+                <option key={a} value={a}>
+                  {a === 90 ? t("depot.straight") : t("depot.angled", { a })}
+                </option>
+              ))}
+            </select>
+          </ZoneField>
+          <ZoneField icon={<LaneIcon size={18} />} label={t("depot.perLane")}>
+            <select
+              aria-label={t("depot.perLane")}
+              title={t("depot.perLane")}
+              value={zone.vehicles_per_lane ?? ""}
+              onChange={(e) =>
+                onChange({ ...zone, vehicles_per_lane: e.target.value ? Number(e.target.value) : null })
+              }
+              className="rounded border border-slate-300 p-0.5"
+            >
+              <option value="">{t("depot.auto")}</option>
+              {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </ZoneField>
+          <ZoneField icon={<BusIcon size={18} />} label={t("depot.sizedFor")}>
+            <select
+              aria-label={t("depot.sizedFor")}
+              title={t("depot.sizedFor")}
+              value={zone.vehicle ?? ""}
+              onChange={(e) => onChange({ ...zone, vehicle: e.target.value || null })}
+              className="min-w-0 rounded border border-slate-300 p-0.5"
+            >
+              <option value="">{t("depot.longest")}</option>
+              {vehicles.map(([k, name]) => (
+                <option key={k} value={k}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </ZoneField>
         </div>
       )}
     </li>
+  );
+}
+
+/** Purpose: one of a zone's settings: its icon (named on hover, read out with the field) and its field. */
+function ZoneField({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
+  return (
+    <span className="flex min-w-0 items-center gap-1 text-slate-500" title={label}>
+      {icon}
+      {children}
+    </span>
+  );
+}
+
+/** How long typing in the name pauses before the name is saved, ms. */
+const NAME_PAUSE_MS = 500;
+
+/**
+ * Purpose: the depot's name field. What is typed stays in the field and is saved after a short pause, on leaving
+ * the field or on Enter: saving each key changed the whole drawing (saved on the device, an undo step, the map and
+ * the depot check again), which made typing lag.
+ * Inputs: the saved name, what saves a new one, and a place to put what saves a waiting name now (for the panel
+ * to save it before it puts the depot back or deletes it).
+ */
+function NameInput({
+  value,
+  onCommit,
+  flush,
+}: {
+  value: string;
+  onCommit: (name: string) => void;
+  flush: { current: (() => boolean) | null };
+}) {
+  const [text, setText] = useState(value);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // The latest values for the pause and for leaving the panel, so the last name typed is not lost.
+  const now = useRef({ text, value, onCommit });
+  now.current = { text, value, onCommit };
+  /** Saves the name typed, if it changed; whether it did. */
+  const commit = (): boolean => {
+    clearTimeout(timer.current);
+    timer.current = undefined;
+    const { text: x, value: v, onCommit: f } = now.current;
+    if (x === v) return false;
+    // Saved: leaving the panel before the new name comes back does not save it again (over a Cancel or Delete).
+    now.current.value = x;
+    f(x);
+    return true;
+  };
+  flush.current = commit;
+  // The name changed elsewhere (undo, someone else): show it, unless a change typed here is still waiting.
+  useEffect(() => {
+    if (timer.current === undefined) setText(value);
+  }, [value]);
+  // Leaving the panel saves a name still waiting for its pause.
+  useEffect(
+    () => () => {
+      commit();
+      flush.current = null;
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- saved once, on leaving
+    [],
+  );
+  return (
+    <input
+      className="input mt-1 w-full"
+      autoComplete="off"
+      value={text}
+      onChange={(e) => {
+        setText(e.target.value);
+        clearTimeout(timer.current);
+        timer.current = setTimeout(commit, NAME_PAUSE_MS);
+      }}
+      onBlur={() => void commit()}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") commit();
+      }}
+    />
+  );
+}
+
+/** Purpose: the icon of a gate kind: in, out, or both ways. */
+function GateIcon({ kind, size }: { kind: GateKind; size?: number }) {
+  return kind === "entrance" ? (
+    <GateInIcon size={size} />
+  ) : kind === "exit" ? (
+    <GateOutIcon size={size} />
+  ) : (
+    <GateBothIcon size={size} />
+  );
+}
+
+/**
+ * Purpose: a section's heading with its icon buttons beside it, and its explanation behind an (i) button, so the
+ * panel shows names and actions and a planner reads the longer text only when they ask for it.
+ */
+function SectionHead({
+  title,
+  note,
+  level = 3,
+  children,
+}: {
+  title: string;
+  note?: string;
+  level?: 2 | 3;
+  children?: ReactNode;
+}) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const H = level === 2 ? "h2" : "h3";
+  return (
+    <div>
+      <div className="flex min-h-10 items-center gap-1">
+        <H className={level === 2 ? "text-lg font-semibold" : "font-medium"}>{title}</H>
+        {note && (
+          <button
+            type="button"
+            className="icon-btn text-slate-500"
+            aria-label={t("depot.about", { section: title })}
+            aria-expanded={open}
+            aria-controls={id}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <HelpIcon size={18} />
+          </button>
+        )}
+        <span className="ms-auto flex flex-wrap justify-end gap-1">{children}</span>
+      </div>
+      {note && (
+        <p id={id} hidden={!open} className="mb-1 text-slate-600">
+          {note}
+        </p>
+      )}
+    </div>
   );
 }
 
