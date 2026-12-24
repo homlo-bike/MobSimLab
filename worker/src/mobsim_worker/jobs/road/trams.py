@@ -222,7 +222,8 @@ def match(net: Any, streets: Sequence[Street]) -> None:
 
     A way is matched when SUMO has the street's edges in that direction and the matched path is about as
     long as the stretch; a pedestrian street (not in the road network) or a one-way street against the tram
-    has no path.
+    has no path, and so has a way whose matched edges do not join end to start (the matcher bridges a gap it
+    cannot fill, or takes a street against its direction; netconvert then refuses the tram lanes).
     """
     import sumolib  # noqa: PLC0415 (only in the worker image and local builds with the ``sim`` extra)
 
@@ -238,7 +239,7 @@ def match(net: Any, streets: Sequence[Street]) -> None:
                 )
             except Exception:  # noqa: BLE001, S112 (sumolib raises plain errors on odd geometry: no path)
                 continue
-            if not edges:
+            if not edges or not joined(edges):
                 continue
             first, last = edges[0], edges[-1]
             p0 = sumolib.geomhelper.polygonOffsetWithMinimumDistanceToPoint(pts[0], first.getShape())
@@ -253,6 +254,20 @@ def match(net: Any, streets: Sequence[Street]) -> None:
             if path.length_m <= 0 or abs(path.length_m - centre) > MATCH_TOLERANCE * centre + 20.0:
                 continue
             st.paths[end] = path
+
+
+def joined(edges: Sequence[Any]) -> bool:
+    """Whether each edge of a matched path starts at the node where the one before it ends.
+
+    Args:
+        edges: sumolib edges, in the order a tram takes them.
+
+    Returns:
+        True when the path runs on without a gap; False when an edge starts elsewhere.
+    """
+    return all(
+        a.getToNode().getID() == b.getFromNode().getID() for a, b in zip(edges, edges[1:], strict=False)
+    )
 
 
 def patch_network(
@@ -329,7 +344,10 @@ def patch_network(
         args, env=network.tool_env(), capture_output=True, text=True, timeout=900, check=False
     )
     if proc.returncode != 0:
-        raise RuntimeError(f"netconvert could not add the tram lanes: {proc.stderr.strip()[-500:]}")
+        errors = [ln for ln in proc.stderr.splitlines() if ln.startswith("Error")]
+        raise RuntimeError(
+            f"netconvert could not add the tram lanes: {'; '.join(errors[:5]) or proc.stderr.strip()[-500:]}"
+        )
     if should_stop is not None and should_stop():
         return 0
     shutil.move(out, net_file)

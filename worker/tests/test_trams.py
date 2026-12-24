@@ -50,6 +50,19 @@ def _metres(origin: list[float], p: tuple[float, float]) -> tuple[float, float]:
     return ((p[0] - origin[0]) * 111_320.0 * k, (p[1] - origin[1]) * 111_320.0)
 
 
+def test_a_matched_way_with_a_gap_between_its_edges_is_not_a_path() -> None:
+    def edge(a: str, b: str) -> Any:
+        node = lambda i: types.SimpleNamespace(getID=lambda: i)  # noqa: E731
+        return types.SimpleNamespace(getFromNode=lambda: node(a), getToNode=lambda: node(b))
+
+    assert trams.joined([edge("a", "b"), edge("b", "c"), edge("c", "d")])
+    assert trams.joined([edge("a", "b")])
+    # Damascus: the matcher took a one-way street against its direction (it ends where the edge before ends),
+    # and bridged two streets that do not meet; netconvert refused the tram lanes and the run lost its trams.
+    assert not trams.joined([edge("a", "b"), edge("c", "b"), edge("c", "d")])
+    assert not trams.joined([edge("a", "b"), edge("x", "y")])
+
+
 def test_a_portal_is_free_only_with_room_on_the_tram_s_lane() -> None:
     class Libsumo:
         TraCIException = RuntimeError
