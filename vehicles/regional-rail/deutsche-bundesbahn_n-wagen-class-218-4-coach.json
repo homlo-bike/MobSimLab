@@ -88,7 +88,7 @@
     "sections": {
       "value": [
         {
-          "length": 16.4,
+          "length": 15.75,
           "wheels": [
             3.9,
             12.5
@@ -96,44 +96,44 @@
           "joint": "coupler"
         },
         {
-          "length": 26.4,
+          "length": 26.0,
           "wheels": [
-            3.7,
-            22.7
+            3.5,
+            22.5
           ],
           "joint": "coupler"
         },
         {
-          "length": 26.4,
+          "length": 26.0,
           "wheels": [
-            3.7,
-            22.7
+            3.5,
+            22.5
           ],
           "joint": "coupler"
         },
         {
-          "length": 26.4,
+          "length": 26.0,
           "wheels": [
-            3.7,
-            22.7
+            3.5,
+            22.5
           ],
           "joint": "coupler"
         },
         {
-          "length": 26.4,
+          "length": 26.2,
           "wheels": [
-            3.7,
-            22.7
+            3.5,
+            22.5
           ]
         }
       ],
       "unit": "m",
       "assumed": false,
-      "basis": "cited",
+      "basis": "documented",
       "sources": [
         "wp-de-n-wagen"
       ],
-      "rationale": "Class 218 16.40 m over buffers with 8.60 m bogie centres, centred; each n-Wagen 26.40 m over buffers with 19.00 m bogie centres, centred. Lengths over buffers, so the sections add up to the set length with no gaps."
+      "rationale": "Body lengths, with the end buffers counted in the end sections. Class 218 16.40 m over buffers with 8.60 m bogie centres, centred, and 0.65 m buffers at each end, so the first section runs from the front buffer to the body's rear end (15.75 m). Each n-Wagen 26.40 m over buffers with 19.00 m bogie centres, centred; its body is 26.0 m with 0.2 m buffers at each end, so the bogies are 3.5 m from the body ends. The last coach keeps its rear buffers (26.2 m). The gaps at the joints are the buffers (0.85 m behind the 218, 0.4 m between coaches), and the sections plus the gaps add up to the 122.0 m set length. Buffer depths are read off side photos against the published lengths."
     }
   },
   "doorsPerSide": {
