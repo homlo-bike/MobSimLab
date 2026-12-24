@@ -4,7 +4,7 @@ import { availableParallelism } from "node:os";
 import { refuseWhenProposing } from "../agents/agent-call";
 import { createWriteStream } from "node:fs";
 import { mkdir, open, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import {
@@ -277,7 +277,10 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     @Optional() live?: LiveHub,
   ) {
     // Imports on the queue end in the jobs process: the API learns of it from the database's announcements.
-    if (jobs?.queued) live?.watch((projectId, kind) => kind === "imports" && this.importsMoved(projectId));
+    if (jobs?.queued) {
+      live?.watch((projectId, kind) => kind === "imports" && this.importsMoved(projectId));
+      live?.watchMissed((since) => void this.importsMissed(since));
+    }
     this.settings = geodataSettings();
     this.dirs = geodataDirs(this.settings);
     this.tools = new OsmTools(this.settings.toolTimeoutMin * 60_000);
@@ -702,6 +705,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
             await this.fail(id, new Error("The import could not be started; start it again")).catch(
               () => undefined,
             );
+            await this.dropUpload(task);
           },
         );
       this.sending.add(sent);
@@ -710,24 +714,49 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     }
     this.lanes.add(projectId, lane, () =>
       // Outside the request that queued it, noted as under way (activity.ts).
-      inBackground(`map data import ${id}`, () =>
-        this.runQueued(id, () => this.perform(id, projectId, task)),
-      ),
+      inBackground(`map data import ${id}`, () => this.runTask(id, projectId, task)),
     );
   }
 
-  /** Purpose: do an import's work; an uploaded file is removed once it has run, whatever happened. */
-  private async perform(id: string, projectId: string, task: MapDataTask): Promise<void> {
-    const run = await this.get(id);
+  /**
+   * Purpose: run a queued import (unless it was cancelled meanwhile) and do its work. Its uploaded file is removed
+   * afterwards, whatever happened, also when it did not run.
+   */
+  private async runTask(id: string, projectId: string, task: MapDataTask): Promise<void> {
     try {
-      if (!run) return;
-      if (task.kind === "osm") await this.osmJob(run, projectId, task);
-      else if (task.kind === "dem") await this.demJob(run, projectId);
-      else await this.demUploadJob(run, projectId, task.file, task.options);
+      await this.runQueued(id, async () => {
+        const run = await this.get(id);
+        if (!run) return;
+        if (task.kind === "osm") await this.osmJob(run, projectId, { ...task, upload: this.uploaded(task) });
+        else if (task.kind === "dem") await this.demJob(run, projectId);
+        else await this.demUploadJob(run, projectId, this.uploaded(task)!, task.options);
+      });
     } finally {
-      const file = task.kind === "osm" ? task.upload : task.kind === "dem_upload" ? task.file : undefined;
-      if (file) await rm(file, { force: true });
+      await this.dropUpload(task);
     }
+  }
+
+  /**
+   * Purpose: the uploaded file a task names, checked to lie in the uploads folder (a job's data comes from the
+   * queue). Throws for a path elsewhere.
+   */
+  private uploaded(task: MapDataTask): string | undefined {
+    const file = task.kind === "osm" ? task.upload : task.kind === "dem_upload" ? task.file : undefined;
+    if (file === undefined) return undefined;
+    if (dirname(resolve(file)) !== resolve(this.dirs.uploads))
+      throw new Error("The import's uploaded file is not in the uploads folder");
+    return file;
+  }
+
+  /** Purpose: remove a task's uploaded file, if it has one in the uploads folder. */
+  private async dropUpload(task: MapDataTask): Promise<void> {
+    let file: string | undefined;
+    try {
+      file = this.uploaded(task);
+    } catch {
+      return;
+    }
+    if (file) await rm(file, { force: true }).catch(() => undefined);
   }
 
   /**
@@ -735,8 +764,11 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
    * on the queue, the jobs process sees its job cancelled within `renewSeconds`.
    */
   private stop(id: string): void {
-    this.cancelled.add(id);
-    this.aborts.get(id)?.abort();
+    // Running here: stop it now. On the queue it runs in the jobs process, which is told through the job.
+    if (this.aborts.has(id)) {
+      this.cancelled.add(id);
+      this.aborts.get(id)?.abort();
+    }
     if (this.jobs?.queued)
       for (const q of [MAP_DATA_QUEUE, OVERPASS_QUEUE])
         void this.jobs
@@ -760,23 +792,25 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
       LOST_IMPORT_SWEEP_MS,
     );
     this.sweep.unref();
-    const handle = async (d: MapDataJob, job: { signal: AbortSignal }) => {
-      // Cancelled from the API (the job's claim is gone): stop as a Cancel in this process would. Aborted for
-      // another reason (the jobs process stops), the import fails instead.
-      const stop = () => {
-        const why: unknown = job.signal.reason;
-        if (why instanceof Error && /no longer active/.test(why.message)) this.cancelled.add(d.importId);
-        this.aborts.get(d.importId)?.abort();
-      };
-      job.signal.addEventListener("abort", stop, { once: true });
-      try {
-        await this.runQueued(d.importId, () => this.perform(d.importId, d.projectId, d.task));
-      } finally {
-        job.signal.removeEventListener("abort", stop);
-      }
-    };
-    await jobs.work<MapDataJob>(MAP_DATA_QUEUE, handle);
-    await jobs.work<MapDataJob>(OVERPASS_QUEUE, handle);
+    for (const q of [MAP_DATA_QUEUE, OVERPASS_QUEUE])
+      await jobs.work<MapDataJob>(q, async (d, job) => {
+        // The job's claim is gone: cancelled from the API, then the import stops as a Cancel here would; else
+        // (it expired, its heartbeat was lost, the jobs process stops) it fails.
+        const stop = () =>
+          void jobs
+            .state(q, job.id)
+            .catch(() => null)
+            .then((state) => {
+              if (state === "cancelled") this.cancelled.add(d.importId);
+              this.aborts.get(d.importId)?.abort();
+            });
+        job.signal.addEventListener("abort", stop, { once: true });
+        try {
+          await this.runTask(d.importId, d.projectId, d.task);
+        } finally {
+          job.signal.removeEventListener("abort", stop);
+        }
+      });
   }
 
   /**
@@ -796,10 +830,36 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
                 error = 'The import stopped before it ended. Start it again.'
                 WHERE id = ${id} AND status IN ('queued', 'running')`.execute(this.db);
     }
+    // Uploads whose import ended without removing them (a jobs process that stopped): none waits a day.
+    const old = Date.now() - 24 * 3600_000;
+    for (const f of await readdir(this.dirs.uploads).catch(() => [] as string[])) {
+      const file = join(this.dirs.uploads, f);
+      const st = await stat(file).catch(() => null);
+      if (st && st.mtimeMs < old) await rm(file, { force: true }).catch(() => undefined);
+    }
   }
 
   onModuleDestroy(): void {
     if (this.sweep) clearInterval(this.sweep);
+  }
+
+  /**
+   * Purpose: in the API, after announcements may have been missed (the listening connection was lost): read again
+   * the projects whose imports finished since, so readers drop what they kept of them.
+   */
+  private async importsMissed(since: Date): Promise<void> {
+    const { rows } = await sql<{ project_id: string }>`
+      SELECT DISTINCT project_id FROM geo.import
+      WHERE finished_at >= ${new Date(since.getTime() - 60_000)}`
+      .execute(this.db)
+      .catch((e: unknown) => {
+        this.log.warn(`could not read the imports finished meanwhile: ${String(e)}`);
+        return { rows: [] as { project_id: string }[] };
+      });
+    for (const { project_id } of rows) {
+      this.finished.delete(project_id);
+      this.changed(project_id);
+    }
   }
 
   /**

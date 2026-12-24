@@ -1,3 +1,6 @@
+import { mkdtempSync, writeFileSync, existsSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   type CompiledQuery,
@@ -19,10 +22,11 @@ import {
 } from "../src/geodata/geodata.service";
 
 /** A queue that keeps what is sent, cancelled and asked about, and can be made to fail. */
-function fakeQueue(o: { fail?: boolean; pending?: string[] } = {}) {
+function fakeQueue(o: { fail?: boolean; pending?: string[]; states?: Record<string, string> } = {}) {
   const sent: { queue: string; data: MapDataJob; key?: string }[] = [];
   const cancelled: { queue: string; which: JobSelector }[] = [];
-  const workers = new Map<string, (d: MapDataJob, job: { signal: AbortSignal }) => Promise<void>>();
+  type Worker = (d: MapDataJob, job: { id: string; signal: AbortSignal }) => Promise<void>;
+  const workers = new Map<string, Worker>();
   const q = {
     queued: true,
     send: async (spec: JobQueueSpec, data: MapDataJob, opt: { singletonKey?: string }) => {
@@ -35,9 +39,10 @@ function fakeQueue(o: { fail?: boolean; pending?: string[] } = {}) {
     },
     pending: async (_spec: JobQueueSpec, which: { data: { importId: string } }) =>
       (o.pending ?? []).includes(which.data.importId),
-    work: async (spec: JobQueueSpec, fn: (d: MapDataJob, job: { signal: AbortSignal }) => Promise<void>) => {
+    work: async (spec: JobQueueSpec, fn: Worker) => {
       workers.set(spec.name, fn);
     },
+    state: async (_spec: JobQueueSpec, id: string) => o.states?.[id] ?? null,
   };
   return { q, sent, cancelled, workers };
 }
@@ -52,6 +57,9 @@ type Internals = {
   aborts: Map<string, AbortController>;
   sweep: NodeJS.Timeout | null;
   idle: () => Promise<void>;
+  runTask: (id: string, projectId: string, task: MapDataTask) => Promise<void>;
+  importsMissed: (since: Date) => Promise<void>;
+  dirs: { uploads: string };
   workQueue: () => Promise<void>;
 };
 
@@ -98,6 +106,7 @@ function service(jobs: unknown, answer: (sql: string) => unknown[] = () => []) {
     moving: new Map(),
     finished: new Map(),
     sweep: null,
+    dirs: { uploads: join(tmpdir(), "msl-no-uploads") },
     db: fakeDb(answer),
     fail: async (id: string, e: Error) => {
       notes.push(`failed ${id}: ${e.message}`);
@@ -151,16 +160,18 @@ describe("map data imports on the queues (ADR-0054)", () => {
     const { q, cancelled } = fakeQueue();
     const { x } = service(q);
     x.stop("i1");
+    // It runs in the jobs process: nothing is noted here, where the set would only grow.
+    expect(x.cancelled.has("i1")).toBe(false);
     await new Promise((r) => setTimeout(r, 0));
     expect(cancelled).toEqual([
       { queue: MAP_DATA_QUEUE.name, which: { data: { importId: "i1" } } },
       { queue: OVERPASS_QUEUE.name, which: { data: { importId: "i1" } } },
     ]);
-    expect(x.cancelled.has("i1")).toBe(true);
   });
 
   it("stops an import whose job was cancelled, as a Cancel; one stopped otherwise is not a cancel", async () => {
-    const { q, workers } = fakeQueue();
+    // j1 was cancelled from the API; j2's claim went for another reason (its heartbeat was lost).
+    const { q, workers } = fakeQueue({ states: { j1: "cancelled", j2: "failed" } });
     const { x } = service(q);
     let seen: AbortSignal | undefined;
     Object.assign(x, {
@@ -178,7 +189,7 @@ describe("map data imports on the queues (ADR-0054)", () => {
     const claim = new AbortController();
     const running = handle(
       { importId: "i1", projectId: "p1", task: { kind: "dem" } },
-      { signal: claim.signal },
+      { id: "j1", signal: claim.signal },
     );
     claim.abort(new Error("job j1 is no longer active under this worker's claim"));
     await running;
@@ -188,9 +199,9 @@ describe("map data imports on the queues (ADR-0054)", () => {
     const shutdown = new AbortController();
     const other = handle(
       { importId: "i2", projectId: "p1", task: { kind: "dem" } },
-      { signal: shutdown.signal },
+      { id: "j2", signal: shutdown.signal },
     );
-    shutdown.abort(new Error("stopping"));
+    shutdown.abort(new Error("job j2 is no longer active under this worker's claim"));
     await other;
     expect(x.cancelled.has("i2")).toBe(false);
     expect(workers.has(OVERPASS_QUEUE.name)).toBe(true);
@@ -226,4 +237,62 @@ describe("map data imports on the queues (ADR-0054)", () => {
     await settle();
     expect(notes).toEqual(["changed p1", "changed p1"]);
   }, 10_000);
+
+  it("removes an import's upload once it has run, also when it was cancelled before it ran", async () => {
+    const uploads = mkdtempSync(join(tmpdir(), "msl-uploads-"));
+    try {
+      const { q } = fakeQueue();
+      const { x } = service(q);
+      // Cancelled while it waited: runQueued finds it no longer queued and does nothing.
+      Object.assign(x, { dirs: { uploads }, runQueued: async () => {} });
+      const file = join(uploads, "a.osm.pbf");
+      writeFileSync(file, "x");
+      await x.runTask("i1", "p1", { kind: "osm", planned: false, upload: file });
+      expect(existsSync(file)).toBe(false);
+    } finally {
+      rmSync(uploads, { recursive: true, force: true });
+    }
+  });
+
+  it("refuses an upload path outside the uploads folder, and leaves that file alone", async () => {
+    const uploads = mkdtempSync(join(tmpdir(), "msl-uploads-"));
+    const elsewhere = mkdtempSync(join(tmpdir(), "msl-elsewhere-"));
+    try {
+      const { q } = fakeQueue();
+      const { x } = service(q);
+      let error = "";
+      Object.assign(x, {
+        dirs: { uploads },
+        get: async (id: string) => ({ id }),
+        runQueued: async (_id: string, job: () => Promise<void>) => {
+          await job().catch((e: Error) => (error = e.message));
+        },
+      });
+      const file = join(elsewhere, "keep.tif");
+      writeFileSync(file, "x");
+      await x.runTask("i1", "p1", {
+        kind: "dem_upload",
+        file,
+        options: {
+          upload: { name: "keep.tif", bytes: 1 },
+          crs: null,
+          sourceName: null,
+          licence: null,
+          accuracyM: null,
+        },
+      });
+      expect(error).toMatch(/not in the uploads folder/);
+      expect(existsSync(file)).toBe(true);
+    } finally {
+      rmSync(uploads, { recursive: true, force: true });
+      rmSync(elsewhere, { recursive: true, force: true });
+    }
+  });
+
+  it("in the API, reads again the projects whose imports finished while announcements were missed", async () => {
+    const { q } = fakeQueue();
+    const { x, notes } = service(q, () => [{ project_id: "p1" }, { project_id: "p2" }]);
+    await x.importsMissed(new Date());
+    expect(notes).toEqual(["changed p1", "changed p2"]);
+  });
 });

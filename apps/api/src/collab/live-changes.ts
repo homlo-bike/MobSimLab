@@ -43,6 +43,8 @@ export class LiveChanges implements OnApplicationBootstrap, OnApplicationShutdow
   private stopped = false;
   private retryMs = 1_000;
   private retry: ReturnType<typeof setTimeout> | null = null;
+  /** When the listening connection was lost, until it listens again. */
+  private lostAt: Date | null = null;
 
   constructor(
     @Inject(APP_CONFIG) private readonly config: AppConfig,
@@ -73,6 +75,7 @@ export class LiveChanges implements OnApplicationBootstrap, OnApplicationShutdow
     const lost = (why: string) => {
       if (this.client !== c) return;
       this.client = null;
+      this.lostAt ??= new Date();
       void c.end().catch(() => undefined);
       this.again(why);
     };
@@ -88,6 +91,12 @@ export class LiveChanges implements OnApplicationBootstrap, OnApplicationShutdow
       await c.connect();
       await c.query(`LISTEN ${LIVE_CHANNEL}`);
       this.retryMs = 1_000;
+      // Changes announced while it was not listening are lost: those who keep data read it again.
+      if (this.lostAt) {
+        const since = this.lostAt;
+        this.lostAt = null;
+        this.hub.missed(since);
+      }
     } catch (e) {
       lost((e as Error).message);
     }

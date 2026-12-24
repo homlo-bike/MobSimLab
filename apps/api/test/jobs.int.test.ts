@@ -29,6 +29,7 @@ describe("jobs process", () => {
   let config: AppConfig;
   let ghslDir: string;
   let dataDir: string;
+  let overpassAsked = 0;
   let ghsl: GhslClient;
   let cookie = "";
   let csrf = "";
@@ -60,6 +61,19 @@ describe("jobs process", () => {
     // Both processes share the data volume: uploads wait there for the jobs process.
     dataDir = await mkdtemp(join(tmpdir(), "data-jobs-"));
     vi.stubEnv("MOBSIMLAB_DATA_DIR", dataDir);
+    vi.stubEnv("MOBSIMLAB_OSM_OVERPASS_INTERVAL_S", "0");
+    // Overpass answers nothing until the query is given up: an import that waits on it until it is cancelled.
+    const realFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", (url: string | URL | Request, init?: RequestInit) =>
+      String(url).startsWith("https://overpass-api.de/")
+        ? new Promise<Response>((_ok, fail) => {
+            overpassAsked++;
+            const signal = init?.signal;
+            if (signal?.aborted) fail(signal.reason);
+            signal?.addEventListener("abort", () => fail(signal.reason), { once: true });
+          })
+        : realFetch(url, init),
+    );
     config = testConfig({
       db: { host: db.host, port: db.port, name: "mobsimlab" },
       secrets: { ...testConfig().secrets, db_app_password: db.appPassword },
@@ -93,6 +107,7 @@ describe("jobs process", () => {
     await rm(ghslDir, { recursive: true, force: true });
     await rm(dataDir, { recursive: true, force: true });
     vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
   });
 
   it("leaves a population import to the jobs process, which imports it", async () => {
@@ -174,5 +189,33 @@ describe("jobs process", () => {
     // The upload is gone from the data volume once imported.
     const uploads = await readdir(join(dataDir, "geodata", "uploads")).catch(() => []);
     expect(uploads.filter((f) => f.endsWith(".tif"))).toEqual([]);
+  }, 120_000);
+
+  it("cancels an import the jobs process runs, through its job", async () => {
+    const project = (await get("/api/projects")).body.projects[0].id as string;
+    const started = await post(`/api/projects/${project}/geodata/osm`, {
+      method: "overpass",
+      planned: false,
+    });
+    expect(started.status).toBe(201);
+    const id = started.body.import.id as string;
+    const status = async () =>
+      (
+        (await get(`/api/projects/${project}/geodata`)).body as {
+          osm: { latest: { id: string; status: string } };
+        }
+      ).osm.latest;
+    // Running in the jobs process, waiting on Overpass.
+    for (let i = 0; i < 300 && !(overpassAsked && (await status()).status === "running"); i++)
+      await new Promise((r) => setTimeout(r, 100));
+    expect(await status()).toMatchObject({ id, status: "running" });
+    expect((await post(`/api/projects/${project}/geodata/imports/${id}/cancel`)).status).toBe(200);
+    // The jobs process sees the job cancelled at its next claim renewal (5 s) and stops the import as a Cancel.
+    let last = await status();
+    for (let i = 0; i < 300 && last.status === "running"; i++) {
+      await new Promise((r) => setTimeout(r, 100));
+      last = await status();
+    }
+    expect(last).toMatchObject({ id, status: "cancelled" });
   }, 120_000);
 });

@@ -54,10 +54,9 @@ export class JobQueue implements OnApplicationShutdown {
   }
 
   /**
-   * Purpose: put a job on its queue. `singletonKey` names the row the job is about (a layer, an import), for
-   * `dropWaiting` and `pending`; it does not stop a second job with the same key (the queues' standard policy).
-   * Output: the pg-boss job ID. Throws when the queue cannot
-   * be reached.
+   * Purpose: put a job on its queue. `singletonKey` names what the job is about (a layer, an import, a project), for
+   * `dropWaiting` and `pending`. On a standard queue it does not stop a second job with the same key; on a singleton
+   * queue one job per key runs at a time. Output: the pg-boss job ID. Throws when the queue cannot be reached.
    */
   async send<T extends object>(
     q: JobQueueSpec,
@@ -101,6 +100,12 @@ export class JobQueue implements OnApplicationShutdown {
   async cancelWhere(q: JobQueueSpec, which: JobSelector): Promise<void> {
     const ids = (await this.live(q, which)).map((j) => j.id);
     if (ids.length) await (await this.queue(q)).cancel(q.name, ids);
+  }
+
+  /** Purpose: a job's state (created, retry, active, completed, cancelled or failed), or null when it is gone. */
+  async state(q: JobQueueSpec, id: string): Promise<string | null> {
+    const boss = await this.queue(q);
+    return (await boss.findJobs(q.name, { id }))[0]?.state ?? null;
   }
 
   private async live(q: JobQueueSpec, which: string | JobSelector) {
