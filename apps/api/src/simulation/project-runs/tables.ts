@@ -44,7 +44,7 @@ export interface RoadRunBuilt {
 }
 
 /** Drawing kinds a road run reads. */
-export const ROAD_DOCS = [
+const ROAD_DOCS = [
   "railway",
   "street-lines",
   "depots",
@@ -61,7 +61,7 @@ export const ROAD_DOCS = [
 ] as const;
 
 /** Drawing kinds the cost tables read. */
-export const COST_DOCS = [
+const COST_DOCS = [
   "railway",
   "street-lines",
   "plugin-lines",
@@ -107,10 +107,10 @@ export interface ScenarioComparisonBuilt {
 }
 
 /** Drawing kinds the benefit tables read (with the cost tables' own). */
-export const BENEFIT_DOCS = [...COST_DOCS, "rail-timetable", "benefits", "demand"] as const;
+const BENEFIT_DOCS = [...COST_DOCS, "rail-timetable", "benefits", "demand"] as const;
 
 /** Drawing kinds the scenario comparison reads: the benefit tables' own and the saved scenarios. */
-export const SCENARIO_DOCS = [...BENEFIT_DOCS, "scenarios"] as const;
+const SCENARIO_DOCS = [...BENEFIT_DOCS, "scenarios"] as const;
 
 /** What the benefit tables work out (apps/web/src/server/projectRuns.ts `BenefitTablesBuilt`). */
 export interface BenefitTablesBuilt {
@@ -144,7 +144,7 @@ export interface NetworkTablesBuilt {
 }
 
 /** Drawing kinds the fare revenue table reads (with the benefit tables' own). */
-export const FARE_DOCS = [...BENEFIT_DOCS, "schematic", "fares"] as const;
+const FARE_DOCS = [...BENEFIT_DOCS, "schematic", "fares"] as const;
 
 /** What the fare revenue table works out (apps/web/src/server/projectRuns.ts `FareTablesBuilt`). */
 export interface FareTablesBuilt {
@@ -157,7 +157,7 @@ export interface FareTablesBuilt {
 }
 
 /** Drawing kinds the appraisal reads (with the fare revenue table's own). */
-export const APPRAISAL_DOCS = [...FARE_DOCS, "appraisal", "scenarios"] as const;
+const APPRAISAL_DOCS = [...FARE_DOCS, "appraisal", "scenarios"] as const;
 
 /** Largest saved archive of system tests read for the appraisal, bytes of JSON. */
 export const MAX_ARCHIVE_TEXT = 64 * 1024 * 1024;
@@ -202,7 +202,7 @@ export interface CalendarRunBuilt {
 }
 
 /** Drawing kinds a demand run reads. */
-export const DEMAND_DOCS = [...BENEFIT_DOCS, "street-setups"] as const;
+const DEMAND_DOCS = [...BENEFIT_DOCS, "street-setups"] as const;
 
 /** What the demand run's build gives back (apps/web/src/server/projectRuns.ts `DemandRunBuilt`). */
 export interface DemandRunBuilt {
