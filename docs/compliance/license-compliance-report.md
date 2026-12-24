@@ -53,6 +53,7 @@
 | Kysely | MIT | ✅ |
 | node-postgres (`pg`) | MIT | ✅ |
 | proj4js (`proj4`, coordinate systems of uploaded population files) | MIT | ✅ |
+| polygon-clipping (merging the automatic project area's circles and bands), with splaytree (MIT) and robust-predicates (Unlicense) | MIT | ✅ |
 | node-pg-migrate | MIT | ✅ |
 | pg-boss | MIT | ✅ |
 | openid-client | MIT | ✅ |

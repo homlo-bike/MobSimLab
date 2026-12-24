@@ -1,0 +1,154 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  areaPolygon,
+  MAX_AREA_POLYGONS,
+  MAX_POLYGON_POINTS,
+  pointInRing,
+  polygonsKm2,
+} from "../src/projects/area-polygons";
+import { autoArea, autoAreaTiles, drawnNetwork } from "../src/projects/auto-area";
+
+type LonLat = [number, number];
+
+const street = (points: { lonlat: LonLat; kind: "via" | "stop" | "end_stop" }[]) => ({
+  "street-lines": { lines: [{ name: "1", points: points.map((p) => ({ ...p, name: null })) }] },
+});
+const inside = (polys: ReturnType<typeof autoArea>, p: LonLat, detail?: "full" | "main") =>
+  polys.some((x) => (!detail || x.detail === detail) && pointInRing(p, x.ring));
+
+/** About `m` metres east of a point near Damascus. */
+const east = (p: LonLat, m: number): LonLat => [
+  p[0] + m / (111_320 * Math.cos((p[1] * Math.PI) / 180)),
+  p[1],
+];
+const A: LonLat = [36.29, 33.51];
+
+describe("the automatic project area", () => {
+  it("is empty when nothing is drawn", () => {
+    expect(autoArea(drawnNetwork({}))).toEqual([]);
+  });
+
+  it("holds a circle round each stop at full detail and a band along the line at main detail", () => {
+    const B = east(A, 6000);
+    const polys = autoArea(
+      drawnNetwork(
+        street([
+          { lonlat: A, kind: "end_stop" },
+          { lonlat: east(A, 3000), kind: "via" },
+          { lonlat: B, kind: "end_stop" },
+        ]),
+      ),
+    );
+    for (const p of polys) expect(areaPolygon.safeParse(p).success).toBe(true);
+    // 900 m from a stop: inside its circle; 1,100 m: not.
+    expect(inside(polys, [A[0], A[1] + 900 / 110_574], "full")).toBe(true);
+    expect(inside(polys, [A[0], A[1] + 1100 / 110_574], "full")).toBe(false);
+    // Halfway along, 400 m off the line: in the band; 600 m: outside the area.
+    const mid = east(A, 3000);
+    expect(inside(polys, [mid[0], mid[1] + 400 / 110_574], "main")).toBe(true);
+    expect(inside(polys, [mid[0], mid[1] + 600 / 110_574])).toBe(false);
+    // Two far-apart stops: two circles; the band is one.
+    expect(polys.filter((p) => p.detail === "full")).toHaveLength(2);
+    expect(polys.filter((p) => p.detail === "main")).toHaveLength(1);
+  });
+
+  it("groups stops close together into one outline", () => {
+    const polys = autoArea(
+      drawnNetwork(
+        street([
+          { lonlat: A, kind: "stop" },
+          { lonlat: east(A, 800), kind: "stop" },
+          { lonlat: east(A, 1600), kind: "stop" },
+        ]),
+      ),
+    );
+    expect(polys.filter((p) => p.detail === "full")).toHaveLength(1);
+  });
+
+  it("shrinks when a station goes, and gives the same polygons for the same network", () => {
+    const pts = [
+      { lonlat: A, kind: "stop" as const },
+      { lonlat: east(A, 5000), kind: "stop" as const },
+      { lonlat: east(A, 10000), kind: "stop" as const },
+    ];
+    const before = autoArea(drawnNetwork(street(pts)));
+    expect(autoArea(drawnNetwork(street(pts)))).toEqual(before);
+    const after = autoArea(drawnNetwork(street(pts.slice(0, 2))));
+    expect(polygonsKm2(after)).toBeLessThan(polygonsKm2(before));
+    expect(inside(after, east(A, 10000))).toBe(false);
+  });
+
+  it("covers the demand band too when map data is downloaded", () => {
+    const net = drawnNetwork(street([{ lonlat: A, kind: "stop" }]));
+    const plain = autoArea(net);
+    const wide = autoArea(net, { stationM: 1000, lineM: 500, demandM: 2000 });
+    expect(inside(plain, [A[0], A[1] + 1500 / 110_574])).toBe(false);
+    expect(inside(wide, [A[0], A[1] + 1500 / 110_574], "main")).toBe(true);
+  });
+
+  it("uses each depot's middle at the station distance", () => {
+    const ring: LonLat[] = [A, east(A, 200), [east(A, 200)[0], A[1] + 0.002], [A[0], A[1] + 0.002], A];
+    const polys = autoArea(drawnNetwork({ depots: { depots: [{ boundary: ring }] } }));
+    expect(polys).toHaveLength(1);
+    expect(polys[0]!.detail).toBe("full");
+    expect(inside(polys, [A[0], A[1] - 800 / 110_574])).toBe(true);
+  });
+
+  it("stays within the limits of a drawn area however scattered the network is", () => {
+    // 120 stops 5 km apart on a grid: more groups than an area may hold.
+    const pts = Array.from({ length: 120 }, (_, i) => ({
+      lonlat: [36 + (i % 12) * 0.06, 33 + Math.floor(i / 12) * 0.05] as LonLat,
+      kind: "stop" as const,
+    }));
+    const lines = pts.map((p) => ({ name: "x", points: [{ ...p, name: null }] }));
+    const polys = autoArea(drawnNetwork({ "street-lines": { lines } }));
+    expect(polys.length).toBeLessThanOrEqual(MAX_AREA_POLYGONS);
+    for (const p of polys) {
+      expect(p.ring.length).toBeLessThanOrEqual(MAX_POLYGON_POINTS);
+      expect(areaPolygon.safeParse(p).success).toBe(true);
+    }
+    // Every stop is still covered.
+    for (const p of pts) expect(inside(polys, p.lonlat)).toBe(true);
+  });
+
+  it("is quick for Syria's national railway, and covers every station", () => {
+    const railway = JSON.parse(
+      readFileSync(join(__dirname, "../../web/test/fixtures/syria-n1/railway.json"), "utf8"),
+    ) as unknown;
+    const net = drawnNetwork({ railway });
+    expect(net.places.length).toBeGreaterThan(10);
+    const t0 = performance.now();
+    const polys = autoArea(net);
+    const ms = performance.now() - t0;
+    expect(ms).toBeLessThan(1000);
+    expect(polys.length).toBeGreaterThan(0);
+    for (const p of polys) expect(areaPolygon.safeParse(p).success).toBe(true);
+    for (const s of net.places) expect(inside(polys, s, "full")).toBe(true);
+    // The tiles the downloads would need, each once.
+    const tiles = autoAreaTiles(polys);
+    expect(new Set(tiles.map((t) => `${t.x}/${t.y}`)).size).toBe(tiles.length);
+    expect(tiles.some((t) => t.detail === "full")).toBe(true);
+  });
+
+  it("never fails on dense, crossing networks, and still covers every stop", () => {
+    // A seeded generator, so a failure can be found again.
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    for (let n = 0; n < 20; n++) {
+      const lines = Array.from({ length: 12 }, () => ({
+        name: "x",
+        points: Array.from({ length: 15 }, (_, i) => ({
+          lonlat: [36.2 + rnd() * 0.2, 33.4 + rnd() * 0.2] as LonLat,
+          kind: i % 3 === 0 ? ("stop" as const) : ("via" as const),
+          name: null,
+        })),
+      }));
+      const net = drawnNetwork({ "street-lines": { lines } });
+      const polys = autoArea(net, { stationM: 1000, lineM: 500, demandM: n % 2 ? 2000 : null });
+      expect(polys.length).toBeLessThanOrEqual(MAX_AREA_POLYGONS);
+      for (const p of net.places) expect(inside(polys, p)).toBe(true);
+    }
+  });
+});
