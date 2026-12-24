@@ -1,4 +1,4 @@
-hash fbfc79fa2e1712ff
+hash 75a2059f13580a8b
 vehicles 10
 runs 32
 
@@ -65,7 +65,7 @@ r1-1-006-pi PullIn dir 1 train 8 slot 8:19:41.0 blocks 1
 r1-0-006-pi PullIn dir 0 train 6 slot 8:27:50.7 blocks 1
   p1.1.l -8:27:50.7, t90.0.0 8:29:39.0-
 r1-1-007-pi PullIn dir 1 train 9 slot 8:39:41.0 blocks 245
-  p5.2.r -8:39:41.0, t91.0.0 9:38:51.4-
+  p5.2.r -8:39:41.0, t91.0.0 9:43:35.2-
 
 issues
   {"Unplaced":{"blocked_by":"hs1-1-000","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-000"}}
@@ -78,7 +78,7 @@ issues
   {"Unplaced":{"blocked_by":"hs1-1-003","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-004"}}
   {"Unplaced":{"blocked_by":"hs1-0-002","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"t6.0.1/1#20","trip":"r1-1-004"}}
   {"Shifted":{"by_s":337.071,"run":"r1-0-006"}}
-  {"Unplaced":{"blocked_by":"hs1-0-002","reason":{"args":{"reason":{"args":{"reason":{"args":{"shift":"900 s"},"key":"rail.plan.no_slot"}},"key":"rail.plan.pull_out"}},"key":"rail.plan.no_train"},"section":"s5.2","trip":"r1-0-007"}}
+  {"Unplaced":{"blocked_by":"hs1-1-003","reason":{"args":{"reason":{"args":{"reason":{"args":{"shift":"900 s"},"key":"rail.plan.no_slot"}},"key":"rail.plan.pull_out"}},"key":"rail.plan.no_train"},"section":"t9.1.1/1#12","trip":"r1-0-007"}}
 
 stabling at the start
   s1.0: []

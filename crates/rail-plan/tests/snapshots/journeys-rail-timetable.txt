@@ -1,9 +1,9 @@
-hash 9d1771a5f4b702d7
+hash 1b177a294ce20503
 vehicles 1
 runs 50
 
-M7-0-000-po PullOut dir 0 train 0 slot 5:57:01.1 blocks 11
-  s2.0 -5:57:01.1, p1.0.l 5:58:30.0-6:00:00.0
+M7-0-000-po PullOut dir 0 train 0 slot 5:56:50.5 blocks 12
+  s2.1 -5:56:50.5, p1.0.l 5:58:30.0-6:00:00.0
 M7-0-000 Service dir 0 train 0 slot 6:00:00.0 blocks 10
   p1.0.l -6:00:00.0, p2.0.l 6:01:30.7-6:04:55.0
 M7-1-000 Service dir 1 train 0 slot 6:04:55.0 blocks 10
@@ -108,8 +108,8 @@ issues
 stabling at the start
   s1.0: []
   s1.1: []
-  s2.0: [0]
-  s2.1: []
+  s2.0: []
+  s2.1: [0]
 
 stabling at the end
   s1.0: []

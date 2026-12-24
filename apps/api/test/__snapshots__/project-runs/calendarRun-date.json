@@ -9,8 +9,8 @@
   "params": { "delayed_share": 0.3, "primary_delay_mean_s": 120, "primary_delay_max_s": 600 },
   "plan": {
     "mode": "date",
-    "day_types": "<object b99c9958634e1932>",
-    "periods": "<array 76cf6123a769fecd>",
+    "day_types": "<object 8b1ebe740850c590>",
+    "periods": "<array 95f03be678972d49>",
     "fixed_per_year": "<object 92bec83884532b15>",
     "currency": "SYP",
     "weather": "<object f10f1648f9b81bed>"
