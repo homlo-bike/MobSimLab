@@ -122,7 +122,6 @@ export const BODIES: Record<string, BodyCatalogueFacts> = {
   "stadler_citylink-schiene-ooe": {"cars": 3},
   "stadler_citylink-vbk": {"cars": 3},
   "stadler_dt8-16-stuttgart-2car": {"cars": 2},
-  "stadler_dt8-16-stuttgart-4car": {"cars": 4},
   "stadler_flirt-akku-nah-sh": {"cars": 2},
   "stadler_flirt-bmu-greater-anglia-4-car": {"cars": 4},
   "stadler_flirt-class-756-1-4-car": {"cars": 4},
