@@ -47,8 +47,7 @@ export function LineDepotRuns({
   const outStop = depotStops.out ?? nearestTerminal(view.depot_trips, "pull_out");
   const inStop = depotStops.in ?? nearestTerminal(view.depot_trips, "pull_in");
   return (
-    <Section title={t("street.depotRuns")}>
-      <p className="text-xs text-slate-600">{t("street.depotNote")}</p>
+    <Section title={t("street.depotRuns")} note={t("street.depotNote")}>
       <label className="flex items-center gap-2">
         <span className="w-20">{t("depot.line.depot")}</span>
         <select

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../../i18n/i18n";
 import { hashText } from "../../projects/inputKey";
+import { distanceM } from "../../map/geo";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import { fetchMainTiles, fetchStreetTile, loadWasmEngine } from "./engine";
 import { LinePanel, type PanelActions, type StopBuild } from "./LinePanel";
@@ -135,6 +136,10 @@ interface Props {
    * closest depot the vehicle fits.
    */
   pickDepot?: (line: Omit<SavedStreetLine, "routedWith">) => Promise<string | null>;
+  /** The map's New line: a new line in place of this one. */
+  onNewLine?: () => void;
+  /** The map's Suggest lines; absent, the project cannot suggest lines. */
+  onSuggest?: () => void;
   /** Opens the depot tool (Create tab), to draw a depot. */
   onOpenDepots?: () => void;
   /** Lane engine for the swept path check; tests inject a fake. */
@@ -188,6 +193,8 @@ export function StreetLineEditor({
   lineList = null,
   depots = NO_DEPOTS,
   onOpenDepots,
+  onNewLine,
+  onSuggest,
   defaultAreas = 1,
   loadLanes = loadLaneEngine,
 }: Props) {
@@ -260,8 +267,10 @@ export function StreetLineEditor({
   // The line's own colour; absent (a line saved before lines had colours, no default given): its mode's.
   const [lineColor, setOwnColor] = useState<string | null>(initial?.color ?? defaultColor ?? null);
   const [brtLayout, setBrtLayout] = useState<BrtLayout>(initial?.brt ?? {});
-  // Select and move in hand on opening, as in every Create tool.
-  const [tool, setTool] = useState<Tool>("select");
+  // Select and move in hand on opening a line, as in every Create tool; a new line starts with Add stop.
+  const [tool, setTool] = useState<Tool>(initial ? "select" : "stop");
+  // A new line keeps New line pressed on the map while it stays open, also once its first save gives it `initial`.
+  const [wasNew] = useState(!initial);
   const [selected, setSelected] = useState<number | null>(null);
   const [depotStops, setDepotStops] = useState<{ out?: number; in?: number }>(() => {
     const d = savedRoute0?.depotStops;
@@ -353,6 +362,8 @@ export function StreetLineEditor({
 
   // Latest values for map and keyboard handlers registered once.
   const latest = useRef({ tool, view, selected });
+  // Add stop makes the point it adds a stop with the stop naming below (set once that is made).
+  const toStop = useRef<((id: number) => void) | null>(null);
   latest.current = { tool, view, selected };
   // The palette's Bus depot opens the shared depot editor when the workspace has one; otherwise it places
   // the line's own depot gate. The panel's "move depot" still places the line's own gate either way.
@@ -362,6 +373,7 @@ export function StreetLineEditor({
     if (t === "depot" && openDepots.current) openDepots.current();
     else setTool(t);
   }, []);
+  const pickSelect = useCallback(() => setTool("select"), []);
 
   // The engine: loading it, giving it the saved line, applying each change, and routing a saved line again.
   const { run } = useStreetRoute({
@@ -531,6 +543,7 @@ export function StreetLineEditor({
     setDepotId,
     setDepotAuto,
     onPickLine,
+    toStop,
   });
 
   // Other tools see this line's stops, so a station drawn next to one takes its name.
@@ -574,6 +587,38 @@ export function StreetLineEditor({
     groupingM: rules?.grouping_distance_m,
     setNote,
   });
+  // Add stop: the line's first and last stops are its end stops. The first stop is one; while the outbound trip is
+  // drawn, a stop added at the end is the far one and the end stop it passes a plain stop. The way back starts with
+  // a stop added after the far end stop that pairs with one up to it: near it (the grouping distance) and served
+  // the other way, on the other kerb. From then on the far end stop stays, and the stops of the way back (a plain
+  // stop already after the far end stop) are plain stops.
+  toStop.current = (id) => {
+    // A stop first (named as a via point made a stop is): only a stop keeps to its door side, so only its bearing
+    // says which kerb it is on.
+    setKind(id, "stop");
+    const view = engine.current?.view();
+    if (!view) return;
+    const stops = view.points.filter((p) => p.kind !== "via");
+    const at = stops.findIndex((p) => p.id === id);
+    if (at < 0) return;
+    const pairM = rules?.grouping_distance_m ?? 150;
+    const added = stops[at]!;
+    const pairs = (h: (typeof stops)[number]) =>
+      distanceM(added.lonlat, h.lonlat) <= pairM &&
+      added.bearing_deg !== null &&
+      h.bearing_deg !== null &&
+      Math.abs(((added.bearing_deg - h.bearing_deg + 540) % 360) - 180) > 90;
+    // The far end stop: an end stop after the line's first stop.
+    const far = stops.findLastIndex((p, i) => i > 0 && i < at && p.kind === "end_stop");
+    const back = at === stops.length - 1 && far > 0 && (at > far + 1 || stops.slice(0, far + 1).some(pairs));
+    if (back || (at !== 0 && at !== stops.length - 1)) return;
+    const passed = stops.length < 3 ? undefined : at === 0 ? stops[1] : stops[stops.length - 2];
+    run((e) => {
+      let v = e.setKind(id, "end_stop");
+      if (passed?.kind === "end_stop") v = e.setKind(passed.id, "stop");
+      return v;
+    });
+  };
 
   const settings = (p: VehicleProfile, r: RoutingRules) => {
     setProfile(p);
@@ -696,7 +741,16 @@ export function StreetLineEditor({
 
   return (
     <>
-      <ToolPalette map={map} tool={tool} onTool={pickTool} />
+      <ToolPalette
+        map={map}
+        mode={wasNew ? "new" : "line"}
+        tool={tool}
+        onTool={pickTool}
+        onSelect={pickSelect}
+        onNew={onNewLine ?? pickSelect}
+        {...(onSuggest ? { onSuggest } : {})}
+        onDepots={onOpenDepots ?? pickSelect}
+      />
       <StreetConsoleMessages
         source={source}
         hint={t(HINTS[tool])}

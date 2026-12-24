@@ -3,6 +3,8 @@
 <rect x="300" y="2535" width="16532" height="500" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="0" y="2935" width="300" height="350" fill="#3a3a3a"/>
 <rect x="16832" y="2935" width="300" height="350" fill="#3a3a3a"/>
+<defs><clipPath id="indian-railways_lhb-wdm-3a-15-coach-loco"><polygon points="500,2535 500,935 650,785 2700,785 2700,235 2900,0 5300,0 5500,235 5500,485 5650,335 16500,335 16650,485 16650,2535"/></clipPath></defs>
+<g clip-path="url(#indian-railways_lhb-wdm-3a-15-coach-loco)">
 <polygon points="500,2535 500,935 650,785 2700,785 2700,2535" fill="#2E4E8F" stroke="#1f2933" stroke-width="30"/>
 <polygon points="2700,2535 2700,235 2900,0 5300,0 5500,235 5500,2535" fill="#2E4E8F" stroke="#1f2933" stroke-width="30"/>
 <rect x="2950" y="485" width="850" height="850" fill="#1f2a36"/>
@@ -18,6 +20,7 @@
 <rect x="12150" y="635" width="1050" height="1200" fill="none" stroke="#1f2933" stroke-width="25"/>
 <rect x="13400" y="635" width="1050" height="1200" fill="none" stroke="#1f2933" stroke-width="25"/>
 <rect x="14700" y="485" width="1850" height="1350" fill="#3a3a3a"/>
+</g>
 <rect x="12900" y="85" width="350" height="250" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
 <rect x="14600" y="195" width="1900" height="140" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
 <rect x="600" y="1535" width="40" height="1000" fill="#cfd4d9"/>

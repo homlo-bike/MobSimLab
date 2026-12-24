@@ -79,7 +79,7 @@
     "sections": {
       "value": [
         {
-          "length": 17.132,
+          "length": 16.65,
           "wheels": [
             3.308,
             13.824
@@ -87,122 +87,122 @@
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.54,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.0,
+          "length": 23.77,
           "wheels": [
-            4.55,
-            19.45
+            4.32,
+            19.22
           ]
         }
       ],
@@ -212,7 +212,7 @@
       "sources": [
         "wp-lhb-coach"
       ],
-      "rationale": "WDM-3A 17.132 m over couplers with 10.516 m pivot centres (English Wikipedia), centred; each LHB coach 24.0 m coupler to coupler with 14.9 m bogie centres (English Wikipedia), centred. Lengths over couplers, so the sections add up to the train length with no gaps. The power cars are drawn on the same 24 m LHB shell."
+      "rationale": "Body lengths, with the end couplers counted in the end sections. WDM-3A 17.132 m over couplers with 10.516 m pivot centres (English Wikipedia), centred; the first section runs from the front coupler to the body's rear end (16.65 m). Each LHB coach 24.0 m coupler to coupler with 14.9 m bogie centres (English Wikipedia), centred, on a 23.54 m body (IRIMEE), so the bogies are 4.32 m from the body ends. The last coach keeps its rear coupler (23.77 m). The gaps at the joints are the couplers (0.712 m behind the locomotive, 0.46 m between coaches), and the sections plus the gaps add up to the 377.132 m train length. The power cars are drawn on the same LHB shell."
     }
   },
   "doorsPerSide": {

@@ -5,8 +5,6 @@ export const depotsKk = {
   "drawing.depots": "автобус парктері",
   "create.depots": "Парктер",
   "depot.title": "Автобус парктері",
-  "depot.intro":
-    "Автобус, BRT, троллейбус және қалааралық автобус желілеріне арналған парктер; көліктері сыятын барлық желілер ортақ пайдаланады. Шекараны сызыңыз, оған қақпалар қойыңыз, аймақтар сызыңыз, ал автоматты орналастыру оларды өтпелі қатарлармен толтырсын.",
   "depot.failed": "Депо тексеруі сәтсіз: {error}",
   "depot.busy.layout": "Орналастырылуда…",
   "depot.busy.size": "Парк өлшемі есептелуде…",
@@ -27,7 +25,6 @@ export const depotsKk = {
   "depot.area": "{area} м²",
   "depot.noOutline": "Әзірге шекара жоқ.",
   "depot.drawOutline": "Шекараны сызу",
-  "depot.redrawOutline": "Контурды қайта сызу",
   "depot.hint.outline":
     "Бұрыштарды басыңыз; жабу үшін бірінші бұрышты басыңыз немесе Enter пернесін басыңыз.",
   "depot.hint.zone":
@@ -42,7 +39,19 @@ export const depotsKk = {
   "depot.gate.both": "Кіру және шығу",
   "depot.addGate": "Қосу: {kind}",
   "depot.hint.gate": "Шекарада қақпа көшеге шығатын жерді басыңыз.",
-  "depot.remove": "Жою",
+  "depot.corner": "Бұрыш {n}",
+  "depot.addCorner": "Бұрыш қосу",
+  "depot.removeCorner": "Бұрышты жою",
+  "depot.hint.corners":
+    "Бұрышты жылжыту үшін оны сүйреңіз, немесе жаңа бұрыш қосу үшін + белгісін сүйреңіз. Бұрышты жою үшін оны екі рет басыңыз.",
+  "depot.hint.corner": "Картада {n}-бұрыш баратын жерді басыңыз немесе жою үшін Delete пернесін басыңыз.",
+  "depot.removeGate": "{n}-қақпаны жою",
+  "depot.removeZone": "{n}-аймақты жою",
+  "depot.about": "Анықтама: {section}",
+  "depot.cornerDone": "{n}-бұрыш дайын",
+  "depot.laneDone": "Жолақ дайын",
+  "depot.accept": "Дайын",
+  "depot.discardNew": "Бас тарту",
   "depot.zones": "Аймақтар",
   "depot.zoneOutside": "{n} аймақ депо шекарасынан шығып тұр: оны қайта салыңыз немесе жойыңыз.",
   "depot.zonesNote":

@@ -33,13 +33,24 @@ export function unzip(b: Buffer): Map<string, Buffer> {
 
 /**
  * Purpose: a text with the stamps of when it was made taken out, and nothing else: the ISO stamp in a GeoPackage's
- * contents and an IFC header, and the LandXML header's date and time. Stop times, service dates asked for and ids
- * stay as they are.
+ * contents and an IFC header, the LandXML header's date and time, and the date in a schematic map's footer ("Dec 24,
+ * 2026"). Stop times, service dates asked for and ids stay as they are.
  */
 const unstamped = (t: string) =>
   t
     .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?/g, "<stamp>")
-    .replace(/(<LandXML\b[^>]*?) date="[^"]*" time="[^"]*"/, '$1 date="<date>" time="<time>"');
+    .replace(/(<LandXML\b[^>]*?) date="[^"]*" time="[^"]*"/, '$1 date="<date>" time="<time>"')
+    .replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}, \d{4}\b/g, "<date>");
+
+/**
+ * Purpose: a dBASE table (a shapefile's .dbf) with the date of its last update, bytes 1–3 of its header, taken out:
+ * the export writes the day it was made there, so the pins changed at midnight UTC (main went red on 24 Dec).
+ */
+const undated = (dbf: Buffer) => {
+  const b = Buffer.from(dbf);
+  if (b.length >= 4) b.fill(0, 1, 4);
+  return b;
+};
 
 /** The GTFS files whose dates run for a year from the day the feed is made. */
 const FROM_TODAY = new Set(["feed_info.txt", "calendar.txt", "calendar_dates.txt"]);
@@ -80,7 +91,9 @@ export function fingerprint(v: unknown, depth = 0): unknown {
           .sort(([a], [c]) => a.localeCompare(c))
           .map(([k, x]) => [
             k,
-            FROM_TODAY.has(k) ? hash(x.toString("utf8").replace(/\b20\d{6}\b/g, "<date>")) : hash(x),
+            FROM_TODAY.has(k)
+              ? hash(x.toString("utf8").replace(/\b20\d{6}\b/g, "<date>"))
+              : hash(k.endsWith(".dbf") ? undated(x) : x),
           ]),
       );
     return `<${b.length} bytes ${hash(b)}>`;
