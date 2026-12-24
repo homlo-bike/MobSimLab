@@ -138,7 +138,9 @@ export function NoiseResult({ result, indicator }: { result: Done; indicator: In
         {result.people
           ? ` ${
               result.people.id?.startsWith("layer:")
-                ? t("noise.popLayerCredit", { name: result.people.name, licence: result.people.licence })
+                ? t("noise.popLayerCredit", { name: result.people.name, licence: result.people.licence }) +
+                  // People past the layer's edge come from WorldPop: credited too.
+                  (result.people.outside ? ` ${t("noise.popCredit")}` : "")
                 : t("noise.popCredit")
             }`
           : ""}
