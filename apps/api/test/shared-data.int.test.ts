@@ -295,6 +295,12 @@ describe("shared map data", () => {
     expect(body.get("-7.30000,50.30000")).toBe("");
     // Past the last point: none left in this project.
     expect((await store.heightPoints({ project: p, key: next!.points[0]![0] }, 2))?.points).toEqual([]);
+    // The project's height tiles alone, for dropping those an elevation import covers.
+    await keep("g:-720,5020", "{}");
+    expect(await store.keysMatching(p, "height", "^[gt]:-?[0-9]+,-?[0-9]+$")).toEqual([
+      "g:-720,5020",
+      "t:710,5010",
+    ]);
   });
 
   it("cleans up only the copies listed as maybe unused, and lists those held before", async () => {

@@ -230,6 +230,23 @@ export class SharedDataStore {
   }
 
   /**
+   * Purpose: the keys the project points at whose key matches the regular expression `pattern` (such as its height
+   * tiles). Output: the keys, in key order; none when the store cannot be read.
+   */
+  async keysMatching(projectId: string, kind: ProjectSharedKind, pattern: string): Promise<string[]> {
+    if (!this.db) return [];
+    try {
+      const { rows } = await sql<{ key: string }>`
+        SELECT key FROM project.data_use
+        WHERE project_id = ${projectId}::uuid AND kind = ${kind} AND key ~ ${pattern}
+        ORDER BY key`.execute(this.db);
+      return rows.map((r) => r.key);
+    } catch {
+      return [];
+    }
+  }
+
+  /**
    * Purpose: up to `limit` heights that a project still keeps a point at a time (key `lon,lat`, from before heights
    * were kept a tile at a time, #829), for them to be moved into its tiles. With `at.key` null: the first project
    * after `at.project` (by ID; from the first when null), from its first point. With `at.key`: the same project, its

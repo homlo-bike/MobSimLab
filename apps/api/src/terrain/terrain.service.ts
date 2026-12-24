@@ -9,10 +9,11 @@ import {
   type OnModuleDestroy,
   Optional,
 } from "@nestjs/common";
-import { CopernicusDemClient, DemError, TERRAIN_SOURCE } from "../gateway/copernicus-dem.client";
+import { CopernicusDemClient, DemError, TERRAIN_SOURCE, cellName } from "../gateway/copernicus-dem.client";
 import { OPEN_ELEVATION_SOURCE, OpenElevationClient } from "../gateway/open-elevation.client";
 import { TERRAIN_TILES_SOURCE, TerrainTilesClient } from "../gateway/terrain-tiles.client";
 import { OverpassClient } from "../gateway/overpass.client";
+import { type DemTile, decodeValues, encodeValues, sample, tileBounds } from "../geodata/dem-tiles";
 import { GeodataReader } from "../geodata/geodata-reader";
 import type { HeightCursor } from "../geodata/shared-data";
 import { type BuildingCrossing, buildingQuery, crossings } from "./buildings";
@@ -175,6 +176,86 @@ function parseHeightTile(body: string): Map<string, number | null> {
 }
 
 /**
+ * Height grids kept per project outside its elevation import: the GLO-30 pixels of a 0.01° tile (about 1 km; 38 × 38
+ * pixels of 1″ with the edge pixels around it, a few KB), read once and then shared by every tool. Each tool
+ * asked for its own points before (the railway a 33 × 33 lattice per tile, walking 100 m cells, noise its grid,
+ * the road run every street node), and each kept its own: 3.5 MB of points in the Syria project next to 4.9 MB of
+ * imported grids (OpenStreetMap data plan, part 1e). A grid gives the same height at every point as reading
+ * it live (the same pixels, interpolated the same way), so all tools see one ground.
+ */
+const GRID_PER_DEGREE = 100;
+/** Grids read live from the GLO-30 bucket at once for one request. */
+const GRIDS_AT_ONCE = 8;
+/** Decoded grids kept in memory over every project (each about 6 KB). */
+export const MAX_KEPT_GRIDS = 4_000;
+/** Keys of a project's kept height tiles: the grids (`g:`) and the point tiles from before (`t:`). */
+const HEIGHT_TILE_KEY = "^[gt]:-?[0-9]+,-?[0-9]+$";
+
+/** Purpose: the 0.01° tile a point lies in, as whole numbers of 0.01° from 0° (west and south edges). */
+const gridCell = (p: LonLat): [number, number] => [
+  Math.floor(p[0] * GRID_PER_DEGREE),
+  Math.floor(p[1] * GRID_PER_DEGREE),
+];
+
+/** Purpose: the cache key of the height grid a point is read from ("g:" and its tile, numbered as the `t:` tiles). */
+export const heightGridKey = (p: LonLat) => {
+  const [x, y] = gridCell(p);
+  return `g:${x},${y}`;
+};
+
+/**
+ * Purpose: the height at a point from its grid, interpolated as the live reader does. A point on the grid's edge
+ * (the edge of a 1° cell, where the reader clamps too) is taken onto it, so rounding of the edge never misses it.
+ */
+function gridHeight(g: DemTile, p: LonLat): number | null {
+  const [w, s, e, n] = tileBounds(g);
+  return sample(g, Math.min(Math.max(p[0], w), e), Math.min(Math.max(p[1], s), n));
+}
+
+/** Purpose: a tile's `[west, south, east, north]` from its key (`g:x,y` or `t:x,y`). */
+function gridBox(key: string): [number, number, number, number] {
+  const [x, y] = key.slice(2).split(",").map(Number) as [number, number];
+  return [x / GRID_PER_DEGREE, y / GRID_PER_DEGREE, (x + 1) / GRID_PER_DEGREE, (y + 1) / GRID_PER_DEGREE];
+}
+
+/** Purpose: a grid as kept: its pixels (float32, deflated, base64) and where they lie; `{}` where GLO-30 has no data. */
+export function encodeGrid(g: DemTile | null): string {
+  if (!g) return "{}";
+  return JSON.stringify({
+    w: g.width,
+    h: g.height,
+    lon: g.originLon,
+    lat: g.originLat,
+    dlon: g.stepLon,
+    dlat: g.stepLat,
+    z: encodeValues(g.values).toString("base64"),
+  });
+}
+
+/** Purpose: a kept grid; null where GLO-30 has no data there; undefined when it cannot be read (read live again). */
+export function decodeGrid(body: string): DemTile | null | undefined {
+  try {
+    const o = JSON.parse(body) as Record<string, unknown>;
+    if (Object.keys(o).length === 0) return null;
+    const n = (k: string) => (typeof o[k] === "number" && Number.isFinite(o[k]) ? (o[k] as number) : NaN);
+    const [w, h] = [n("w"), n("h")];
+    if (!(w >= 1 && h >= 1 && w * h <= 1_000_000) || typeof o.z !== "string") return undefined;
+    const g = {
+      width: w,
+      height: h,
+      originLon: n("lon"),
+      originLat: n("lat"),
+      stepLon: n("dlon"),
+      stepLat: n("dlat"),
+    };
+    if (![g.originLon, g.originLat, g.stepLon, g.stepLat].every(Number.isFinite)) return undefined;
+    return { ...g, values: decodeValues(Buffer.from(o.z, "base64"), w, h) };
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * Purpose: the source to show next to a result: the least accurate of those used (C-09 shows the accuracy
  * next to every gradient, so a mixed result shows the worst), else GLO-30.
  */
@@ -199,9 +280,10 @@ const MOVE_POINTS_RETRY_MS = 60 * 60_000;
 
 /**
  * Terrain heights for alignments: one shared source for the railway, cable car and other tools. With a project,
- * heights come first from the project's imported grids (the planner's own GeoTIFF, then GLO-30; ADR-0046); points
- * outside them are read live from the GLO-30 bucket; when that cannot be read, from Terrain Tiles on AWS, and when
- * that cannot be read either, from Open-Elevation (each fallback can be turned off).
+ * heights come first from the project's imported grids (the planner's own GeoTIFF, then GLO-30; ADR-0046); outside
+ * them from the project's height grids (`heightGridKey`: GLO-30 pixels of a 0.01° tile, read live once and kept),
+ * so every tool reads the same ground; when GLO-30 cannot be read, from Terrain Tiles on AWS, and when that cannot
+ * be read either, from Open-Elevation (each fallback can be turned off; their heights are not kept).
  */
 @Injectable()
 export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
@@ -219,6 +301,10 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
   private moveAt: HeightCursor = { project: null, key: null };
   /** Whether this pass through the projects left points it could not move. */
   private moveLeft = false;
+  /** Decoded height grids by project and key, least recently used first (null: GLO-30 has no data there). */
+  private readonly grids = new Map<string, DemTile | null>();
+  /** The drops of kept tiles an import covers now, by project: one at a time (`dropCovered`). */
+  private readonly drops = new Map<string, Promise<void>>();
   private readonly log = new Logger("terrain");
 
   constructor(
@@ -233,6 +319,8 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
     // A new or removed elevation import changes the project's heights.
     imported?.onChange?.((projectId) => {
       for (const k of this.keptTiles.keys()) if (k.startsWith(`${projectId}\u0000`)) this.keptTiles.delete(k);
+      for (const k of this.grids.keys()) if (k.startsWith(`${projectId}\u0000`)) this.grids.delete(k);
+      if (!this.config?.jobsProcess) void this.dropCovered(projectId);
     });
   }
 
@@ -313,7 +401,7 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
         if (!tile) added.set(t, (tile = new Map()));
         tile.set(key, h);
       }
-      if (added.size) await this.keepTiles(projectId, added, []);
+      if (added.size) await this.keepTiles(projectId, added);
       // What the tiles hold now: a point is forgotten when its tile holds it or is full.
       const tiles = new Map(
         [...(await kept.getOwn(projectId, "height", [...added.keys()]))].map(([t, body]) => [
@@ -399,18 +487,12 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
    * adding to the same tile at once both keep theirs. The tiles are the project's own
    * (`ProjectDataCache.changeOwn`): never handed to another project, which would show it the points this one asked
    * for and could carry heights from an imported file, and replaced in place rather than copied. A tile holding
-   * `MAX_TILE_HEIGHTS` takes no more. Points kept one by one before (`moved`) are forgotten once their tile is kept.
+   * `MAX_TILE_HEIGHTS` takes no more. Used by `movePoints` only: heights read live are kept as grids now.
    */
-  private keepTiles(
-    projectId: string,
-    added: Map<string, Map<string, number | null>>,
-    moved: string[],
-  ): Promise<void> {
+  private keepTiles(projectId: string, added: Map<string, Map<string, number | null>>): Promise<void> {
     const kept = this.kept!;
     const run = async () => {
-      // The points kept one by one that are now in their tile: only those are forgotten.
-      const stored = new Set<string>();
-      const ok = await kept.changeOwn(projectId, "height", [...added.keys()], (now) =>
+      await kept.changeOwn(projectId, "height", [...added.keys()], (now) =>
         [...added].flatMap(([t, heights]): [string, string][] => {
           const tile = now.has(t) ? parseHeightTile(now.get(t)!) : new Map<string, number | null>();
           let changed = !now.has(t);
@@ -418,16 +500,21 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
             if (tile.size >= MAX_TILE_HEIGHTS && !tile.has(k)) continue;
             if (tile.get(k) !== h) changed = true;
             tile.set(k, h);
-            stored.add(k);
           }
           // A tile nothing was added to is not written again.
           return changed ? [[t, JSON.stringify(Object.fromEntries(tile))]] : [];
         }),
       );
-      const gone = moved.filter((k) => stored.has(k));
-      if (ok && gone.length) await kept.forget(projectId, "height", gone);
     };
-    // One write of a project at a time from this process, so its waiting writes hold no database connections.
+    return this.writeInTurn(projectId, run);
+  }
+
+  /**
+   * Purpose: run a write of the project's kept heights once the project's earlier writes from this process are
+   * done, and a write turn is free: one write of a project at a time, so its waiting writes hold no database
+   * connections. Output: what `run` gives.
+   */
+  private writeInTurn(projectId: string, run: () => Promise<void>): Promise<void> {
     const turn = () => this.writeTurns.run(run);
     const next = (this.tileWrites.get(projectId) ?? Promise.resolve()).then(turn, turn);
     const done = next.catch(() => {});
@@ -438,77 +525,69 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
     return next;
   }
 
-  /** Purpose: `heights` once it is this request's turn, and what keeps the heights it read live, if any. */
+  /** Purpose: `heights` once it is this request's turn, and what keeps the grids it read live, if any. */
   private async heightsNow(
     points: LonLat[],
     projectId?: string,
   ): Promise<{ heights: Heights; keep?: () => Promise<void> }> {
     const values: Array<number | null | undefined> = new Array(points.length).fill(undefined);
     const sources: HeightSource[] = [];
+    const missing = () => values.flatMap((v, i) => (v === undefined ? [i] : []));
     if (projectId && this.imported) {
       const r = await this.imported.heights(projectId, points);
       r.values.forEach((v, i) => (values[i] = v));
       sources.push(...(r.sources as HeightSource[]));
     }
-    // Outside the import: heights read live for the project before (#140 step 4), kept a tile at a time; points
-    // kept one by one before tiles came are still read, and moved into their tile. Only the project's own copies
-    // are read: another project's tiles are not taken (the GLO-30 file ranges they were read from are, so nothing
-    // is downloaded twice).
-    const moved: string[] = [];
-    const tiles = new Map<string, Map<string, number | null>>();
-    // Heights the tiles did not hold yet, by tile: added to them at the end.
-    const added = new Map<string, Map<string, number | null>>();
-    const add = (p: LonLat, h: number | null) => {
-      const t = heightTileKey(p);
-      let tile = added.get(t);
-      if (!tile) added.set(t, (tile = new Map()));
-      tile.set(heightKey(p), h);
-    };
+    // Outside the import: the project's height grids (`heightGridKey`), kept, else read live and kept. Only the
+    // project's own copies are read: another project's are not taken (the GLO-30 file ranges they were read from
+    // are, so nothing is downloaded twice).
+    let live = 0;
+    const read = new Map<string, DemTile | null>();
+    let gloError: unknown;
     if (projectId && this.kept) {
-      const want = values.flatMap((v, i) => (v === undefined ? [i] : []));
-      const tileHits = await this.kept.getOwn(projectId, "height", [
-        ...new Set(want.map((i) => heightTileKey(points[i]!))),
-      ]);
-      for (const [key, body] of tileHits) tiles.set(key, parseHeightTile(body));
-      // Only a height taken from a tile counts as kept GLO-30, not a tile that holds none of these points.
+      const want = missing();
+      const grids = await this.keptGrids(projectId, [...new Set(want.map((i) => heightGridKey(points[i]!)))]);
       let found = false;
-      const left: number[] = [];
       for (const i of want) {
-        const h = tiles.get(heightTileKey(points[i]!))?.get(heightKey(points[i]!));
-        if (h === undefined) left.push(i);
-        else {
-          values[i] = h;
-          found = true;
-        }
+        const g = grids.get(heightGridKey(points[i]!));
+        if (g === undefined) continue;
+        values[i] = g ? gridHeight(g, points[i]!) : null;
+        found = true;
       }
-      if (left.length) {
-        const hits = await this.kept.getOwn(projectId, "height", [
-          ...new Set(left.map((i) => heightKey(points[i]!))),
-        ]);
-        for (const i of left) {
-          const h = hits.get(heightKey(points[i]!));
-          if (h === undefined) continue;
-          values[i] = h === "" ? null : Number(h);
-          found = true;
-          // Moved into its tile, so the next request finds it there.
-          add(points[i]!, values[i]!);
-        }
-        moved.push(...hits.keys());
-      }
+      // Heights kept a point at a time before the grids (point tiles, and points from before #829) are still read,
+      // so a project that has them needs no network for them.
+      if (await this.readPointTiles(projectId, points, values)) found = true;
       if (found) sources.push(TERRAIN_SOURCE);
+      const left = missing();
+      if (left.length) {
+        const keys = [...new Set(left.map((i) => heightGridKey(points[i]!)))];
+        const got = await this.liveGrids(keys);
+        for (const [k, g] of got.grids) read.set(k, g);
+        gloError = got.error;
+        let any = false;
+        for (const i of left) {
+          const g = read.get(heightGridKey(points[i]!));
+          if (g === undefined) continue;
+          values[i] = g ? gridHeight(g, points[i]!) : null;
+          live++;
+          any = true;
+        }
+        if (any) sources.push(TERRAIN_SOURCE);
+      }
     }
-    const rest = values.flatMap((v, i) => (v === undefined ? [i] : []));
+    const rest = missing();
     if (rest.length) {
-      const { zs, source } = await this.liveWithFallbacks(rest.map((i) => points[i]!));
+      const { zs, source } = await this.liveWithFallbacks(
+        rest.map((i) => points[i]!),
+        gloError === undefined ? undefined : { error: gloError },
+      );
       rest.forEach((i, k) => (values[i] = zs[k] ?? null));
       sources.push(source);
-      // Only GLO-30 heights are kept for the project: a fallback's are read again once GLO-30 answers.
-      if (projectId && this.kept && source === TERRAIN_SOURCE)
-        for (const i of rest) add(points[i]!, values[i] ?? null);
+      live += rest.length;
     }
     const seen = new Set<string>();
     const heights: Heights = {
-      live: rest.length,
+      live,
       values: values.map((v) => v ?? null),
       sources: sources.filter((s) => {
         const k = `${String(s.id ?? s.name)}|${String(s.retrievedAt ?? "")}`;
@@ -517,24 +596,189 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
         return true;
       }),
     };
-    return projectId && added.size
-      ? { heights, keep: () => this.keepTiles(projectId, added, moved) }
-      : { heights };
+    return projectId && read.size ? { heights, keep: () => this.keepGrids(projectId, read) } : { heights };
   }
 
   /**
-   * Purpose: heights read live from the first source that answers: GLO-30, then Terrain Tiles, then
-   * Open-Elevation. Output: the heights in order and the source that gave them. Throws the last source's error
-   * when none answers.
+   * Purpose: the project's kept grids among `keys`, from memory, else from the store (then kept in memory).
+   * Output: by key: the grid, or null where GLO-30 has no data; absent where none is kept or it cannot be read.
+   */
+  private async keptGrids(projectId: string, keys: string[]): Promise<Map<string, DemTile | null>> {
+    const out = new Map<string, DemTile | null>();
+    const ask: string[] = [];
+    for (const k of keys) {
+      const id = `${projectId}\u0000${k}`;
+      const g = this.grids.get(id);
+      if (g === undefined) ask.push(k);
+      else {
+        this.grids.delete(id);
+        this.grids.set(id, g);
+        out.set(k, g);
+      }
+    }
+    if (ask.length)
+      for (const [k, body] of await this.kept!.getOwn(projectId, "height", ask)) {
+        const g = decodeGrid(body);
+        if (g === undefined) continue;
+        out.set(k, g);
+        this.remember(projectId, k, g);
+      }
+    return out;
+  }
+
+  /** Purpose: keep a decoded grid in memory, forgetting the least recently used beyond `MAX_KEPT_GRIDS`. */
+  private remember(projectId: string, key: string, g: DemTile | null): void {
+    this.grids.set(`${projectId}\u0000${key}`, g);
+    for (const old of this.grids.keys()) {
+      if (this.grids.size <= MAX_KEPT_GRIDS) break;
+      this.grids.delete(old);
+    }
+  }
+
+  /**
+   * Purpose: fill `values` still undefined from the heights the project kept a point at a time before the grids:
+   * its point tiles (`heightTileKey`), then single points. Output: whether any height was found. Nothing is
+   * written: the grid read for the rest of the tile replaces them, and the points are moved in the background
+   * (`movePoints`).
+   */
+  private async readPointTiles(
+    projectId: string,
+    points: LonLat[],
+    values: Array<number | null | undefined>,
+  ): Promise<boolean> {
+    const want = values.flatMap((v, i) => (v === undefined ? [i] : []));
+    if (!want.length) return false;
+    let found = false;
+    const tiles = new Map<string, Map<string, number | null>>();
+    for (const [key, body] of await this.kept!.getOwn(projectId, "height", [
+      ...new Set(want.map((i) => heightTileKey(points[i]!))),
+    ]))
+      tiles.set(key, parseHeightTile(body));
+    const left: number[] = [];
+    for (const i of want) {
+      const h = tiles.get(heightTileKey(points[i]!))?.get(heightKey(points[i]!));
+      if (h === undefined) left.push(i);
+      else {
+        values[i] = h;
+        found = true;
+      }
+    }
+    if (!left.length) return found;
+    const hits = await this.kept!.getOwn(projectId, "height", [
+      ...new Set(left.map((i) => heightKey(points[i]!))),
+    ]);
+    for (const i of left) {
+      const h = hits.get(heightKey(points[i]!));
+      if (h === undefined) continue;
+      const v = h === "" ? null : Number(h);
+      if (v !== null && !Number.isFinite(v)) continue;
+      values[i] = v;
+      found = true;
+    }
+    return found;
+  }
+
+  /**
+   * Purpose: read grids live from the GLO-30 bucket, a few at a time, each with a pixel more on every side so every
+   * point of the tile is interpolated as `CopernicusDemClient.elevation` does. Output: the grids read (null where
+   * GLO-30 has no data), and the DEM error of those that could not be read (their points go to the fallbacks).
+   * Throws any other error.
+   */
+  private async liveGrids(keys: string[]): Promise<{ grids: Map<string, DemTile | null>; error?: unknown }> {
+    const grids = new Map<string, DemTile | null>();
+    let error: unknown;
+    for (let k = 0; k < keys.length; k += GRIDS_AT_ONCE) {
+      const part = keys.slice(k, k + GRIDS_AT_ONCE);
+      const got = await Promise.allSettled(
+        part.map((key) => {
+          const box = gridBox(key);
+          return this.dem.window(cellName((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), box, 1);
+        }),
+      );
+      got.forEach((r, j) => {
+        if (r.status === "fulfilled") grids.set(part[j]!, r.value);
+        else if (r.reason instanceof DemError) error = r.reason;
+        else throw r.reason;
+      });
+    }
+    return { grids, error };
+  }
+
+  /**
+   * Purpose: keep grids read live for the project (`ProjectDataCache.changeOwn`: its own, never handed to another
+   * project), and forget the point tiles of the same 0.01° the grids replace. One write of the project at a time.
+   */
+  private keepGrids(projectId: string, read: Map<string, DemTile | null>): Promise<void> {
+    for (const [k, g] of read) this.remember(projectId, k, g);
+    const kept = this.kept!;
+    return this.writeInTurn(projectId, async () => {
+      const entries = [...read].map(([k, g]): [string, string] => [k, encodeGrid(g)]);
+      const ok = await kept.changeOwn(projectId, "height", [...read.keys()], () => entries);
+      if (ok)
+        await kept.forget(
+          projectId,
+          "height",
+          [...read.keys()].map((k) => `t:${k.slice(2)}`),
+        );
+    });
+  }
+
+  /**
+   * Purpose: forget the project's kept height tiles (grids and point tiles) that its elevation import now covers
+   * whole: its heights are read from the import there, so they would only be carried along in the database and
+   * the project file. A tile counts as covered when the import has a grid at its corners and centre. One drop of a
+   * project at a time; a failing drop changes nothing (tried again at the next change of the imports).
+   */
+  dropCovered(projectId: string): Promise<void> {
+    const run = async () => {
+      if (!this.kept || !this.imported) return;
+      const keys = await this.kept.keysMatching(projectId, "height", HEIGHT_TILE_KEY);
+      if (!keys.length) return;
+      const e = 1e-7;
+      const probes = keys.flatMap((k): LonLat[] => {
+        const [w, s, east, n] = gridBox(k);
+        return [
+          [w + e, s + e],
+          [east - e, s + e],
+          [w + e, n - e],
+          [east - e, n - e],
+          [(w + east) / 2, (s + n) / 2],
+        ];
+      });
+      const { values } = await this.imported.heights(projectId, probes);
+      const covered = keys.filter((_, j) => values.slice(j * 5, j * 5 + 5).every((v) => v !== undefined));
+      if (!covered.length) return;
+      await this.kept.forget(projectId, "height", covered);
+      for (const k of covered) this.grids.delete(`${projectId}\u0000${k}`);
+    };
+    const next = (this.drops.get(projectId) ?? Promise.resolve()).then(run).catch((e: unknown) => {
+      this.log.warn(`could not forget the heights an import now covers: ${String(e)}`);
+    });
+    this.drops.set(projectId, next);
+    void next.then(() => {
+      if (this.drops.get(projectId) === next) this.drops.delete(projectId);
+    });
+    return next;
+  }
+
+  /**
+   * Purpose: heights read live from the first source that answers: GLO-30 (unless it just failed: `glo30`), then
+   * Terrain Tiles, then Open-Elevation. Output: the heights in order and the source that gave them. Throws the
+   * last source's error when none answers.
    */
   private async liveWithFallbacks(
     points: LonLat[],
+    glo30?: { error: unknown },
   ): Promise<{ zs: Array<number | null>; source: HeightSource }> {
-    try {
-      return { zs: await this.liveHeights(points), source: TERRAIN_SOURCE };
-    } catch (e) {
-      if (!(e instanceof DemError) || (!this.tiles && !this.fallback)) throw e;
-    }
+    // GLO-30 is not asked again when it just failed for these points (`glo30`).
+    if (glo30) {
+      if (!this.tiles && !this.fallback) throw glo30.error;
+    } else
+      try {
+        return { zs: await this.liveHeights(points), source: TERRAIN_SOURCE };
+      } catch (e) {
+        if (!(e instanceof DemError) || (!this.tiles && !this.fallback)) throw e;
+      }
     if (this.tiles) {
       try {
         return { zs: await this.tiles.elevations(points), source: TERRAIN_TILES_SOURCE };

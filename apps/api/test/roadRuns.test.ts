@@ -1,3 +1,4 @@
+import { fillGaps, smoothGround } from "../src/terrain/smooth";
 import { describe, expect, it } from "vitest";
 import {
   MAX_ROAD_TILES,
@@ -403,6 +404,64 @@ describe("road run ground heights", () => {
     );
     expect(out).toContain('<node id="3" lat="47.39" lon="8.56"/>');
     expect(out).toContain('<way id="9"><nd ref="1"/></way>');
+  });
+
+  it("takes a building out of a street's ground, as the rail profile does (data plan 1e)", async () => {
+    // A street 400 m long due east, nodes every 100 m; GLO-30 reads 25 m more over a 30 m wide building beside it.
+    const lon = (m: number) => 8.5 + m / (111_320 * Math.cos((47.4 * Math.PI) / 180));
+    const nodes = [0, 100, 200, 300, 400]
+      .map((m, i) => `<node id="${i + 1}" lat="47.4" lon="${lon(m).toFixed(7)}"/>`)
+      .join("");
+    const xml = `<osm>${nodes}<way id="9"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="5"/></way></osm>`;
+    const metres = (p: [number, number]) => (p[0] - 8.5) * 111_320 * Math.cos((47.4 * Math.PI) / 180);
+    const out = await withHeights(xml, async (pts) =>
+      pts.map((p) => (Math.abs(metres(p) - 200) <= 15 ? 45 : 20)),
+    );
+    expect([...out.matchAll(/k="ele" v="([^"]+)"/g)].map((m) => m[1])).toEqual([
+      "20.0",
+      "20.0",
+      "20.0",
+      "20.0",
+      "20.0",
+    ]);
+    // A uniform slope stays as it is.
+    const sloped = await withHeights(xml, async (pts) => pts.map((p) => 100 + 0.04 * metres(p)));
+    expect([...sloped.matchAll(/k="ele" v="([^"]+)"/g)].map((m) => m[1])).toEqual([
+      "100.0",
+      "104.0",
+      "108.0",
+      "112.0",
+      "116.0",
+    ]);
+  });
+
+  it("gives a node on two streets the mean of their smoothed ground, and fills no-data along a street", async () => {
+    const xml =
+      '<osm><node id="1" lat="47.4" lon="8.5"/><node id="2" lat="47.4" lon="8.501"/>' +
+      '<node id="3" lat="47.401" lon="8.501"/><node id="4" lat="47.4" lon="8.502"/>' +
+      '<way id="1"><nd ref="1"/><nd ref="2"/></way><way id="2"><nd ref="2"/><nd ref="3"/></way>' +
+      '<way id="3"><nd ref="2"/><nd ref="4"/><nd ref="99"/></way></osm>';
+    // Flat at 10 m west of node 2, flat at 30 m north of it; nothing known on the street east of it.
+    const out = await withHeights(xml, async (pts) =>
+      pts.map(([x, y]) => (y > 47.4 + 1e-9 ? 30 : x < 8.501 - 1e-9 ? 10 : x > 8.501 + 1e-9 ? null : 20)),
+    );
+    const ele = (id: number) => new RegExp(`<node id="${id}"[^>]*><tag k="ele" v="([^"]+)"`).exec(out)?.[1];
+    expect(ele(1)).toBe("10.0");
+    expect(ele(3)).toBe("30.0");
+    // Node 4 has no height of its own: it takes the street's known ground.
+    expect(ele(4)).toBe("20.0");
+    expect(Number(ele(2))).toBeGreaterThan(10);
+    expect(Number(ele(2))).toBeLessThan(30);
+  });
+
+  it("smooths a ground series as the rail profile does", () => {
+    const s = Array.from({ length: 41 }, (_, i) => i * 10);
+    const v = s.map((_, i) => (i >= 19 && i < 23 ? 45 : 20));
+    expect(smoothGround(s, v, 100).every((z) => Math.abs(z - 20) < 1e-9)).toBe(true);
+    const slope = s.map((x) => 5 + 0.03 * x);
+    expect(smoothGround(s, slope, 100).every((z, i) => Math.abs(z - slope[i]!) < 1e-9)).toBe(true);
+    expect(fillGaps([0, 10, 20, 30], [null, 4, null, 8])).toEqual([4, 4, 6, 8]);
+    expect(fillGaps([0, 10], [null, null])).toBeNull();
   });
 
   it("leaves a tile without nodes as it is", async () => {
