@@ -158,4 +158,10 @@ describe("sessions kept in memory", () => {
     await s.revoke(hashToken("t"), now);
     expect(await s.resolve("t", now, false)).toBeNull();
   });
+
+  it("forgets everything on an emptied table without starting to keep sessions", () => {
+    keptSessions.listening(false);
+    keptSessions.forgetAll();
+    expect(keptSessions.on).toBe(false);
+  });
 });

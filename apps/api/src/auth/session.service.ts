@@ -48,6 +48,11 @@ export const keptSessions = {
     this.epoch++;
     this.byToken.clear();
   },
+  /** Purpose: forget every kept session (a table was emptied), whether kept from now on or not. */
+  forgetAll(): void {
+    this.epoch++;
+    this.byToken.clear();
+  },
   /** Purpose: forget the user's sessions (one was revoked, or the user changed). */
   forgetUser(userId: string): void {
     this.epoch++;

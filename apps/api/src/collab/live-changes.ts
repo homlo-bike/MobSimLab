@@ -93,8 +93,10 @@ export class LiveChanges implements OnApplicationBootstrap, OnApplicationShutdow
     c.on("error", (e) => lost(e.message));
     c.on("end", () => lost("the connection closed"));
     c.on("notification", (n) => {
+      // One still buffered on a connection already let go is not heard: what it said is read again anyway.
+      if (this.client !== c) return;
       if (n.channel === AUTH_CHANNEL) {
-        if (n.payload === "*") keptSessions.listening(true);
+        if (n.payload === "*") keptSessions.forgetAll();
         else if (n.payload) keptSessions.forgetUser(n.payload);
         return;
       }
