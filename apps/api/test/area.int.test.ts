@@ -141,7 +141,7 @@ describe("project area polygons", () => {
     const base = `/api/projects/${p.id}/area`;
     // Nothing drawn yet: no area.
     const empty = (await as("alice").get(base)).body;
-    expect(empty).toMatchObject({ polygons: [], bbox: null, dataDate: null });
+    expect(empty).toMatchObject({ polygons: [], bbox: null, dataDate: null, downloads: false });
 
     const set = await as("alice").put(base, { polygons: [damascus, corridor], import: false });
     expect(set.status).toBe(200);
@@ -151,6 +151,8 @@ describe("project area polygons", () => {
 
     const read = (await as("alice").get(base)).body;
     expect(read.polygons).toEqual(set.body.polygons);
+    // Saved without opting in: nothing downloaded, the tools read map data live.
+    expect(read).toMatchObject({ dataDate: null, downloads: false });
     expect((await as("alice").get(`/api/projects/${p.id}`)).body.project.areaName).toBe(
       "Damascus, M5 corridor",
     );
