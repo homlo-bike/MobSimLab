@@ -120,7 +120,9 @@ fn depot_report(depot_json: &str) -> PyResult<String> {
 
 /// Rail capacity run (`rail_sim::capacity`): the same calls as the simulator tab's
 /// WebAssembly module, so a run on the server gives the same result as one in the browser.
-#[pyclass(name = "CapacityRunner", unsendable)]
+/// It never changes after it is built, so several threads may run it at once (the worker runs
+/// independent checks side by side, `worker/src/mobsim_worker/jobs/parallel.py`).
+#[pyclass(name = "CapacityRunner", frozen)]
 struct PyCapacityRunner {
     model: Model,
     lines: Vec<LineSpec>,
