@@ -76,7 +76,10 @@ services:
 
   postgres:
     # Pinned by digest as well as tag (security review); update both together.
-    image: postgis/postgis:17-3.5@sha256:01a6a70e41e6c4467c8f55f6063555ed72db2d6662cd0d571040d42eadaeb6f6
+    # imresamu/postgis is built from the same Dockerfiles as postgis/postgis by one of its maintainers, for amd64
+    # and arm64 (postgis/postgis has no arm64 build). Same PostgreSQL 17, PostGIS 3.5 and Debian bullseye as the
+    # image used before, so an existing database starts on it unchanged.
+    image: imresamu/postgis:17-3.5-bullseye@sha256:a3d4005d657e4c226e2614325f3ea2b232739125df4ebab159d77a9ed90d98ca
     container_name: postgres
     environment:
       POSTGRES_USER: postgres
