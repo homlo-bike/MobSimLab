@@ -1,0 +1,459 @@
+hash 4464d0c9eeed7e43
+  mode c426ee0aff4f6c40
+  params e3a141469628a566
+  track_modes 77bdd84910259d5c
+  proj 852294314514f160
+  stations 7d0370eecf2cff3b
+  tracks a5973349df462eb6
+  abandoned 09612b07b5ecb5a5
+  switches 7fc67f8f9f7943d5
+  crossings 09612b07b5ecb5a5
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 09612b07b5ecb5a5
+  speed_caps 08f44b07b5901a25
+  speeds 0d8fb6b78b52e2c5
+  issues 8e9e105db1ff2e1d
+  heights f859db779760b820
+  signals c3995200ebab8d40
+  topology 5b5c98ef514dbfa5
+  network 0e3dca6e23ad84b4
+  switch_choice 5b1c566fcfd9bcea
+
+issues 380
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 67505.1,186087.0 | Curve radius 256 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 67404.6,186241.4 | Curve radius 304 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 67355.3,186455.0 | Curve radius 252 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 67362.5,186574.0 | Curve radius 220 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 68045.6,187926.0 | Curve radius 489 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 68155.9,188085.3 | Curve radius 541 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 70832.5,190073.5 | Curve radius 269 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 71284.7,190274.9 | Curve radius 558 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 71466.7,190410.9 | Curve radius 271 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 71576.8,190586.0 | Curve radius 573 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 71654.1,190895.6 | Curve radius 446 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 71756.2,191078.5 | Curve radius 419 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 73131.6,192095.3 | Curve radius 406 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 73210.5,192183.1 | Curve radius 406 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 73430.1,192612.5 | Curve radius 502 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 73516.8,192724.0 | Curve radius 502 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 76074.1,195518.7 | Curve radius 277 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 101705.6,253779.5 | Curve radius 446 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 71 at 101644.5,253955.9 | Curve radius 446 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 98588.4,256662.0 | Curve radius 274 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 98547.7,256771.7 | Curve radius 372 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 98511.9,257509.2 | Curve radius 474 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 98478.8,257650.4 | Curve radius 474 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 97520.0,260775.1 | Curve radius 419 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 97503.0,260892.9 | Curve radius 361 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 89576.4,273056.5 | Curve radius 563 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 89488.5,273173.4 | Curve radius 563 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 69098.2,291800.5 | Curve radius 520 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 68979.7,291927.7 | Curve radius 244 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 68853.2,291997.3 | Curve radius 274 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 68711.2,292043.2 | Curve radius 584 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 68301.7,292048.1 | Curve radius 554 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 68151.9,292070.5 | Curve radius 220 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 68041.4,292116.7 | Curve radius 265 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 67938.5,292186.5 | Curve radius 283 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 63921.2,300810.1 | Curve radius 251 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 63928.0,300958.9 | Curve radius 262 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 67007.8,304921.1 | Curve radius 296 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 72 at 67014.5,305061.2 | Curve radius 296 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 66982.7,355071.3 | Curve radius 550 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 67366.2,356078.3 | Curve radius 587 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 67388.3,356257.5 | Curve radius 587 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 67370.4,356560.9 | Curve radius 456 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 67338.1,356708.6 | Curve radius 456 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 67029.5,357204.4 | Curve radius 532 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 66951.7,357298.6 | Curve radius 532 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 65943.4,358334.0 | Curve radius 381 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 65887.9,358450.4 | Curve radius 381 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 65796.2,359227.8 | Curve radius 437 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 65834.2,359383.7 | Curve radius 526 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 65980.5,359680.5 | Curve radius 489 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 66031.2,359826.0 | Curve radius 369 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 65963.2,360572.5 | Curve radius 491 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 65969.9,360728.1 | Curve radius 204 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 66015.9,360852.9 | Curve radius 271 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 80128.4,377033.8 | Curve radius 574 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 80197.2,377197.5 | Curve radius 332 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 80249.9,377407.6 | Curve radius 313 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 80241.1,377516.3 | Curve radius 541 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 80361.7,383495.0 | Curve radius 549 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 74 at 80401.2,383892.9 | Curve radius 549 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 93385.5,409253.2 | Curve radius 463 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 93360.7,409400.0 | Curve radius 270 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 93366.2,409616.8 | Curve radius 591 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 93472.0,409904.2 | Curve radius 316 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 93541.0,409997.8 | Curve radius 283 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 94784.5,410738.3 | Curve radius 532 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 94922.9,410879.1 | Curve radius 198 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 94968.6,410964.7 | Curve radius 290 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 95158.4,412457.3 | Curve radius 556 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 95117.3,412665.7 | Curve radius 556 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 94974.6,412927.2 | Curve radius 589 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 94918.8,413065.9 | Curve radius 329 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 94893.7,413228.1 | Curve radius 380 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 94899.7,413398.3 | Curve radius 461 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 95484.5,415103.7 | Curve radius 545 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 95529.4,415258.9 | Curve radius 558 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 95517.2,415676.4 | Curve radius 462 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 95523.7,415792.4 | Curve radius 462 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 96945.9,417304.4 | Curve radius 483 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 97045.4,417436.9 | Curve radius 524 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 75 at 97483.4,418968.7 | Curve radius 458 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 102420.7,442185.3 | Curve radius 540 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 102434.8,442308.9 | Curve radius 200 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 102464.6,442409.4 | Curve radius 363 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 102548.0,442564.6 | Curve radius 444 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 102639.6,442681.4 | Curve radius 316 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 103440.6,443060.8 | Curve radius 506 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 103663.1,443233.1 | Curve radius 585 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 103800.2,443427.5 | Curve radius 584 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 103829.4,458225.6 | Curve radius 358 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 103805.0,458325.4 | Curve radius 358 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 103715.5,459355.7 | Curve radius 246 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 103759.8,459533.2 | Curve radius 432 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104148.5,459999.6 | Curve radius 406 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104224.2,460131.3 | Curve radius 158 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104245.2,460316.3 | Curve radius 510 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104125.5,460700.8 | Curve radius 389 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104131.3,460862.5 | Curve radius 139 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104168.5,460978.3 | Curve radius 284 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104933.1,461672.3 | Curve radius 308 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 105017.0,461757.9 | Curve radius 183 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 105077.7,461858.7 | Curve radius 411 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 105167.2,462121.4 | Curve radius 286 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 105165.1,462298.3 | Curve radius 136 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 105086.0,462451.2 | Curve radius 181 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104992.4,462519.3 | Curve radius 354 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104743.6,462647.1 | Curve radius 273 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104626.0,462791.9 | Curve radius 430 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104476.7,463518.3 | Curve radius 426 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104482.5,463680.0 | Curve radius 426 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104504.3,463795.6 | Curve radius 445 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 105606.1,467622.2 | Curve radius 209 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 105518.2,467867.2 | Curve radius 159 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 105438.8,467927.0 | Curve radius 506 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 105129.3,468100.9 | Curve radius 291 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104648.2,469598.4 | Curve radius 278 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104639.4,469690.5 | Curve radius 190 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104559.3,469927.9 | Curve radius 246 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 76 at 104565.2,470081.7 | Curve radius 182 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 12544.4,72753.5 | Curve radius 319 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 12163.4,72943.8 | Curve radius 319 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 13239.0,74178.7 | Curve radius 559 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 13407.9,74291.1 | Curve radius 559 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 13995.6,74468.3 | Curve radius 344 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 14116.3,74524.6 | Curve radius 344 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 15027.6,76306.2 | Curve radius 477 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 14995.0,76578.6 | Curve radius 148 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 15083.3,76763.0 | Curve radius 177 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 15187.9,76827.3 | Curve radius 573 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 15871.8,77124.8 | Curve radius 225 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 16016.3,77365.5 | Curve radius 299 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 15996.9,77597.7 | Curve radius 167 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 16028.9,77718.0 | Curve radius 335 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 16334.3,78079.0 | Curve radius 336 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 16398.4,78247.4 | Curve radius 169 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 16357.8,78455.6 | Curve radius 151 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 16365.7,78511.7 | Curve radius 301 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 20443.7,84599.6 | Curve radius 492 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 20580.3,84679.9 | Curve radius 492 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 21135.0,84905.3 | Curve radius 248 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 21215.3,84969.5 | Curve radius 105 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 21335.5,85177.9 | Curve radius 426 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 21544.5,85282.5 | Curve radius 290 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 86 at 21623.2,85312.8 | Curve radius 432 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 22031.2,85568.8 | Curve radius 243 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 22113.8,85641.9 | Curve radius 274 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 22442.7,86067.0 | Curve radius 169 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 22482.8,86123.1 | Curve radius 285 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 25830.7,92448.0 | Curve radius 317 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 25918.9,92544.2 | Curve radius 317 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26883.9,93168.9 | Curve radius 314 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26963.9,93297.1 | Curve radius 111 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26995.7,93449.2 | Curve radius 221 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26963.1,93609.1 | Curve radius 367 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26858.0,93816.8 | Curve radius 158 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26841.7,93912.8 | Curve radius 269 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26960.0,95474.9 | Curve radius 243 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26903.4,95570.7 | Curve radius 231 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26726.2,95730.2 | Curve radius 187 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26677.8,95794.0 | Curve radius 196 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26602.4,96208.7 | Curve radius 430 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26545.8,96336.5 | Curve radius 106 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 26489.4,96408.4 | Curve radius 368 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 24147.5,99880.9 | Curve radius 456 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 24147.1,100048.8 | Curve radius 456 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 23149.9,109516.6 | Curve radius 523 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 87 at 23117.2,109748.1 | Curve radius 523 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 23472.3,111037.9 | Curve radius 421 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 23520.2,111141.8 | Curve radius 473 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 23912.2,111621.9 | Curve radius 420 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 23975.9,111789.7 | Curve radius 185 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 23975.5,111957.4 | Curve radius 178 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 23943.2,112061.1 | Curve radius 405 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 23606.0,112566.3 | Curve radius 395 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 23549.5,112709.9 | Curve radius 395 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 28227.5,123900.4 | Curve radius 333 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 28323.4,123980.4 | Curve radius 333 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 34594.1,129025.0 | Curve radius 380 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 35537.4,129498.7 | Curve radius 403 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 35721.5,129531.2 | Curve radius 267 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 36555.9,129127.8 | Curve radius 404 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 88 at 36652.2,129096.3 | Curve radius 173 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 33826.7,141025.1 | Curve radius 574 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 33899.0,140921.9 | Curve radius 314 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 34846.0,140340.0 | Curve radius 376 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 34950.3,140252.8 | Curve radius 214 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 35063.1,140046.2 | Curve radius 359 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 35087.7,139879.1 | Curve radius 333 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 34969.2,139147.1 | Curve radius 386 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 34985.8,139003.8 | Curve radius 142 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 35026.1,138908.4 | Curve radius 549 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 36117.2,137318.4 | Curve radius 433 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 36261.6,137215.4 | Curve radius 221 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 40385.5,133949.5 | Curve radius 535 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 40386.3,133766.3 | Curve radius 155 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 89 at 40362.6,133686.5 | Curve radius 434 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 26318.3,153587.1 | Curve radius 356 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 26237.4,153522.7 | Curve radius 374 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 25831.7,152901.3 | Curve radius 295 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 25799.9,152813.8 | Curve radius 295 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 25721.9,152113.8 | Curve radius 490 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 25722.3,151970.7 | Curve radius 314 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 26197.4,150619.8 | Curve radius 150 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 26285.8,150453.0 | Curve radius 232 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 26485.9,150326.3 | Curve radius 211 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 26558.1,150231.0 | Curve radius 370 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 27362.7,147941.1 | Curve radius 369 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 27458.9,147822.1 | Curve radius 369 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 28619.7,147260.5 | Curve radius 310 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 28796.0,147125.8 | Curve radius 504 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 29030.4,146587.3 | Curve radius 231 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 29086.6,146507.9 | Curve radius 231 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 30742.9,145121.5 | Curve radius 261 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 90 at 30775.3,145033.4 | Curve radius 261 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 26723.0,160695.7 | Curve radius 403 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 26683.6,160504.9 | Curve radius 273 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 26732.0,160314.3 | Curve radius 240 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 26860.3,160131.9 | Curve radius 163 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 27044.1,160060.9 | Curve radius 266 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 27204.2,159902.4 | Curve radius 274 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 27276.6,159711.9 | Curve radius 137 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 27340.7,159632.7 | Curve radius 221 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 27750.7,159342.9 | Curve radius 399 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 28030.5,159248.3 | Curve radius 318 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 28190.7,159073.9 | Curve radius 395 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 28406.6,158955.4 | Curve radius 255 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 28542.7,158812.7 | Curve radius 290 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 29770.9,157983.8 | Curve radius 469 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 29938.8,157912.8 | Curve radius 383 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 30531.0,157509.3 | Curve radius 463 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 30731.0,157406.6 | Curve radius 171 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 30835.3,157271.8 | Curve radius 303 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 30907.3,156922.3 | Curve radius 309 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 30676.7,156603.6 | Curve radius 327 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 29614.8,156504.9 | Curve radius 485 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 29481.0,156470.7 | Curve radius 485 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 28579.8,156062.6 | Curve radius 348 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 28452.2,155974.7 | Curve radius 308 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 28268.7,155902.7 | Curve radius 298 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 28165.1,155822.9 | Curve radius 359 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 27937.8,155711.0 | Curve radius 170 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 27826.6,155519.8 | Curve radius 243 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 27892.3,154884.0 | Curve radius 258 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 27820.9,154724.8 | Curve radius 124 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 91 at 27749.1,154661.0 | Curve radius 398 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 67598.7,185489.5 | Curve radius 231 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 67564.3,185335.5 | Curve radius 286 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 67438.3,185128.5 | Curve radius 372 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 67287.9,185008.5 | Curve radius 329 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 43939.4,162509.8 | Curve radius 455 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 41849.9,161841.1 | Curve radius 351 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 41738.5,161769.1 | Curve radius 339 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 41262.1,161163.2 | Curve radius 510 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 41118.9,161051.4 | Curve radius 243 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 28037.5,161749.5 | Curve radius 381 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 27941.5,161828.7 | Curve radius 205 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 27853.3,161955.6 | Curve radius 301 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 27797.0,162090.5 | Curve radius 194 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 27780.7,162233.4 | Curve radius 475 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 94 at 27847.0,162528.1 | Curve radius 204 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 65971.9,303650.2 | Curve radius 457 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 65818.7,303499.4 | Curve radius 190 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 65523.5,303507.3 | Curve radius 476 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64482.4,304191.6 | Curve radius 590 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 62721.5,304291.6 | Curve radius 332 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 62636.1,304303.5 | Curve radius 105 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 62363.4,304515.2 | Curve radius 159 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 60508.1,309982.7 | Curve radius 247 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 60478.2,310084.3 | Curve radius 306 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 60475.5,310248.1 | Curve radius 564 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 61517.1,326023.5 | Curve radius 467 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 61577.5,326183.8 | Curve radius 220 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 61594.0,326345.1 | Curve radius 249 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 61571.4,326477.2 | Curve radius 529 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 61147.2,327481.3 | Curve radius 590 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 62925.1,338807.2 | Curve radius 412 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 62959.8,338923.0 | Curve radius 266 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 63208.6,339310.8 | Curve radius 452 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 63253.8,339433.9 | Curve radius 452 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 63315.3,339780.1 | Curve radius 281 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 63353.5,339874.9 | Curve radius 187 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 63439.6,339969.5 | Curve radius 594 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64216.4,340535.5 | Curve radius 178 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64249.6,340569.7 | Curve radius 106 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64500.0,341292.0 | Curve radius 308 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64551.3,341406.8 | Curve radius 222 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 65078.7,342028.6 | Curve radius 115 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 65100.4,342075.1 | Curve radius 140 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 65133.2,342213.6 | Curve radius 411 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 65134.4,342369.0 | Curve radius 189 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 65120.8,342457.7 | Curve radius 368 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64943.5,342840.5 | Curve radius 533 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64913.6,342954.3 | Curve radius 157 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64903.8,343018.1 | Curve radius 148 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64903.2,343103.6 | Curve radius 182 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64918.0,343182.2 | Curve radius 395 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64946.4,343271.3 | Curve radius 195 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 64969.8,343333.9 | Curve radius 269 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 69709.9,348440.7 | Curve radius 570 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 69760.0,348539.3 | Curve radius 156 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 69787.1,348613.6 | Curve radius 410 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 69804.6,348758.2 | Curve radius 457 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 69812.0,348857.2 | Curve radius 291 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 105 at 69783.2,349011.2 | Curve radius 437 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 121 at 29527.4,166801.2 | Curve radius 280 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 125 at 37211.8,129089.4 | Curve radius 500 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 129 at 26265.0,153537.5 | Curve radius 205 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 129 at 26330.4,153585.9 | Curve radius 495 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 131 at 26224.1,153533.3 | Curve radius 135 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 131 at 26308.1,153590.1 | Curve radius 512 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 133 at 26782.1,154011.4 | Curve radius 330 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 137 at 80824.3,384176.9 | Curve radius 540 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 139 at 80872.3,384177.3 | Curve radius 262 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 141 at 101182.1,254345.6 | Curve radius 209 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 141 at 101234.1,254306.8 | Curve radius 446 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 143 at 101181.1,254387.0 | Curve radius 279 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 143 at 101237.2,254328.5 | Curve radius 529 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 145 at 101687.2,253792.3 | Curve radius 428 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 145 at 101590.0,253991.9 | Curve radius 451 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.alignment.radius_below_minimum_squeezed ref 151 at 95978.3,429579.9 | Curve radius 372 m is below the 600 m minimum for 160 km/h (not enough room between the points).
+  Error rail.switch.in_spread ref 106 at 67007.2,305167.6 | Scissors crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres is where the tracks spread towards the platforms. Move it onto parallel track.
+  Error rail.switch.in_spread ref 107 at 12642.6,72708.5 | Scissors crossover with DB EW 54/60-300-1:9, curved crossing at 7.15 m track centres is where the tracks spread towards the platforms. Move it onto parallel track.
+  Error rail.switch.in_spread ref 108 at 105521.4,471235.8 | Scissors crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres is where the tracks spread towards the platforms. Move it onto parallel track.
+  Warning rail.alignment.radius_below_recommended ref 90 at 25770.6,151819.7 | Curve radius 961 m is below the recommended 1.50 km; trains slow to 150 km/h here.
+  Warning rail.alignment.radius_below_recommended ref 90 at 26180.6,150929.9 | Curve radius 818 m is below the recommended 1.50 km; trains slow to 140 km/h here.
+  Warning rail.alignment.radius_below_recommended ref 90 at 28291.6,147355.0 | Curve radius 924 m is below the recommended 1.50 km; trains slow to 150 km/h here.
+  Warning rail.alignment.radius_below_recommended ref 121 at 29552.1,166850.8 | Curve radius 603 m is below the recommended 1.50 km; trains slow to 120 km/h here.
+  Warning rail.alignment.radius_below_recommended ref 125 at 37307.6,129100.5 | Curve radius 1.07 km is below the recommended 1.50 km; trains slow to 160 km/h here.
+  Warning rail.alignment.radius_below_recommended ref 127 at 37179.4,129112.5 | Curve radius 720 m is below the recommended 1.50 km; trains slow to 130 km/h here.
+  Warning rail.alignment.radius_below_recommended ref 127 at 37296.5,129118.0 | Curve radius 1.28 km is below the recommended 1.50 km; trains slow to 160 km/h here.
+  Warning rail.alignment.radius_below_recommended ref 135 at 26751.9,154012.1 | Curve radius 717 m is below the recommended 1.50 km; trains slow to 130 km/h here.
+  Warning rail.alignment.radius_below_recommended ref 135 at 26659.1,153918.6 | Curve radius 1.34 km is below the recommended 1.50 km; trains slow to 160 km/h here.
+  Warning rail.alignment.radius_below_recommended ref 137 at 80916.6,384232.3 | Curve radius 1.10 km is below the recommended 1.50 km; trains slow to 160 km/h here.
+  Warning rail.alignment.radius_below_recommended ref 139 at 80923.8,384215.1 | Curve radius 627 m is below the recommended 1.50 km; trains slow to 120 km/h here.
+  Warning rail.track.station_tracks_end ref 125 at 37387.3,129106.8 | This track arrives at Mislay on station track 1, which no track leaves at the other end of the station, so trains from here cannot run through. Join it to the station tracks the line continues on, or leave it if this is a bay or loop track.
+  Warning rail.track.station_tracks_end ref 127 at 37385.9,129125.0 | This track arrives at Mislay on station track 4, which no track leaves at the other end of the station, so trains from here cannot run through. Join it to the station tracks the line continues on, or leave it if this is a bay or loop track.
+  Warning rail.track.station_tracks_end ref 143 at 101319.0,254256.1 | This track arrives at Mahin on station track 1, which no track leaves at the other end of the station, so trains from here cannot run through. Join it to the station tracks the line continues on, or leave it if this is a bay or loop track.
+  Warning rail.track.station_tracks_end ref 137 at 80983.3,384276.4 | This track arrives at Hamdanieh on station track 4, which no track leaves at the other end of the station, so trains from here cannot run through. Join it to the station tracks the line continues on, or leave it if this is a bay or loop track.
+  Warning rail.track.station_tracks_end ref 139 at 80993.4,384261.2 | This track arrives at Hamdanieh on station track 1, which no track leaves at the other end of the station, so trains from here cannot run through. Join it to the station tracks the line continues on, or leave it if this is a bay or loop track.
+  Warning rail.track.station_tracks_end ref 151 at 96007.4,429721.3 | This track arrives at Abu al-Duhur loop (for Saraqib) on station track 1, which no track leaves at the other end of the station, so trains from here cannot run through. Join it to the station tracks the line continues on, or leave it if this is a bay or loop track.
+  Warning rail.station.tracks_unreached ref 7 at 21816.2,85433.9 | No track joins station tracks 1 and 4 at Kherbet Ghazalah at either end, so no train can reach their platforms. Join them to the line, or leave them out of the station.
+  Warning rail.station.track_unreached ref 12 at 29649.9,167059.0 | No track joins station track 5 at Damascus Qadam at either end, so no train can reach its platform. Join it to the line, or leave it out of the station.
+  Warning rail.station.tracks_unreached ref 13 at 67553.5,185777.7 | No track joins station tracks 1 and 4 at Damir at either end, so no train can reach their platforms. Join them to the line, or leave them out of the station.
+  Warning rail.station.track_unreached ref 15 at 66986.1,305430.8 | No track joins station track 1 at Homs at either end, so no train can reach its platform. Join it to the line, or leave it out of the station.
+  Warning rail.station.tracks_unreached ref 19 at 105719.3,471423.2 | No track joins station tracks 3, 4, 5 and 6 at Aleppo at either end, so no train can reach their platforms. Join them to the line, or leave them out of the station.
+  Warning rail.station.tracks_unreached ref 68 at 68930.9,350639.8 | No track joins station tracks 1 and 4 at Hama at either end, so no train can reach their platforms. Join them to the line, or leave them out of the station.
+  Warning rail.station.track_unreached ref 70 at 96023.8,429855.6 | No track joins station track 4 at Abu al-Duhur loop (for Saraqib) at either end, so no train can reach its platform. Join it to the line, or leave it out of the station.
+  Warning rail.switch.on_gentle_curve ref 124 at 37098.7,129091.3 | DB EW 54/60-300-1:9, curved crossing sits on a curve of 2625 m, so it is a curved turnout. The catalogue turnout stands in for it; check the design against the national rules.
+  Warning rail.switch.on_gentle_curve ref 126 at 37058.6,129092.9 | DB EW 54/60-300-1:9, curved crossing sits on a curve of 1544 m, so it is a curved turnout. The catalogue turnout stands in for it; check the design against the national rules.
+  Warning rail.switch.on_gentle_curve ref 132 at 26824.5,154058.1 | DB EW 54/60-300-1:9, curved crossing sits on a curve of 33000 m, so it is a curved turnout. The catalogue turnout stands in for it; check the design against the national rules.
+  Warning rail.switch.on_gentle_curve ref 134 at 26851.1,154088.3 | DB EW 54/60-300-1:9, curved crossing sits on a curve of 3000 m, so it is a curved turnout. The catalogue turnout stands in for it; check the design against the national rules.
+  Warning rail.switch.on_gentle_curve ref 150 at 95962.4,429518.8 | DB EW 54/60-300-1:9, curved crossing sits on a curve of 1206 m, so it is a curved turnout. The catalogue turnout stands in for it; check the design against the national rules.
+  Warning rail.alignment.radius_below_recommended_many ref 71 at 76128.6,195661.7 | 38 curves of this track are below the recommended radius 1.50 km. The tightest, 621 m, slows trains to 120 km/h; it is marked here.
+  Warning rail.alignment.radius_below_recommended_many ref 72 at 91623.7,267742.5 | 21 curves of this track are below the recommended radius 1.50 km. The tightest, 626 m, slows trains to 120 km/h; it is marked here.
+  Warning rail.alignment.radius_below_recommended_many ref 74 at 66100.9,360985.8 | 14 curves of this track are below the recommended radius 1.50 km. The tightest, 650 m, slows trains to 125 km/h; it is marked here.
+  Warning rail.alignment.radius_below_recommended_many ref 75 at 95208.6,414025.6 | 29 curves of this track are below the recommended radius 1.50 km. The tightest, 612 m, slows trains to 120 km/h; it is marked here.
+  Warning rail.alignment.radius_below_recommended_many ref 76 at 104951.9,455238.0 | 27 curves of this track are below the recommended radius 1.50 km. The tightest, 622 m, slows trains to 120 km/h; it is marked here.
+  Warning rail.alignment.radius_below_recommended_many ref 87 at 22250.0,85890.4 | 9 curves of this track are below the recommended radius 1.50 km. The tightest, 646 m, slows trains to 125 km/h; it is marked here.
+  Warning rail.alignment.radius_below_recommended_many ref 88 at 34482.3,128913.0 | 11 curves of this track are below the recommended radius 1.50 km. The tightest, 623 m, slows trains to 120 km/h; it is marked here.
+  Warning rail.alignment.radius_below_recommended_many ref 89 at 40166.9,134785.2 | 18 curves of this track are below the recommended radius 1.50 km. The tightest, 598 m, slows trains to 120 km/h; it is marked here.
+  Warning rail.alignment.radius_below_recommended_many ref 91 at 27526.6,159532.9 | 8 curves of this track are below the recommended radius 1.50 km. The tightest, 627 m, slows trains to 120 km/h; it is marked here.
+  Warning rail.alignment.radius_below_recommended_many ref 94 at 40983.4,160995.2 | 12 curves of this track are below the recommended radius 1.50 km. The tightest, 717 m, slows trains to 130 km/h; it is marked here.
+  Warning rail.alignment.radius_below_recommended_many ref 105 at 62459.4,306544.3 | 31 curves of this track are below the recommended radius 1.50 km. The tightest, 626 m, slows trains to 120 km/h; it is marked here.
+  Info rail.alignment.radius_below_minimum_squeezed ref 76 at 96078.5,430142.8 | Curve radius 245 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_recommended ref 76 at 96208.9,430267.9 | Curve radius 839 m is below the recommended 1.50 km; trains slow to 140 km/h here. (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 76 at 103722.2,459448.1 | Curve radius 71 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 76 at 105589.2,467745.0 | Curve radius 114 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 86 at 15960.2,77197.1 | Curve radius 90 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 89 at 37814.3,129159.4 | Curve radius 144 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 89 at 37739.9,129143.7 | Curve radius 147 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 90 at 26221.6,150532.4 | Curve radius 75 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 91 at 26780.2,160203.2 | Curve radius 89 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 91 at 30795.1,157343.2 | Curve radius 74 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 91 at 30875.9,156739.3 | Curve radius 64 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 91 at 30820.2,156675.6 | Curve radius 86 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 91 at 27858.2,155631.2 | Curve radius 53 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing railway alignment reused on its OSM track bed (Homlo, 30 Nov: reuse rail land, reliability over speed). Tight curve of the existing line kept as a speed restriction; easing to be checked at detailed design.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 118 at 29760.5,167279.8 | Curve radius 296 m is below the 300 m minimum for storage track (not enough room between the points). (accepted: Qadam storage siding made double for the B073 retest (1 Dec): 296 m vs the 300 m storage minimum, 4 m short on a 25 km/h siding; same alignment as the single siding, no extra land.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 105 at 62496.5,304360.6 | Curve radius 197 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing curve of the Homs junction on the OSM main line west of junction J, kept to reuse the existing alignment inside railway land without demolition (Homlo, 1 Dec). Degraded urban approach to Homs: permanent speed restriction (about 40 km/h). Accepted 1 Dec.)
+  Info rail.alignment.radius_below_minimum_squeezed ref 105 at 62322.1,304641.2 | Curve radius 384 m is below the 600 m minimum for 160 km/h (not enough room between the points). (accepted: Existing curve of the Homs junction / west main line (OSM geometry), kept to reuse the existing alignment inside railway land without demolition (Homlo, 1 Dec). Degraded urban approach to Homs: permanent speed restriction (about 35 km/h). Accepted 1 Dec.)
+switches 20
+  92 DoubleJunction Double junction with DB EW 54/60-300-1:9, curved crossing on track 91 at 4625.0-4710.3 fits true
+  100 Scissors Scissors crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres on track 91 at 554.7-623.9 fits true
+  103 DoubleJunction Double junction with DB EW 54/60-300-1:9, curved crossing on track 72 at 65838.1-65923.4 fits true
+  106 Scissors Scissors crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres on track 72 at 67710.0-67779.2 fits true
+  107 Scissors Scissors crossover with DB EW 54/60-300-1:9, curved crossing at 7.15 m track centres on track 86 at 43.5-141.1 fits true
+  108 Scissors Scissors crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres on track 76 at 46402.2-46471.5 fits true
+  120 DoubleJunction Double junction with DB EW 54/60-300-1:9, curved crossing on track 91 at 214.7-300.0 fits true
+  123 Crossover Crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres on track 91 at 18607.6-18676.8 fits true
+  124 Turnout DB EW 54/60-300-1:9, curved crossing on track 88 at 25684.5-25717.6 fits true
+  126 Turnout DB EW 54/60-300-1:9, curved crossing on track 88 at 25644.6-25677.7 fits true
+  128 Turnout DB EW 54/60-300-1:9, curved crossing on track 90 at 287.9-321.0 fits true
+  130 Turnout DB EW 54/60-300-1:9, curved crossing on track 90 at 332.1-365.2 fits true
+  132 Turnout DB EW 54/60-300-1:9, curved crossing on track 91 at 18456.8-18490.0 fits true
+  134 Turnout DB EW 54/60-300-1:9, curved crossing on track 91 at 18416.8-18450.0 fits true
+  136 Turnout DB EW 54/60-300-1:9, curved crossing on track 74 at 40090.0-40123.1 fits true
+  138 Turnout DB EW 54/60-300-1:9, curved crossing on track 74 at 40130.0-40163.1 fits true
+  140 Turnout DB EW 54/60-300-1:9, curved crossing on track 72 at 257.6-290.7 fits true
+  142 Turnout DB EW 54/60-300-1:9, curved crossing on track 72 at 297.6-330.7 fits true
+  144 Turnout DB EW 54/60-300-1:9, curved crossing on track 71 at 79066.0-79099.1 fits true
+  150 Turnout DB EW 54/60-300-1:9, curved crossing on track 75 at 51497.0-51530.1 fits true
+crossings 0
+tracks 30
+  71 x2 79545.7 m top 160.0 km/h
+  72 x2 67824.0 m top 160.0 km/h
+  74 x2 40390.4 m top 160.0 km/h
+  75 x2 51704.4 m top 160.0 km/h
+  76 x2 46524.3 m top 160.0 km/h
+  86 x2 16747.0 m top 160.0 km/h
+  87 x2 27834.7 m top 160.0 km/h
+  88 x2 25973.5 m top 160.0 km/h
+  89 x2 20821.8 m top 160.0 km/h
+  90 x2 11043.6 m top 160.0 km/h
+  91 x2 18765.3 m top 160.0 km/h
+  113 x2 189.7 m top 25.0 km/h
+  116 x2 215.1 m top 25.0 km/h
+  118 x2 210.2 m top 25.0 km/h
+  119 x2 242.8 m top 25.0 km/h
+  94 x2 51896.2 m top 160.0 km/h
+  105 x2 54065.8 m top 160.0 km/h
+  121 x2 215.3 m top 50.0 km/h
+  125 x1 256.2 m top 50.0 km/h
+  127 x1 296.0 m top 51.1 km/h
+  129 x1 286.7 m top 50.0 km/h
+  131 x1 337.2 m top 55.1 km/h
+  133 x1 275.5 m top 50.0 km/h
+  135 x1 315.7 m top 53.1 km/h
+  137 x1 267.5 m top 50.0 km/h
+  139 x1 227.9 m top 50.0 km/h
+  141 x1 258.2 m top 50.0 km/h
+  143 x1 298.3 m top 51.2 km/h
+  145 x1 436.6 m top 63.8 km/h
+  151 x1 174.4 m top 50.0 km/h

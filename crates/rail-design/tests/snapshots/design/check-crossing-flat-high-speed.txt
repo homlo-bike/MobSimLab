@@ -1,0 +1,38 @@
+hash 7600d78d91c09b17
+  mode 4912727359e2ed41
+  params c41155eb30d504ec
+  track_modes 3cf46ea661cd7a10
+  proj a617656c4e6c914b
+  stations 6c7665c0099ed7ec
+  tracks 8164689a632097f3
+  abandoned 09612b07b5ecb5a5
+  switches a118a765b39ab617
+  crossings 53534d958b02d1f3
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 09612b07b5ecb5a5
+  speed_caps 08f44b07b5901a25
+  speeds b9dddd07aa5e4af2
+  issues 0091f55798e7b993
+  heights f859db779760b820
+  signals 1e030ef5fadda731
+  topology 5b5c98ef514dbfa5
+  network 324a1e4a5adac474
+  switch_choice 5b1c566fcfd9bcea
+
+issues 3
+  Error rail.crossing.flat_high_speed ref 7 at -549.6,1061.1 | Flat crossing with a high-speed track. Make one track a flyover or a dive-under.
+  Warning rail.track.open_start ref 7 at 613.8,-806.1 | Open track start. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.track.open_end ref 7 at -1713.0,2928.3 | Open track end. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+switches 2
+  4 Crossover Crossover with DB EW 60-1200-1:18,5, curved crossing at 4.50 m track centres on track 3 at 4503.1-4651.2 fits true
+  5 Turnout DB EW 60-1200-1:18,5, curved crossing on track 3 at 4716.0-4780.8 fits true
+crossings 1
+  x3-7-0 Diamond [HighSpeedRail, HighSpeedRail]
+tracks 3
+  3 x2 9967.8 m top 249.0 km/h
+  7 x2 4400.0 m top 165.4 km/h
+  6 x1 538.7 m top 25.0 km/h
