@@ -101,13 +101,16 @@ pub(super) struct Driven {
     at_stop: bool,
 }
 
-/// A stretch on a train's path: (start, end) in path coordinates, stretch index, end it enters.
+/// A stretch on a train's path: (start, end) in path coordinates, stretch index, end it enters,
+/// and how far from that end the path comes onto it, m (a path that starts on the street: a run
+/// from a stop there).
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct OnPath {
     s0: f64,
     s1: f64,
     stretch: usize,
     end: u8,
+    from: f64,
 }
 
 /// Per train: the stretches on its current path, whether it is out, and the street's report.
@@ -137,6 +140,8 @@ pub(super) struct Street {
     stretches: Vec<Stretch>,
     /// Pieces of each stretch.
     pieces: Vec<Vec<StretchPiece>>,
+    /// Length of each stretch, m.
+    lengths: Vec<f64>,
     /// Room at each end of each stretch.
     open: Vec<[bool; 2]>,
     events: Vec<StreetEvent>,
@@ -184,9 +189,10 @@ pub struct StreetTrain {
     pub end: u8,
     /// Whether the road simulation drives it now.
     pub out: bool,
-    /// Its head from the portal it enters through, m (negative before it).
+    /// Its head from the portal it enters through, m (negative before it). A run that starts on
+    /// the street starts past it.
     pub head_m: f64,
-    /// Length of the stretch on its way, m.
+    /// Length of the stretch, m.
     pub length_m: f64,
     /// The end of its authority from the portal, m: the road simulation stops it before.
     pub authority_m: f64,
@@ -309,6 +315,7 @@ impl NetworkSim<'_> {
     pub fn set_street(&mut self, stretches: Vec<Stretch>) {
         let m = self.m;
         let mut pieces = Vec::with_capacity(stretches.len());
+        let mut lengths = Vec::with_capacity(stretches.len());
         for st in &stretches {
             let mut ps = Vec::new();
             let mut offset = 0.0;
@@ -332,11 +339,13 @@ impl NetworkSim<'_> {
                 offset += b - a;
             }
             pieces.push(ps);
+            lengths.push(offset);
         }
         self.street = super::cosim::Street {
             open: vec![[true; 2]; stretches.len()],
             stretches,
             pieces,
+            lengths,
             events: Vec::new(),
         };
         for tr in &mut self.trains {
@@ -394,24 +403,28 @@ impl NetworkSim<'_> {
             let Some(o) = here else { continue };
             let run = &tr.runs[tr.k];
             let on = |x: f64| x >= o.s0 - 1e-6 && x <= o.s1 + 1e-6;
+            // From the stretch's end it enters through, whatever part of it the path covers: the
+            // road simulation's way is the whole stretch.
+            let at = |x: f64| x - o.s0 + o.from;
             let mut stops: Vec<(f64, f64, f64)> = run.stops[tr.next_stop.min(run.stops.len())..]
                 .iter()
                 .filter(|x| on(x.0))
-                .map(|x| (x.0 - o.s0, x.1, x.3))
+                .map(|x| (at(x.0), x.1, x.3))
                 .collect();
             // A run that ends on the street ends at a stop there (a terminus in the street).
             if on(run.end_m) {
-                stops.push((run.end_m - o.s0, 0.0, run.timing.time_at(run.end_m, 0.0)));
+                stops.push((at(run.end_m), 0.0, run.timing.time_at(run.end_m, 0.0)));
             }
+            let length_m = self.street.lengths.get(o.stretch).copied().unwrap_or(0.0);
             out.push(StreetTrain {
                 train: tr.vehicle,
                 line: run.line,
                 stretch: o.stretch,
                 end: o.end,
                 out: tr.street.out.is_some(),
-                head_m: tr.s - o.s0,
-                length_m: o.s1 - o.s0,
-                authority_m: tr.last_eoa - self.p.eoa_margin_m - o.s0,
+                head_m: at(tr.s),
+                length_m: length_m.max(o.from + o.s1 - o.s0),
+                authority_m: at(tr.last_eoa - self.p.eoa_margin_m),
                 speed_mps: tr.v,
                 max_speed_mps: self.static_speed(tr, tr.params.service_decel_mps2),
                 length_train_m: tr.params.length_m,
@@ -478,6 +491,7 @@ fn on_path(m: &Model, st: &Street, tr: &Train) -> Vec<OnPath> {
                             s1,
                             stretch: k,
                             end: 0,
+                            from: 0.0,
                         },
                         a0,
                         a1,
@@ -491,6 +505,8 @@ fn on_path(m: &Model, st: &Street, tr: &Train) -> Vec<OnPath> {
         .into_iter()
         .map(|(mut o, a0, a1)| {
             o.end = u8::from(a1 < a0);
+            let length = st.lengths.get(o.stretch).copied().unwrap_or(0.0);
+            o.from = if o.end == 0 { a0 } else { length - a0 }.max(0.0);
             o
         })
         .collect()

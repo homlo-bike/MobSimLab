@@ -297,3 +297,36 @@ fn trams_queued_behind_one_stuck_in_traffic_wait_for_the_road_not_a_deadlock() {
     }
     assert!(back_after > 5, "{back_after} trams came back after the jam");
 }
+
+#[test]
+fn a_run_that_starts_on_the_street_is_placed_along_the_whole_stretch() {
+    // The street runs through a west terminal platform, where runs start, and on: a run's way
+    // covers only the part of the stretch past where it starts. The road simulation drives the
+    // whole stretch, so the tram's place is given from the stretch's end (Damascus: a run from a
+    // stop 4 m before the end of a 263 m street was put on the road 61 times too far along).
+    let (m, p) = day();
+    let mut s = NetworkSim::new(&m, &p, NetParams::default()).unwrap();
+    s.set_street(vec![Stretch {
+        id: "sr-terminal".into(),
+        line: 0,
+        parts: vec![("wp1".into(), 0.0, 160.0), ("wm1a".into(), 0.0, 100.0)],
+    }]);
+    // Where each eastbound run is first seen: standing at the platform, well into the stretch.
+    let mut first: BTreeMap<(usize, String), f64> = BTreeMap::new();
+    while s.time() < 8.0 * 3600.0 {
+        s.step().unwrap();
+        let runs: BTreeMap<usize, String> =
+            s.trains().into_iter().map(|t| (t.vehicle, t.run)).collect();
+        for st in s.street_trains() {
+            assert!((st.length_m - 260.0).abs() < 1e-6, "{st:?}");
+            assert!(st.stops.iter().all(|x| x.0 <= 260.0 + 1e-6), "{st:?}");
+            if st.end == 0 {
+                first
+                    .entry((st.train, runs[&st.train].clone()))
+                    .or_insert(st.head_m);
+            }
+        }
+    }
+    assert!(!first.is_empty());
+    assert!(first.values().all(|h| *h > 0.0 && *h < 160.0), "{first:?}");
+}
