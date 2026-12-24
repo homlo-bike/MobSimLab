@@ -82,7 +82,7 @@ pub(super) fn without_abandoned(net: &Network, built: &[SwitchGeo]) -> Network {
     used
 }
 
-/// Purpose: [`build_with_choice`] for a document without abandoned tracks; with `checks` false,
+/// Purpose: [`super::build_with_choice`] for a document without abandoned tracks; with `checks` false,
 /// only the geometry of its stations, tracks and switches (pure).
 #[allow(clippy::too_many_arguments)]
 pub(super) fn build_used(

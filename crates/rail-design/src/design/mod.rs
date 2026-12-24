@@ -242,7 +242,7 @@ fn in_spread(g: &TrackGeo, s0: f64, s1: f64) -> bool {
 }
 
 /// Purpose: whether a switch spanning chainages `s0` to `s1` of a track sits on straight track
-/// with the tracks parallel, as catalogue switches must (the checks in [`build`]).
+/// with the tracks parallel, as catalogue switches must (the checks in [`fn@build`]).
 fn on_straight_parallel_track(g: &TrackGeo, s0: f64, s1: f64) -> bool {
     on_straight(g, s0, s1) && !in_spread(g, s0, s1)
 }
