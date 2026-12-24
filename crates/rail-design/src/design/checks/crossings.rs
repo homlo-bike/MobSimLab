@@ -120,12 +120,7 @@ pub(in crate::design) fn between_tracks(
                             .get(id)
                             .map_or(id.to_string(), |s| s.label.clone())
                     };
-                    let wired = |id: u32| {
-                        net.tracks
-                            .iter()
-                            .find(|t| t.id == id)
-                            .is_some_and(|t| dz.overhead(t))
-                    };
+                    let wired = |id: u32| net.track(id).is_some_and(|t| dz.overhead(t));
                     if wired(a.id) && wired(b.id) && pa.electrification != pb.electrification {
                         iss.push(Issue::warning(
                             msg!(
@@ -283,7 +278,7 @@ pub(in crate::design) fn between_tracks(
             }
             let attached =
                 |a: &Anchor| matches!(a, Anchor::Station { station, .. } if *station == st.id);
-            let t = net.tracks.iter().find(|t| t.id == g.id);
+            let t = net.track(g.id);
             if t.is_some_and(|t| attached(&t.start) || t.end.as_ref().is_some_and(attached)) {
                 continue;
             }
@@ -298,11 +293,7 @@ pub(in crate::design) fn between_tracks(
                 iss.push(Issue::error(
                     msg!(
                         "rail.track.through_station",
-                        station = net
-                            .stations
-                            .iter()
-                            .find(|s| s.id == st.id)
-                            .map_or("", |s| s.name.as_str())
+                        station = net.station(st.id).map_or("", |s| s.name.as_str())
                     ),
                     Some(q.p),
                     g.id,
