@@ -257,9 +257,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   image:
-    name: Image build, smoke test, SBOM and scan
-    runs-on: ubuntu-24.04
+    # MobSimLab runs on x86 and ARM servers: the image is built and smoke-tested on both. The amd64 job keeps the
+    # name that the ruleset requires.
+    name: Image build, smoke test, SBOM and scan${{ matrix.arch == 'arm64' && ' (arm64)' || '' }}
+    runs-on: ${{ matrix.runner }}
     needs: [node, python, rust]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with: { fetch-depth: 0 }
@@ -276,8 +284,8 @@ jobs:
             MOBSIMLAB_BUILD=${{ env.MOBSIMLAB_BUILD }}
           tags: mobsimlab:ci
           load: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=ci-${{ matrix.arch }}
+          cache-to: type=gha,scope=ci-${{ matrix.arch }},mode=max
       - name: Refuses to start without secrets
         run: |
           set +e

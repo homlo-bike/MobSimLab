@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     services:
       postgres:
-        image: postgis/postgis:17-3.5
+        image: imresamu/postgis:17-3.5-bullseye
         env:
           POSTGRES_PASSWORD: ci-only-throwaway-${{ github.run_id }}
         ports: ["5432:5432"]
