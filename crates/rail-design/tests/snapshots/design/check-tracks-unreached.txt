@@ -1,0 +1,44 @@
+hash d44bf53f01f074e4
+  mode c426ee0aff4f6c40
+  params 560a6b4764c2b3ac
+  track_modes 10cb427bd2c5fa93
+  proj a617656c4e6c914b
+  stations 66db5ee467c51fe5
+  tracks 3a8e9e0b089b561d
+  abandoned 09612b07b5ecb5a5
+  switches 092c00549473659e
+  crossings 2bc11e03a4bf1908
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 09612b07b5ecb5a5
+  speed_caps 08f44b07b5901a25
+  speeds 9748979726becb44
+  issues 9a8ac291439f3bb0
+  heights f859db779760b820
+  signals f803a566b925b2af
+  topology 5b5c98ef514dbfa5
+  network e485c45c75540cb3
+  switch_choice 5b1c566fcfd9bcea
+
+issues 8
+  Warning rail.track.open_start ref 7 at 397.9,-164.7 | Open track start. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.track.open_end ref 7 at -450.7,1120.4 | Open track end. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.station.tracks_unreached ref 1 at -1750.0,0.0 | No track joins station tracks 3 and 4 at Riverside at either end, so no train can reach their platforms. Join them to the line, or leave them out of the station.
+  Warning rail.station.tracks_unreached ref 2 at 1750.0,875.0 | No track joins station tracks 3 and 4 at Northgate at either end, so no train can reach their platforms. Join them to the line, or leave them out of the station.
+  Warning rail.crossing.overhead_systems ref 7 at -23.1,472.9 | The overhead lines of Regional rail (Overhead contact line, 25 kV 50 Hz AC) and Tram (Overhead contact line, 750 V DC) cross: the crossing needs an insulated crossing of the contact wires with a neutral section.
+  Warning rail.crossing.overhead_systems ref 6 at -30.2,483.5 | The overhead lines of Tram (Overhead contact line, 750 V DC) and Regional rail (Overhead contact line, 25 kV 50 Hz AC) cross: the crossing needs an insulated crossing of the contact wires with a neutral section.
+  Info rail.crossing.shared_diamond ref 7 at -23.1,472.9 | Regional rail and Tram cross at 90° on street level: one shared diamond with sleepers under both systems' rails. Only one train at a time may occupy it, from either line.
+  Info rail.crossing.shared_diamond ref 6 at -30.2,483.5 | Tram and Regional rail cross at 88° on street level: one shared diamond with sleepers under both systems' rails. Only one train at a time may occupy it, from either line.
+switches 2
+  4 Crossover Crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres on track 3 at 1374.7-1444.0 fits true
+  5 Turnout DB EW 54/60-300-1:9, curved crossing on track 3 at 1477.2-1510.3 fits true
+crossings 2
+  x3-7-0 Diamond [RegionalRail, Tram]
+  x7-6-0 Diamond [Tram, RegionalRail]
+tracks 3
+  3 x2 3460.9 m top 160.0 km/h
+  7 x2 1540.0 m top 60.0 km/h
+  6 x1 232.7 m top 25.0 km/h

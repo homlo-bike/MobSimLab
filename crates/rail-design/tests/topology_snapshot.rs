@@ -1,6 +1,7 @@
-//! Whole-output snapshots of the track topology (`rail_design::topology::topology`), so that
-//! moving its code into smaller files can be checked for unchanged behaviour: every node,
-//! section, movement, switch, crossing, signal and signal issue of a set of designs.
+//! Whole-output snapshots of the track topology (`rail_design::topology::topology`) and of the
+//! design it is made from (`rail_design::design::build`), so that moving their code into smaller
+//! files can be checked for unchanged behaviour: every node, section, movement, switch, crossing,
+//! signal and signal issue of a set of designs, and every part and finding of the designs.
 
 mod snapshot;
 
@@ -22,9 +23,10 @@ fn mode_name(m: RailMode) -> String {
         .replace('_', "-")
 }
 
-/// Purpose: build a network and compare its topology with the snapshot.
+/// Purpose: compare a design and its topology with their snapshots.
 fn check(name: &str, dz: &Design) {
     snapshot::check(name, &topology(dz));
+    snapshot::check_design(name, dz);
 }
 
 #[test]

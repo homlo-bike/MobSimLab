@@ -1,0 +1,34 @@
+hash 61a9ed78978f1d4a
+  mode c426ee0aff4f6c40
+  params 560a6b4764c2b3ac
+  track_modes 10cb427bd2c5fa93
+  proj a617656c4e6c914b
+  stations ec17ebf107bdece7
+  tracks 1a4bb58b6bc3709b
+  abandoned 09612b07b5ecb5a5
+  switches 09612b07b5ecb5a5
+  crossings 09612b07b5ecb5a5
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 09612b07b5ecb5a5
+  speed_caps 08f44b07b5901a25
+  speeds fe7b3e6538fb2b92
+  issues d0a95db7e7077899
+  heights f859db779760b820
+  signals 09612b07b5ecb5a5
+  topology 5b5c98ef514dbfa5
+  network 3e6924239cf68b4c
+  switch_choice 5b1c566fcfd9bcea
+
+issues 4
+  Warning rail.track.lost_start ref 3 at - | This track lost its start connection (the station, its tracks or the switch changed). Delete it or draw it again.
+  Warning rail.track.lost_start ref 6 at - | This track lost its start connection (the station, its tracks or the switch changed). Delete it or draw it again.
+  Warning rail.track.open_start ref 7 at 397.9,-164.7 | Open track start. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.track.open_end ref 7 at -450.7,1120.4 | Open track end. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+switches 0
+crossings 0
+tracks 1
+  7 x2 1540.0 m top 60.0 km/h

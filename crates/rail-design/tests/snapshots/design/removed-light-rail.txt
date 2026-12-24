@@ -1,0 +1,71 @@
+hash 43e92513d500196b
+  mode eca92a7812cc2c18
+  params 8f8760e8400f2611
+  track_modes 1c7e65755991e20d
+  proj a617656c4e6c914b
+  stations a6224196e88aac96
+  tracks c5b59be8a6c5c5f6
+  abandoned 09612b07b5ecb5a5
+  switches 45964fe91bb28421
+  crossings 141fbaab73ac1419
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 09612b07b5ecb5a5
+  speed_caps 08f44b07b5901a25
+  speeds 95087b1196c61590
+  issues a787153e67ef02da
+  heights f859db779760b820
+  signals 09612b07b5ecb5a5
+  topology 5b5c98ef514dbfa5
+  network d76a39f1cc257065
+  switch_choice 5b1c566fcfd9bcea
+
+issues 36
+  Warning rail.track.open_start ref 7 at 192.9,15.3 | Open track start. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.track.open_end ref 7 at -75.9,363.6 | Open track end. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.signal.removed_starter ref 8 at -437.0,-4.8 | No starter signal at the end of a platform track: the generated one was removed. Trains cannot be held at the platform, so the line ahead is not protected. Reset the signals, or place a main signal at the platform end.
+  Warning rail.signal.removed_starter ref 9 at -437.0,4.8 | No starter signal at the end of a platform track: the generated one was removed. Trains cannot be held at the platform, so the line ahead is not protected. Reset the signals, or place a main signal at the platform end.
+  Warning rail.signal.removed_starter ref 10 at 437.0,245.2 | No starter signal at the end of a platform track: the generated one was removed. Trains cannot be held at the platform, so the line ahead is not protected. Reset the signals, or place a main signal at the platform end.
+  Warning rail.signal.removed_starter ref 11 at 437.0,254.8 | No starter signal at the end of a platform track: the generated one was removed. Trains cannot be held at the platform, so the line ahead is not protected. Reset the signals, or place a main signal at the platform end.
+  Warning rail.signal.removed_distant ref 12 at -403.6,2.0 | A distant signal was removed: trains get no warning that the main signal ahead may show stop, so they must approach it slowly enough to stop on sight. Reset the signals, or place a distant signal at braking distance before it.
+  Warning rail.signal.removed_speed ref 13 at -227.0,1.6 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_speed ref 14 at -155.9,26.0 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_area ref 15 at -139.6,38.6 | No signal in front of switch 4: the generated signal there was removed. Trains are not stopped before switch 4, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of switch 4.
+  Warning rail.signal.removed_speed ref 16 at -94.2,73.6 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_area ref 17 at -77.0,86.9 | No signal in front of switch 5: the generated signal there was removed. Trains are not stopped before switch 5, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of switch 5.
+  Warning rail.signal.removed_area ref 18 at 53.9,187.9 | No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0.
+  Warning rail.signal.removed_area ref 19 at 61.2,193.5 | No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0.
+  Warning rail.signal.removed_speed ref 20 at 105.4,227.6 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_speed ref 21 at 178.8,251.6 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_distant ref 22 at 318.9,251.6 | A distant signal was removed: trains get no warning that the main signal ahead may show stop, so they must approach it slowly enough to stop on sight. Reset the signals, or place a distant signal at braking distance before it.
+  Warning rail.signal.removed_speed ref 23 at 430.8,254.7 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_distant ref 24 at -418.7,-3.7 | A distant signal was removed: trains get no warning that the main signal ahead may show stop, so they must approach it slowly enough to stop on sight. Reset the signals, or place a distant signal at braking distance before it.
+  Warning rail.signal.removed_speed ref 25 at -227.0,-1.6 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_speed ref 26 at -154.0,23.5 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_area ref 27 at -151.1,25.7 | No signal in front of switch 4: the generated signal there was removed. Trains are not stopped before switch 4, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of switch 4.
+  Warning rail.signal.removed_area ref 28 at -119.0,50.4 | No signal in front of switch 4: the generated signal there was removed. Trains are not stopped before switch 4, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of switch 4.
+  Warning rail.signal.removed_speed ref 29 at -92.9,70.6 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_area ref 30 at 55.9,185.4 | No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0.
+  Warning rail.signal.removed_area ref 31 at 63.2,191.0 | No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0.
+  Warning rail.signal.removed_speed ref 32 at 107.3,225.1 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_speed ref 33 at 178.8,248.4 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_distant ref 34 at 319.8,248.4 | A distant signal was removed: trains get no warning that the main signal ahead may show stop, so they must approach it slowly enough to stop on sight. Reset the signals, or place a distant signal at braking distance before it.
+  Warning rail.signal.removed_speed ref 35 at 431.7,245.3 | A speed signal was removed: the drop to 25 km/h is not signed, so a driver may run into it too fast. Reset the signals, or place a speed signal there.
+  Warning rail.signal.removed_area ref 36 at -78.9,89.2 | No signal in front of switch 5: the generated signal there was removed. Trains are not stopped before switch 5, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of switch 5.
+  Warning rail.signal.removed_area ref 37 at 60.1,184.8 | No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0.
+  Warning rail.signal.removed_area ref 38 at 54.5,192.1 | No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0.
+  Warning rail.signal.removed_area ref 39 at 62.6,186.8 | No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0.
+  Warning rail.signal.removed_area ref 40 at 57.0,194.1 | No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0.
+  Info rail.crossing.diamond ref 7 at 58.5,189.5 | Diamond crossing at 90° on street level: the two tracks share one piece of trackwork.
+switches 2
+  4 Crossover Crossover with Tram grooved-rail turnout R 100 m (about 1:7) at 3.20 m track centres on track 3 at 301.6-339.2 fits true
+  5 Turnout Tram grooved-rail turnout R 100 m (about 1:7) on track 3 at 359.2-378.1 fits true
+crossings 1
+  x3-7-0 Diamond [LightRail, LightRail]
+tracks 3
+  3 x2 954.2 m top 73.2 km/h
+  7 x2 440.0 m top 79.2 km/h
+  6 x1 129.6 m top 25.0 km/h

@@ -1,0 +1,34 @@
+hash 2d669619d60194f2
+  mode c426ee0aff4f6c40
+  params e3a141469628a566
+  track_modes 1315bdefcc7e3578
+  proj a617656c4e6c914b
+  stations ec17ebf107bdece7
+  tracks 996442716007a4e4
+  abandoned 09612b07b5ecb5a5
+  switches 1d1bab16ca7a1ab0
+  crossings 09612b07b5ecb5a5
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 09612b07b5ecb5a5
+  speed_caps 08f44b07b5901a25
+  speeds 0efcf592bcc33f8c
+  issues 0149cf3c7f00c687
+  heights f859db779760b820
+  signals fd743fcdff8766a8
+  topology 5b5c98ef514dbfa5
+  network 6d8e7a10a0bf4498
+  switch_choice 5b1c566fcfd9bcea
+
+issues 1
+  Ok rail.design.all_ok ref - at - | No sharp corners or impossible connections: every curve meets the minimum radius, every switch is a catalogue element on straight track, every level change has a ramp within the maximum gradient.
+switches 2
+  4 Crossover Crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres on track 3 at 1374.7-1444.0 fits true
+  5 Turnout DB EW 54/60-300-1:9, curved crossing on track 3 at 1477.2-1510.3 fits true
+crossings 0
+tracks 2
+  3 x2 3460.9 m top 160.0 km/h
+  6 x1 228.7 m top 25.0 km/h

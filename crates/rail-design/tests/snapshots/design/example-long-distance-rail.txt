@@ -1,0 +1,38 @@
+hash c5cc5ac71cf3b18f
+  mode e881c91a556fd1fd
+  params 22322f8f7027834c
+  track_modes 14437f12f437bbfc
+  proj a617656c4e6c914b
+  stations 0733377bee95110b
+  tracks 6386bbdb40376c9d
+  abandoned 09612b07b5ecb5a5
+  switches 54c4382fdd37d032
+  crossings db6ab438d03f9ba0
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 09612b07b5ecb5a5
+  speed_caps 08f44b07b5901a25
+  speeds 627eb41af57549e7
+  issues cd7b9c845be803ab
+  heights f859db779760b820
+  signals d3d9f9be0223c951
+  topology 5b5c98ef514dbfa5
+  network 83b3e2be0e630484
+  switch_choice 5b1c566fcfd9bcea
+
+issues 2
+  Warning rail.track.open_start ref 7 at 687.0,-275.8 | Open track start. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.track.open_end ref 7 at -818.9,1892.6 | Open track end. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+switches 2
+  4 Crossover Crossover with DB EW 54/60-500-1:12, curved crossing at 4.00 m track centres on track 3 at 2318.9-2408.5 fits true
+  5 Turnout DB EW 54/60-500-1:12, curved crossing on track 3 at 2450.1-2491.7 fits true
+crossings 2
+  x3-7-0 GradeSeparated [LongDistanceRail, LongDistanceRail]
+  x7-6-0 GradeSeparated [LongDistanceRail, LongDistanceRail]
+tracks 3
+  3 x2 5832.6 m top 200.0 km/h
+  7 x2 2640.0 m top 141.2 km/h
+  6 x1 505.4 m top 25.0 km/h
