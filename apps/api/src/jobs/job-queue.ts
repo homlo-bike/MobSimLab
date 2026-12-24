@@ -21,7 +21,20 @@ export interface JobQueueSpec {
   expireInSeconds: number;
   /** How often a job whose process stopped is taken again. */
   retryLimit: number;
+  /**
+   * pg-boss's queue policy, fixed when the queue is made. "singleton": one job running per `singletonKey` (a
+   * project's Overpass imports, one after another), others waiting. Default "standard".
+   */
+  policy?: "standard" | "singleton";
+  /**
+   * How often a running job's claim is renewed, s (default 60). A job cancelled from another process
+   * (`cancelWhere`) has its `signal` aborted at the next renewal.
+   */
+  renewSeconds?: number;
 }
+
+/** Which jobs of a queue: by their `singletonKey`, or by fields of their data. */
+export type JobSelector = { key: string } | { data: object };
 
 /**
  * Sends jobs to their queues and, in the jobs process, takes them. pg-boss starts on first use, so a process that
@@ -76,11 +89,25 @@ export class JobQueue implements OnApplicationShutdown {
       );
   }
 
-  /** Purpose: whether a job with this key waits on the queue, waits for another try, or runs. */
-  async pending(q: JobQueueSpec, key: string): Promise<boolean> {
+  /** Purpose: whether a job with this key (or data) waits on the queue, waits for another try, or runs. */
+  async pending(q: JobQueueSpec, which: string | JobSelector): Promise<boolean> {
+    return (await this.live(q, which)).length > 0;
+  }
+
+  /**
+   * Purpose: cancel the jobs that wait or run (a map data import the person cancelled). A running job's handler
+   * sees its `signal` aborted at the next renewal of its claim (`renewSeconds`).
+   */
+  async cancelWhere(q: JobQueueSpec, which: JobSelector): Promise<void> {
+    const ids = (await this.live(q, which)).map((j) => j.id);
+    if (ids.length) await (await this.queue(q)).cancel(q.name, ids);
+  }
+
+  private async live(q: JobQueueSpec, which: string | JobSelector) {
     const boss = await this.queue(q);
-    const jobs = await boss.findJobs(q.name, { key });
-    return jobs.some((j) => j.state === "created" || j.state === "retry" || j.state === "active");
+    const sel = typeof which === "string" ? { key: which } : which;
+    const jobs = await boss.findJobs(q.name, sel);
+    return jobs.filter((j) => j.state === "created" || j.state === "retry" || j.state === "active");
   }
 
   /**
@@ -91,15 +118,23 @@ export class JobQueue implements OnApplicationShutdown {
    */
   async work<T extends object>(
     q: JobQueueSpec,
-    handle: (data: T, job: { id: string; again: number }) => Promise<void>,
+    handle: (data: T, job: { id: string; again: number; signal: AbortSignal }) => Promise<void>,
   ): Promise<void> {
     const boss = await this.queue(q);
-    await boss.work<T>(q.name, { localConcurrency: q.atOnce, batchSize: 1 }, async (jobs: Job<T>[]) => {
-      for (const job of jobs)
-        await inBackground(`${q.name} ${job.id}`, () =>
-          handle(job.data, { id: job.id, again: job.retryCount }),
-        );
-    });
+    await boss.work<T>(
+      q.name,
+      {
+        localConcurrency: q.atOnce,
+        batchSize: 1,
+        ...(q.renewSeconds ? { heartbeatRefreshSeconds: q.renewSeconds } : {}),
+      },
+      async (jobs: Job<T>[]) => {
+        for (const job of jobs)
+          await inBackground(`${q.name} ${job.id}`, () =>
+            handle(job.data, { id: job.id, again: job.retryCount, signal: job.signal }),
+          );
+      },
+    );
   }
 
   async onApplicationShutdown(): Promise<void> {
@@ -123,6 +158,7 @@ export class JobQueue implements OnApplicationShutdown {
       else
         await boss.createQueue(q.name, {
           ...settings,
+          ...(q.policy ? { policy: q.policy } : {}),
           // The jobs process beats every 60 s; a job of a process that stopped is taken again after 2 minutes.
           heartbeatSeconds: 120,
         });

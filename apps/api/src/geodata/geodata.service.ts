@@ -16,6 +16,7 @@ import {
   Logger,
   NotFoundException,
   type OnApplicationBootstrap,
+  type OnModuleDestroy,
   Optional,
   PayloadTooLargeException,
 } from "@nestjs/common";
@@ -61,6 +62,8 @@ import { type Box, OsmTools } from "./osm-tools";
 import { fetchArea } from "./overpass-import";
 import { type GeodataSettings, geodataDirs, geodataSettings } from "./settings";
 import { inBackground } from "../logging/activity";
+import { JobQueue, type JobQueueSpec } from "../jobs/job-queue";
+import { LiveHub } from "../collab/live.hub";
 
 /** Kinds of import (db/migrations/0017). */
 export type ImportKind = "osm" | "dem" | "dem_upload";
@@ -180,14 +183,69 @@ function toRun(r: Row): ImportRun {
   };
 }
 
+/** What a map data import does beyond what its row holds: the regions, an uploaded file and what it says. */
+export type MapDataTask =
+  | {
+      kind: "osm";
+      planned: boolean;
+      regions?: GeofabrikRegion[];
+      /** An uploaded or restored extract on the data volume, removed once the import has run. */
+      upload?: string;
+      /** The Source of the import a project file's extract came from; the run keeps it. */
+      restored?: Record<string, unknown>;
+    }
+  | { kind: "dem" }
+  | { kind: "dem_upload"; file: string; options: DemUploadOptions };
+
+/** What the planner says of their own elevation grid. */
+export type DemUploadOptions = {
+  upload: { name: string; bytes: number };
+  crs: string | null;
+  sourceName: string | null;
+  licence: string | null;
+  accuracyM: number | null;
+};
+
+/** A map data import on a queue (ADR-0054): its row, its project and what it does. */
+export interface MapDataJob {
+  importId: string;
+  projectId: string;
+  task: MapDataTask;
+}
+
+/**
+ * The map data imports' queues (ADR-0054), as the lanes run them in the API (`import-lanes.ts`): imports that read
+ * shared downloads or an uploaded file one at a time; Overpass imports one at a time per project, several projects
+ * at once. A job whose jobs process stopped is not taken again: the import is marked failed (`failLost`), as an API
+ * restart did. A cancelled import stops within `renewSeconds`.
+ */
+export const MAP_DATA_QUEUE: JobQueueSpec = {
+  name: "map-data-import",
+  atOnce: 1,
+  expireInSeconds: 12 * 3600,
+  retryLimit: 0,
+  renewSeconds: 5,
+};
+export const OVERPASS_QUEUE: JobQueueSpec = {
+  name: "map-data-overpass",
+  atOnce: 4,
+  expireInSeconds: 12 * 3600,
+  retryLimit: 0,
+  renewSeconds: 5,
+  policy: "singleton",
+};
+
+/** How often the jobs process looks for imports whose job ended without ending the import. */
+const LOST_IMPORT_SWEEP_MS = 5 * 60_000;
+
 /**
  * Imports OpenStreetMap data and elevation into PostGIS per project area (06-gis §2 and §4, ADR-0046).
- * Imports run in the API process, one at a time, in the order they were asked for; their state is in
- * `geo.import`, so the panel shows progress and the result after a reload. An import that was running when the
- * server stopped is marked failed at the next start. Owners and Editors start imports; every member reads them.
+ * Imports run in the jobs process from the map data queues (`MOBSIMLAB_JOBS=queue`, ADR-0054), or in the
+ * process that starts them, in their lanes (`import-lanes.ts`); their state is in `geo.import`, so the panel shows
+ * progress and the result after a reload. An import whose process stopped while it ran is marked failed. Owners and Editors start imports; every member reads them.
  */
 @Injectable()
-export class GeodataService implements OnApplicationBootstrap {
+export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly log = new Logger("Geodata");
   readonly settings: GeodataSettings;
   private readonly dirs: ReturnType<typeof geodataDirs>;
@@ -200,6 +258,13 @@ export class GeodataService implements OnApplicationBootstrap {
   private readonly aborts = new Map<string, AbortController>();
   /** Called when an import finishes, so readers drop what they cached for the project. */
   private readonly listeners: Array<(projectId: string) => void> = [];
+  /** Imports being put on their queue (tests wait for them, `idle`). */
+  private readonly sending = new Set<Promise<void>>();
+  /** The jobs process's look for lost imports (`workQueue`). */
+  private sweep: NodeJS.Timeout | null = null;
+  /** In the API: projects whose import changes are being looked at, and their finished imports seen last. */
+  private readonly moving = new Map<string, NodeJS.Timeout>();
+  private readonly finished = new Map<string, string>();
 
   constructor(
     @Inject(APP_CONFIG) private readonly config: AppConfig,
@@ -208,7 +273,11 @@ export class GeodataService implements OnApplicationBootstrap {
     private readonly dem: CopernicusDemClient,
     /** Heights for cells the GLO-30 bucket cannot give; none when MOBSIMLAB_TERRAIN_TILES=off. */
     @Optional() private readonly terrainTiles?: TerrainTilesClient,
+    @Optional() private readonly jobs?: JobQueue,
+    @Optional() live?: LiveHub,
   ) {
+    // Imports on the queue end in the jobs process: the API learns of it from the database's announcements.
+    if (jobs?.queued) live?.watch((projectId, kind) => kind === "imports" && this.importsMoved(projectId));
     this.settings = geodataSettings();
     this.dirs = geodataDirs(this.settings);
     this.tools = new OsmTools(this.settings.toolTimeoutMin * 60_000);
@@ -233,6 +302,8 @@ export class GeodataService implements OnApplicationBootstrap {
 
   /** Purpose: mark imports left queued or running by a stopped server as failed. */
   async onApplicationBootstrap(): Promise<void> {
+    // Imports on the queue outlive an API restart; the jobs process settles the ones it lost (`workQueue`).
+    if (this.jobs?.queued) return;
     try {
       await sql`UPDATE geo.import SET status = 'failed', finished_at = now(),
                 error = 'The server restarted during the import. Start it again.'
@@ -366,9 +437,11 @@ export class GeodataService implements OnApplicationBootstrap {
         : {}),
     });
     await this.supersedeOsm(projectId, run.id);
-    this.enqueue(run.id, projectId, o.method === "overpass" ? "own" : "shared", () =>
-      this.osmJob(run, projectId, { planned: o.planned, regions }),
-    );
+    this.enqueue(run.id, projectId, o.method === "overpass" ? "own" : "shared", {
+      kind: "osm",
+      planned: o.planned,
+      regions,
+    });
     return run;
   }
 
@@ -398,13 +471,7 @@ export class GeodataService implements OnApplicationBootstrap {
       upload: { name: o.fileName.slice(0, 200), bytes: size },
     });
     await this.supersedeOsm(projectId, run.id);
-    this.enqueue(run.id, projectId, "shared", async () => {
-      try {
-        await this.osmJob(run, projectId, { planned: o.planned, upload: file });
-      } finally {
-        await rm(file, { force: true });
-      }
-    });
+    this.enqueue(run.id, projectId, "shared", { kind: "osm", planned: o.planned, upload: file });
     return run;
   }
 
@@ -432,12 +499,11 @@ export class GeodataService implements OnApplicationBootstrap {
       fromFile: true,
     });
     await this.supersedeOsm(projectId, run.id);
-    this.enqueue(run.id, projectId, "shared", async () => {
-      try {
-        await this.osmJob(run, projectId, { planned: o.planned, upload: file, restored: o.source });
-      } finally {
-        await rm(file, { force: true });
-      }
+    this.enqueue(run.id, projectId, "shared", {
+      kind: "osm",
+      planned: o.planned,
+      upload: file,
+      restored: o.source,
     });
     return run;
   }
@@ -453,7 +519,7 @@ export class GeodataService implements OnApplicationBootstrap {
         `The project area is ${Math.round(km2)} km², more than the ${dataLimits().demMaxAreaKm2} km² an elevation import accepts`,
       );
     const run = await this.insert(actor, projectId, "dem", "copernicus", area, {});
-    this.enqueue(run.id, projectId, "shared", () => this.demJob(run, projectId));
+    this.enqueue(run.id, projectId, "shared", { kind: "dem" });
     return run;
   }
 
@@ -485,7 +551,7 @@ export class GeodataService implements OnApplicationBootstrap {
     await mkdir(this.dirs.uploads, { recursive: true });
     const file = join(this.dirs.uploads, `${randomUUID()}.tif`);
     const size = await this.saveUpload(body, file, dataLimits().demUploadMaxMb);
-    const options = {
+    const options: DemUploadOptions = {
       upload: { name: o.fileName.slice(0, 200), bytes: size },
       crs: o.crs?.trim() || null,
       sourceName: o.sourceName?.trim() || null,
@@ -493,13 +559,7 @@ export class GeodataService implements OnApplicationBootstrap {
       accuracyM: o.accuracyM ?? null,
     };
     const run = await this.insert(actor, projectId, "dem_upload", "geotiff", area, options);
-    this.enqueue(run.id, projectId, "shared", async () => {
-      try {
-        await this.demUploadJob(run, projectId, file, options);
-      } finally {
-        await rm(file, { force: true });
-      }
-    });
+    this.enqueue(run.id, projectId, "shared", { kind: "dem_upload", file, options });
     return run;
   }
 
@@ -513,10 +573,7 @@ export class GeodataService implements OnApplicationBootstrap {
       WHERE id = ${importId} AND project_id = ${projectId} RETURNING *`.execute(this.db);
     const row = rows[0];
     if (!row) throw new NotFoundException("import not found");
-    if (row.status === "running") {
-      this.cancelled.add(importId);
-      this.aborts.get(importId)?.abort();
-    }
+    if (row.status === "running") this.stop(importId);
     return toRun(row);
   }
 
@@ -626,11 +683,148 @@ export class GeodataService implements OnApplicationBootstrap {
 
   // ---- jobs ------------------------------------------------------------------------------------------------
 
-  private enqueue(id: string, projectId: string, lane: ImportLane, job: () => Promise<void>): void {
+  /**
+   * Purpose: run an import in its lane: on the queues for the jobs process (`MOBSIMLAB_JOBS=queue`, ADR-0054), or
+   * here, in this process's lanes. A queue that cannot be reached fails the import.
+   */
+  private enqueue(id: string, projectId: string, lane: ImportLane, task: MapDataTask): void {
+    const jobs = this.jobs;
+    if (jobs?.queued) {
+      const job: MapDataJob = { importId: id, projectId, task };
+      const sent = jobs
+        .send(lane === "own" ? OVERPASS_QUEUE : MAP_DATA_QUEUE, job, {
+          singletonKey: lane === "own" ? projectId : id,
+        })
+        .then(
+          () => undefined,
+          async (e: unknown) => {
+            this.log.warn(`map data import ${id} could not be queued: ${String(e)}`);
+            await this.fail(id, new Error("The import could not be started; start it again")).catch(
+              () => undefined,
+            );
+          },
+        );
+      this.sending.add(sent);
+      void sent.finally(() => this.sending.delete(sent));
+      return;
+    }
     this.lanes.add(projectId, lane, () =>
       // Outside the request that queued it, noted as under way (activity.ts).
-      inBackground(`map data import ${id}`, () => this.runQueued(id, job)),
+      inBackground(`map data import ${id}`, () =>
+        this.runQueued(id, () => this.perform(id, projectId, task)),
+      ),
     );
+  }
+
+  /** Purpose: do an import's work; an uploaded file is removed once it has run, whatever happened. */
+  private async perform(id: string, projectId: string, task: MapDataTask): Promise<void> {
+    const run = await this.get(id);
+    try {
+      if (!run) return;
+      if (task.kind === "osm") await this.osmJob(run, projectId, task);
+      else if (task.kind === "dem") await this.demJob(run, projectId);
+      else await this.demUploadJob(run, projectId, task.file, task.options);
+    } finally {
+      const file = task.kind === "osm" ? task.upload : task.kind === "dem_upload" ? task.file : undefined;
+      if (file) await rm(file, { force: true });
+    }
+  }
+
+  /**
+   * Purpose: stop a running import (Cancel, or a newer import of the project). Its own process stops it at once;
+   * on the queue, the jobs process sees its job cancelled within `renewSeconds`.
+   */
+  private stop(id: string): void {
+    this.cancelled.add(id);
+    this.aborts.get(id)?.abort();
+    if (this.jobs?.queued)
+      for (const q of [MAP_DATA_QUEUE, OVERPASS_QUEUE])
+        void this.jobs
+          .cancelWhere(q, { data: { importId: id } })
+          .catch((e: unknown) => this.log.warn(`could not cancel the job of import ${id}: ${String(e)}`));
+  }
+
+  /**
+   * Purpose: in the jobs process (`src/jobs.ts`), take the map data imports from their queues and run them.
+   * Imports left queued or running with no job are marked failed (`failLost`) first and every few minutes after.
+   */
+  async workQueue(): Promise<void> {
+    const jobs = this.jobs;
+    if (!jobs?.queued) throw new Error("map data imports are not on the queue (MOBSIMLAB_JOBS=queue)");
+    await this.failLost(jobs);
+    this.sweep = setInterval(
+      () =>
+        void this.failLost(jobs).catch((e: unknown) =>
+          this.log.warn(`could not look for lost map data imports: ${String(e)}`),
+        ),
+      LOST_IMPORT_SWEEP_MS,
+    );
+    this.sweep.unref();
+    const handle = async (d: MapDataJob, job: { signal: AbortSignal }) => {
+      // Cancelled from the API (the job's claim is gone): stop as a Cancel in this process would. Aborted for
+      // another reason (the jobs process stops), the import fails instead.
+      const stop = () => {
+        const why: unknown = job.signal.reason;
+        if (why instanceof Error && /no longer active/.test(why.message)) this.cancelled.add(d.importId);
+        this.aborts.get(d.importId)?.abort();
+      };
+      job.signal.addEventListener("abort", stop, { once: true });
+      try {
+        await this.runQueued(d.importId, () => this.perform(d.importId, d.projectId, d.task));
+      } finally {
+        job.signal.removeEventListener("abort", stop);
+      }
+    };
+    await jobs.work<MapDataJob>(MAP_DATA_QUEUE, handle);
+    await jobs.work<MapDataJob>(OVERPASS_QUEUE, handle);
+  }
+
+  /**
+   * Purpose: mark failed the imports left queued or running with no job waiting or running for them: started by an
+   * API that ran them itself and stopped, or whose jobs process stopped during the import. Imports made in the last
+   * minute are left alone: the API may not have queued their job yet.
+   */
+  private async failLost(jobs: JobQueue): Promise<void> {
+    const { rows } = await sql<{ id: string }>`
+      SELECT id FROM geo.import WHERE status IN ('queued', 'running')
+        AND COALESCE(started_at, created_at) < now() - interval '1 minute'`.execute(this.db);
+    for (const { id } of rows) {
+      const which = { data: { importId: id } };
+      if ((await jobs.pending(MAP_DATA_QUEUE, which)) || (await jobs.pending(OVERPASS_QUEUE, which)))
+        continue;
+      await sql`UPDATE geo.import SET status = 'failed', finished_at = now(),
+                error = 'The import stopped before it ended. Start it again.'
+                WHERE id = ${id} AND status IN ('queued', 'running')`.execute(this.db);
+    }
+  }
+
+  onModuleDestroy(): void {
+    if (this.sweep) clearInterval(this.sweep);
+  }
+
+  /**
+   * Purpose: in the API, when the database announces a change to a project's imports, drop what readers kept of its
+   * data if an import finished or went away (an import the jobs process ran). Changes of progress pass by.
+   */
+  private importsMoved(projectId: string): void {
+    if (this.moving.has(projectId)) return;
+    const t = setTimeout(() => {
+      this.moving.delete(projectId);
+      sql<{ ids: string | null }>`
+        SELECT string_agg(id::text, ',' ORDER BY id) AS ids FROM geo.import
+        WHERE project_id = ${projectId} AND status = 'done'`
+        .execute(this.db)
+        .then(({ rows }) => {
+          const ids = rows[0]?.ids ?? "";
+          if (this.finished.get(projectId) === ids) return;
+          if (this.finished.size > 1000) this.finished.clear();
+          this.finished.set(projectId, ids);
+          this.changed(projectId);
+        })
+        .catch((e: unknown) => this.log.warn(`could not read the imports of ${projectId}: ${String(e)}`));
+    }, 1_000);
+    t.unref();
+    this.moving.set(projectId, t);
   }
 
   /** Purpose: run a queued import, unless it was cancelled meanwhile; a failure marks it failed. */
@@ -650,9 +844,10 @@ export class GeodataService implements OnApplicationBootstrap {
     }
   }
 
-  /** Purpose: wait until every queued import has run (tests). */
-  idle(): Promise<void> {
-    return this.lanes.idle();
+  /** Purpose: wait until every queued import has run, or been put on its queue (tests). */
+  async idle(): Promise<void> {
+    while (this.sending.size) await Promise.allSettled([...this.sending]);
+    await this.lanes.idle();
   }
 
   /**
@@ -666,11 +861,7 @@ export class GeodataService implements OnApplicationBootstrap {
         finished_at = CASE WHEN status = 'queued' THEN now() ELSE finished_at END
       WHERE project_id = ${projectId} AND kind = 'osm' AND id <> ${by} AND status IN ('queued', 'running')
       RETURNING id, status`.execute(this.db);
-    for (const r of rows)
-      if (r.status === "running") {
-        this.cancelled.add(r.id);
-        this.aborts.get(r.id)?.abort();
-      }
+    for (const r of rows) if (r.status === "running") this.stop(r.id);
   }
 
   private check(id: string): void {
@@ -1065,13 +1256,7 @@ export class GeodataService implements OnApplicationBootstrap {
     run: ImportRun,
     projectId: string,
     file: string,
-    o: {
-      upload: { name: string; bytes: number };
-      crs: string | null;
-      sourceName: string | null;
-      licence: string | null;
-      accuracyM: number | null;
-    },
+    o: DemUploadOptions,
   ): Promise<void> {
     await this.mark(run.id, { progress: { step: "extract" } });
     const fh = await open(file, "r");
