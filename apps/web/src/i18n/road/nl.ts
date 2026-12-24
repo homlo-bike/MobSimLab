@@ -94,6 +94,7 @@ export const roadNl = {
   "road.conflicts.show": "Op de kaart tonen",
   "road.conflicts.note":
     "Een conflict wordt geteld wanneer twee voertuigen dichter dan {ttc} s bij een botsing komen, één harder dan {drac} m/s² zou moeten remmen om die te vermijden, of ze hetzelfde punt binnen {pet} s passeren. Gesimuleerde bestuurders rijden dicht op elkaar: gebruik de aantallen om ontwerpen en scenario's te vergelijken, niet om ongevallen te voorspellen.",
+  "road.conflicts.scope": "Alleen conflicten waarbij een bus of tram betrokken was, worden geteld.",
   "road.parquet": "Parquet downloaden",
   "road.parquet.note":
     "Een zip met Parquet-tabellen voor Python, R, DuckDB en GIS: lijnen, trajecten, haltetijden, gebeurtenissen en plaatsen waar tijd verloren ging. Tabellen met plaatsen zijn GeoParquet.",

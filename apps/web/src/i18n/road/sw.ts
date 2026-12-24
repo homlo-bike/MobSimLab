@@ -94,6 +94,7 @@ export const roadSw = {
   "road.conflicts.show": "Onyesha kwenye ramani",
   "road.conflicts.note":
     "Mgongano wa karibu huhesabiwa magari mawili yanapokaribia kugongana kwa chini ya sekunde {ttc}, moja lingelazimika kufunga breki kwa zaidi ya {drac} m/s² ili kuuepuka, au yanapopita sehemu moja ndani ya sekunde {pet}. Madereva wa uigaji hufuatana kwa karibu: tumia idadi hizi kulinganisha miundo na matukio, si kutabiri ajali.",
+  "road.conflicts.scope": "Ni migongano tu iliyohusisha basi au tramu inayohesabiwa.",
   "road.parquet": "Pakua Parquet",
   "road.parquet.note":
     "Faili la zip lenye majedwali ya Parquet kwa Python, R, DuckDB na GIS: njia, mienendo ya magari, nyakati za vituo, matukio na mahali ambapo muda ulipotea. Majedwali yenye mahali ni GeoParquet.",

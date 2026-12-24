@@ -94,6 +94,7 @@ export const roadHa = {
   "road.conflicts.show": "Nuna a taswira",
   "road.conflicts.note":
     "Ana ƙidaya rikici idan motoci biyu sun kusanci karo da ƙasa da daƙiƙa {ttc}, ko ɗaya za ta buƙaci taka birki fiye da {drac} m/s² don guje masa, ko sun wuce wuri ɗaya cikin daƙiƙa {pet}. Direbobin kwaikwayo suna bin juna kusa: yi amfani da adadin don kwatanta tsare-tsare da yanayi, ba don hasashen haɗari ba.",
+  "road.conflicts.scope": "Rikice-rikicen da bas ko tram ya shiga ciki kaɗai ake ƙirgawa.",
   "road.parquet": "Zazzage Parquet",
   "road.parquet.note":
     "Fayil ɗin zip na teburan Parquet don Python, R, DuckDB da GIS: layuka, hanyoyin motoci, lokutan tasha, abubuwan da suka faru da wuraren da aka rasa lokaci. Teburan da ke da wurare GeoParquet ne.",

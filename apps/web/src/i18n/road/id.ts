@@ -94,6 +94,7 @@ export const roadId = {
   "road.conflicts.show": "Tampilkan di peta",
   "road.conflicts.note":
     "Konflik dihitung ketika dua kendaraan berjarak kurang dari {ttc} dtk dari tabrakan, salah satunya harus mengerem lebih keras dari {drac} m/s² untuk menghindarinya, atau keduanya melewati titik yang sama dalam {pet} dtk. Pengemudi simulasi mengikuti dari dekat: gunakan angka ini untuk membandingkan rancangan dan skenario, bukan untuk meramalkan kecelakaan.",
+  "road.conflicts.scope": "Hanya konflik yang melibatkan bus atau trem yang dihitung.",
   "road.parquet": "Unduh Parquet",
   "road.parquet.note":
     "Sebuah zip berisi tabel Parquet untuk Python, R, DuckDB, dan GIS: jalur, lintasan kendaraan, waktu di halte, kejadian, dan tempat waktu terbuang. Tabel yang memuat tempat berformat GeoParquet.",

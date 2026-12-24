@@ -469,6 +469,8 @@ export interface RoadConflicts {
   by_kind: ConflictKinds;
   /** Conflicts a street line vehicle was in. */
   with_lines: number;
+  /** "lines": only conflicts a bus or tram was in were looked for; absent in older runs (every vehicle). */
+  scope?: "lines";
   /** Junctions and streets with the most conflicts, most first. */
   places: (ConflictKinds & {
     kind: "junction" | "street";

@@ -94,6 +94,7 @@ export const roadPl = {
   "road.conflicts.show": "Pokaż na mapie",
   "road.conflicts.note":
     "Konflikt jest liczony, gdy dwa pojazdy zbliżą się do zderzenia na mniej niż {ttc} s, jeden musiałby hamować mocniej niż {drac} m/s², aby go uniknąć, lub mijają ten sam punkt w odstępie poniżej {pet} s. Symulowani kierowcy jeżdżą blisko siebie: liczby służą do porównywania rozwiązań i scenariuszy, nie do prognozowania wypadków.",
+  "road.conflicts.scope": "Liczone są tylko konflikty z udziałem autobusu lub tramwaju.",
   "road.parquet": "Pobierz Parquet",
   "road.parquet.note":
     "Plik zip z tabelami Parquet dla Pythona, R, DuckDB i GIS: linie, trajektorie, czasy na przystankach, zdarzenia i miejsca, w których tracono czas. Tabele z miejscami są w formacie GeoParquet.",

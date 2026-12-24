@@ -94,6 +94,7 @@ export const roadKo = {
   "road.conflicts.show": "지도에 표시",
   "road.conflicts.note":
     "두 차량이 충돌까지 {ttc}초 미만으로 가까워지거나, 한 차량이 충돌을 피하려면 {drac} m/s²보다 세게 제동해야 하거나, 같은 지점을 {pet}초 안에 통과하면 상충 1건으로 셉니다. 시뮬레이션 운전자는 차간 거리가 짧으므로 이 수치는 설계와 시나리오 비교에 쓰고 사고 예측에는 쓰지 마십시오.",
+  "road.conflicts.scope": "버스나 트램이 관련된 상충만 셉니다.",
   "road.parquet": "Parquet 다운로드",
   "road.parquet.note":
     "Python, R, DuckDB, GIS용 Parquet 테이블 zip입니다. 노선, 차량 궤적, 정류장 시각, 이벤트, 시간 손실 지점이 들어 있습니다. 위치가 있는 테이블은 GeoParquet입니다.",

@@ -219,11 +219,17 @@ def run_sumo(
     if files.get("additional"):
         args += ["-a", files["additional"]]
     if files.get("ssm") and conflicts is not None:
-        # Every vehicle watches the vehicles round it; an encounter that passes a threshold is written once
-        # (from the vehicle that is behind, or second at the conflict point), with its place on the map.
+        # The street line vehicles (and the trams, by their type: ``trams.Trams.ssm``) watch the vehicles
+        # round them; an encounter that passes a threshold is written with its place on the map, whichever of
+        # the two is ahead (two buses both write it: ``read_conflicts`` counts it once). Not every
+        # car: SUMO keeps each step of an encounter until it ends, and cars queued side by side for an hour
+        # took a city's morning peak past 14 GB (Damascus); conflicts with a bus or tram are the ones the
+        # results report by line.
+        ids = [v.id for p in plans for v in p.vehicles]
         args += [
             "--device.ssm.probability",
-            "1",
+            "0",
+            *(["--device.ssm.explicit", ",".join(ids)] if ids else []),
             "--device.ssm.measures",
             "TTC DRAC PET",
             "--device.ssm.thresholds",
@@ -234,8 +240,6 @@ def run_sumo(
             "true",
             "--device.ssm.write-na",
             "false",
-            "--device.ssm.exclude-conflict-types",
-            "foe",
         ]
     watches = {v.id: Watch(v) for p in plans for v in p.vehicles}
     energy_ids = {v.id for p in plans if p.energy in ("battery", "trolleybus") for v in p.vehicles}
@@ -770,6 +774,8 @@ def read_conflicts(
         "total": total,
         "by_kind": by_kind,
         "with_lines": with_lines,
+        # Only conflicts a bus or tram was in (see ``run_sumo``); results before this counted every vehicle.
+        "scope": "lines",
         **({"by_tram_line": by_tram_line} if tram_of else {}),
         "places": [{**p, "lines": sorted(p["lines"])} for _, p in top],
     }

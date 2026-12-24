@@ -94,6 +94,7 @@ export const roadTr = {
   "road.conflicts.show": "Haritada göster",
   "road.conflicts.note":
     "İki araç çarpışmaya {ttc} sn'den fazla yaklaştığında, biri çarpışmayı önlemek için {drac} m/s²'den sert fren yapmak zorunda kaldığında veya aynı noktadan {pet} sn içinde geçtiklerinde bir çatışma sayılır. Simüle edilen sürücüler yakın takip eder: sayıları kazaları tahmin etmek için değil, tasarımları ve senaryoları karşılaştırmak için kullanın.",
+  "road.conflicts.scope": "Yalnızca bir otobüsün veya tramvayın karıştığı çatışmalar sayılır.",
   "road.parquet": "Parquet indir",
   "road.parquet.note":
     "Python, R, DuckDB ve CBS için Parquet tablolarından oluşan bir zip: hatlar, yörüngeler, durak saatleri, olaylar ve zaman kaybedilen yerler. Yer içeren tablolar GeoParquet'tir.",
