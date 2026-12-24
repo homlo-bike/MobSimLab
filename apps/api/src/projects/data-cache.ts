@@ -103,6 +103,11 @@ export class ProjectDataCache {
     return this.shared.heightPoints(at, limit);
   }
 
+  /** Purpose: the project's keys of `kind` that match the regular expression `pattern` (`SharedDataStore.keysMatching`). */
+  async keysMatching(projectId: string, kind: ProjectSharedKind, pattern: string): Promise<string[]> {
+    return this.shared.keysMatching(projectId, kind, pattern);
+  }
+
   /** Purpose: stop keeping the project's answers for `keys` (kept another way now). */
   async forget(projectId: string, kind: ProjectSharedKind, keys: readonly string[]): Promise<void> {
     return this.shared.forget(projectId, kind, keys);

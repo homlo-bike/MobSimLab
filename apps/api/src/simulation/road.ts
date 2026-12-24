@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { calendarParams } from "./calendar";
 import { TILE_ZOOM } from "../street-network/street-network.service";
+import { fillGaps, ROAD_PROFILE_STEP_M, ROAD_SMOOTHING_WINDOW_M, smoothGround } from "../terrain/smooth";
 
 /**
  * The road simulation (Phase 5, 07-simulation §3): what the simulator panel sends to start a road run, and the
@@ -491,13 +492,18 @@ export function roadTiles(s: RoadScenario): [number, number][] {
 
 /**
  * Purpose: an OSM XML street tile with a ground height (`ele`, m) on every node the terrain has one for, so the
- * road run's streets have their slopes (the worker passes `--osm.elevation` to netconvert).
+ * road run's streets have their slopes (the worker passes `--osm.elevation` to netconvert). The ground is sampled
+ * along each way every `ROAD_PROFILE_STEP_M` and smoothed over `ROAD_SMOOTHING_WINDOW_M` as the rail profile is
+ * (`smoothGround`): GLO-30 measures the top of buildings and trees, so a street beside a tall building took a
+ * false climb. A node on several ways takes the mean of their smoothed ground; a node on no way of two nodes or
+ * more keeps its own height.
  * Inputs: the tile; a function giving the heights of points in order (null where there is no data).
  * Output: the tile with the heights added; the tile as it was when it has no nodes.
  */
 export async function withHeights(
   xml: string,
   heightsOf: (points: [number, number][]) => Promise<Array<number | null>>,
+  windowM = ROAD_SMOOTHING_WINDOW_M,
 ): Promise<string> {
   const NODE = /<node\b([^>]*?)(\/?)>/g;
   const attr = (attrs: string, name: string) => {
@@ -505,19 +511,102 @@ export async function withHeights(
     return m ? Number(m[1]) : NaN;
   };
   const points: [number, number][] = [];
-  for (const m of xml.matchAll(NODE)) points.push([attr(m[1]!, "lon"), attr(m[1]!, "lat")]);
+  const ids: number[] = [];
+  for (const m of xml.matchAll(NODE)) {
+    points.push([attr(m[1]!, "lon"), attr(m[1]!, "lat")]);
+    ids.push(attr(m[1]!, "id"));
+  }
   if (!points.length) return xml;
   const ok = points.map(([lon, lat]) => Number.isFinite(lon) && Number.isFinite(lat));
+  const index = new Map<number, number>();
+  ids.forEach((id, i) => {
+    if (ok[i] && Number.isFinite(id)) index.set(id, i);
+  });
+  // Each way's runs of nodes the tile holds, with their distances along the way and the points between them.
+  const chains = streetChains(xml, index, points);
   const asked = points.filter((_, i) => ok[i]);
+  for (const c of chains) asked.push(...c.extra);
   const got = asked.length ? await heightsOf(asked) : [];
   const heights: Array<number | null> = [];
   let k = 0;
   for (let i = 0; i < points.length; i++) heights.push(ok[i] ? (got[k++] ?? null) : null);
+  // The smoothed ground at each node, summed over the ways it lies on.
+  const sum = new Float64Array(points.length);
+  const count = new Uint16Array(points.length);
+  for (const c of chains) {
+    const raw = c.at.map((a) => (a.node !== undefined ? heights[a.node]! : (got[k++] ?? null)));
+    const filled = fillGaps(
+      c.at.map((a) => a.s),
+      raw,
+    );
+    if (!filled) continue;
+    const smooth = smoothGround(
+      c.at.map((a) => a.s),
+      filled,
+      windowM,
+    );
+    c.at.forEach((a, j) => {
+      if (a.node === undefined || !Number.isFinite(smooth[j]!)) return;
+      sum[a.node] = sum[a.node]! + smooth[j]!;
+      count[a.node] = count[a.node]! + 1;
+    });
+  }
   let i = 0;
   return xml.replace(NODE, (whole, attrs: string, closed: string) => {
-    const h = heights[i++];
+    const n = i++;
+    const h = count[n] ? sum[n]! / count[n]! : heights[n];
     if (h === null || h === undefined || !Number.isFinite(h)) return whole;
     const tag = `<tag k="ele" v="${h.toFixed(1)}"/>`;
     return closed ? `<node${attrs}>${tag}</node>` : `<node${attrs}>${tag}`;
   });
+}
+
+/** A run of a way's nodes the tile holds: the positions along it, nodes (by index) and points between them. */
+interface StreetChain {
+  at: Array<{ s: number; node?: number }>;
+  /** The points between the nodes, in the order of `at`. */
+  extra: [number, number][];
+}
+
+/**
+ * Purpose: each way's runs of two nodes or more that the tile holds (a node it lacks ends a run), sampled every
+ * `ROAD_PROFILE_STEP_M` between the nodes. Inputs: the tile, node index by id, the nodes' points.
+ */
+function streetChains(xml: string, index: Map<number, number>, points: [number, number][]): StreetChain[] {
+  const out: StreetChain[] = [];
+  for (const w of xml.matchAll(/<way\b[^>]*>([\s\S]*?)<\/way>/g)) {
+    const refs = [...w[1]!.matchAll(/<nd\b[^>]*?\bref="(-?\d+)"/g)].map((m) => index.get(Number(m[1])));
+    let run: number[] = [];
+    const flush = () => {
+      if (run.length >= 2) out.push(chainOf(run, points));
+      run = [];
+    };
+    for (const r of refs) {
+      if (r === undefined) flush();
+      else run.push(r);
+    }
+    flush();
+  }
+  return out;
+}
+
+/** Purpose: the positions along a run of nodes, with points every `ROAD_PROFILE_STEP_M` between them. */
+function chainOf(nodes: number[], points: [number, number][]): StreetChain {
+  const at: StreetChain["at"] = [{ s: 0, node: nodes[0]! }];
+  const extra: [number, number][] = [];
+  let s = 0;
+  for (let j = 1; j < nodes.length; j++) {
+    const [ax, ay] = points[nodes[j - 1]!]!;
+    const [bx, by] = points[nodes[j]!]!;
+    const kx = 111_320 * Math.cos((((ay + by) / 2) * Math.PI) / 180);
+    const len = Math.hypot((bx - ax) * kx, (by - ay) * 111_320);
+    const n = Math.ceil(len / ROAD_PROFILE_STEP_M);
+    for (let q = 1; q < n; q++) {
+      at.push({ s: s + (len * q) / n });
+      extra.push([ax + ((bx - ax) * q) / n, ay + ((by - ay) * q) / n]);
+    }
+    s += len;
+    at.push({ s, node: nodes[j]! });
+  }
+  return { at, extra };
 }

@@ -293,17 +293,19 @@ export class CopernicusDemClient {
    * Inputs: the cell name (`cellName`) and the box `[west, south, east, north]` in degrees.
    * Output: the window's pixels row by row from the north-west (NaN where the DEM has no data), the centre of
    * its north-west pixel and the pixel size; null when the DEM does not cover the cell (open sea) or the box
-   * misses it. Side effects: range requests for the header and every internal tile the window touches.
+   * misses it. With `padPx`, that many pixels more on every side (within the cell), so every point of the box can
+   * be interpolated from the window exactly as `elevation` does. Side effects: range requests for the header and
+   * every internal tile the window touches.
    */
-  async window(name: string, box: [number, number, number, number]): Promise<DemWindow | null> {
+  async window(name: string, box: [number, number, number, number], padPx = 0): Promise<DemWindow | null> {
     const h = await this.header(name);
     if (!h) return null;
     const col = (lon: number) => (lon - h.originLon) / h.scaleLon;
     const row = (lat: number) => (h.originLat - lat) / h.scaleLat;
-    const x0 = Math.max(0, Math.floor(col(box[0])));
-    const x1 = Math.min(h.width - 1, Math.ceil(col(box[2])));
-    const y0 = Math.max(0, Math.floor(row(box[3])));
-    const y1 = Math.min(h.height - 1, Math.ceil(row(box[1])));
+    const x0 = Math.max(0, Math.floor(col(box[0])) - padPx);
+    const x1 = Math.min(h.width - 1, Math.ceil(col(box[2])) + padPx);
+    const y0 = Math.max(0, Math.floor(row(box[3])) - padPx);
+    const y1 = Math.min(h.height - 1, Math.ceil(row(box[1])) + padPx);
     if (x1 < x0 || y1 < y0) return null;
     const width = x1 - x0 + 1;
     const height = y1 - y0 + 1;

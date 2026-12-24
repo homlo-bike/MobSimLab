@@ -194,7 +194,7 @@ describe("shared map data", () => {
     expect(win?.values.some((v) => !Number.isNaN(v))).toBe(true);
     expect(bucketRanges).toHaveLength(afterImportA);
   });
-  it("keeps a project's live heights in tiles of its own, one copy a tile, never handed to another project", async () => {
+  it("keeps a project's live heights as grids of its own, one copy a tile, never handed to another project", async () => {
     const a = await newProject("Ridge");
     const b = await newProject("Plain");
     const p1 = [7 + 0.5 / W, 51 - 6.5 / W];
@@ -207,43 +207,41 @@ describe("shared map data", () => {
           [project],
         )
       ).rows as { key: string; copy: string; body: Buffer }[];
+    const grids = async (project: string) => (await rowsOf(project)).filter((r) => r.key.startsWith("g:"));
 
-    // A point kept one by one before tiles came, as the instance held it: read, then moved into its tile.
+    // A point kept one by one before grids came, in another 0.01° tile: still read, without going live.
+    const old = [p1[0]! + 0.02, p1[1]!];
+    const oldKey = `${old[0]!.toFixed(5)},${old[1]!.toFixed(5)}`;
     const legacy = await su.query(
       `INSERT INTO geo.shared_data (kind, key, body) VALUES ('height', $1, convert_to('123', 'UTF8')) RETURNING id`,
-      [`${p2[0]!.toFixed(5)},${p2[1]!.toFixed(5)}`],
+      [oldKey],
     );
     await su.query(
       `INSERT INTO project.data_use (project_id, kind, key, shared_id) VALUES ($1, 'height', $2, $3)`,
-      [a, `${p2[0]!.toFixed(5)},${p2[1]!.toFixed(5)}`, legacy.rows[0].id],
+      [a, oldKey, legacy.rows[0].id],
     );
 
     const first = await post("/api/terrain/points", { points: [p1], projectId: a });
     expect(first.body.liveCount).toBe(1);
-    const second = await post("/api/terrain/points", { points: [p1, p2], projectId: a });
+    // Another point of the same tile, and the old point: nothing read live.
+    const second = await post("/api/terrain/points", { points: [p1, p2, old], projectId: a });
     expect(second.body.liveCount).toBe(0);
-    expect(second.body.elevationsM).toEqual([first.body.elevationsM[0], 123]);
-    const kept = await rowsOf(a);
+    expect(second.body.elevationsM[0]).toBe(first.body.elevationsM[0]);
+    expect(second.body.elevationsM[2]).toBe(123);
+    const kept = await grids(a);
     expect(kept).toHaveLength(1);
-    expect(kept[0]!.key).toMatch(/^t:/);
     expect(kept[0]!.copy).toBe(`project/${a}/${kept[0]!.key}`);
-    expect(Object.keys(JSON.parse(kept[0]!.body.toString("utf8")))).toHaveLength(2);
-    // The copy the second request replaced is gone: one copy of the tile, not one a request.
-    const copies = await su.query(`SELECT count(*)::int AS n FROM geo.shared_data WHERE key LIKE $1`, [
-      `project/${a}/%`,
-    ]);
-    expect(copies.rows[0].n).toBe(1);
+    expect(Object.keys(JSON.parse(kept[0]!.body.toString("utf8")))).toContain("z");
 
-    // Two requests adding to the same tile at once both keep theirs, still in one copy.
+    // Two requests in the same tile at once: both read the one grid, still one copy.
     const p3 = [p1[0]! + 0.00004, p1[1]!];
     const p4 = [p1[0]! + 0.00006, p1[1]!];
-    await Promise.all([
+    const both = await Promise.all([
       post("/api/terrain/points", { points: [p3], projectId: a }),
       post("/api/terrain/points", { points: [p4], projectId: a }),
     ]);
-    const both = await rowsOf(a);
-    expect(both).toHaveLength(1);
-    expect(Object.keys(JSON.parse(both[0]!.body.toString("utf8")))).toHaveLength(4);
+    expect(both.map((r) => r.body.liveCount)).toEqual([0, 0]);
+    expect(await grids(a)).toHaveLength(1);
     const copiesAfter = await su.query(`SELECT count(*)::int AS n FROM geo.shared_data WHERE key LIKE $1`, [
       `project/${a}/%`,
     ]);
@@ -299,6 +297,12 @@ describe("shared map data", () => {
     expect(body.get("-7.30000,50.30000")).toBe("");
     // Past the last point: none left in this project.
     expect((await store.heightPoints({ project: p, key: next!.points[0]![0] }, 2))?.points).toEqual([]);
+    // The project's height tiles alone, for dropping those an elevation import covers.
+    await keep("g:-720,5020", "{}");
+    expect(await store.keysMatching(p, "height", "^[gt]:-?[0-9]+,-?[0-9]+$")).toEqual([
+      "g:-720,5020",
+      "t:710,5010",
+    ]);
   });
 
   it("cleans up only the copies listed as maybe unused, and lists those held before", async () => {
