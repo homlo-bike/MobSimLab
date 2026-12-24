@@ -6,6 +6,7 @@ import {
   Delete,
   ForbiddenException,
   Get,
+  Header,
   HttpCode,
   Logger,
   NotFoundException,
@@ -376,11 +377,12 @@ export class ProjectsController {
     query: drawingsQuery,
   })
   @Requires("projects.read")
-  async drawings(@Param("id") id: string, @Query() query: unknown, @Req() req: MslRequest) {
+  @Header("Content-Type", "application/json; charset=utf-8")
+  async drawings(@Param("id") id: string, @Query() query: unknown, @Req() req: MslRequest): Promise<string> {
     const { kind } = parse(drawingsQuery, query);
     if (kind !== undefined && !isDrawingKind(kind))
       throw new BadRequestException(`unknown drawing kind "${kind.slice(0, 40)}"`);
-    return { drawings: await this.projects.drawings(this.actor(req), parse(uuid, id), kind) };
+    return this.projects.drawingsJson(this.actor(req), parse(uuid, id), kind);
   }
 
   /**
