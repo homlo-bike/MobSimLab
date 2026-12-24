@@ -710,6 +710,8 @@ export function Workspace({
     lastStreetLine,
     addStreetLines,
     deleteStreet,
+    cancelStreet,
+    streetIsNew,
     otherStreet,
     savePluginLine,
     planned,
@@ -1227,6 +1229,8 @@ export function Workspace({
                 setLine={setLine}
                 saveStreet={saveStreet}
                 deleteStreet={deleteStreet}
+                cancelStreet={cancelStreet}
+                streetIsNew={streetIsNew}
                 otherStreet={otherStreet}
                 pickDepot={pickDepot}
                 railTopology={railTopology}

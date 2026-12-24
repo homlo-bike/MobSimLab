@@ -7,8 +7,10 @@ import {
   type ElementType,
   type SetStateAction,
   Suspense,
+  useEffect,
   useMemo,
 } from "react";
+import { createPortal } from "react-dom";
 import { useI18n } from "../i18n/i18n";
 import { LineList } from "../features/street-lines/LineList";
 import { StreetLinePicker } from "../features/street-lines/StreetLinePicker";
@@ -31,10 +33,8 @@ import type { JunctionSetup } from "../features/street-setup/types";
 import type { Drawings } from "./useDrawings";
 
 const RailwayEditor = lazyNamed(() => import("../features/railways/RailwayEditor"), "RailwayEditor");
-const StreetLineEditor = lazyNamed(
-  () => import("../features/street-lines/StreetLineEditor"),
-  "StreetLineEditor",
-);
+const loadStreetEditor = () => import("../features/street-lines/StreetLineEditor");
+const StreetLineEditor = lazyNamed(loadStreetEditor, "StreetLineEditor");
 const SpanLineEditor = lazyNamed(() => import("../kits/SpanLineEditor"), "SpanLineEditor");
 const WaterRouteEditor = lazyNamed(() => import("../kits/WaterRouteEditor"), "WaterRouteEditor");
 const ZoneEditor = lazyNamed(() => import("../kits/ZoneEditor"), "ZoneEditor");
@@ -80,6 +80,10 @@ export type CreateToolsProps = {
   setLine: P<typeof StreetLineEditor>["onLineChange"];
   saveStreet: P<typeof StreetLineEditor>["onSave"];
   deleteStreet: (i: number) => void;
+  /** Cancel (Discard for a new line): puts the open line back as it opened and goes back to the list. */
+  cancelStreet: () => void;
+  /** Whether the open street line was new when it opened. */
+  streetIsNew: boolean;
   otherStreet: P<typeof StreetLineEditor>["otherLines"];
   railTopology: P<typeof StreetLineEditor>["railTopology"];
   setRailTopology: P<typeof RailwayEditor>["onTopologyChange"];
@@ -145,6 +149,8 @@ export function CreateTools({
   setLine,
   saveStreet,
   deleteStreet,
+  cancelStreet,
+  streetIsNew,
   otherStreet,
   pickDepot,
   railTopology,
@@ -178,21 +184,61 @@ export function CreateTools({
   const junctions = drawings.doc<JunctionSetup[]>("junction-setups") ?? NO_JUNCTIONS;
   const junctionTiming = useMemo(() => junctionTimingFrom(preferences), [preferences]);
   const levelColors = useMemo(() => levelColorsFrom(preferences), [preferences]);
+  const streetTool = project && drawings.loaded && editable && chosen === "street";
+  // The line editor is a download of its own: fetched as soon as the street tool shows, so New line or a line
+  // picked opens without waiting for it.
+  useEffect(() => {
+    if (streetTool) void loadStreetEditor().catch(() => undefined);
+  }, [streetTool]);
+  const newStreet = () => {
+    switchStreet(savedStreet.length);
+    if (chosen !== "street") setBuild("street");
+  };
+  // The street route tools on the map, the same with no line open, on the suggestions and on the depots; an open
+  // line's editor shows its own (with Add stop and Add point).
+  const streetPalette = (mode: "lines" | "suggest" | "depots" | "line" | "new") => (
+    <ToolPalette
+      map={map}
+      mode={mode}
+      onSelect={() => (chosen === "street" ? switchStreet(null) : setBuild("street"))}
+      onNew={newStreet}
+      {...(suggestStreet
+        ? { onSuggest: () => (chosen === "street" ? openSuggest?.() : setBuild("street")) }
+        : {})}
+      onDepots={() => setBuild("depots")}
+    />
+  );
   return (
     <>
-      {project && drawings.loaded && editable && chosen === "street" && editedStreet === null && (
-        <StreetLinePicker
-          map={map}
-          panel={panel}
-          lines={savedStreet}
-          onPick={switchStreet}
-          onNew={() => switchStreet(savedStreet.length)}
-          suggest={suggestStreet}
-          suggestFirst={suggestFirst}
-        />
+      {streetTool && editedStreet === null && (
+        <>
+          {streetPalette(suggestFirst ? "suggest" : "lines")}
+          <StreetLinePicker
+            map={map}
+            panel={panel}
+            lines={savedStreet}
+            onPick={switchStreet}
+            suggest={suggestStreet}
+            suggesting={suggestFirst}
+            onCloseSuggest={() => switchStreet(null)}
+          />
+        </>
       )}
-      {project && drawings.loaded && editable && chosen === "street" && editedStreet !== null && (
-        <Suspense fallback={null}>
+      {streetTool && editedStreet !== null && (
+        <Suspense
+          fallback={
+            <>
+              {streetPalette(streetIsNew ? "new" : "line")}
+              {panel &&
+                createPortal(
+                  <p role="status" className="p-4 text-sm text-slate-600">
+                    {t("street.loading")}
+                  </p>,
+                  panel,
+                )}
+            </>
+          }
+        >
           <StreetLineEditor
             key={`${projectId}-${drawings.generation("street-lines")}-${streetSwitch}`}
             map={map}
@@ -225,16 +271,16 @@ export function CreateTools({
             }}
             lineList={
               <LineList
-                names={savedStreet.map((l) => l.name)}
-                ids={savedStreet.map((l) => l.id)}
-                current={editedStreet}
-                onSelect={switchStreet}
-                onNew={() => switchStreet(savedStreet.length)}
-                onDelete={deleteStreet}
-                onClose={() => switchStreet(null)}
-                onSuggest={suggestStreet ? openSuggest : undefined}
+                name={savedStreet[editedStreet]?.name ?? ""}
+                id={savedStreet[editedStreet]?.id}
+                isNew={streetIsNew}
+                onDone={() => switchStreet(null)}
+                onCancel={cancelStreet}
+                onDelete={() => deleteStreet(editedStreet)}
               />
             }
+            onNewLine={newStreet}
+            onSuggest={suggestStreet ? openSuggest : undefined}
             railTopology={railTopology}
             projectRules={streetRules}
             depots={depots}
@@ -242,17 +288,12 @@ export function CreateTools({
           />
         </Suspense>
       )}
-      {project && drawings.loaded && editable && chosen === "depots" && (
-        // Depots are a street-route tool: the street palette stays on the map with Bus depot pressed, and
-        // any other tool goes back to the street lines.
-        <ToolPalette
-          map={map}
-          tool="depot"
-          onTool={(x) => {
-            if (x !== "depot") setBuild("street");
-          }}
-        />
-      )}
+      {project &&
+        drawings.loaded &&
+        editable &&
+        chosen === "depots" &&
+        // Depots are a street-route tool: the street palette stays on the map with Bus depot pressed.
+        streetPalette("depots")}
       {project && drawings.loaded && editable && chosen === "depots" && (
         <Suspense fallback={null}>
           <DepotEditor

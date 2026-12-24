@@ -291,6 +291,96 @@ export function snapToRing(ring: LonLat[], p: LonLat): LonLat {
   return best;
 }
 
+/** Purpose: where `p` lies on a closed ring: the edge nearest to it (from corner `edge` to the next) and how far along. */
+export function placeOnRing(ring: LonLat[], p: LonLat): { edge: number; t: number } {
+  let best = { edge: 0, t: 0 };
+  let bestD = Infinity;
+  for (let i = 0; i < ring.length; i++) {
+    const a = toXY(p, ring[i]!);
+    const b = toXY(p, ring[(i + 1) % ring.length]!);
+    const ab: [number, number] = [b[0] - a[0], b[1] - a[1]];
+    const l2 = ab[0] * ab[0] + ab[1] * ab[1] || 1e-12;
+    const t = Math.max(0, Math.min(1, -(a[0] * ab[0] + a[1] * ab[1]) / l2));
+    const d = Math.hypot(a[0] + ab[0] * t, a[1] + ab[1] * t);
+    if (d < bestD) {
+      bestD = d;
+      best = { edge: i, t };
+    }
+  }
+  return best;
+}
+
+/** Purpose: the point `t` of the way along edge `edge` of a closed ring. */
+function alongEdge(ring: LonLat[], edge: number, t: number): LonLat {
+  const a = ring[edge % ring.length]!;
+  const b = ring[(edge + 1) % ring.length]!;
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+
+/** Purpose: the middle of each edge of a closed ring, where a new corner can be added. */
+export function edgeMidpoints(ring: LonLat[]): LonLat[] {
+  return ring.length < 3 ? [] : ring.map((_, i) => alongEdge(ring, i, 0.5));
+}
+
+/** Purpose: of some points, the one nearest to `p`. */
+function nearestOf(p: LonLat, points: LonLat[]): LonLat {
+  const d = (q: LonLat) => Math.hypot(...toXY(p, q));
+  return points.reduce((a, b) => (d(b) < d(a) ? b : a));
+}
+
+/** The fewest corners an outline keeps. */
+export const MIN_CORNERS = 3;
+
+/**
+ * Purpose: a depot with one corner of its outline moved, added or removed. Unlike a new outline, each gate stays on
+ * its own edge, at the same share of the way along it (on an edge that splits, on the part nearest to it; on two
+ * edges that join, where it was nearest), so moving a corner does not send a gate to another side of the depot.
+ * Zones drawn as the whole outline follow it; lanes no longer inside go (see withOutline).
+ * Inputs: the depot (an outline of at least three corners) and the change: move corner `i` to `to`, add a corner
+ * `to` after corner `i`, or remove corner `i` (not below three corners). Output: the changed depot.
+ */
+export function withCornerEdit(
+  d: SavedDepot,
+  edit:
+    | { kind: "move"; i: number; to: LonLat }
+    | { kind: "add"; i: number; to: LonLat }
+    | { kind: "remove"; i: number },
+): SavedDepot {
+  const ring = d.boundary;
+  const n = ring.length;
+  if (n < MIN_CORNERS || edit.i < 0 || edit.i >= n) return d;
+  if (edit.kind === "remove" && n <= MIN_CORNERS) return d;
+  const next =
+    edit.kind === "move"
+      ? ring.map((p, k) => (k === edit.i ? edit.to : p))
+      : edit.kind === "add"
+        ? [...ring.slice(0, edit.i + 1), edit.to, ...ring.slice(edit.i + 1)]
+        : ring.filter((_, k) => k !== edit.i);
+  const gates = d.gates.map((g) => {
+    const { edge, t } = placeOnRing(ring, g.lonlat);
+    let lonlat: LonLat;
+    if (edit.kind === "move") lonlat = alongEdge(next, edge, t);
+    else if (edit.kind === "add")
+      lonlat =
+        edge === edit.i
+          ? nearestOf(g.lonlat, [
+              snapToRing([next[edge]!, next[edge + 1]!], g.lonlat),
+              snapToRing([next[edge + 1]!, next[(edge + 2) % next.length]!], g.lonlat),
+            ])
+          : alongEdge(next, edge < edit.i ? edge : edge + 1, t);
+    else {
+      // The edges either side of the removed corner become one, from the corner before it to the one after.
+      const before = (edit.i - 1 + n) % n;
+      if (edge === before || edge === edit.i) {
+        const joined = edit.i === 0 ? next.length - 1 : edit.i - 1;
+        lonlat = snapToRing([next[joined]!, next[(joined + 1) % next.length]!], g.lonlat);
+      } else lonlat = alongEdge(next, edge < edit.i ? edge : edge - 1, t);
+    }
+    return { ...g, lonlat };
+  });
+  return withOutline({ ...d, gates }, next);
+}
+
 /** Purpose: area of a ring, m². */
 export function ringArea(ring: LonLat[]): number {
   if (ring.length < 3) return 0;

@@ -48,6 +48,7 @@ export const NO_SURROUNDINGS: RouteSurroundings = { setups: "", delays: "", gate
 export const HINTS: Record<Tool, MessageKey> = {
   select: "street.hint.select",
   add: "street.hint.add",
+  stop: "street.hint.stop",
   depot: "street.hint.depot",
 };
 

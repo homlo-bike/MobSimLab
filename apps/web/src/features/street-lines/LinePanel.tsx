@@ -201,6 +201,7 @@ export function LinePanel(props: Props) {
 
   return (
     <div className="flex flex-col gap-3 p-4 text-sm">
+      {props.lineList}
       <div className="flex flex-col gap-1">
         <span className="text-xs text-slate-600">{t("street.mode")}</span>
         <div
@@ -223,7 +224,6 @@ export function LinePanel(props: Props) {
           ))}
         </div>
       </div>
-      {props.lineList}
       <h2 className="text-xl font-semibold">{props.lineName || t("street.untitled")}</h2>
       <div className="flex items-end gap-2">
         <label className="flex flex-1 flex-col gap-1">

@@ -5,8 +5,6 @@ export const depotsIt = {
   "drawing.depots": "depositi stradali",
   "create.depots": "Depositi",
   "depot.title": "Depositi stradali",
-  "depot.intro":
-    "Depositi per linee di autobus, BRT, filobus e autobus interurbani, condivisi da tutte le linee i cui veicoli ci stanno. Disegna il perimetro, mettici i cancelli, disegna le zone e lascia che la disposizione automatica le riempia di corsie passanti.",
   "depot.failed": "Controllo del deposito non riuscito: {error}",
   "depot.busy.layout": "Disposizione…",
   "depot.busy.size": "Dimensionamento del deposito…",
@@ -27,7 +25,6 @@ export const depotsIt = {
   "depot.area": "{area} m²",
   "depot.noOutline": "Ancora nessun perimetro.",
   "depot.drawOutline": "Disegna il perimetro",
-  "depot.redrawOutline": "Ridisegna il contorno",
   "depot.hint.outline": "Fai clic sugli angoli; fai clic sul primo angolo o premi Invio per chiudere.",
   "depot.hint.zone":
     "Fai clic sugli angoli della zona; fai clic sul primo angolo o premi Invio per chiudere.",
@@ -41,7 +38,19 @@ export const depotsIt = {
   "depot.gate.both": "Ingresso e uscita",
   "depot.addGate": "Aggiungi: {kind}",
   "depot.hint.gate": "Fai clic sul perimetro dove il cancello incontra la strada.",
-  "depot.remove": "Rimuovi",
+  "depot.corner": "Angolo {n}",
+  "depot.addCorner": "Aggiungi un angolo",
+  "depot.removeCorner": "Rimuovi angolo",
+  "depot.hint.corners":
+    "Trascina un angolo per spostarlo, o un + per aggiungerne uno. Fai doppio clic su un angolo per rimuoverlo.",
+  "depot.hint.corner": "Fai clic sulla mappa dove va l'angolo {n}, o premi Canc per rimuoverlo.",
+  "depot.removeGate": "Rimuovi varco {n}",
+  "depot.removeZone": "Rimuovi zona {n}",
+  "depot.about": "Informazioni: {section}",
+  "depot.cornerDone": "Fine angolo {n}",
+  "depot.laneDone": "Fine corsia",
+  "depot.accept": "Fatto",
+  "depot.discardNew": "Scarta",
   "depot.zones": "Zone",
   "depot.zoneOutside": "La zona {n} esce dal contorno del deposito: ridisegnala o rimuovila.",
   "depot.zonesNote":

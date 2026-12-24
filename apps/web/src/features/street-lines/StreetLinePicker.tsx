@@ -1,5 +1,5 @@
 import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
-import { type ComponentProps, Suspense, useEffect, useState } from "react";
+import { type ComponentProps, Suspense, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "../../i18n/i18n";
 import { lazyNamed } from "../../shell/lazy";
@@ -21,19 +21,28 @@ interface Props {
   lines: readonly SavedStreetLine[];
   /** Open the line at this index of `lines`. */
   onPick: (index: number) => void;
-  onNew: () => void;
   suggest?: SuggestSetup;
-  /** Open with "Suggest lines" shown. */
-  suggestFirst?: boolean;
+  /** Whether "Suggest lines" shows under the list (the map's Suggest lines button). */
+  suggesting?: boolean;
+  /** Closes "Suggest lines". */
+  onCloseSuggest?: () => void;
 }
 
 /**
  * Purpose: the street route tool while no line is open: the project's lines to pick from, in the panel or by
- * clicking one on the map, and a new line. A line's settings only show once it is picked.
+ * clicking one on the map, and "Suggest lines" when the map's button opened it. New line is a map button
+ * (ToolPalette). A line's settings only show once it is picked.
  */
-export function StreetLinePicker({ map, panel, lines, onPick, onNew, suggest, suggestFirst = false }: Props) {
+export function StreetLinePicker({
+  map,
+  panel,
+  lines,
+  onPick,
+  suggest,
+  suggesting = false,
+  onCloseSuggest,
+}: Props) {
   const { t, tn } = useI18n();
-  const [suggesting, setSuggesting] = useState(suggestFirst);
   const hoverOwner = useCursorOwner();
 
   useEffect(() => {
@@ -69,7 +78,6 @@ export function StreetLinePicker({ map, panel, lines, onPick, onNew, suggest, su
   const body = (
     <div className="flex flex-col gap-3 p-4 text-sm">
       <h2 className="text-xl font-semibold">{t("street.lines", { n: lines.length })}</h2>
-      <p className="text-slate-600">{t("street.pickLine")}</p>
       <ul className="flex flex-col gap-1">
         {lines.map((l, i) => (
           <li key={l.id ?? i}>
@@ -91,19 +99,9 @@ export function StreetLinePicker({ map, panel, lines, onPick, onNew, suggest, su
           </li>
         ))}
       </ul>
-      <div className="flex flex-wrap gap-2">
-        <button type="button" className="btn self-start" onClick={onNew}>
-          {t("street.newLine")}
-        </button>
-        {suggest && !suggesting && (
-          <button type="button" className="btn-ghost self-start" onClick={() => setSuggesting(true)}>
-            {t("suggest.open")}
-          </button>
-        )}
-      </div>
       {suggest && suggesting && (
         <Suspense fallback={null}>
-          <SuggestLines {...suggest} map={map} lines={lines} onClose={() => setSuggesting(false)} />
+          <SuggestLines {...suggest} map={map} lines={lines} onClose={() => onCloseSuggest?.()} />
         </Suspense>
       )}
     </div>

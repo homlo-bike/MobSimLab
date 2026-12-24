@@ -1,4 +1,6 @@
 import { useI18n } from "../../i18n/i18n";
+import { HintButton } from "../../shell/HintButton";
+import { PlusIcon, TrashIcon } from "../../shell/icons";
 import { ConsoleBusy } from "../../shell/JobProgress";
 import type { DayTypeId } from "../../workspace/calendar";
 import { TimeInput } from "../railways/ServiceLinesPanel";
@@ -6,7 +8,7 @@ import { DayTypeChoice } from "../timetables/DayTypeChoice";
 import { type DayService, editDay, hasOwnDay, withDay } from "../timetables/dayTypes";
 import type { PanelActions } from "./LinePanel";
 import { defaultFareCollection, type FareCollection, PRIORITY_ACTIONS, type Timing } from "./modes";
-import { NumberField, Section } from "./panelParts";
+import { HelpHead, NumberField, Section } from "./panelParts";
 import type { NightBand, ShortTurn, ShortTurnTrips } from "./serviceBands";
 import type { Check } from "./summary";
 import type { LineView, VehicleProfile } from "./types";
@@ -87,24 +89,27 @@ function BandsAndShortTurns({
             unit="min"
             onChange={(v) => setBand(i, { headwayMin: v })}
           />
-          <button
-            type="button"
-            className="self-end text-xs text-slate-500 hover:text-red-700"
-            onClick={() => onBands(bands.filter((_, k) => k !== i))}
-          >
-            {t("street.deleteBand")}
-          </button>
+          <span className="self-end">
+            <HintButton
+              label={t("street.deleteBand")}
+              icon={<TrashIcon size={16} />}
+              className="icon-btn text-slate-500 hover:text-red-700"
+              onClick={() => onBands(bands.filter((_, k) => k !== i))}
+            />
+          </span>
         </fieldset>
       ))}
       <button
         type="button"
-        className="self-start rounded border border-slate-300 bg-white px-2 py-0.5"
+        className="btn inline-flex items-center gap-1 self-start"
         onClick={() => onBands([...bands, NEW_BAND])}
       >
+        <PlusIcon size={16} />
         {t("street.addBand")}
       </button>
-      <h4 className="mt-1 font-medium">{t("street.shortTurns")}</h4>
-      <p className="text-xs text-slate-500">{t("street.shortTurnsHint")}</p>
+      <HelpHead title={t("street.shortTurns")} note={t("street.shortTurnsHint")}>
+        <h4 className="mt-1 font-medium">{t("street.shortTurns")}</h4>
+      </HelpHead>
       {turns.map((x, i) => (
         <fieldset key={i} className="flex flex-col gap-1 border-s-2 border-slate-200 ps-2">
           {stopSelect(t("street.turnAt"), x.turnAt, (v) => setTurn(i, { turnAt: v }))}
@@ -171,23 +176,25 @@ function BandsAndShortTurns({
               </label>
             </>
           )}
-          <button
-            type="button"
-            className="self-end text-xs text-slate-500 hover:text-red-700"
-            onClick={() => onTurns(turns.filter((_, k) => k !== i))}
-          >
-            {t("street.deleteShortTurn")}
-          </button>
+          <span className="self-end">
+            <HintButton
+              label={t("street.deleteShortTurn")}
+              icon={<TrashIcon size={16} />}
+              className="icon-btn text-slate-500 hover:text-red-700"
+              onClick={() => onTurns(turns.filter((_, k) => k !== i))}
+            />
+          </span>
         </fieldset>
       ))}
       {stops.length >= 2 && (
         <button
           type="button"
-          className="self-start rounded border border-slate-300 bg-white px-2 py-0.5"
+          className="btn inline-flex items-center gap-1 self-start"
           onClick={() =>
             onTurns([...turns, { turnAt: stops[1]!.index, backFrom: stops[1]!.index, trips: { every: 2 } }])
           }
         >
+          <PlusIcon size={16} />
           {t("street.addShortTurn")}
         </button>
       )}

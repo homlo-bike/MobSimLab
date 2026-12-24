@@ -361,6 +361,84 @@ describe("Street line editor", () => {
     expect(screen.getByText("Via point 4")).toBeTruthy();
   });
 
+  /**
+   * A new line drawn with Add stop. From point `turn` (its index) on, the points are the way back: each on the other
+   * kerb, 22 m from an outbound point and served the other way (bearing 270 against 90).
+   */
+  async function drawing(turn = Infinity, { viaFlipped = false } = {}) {
+    const engine = fakeEngine();
+    const back = (v: LineView): LineView => ({
+      ...v,
+      points: v.points.map((p) =>
+        p.seq < turn
+          ? // A via point may face either way (the engine routes it both ways round); a stop keeps to its kerb.
+            viaFlipped && p.kind === "via"
+            ? { ...p, bearing_deg: 270 }
+            : p
+          : {
+              ...p,
+              lonlat: [7 + (2 * turn - p.seq - 1) * 0.001, 50.0002] as [number, number],
+              bearing_deg: 270,
+            },
+      ),
+    });
+    for (const k of ["insertPoint", "setKind", "view"] as const) {
+      const f = engine[k] as (...a: unknown[]) => LineView;
+      (engine as unknown as Record<string, unknown>)[k] = vi.fn((...a: unknown[]) => back(f(...a)));
+    }
+    const { map, handlers } = fakeMap(15);
+    render(
+      withConsole(
+        <StreetLineEditor map={map} loadEngine={async () => engine} fetchTile={async () => "<osm/>"} />,
+      ),
+    );
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    const click = (lng: number) =>
+      act(() => handlers.get("click")!({ lngLat: { lng, lat: 43.733 }, point: { x: 10, y: 10 } }));
+    // The kinds a point was given, in order (Add stop makes it a stop first, then an end stop if it is one).
+    const kinds = (id: number) =>
+      (engine.setKind as unknown as { mock: { calls: [number, string][] } }).mock.calls
+        .filter(([i]) => i === id)
+        .map(([, k]) => k);
+    return { engine, click, kinds };
+  }
+
+  it("makes the stops added with Add stop at the line's ends its end stops while the way out is drawn", async () => {
+    // The sample's stops are 71 m apart, closer than the 150 m that groups stops, but all served the same way.
+    const { engine, click, kinds } = await drawing();
+    // A new line opens with Add stop in hand. Added after the line's last stop: the far end stop.
+    click(7.415);
+    expect(engine.insertPoint).toHaveBeenCalledWith(3, [7.415, 43.733], "via");
+    await waitFor(() => expect(kinds(4)).toEqual(["stop", "end_stop"]));
+    // One more: it is the new far end stop, and the one it passed a plain stop.
+    click(7.416);
+    await waitFor(() => expect(kinds(5)).toEqual(["stop", "end_stop"]));
+    expect(kinds(4)).toEqual(["stop", "end_stop", "stop"]);
+  });
+
+  it("reads the kerb from the stop, not from the via point it was a moment before", async () => {
+    // The via point faces the other way, as the engine may route it; the stop it becomes faces the way out.
+    const { click, kinds } = await drawing(Infinity, { viaFlipped: true });
+    click(7.415);
+    await waitFor(() => expect(kinds(4)).toEqual(["stop", "end_stop"]));
+    click(7.416);
+    await waitFor(() => expect(kinds(5)).toEqual(["stop", "end_stop"]));
+    expect(kinds(4)).toEqual(["stop", "end_stop", "stop"]);
+  });
+
+  it("keeps the far end stop once Add stop draws the way back, on the other kerb", async () => {
+    const { click, kinds } = await drawing(4);
+    click(7.415);
+    await waitFor(() => expect(kinds(4)).toEqual(["stop", "end_stop"]));
+    // Opposite the far end stop: the way back starts; the far end stop stays.
+    click(7.416);
+    await waitFor(() => expect(kinds(5)).toEqual(["stop"]));
+    // And the next stop of the way back.
+    click(7.417);
+    await waitFor(() => expect(kinds(6)).toEqual(["stop"]));
+    expect(kinds(4)).toEqual(["stop", "end_stop"]);
+  });
+
   it("pulls a via point out of the line, but not when a point's marker is dragged", async () => {
     const { engine, handlers, map } = await openedWithMap();
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
@@ -535,8 +613,13 @@ describe("Street line editor", () => {
   it("switches tools from the palette and the keyboard", async () => {
     await opened();
     const pressed = (name: RegExp) => screen.getByRole("button", { name }).getAttribute("aria-pressed");
-    // Select and move in hand on opening, as in every Create tool.
+    // A new line opens with Add stop in hand, and the line drawing tools beside it.
+    expect(pressed(/Add stop/)).toBe("true");
+    expect(screen.getByRole("toolbar", { name: "Line drawing tools" })).toBeTruthy();
+    fireEvent.keyDown(window, { key: "v" });
     expect(pressed(/Select and move/)).toBe("true");
+    fireEvent.keyDown(window, { key: "s" });
+    expect(pressed(/Add stop/)).toBe("true");
     fireEvent.keyDown(window, { key: "p" });
     expect(pressed(/Add point/)).toBe("true");
     fireEvent.keyDown(window, { key: "v" });
@@ -624,6 +707,8 @@ describe("Street line editor", () => {
       ),
     );
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    // A new line opens with Add stop in hand; the line's sections show with Select.
+    fireEvent.keyDown(window, { key: "v" });
     fireEvent.click(await screen.findByRole("checkbox", { name: "Show swept paths" }));
     await waitFor(() => expect(swept).toHaveBeenCalledTimes(1));
     const [keys, , side, input] = swept.mock.calls[0]!;
@@ -903,8 +988,8 @@ describe("Street line saved with the project", () => {
     );
     await waitFor(() => expect(screen.getByRole("radiogroup", { name: "Mode" })).toBeTruthy());
     await waitFor(() => expect(screen.getByText(/unavailable right now/)).toBeTruthy());
-    // Its points, not "No points yet", with why it cannot be changed yet.
-    expect(screen.queryByText(/No points yet/)).toBeNull();
+    // Its points, not "No stops yet", with why it cannot be changed yet.
+    expect(screen.queryByText(/No stops yet/)).toBeNull();
     expect(screen.getByText("Street 1")).toBeTruthy();
     expect(
       screen.getByText(/shown as saved\. It can be changed once the streets around it have loaded/),
@@ -1654,51 +1739,28 @@ describe("Street line vehicle and service", () => {
 });
 
 describe("Street line list", () => {
-  it("switches lines, starts a new one and asks before deleting", () => {
-    const onSelect = vi.fn();
-    const onNew = vi.fn();
+  it("keeps the line with Done, undoes it with Cancel and asks before deleting", () => {
+    const onDone = vi.fn();
+    const onCancel = vi.fn();
     const onDelete = vi.fn();
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
-    render(
-      <LineList
-        names={["Line 1", "Harbour"]}
-        current={1}
-        onSelect={onSelect}
-        onNew={onNew}
-        onDelete={onDelete}
-      />,
-    );
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "0" } });
-    expect(onSelect).toHaveBeenCalledWith(0);
-    fireEvent.click(screen.getByRole("button", { name: "New line" }));
-    expect(onNew).toHaveBeenCalled();
+    render(<LineList name="Harbour" isNew={false} onDone={onDone} onCancel={onCancel} onDelete={onDelete} />);
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(onDone).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole("button", { name: "Delete line" }));
     expect(confirm).toHaveBeenCalledWith(expect.stringContaining("Harbour"));
-    expect(onDelete).toHaveBeenCalledWith(1);
+    expect(onDelete).toHaveBeenCalledTimes(1);
     confirm.mockRestore();
   });
 
-  it("finishes editing the line open and goes back to the list of lines", () => {
-    const onClose = vi.fn();
-    render(
-      <LineList
-        names={["Line 1"]}
-        current={0}
-        onSelect={vi.fn()}
-        onNew={vi.fn()}
-        onDelete={vi.fn()}
-        onClose={onClose}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Finish editing" }));
-    expect(onClose).toHaveBeenCalledTimes(1);
-  });
-
-  it("shows a new line not drawn yet and offers no delete for it", () => {
-    render(<LineList names={["Line 1"]} current={1} onSelect={vi.fn()} onNew={vi.fn()} onDelete={vi.fn()} />);
-    expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("1");
-    expect(screen.getByRole("option", { name: "New line (not drawn yet)" })).toBeTruthy();
-    expect((screen.getByRole("button", { name: "Delete line" }) as HTMLButtonElement).disabled).toBe(true);
+  it("offers Discard and no delete for a new line", () => {
+    const onCancel = vi.fn();
+    render(<LineList name="" isNew onDone={vi.fn()} onCancel={onCancel} onDelete={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: "Delete line" })).toBeNull();
   });
 });
 
@@ -1951,8 +2013,9 @@ describe("a saved street route", () => {
       ).toBeTruthy(),
     );
     expect(within(log).getByText("Starting routing…")).toBeTruthy();
-    expect(within(log).getByText(/Drag a point to move it/)).toBeTruthy();
+    // A new line opens with Add stop in hand: its hint.
+    expect(within(log).getByText(/Tap a street to add the next stop/)).toBeTruthy();
     // The hint is not over the map as well.
-    expect(screen.getAllByText(/Drag a point to move it/)).toHaveLength(1);
+    expect(screen.getAllByText(/Tap a street to add the next stop/)).toHaveLength(1);
   });
 });

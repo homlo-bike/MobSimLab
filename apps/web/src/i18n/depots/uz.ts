@@ -5,8 +5,6 @@ export const depotsUz = {
   "drawing.depots": "avtobus parklari",
   "create.depots": "Parklar",
   "depot.title": "Avtobus parklari",
-  "depot.intro":
-    "Avtobus, BRT, trolleybus va shaharlararo avtobus yo'nalishlari uchun parklar; transport vositalari sig'adigan barcha yo'nalishlar umumiy foydalanadi. Chegarani chizing, unga darvozalar qo'ying, zonalar chizing va avtomatik joylashtirish ularni o'tuvchi qatorlar bilan to'ldirsin.",
   "depot.failed": "Depo tekshiruvi bajarilmadi: {error}",
   "depot.busy.layout": "Joylashtirilmoqda…",
   "depot.busy.size": "Park o'lchami hisoblanmoqda…",
@@ -27,7 +25,6 @@ export const depotsUz = {
   "depot.area": "{area} m²",
   "depot.noOutline": "Hali chegara yo'q.",
   "depot.drawOutline": "Chegarani chizish",
-  "depot.redrawOutline": "Konturni qayta chizish",
   "depot.hint.outline":
     "Burchaklarni bosing; yopish uchun birinchi burchakni bosing yoki Enter tugmasini bosing.",
   "depot.hint.zone":
@@ -43,7 +40,20 @@ export const depotsUz = {
   "depot.gate.both": "Kirish va chiqish",
   "depot.addGate": "Qo'shish: {kind}",
   "depot.hint.gate": "Chegarada darvoza ko'chaga tutashgan joyni bosing.",
-  "depot.remove": "Olib tashlash",
+  "depot.corner": "Burchak {n}",
+  "depot.addCorner": "Burchak qo‘shish",
+  "depot.removeCorner": "Burchakni o‘chirish",
+  "depot.hint.corners":
+    "Burchakni ko‘chirish uchun uni torting yoki yangi burchak qo‘shish uchun + ni torting. Burchakni o‘chirish uchun ustiga ikki marta bosing.",
+  "depot.hint.corner":
+    "Xaritada {n}-burchak boradigan joyni bosing yoki o‘chirish uchun Delete tugmasini bosing.",
+  "depot.removeGate": "{n}-darvozani o‘chirish",
+  "depot.removeZone": "{n}-zonani o‘chirish",
+  "depot.about": "Haqida: {section}",
+  "depot.cornerDone": "{n}-burchak tayyor",
+  "depot.laneDone": "Yo‘lak tayyor",
+  "depot.accept": "Tayyor",
+  "depot.discardNew": "Bekor qilish",
   "depot.zones": "Zonalar",
   "depot.zoneOutside": "{n}-zona depo chegarasidan chiqib ketadi: uni qayta chizing yoki olib tashlang.",
   "depot.zonesNote":

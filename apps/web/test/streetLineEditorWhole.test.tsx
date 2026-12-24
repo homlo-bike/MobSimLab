@@ -102,6 +102,8 @@ async function editor(
   const r = render(ui(props));
   await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
   await waitFor(() => expect(screen.getByRole("radiogroup", { name: "Mode" })).toBeTruthy());
+  // A new line opens with Add stop in hand; these tests start from Select, as a line opened from the list does.
+  fireEvent.keyDown(window, { key: "v" });
   return { engine, fake, handlers, rerender: (p) => r.rerender(ui({ ...props, ...p })) };
 }
 
@@ -487,7 +489,7 @@ describe("Street line editor panel buttons", () => {
     fireEvent.click(screen.getByText("Street 3"));
     fireEvent.click(screen.getByRole("button", { name: "Clear line" }));
     expect(engine.clear).toHaveBeenCalled();
-    expect(screen.getByText(/^No points yet/)).toBeTruthy();
+    expect(screen.getByText(/^No stops yet/)).toBeTruthy();
   });
 });
 

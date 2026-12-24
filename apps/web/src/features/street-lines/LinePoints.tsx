@@ -1,5 +1,7 @@
 import { useEngineText } from "../../i18n/engine";
 import { type Translate, useI18n } from "../../i18n/i18n";
+import { HintButton } from "../../shell/HintButton";
+import { TrashIcon } from "../../shell/icons";
 import type { MessageKey } from "../../i18n/messages";
 import { cleanFeatures, STATION_FEATURES, SymbolPicker } from "../stations/features";
 import { formatLength } from "./geojson";
@@ -200,14 +202,14 @@ export function LinePoints({
                         </button>
                       ))}
                     </span>
-                    <button
-                      type="button"
-                      aria-label={t("street.deletePoint", { n: p.seq + 1 })}
-                      className="ms-auto text-xs text-slate-500 hover:text-red-700"
-                      onClick={() => a.deletePoint(p.id)}
-                    >
-                      {t("street.delete")}
-                    </button>
+                    <span className="ms-auto">
+                      <HintButton
+                        label={t("street.deletePoint", { n: p.seq + 1 })}
+                        icon={<TrashIcon size={16} />}
+                        className="icon-btn text-slate-500 hover:text-red-700"
+                        onClick={() => a.deletePoint(p.id)}
+                      />
+                    </span>
                   </div>
                 </div>
               )}
@@ -226,14 +228,13 @@ export function LinePoints({
         >
           {t("street.optimise")}
         </button>
-        <button
-          type="button"
-          className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100 disabled:opacity-40"
+        <HintButton
+          label={t("street.clearLine")}
+          icon={<TrashIcon size={18} />}
+          className="icon-btn ms-auto text-red-700 disabled:opacity-40"
           disabled={view.points.length === 0}
           onClick={a.clear}
-        >
-          {t("street.clearLine")}
-        </button>
+        />
       </div>
     </Section>
   );
