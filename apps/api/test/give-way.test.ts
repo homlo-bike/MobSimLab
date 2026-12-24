@@ -34,5 +34,7 @@ describe("giving way on the API's thread", () => {
     while (gaps.length <= 5 && performance.now() - start < 5_000) await pause();
     clearInterval(timer);
     expect(gaps.length).toBeGreaterThan(5);
+    // Six turns of a 5 ms slice take about 30 ms: a loop that held the thread much longer between turns would not.
+    expect(performance.now() - start).toBeLessThan(1_000);
   });
 });
