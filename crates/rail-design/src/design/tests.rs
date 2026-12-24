@@ -3,6 +3,7 @@ use super::*;
 use crate::geom::at_s;
 use crate::issue::Severity;
 use crate::model::{Level, Power, TrackUse};
+use crate::params::defaults;
 
 #[test]
 fn a_geometry_build_lays_out_the_same_tracks_without_the_checks() {
