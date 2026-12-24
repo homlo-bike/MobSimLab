@@ -95,6 +95,7 @@ export const roadFr = {
   "road.conflicts.show": "Afficher sur la carte",
   "road.conflicts.note":
     "Un conflit est compté lorsque deux véhicules sont à moins de {ttc} s d'une collision, que l'un devrait freiner à plus de {drac} m/s² pour l'éviter, ou qu'ils passent au même point à moins de {pet} s d'écart. Les conducteurs simulés se suivent de près : utilisez ces chiffres pour comparer des aménagements et des scénarios, non pour prévoir des accidents.",
+  "road.conflicts.scope": "Seuls les conflits impliquant un bus ou un tramway sont comptés.",
   "road.parquet": "Télécharger Parquet",
   "road.parquet.note":
     "Un zip de tables Parquet pour Python, R, DuckDB et les SIG : lignes, trajectoires, horaires aux arrêts, événements et lieux où du temps a été perdu. Les tables avec des lieux sont en GeoParquet.",

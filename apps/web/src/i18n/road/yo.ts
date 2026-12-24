@@ -93,6 +93,7 @@ export const roadYo = {
   "road.conflicts.show": "Fi hàn lórí máàpù",
   "road.conflicts.note":
     "A ń ka ìkọlura nígbà tí ọkọ̀ méjì bá sún mọ́ ìkọlù ní ìṣẹ́jú-àáyá tí kò tó {ttc}, tí ọ̀kan yóò ní láti tẹ bíréèkì ju {drac} m/s² lọ láti yẹra fún un, tàbí tí wọ́n bá kọjá ibi kan náà láàárín ìṣẹ́jú-àáyá {pet}. Àwọn awakọ̀ àfarawé ń tẹ̀lé ara wọn pẹ́kípẹ́kí: lo àwọn iye yìí láti fi àwọn àpẹẹrẹ àti ìṣẹ̀lẹ̀ wé ara wọn, kì í ṣe láti sọ tẹ́lẹ̀ nípa ìjàǹbá.",
+  "road.conflicts.scope": "Àwọn ìforígbárí tí bọ́ọ̀sì tàbí tram wà nínú wọn nìkan ni a ń kà.",
   "road.parquet": "Gba Parquet",
   "road.parquet.note":
     "Fáìlì zip ti àwọn tábìlì Parquet fún Python, R, DuckDB àti GIS: àwọn ìlà, ipa ọ̀nà ọkọ̀, àkókò ibùdókọ̀, àwọn ìṣẹ̀lẹ̀ àti àwọn ibi tí àkókò ti ṣòfò. Àwọn tábìlì tó ní ibi jẹ́ GeoParquet.",

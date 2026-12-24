@@ -92,6 +92,7 @@ export const roadZh = {
   "road.conflicts.show": "在地图上显示",
   "road.conflicts.note":
     "当两辆车距碰撞不足 {ttc} 秒、其中一辆需以超过 {drac} m/s² 的减速度制动才能避免碰撞，或两车在 {pet} 秒内通过同一点时，计为一次冲突。仿真中的驾驶员跟车较近：这些数字用于比较方案和情景，而不是预测事故。",
+  "road.conflicts.scope": "只统计有公交车或有轨电车参与的冲突。",
   "road.parquet": "下载 Parquet",
   "road.parquet.note":
     "一个包含 Parquet 表的 zip，供 Python、R、DuckDB 和 GIS 使用：线路、车辆轨迹、到站离站时间、事件和损失时间的地点。带地点的表为 GeoParquet。",

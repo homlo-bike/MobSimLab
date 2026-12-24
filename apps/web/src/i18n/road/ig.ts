@@ -93,6 +93,7 @@ export const roadIg = {
   "road.conflicts.show": "Gosi na map",
   "road.conflicts.note":
     "A na-agụ esemokwu mgbe ụgbọ abụọ rutere nso nkukota n'ihe na-erughị sekọnd {ttc}, otu ga-achọ ịpị breeki karịa {drac} m/s² iji zere ya, ma ọ bụ ha gafere otu ebe n'ime sekọnd {pet}. Ndị ọkwọ ụgbọ n'ime ịme ka na-eso ibe ha nso: jiri ọnụọgụ ndị a tụnyere atụmatụ na ọnọdụ, ọ bụghị ịkọ ihe mberede.",
+  "road.conflicts.scope": "Ọ bụ naanị esemokwu ndị bọs ma ọ bụ tram sonyere ka a na-agụ.",
   "road.parquet": "Budata Parquet",
   "road.parquet.note":
     "Faịlụ zip nke tebụl Parquet maka Python, R, DuckDB na GIS: ahịrị, ụzọ ụgbọ ala gara, oge ebe nkwụsị, ihe mere na ebe oge funahụrụ. Tebụl nwere ebe bụ GeoParquet.",

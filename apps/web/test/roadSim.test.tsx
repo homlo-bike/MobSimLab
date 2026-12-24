@@ -435,6 +435,26 @@ describe("road results: cars and conflicts", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show on map" }));
     expect(onShow).toHaveBeenCalledWith([36.3, 33.5]);
     expect(screen.getByText(/1\.5 s/)).toBeTruthy();
+    // A run from before conflicts were looked for only around buses and trams counted every vehicle.
+    expect(screen.queryByText(/bus or tram/)).toBeNull();
+  });
+
+  it("says when only conflicts a bus or tram was in were counted", () => {
+    renderWithJobs(
+      <ConflictsTable
+        names={new Map()}
+        onShow={vi.fn()}
+        conflicts={{
+          limits: { ttc_s: 1.5, drac_mps2: 3.4, pet_s: 2 },
+          total: 2,
+          by_kind: { rear_end: 2, merging: 0, crossing: 0, other: 0 },
+          with_lines: 2,
+          scope: "lines",
+          places: [],
+        }}
+      />,
+    );
+    expect(screen.getByText(/Only conflicts that a bus or tram was in are counted\./)).toBeTruthy();
   });
 });
 

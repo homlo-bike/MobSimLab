@@ -848,6 +848,9 @@ def test_a_run_gives_the_cars_exhaust_and_counts_conflicts_only_when_asked(tmp_p
     assert counted["emissions"]["total"]["nox_g"] > total["nox_g"]
     c = counted["conflicts"]
     assert c["total"] == sum(c["by_kind"].values()) > 0
+    # Only conflicts the bus was in: not every car watches the cars round it (memory, Damascus); with the
+    # bus ahead or behind (a car close behind it has no device of its own).
+    assert c["scope"] == "lines" and c["with_lines"] == c["total"]
     assert c["places"] and c["places"][0]["n"] >= c["places"][-1]["n"]
     assert all(p["kind"] in ("junction", "street") and len(p["lonlat"]) == 2 for p in c["places"])
     assert sum(p["n"] for p in c["places"]) <= c["total"]

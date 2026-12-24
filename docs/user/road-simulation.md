@@ -142,7 +142,9 @@ Tick **Also count conflicts between vehicles** before a run to count near misses
 - one would have to brake harder than 3.4 m/s² to avoid it, or
 - two vehicles pass the same point within 2 s of each other (post-encroachment time).
 
-The limits are three parameters in **Project preferences → Parameters** (search for "conflicts"). The result gives the number in all, the number a line vehicle was in, the split by kind (one behind the other, merging or changing lane, crossing) and the 20 junctions and streets with the most, each with **Show on map**.
+Only conflicts that a bus or tram was in are counted: every bus and tram watches the vehicles round it, the cars do not watch each other. Watching every car took a city's morning peak, with cars queued side by side for an hour, to more memory than a worker has.
+
+The limits are three parameters in **Project preferences → Parameters** (search for "conflicts"). The result gives the number in all, the number a street line vehicle was in, the split by kind (one behind the other, merging or changing lane, crossing) and the 20 junctions and streets with the most, each with **Show on map**.
 
 Simulated drivers follow each other closely and never make mistakes, so the counts are not a forecast of accidents. Use them to compare designs and scenarios run with the same settings: a junction layout or signal plan with fewer crossing conflicts is the safer one of the two. Pedestrians and cyclists are not simulated, so conflicts with them are not counted.
 
