@@ -1,12 +1,12 @@
 {
   "estimate": {
-    "items": "<array b521c10985301240>",
-    "lines": "<array b07dcb1e13730b6c>",
+    "items": "<array 7495fb1648cc19ed>",
+    "lines": "<array 49ab7dcab3a0e29a>",
     "modes": "<array 803670ef84c4de12>",
     "notes": "<array 4f53cda18c2baa0c>"
   },
   "construction": [3396784160, 7380961420, 16040771500],
-  "operating": [67410143.5, 160252279, 409983221],
+  "operating": [67044397.2, 159628184, 408866084],
   "currency": "SYP",
   "country": "SY",
   "income": "LIC",

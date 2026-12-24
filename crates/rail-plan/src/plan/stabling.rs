@@ -44,6 +44,19 @@ impl Stack {
                 .any(|&(_, a, d)| a < arrive_s && d.is_finite() && d > arrive_s)
     }
 
+    /// Purpose: when the last train a train coming in at `arrive_s` would shut in leaves (see
+    /// [`Stack::blocks_one_leaving`]), s; None when it shuts in none.
+    pub(super) fn leaves_after(&self, arrive_s: f64) -> Option<f64> {
+        if !self.dead_end {
+            return None;
+        }
+        self.stays
+            .iter()
+            .filter(|&&(_, a, d)| a < arrive_s && d.is_finite() && d > arrive_s)
+            .map(|&(_, _, d)| d)
+            .reduce(f64::max)
+    }
+
     /// Purpose: whether trains `on` (each `len(v)` long with its gap) leave room for one more of
     /// `extra_m`.
     pub(super) fn fits(&self, on: &[usize], len: &dyn Fn(usize) -> f64, extra_m: f64) -> bool {

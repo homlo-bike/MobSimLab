@@ -231,7 +231,9 @@ impl<'a> Planner<'a> {
                         // Reuse a train already out of the morning stabling first; then a new
                         // one by way of an end-station siding, where it waits for its trip after
                         // coming out early; then one straight from its overnight track.
+                        // A run against the lines' trains last among alike options.
                         let c = fp.cost
+                            + self.depot_against_m(&fp)
                             + match (back, s.layover, has) {
                                 (true, _, _) => 0.0,
                                 (false, true, _) => 0.5e5,
@@ -564,6 +566,12 @@ impl<'a> Planner<'a> {
                     let in_platform = self.m.tracks[s.track].usage == TrackUse::Running
                         || self.m.platforms.iter().any(|p| p.track == s.track);
                     let c = fp.cost
+                        // Between storage tracks, the one reached without running against the lines'
+                        // trains (Damascus: a siding off each track of the branch). Not between
+                        // terminal platforms, where trains stand until needed: there the nearer one
+                        // keeps the line's trains turning (metro sample, one line between two
+                        // terminals without storage: 28 trips instead of 133).
+                        + if in_platform { 0.0 } else { self.depot_against_m(&fp) }
                         + if s.layover { 1.0e5 } else { 0.0 }
                         + if in_platform { 1.0e6 } else { 0.0 };
                     opts.push((c, si, fp, *d));
@@ -609,6 +617,24 @@ impl<'a> Planner<'a> {
                         let room = (ideal - ve.ready_s - 60.0).max(0.0);
                         self.search_time(&mk, ideal, false, room, v, Some(ve.last_run), idx)
                     });
+                // Not in front of a train that leaves after it arrives: then after that train has
+                // left, if the train can wait that long (overtaking test: a regional train ran 43
+                // min empty to the far end of the line while the siding next to its terminal held
+                // an intercity train that left 4 min after it would have come in).
+                let shut_in = found.as_ref().ok().and_then(|(timing, t, _)| {
+                    let arrive = t + timing.profile.total_time_s();
+                    Some((arrive - t, self.stacks[si].leaves_after(arrive)?))
+                });
+                let found = match shut_in {
+                    Some((run_s, gone))
+                        if gone + 60.0 - run_s - ideal <= self.p.max_depot_shift_s =>
+                    {
+                        let from = gone + 60.0 - run_s;
+                        let left = ideal + self.p.max_depot_shift_s - from;
+                        self.search_time(&mk, from, true, left, v, Some(ve.last_run), idx)
+                    }
+                    _ => found,
+                };
                 match found {
                     Ok((timing, t, prev_t)) => {
                         // Not in front of a train that leaves after it arrives.
