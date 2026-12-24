@@ -1,6 +1,6 @@
 {
   "estimate": {
-    "rows": "<array 2cedbbb075f5c0b9>",
+    "rows": "<array 660d9936f0cf7655>",
     "notes": "<array 7bba599e2a9a15f5>",
     "draws": 200,
     "stations": "<object 4b5c6b5005ef7a7b>",
@@ -24,9 +24,9 @@
   "demandRidership": false,
   "coverage": { "people": 413795.777, "jobs": 0 },
   "costs": {
-    "estimate": "<object b5fa866a50e0c960>",
-    "construction": "<array 32bf4df47642c651>",
-    "operating": "<array 2ed3a957fae54203>",
+    "estimate": "<object a240d39ec6fa43c3>",
+    "construction": "<array a299e2dcb36f3674>",
+    "operating": "<array 4f49b1108d16d86c>",
     "currency": "SYP",
     "country": "SY",
     "income": "LIC",
