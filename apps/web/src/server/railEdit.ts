@@ -10,7 +10,7 @@ import { engineTextNow, type EngineText } from "../i18n/engine";
 import { emptyNetwork, rememberIds } from "../features/railways/doc";
 import type { JoinMade } from "../features/railways/joinEnds";
 import { loadRailEngine } from "../features/railways/engine";
-import { addLine, removeLine, trainsFor, updateLine } from "../features/railways/serviceLines";
+import { trainsFor } from "../features/railways/serviceLines";
 import type { NightBand } from "../features/street-lines/serviceBands";
 import type { HeightsSource } from "../features/railways/terrainTiles";
 import { lineKey, takenTracks, takenWays } from "../features/railways/takeover";
@@ -47,22 +47,9 @@ import type {
   Yard,
 } from "../features/railways/types";
 import { vehiclesOffFrom, type PreferencesDoc } from "../workspace/preferences";
-import {
-  buildIt,
-  type Change,
-  checkLine as checkLineIn,
-  done,
-  line as lineIn,
-  linesOnOffer,
-  LINE_KEYS,
-  MAX_FINDINGS,
-  naming,
-  pickKeys,
-  round,
-  setProps,
-  tidy,
-} from "./rail-edit/common";
+import { buildIt, type Change, done, linesOnOffer, MAX_FINDINGS, naming, round } from "./rail-edit/common";
 import { addStationChange, changeStationChange } from "./rail-edit/stations";
+import { addLineChange, changeLineChange, removeLineChange } from "./rail-edit/serviceLines";
 import {
   addChangeoverChange,
   addCrossoversChange,
@@ -512,48 +499,8 @@ export async function railwayChange(
     // From the same build as the tool's findings (terrain heights, streets), as the editor builds it.
     if (needsPins(doc)) doc = pinSwitches(doc, (await buildIt(e, doc, heights)).view);
     const before = railway;
-    let made: number | string | null = null;
-    let madeIds: number[] | undefined;
-    let skipped: number[] = [];
-    let joinMade: JoinMade | null = null;
-    // The change for the handlers in rail-edit/: it reads and sets the railway and what was made above.
-    const ch: Change = {
-      e,
-      prefs,
-      osm,
-      get doc() {
-        return doc;
-      },
-      set doc(d) {
-        doc = d;
-      },
-      get made() {
-        return made;
-      },
-      set made(m) {
-        made = m;
-      },
-      get madeIds() {
-        return madeIds;
-      },
-      set madeIds(ids) {
-        madeIds = ids;
-      },
-      get skipped() {
-        return skipped;
-      },
-      set skipped(k) {
-        skipped = k;
-      },
-      get joinMade() {
-        return joinMade;
-      },
-      set joinMade(j) {
-        joinMade = j;
-      },
-    };
-    const line = (key: string) => lineIn(ch, key);
-    const checkLine = (l: ServiceLine) => checkLineIn(ch, l);
+    // The change the handlers in rail-edit/ read and set: the railway as changed so far, and what was made.
+    const ch: Change = { e, prefs, osm, doc, made: null, madeIds: undefined, skipped: [], joinMade: null };
 
     switch (ask.action) {
       case "add_station":
@@ -613,35 +560,14 @@ export async function railwayChange(
       case "change_changeover":
         changeChangeoverChange(ch, ask);
         break;
-      case "add_line": {
-        const view = e.build(doc, null);
-        const [d, id] = addLine(doc, (view.params.platform_length_m ?? 120) - 5, {
-          empty: true,
-          vehiclesOff: vehiclesOffFrom(prefs),
-          electrification: view.params.electrification,
-          view,
-        });
-        const l = tidy(
-          setProps(
-            d.lines!.find((x) => x.id === id)!,
-            pickKeys(ask, LINE_KEYS) as Partial<ServiceLine>,
-          ),
-        );
-        checkLine(l);
-        doc = updateLine(d, id, () => l);
-        made = id;
+      case "add_line":
+        addLineChange(ch, ask);
         break;
-      }
-      case "change_line": {
-        const old = line(ask.line);
-        const l = tidy(setProps(old, pickKeys(ask, LINE_KEYS) as Partial<ServiceLine>));
-        checkLine(l);
-        doc = updateLine(doc, old.id, () => l);
-        made = old.id;
+      case "change_line":
+        changeLineChange(ch, ask);
         break;
-      }
       case "remove_line":
-        doc = removeLine(doc, line(ask.line).id);
+        removeLineChange(ch, ask);
         break;
       case "take_over":
         await takeOverChange(ch, ask);
@@ -650,7 +576,8 @@ export async function railwayChange(
         await joinEndsChange(ch, ask);
         break;
     }
-    doc = rememberIds(before, doc);
+    const { made, madeIds, skipped, joinMade } = ch;
+    doc = rememberIds(before, ch.doc);
     const { view, terrain } = await buildIt(e, doc, heights);
     // Switches the change placed or moved pinned where they were built, and pinned ones at the chainage a
     // reshaped track gives them now, so the saved chainages match the build.
