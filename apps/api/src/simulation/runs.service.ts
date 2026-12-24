@@ -2030,6 +2030,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       if (s === "completed") continue;
       if (r.kind === "simulation" && r.status === "running" && (await this.pauseStopped(r.id))) {
         r.status = "paused";
+        r.error = SIMULATION_STOPPED;
         continue;
       }
       if (await this.settle(r.id, "failed", WORKER_STOPPED)) {
