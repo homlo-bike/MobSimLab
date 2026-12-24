@@ -31,9 +31,11 @@ period from the web app and is added to the period's energy.
 from __future__ import annotations
 
 import json
+import threading
 from collections.abc import Callable
 from typing import Any
 
+from mobsim_worker.jobs import parallel
 from mobsim_worker.jobs.capacity import CapacityKernel, Outcome, Reporter
 from mobsim_worker.jobs.sweep import VERDICTS
 
@@ -181,13 +183,53 @@ def _overlap(a: tuple[float, float], b: tuple[float, float]) -> tuple[float, flo
     return (lo, hi) if hi > lo else None
 
 
+def _run_days(
+    todo: dict[tuple[Any, ...], tuple[CapacityKernel, dict[str, Any], tuple[float, float]]],
+    first: dict[tuple[Any, ...], tuple[str, str | None]],
+    reporter: Reporter,
+    result: dict[str, Any],
+    workers: int,
+) -> dict[tuple[Any, ...], dict[str, Any]] | None:
+    """Run each distinct day, ``workers`` at once; its summary by key, or None when stopped.
+
+    Each day is reported as it starts, with its day type and weather variant (``first``: the first day type
+    and variant that run it).
+    """
+    shared = parallel.Shared(reporter)
+    keys = list(todo)
+    started = iter(range(1, len(keys) + 1))
+    lock = threading.Lock()
+
+    def run(key: tuple[Any, ...]) -> dict[str, Any] | None:
+        run_kernel, run_params, window = todo[key]
+        dt, variant = first[key]
+        with lock:
+            n = next(started)
+        shared.report({"step": "day", "day_type": dt, "variant": variant, "n": n, "total": len(keys)}, result)
+        if shared.should_stop():
+            return None
+        raw = run_kernel.run(
+            json.dumps({**run_params, "from_s": window[0], "to_s": window[1]}), shared.should_stop
+        )
+        if raw is None:
+            return None
+        return {**_day_summary(json.loads(raw)), "from_s": window[0], "to_s": window[1]}
+
+    found = parallel.map_until(keys, run, workers)
+    return None if found is None else dict(zip(keys, found, strict=True))
+
+
 def run_calendar(
     kernel: CapacityKernel | KernelFactory | None,
     settings: dict[str, Any],
     reporter: Reporter,
     network: str | None = None,
+    side_by_side: int = 0,
 ) -> tuple[Outcome, dict[str, Any]]:
     """Run each day type's representative day and its weather variants, and expand over the periods.
+
+    The days run side by side (``side_by_side`` at once; 0: ``parallel.checks_at_once``), each with its own
+    settings, so the result is the same as one after another.
 
     Args:
         kernel: The rail network and its lines, or a factory that builds the kernel for a network (needed
@@ -202,6 +244,7 @@ def run_calendar(
             switch heating, or null with it).
         reporter: Gets the progress after every step and says when to stop.
         network: The project's network (JSON text), which a factory builds and the heat variants cap.
+        side_by_side: How many days run at once (0: ``parallel.checks_at_once``).
 
     Returns:
         ``"done"`` or ``"stopped"``, with ``{"mode", "notes", "run": {"verdict"}, "day_types", "periods"}``.
@@ -248,7 +291,6 @@ def run_calendar(
         for dt in used:
             steps.append((dt, None))
             steps += [(dt, v) for v in day_types[dt].get("weather", {})]
-        done: dict[tuple[Any, ...], dict[str, Any]] = {}
         kernels: dict[tuple[str, str | None], CapacityKernel] = {}
         if factory is not None and network is not None:
             kernels[("ordinary", None)] = base_kernel
@@ -264,13 +306,11 @@ def run_calendar(
             own = plan["day_types"][dt].get("lines")
             ready = own and factory is not None and network is not None
             day_kernels[dt] = kernel_for("ordinary", network, own) if ready else base_kernel  # type: ignore[arg-type]
-        verdicts: list[str] = []
-        for n, (dt, variant) in enumerate(steps, start=1):
-            if reporter.should_stop():
-                return "stopped", result
-            reporter.report(
-                {"step": "day", "day_type": dt, "variant": variant, "n": n, "total": len(steps)}, result
-            )
+        # What each day and weather variant runs: the kernel, its settings and its window. Days that run the
+        # same (the same key) run once.
+        planned: list[tuple[str, str | None, tuple[Any, ...]]] = []
+        todo: dict[tuple[Any, ...], tuple[CapacityKernel, dict[str, Any], tuple[float, float]]] = {}
+        for dt, variant in steps:
             window = (float(day_types[dt]["from_s"]), float(day_types[dt]["to_s"]))
             own = plan["day_types"][dt].get("lines") if day_kernels[dt] is not base_kernel else None
             run_kernel, run_params, key = day_kernels[dt], params, ("ordinary", window, own)
@@ -285,13 +325,18 @@ def run_calendar(
                 frost = ("delayed_share", "primary_delay_mean_s", "primary_delay_max_s")
                 run_params = {**params, **{k: w[k] for k in frost if k in w}}
                 key = ("cold", window, own)
-            if key not in done:
-                raw = run_kernel.run(
-                    json.dumps({**run_params, "from_s": window[0], "to_s": window[1]}), reporter.should_stop
-                )
-                if raw is None:
-                    return "stopped", result
-                done[key] = {**_day_summary(json.loads(raw)), "from_s": window[0], "to_s": window[1]}
+            planned.append((dt, variant, key))
+            todo.setdefault(key, (run_kernel, run_params, window))
+        if reporter.should_stop():
+            return "stopped", result
+        first: dict[tuple[Any, ...], tuple[str, str | None]] = {}
+        for dt, variant, key in planned:
+            first.setdefault(key, (dt, variant))
+        done = _run_days(todo, first, reporter, result, side_by_side or parallel.checks_at_once())
+        if done is None:
+            return "stopped", result
+        verdicts: list[str] = []
+        for dt, variant, key in planned:
             summary = done[key]
             verdicts.append(summary["verdict"])
             if variant is None:

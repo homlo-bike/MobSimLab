@@ -1,6 +1,10 @@
 import json
+import threading
+import time
 from collections.abc import Callable
 from typing import Any
+
+import pytest
 
 from mobsim_worker.jobs.calendar import capped_network, expand, run_calendar
 
@@ -258,3 +262,63 @@ def test_runs_a_day_type_with_its_own_lines_on_a_kernel_of_its_own() -> None:
     assert len(factory.kernels[1].periods) == 1
     # The lines stay out of the result.
     assert "lines" not in result["day_types"]["sunday"]
+
+
+class SlowKernel(FakeKernel):
+    """A fake kernel whose runs take a moment, and that counts how many go at once."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.going = 0
+        self.most = 0
+        self.lock = threading.Lock()
+
+    def run(self, params_json: str, should_stop: Callable[[], bool] | None = None) -> str | None:
+        with self.lock:
+            self.going += 1
+            self.most = max(self.most, self.going)
+        time.sleep(0.05)
+        try:
+            return super().run(params_json, should_stop)
+        finally:
+            with self.lock:
+                self.going -= 1
+
+
+def test_days_run_side_by_side_give_the_same_result() -> None:
+    counts = {"weekday": 240.5, "weekday.cold": 2, "saturday": 51, "sunday": 51, "holiday": 8}
+    s = plan([{"label": "2027", "counts": counts, "share_of_year": 1}])
+    s["plan"]["weather"] = {"cold": {"delayed_share": 0.4, "primary_delay_mean_s": 300}}
+    one, many = SlowKernel(), SlowKernel()
+    a = run_calendar(one, s, Reporter(), side_by_side=1)
+    reporter = Reporter()
+    b = run_calendar(many, s, reporter, side_by_side=3)
+    assert a == b
+    assert one.most == 1 and many.most > 1
+    # Each distinct day is reported as it starts, with its day type.
+    days = [x for x in reporter.steps if x["step"] == "day"]
+    assert sorted(x["n"] for x in days) == [1, 2, 3]
+    assert {x["day_type"] for x in days} == {"weekday", "sunday"}
+
+
+def test_a_stop_while_days_run_side_by_side_stops_the_calendar() -> None:
+    reporter = Reporter()
+    reporter.stop_after = 2
+    s = plan([{"label": "2027", "counts": {"weekday": 1, "sunday": 1, "holiday": 1}}])
+    s["plan"]["day_types"]["holiday"]["from_s"] = 9 * 3600
+    outcome, result = run_calendar(SlowKernel(), s, reporter, side_by_side=3)
+    assert outcome == "stopped"
+    assert result["periods"] == []
+
+
+def test_the_real_kernel_gives_the_same_calendar_on_more_cores() -> None:
+    pytest.importorskip("mobsim_kernels")
+    from mobsim_worker.jobs.capacity import load_kernel  # noqa: PLC0415
+
+    s = plan([{"label": "2027", "counts": {"weekday": 250, "sunday": 60, "holiday": 8}, "share_of_year": 1}])
+    for dt, (a, b) in {"weekday": (7, 9), "sunday": (8, 10), "holiday": (7, 8)}.items():
+        s["plan"]["day_types"][dt].update(from_s=a * 3600, to_s=b * 3600)
+    kernel = load_kernel("example:metro", "")
+    one = run_calendar(kernel, s, Reporter(), side_by_side=1)
+    many = run_calendar(kernel, s, Reporter(), side_by_side=3)
+    assert one[0] == "done" and one == many
