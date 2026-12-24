@@ -2536,19 +2536,6 @@ vossloh-citylink-fgv-4100:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
-- field: height
-  value: 3.67
-  unit: m
-  basis: documented
-  rationale: 'Sister variant: Vossloh Citylink Mallorca, described as largely the Alicante 4100 design (same 37 m, metre gauge,
-    6 x 140 kW); no Alicante figure published.'
-  source:
-    url: https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF
-    title: Tram Train Citylink Mallorca, Spain (data sheet 716/01-09/12)
-    publisher: Vossloh Kiepe GmbH
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
 - field: consist.sections
   unit: m
   basis: documented
@@ -2565,6 +2552,29 @@ vossloh-citylink-fgv-4100:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+# Standing places estimated (ADR-0026 amendment, 2026-12-22): the makers publish seats only.
+# Passenger places per metre of train (seats + quoted standing) / length over couplers, from the
+# single-deck regional units with quoted standing in the catalogue: FLIRT 756/1 4.49, FLIRT H2 4.58,
+# FLIRT Akku NAH.SH 4.73, LINT 41 erixx 5.41. Standing = places per metre x length - seats, at the
+# low (4.49), median (4.65) and high (5.41) value.
+- field: height
+  value: 3.67
+  unit: m
+  basis: documented
+  rationale: 'Sister variant: Vossloh Citylink Mallorca, described as largely the Alicante 4100 design (same 37 m, metre gauge,
+    6 x 140 kW); no Alicante figure published.'
+  source:
+    url: https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF
+    title: Tram Train Citylink Mallorca, Spain (data sheet 716/01-09/12)
+    publisher: Vossloh Kiepe GmbH
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+# Standing places estimated (ADR-0026 amendment, 2026-12-22): the makers publish seats only.
+# Passenger places per metre of train (seats + quoted standing) / length over couplers, from the
+# single-deck regional units with quoted standing in the catalogue: FLIRT 756/1 4.49, FLIRT H2 4.58,
+# FLIRT Akku NAH.SH 4.73, LINT 41 erixx 5.41. Standing = places per metre x length - seats, at the
+# low (4.49), median (4.65) and high (5.41) value.
 stadler-flirt-bmu-greater-anglia-4-car:
 - field: standingQuoted
   value: 174
@@ -2975,6 +2985,27 @@ bombardier-flexity-berlin-gt8-08zr:
     kind: primary
     checked_via: direct
     note: Read from the dimensioned side and plan views on page 2, 2026-12-22.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 7.105, wheels: [5.082], joint: articulation}
+  - {length: 5.151, wheels: [], joint: articulation}
+  - {length: 4.07, wheels: [2.047], joint: articulation}
+  - {length: 3.76, wheels: [], joint: articulation}
+  - {length: 4.058, wheels: [2.058], joint: articulation}
+  - {length: 5.162, wheels: [], joint: articulation}
+  - {length: 7.105, wheels: [2.023]}
+  source:
+    url: "https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf"
+    title: "Reference for the Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) side view"
+    publisher: "trampicturebook.de"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+
 - field: doorsPerSide
   value: 5
   unit: count
@@ -3022,26 +3053,10 @@ bombardier-flexity-berlin-gt8-08zr:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
-  value:
-  - {length: 7.105, wheels: [5.082], joint: articulation}
-  - {length: 5.151, wheels: [], joint: articulation}
-  - {length: 4.07, wheels: [2.047], joint: articulation}
-  - {length: 3.76, wheels: [], joint: articulation}
-  - {length: 4.058, wheels: [2.058], joint: articulation}
-  - {length: 5.162, wheels: [], joint: articulation}
-  - {length: 7.105, wheels: [2.023]}
-  source:
-    url: "https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf"
-    title: "Reference for the Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) side view"
-    publisher: "trampicturebook.de"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+# Standing places for trains whose import copied the seat count into the total capacity, so
+# they counted no standing places (2026-12-22). No source states standing places for them, so
+# they are estimated as for stadler-flirt-bmu-greater-anglia-4-car above: passenger places per
+# metre (low 4.49, median 4.65, high 5.41) x length - seats. The copied total is removed.
 siemens-class-717:
 - field: totalCapacityQuoted
   remove: true
@@ -4062,6 +4077,8 @@ yutong-v6-14-seat:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+# Bus top speed estimated (ADR-0026 second amendment, 2026-12-22): Yutong publishes none for these
+# export city buses. Central 80 km/h; low 69 and high 95 km/h span the published figures below.
 yutong-zk6126hg:
 - field: topSpeed
   value: 80
@@ -4315,6 +4332,7 @@ yutong-zk6890hg:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+# Looked up 2026-12-22/23 for the buses, coaches, BRT vehicles and trolleybuses (catalogue audit of 22 Dec 2026).
 iveco-daily-rosero-p-city:
 - field: costRecords
   value:
@@ -4452,20 +4470,6 @@ iveco-urbanway-12m-bratislava:
     checked_via: direct
     note: 'quote: ''Oproti druhým dverám vyčlenili priestor pre kočík a invalidný vozík. ... manuálne ovládanej výklopnej
       plošiny a možnosťou pokľaknutia vozidla'''
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Front overhang 2 720 mm and wheelbase 6 120 mm from Iveco's Urbanway 12 m diesel sheet (12 090 mm bus, 3 250 mm rear overhang). The Bratislava buses are 12 000 mm long with the same 6 120 mm wheelbase (imhd.sk, https://imhd.sk/ba/popis-typu-vozidla/790/Iveco-Urbanway-12M), so the front axle is kept at 2.72 m and the 90 mm difference is left to the rear overhang."
-  value:
-  - {length: 12.0, wheels: [2.72, 8.84]}
-  source:
-    url: "https://www.ivecobus.com/czech/-/media/IvecoBus/International/pdf/schede-tecniche/urbanway/URBANWAY-Diesel-12m.pdf"
-    title: "URBANWAY 12 m Low Floor Cursor 9 Diesel Euro VI/E (technical sheet)"
-    publisher: "Iveco Bus"
-    accessed: "2026-12-23"
-    kind: "primary"
-    checked_via: "search-snippet"
-    note: "snippet: 'Overall length 12,090 mm; Front overhang 2,720 mm; Rear overhang 3,250 mm', wheelbase 6,120 mm. The host is not reachable from this environment, 2026-12-23."
 iveco-urbanway-18m-banska-bystrica:
 - field: turningCircle
   value: 23.45
@@ -5475,20 +5479,6 @@ iveco-crossway-le-line-12m-arriva-bratislava:
     checked_via: direct
     note: 'quote: ''Priestor pre kočík a invalidný vozík vyčlenili oproti druhým dverám, pri ktorých zároveň osadili manuálnu
       výklopnú plošinu.'''
-- field: consist.sections
-  unit: m
-  basis: cited
-  rationale: "Front overhang 2 725 mm, wheelbase 6 030 mm, rear overhang 3 295 mm (12 050 mm)."
-  value:
-  - {length: 12.05, wheels: [2.725, 8.755]}
-  source:
-    url: "https://www.bahnbus.lima-city.de/technischedaten/IVECO2025/CROSSWAY%20LE%20Line%20-%20DIESEL%20C9-T7%20-%20108-12-13m.pdf"
-    title: "CROSSWAY LE Line - DIESEL C9-T7 - 10.8/12/13 m (Iveco Bus datasheet, third-party mirror)"
-    publisher: "Iveco Bus (mirror bahnbus.lima-city.de)"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "search-snippet"
-    note: "snippet: 'TURNING RADIUS (CURB TO CURB) 7,300 mm 8,870 mm 10,070 mm' and wall-to-wall '9,140 10,720 11,930 mm'; for the 12 m bus front overhang 2,725 mm, wheelbase 6,030 mm, rear overhang 3,295 mm, overall 12,050 mm. Same figures in ivecocr.cz City datasheet snippet. Both hosts blocked."
 iveco-evadys-12m:
 - field: floorHeight
   value: 344
@@ -6905,6 +6895,7 @@ scania-citywide-lf-12-cng-zvolen:
     kind: "primary"
     checked_via: "direct"
     note: "Reference of the redrawn side view; positions read off that view, 2026-12-22."
+
 siemens-s70-twin-cities:
 - field: floorHeight
   value: 356
@@ -7076,6 +7067,8 @@ siemens-s700-san-diego:
     kind: "primary"
     checked_via: "direct"
     note: "Side elevation scaled to the length over couplers; read by the trams and light rail drawing work, 2026-12-22."
+# Rail vehicle values looked up 2026-12-23 from maker and operator data sheets first, then trade press
+# and Wikipedia; each entry names its source. costRecords entries add published order values.
 siemens-avenio-munich-4-car:
 - field: doorsPerSide
   value: 8
@@ -8541,24 +8534,6 @@ pesa-swing-120na-warsaw:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "No maker drawing was found. Section lengths and bogie centres were read off the reviewed side view (vehicles/_schematics), which was drawn to the 30.12 m length from side photos (https://transphoto.org/photo/747886/, https://transphoto.org/photo/1050221/, https://transphoto.org/model/1648/): 28.12 m of bodies plus four 0.5 m bellows. The tram is single-ended; sections are listed from the driving cab, with the three bogie-carrying modules and two suspended ones."
-  value:
-  - {length: 5.76, wheels: [3.935], joint: articulation}
-  - {length: 6.43, wheels: [], joint: articulation}
-  - {length: 3.87, wheels: [2.03], joint: articulation}
-  - {length: 6.44, wheels: [], joint: articulation}
-  - {length: 5.62, wheels: [2.245]}
-  source:
-    url: "https://transphoto.org/photo/1295004/"
-    title: "Reference for the PESA Swing (120Na Warsaw) side view"
-    publisher: "transphoto.org"
-    accessed: "2026-12-22"
-    kind: "secondary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 skoda-10t-portland:
 - field: costRecords
   value:
@@ -12087,15 +12062,20 @@ deutsche-bundesbahn-n-wagen-class-218-4-coach:
     checked_via: direct
 - field: consist.sections
   unit: m
-  basis: cited
-  rationale: Class 218 16.40 m over buffers with 8.60 m bogie centres, centred; each n-Wagen 26.40 m over buffers with
-    19.00 m bogie centres, centred. Lengths over buffers, so the sections add up to the set length with no gaps.
+  basis: documented
+  rationale: Body lengths, with the end buffers counted in the end sections. Class 218 16.40 m over buffers with
+    8.60 m bogie centres, centred, and 0.65 m buffers at each end, so the first section runs from the front buffer
+    to the body's rear end (15.75 m). Each n-Wagen 26.40 m over buffers with 19.00 m bogie centres, centred; its body
+    is 26.0 m with 0.2 m buffers at each end, so the bogies are 3.5 m from the body ends. The last coach keeps its
+    rear buffers (26.2 m). The gaps at the joints are the buffers (0.85 m behind the 218, 0.4 m between coaches),
+    and the sections plus the gaps add up to the 122.0 m set length. Buffer depths are read off side photos against
+    the published lengths.
   value:
-  - {length: 16.4, wheels: [3.9, 12.5], joint: coupler}
-  - {length: 26.4, wheels: [3.7, 22.7], joint: coupler}
-  - {length: 26.4, wheels: [3.7, 22.7], joint: coupler}
-  - {length: 26.4, wheels: [3.7, 22.7], joint: coupler}
-  - {length: 26.4, wheels: [3.7, 22.7]}
+  - {length: 15.75, wheels: [3.9, 12.5], joint: coupler}
+  - {length: 26.0, wheels: [3.5, 22.5], joint: coupler}
+  - {length: 26.0, wheels: [3.5, 22.5], joint: coupler}
+  - {length: 26.0, wheels: [3.5, 22.5], joint: coupler}
+  - {length: 26.2, wheels: [3.5, 22.5]}
   source:
     url: https://de.wikipedia.org/wiki/N-Wagen
     title: n-Wagen
@@ -12223,26 +12203,30 @@ indian-railways-lhb-wdm-3a-15-coach:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: WDM-3A 17.132 m over couplers with 10.516 m pivot centres (English Wikipedia), centred; each LHB coach
-    24.0 m coupler to coupler with 14.9 m bogie centres (English Wikipedia), centred. Lengths over couplers, so the
-    sections add up to the train length with no gaps. The power cars are drawn on the same 24 m LHB shell.
+  rationale: Body lengths, with the end couplers counted in the end sections. WDM-3A 17.132 m over couplers with
+    10.516 m pivot centres (English Wikipedia), centred; the first section runs from the front coupler to the body's
+    rear end (16.65 m). Each LHB coach 24.0 m coupler to coupler with 14.9 m bogie centres (English Wikipedia),
+    centred, on a 23.54 m body (IRIMEE), so the bogies are 4.32 m from the body ends. The last coach keeps its rear
+    coupler (23.77 m). The gaps at the joints are the couplers (0.712 m behind the locomotive, 0.46 m between
+    coaches), and the sections plus the gaps add up to the 377.132 m train length. The power cars are drawn on the
+    same LHB shell.
   value:
-  - {length: 17.132, wheels: [3.308, 13.824], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45]}
+  - {length: 16.65, wheels: [3.308, 13.824], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.77, wheels: [4.32, 19.22]}
   source:
     url: https://en.wikipedia.org/wiki/LHB_coach
     title: LHB coach
