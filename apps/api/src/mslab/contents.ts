@@ -155,6 +155,8 @@ export class MslabContentsService {
                + coalesce(octet_length(r.result::text), 0)
                + coalesce((SELECT octet_length(p.data) FROM simulation.run_replay p WHERE p.run_id = r.id), 0)
                + coalesce((SELECT sum(octet_length(f.content)) FROM simulation.run_file f WHERE f.run_id = r.id), 0)
+               -- A file carries each run's street tiles in its network, base64 (street-tiles.ts).
+               + coalesce((SELECT octet_length(t.data) * 4 / 3 FROM simulation.street_tiles t WHERE t.id = r.tiles_id), 0)
              ), 0) AS bytes,
              count(*) AS n, max(r.finished_at) AS at
       FROM simulation.run r

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import threading
 import time
@@ -440,3 +441,29 @@ def test_the_ridership_steps_riders_set_the_stops_dwells_of_the_rail_lines(monke
     # 90,000 riders a weekday at A: trains stand there far longer than the usual 20 s.
     dwells = built[0]["service_lines"][0]["stop_dwells_s"]
     assert dwells[0] > 100
+
+
+def test_a_run_reads_its_street_tiles_from_its_tile_set(monkeypatch: Any) -> None:
+    # 0061: TAKE gives the run's tile set next to its network, and the road run gets the same tiles as before.
+    tiles = ["<osm>x</osm>"]
+    packed = gzip.compress(json.dumps(tiles).encode())
+    conn = SimulationConn()
+    seen: list[Any] = []
+
+    def take(sql: str, params: Any = None) -> Rows:
+        conn.statements.append((sql, params))
+        if sql == runner.TAKE:
+            return Rows(
+                ("road", {"params": {}}, json.dumps({}), json.dumps({"lines": []}), False, None, packed)
+            )
+        return Rows((False, False))
+
+    conn.execute = take  # type: ignore[method-assign]
+
+    def road(settings: Any, scenario: Any, given: Any, reporter: Any) -> Any:
+        seen.append(given)
+        return "done", {}, None
+
+    job = Job(id="00000000-0000-0000-0000-000000000008", data={"runId": "r"}, attempt=0)
+    assert runner.process(conn, FakeQueue(), job, threading.Event(), road=road) == "done"  # type: ignore[arg-type]
+    assert seen == [tiles]

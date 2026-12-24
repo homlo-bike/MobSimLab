@@ -256,9 +256,12 @@ describe("jobs process", () => {
     expect(here).not.toHaveBeenCalled();
     expect(there).toHaveBeenCalled();
     expect(send).toHaveBeenCalledTimes(1);
-    const run = await su.query(`SELECT status, job_id, network FROM simulation.run WHERE id = $1`, [id]);
+    const run = await su.query(`SELECT status, job_id, network, tiles_id FROM simulation.run WHERE id = $1`, [
+      id,
+    ]);
     expect(run.rows[0]).toMatchObject({ status: "queued", job_id: "00000000-0000-4000-8000-000000000002" });
-    expect(JSON.parse(run.rows[0].network)).toMatchObject({ rail: null, tiles_gz: expect.any(String) });
+    expect(JSON.parse(run.rows[0].network)).toMatchObject({ rail: null });
+    expect(run.rows[0].tiles_id).toMatch(/^[0-9a-f]{64}$/);
 
     // A job taken again (its process stopped) skips the run whose tiles are in, so it is not loaded or queued twice.
     there.mockClear();

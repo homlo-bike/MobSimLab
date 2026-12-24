@@ -28,6 +28,7 @@ import type { CapacitySettings, SweepDesign, SweepMetric } from "./params";
 import { type JobState, RunQueue } from "./queue";
 import { MAX_ROAD_TILES, type RoadScenario, type RoadSettings, roadTiles, tileOf, withHeights } from "./road";
 import { TerrainService } from "../terrain/terrain.service";
+import { dropUnusedStreetTiles, keepStreetTiles, moveStreetTiles, streetsNotLoaded } from "./street-tiles";
 import type { CalendarPlan, CalendarSettings } from "./calendar";
 import { type LineDesignParams, workerSettings } from "./line-design";
 import { type ProjectPrefs, projectValues } from "../agents/values";
@@ -722,7 +723,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       .select(["lines", "input"])
       .where("id", "=", runId)
       .where("kind", "=", "simulation")
-      .where(sql<number>`strpos(network, '"tiles_gz"')`, "=", 0)
+      .where(streetsNotLoaded)
       .executeTakeFirst();
     const own = sim ? (JSON.parse(sim.lines) as { road: RoadScenario | null; demand?: string }) : null;
     if (own && (own.road || own.demand)) {
@@ -1420,16 +1421,25 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
 
   /**
    * Purpose: in the jobs process (ADR-0054), load the street tiles of the runs the API queues, one at a time, and
-   * look every few minutes for runs whose job ended without loading them (`failLost`).
+   * look every few minutes for runs whose job ended without loading them (`failLost`) and for street tile sets no
+   * run points to any more (`street-tiles.ts`). Once at the start, the tiles of runs kept before 0061 move out of
+   * their networks, in the background.
    */
   async workQueue(): Promise<void> {
     if (!this.jobs) return;
     await this.failLost().catch((e: unknown) =>
       this.log.warn(`looking for lost street loadings: ${String(e)}`),
     );
+    void moveStreetTiles(this.db).then(
+      (n) => n && this.log.log(`moved the street tiles of ${n} runs to their shared sets`),
+      (e: unknown) => this.log.warn(`moving runs' street tiles to their shared sets: ${String(e)}`),
+    );
     this.sweep = setInterval(() => {
       void this.failLost().catch((e: unknown) =>
         this.log.warn(`looking for lost street loadings: ${String(e)}`),
+      );
+      void dropUnusedStreetTiles(this.db).catch((e: unknown) =>
+        this.log.warn(`removing unused street tile sets: ${String(e)}`),
       );
     }, LOST_STREETS_SWEEP_MS);
     this.sweep.unref?.();
@@ -1451,7 +1461,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       .where("id", "=", job.runId)
       .where("status", "=", "queued")
       .where("job_id", "is", null)
-      .where(sql<number>`strpos(network, '"tiles_gz"')`, "=", 0)
+      .where(streetsNotLoaded)
       .executeTakeFirst();
     if (!waiting) return;
     await this.prepareStreets(job.runId, job.projectId, job.kind, job.tiles, job.gbfsUrl, job.simulation);
@@ -1470,7 +1480,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       .where("status", "=", "queued")
       .where("job_id", "is", null)
       .where("kind", "in", ["demand", "road", "simulation"])
-      .where(sql<number>`strpos(network, '"tiles_gz"')`, "=", 0)
+      .where(streetsNotLoaded)
       .execute();
     const lost = new Set<string>();
     for (const { id } of rows) {
@@ -1615,21 +1625,22 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
               ) as { rail?: string | null }
             ).rail
           : undefined;
-      // A city's street tiles are large; gzipped they fit the run's network column.
-      const networkOf = (gz: Buffer) =>
+      // The run's network without its street tiles, which are kept once per distinct set (`street-tiles.ts`).
+      const networkOf = () =>
         JSON.stringify({
           ...(kind === "simulation" ? { rail: rail ?? null } : {}),
-          tiles_gz: gz.toString("base64"),
           ...(kind === "simulation" && simulation ? { road_tiles: simulation.roadTiles } : {}),
           ...(bikes && !ridershipDropped ? { bikes } : {}),
         });
-      let network = networkOf(packed);
-      if (network.length > MAX_ROAD_NETWORK_CHARS && kind === "simulation" && roadCount < tiles.length) {
+      // The size the run's tiles and network had together when the tiles were base64 in the network: the limit
+      // a dense area is held to, as before.
+      const sizeOf = (gz: Buffer) => Math.ceil(gz.length / 3) * 4 + networkOf().length;
+      if (sizeOf(packed) > MAX_ROAD_NETWORK_CHARS && kind === "simulation" && roadCount < tiles.length) {
         ridershipDropped ??= "the streets of the demand model's zones are too large for one run";
         const road = (JSON.parse(gunzipSync(packed).toString()) as string[]).slice(0, roadCount);
-        network = networkOf(gzipSync(JSON.stringify(road)));
+        packed = gzipSync(JSON.stringify(road));
       }
-      if (network.length > MAX_ROAD_NETWORK_CHARS) {
+      if (sizeOf(packed) > MAX_ROAD_NETWORK_CHARS) {
         await this.settle(
           id,
           "failed",
@@ -1645,13 +1656,18 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       // in yet takes them, so of two loadings only the first to finish queues the run.
       if (!mine()) return;
       const without = ridershipDropped ? await this.withoutRidership(id, ridershipDropped) : {};
-      const stored = await this.db
-        .updateTable("simulation.run")
-        .set({ network, ...without, ...(kind === "demand" ? {} : { progress: null }) })
-        .where("id", "=", id)
-        .where("status", "=", "queued")
-        .where(sql<number>`strpos(network, '"tiles_gz"')`, "=", 0)
-        .executeTakeFirst();
+      const network = networkOf();
+      const tilesKept = packed;
+      const stored = await this.db.transaction().execute(async (tx) => {
+        const tilesId = await keepStreetTiles(tx, tilesKept);
+        return tx
+          .updateTable("simulation.run")
+          .set({ network, tiles_id: tilesId, ...without, ...(kind === "demand" ? {} : { progress: null }) })
+          .where("id", "=", id)
+          .where("status", "=", "queued")
+          .where(streetsNotLoaded)
+          .executeTakeFirst();
+      });
       if (!Number(stored.numUpdatedRows)) {
         this.log.log(`${kind} run ${id}: stopped while its street tiles loaded`);
         return;
