@@ -1,8 +1,8 @@
 use super::findings::group_gentle_curves;
 use super::*;
 use crate::geom::at_s;
-use crate::issue::Severity;
-use crate::model::{Level, Power, TrackUse};
+use crate::issue::{fmt_m, msg, Severity};
+use crate::model::{Anchor, Level, Power, SwitchKind, TrackUse};
 use crate::params::defaults;
 
 #[test]

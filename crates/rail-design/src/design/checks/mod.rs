@@ -2,5 +2,6 @@
 //! findings of the same severity keep the order they were found in.
 
 pub(super) mod crossings;
+pub(super) mod stations;
 pub(super) mod switches;
 pub(super) mod tracks;
