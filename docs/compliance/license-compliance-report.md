@@ -92,7 +92,7 @@
 |------|---------|--------|
 | PostgreSQL (separate container) | PostgreSQL License | ✅ |
 | PostGIS (separate container) | GPL-2.0-or-later | ✅ Separate program |
-| `postgis/postgis` image | MIT (Dockerfile) + contents | ✅ |
+| `imresamu/postgis` image (multi-arch build of the `postgis/postgis` Dockerfiles) | MIT (Dockerfile) + contents | ✅ |
 | GDAL/OGR | MIT (some drivers other licences) | ✅ Build without non-free drivers |
 | osmium-tool | GPL-3.0 (verified 2026-10-27) | ✅ Separate program |
 | libosmium | BSL-1.0 | ✅ |
