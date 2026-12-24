@@ -241,7 +241,31 @@ describe("project data cache (#140 step 4)", () => {
     expect(decodeGrid(encodeGrid(null))).toBeNull();
     expect(decodeGrid("not json")).toBeUndefined();
     expect(decodeGrid('{"w":3,"h":2,"z":"AAAA"}')).toBeUndefined();
+    expect(decodeGrid(encodeGrid({ ...g, stepLon: 0 }))).toBeUndefined();
     expect(heightGridKey([-0.001, 50.999])).toBe("g:-1,5099");
+  });
+
+  it("forgets old single points instead of moving them where the tile's grid is kept", async () => {
+    const { c, rows } = memoryCache();
+    rows.set(`${P}|height|g:710,5010`, "{}");
+    rows.set(`${P}|height|7.10000,50.10000`, "71");
+    rows.set(`${P}|height|7.20000,50.20000`, "72");
+    c.heightPoints = pointsOf(rows, [P]);
+    const terrain = new TerrainService({} as never, {} as never, undefined, undefined, c);
+    expect(await terrain.movePoints(60_000)).toBe("done");
+    expect([...rows.keys()].sort()).toEqual([`${P}|height|g:710,5010`, `${P}|height|t:720,5020`]);
+  });
+
+  it("reads a kept grid that does not lie over its tile live again", async () => {
+    const { client, fetchImpl } = cogHost();
+    const { c, rows } = memoryCache();
+    const elsewhere = { width: 2, height: 2, originLon: 9, originLat: 52, stepLon: 0.1, stepLat: 0.1 };
+    rows.set(`${P}|height|g:750,5050`, encodeGrid({ ...elsewhere, values: Float32Array.from([1, 1, 1, 1]) }));
+    const terrain = new TerrainService(client, {} as never, noImport() as never, undefined, c);
+    const h = await terrain.heights([[7.505, 50.505]], P);
+    expect(h.live).toBe(1);
+    expect(h.values).toEqual([await client.elevation(7.505, 50.505)]);
+    expect(fetchImpl).toHaveBeenCalled();
   });
 
   it("adds no more heights to a point tile that holds MAX_TILE_HEIGHTS when moving points into it", async () => {

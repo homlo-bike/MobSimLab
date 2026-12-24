@@ -212,6 +212,15 @@ function gridHeight(g: DemTile, p: LonLat): number | null {
   return sample(g, Math.min(Math.max(p[0], w), e), Math.min(Math.max(p[1], s), n));
 }
 
+/** Purpose: whether a grid lies over the whole 0.01° tile of its key (within a hundredth of its pixel). */
+function overTile(g: DemTile, key: string): boolean {
+  const [w, s, e, n] = tileBounds(g);
+  const [tw, ts, te, tn] = gridBox(key);
+  const ex = g.stepLon / 100;
+  const ey = g.stepLat / 100;
+  return w <= tw + ex && s <= ts + ey && e >= te - ex && n >= tn - ey;
+}
+
 /** Purpose: a tile's `[west, south, east, north]` from its key (`g:x,y` or `t:x,y`). */
 function gridBox(key: string): [number, number, number, number] {
   const [x, y] = key.slice(2).split(",").map(Number) as [number, number];
@@ -248,7 +257,8 @@ export function decodeGrid(body: string): DemTile | null | undefined {
       stepLon: n("dlon"),
       stepLat: n("dlat"),
     };
-    if (![g.originLon, g.originLat, g.stepLon, g.stepLat].every(Number.isFinite)) return undefined;
+    if (![g.originLon, g.originLat].every(Number.isFinite) || !(g.stepLon > 0) || !(g.stepLat > 0))
+      return undefined;
     return { ...g, values: decodeValues(Buffer.from(o.z, "base64"), w, h) };
   } catch {
     return undefined;
@@ -401,6 +411,18 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
         if (!tile) added.set(t, (tile = new Map()));
         tile.set(key, h);
       }
+      // A tile whose grid is kept already: its points are only forgotten (the grid is read before them).
+      const grids = await kept.getOwn(
+        projectId,
+        "height",
+        [...added.keys()].map((t) => `g:${t.slice(2)}`),
+      );
+      for (const [key, t] of tileOf)
+        if (grids.has(`g:${t.slice(2)}`)) {
+          gone.push(key);
+          tileOf.delete(key);
+          added.delete(t);
+        }
       if (added.size) await this.keepTiles(projectId, added);
       // What the tiles hold now: a point is forgotten when its tile holds it or is full.
       const tiles = new Map(
@@ -619,7 +641,8 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
     if (ask.length)
       for (const [k, body] of await this.kept!.getOwn(projectId, "height", ask)) {
         const g = decodeGrid(body);
-        if (g === undefined) continue;
+        // A grid that cannot be read or does not lie over its tile (a damaged project file) is read live again.
+        if (g === undefined || (g && !overTile(g, k))) continue;
         out.set(k, g);
         this.remember(projectId, k, g);
       }
