@@ -2,7 +2,7 @@ use super::findings::group_gentle_curves;
 use super::*;
 use crate::geom::at_s;
 use crate::issue::Severity;
-use crate::model::{Level, Power};
+use crate::model::{Level, Power, TrackUse};
 
 #[test]
 fn a_geometry_build_lays_out_the_same_tracks_without_the_checks() {
