@@ -14,6 +14,27 @@ import { consoleText, withConsole } from "./console";
 
 afterEach(cleanup);
 
+/** The live connection's `results` pings, driven by the tests (collab/live.ts). */
+const pings = vi.hoisted(() => ({ n: 0, listeners: new Set<(n: number) => void>() }));
+vi.mock("../src/collab/live", async (orig) => {
+  const react = await import("react");
+  return {
+    ...(await orig<object>()),
+    useLiveChange: () => {
+      const [n, setN] = react.useState(pings.n);
+      react.useEffect(() => {
+        pings.listeners.add(setN);
+        return () => void pings.listeners.delete(setN);
+      }, []);
+      return { pings: n, up: true };
+    },
+  };
+});
+function ping() {
+  pings.n++;
+  for (const l of pings.listeners) l(pings.n);
+}
+
 /** A project's saved results in memory. */
 function memoryResults(start: Record<string, { value: unknown; inputs: string }> = {}) {
   const store = new Map(
@@ -54,6 +75,29 @@ describe("saved result format", () => {
     expect([...back.u8]).toEqual([1, 2, 3]);
     expect(back.byScenario.get("all")).toEqual([{ jobs: 3 }]);
     expect(resultFromJson(JSON.stringify({ version: 99, value: 1 }))).toBeUndefined();
+  });
+});
+
+describe("saved results someone else changed", () => {
+  it("reads a result again only when the live ping shows a different one", async () => {
+    const { api, store } = memoryResults({ noise: { value: { a: 1 }, inputs: "k1" } });
+    api.list = vi.fn(async () => [...store].map(([kind, v]) => ({ kind, inputs: v.inputs })));
+    const { result } = renderHook(() => useSavedResult<{ a: number }>(api, "noise", "k1", true));
+    await waitFor(() => expect(result.current.saved?.value).toEqual({ a: 1 }));
+    expect(api.load).toHaveBeenCalledTimes(1);
+    // A ping for a result that did not change: the list is read, the body is not.
+    act(() => ping());
+    await waitFor(() => expect(api.list).toHaveBeenCalledTimes(1));
+    expect(api.load).toHaveBeenCalledTimes(1);
+    // Someone else saved a new one: it is read and shown, out of date against this page's inputs.
+    store.set("noise", { value: { a: 2 }, inputs: "k2", computedAt: null });
+    act(() => ping());
+    await waitFor(() => expect(result.current.saved?.value).toEqual({ a: 2 }));
+    expect(result.current.state).toBe("stale");
+    // Someone removed it.
+    store.delete("noise");
+    act(() => ping());
+    await waitFor(() => expect(result.current.saved).toBeNull());
   });
 });
 

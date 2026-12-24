@@ -74,7 +74,7 @@ function placed(a: AgentAt, before: Where | null): Where | null {
 }
 
 /** What the database announces a change of (db/migrations/0049_live_changes.sql); also the ping's event name. */
-export const LIVE_CHANGE_KINDS = ["runs", "imports", "population"] as const;
+export const LIVE_CHANGE_KINDS = ["runs", "imports", "population", "results"] as const;
 export type LiveChangeKind = (typeof LIVE_CHANGE_KINDS)[number];
 /** Shortest time between two pings of one kind for one project, ms. */
 export const CHANGE_EVERY_MS = 300;

@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { csrfHeader } from "../session/csrf";
 import type { ResultState } from "./SavedResultNotice";
 import { engineErrorText, withApiMsg } from "../i18n/engine";
+import { useLiveChange } from "../collab/live";
 
 /** Kinds of result a project keeps (apps/api/src/projects/results.ts `RESULT_KINDS`). */
 export type ResultKind =
@@ -39,6 +40,8 @@ export interface ResultsApi {
   load<T>(kind: ResultKind): Promise<SavedResult<T> | null>;
   /** Keep a newly worked out result, replacing the one before; resolves to when it was saved. */
   save(kind: ResultKind, value: unknown, inputs: string): Promise<string | null>;
+  /** The project's saved results without their bodies: kind and input fingerprint (where the API offers it). */
+  list?(): Promise<{ kind: string; inputs: string }[]>;
 }
 
 function toBase64(bytes: Uint8Array): string {
@@ -188,6 +191,13 @@ export function projectResults(
       }
       return ((await res.json()) as { computedAt?: string }).computedAt ?? null;
     },
+    async list() {
+      const res = await fetchImpl(`/api/projects/${encodeURIComponent(projectId)}/results`, {
+        credentials: "same-origin",
+      });
+      if (!res.ok) throw new Error(`Listing the saved results failed (${res.status})`);
+      return ((await res.json()) as { results?: { kind: string; inputs: string }[] }).results ?? [];
+    },
   };
 }
 
@@ -206,8 +216,9 @@ export interface SavedResultHandle<T> {
 }
 
 /**
- * Purpose: a tool's saved result of one kind: loaded once, compared with the fingerprint of its inputs now, and
- * replaced by the tool's newly worked out results.
+ * Purpose: a tool's saved result of one kind: loaded on opening, read again when someone else saves a different one
+ * (the live connection's `results` ping), compared with the fingerprint of its inputs now, and replaced by the tool's
+ * newly worked out results.
  * Inputs: the project's results (null: none to read, as in tests), the kind, the inputs' fingerprint now, and
  * whether the planner may save.
  */
@@ -239,6 +250,28 @@ export function useSavedResult<T>(
       live = false;
     };
   }, [api, kind]);
+  // Someone saved or removed a result of the project: only the list (no bodies) is read, and this kind's body only
+  // when its fingerprint differs from the one held, so a result this page saved itself is not read back.
+  const changes = useLiveChange("results").pings;
+  const firstChanges = useRef(changes);
+  const heldInputs = useRef<string | null>(null);
+  heldInputs.current = saved?.inputs ?? null;
+  useEffect(() => {
+    if (!api?.list || changes === firstChanges.current) return;
+    let live = true;
+    api
+      .list()
+      .then(async (all) => {
+        const now = all.find((r) => r.kind === kind);
+        if (!live || (now?.inputs ?? null) === heldInputs.current) return;
+        const r = now ? await api.load<T>(kind) : null;
+        if (live) setSaved(r);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [api, kind, changes]);
   const save = useCallback(
     (value: T, keyNow: string) => {
       if (!api || !canSave) return;
