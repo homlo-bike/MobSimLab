@@ -83,6 +83,24 @@
         "yutong-zk6126hg"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.17,
+          "wheels": [
+            2.74,
+            8.74
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-bus-co-ltd-zk6126hg-specifications-november-2025-ed"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.yutong.ph/products/ZK6126HG.shtml, https://en.yutong.com/products/ZK6126HG.shtml."
     }
   },
   "turningCircle": {

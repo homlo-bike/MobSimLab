@@ -95,6 +95,31 @@
         "yutong-zk6186hg-premium-low-entry-brt"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 10.6,
+          "wheels": [
+            2.9,
+            9.3
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.57,
+          "wheels": [
+            3.6
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-bus-co-ltd-zk6186hg-premium-low-entry-brt-bus-octob"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.yutong.com/af/products/ZK6186HG.shtml, https://en.yutong.com/products/ZK6186HG.shtml."
     }
   },
   "turningCircle": {

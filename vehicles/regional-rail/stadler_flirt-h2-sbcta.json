@@ -76,6 +76,40 @@
         "stadler-flirt-h2-san-bernardino-county-transport"
       ],
       "rationale": "Described as a two-car regional train with a hydrogen power pack (Bo'2'2'Bo'); the power pack is not counted as a passenger car, as in the other FLIRT bi-mode records."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 21.02,
+          "wheels": [
+            5.65,
+            19.94
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 8.38,
+          "wheels": [
+            1.08,
+            7.3
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.02,
+          "wheels": [
+            1.08,
+            15.37
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-flirt-h2-san-bernardino-county-transport"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/en/solutions/references/flirt-h2-sbcta, https://www.flickr.com/search/?text=ZEMU%20Arrow%20Redlands%20hydrogen%20train."
     }
   },
   "axleLoadMax": {

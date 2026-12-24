@@ -94,6 +94,25 @@
       "sources": [
         "yutong-yutong-t15e-technical-parameters"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 14.95,
+          "wheels": [
+            2.75,
+            9.85,
+            11.365
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-yutong-t15e-technical-parameters"
+      ],
+      "rationale": "Wheelbase 7 100 + 1 515 mm on a 14 950 mm body; the 2.75 m front overhang is read off the reviewed side view."
     }
   },
   "turningCircle": {

@@ -110,6 +110,112 @@
         "daily-nation-madaraka-express-adds-coaches-to-cater-f"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 20.0,
+          "wheels": [
+            4.3,
+            15.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.05,
+          "wheels": [
+            3.75,
+            21.75
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "daily-nation-madaraka-express-adds-coaches-to-cater-f"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

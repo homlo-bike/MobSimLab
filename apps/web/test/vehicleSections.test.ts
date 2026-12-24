@@ -42,7 +42,7 @@ describe("vehicleLayout", () => {
     expect(l.sections.slice(0, 2).map((s) => s.jointToNext)).toEqual(["articulation", "articulation"]);
     expect(l.sections[2]!.jointToNext).toBeNull();
     expect(l.assumed).not.toContain("axles");
-    expect(l.assumed).toContain("joints");
+    expect(l.assumed).not.toContain("joints");
   });
 
   it("hangs the Flexity Outlook's two modules between its wheeled ones", () => {
@@ -54,7 +54,8 @@ describe("vehicleLayout", () => {
     expect(l.kind).toBe("rail");
     expect(l.sections.map((s) => s.hung)).toEqual([false, true, false, true, false]);
     expect(l.sections.map((s) => s.pivotsM.length)).toEqual([1, 0, 1, 0, 1]);
-    for (const s of l.sections.filter((x) => !x.hung)) expect(s.pivotsM[0]).toBeCloseTo(s.lengthM / 2, 6);
+    // Researched (vehicles/_import/additions.yaml): read off the side view from the cab end.
+    expect(pivotsFromFront(l.sections)).toEqual([[4.55], [], [15.1], [], [25.8]]);
     expect(total(l.sections)).toBeCloseTo(30.2, 6);
     expect(l.sections.slice(0, 4).every((s) => s.jointToNext === "articulation")).toBe(true);
   });
@@ -70,7 +71,7 @@ describe("vehicleLayout", () => {
     const [a, b, c, d] = l.sections.map((s) => s.lengthM);
     expect(a).toBeCloseTo(d!, 6);
     expect(b).toBeCloseTo(c!, 6);
-    expect(a! / b!).toBeCloseTo(23.19 / 22.86, 6);
+    expect(a! / b!).toBeCloseTo(23.04 / 22.56, 6);
     expect(l.sections.every((s) => s.pivotsM.length === 2 && s.jointToNext !== "articulation")).toBe(true);
     expect(l.assumed).not.toContain("section_lengths");
   });

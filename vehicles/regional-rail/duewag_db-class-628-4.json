@@ -94,6 +94,32 @@
       "sources": [
         "deutsche-bahn-ag-einsatzmerkblatt-fur-eisenbahnfahrzeuge"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 22.97,
+          "wheels": [
+            4.4,
+            19.5
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.97,
+          "wheels": [
+            3.47,
+            18.57
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "deutsche-bahn-ag-einsatzmerkblatt-fur-eisenbahnfahrzeuge"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {

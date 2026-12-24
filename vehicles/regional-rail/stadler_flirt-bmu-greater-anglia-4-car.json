@@ -66,6 +66,56 @@
       "sources": [
         "wp-british-rail-class-755"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 20.95,
+          "wheels": [
+            5.48,
+            19.83
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.09,
+          "wheels": [
+            1.09,
+            13.99
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 6.74,
+          "wheels": [
+            1.12,
+            5.59
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.06,
+          "wheels": [
+            1.1,
+            13.96
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 20.95,
+          "wheels": [
+            1.11,
+            15.47
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/solutions/references/flirt-greater-anglia-bmu, https://www.flickr.com/search/?text=class%20755%20greater%20anglia."
     }
   },
   "doorsPerSide": {

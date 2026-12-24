@@ -78,6 +78,38 @@
       "sources": [
         "wikipedia-british-rail-class-399"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.704,
+          "wheels": [
+            4.074
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 10.297,
+          "wheels": [
+            2.174,
+            8.165
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 12.669,
+          "wheels": [
+            8.595
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-stadler-tram-train-citylink-of-sheffield"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {

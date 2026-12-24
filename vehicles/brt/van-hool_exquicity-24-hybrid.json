@@ -104,6 +104,38 @@
         "van-hool-nv-exqui-city-folder-2022"
       ],
       "rationale": "Derived from the cited source; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 9.5,
+          "wheels": [
+            1.9,
+            8.5
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 5.4,
+          "wheels": [
+            4.41
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.32,
+          "wheels": [
+            4.42
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "van-hool-exqui-city24-electric"
+      ],
+      "rationale": "Front overhang 1 900 mm, wheelbases 6 600 / 6 710 / 6 710 mm, rear overhang 1 900 mm (23 820 mm); the same axle positions are already in the catalogue import. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
     }
   },
   "turningCircle": {

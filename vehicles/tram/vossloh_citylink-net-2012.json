@@ -87,6 +87,38 @@
       "sources": [
         "verkehrsbetriebe-kar-citylink-die-niederflur-stadtbahn-fur-ka"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.578,
+          "wheels": [
+            4.064
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 10.392,
+          "wheels": [
+            2.238,
+            8.167
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 12.631,
+          "wheels": [
+            8.567
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-stadler-tram-train-citylink-of-sheffield"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {

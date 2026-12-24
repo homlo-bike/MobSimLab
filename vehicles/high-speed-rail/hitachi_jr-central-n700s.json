@@ -109,6 +109,144 @@
       "sources": [
         "wp-n700s-series-shinkansen"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 27.1,
+          "wheels": [
+            6.1,
+            23.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 27.1,
+          "wheels": [
+            3.5,
+            21.0
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "railway-jr-central-c-reference-for-the-hitachi-n700s-shinkans"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.aluminum.or.jp/railway_vehicle/meeting/18/files/18_03.pdf."
     }
   },
   "doorsPerSide": {

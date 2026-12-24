@@ -79,6 +79,24 @@
       "sources": [
         "imhd-sk-karsan-atak-vehicle-type-description"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 8.154,
+          "wheels": [
+            1.955,
+            6.535
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "imhd-sk-karsan-atak-vehicle-type"
+      ],
+      "rationale": "Wheelbase 4 580 mm on an 8 154 mm body (imhd.sk); front overhang 1 955 mm from the transbus.org sheet for the 8.15 m Atak (rear 1 615 mm). The newer 8 315 mm Atak has a 2 040 mm front overhang."
     }
   },
   "turningCircle": {

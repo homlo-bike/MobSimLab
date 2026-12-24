@@ -80,6 +80,35 @@
       "sources": [
         "wp-skoda-10-t"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 5.907,
+          "wheels": [
+            4.15
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.914,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 5.907,
+          "wheels": [
+            1.757
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "skodagroup-com-reference-for-the-skoda-10-t-portland-st"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {

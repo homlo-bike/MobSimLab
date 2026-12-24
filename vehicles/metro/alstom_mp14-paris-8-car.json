@@ -89,7 +89,7 @@
     "sections": {
       "value": [
         {
-          "length": 15.0,
+          "length": 14.85,
           "wheels": [
             2.85,
             12.15
@@ -97,68 +97,68 @@
           "joint": "coupler"
         },
         {
-          "length": 15.0,
+          "length": 14.7,
           "wheels": [
-            2.85,
-            12.15
+            2.7,
+            12.0
           ],
           "joint": "coupler"
         },
         {
-          "length": 15.0,
+          "length": 14.7,
           "wheels": [
-            2.85,
-            12.15
+            2.7,
+            12.0
           ],
           "joint": "coupler"
         },
         {
-          "length": 15.0,
+          "length": 14.7,
           "wheels": [
-            2.85,
-            12.15
+            2.7,
+            12.0
           ],
           "joint": "coupler"
         },
         {
-          "length": 15.0,
+          "length": 14.7,
           "wheels": [
-            2.85,
-            12.15
+            2.7,
+            12.0
           ],
           "joint": "coupler"
         },
         {
-          "length": 15.0,
+          "length": 14.7,
           "wheels": [
-            2.85,
-            12.15
+            2.7,
+            12.0
           ],
           "joint": "coupler"
         },
         {
-          "length": 15.0,
+          "length": 14.7,
           "wheels": [
-            2.85,
-            12.15
+            2.7,
+            12.0
           ],
           "joint": "coupler"
         },
         {
-          "length": 15.0,
+          "length": 14.85,
           "wheels": [
-            2.85,
-            12.15
+            2.7,
+            12.0
           ]
         }
       ],
       "unit": "m",
-      "assumed": true,
-      "basis": "educated-guess",
+      "assumed": false,
+      "basis": "documented",
       "sources": [
-        "wp-mp-14-paris-metro"
+        "alstom-com-reference-for-the-alstom-mp-14-8-car-aut"
       ],
-      "rationale": "Eight cars with full-width open gangways (\"intercirculation intégrale\"); English Wikipedia gives a car length of 15.04 m, here rounded to 15.0 m so the cars add up to the 120 m train. No dimensioned drawing was found; the two bogies of each car are placed 2.85 m from the car ends (9.3 m apart), an estimate from photos."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it. The published car lengths are over couplers; here the gap between cars is left out of the sections, as drawn, so each section is the car length less that gap."
     }
   },
   "doorsPerSide": {

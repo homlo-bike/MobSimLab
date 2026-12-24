@@ -92,6 +92,24 @@
         "yutong-yutong-v6-brochure-2025-en"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 5.99,
+          "wheels": [
+            0.99,
+            4.84
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-yutong-v6-brochure-2025-en"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.yutong.com/products/qkv6.shtml."
     }
   },
   "turningCircle": {

@@ -91,6 +91,80 @@
       "sources": [
         "wp-ja-17000-tokyo-metro-17000-series"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 20.22,
+          "wheels": [
+            3.57,
+            17.37
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 20.22,
+          "wheels": [
+            2.85,
+            16.65
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "tokyometro-jp-reference-for-the-kinki-sharyo-tokyo-met"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

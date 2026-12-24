@@ -91,6 +91,24 @@
         "jr-east-kiha-40-and-kiha-48-cars-to-myanma-railw"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 21.3,
+          "wheels": [
+            3.5,
+            17.8
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "jr-east-kiha-40-and-kiha-48-cars-to-myanma-railw"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

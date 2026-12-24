@@ -75,6 +75,64 @@
       "sources": [
         "stadler-electrical-double-decker-multiple-unit-s"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 26.275,
+          "wheels": [
+            5.1,
+            23.53
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.27,
+          "wheels": [
+            2.375,
+            21.895
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.27,
+          "wheels": [
+            2.375,
+            21.895
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.27,
+          "wheels": [
+            2.375,
+            21.895
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.27,
+          "wheels": [
+            2.375,
+            21.895
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.275,
+          "wheels": [
+            2.745,
+            21.175
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-electrical-double-decker-multiple-unit-s"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/solutions/references/kiss-sbb-ir."
     }
   },
   "doorsPerSide": {

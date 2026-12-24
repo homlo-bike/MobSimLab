@@ -93,6 +93,32 @@
       "sources": [
         "wp-skytrain-vancouver-rolling-stock"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 19.8,
+          "wheels": [
+            3.0,
+            16.7
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.8,
+          "wheels": [
+            3.1,
+            16.8
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "railway-gazette-inte-canada-line-cars-ordered"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.progressiverailroading.com/mechanical/news/British-Columbias-Canada-Line-receives-first-trainsets--9752."
     }
   },
   "doorsPerSide": {

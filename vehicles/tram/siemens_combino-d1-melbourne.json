@@ -88,6 +88,35 @@
       "sources": [
         "wp-siemens-combino"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 5.92,
+          "wheels": [
+            3.95
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 7.3,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 5.92,
+          "wheels": [
+            1.97
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "transphoto-org-reference-for-the-siemens-combino-d1-cla"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://transphoto.org/photo/368608/, https://transphoto.org/photo/368663/, https://victoriancollections.net.au/media/collectors/61c11435820f25839e392b96/items/6611e2aa08632213361fed5f/item-media/6611e31408632213361fefe7/original.pdf."
     }
   },
   "doorsPerSide": {

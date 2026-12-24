@@ -91,6 +91,64 @@
       "sources": [
         "wp-british-rail-class-717"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 20.133,
+          "wheels": [
+            3.562,
+            17.241
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.984,
+          "wheels": [
+            2.893,
+            17.091
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.983,
+          "wheels": [
+            2.892,
+            17.091
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.983,
+          "wheels": [
+            2.892,
+            17.091
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.984,
+          "wheels": [
+            2.893,
+            17.091
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 20.133,
+          "wheels": [
+            2.892,
+            16.571
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-gmb-desiro-city-class-717-for-govia-thamesli"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

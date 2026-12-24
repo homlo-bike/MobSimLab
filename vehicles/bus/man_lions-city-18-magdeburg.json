@@ -99,6 +99,31 @@
         "magdeburger-verkehrs-typenblatter-gelenkbusse-2024"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 9.0,
+          "wheels": [
+            2.72,
+            7.92
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 7.54,
+          "wheels": [
+            4.16
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "man-truck-bus-man-lion-s-city-e-brochure"
+      ],
+      "rationale": "Axle and joint positions read off the reviewed side view, which was redrawn to the side view of the Lion's City 18 E, which has the same body, scaled to 18.04 m."
     }
   },
   "turningCircle": {

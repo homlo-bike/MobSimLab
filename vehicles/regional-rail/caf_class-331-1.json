@@ -76,6 +76,48 @@
       "sources": [
         "wp-british-rail-class-331"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.575,
+          "wheels": [
+            4.36,
+            20.36
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.45,
+          "wheels": [
+            3.225,
+            19.225
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.45,
+          "wheels": [
+            3.225,
+            19.225
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.575,
+          "wheels": [
+            3.215,
+            19.215
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "cdn-prgloo-com-reference-for-the-caf-class-331-1-4-car"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/caf-class-331-interoperability-authorisation.pdf."
     }
   },
   "doorsPerSide": {

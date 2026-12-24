@@ -102,7 +102,7 @@
     "sections": {
       "value": [
         {
-          "length": 13.07,
+          "length": 12.92,
           "wheels": [
             1.45,
             11.55
@@ -110,20 +110,20 @@
           "joint": "coupler"
         },
         {
-          "length": 13.07,
+          "length": 12.92,
           "wheels": [
-            1.52,
-            11.62
+            1.37,
+            11.47
           ]
         }
       ],
       "unit": "m",
-      "assumed": true,
-      "basis": "educated-guess",
+      "assumed": false,
+      "basis": "documented",
       "sources": [
-        "wikipedia-val-208"
+        "assets-new-siemens-c-reference-for-the-siemens-val-208-2-car"
       ],
-      "rationale": "Two cars of 13.07 m (cited) coupled without a gangway, each running on two single rubber-tyred axles (A'A' + A'A'). No dimensioned drawing was found; the axles sit under the end windows, about 1.45 m from the cab end and 1.52 m from the coupled end, estimated from side photos of Lille VAL 208 cars."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it. The published car lengths are over couplers; here the gap between cars is left out of the sections, as drawn, so each section is the car length less that gap."
     }
   },
   "doorsPerSide": {

@@ -72,6 +72,32 @@
       "sources": [
         "wp-de-siemens-mireo"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.04,
+          "wheels": [
+            5.34,
+            21.97
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.04,
+          "wheels": [
+            1.05,
+            17.7
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-mireo-plus-b-ortenau-data-sheet"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:0a451202-2be4-485d-a736-974d74263e63/siemens-mobility-mireo-plus-b-mireo-plus-h-en.pdf, https://www.flickr.com/search/?text=Mireo%20Plus%20B%20563."
     }
   },
   "axleLoadMax": {

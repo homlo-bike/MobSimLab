@@ -102,6 +102,24 @@
       "sources": [
         "mercedes-benz-buses-the-ecitaro-technical-data-and-equipment"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.135,
+          "wheels": [
+            2.805,
+            8.705
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "mercedes-benz-buses-the-ecitaro-technical-data-and-equipment"
+      ],
+      "rationale": "Front overhang 2 805 mm, wheelbase 5 900 mm, rear overhang 3 430 mm."
     }
   },
   "turningCircle": {

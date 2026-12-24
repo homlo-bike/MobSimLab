@@ -80,6 +80,30 @@
       "sources": [
         "wp-tatra-kt4"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 8.905,
+          "wheels": [
+            4.605
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 8.905,
+          "wheels": [
+            4.3
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "berliner-zeitung-de-reference-for-the-ckd-tatra-kt4d-single"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

@@ -89,6 +89,48 @@
       "sources": [
         "wp-bvg-class-j"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 15.9,
+          "wheels": [
+            3.275,
+            12.775
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.75,
+          "wheels": [
+            3.125,
+            12.625
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.75,
+          "wheels": [
+            3.125,
+            12.625
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.9,
+          "wheels": [
+            3.125,
+            12.625
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-rail-ag-metro-j-for-bvg-data-sheet"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

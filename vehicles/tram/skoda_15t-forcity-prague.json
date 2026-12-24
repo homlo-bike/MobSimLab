@@ -80,6 +80,35 @@
       "sources": [
         "wp-skoda-15-t"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 10.7,
+          "wheels": [
+            4.5
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 9.2,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 10.7,
+          "wheels": [
+            5.8
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "fdrive-cz-reference-for-the-skoda-15t-forcity-alfa"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {

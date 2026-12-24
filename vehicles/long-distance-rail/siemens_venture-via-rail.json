@@ -113,6 +113,64 @@
       "sources": [
         "siemens-mobility-venture-trainsets-via-rail-data-sheet"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 21.493,
+          "wheels": [
+            5.2,
+            17.693
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.308,
+          "wheels": [
+            3.586,
+            21.722
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.308,
+          "wheels": [
+            3.586,
+            21.722
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.308,
+          "wheels": [
+            3.586,
+            21.722
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.308,
+          "wheels": [
+            3.586,
+            21.722
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.608,
+          "wheels": [
+            3.172,
+            21.308
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-venture-trainsets-via-rail-data-sheet"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html."
     }
   },
   "doorsPerSide": {

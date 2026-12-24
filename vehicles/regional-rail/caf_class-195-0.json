@@ -76,6 +76,32 @@
       "sources": [
         "wp-british-rail-class-195"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.575,
+          "wheels": [
+            4.35,
+            20.35
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.575,
+          "wheels": [
+            3.225,
+            19.225
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "northern-the-class-195-diesel-multiple-unit-speci"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
     }
   },
   "doorsPerSide": {

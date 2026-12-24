@@ -80,6 +80,59 @@
       "sources": [
         "wp-flexity-berlin"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 7.105,
+          "wheels": [
+            5.082
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 5.151,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 4.07,
+          "wheels": [
+            2.047
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.76,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 4.058,
+          "wheels": [
+            2.058
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 5.162,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 7.105,
+          "wheels": [
+            2.023
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "bombardier-transport-flexity-berlin-deutschland-data-sheet-10"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

@@ -96,6 +96,24 @@
         "karsan-otomotiv-e-jest-specs"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 5.845,
+          "wheels": [
+            1.2,
+            4.95
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "karsan-e-jest-catalogue-2026"
+      ],
+      "rationale": "Front overhang 1 200 mm, wheelbase 3 750 mm, rear overhang 895 mm."
     }
   },
   "turningCircle": {

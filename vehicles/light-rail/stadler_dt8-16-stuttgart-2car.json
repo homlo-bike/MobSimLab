@@ -85,6 +85,32 @@
       "sources": [
         "wp-de-ssb-dt-8"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 19.117,
+          "wheels": [
+            4.257,
+            16.256
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 19.117,
+          "wheels": [
+            2.861,
+            14.859
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-tailor-made-light-rail-vehicle-for-ssb-d"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/de/events/innotrans/stadtbahn-stuttgart-innotran-2026, https://www.ssb-ag.de/unternehmen/informationen-fakten/fahrzeuge/s-dt-816/."
     }
   },
   "minRadiusHorizontal": {
