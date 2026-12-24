@@ -7,54 +7,24 @@
 import { needsPins, pinSwitches } from "../features/railways/switchPins";
 import { tNow } from "../i18n/i18n";
 import { engineTextNow, type EngineText } from "../i18n/engine";
-import { pickConnection } from "../features/railways/connectionPick";
 import {
-  acceptFinding,
-  acceptFindings,
   addChangeover,
   addSignal,
   addSwitch,
-  autoLeads,
-  deleteElement,
   emptyNetwork,
-  kindOf,
-  type LeadRule,
-  nextId,
-  type LocalConnection,
-  newTrack,
   rememberIds,
   resetSignals,
-  turnoutFacingBranch,
   update,
   updateChangeover,
   updateSignal,
-  withdrawFinding,
 } from "../features/railways/doc";
-import { sameAnchor } from "../features/railways/editorState";
-import { joinEnds, type JoinMade } from "../features/railways/joinEnds";
+import type { JoinMade } from "../features/railways/joinEnds";
 import { loadRailEngine } from "../features/railways/engine";
 import { addLine, removeLine, trainById, trainsFor, updateLine } from "../features/railways/serviceLines";
 import type { NightBand } from "../features/street-lines/serviceBands";
 import type { HeightsSource } from "../features/railways/terrainTiles";
-import { freeTrackEnds, joinAtFreeEnds } from "../features/railways/trackEnds";
-import {
-  mergeAtFreeEnds,
-  mergeLengthM,
-  mergeTurnout,
-  stationStub,
-  stubLengthM,
-  withoutMerges,
-} from "../features/railways/merges";
 import { addCrossoverBetween, crossoverBetween, type LadderStep } from "../features/railways/crossoverLink";
-import {
-  lineKey,
-  TAKEOVER_KINDS,
-  TAKEOVER_STATUSES,
-  takenTracks,
-  takenTest,
-  takenWays,
-  takeOver,
-} from "../features/railways/takeover";
+import { lineKey, takenTracks, takenWays } from "../features/railways/takeover";
 import { publishedLinePaths } from "../features/railways/linePaths";
 import { loadAllTerrain } from "../features/railways/terrainTiles";
 import { tripName } from "../features/railways/timeDistance";
@@ -63,14 +33,12 @@ import { type DayPublications, dayEngineLines, publishOptionsFrom } from "../fea
 import { calendarFrom, DAY_TYPES } from "../workspace/calendar";
 import type {
   AcceptAt,
-  Anchor,
   Bed,
   ExistingTrack,
   Level,
   LonLat,
   Network,
   OsmChange,
-  Pi,
   Power,
   RailEngine,
   RailMode,
@@ -85,7 +53,6 @@ import type {
   StructureSpan,
   SwitchKind,
   TakeoverLine,
-  Track,
   TrackHit,
   TrackUse,
   TunnelMethod,
@@ -99,21 +66,29 @@ import {
   checkLine as checkLineIn,
   done,
   line as lineIn,
+  linesOnOffer,
   LINE_KEYS,
   local as localIn,
   MAX_FINDINGS,
   naming,
   pickKeys,
-  points as pointsIn,
   round,
   setProps,
-  station as stationIn,
   tidy,
-  track as trackIn,
-  TRACK_KEYS,
-  withConstruction,
 } from "./rail-edit/common";
 import { addStationChange, changeStationChange } from "./rail-edit/stations";
+import {
+  acceptFindingChange,
+  acceptFindingsChange,
+  addTrackChange,
+  changeTrackChange,
+  joinEndsChange,
+  removeChange,
+  removeYardChange,
+  setYardChange,
+  takeOverChange,
+  withdrawFindingChange,
+} from "./rail-edit/tracks";
 
 export { MAX_FINDINGS, railFindings, STATION_NEAR_TRACK_M, STATION_ON_TRACK_M } from "./rail-edit/common";
 
@@ -298,27 +273,6 @@ function areaMiddle(area: readonly (readonly LonLat[])[]): LonLat | null {
   const lon = pts.map((p) => p[0]);
   const lat = pts.map((p) => p[1]);
   return [(Math.min(...lon) + Math.max(...lon)) / 2, (Math.min(...lat) + Math.max(...lat)) / 2];
-}
-
-/**
- * Purpose: the existing lines the take-over tool offers on a drawing: the railways of the import inside the
- * project area that the filters keep, without those the drawing has taken over. Call with the import's railways
- * added to the engine.
- */
-function linesOnOffer(
-  e: RailEngine,
-  doc: Network,
-  area: readonly (readonly LonLat[])[],
-  ask: TakeoverAsk,
-): TakeoverLine[] {
-  if (!e.takeoverLines) throw new Error("this engine cannot take existing railways over");
-  const taken = takenTest(doc);
-  return e
-    .takeoverLines(doc.origin, area, {
-      statuses: ask.statuses ?? [...TAKEOVER_STATUSES],
-      kinds: ask.kinds ?? [...TAKEOVER_KINDS],
-    })
-    .filter((l) => !taken(l));
 }
 
 /** A finding of the railway tool. */
@@ -604,7 +558,7 @@ export async function railwayChange(
     let skipped: number[] = [];
     let joinMade: JoinMade | null = null;
     // The change for the handlers in rail-edit/: it reads and sets the railway and what was made above.
-    const c: Change = {
+    const ch: Change = {
       e,
       prefs,
       osm,
@@ -639,316 +593,26 @@ export async function railwayChange(
         joinMade = j;
       },
     };
-    const local = (ll: LonLat) => localIn(c, ll);
-    const station = (id: number) => stationIn(c, id);
-    const track = (id: number) => trackIn(c, id);
-    const line = (key: string) => lineIn(c, key);
-    const checkLine = (l: ServiceLine) => checkLineIn(c, l);
-    const points = (via: LonLat[] | undefined, level: Level) => pointsIn(c, via, level);
+    const local = (ll: LonLat) => localIn(ch, ll);
+    const line = (key: string) => lineIn(ch, key);
+    const checkLine = (l: ServiceLine) => checkLineIn(ch, l);
 
     switch (ask.action) {
       case "add_station":
-        addStationChange(c, ask);
+        addStationChange(ch, ask);
         break;
       case "change_station":
-        changeStationChange(c, ask);
+        changeStationChange(ch, ask);
         break;
-      case "add_track": {
-        const view = e.build(doc, null);
-        const tracks = ask.tracks ?? 2;
-        const level = ask.level ?? "street";
-        const via = points(ask.via, level);
-        const conns = view.connections;
-        const connLocal = (a: Anchor): LocalConnection | null => {
-          const c = conns.find((x) => sameAnchor(x.anchor, a));
-          if (!c) return null;
-          const b = (c.bearing_deg * Math.PI) / 180;
-          return { p: local(c.lonlat), dir: [Math.sin(b), Math.cos(b)] };
-        };
-        const switchAnchor = (end: { switch: number; leg?: number }): Anchor => {
-          if (!doc.switches.some((w) => w.id === end.switch))
-            throw new Error(
-              `the railway has no switch ${end.switch}; its switches are: ${doc.switches.map((w) => w.id).join(", ") || "none"}`,
-            );
-          return { type: "switch", switch: end.switch, leg: end.leg ?? 0 };
-        };
-        // A drawn track's free end, or one line of a double track's end (Homlo, 17 and 18 Dec 2026).
-        const ends = freeTrackEnds(doc, view);
-        const trackEndOf = (end: { track: number; end: "start" | "end"; line?: 0 | 1 }) => {
-          const t = track(end.track);
-          if (end.line !== undefined && t.tracks !== 2)
-            throw new Error(`line: track ${end.track} is a single track, with no lines to choose from`);
-          const te = ends.find((x) => x.track === end.track && x.end === end.end && x.line === end.line);
-          if (!te)
-            throw new Error(
-              `the ${end.end} of track ${end.track} is not a free end: it is joined to a station or switch`,
-            );
-          if (end.line !== undefined && tracks !== 1)
-            throw new Error("a track on one line of a double track's end is a single track: give tracks 1");
-          return te;
-        };
-        const posOf = (end: TrackEndAsk): [number, number] => {
-          if ("lonlat" in end) return local(end.lonlat);
-          if ("track" in end) {
-            const te = trackEndOf(end);
-            return [te.x, te.y];
-          }
-          if ("switch" in end) {
-            const c = connLocal(switchAnchor(end));
-            if (!c) throw new Error(`switch ${end.switch} has no leg ${end.leg ?? 0} to join`);
-            return c.p;
-          }
-          const s = station(end.station);
-          return [s.x, s.y];
-        };
-        // The station tracks an agent named (numbered from 1, as the railway's findings number them), at the
-        // station end facing where the track comes from.
-        const chosenTracks = (
-          s: { id: number; name: string },
-          wanted: number[],
-          toward: [number, number],
-          not: Anchor | null,
-        ): Anchor => {
-          const want = [...wanted].sort((a, b) => a - b).map((n) => n - 1);
-          if (want.length !== tracks)
-            throw new Error(
-              `a ${tracks === 2 ? "double" : "single"} track joins ${tracks === 2 ? "two adjacent station tracks" : "one station track"}; station_tracks names ${wanted.length}`,
-            );
-          const atStation = conns.filter(
-            (c) => c.anchor.type === "station" && c.anchor.station === s.id && c.tracks === tracks,
-          );
-          const fit = atStation.filter(
-            (c) =>
-              c.anchor.type === "station" &&
-              [...c.anchor.tracks].sort((a, b) => a - b).join(",") === want.join(",") &&
-              !(not && sameAnchor(c.anchor, not)),
-          );
-          const options = [
-            ...new Set(
-              atStation.map((c) =>
-                c.anchor.type === "station" ? c.anchor.tracks.map((k) => k + 1).join(" and ") : "",
-              ),
-            ),
-          ];
-          if (!fit.length)
-            throw new Error(
-              `station ${s.id} ${s.name} has no ${tracks === 2 ? "pair of adjacent station tracks" : "station track"} ${wanted.join(" and ")} to join; it has ${options.join("; ") || "none"} for a ${tracks === 2 ? "double" : "single"} track`,
-            );
-          const d = (c: (typeof fit)[number]) => {
-            const [x, y] = local(c.lonlat);
-            return Math.hypot(x - toward[0], y - toward[1]);
-          };
-          return fit.reduce((a, b) => (d(b) < d(a) ? b : a)).anchor;
-        };
-        /** The merge leg of a stub out of two station tracks, added to the drawing. */
-        const stubAt = (
-          s: { id: number; name: string },
-          wanted: number[],
-          toward: [number, number],
-        ): Anchor => {
-          const want = [...wanted].sort((a, b) => a - b).map((n) => n - 1);
-          const pick = (k: number[]) =>
-            conns
-              .filter(
-                (c) =>
-                  c.anchor.type === "station" &&
-                  c.anchor.station === s.id &&
-                  [...c.anchor.tracks].sort((a, b) => a - b).join(",") === k.join(","),
-              )
-              .map((c) => ({
-                c,
-                d: Math.hypot(local(c.lonlat)[0] - toward[0], local(c.lonlat)[1] - toward[1]),
-              }))
-              .sort((a, b) => a.d - b.d)[0]?.c;
-          const two = pick(want);
-          if (!two || two.anchor.type !== "station")
-            throw new Error(
-              `station ${s.id} ${s.name} has no pair of adjacent station tracks ${wanted.join(" and ")} to join`,
-            );
-          const a = two.anchor;
-          const at = (k: number) =>
-            conns.find(
-              (c) =>
-                c.anchor.type === "station" &&
-                c.anchor.station === a.station &&
-                c.anchor.end === a.end &&
-                c.anchor.tracks.length === 1 &&
-                c.anchor.tracks[0] === k,
-            );
-          const [c0, c1] = [at(want[0]!), at(want[1]!)];
-          const m = view.modes[two.mode]?.params ?? view.params;
-          const element = m.default_turnout || view.params.default_turnout;
-          const option = (view.modes[two.mode]?.turnouts ?? view.turnouts).find((o) => o.id === element);
-          const stationE =
-            c0 && c1
-              ? Math.hypot(
-                  local(c0.lonlat)[0] - local(c1.lonlat)[0],
-                  local(c0.lonlat)[1] - local(c1.lonlat)[1],
-                )
-              : m.track_centre_m;
-          const length = stubLengthM(
-            stationE,
-            m.track_centre_m,
-            m.min_radius_m,
-            mergeLengthM(option, m.track_centre_m),
-          );
-          const lc = connLocal(a);
-          if (!lc || !element)
-            throw new Error(`station ${s.id} ${s.name}: its station tracks could not be placed`);
-          const [d, leg] = stationStub(
-            doc,
-            { anchor: a, ...lc },
-            length,
-            {
-              level: two.level,
-              power: ask.power ?? "auto",
-              use: ask.use ?? "running",
-              ...(two.mode !== doc.mode ? { mode: two.mode } : {}),
-            },
-            element,
-          );
-          doc = d;
-          return leg;
-        };
-        const anchorAt = (end: TrackEndAsk, toward: [number, number], not: Anchor | null): Anchor => {
-          if ("lonlat" in end) {
-            const [x, y] = local(end.lonlat);
-            return { type: "free", x, y, level };
-          }
-          if ("switch" in end) return switchAnchor(end);
-          if ("track" in end) {
-            const te = trackEndOf(end);
-            return { type: "free", x: te.x, y: te.y, level: te.level };
-          }
-          const s = station(end.station);
-          // A single track onto two station tracks: a short double track out of the station merges into it
-          // (Homlo, 18 Dec 2026).
-          if (end.station_tracks?.length === 2 && tracks === 1) return stubAt(s, end.station_tracks, toward);
-          if (end.station_tracks) return chosenTracks(s, end.station_tracks, toward, not);
-          const hits = conns
-            .filter(
-              (c) =>
-                c.anchor.type === "station" &&
-                c.anchor.station === end.station &&
-                c.tracks === tracks &&
-                !(not && sameAnchor(c.anchor, not)),
-            )
-            .map((c) => ({ c, px: 0, at: local(c.lonlat) }));
-          const c = pickConnection(hits, conns, toward);
-          if (!c)
-            throw new Error(
-              `station ${s.id} ${s.name} has no free connection for a ${tracks === 2 ? "double" : "single"} track; ` +
-                "give it more platforms, or draw the track with the other number of tracks",
-            );
-          return c.anchor;
-        };
-        const fromPos = posOf(ask.from);
-        const toPos = posOf(ask.to);
-        const start = anchorAt(ask.from, via[0] ? [via[0].x, via[0].y] : toPos, null);
-        const last = via[via.length - 1];
-        const end = anchorAt(ask.to, last ? [last.x, last.y] : fromPos, start);
-        let t: Track = {
-          ...newTrack(doc, start, { tracks, level, power: ask.power ?? "auto", use: ask.use ?? "running" }),
-          points: via,
-          end,
-        };
-        t = withConstruction(setProps(t, pickKeys(ask, TRACK_KEYS) as Partial<Track>), ask.construction);
-        const leadMin = Math.max(8, view.params.recommended_radius_m * 0.08);
-        const rule: LeadRule = {
-          min: leadMin,
-          atTurnout: (a) => {
-            const sv = a.type === "switch" ? view.switches.find((x) => x.id === a.switch) : undefined;
-            return sv ? Math.max(8, sv.radius_m * 0.08) : null;
-          },
-        };
-        const endC = end.type !== "free" ? connLocal(end) : null;
-        const [d1, startC] = turnoutFacingBranch(doc, t, connLocal(start), endC?.p ?? null);
-        t = autoLeads(t, startC, endC, null, rule);
-        const [d2, id] = joinAtFreeEnds({ ...d1, tracks: [...d1.tracks, t] }, t.id, {
-          anchorAt: (a) => connLocal(a)?.p ?? null,
-          radiusM: view.params.recommended_radius_m,
-        });
-        // Onto an end with the other number of tracks: the two meet in a merge.
-        doc = mergeAtFreeEnds(d2, id, (x) => mergeTurnout(view, x, d2));
-        made = id;
+      case "add_track":
+        addTrackChange(ch, ask);
         break;
-      }
-      case "change_track": {
-        const old = track(ask.track);
-        const corners = ask.corners?.map((c): Pi => {
-          const [x, y] = local(c.lonlat);
-          return {
-            x,
-            y,
-            ...(c.radius_m !== undefined ? { radius_m: c.radius_m } : {}),
-            ...(c.transition_m !== undefined ? { transition_m: c.transition_m } : {}),
-            level: c.level ?? ask.level ?? old.level,
-          };
-        });
-        // Join an end at a station to other station tracks of the same station end (numbered from 1).
-        const rejoin = <A extends Anchor | null>(
-          a: A,
-          wanted: number[] | undefined,
-          which: string,
-        ): A | Anchor => {
-          if (!wanted) return a;
-          if (!a || a.type !== "station")
-            throw new Error(`${which}_station_tracks: the track's ${which} is not at a station`);
-          const want = [...wanted].sort((x, y) => x - y).map((n) => n - 1);
-          const count = ask.tracks ?? old.tracks;
-          if (want.length !== count)
-            throw new Error(
-              `a ${count === 2 ? "double" : "single"} track joins ${count === 2 ? "two adjacent station tracks" : "one station track"}; ${which}_station_tracks names ${wanted.length}`,
-            );
-          const conns = e
-            .build(doc, null)
-            .connections.filter(
-              (c) => c.anchor.type === "station" && c.anchor.station === a.station && c.anchor.end === a.end,
-            );
-          const fit = conns.find(
-            (c) =>
-              c.anchor.type === "station" &&
-              c.tracks === count &&
-              [...c.anchor.tracks].sort((x, y) => x - y).join(",") === want.join(","),
-          );
-          if (!fit) {
-            const options = conns
-              .filter((c) => c.tracks === count && c.anchor.type === "station")
-              .map((c) =>
-                c.anchor.type === "station" ? c.anchor.tracks.map((k) => k + 1).join(" and ") : "",
-              );
-            throw new Error(
-              `station ${a.station} has no ${count === 2 ? "pair of adjacent station tracks" : "station track"} ${wanted.join(" and ")} at this end; it has ${[...new Set(options)].join("; ") || "none"}`,
-            );
-          }
-          return fit.anchor;
-        };
-        // A single track has nothing to merge: its merges go, the tracks from their legs ending where they were.
-        if (ask.tracks === 1 && old.tracks === 2) doc = withoutMerges(doc, ask.track);
-        const start = rejoin(old.start, ask.start_station_tracks, "start");
-        const finish = rejoin(old.end, ask.end_station_tracks, "end");
-        doc = update(doc, "tracks", ask.track, (t) => ({
-          ...withConstruction(setProps(t, pickKeys(ask, TRACK_KEYS) as Partial<Track>), ask.construction),
-          ...(ask.via ? { points: points(ask.via, ask.level ?? old.level) } : {}),
-          ...(corners ? { points: corners } : {}),
-          start,
-          end: finish,
-        }));
-        made = ask.track;
+      case "change_track":
+        changeTrackChange(ch, ask);
         break;
-      }
-      case "remove": {
-        const view = e.build(doc, null);
-        const kind = kindOf(doc, ask.id, view.signals);
-        if (!kind)
-          throw new Error(`the railway has no station, track, switch, signal or changeover point ${ask.id}`);
-        const at = (a: Anchor): [number, number] | null => {
-          const c = view.connections.find((x) => sameAnchor(x.anchor, a));
-          return c ? local(c.lonlat) : null;
-        };
-        doc = deleteElement(doc, ask.id, at, view.signals);
+      case "remove":
+        removeChange(ch, ask);
         break;
-      }
       case "add_switch": {
         const view = e.build(doc, null);
         const hit = e.nearestTrack(ask.near, 30);
@@ -1139,46 +803,12 @@ export async function railwayChange(
       case "reset_signals":
         doc = resetSignals(doc);
         break;
-      case "set_yard": {
-        const yards = doc.yards ?? [];
-        for (const id of ask.tracks ?? []) {
-          const t = track(id);
-          if (t.use !== "storage")
-            throw new Error(
-              `track ${id} is a running track; a yard holds storage tracks (change_rail_track use storage)`,
-            );
-        }
-        const taken = new Set(ask.tracks ?? []);
-        if (ask.yard !== undefined && !yards.some((y) => y.id === ask.yard))
-          throw new Error(
-            `the railway has no yard ${ask.yard}; its yards are: ${yards.map((y) => `${y.id} ${y.name}`).join(", ") || "none"}`,
-          );
-        const id = ask.yard ?? nextId(doc);
-        if (ask.yard === undefined && !taken.size) throw new Error("a new yard needs its storage tracks");
-        // A track is in one yard at a time, as in the track inspector.
-        const others = yards
-          .filter((y) => y.id !== id)
-          .map((y) => (ask.tracks ? { ...y, tracks: y.tracks.filter((t) => !taken.has(t)) } : y));
-        const old = yards.find((y) => y.id === id);
-        const yard: Yard = {
-          id,
-          name: ask.name ?? old?.name ?? `Yard ${yards.length + 1}`,
-          tracks: ask.tracks ? [...taken].sort((a, b) => a - b) : (old?.tracks ?? []),
-          charging: ask.charging ?? old?.charging ?? false,
-          cleaning: ask.cleaning ?? old?.cleaning ?? false,
-        };
-        doc = { ...doc, yards: [...others, yard].filter((y) => y.tracks.length > 0) };
-        made = id;
+      case "set_yard":
+        setYardChange(ch, ask);
         break;
-      }
-      case "remove_yard": {
-        if (!doc.yards?.some((y) => y.id === ask.yard))
-          throw new Error(`the railway has no yard ${ask.yard}`);
-        const yards = doc.yards.filter((y) => y.id !== ask.yard);
-        doc = { ...doc, yards };
-        if (!yards.length) delete doc.yards;
+      case "remove_yard":
+        removeYardChange(ch, ask);
         break;
-      }
       case "set_slip": {
         const view = e.build(doc, null);
         const c = view.crossings.find((x) => x.id === ask.crossing && x.kind === "diamond");
@@ -1214,31 +844,14 @@ export async function railwayChange(
         break;
       }
       case "accept_finding":
-        if (!ask.reason.trim()) throw new Error("say why the finding is accepted");
-        doc = acceptFinding(doc, ask.finding, ask.reason.trim());
+        acceptFindingChange(ch, ask);
         break;
       case "withdraw_finding":
-        doc = withdrawFinding(doc, ask.finding);
+        withdrawFindingChange(ch, ask);
         break;
-      case "accept_findings": {
-        // Many findings in one save: one version instead of one for each (Syria, 23 Dec 2026: about 2,000 curves).
-        if (!ask.findings.length) throw new Error("give at least one finding to accept");
-        const tracks = new Set(doc.tracks.map((t) => t.id));
-        const missing = [...new Set(ask.findings.map((f) => f.track).filter((t) => !tracks.has(t)))];
-        if (missing.length)
-          throw new Error(
-            `the railway has no track ${missing.slice(0, 20).join(", ")}${missing.length > 20 ? ` (and ${missing.length - 20} more)` : ""}; nothing was accepted`,
-          );
-        doc = acceptFindings(
-          doc,
-          ask.findings.map((f) => {
-            const reason = f.reason.trim();
-            if (!reason) throw new Error("say why each finding is accepted: a reason is empty");
-            return { kind: f.kind, track: f.track, x: f.x, y: f.y, reason };
-          }),
-        );
+      case "accept_findings":
+        acceptFindingsChange(ch, ask);
         break;
-      }
       case "add_changeover": {
         const [x, y] = local(ask.near);
         const [d, id] = addChangeover(doc, x, y);
@@ -1290,47 +903,12 @@ export async function railwayChange(
       case "remove_line":
         doc = removeLine(doc, line(ask.line).id);
         break;
-      case "take_over": {
-        const offer = linesOnOffer(e, doc, osm!.area, ask);
-        let lines = offer;
-        if (ask.lines?.length) {
-          const by = new Map(offer.map((l) => [lineKey(l), l]));
-          // Keys no longer on offer (taken over since they were listed) are left out and named in the answer.
-          skipped = [...new Set(ask.lines.filter((k) => !by.has(k)))];
-          if (skipped.length === new Set(ask.lines).size)
-            throw new Error(
-              `no line on offer has the key ${skipped.join(", ")}; list_existing_railways gives the keys of the lines the filters keep (lines already taken over are not offered)`,
-            );
-          lines = [...new Set(ask.lines)].flatMap((k) => (by.has(k) ? [by.get(k)!] : []));
-        }
-        if (!lines.length)
-          throw new Error(
-            "no existing railway of the project area is left to take over with these filters (taken-over lines are not offered again)",
-          );
-        const r = takeOver(
-          doc,
-          lines,
-          ask.mode ?? null,
-          new Date().toISOString().slice(0, 10),
-          osm!.importId,
-        );
-        // Ends that meet become one track, and lines that end on another leave it by a turnout.
-        const j = await joinEnds(r.doc, e, r.ids);
-        doc = j.doc;
-        made = j.ids[0] ?? null;
-        madeIds = j.ids;
-        joinMade = j.made;
+      case "take_over":
+        await takeOverChange(ch, ask);
         break;
-      }
-      case "join_ends": {
-        for (const id of ask.tracks ?? []) track(id);
-        const j = await joinEnds(doc, e, ask.tracks?.length ? ask.tracks : null);
-        doc = j.doc;
-        made = j.ids[0] ?? null;
-        if (j.ids.length > 1) madeIds = j.ids;
-        joinMade = j.made;
+      case "join_ends":
+        await joinEndsChange(ch, ask);
         break;
-      }
     }
     doc = rememberIds(before, doc);
     const { view, terrain } = await buildIt(e, doc, heights);
