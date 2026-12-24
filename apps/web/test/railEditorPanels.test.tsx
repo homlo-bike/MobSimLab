@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Map as MapLibreMap } from "maplibre-gl";
@@ -49,12 +49,14 @@ vi.mock("../src/features/railways/mapLayers", async (orig) => ({
 }));
 
 import * as wasm from "../src/wasm/rail-design/rail_design_wasm.js";
-import { emptyNetwork, newTrack } from "../src/features/railways/doc";
+import { addStation, emptyNetwork, newTrack } from "../src/features/railways/doc";
 import { loadRailEngine } from "../src/features/railways/engine";
 import { RailwayEditor } from "../src/features/railways/RailwayEditor";
 import { addLine } from "../src/features/railways/serviceLines";
 import type { Network, RailEngine, RailMode } from "../src/features/railways/types";
 import { consoleText, withConsole } from "./console";
+import { type CheckGroup, ChecksProvider, useCheckGroups } from "../src/shell/checks";
+import type { ReactElement } from "react";
 
 beforeAll(async () => {
   const file = resolve(__dirname, "../src/wasm/rail-design/rail_design_wasm_bg.wasm");
@@ -68,12 +70,12 @@ function sample(mode: RailMode): Network {
 }
 
 /** A single storage track along the x axis through the origin, 800 m long. */
-function lineAcross(mode: RailMode): Network {
+function lineAcross(mode: RailMode, use: "storage" | "running" = "storage"): Network {
   const net = emptyNetwork(mode, ORIGIN);
   const t = newTrack(
     net,
     { type: "free", x: -400, y: 0 },
-    { tracks: 1, level: "street", power: "auto", use: "storage" },
+    { tracks: 1, level: "street", power: "auto", use },
   );
   return { ...net, tracks: [{ ...t, end: { type: "free", x: 400, y: 0 } }] };
 }
@@ -120,24 +122,24 @@ function fakeMap() {
   return { map: map as unknown as MapLibreMap, fire, under };
 }
 
-/** Open the editor on a drawing; the latest drawing it reports is in `doc()`. */
-async function opened(initial: Network | null) {
+/** Open the editor on a drawing, inside `wrap` when given; the latest drawing it reports is in `doc()`. */
+async function opened(initial: Network | null, wrap?: (ui: ReactElement) => ReactElement) {
   let engine: RailEngine | null = null;
   let latest: Network | null = initial;
   const { map, fire, under } = fakeMap();
-  render(
-    withConsole(
-      <RailwayEditor
-        map={map}
-        fetchTile={() => Promise.reject(new Error("offline"))}
-        initial={initial}
-        onDocChange={(d) => (latest = d)}
-        loadEngine={async () => (engine = await loadRailEngine())}
-      />,
-    ),
+  const ui = withConsole(
+    <RailwayEditor
+      map={map}
+      fetchTile={() => Promise.reject(new Error("offline"))}
+      initial={initial}
+      onDocChange={(d) => (latest = d)}
+      loadEngine={async () => (engine = await loadRailEngine())}
+    />,
   );
+  render(wrap ? wrap(ui) : ui);
   await waitFor(() => expect(engine).not.toBeNull());
-  if (initial) await screen.findByText(/\d+ errors?/);
+  // In a project (a checks list around it) the panel lists no checks of its own.
+  if (initial && !wrap) await screen.findByText(/\d+ errors?/);
   const e = () => engine!;
   /** The point at local metres `x`, `y` of the drawing, found by stepping onto it with the engine's own projection. */
   const lonLatAt = (x: number, y: number): [number, number] => {
@@ -205,6 +207,29 @@ describe("map clicks, one per tool", () => {
     expect(screen.getByRole("list", { name: "Stops" }).children).toHaveLength(2);
   });
 
+  it("line: refuses a station trains cannot reach from the last stop", async () => {
+    const [net] = addStation(sample("metro"), [3000, 3000], {
+      level: "street",
+      sides: 2,
+      islands: 0,
+      platformLength: 120,
+      name: "Faraway",
+    });
+    const { tool, engine, clickAt, doc } = await opened(net);
+    tool(/Create service line/);
+    await screen.findByText("Service lines · 1");
+    const v = engine().build(doc(), null);
+    const local = (name: string) => {
+      const id = doc().stations.find((s) => s.name === name)!.id;
+      return engine().toLocal(ORIGIN, v.stations.find((s) => s.id === id)!.lonlat);
+    };
+    clickAt(...local(doc().stations[0]!.name));
+    await waitFor(() => expect(screen.getByRole("list", { name: "Stops" }).children).toHaveLength(1));
+    clickAt(...local("Faraway"));
+    await waitFor(() => expect(consoleText()).toMatch(/Faraway/));
+    expect(screen.getByRole("list", { name: "Stops" }).children).toHaveLength(1);
+  });
+
   it("station: dropped on a track, it sits on the track, which runs through it, and is selected", async () => {
     const { tool, clickAt, doc } = await opened(lineAcross("tram"));
     tool(/^Station/);
@@ -213,6 +238,14 @@ describe("map clicks, one per tool", () => {
       expect(consoleText()).toMatch(/The station is on the track, which now runs through it/),
     );
     expect(doc().stations).toHaveLength(1);
+    // The track is split at the station: one half ends at it, the other starts there.
+    const st = doc().stations[0]!.id;
+    expect(doc().tracks).toHaveLength(2);
+    expect(
+      doc().tracks.map(
+        (t) => [t.start, t.end].filter((a) => a.type === "station" && a.station === st).length,
+      ),
+    ).toEqual([1, 1]);
     expect(screen.getByRole("button", { name: "Back" })).toBeTruthy();
     expect(screen.getByRole("button", { name: /Select and move/ }).getAttribute("aria-pressed")).toBe("true");
   });
@@ -226,7 +259,7 @@ describe("map clicks, one per tool", () => {
     expect(doc().tracks).toHaveLength(0);
   });
 
-  it("track: starts with a click, adds a point and ends on a track end", async () => {
+  it("track: starts with a click, adds points, and a double-click ends it there", async () => {
     const { tool, clickAt, doc, fire, lonLatAt } = await opened(lineAcross("tram"));
     tool(/^Track/);
     clickAt(-400, 300);
@@ -236,7 +269,99 @@ describe("map clicks, one per tool", () => {
     const [lng, lat] = lonLatAt(400, 300);
     act(() => fire("dblclick", { lngLat: { lng, lat }, point: { x: 0, y: 0 }, preventDefault: () => {} }));
     await waitFor(() => expect(doc().tracks).toHaveLength(2));
+    expect(doc().tracks[1]!.start).toMatchObject({
+      type: "free",
+      x: expect.closeTo(-400, 0),
+      y: expect.closeTo(300, 0),
+    });
     expect(screen.getByRole("button", { name: /^Track/ }).getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("track: a click on a track end ends the track there, joined to it", async () => {
+    const { tool, clickAt, doc } = await opened(lineAcross("tram"));
+    tool(/^Track/);
+    fireEvent.click(screen.getAllByRole("radio", { name: "Single" })[0]!);
+    clickAt(0, 300);
+    await screen.findByText("Drawing track");
+    clickAt(400, 0);
+    await waitFor(() => expect(doc().tracks).toHaveLength(2));
+    expect(doc().tracks[1]!.end).toMatchObject({
+      type: "free",
+      x: expect.closeTo(400, 0),
+      y: expect.closeTo(0, 0),
+    });
+    await waitFor(() => expect(screen.queryByText("Drawing track")).toBeNull());
+  });
+
+  it("track: a first click on a track end starts the track there", async () => {
+    const { tool, clickAt, doc, fire, lonLatAt } = await opened(lineAcross("tram"));
+    tool(/^Track/);
+    fireEvent.click(screen.getAllByRole("radio", { name: "Single" })[0]!);
+    clickAt(-400, 0);
+    await screen.findByText("Drawing track");
+    clickAt(-400, 300);
+    clickAt(-400, 600);
+    const [lng, lat] = lonLatAt(-400, 600);
+    act(() => fire("dblclick", { lngLat: { lng, lat }, point: { x: 0, y: 0 }, preventDefault: () => {} }));
+    await waitFor(() => expect(doc().tracks).toHaveLength(2));
+    expect(doc().tracks[1]!.start).toMatchObject({
+      type: "free",
+      x: expect.closeTo(-400, 0),
+      y: expect.closeTo(0, 0),
+    });
+  });
+
+  it("track: ended on a drawn track's side, a turnout there takes its end", async () => {
+    const { tool, clickAt, doc } = await opened(lineAcross("tram", "running"));
+    tool(/^Track/);
+    fireEvent.click(screen.getAllByRole("radio", { name: "Single" })[0]!);
+    clickAt(150, 300);
+    await screen.findByText("Drawing track");
+    clickAt(0, 0);
+    await waitFor(() => expect(doc().switches).toHaveLength(1));
+    const sw = doc().switches[0]!;
+    expect(sw).toMatchObject({ kind: "turnout", track: doc().tracks[0]!.id });
+    expect(doc().tracks[1]!.end).toEqual({ type: "switch", switch: sw.id, leg: 0 });
+    expect(consoleText()).toMatch(/turnout/i);
+  });
+
+  it("track: a double track ended on a single track's side merges into a short single track to the turnout", async () => {
+    const { tool, clickAt, doc } = await opened(lineAcross("tram", "running"));
+    tool(/^Track/);
+    fireEvent.click(screen.getAllByRole("radio", { name: "Double" })[0]!);
+    clickAt(0, 600);
+    await screen.findByText("Drawing track");
+    clickAt(0, 0);
+    await waitFor(() => expect(doc().switches.length).toBeGreaterThanOrEqual(2));
+    const kinds = doc()
+      .switches.map((x) => x.kind)
+      .sort();
+    expect(kinds).toContain("turnout");
+    expect(doc().tracks.length).toBe(3);
+    expect(doc().tracks.some((t) => t.tracks === 2)).toBe(true);
+  });
+
+  it("track: a single track from a station's two-track point leaves a short double track that merges into it", async () => {
+    const [net] = addStation(emptyNetwork("tram", ORIGIN), [0, 0], {
+      level: "street",
+      sides: 2,
+      islands: 0,
+      platformLength: 40,
+      name: "Old Town",
+    });
+    const { tool, doc, engine, fire, map } = await opened(net);
+    tool(/^Track/);
+    fireEvent.click(screen.getAllByRole("radio", { name: "Single" })[0]!);
+    const v = engine().build(doc(), null);
+    const two = v.connections.find((c) => c.anchor.type === "station" && c.anchor.tracks.length === 2)!;
+    const [lng, lat] = two.lonlat;
+    act(() =>
+      fire("click", { lngLat: { lng, lat }, point: map.project([lng, lat]), originalEvent: { detail: 1 } }),
+    );
+    await screen.findByText("Drawing track");
+    await waitFor(() => expect(doc().tracks).toHaveLength(1));
+    expect(doc().tracks[0]!.tracks).toBe(2);
+    expect(doc().switches).toHaveLength(1);
   });
 
   it("turnout: a click on a track places a turnout there", async () => {
@@ -263,6 +388,57 @@ describe("map clicks, one per tool", () => {
     clickAt(0, 2000);
     await waitFor(() => expect(consoleText()).toMatch(/Click on a track, station track or switch leg/));
     expect(doc().signals ?? []).toHaveLength(0);
+  });
+
+  it("signal: a click on a track places the planner's main signal there, selected", async () => {
+    const { tool, clickAt, doc } = await opened(lineAcross("tram", "running"));
+    tool(/^Signal/);
+    clickAt(0, 0);
+    await waitFor(() => expect(doc().signals ?? []).toHaveLength(1));
+    expect(doc().signals![0]).toMatchObject({ kind: "main" });
+    expect(await screen.findByRole("button", { name: /Turn round/ })).toBeTruthy();
+  });
+
+  it("crossover: a click on a double track places a crossover there, selected; scissors when ticked", async () => {
+    const net = emptyNetwork("tram", ORIGIN);
+    const t = newTrack(
+      net,
+      { type: "free", x: -600, y: 0 },
+      { tracks: 2, level: "street", power: "auto", use: "running" },
+    );
+    const { tool, clickAt, doc } = await opened({
+      ...net,
+      tracks: [{ ...t, end: { type: "free", x: 600, y: 0 } }],
+    });
+    tool(/Crossover/);
+    clickAt(0, 0);
+    await waitFor(() => expect(doc().switches).toHaveLength(1));
+    expect(doc().switches[0]).toMatchObject({ kind: "crossover", track: t.id });
+    expect(screen.getByRole("button", { name: "Back" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    tool(/Crossover/);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Scissors crossover" }));
+    clickAt(-300, 0);
+    await waitFor(() => expect(doc().switches).toHaveLength(2));
+    expect(doc().switches[1]).toMatchObject({ kind: "scissors" });
+  });
+
+  it("turnout: on a double track with Double junction ticked, a double junction", async () => {
+    const net = emptyNetwork("tram", ORIGIN);
+    const t = newTrack(
+      net,
+      { type: "free", x: -600, y: 0 },
+      { tracks: 2, level: "street", power: "auto", use: "running" },
+    );
+    const { tool, clickAt, doc } = await opened({
+      ...net,
+      tracks: [{ ...t, end: { type: "free", x: 600, y: 0 } }],
+    });
+    tool(/Turnout/);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Double junction" }));
+    clickAt(0, 0);
+    await waitFor(() => expect(doc().switches).toHaveLength(1));
+    expect(doc().switches[0]).toMatchObject({ kind: "double_junction" });
   });
 
   it("split: off the track it says so beside the click; on it the track is split and Select comes back", async () => {
@@ -338,10 +514,70 @@ describe("railway panel parts", () => {
   });
 });
 
+describe("railway panel settings and fixes at work", () => {
+  it("places the next station at the level and with the platforms chosen", async () => {
+    const { tool, clickAt, doc } = await opened(null);
+    tool(/^Station/);
+    const levels = screen.getByRole("radiogroup", { name: "Station level" });
+    fireEvent.click(within(levels).getByRole("radio", { name: "+1" }));
+    fireEvent.change(screen.getByRole("spinbutton", { name: "Island platforms" }), {
+      target: { value: "1" },
+    });
+    clickAt(0, 0);
+    await waitFor(() => expect(doc().stations).toHaveLength(1));
+    expect(doc().stations[0]).toMatchObject({ level: "elevated" });
+    expect(doc().stations[0]!.island_platforms).toBe(1);
+  });
+
+  it("draws the next track with the number of tracks and level chosen, and Finish and Cancel do what they say", async () => {
+    const { tool, clickAt, doc } = await opened(lineAcross("tram"));
+    tool(/^Track/);
+    fireEvent.click(screen.getAllByRole("radio", { name: "Double" })[0]!);
+    fireEvent.click(
+      within(screen.getByRole("radiogroup", { name: "Level" })).getByRole("radio", { name: "+1" }),
+    );
+    clickAt(-400, 400);
+    await screen.findByText("Drawing track");
+    clickAt(0, 400);
+    fireEvent.click(screen.getByRole("button", { name: "Finish (Enter)" }));
+    await waitFor(() => expect(doc().tracks).toHaveLength(2));
+    expect(doc().tracks[1]).toMatchObject({ tracks: 2 });
+    expect(doc().tracks[1]!.start).toMatchObject({ level: "elevated" });
+    clickAt(-400, 800);
+    await screen.findByText("Drawing track");
+    clickAt(0, 800);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel (Esc)" }));
+    await waitFor(() => expect(screen.queryByText("Drawing track")).toBeNull());
+    expect(doc().tracks).toHaveLength(2);
+  });
+
+  it("mends a check with the fix offered for it in the Checks list", async () => {
+    let groups: CheckGroup[] = [];
+    function Groups() {
+      groups = useCheckGroups();
+      return null;
+    }
+    const { doc } = await opened(lineAcross("tram", "running"), (ui) => (
+      <ChecksProvider>
+        <Groups />
+        {ui}
+      </ChecksProvider>
+    ));
+    const storage = () =>
+      groups
+        .find((g) => g.source === "rail")
+        ?.items.flatMap((i) => i.fixes ?? [])
+        .find((f) => f.label === "Set to storage");
+    await waitFor(() => expect(storage()).toBeTruthy());
+    act(() => storage()!.run());
+    await waitFor(() => expect(doc().tracks[0]!.use).toBe("storage"));
+  });
+});
+
 describe("service lines panel parts", () => {
-  it("lists the lines, and opens a line's details with its stops, times and platform access", async () => {
+  it("lists the lines, opens a line's details, and its name, stop order and units change the line", async () => {
     const [net] = addLine(sample("metro"), 115);
-    const { tool } = await opened(net);
+    const { tool, doc } = await opened(net);
     tool(/Select and move/);
     const list = await screen.findByText("Service lines · 1");
     expect(list).toBeTruthy();
@@ -350,6 +586,15 @@ describe("service lines panel parts", () => {
     expect(await screen.findByLabelText("Line name")).toBeTruthy();
     expect(screen.getByRole("list", { name: "Stops" }).children).toHaveLength(2);
     expect(panelMarkup()).toMatchSnapshot("line open");
+    // Its settings change the line in the drawing.
+    fireEvent.change(screen.getByLabelText("Line name"), { target: { value: "Ring" } });
+    await waitFor(() => expect(doc().lines![0]!.name).toBe("Ring"));
+    const [first, second] = doc().lines![0]!.stations;
+    const firstName = doc().stations.find((x) => x.id === first)!.name;
+    fireEvent.click(screen.getByRole("button", { name: `Move ${firstName} later` }));
+    await waitFor(() => expect(doc().lines![0]!.stations).toEqual([second, first]));
+    fireEvent.change(screen.getByLabelText("Units coupled"), { target: { value: "2" } });
+    await waitFor(() => expect(doc().lines![0]!.units).toBe(2));
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() => expect(screen.queryByLabelText("Line name")).toBeNull());
   });
