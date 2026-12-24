@@ -975,7 +975,8 @@
   checked_via: search-snippet
   kind: primary
   note: 'snippet: ''TURNING RADIUS (CURB TO CURB) 7,300 mm 8,870 mm 10,070 mm'' and wall-to-wall ''9,140 10,720
-    11,930 mm''; same figures in ivecocr.cz City datasheet snippet. Both hosts blocked.'
+    11,930 mm''; for the 12 m bus front overhang 2,725 mm, wheelbase 6,030 mm, rear overhang 3,295 mm, overall 12,050
+    mm. Same figures in ivecocr.cz City datasheet snippet. Both hosts blocked.'
 - id: iveco-bus-urbanway-12-m-cursor-9-diesel-e6-urbanwa
   title: Urbanway 12 m Cursor 9 Diesel E6 (URBANWAY 12M C9 CZ, 03/2015)
   publisher: Iveco Bus
@@ -988,6 +989,17 @@
   note: 'snippet: ''Vnější obrysový poloměr zatáčení 10 785 mm; Vnější stopový poloměr zatáčení 9 000 mm''. A later
     dual 12/18 m sheet (12,093 mm length) gives ''External turning circle 10,785 mm'' and ''Kerb-to-kerb turning
     radius 8,982 mm'', so 10,785 is a radius despite its label.'
+- id: iveco-bus-urbanway-12-m-low-floor-cursor-9-diesel
+  title: URBANWAY 12 m Low Floor Cursor 9 Diesel Euro VI/E (technical sheet)
+  publisher: Iveco Bus
+  url: https://www.ivecobus.com/czech/-/media/IvecoBus/International/pdf/schede-tecniche/urbanway/URBANWAY-Diesel-12m.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: search-snippet
+  kind: primary
+  note: 'snippet: ''Overall length 12,090 mm; Front overhang 2,720 mm; Rear overhang 3,250 mm'', wheelbase 6,120
+    mm. The host is not reachable from this environment, 2026-12-23.'
 - id: iveco-bus-urbanway-18-c9-diesel-2017-cz-footer-urb
   title: URBANWAY 18 C9 DIESEL 2017 CZ (footer URBANWAY 18 m CZ, 11/2019)
   publisher: Iveco Bus
@@ -2271,6 +2283,16 @@
   checked_via: direct
   kind: secondary
   note: Side photos of TMB 9000 trains, used with the TMB L9/L10 dossier, 2026-12-22.
+- id: transphoto-org-reference-for-the-pesa-swing-120na-warsa
+  title: Reference for the PESA Swing (120Na Warsaw) side view
+  publisher: transphoto.org
+  url: https://transphoto.org/photo/1295004/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: transport-for-london-rolling-stock-data-sheet-2009-tube-stock
   title: Rolling Stock Data Sheet - 2009 Tube Stock, Victoria line (information sheet January 2011)
   publisher: Transport for London / London Underground

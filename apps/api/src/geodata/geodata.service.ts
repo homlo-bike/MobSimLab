@@ -60,6 +60,7 @@ import { type ImportLane, ImportLanes } from "./import-lanes";
 import { type Box, OsmTools } from "./osm-tools";
 import { fetchArea } from "./overpass-import";
 import { type GeodataSettings, geodataDirs, geodataSettings } from "./settings";
+import { inBackground } from "../logging/activity";
 
 /** Kinds of import (db/migrations/0017). */
 export type ImportKind = "osm" | "dem" | "dem_upload";
@@ -626,21 +627,27 @@ export class GeodataService implements OnApplicationBootstrap {
   // ---- jobs ------------------------------------------------------------------------------------------------
 
   private enqueue(id: string, projectId: string, lane: ImportLane, job: () => Promise<void>): void {
-    this.lanes.add(projectId, lane, async () => {
-      const { rows } = await sql<{ status: ImportStatus }>`
-        SELECT status FROM geo.import WHERE id = ${id}`.execute(this.db);
-      if (rows[0]?.status !== "queued") return;
-      await this.mark(id, { status: "running", started: true });
-      this.aborts.set(id, new AbortController());
-      try {
-        await job();
-      } catch (e) {
-        await this.fail(id, e);
-      } finally {
-        this.cancelled.delete(id);
-        this.aborts.delete(id);
-      }
-    });
+    this.lanes.add(projectId, lane, () =>
+      // Outside the request that queued it, noted as under way (activity.ts).
+      inBackground(`map data import ${id}`, () => this.runQueued(id, job)),
+    );
+  }
+
+  /** Purpose: run a queued import, unless it was cancelled meanwhile; a failure marks it failed. */
+  private async runQueued(id: string, job: () => Promise<void>): Promise<void> {
+    const { rows } = await sql<{ status: ImportStatus }>`
+      SELECT status FROM geo.import WHERE id = ${id}`.execute(this.db);
+    if (rows[0]?.status !== "queued") return;
+    await this.mark(id, { status: "running", started: true });
+    this.aborts.set(id, new AbortController());
+    try {
+      await job();
+    } catch (e) {
+      await this.fail(id, e);
+    } finally {
+      this.cancelled.delete(id);
+      this.aborts.delete(id);
+    }
   }
 
   /** Purpose: wait until every queued import has run (tests). */
