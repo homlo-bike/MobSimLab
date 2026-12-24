@@ -28,6 +28,8 @@ class WorkerConfig:
         sim_workers: Number of worker processes that take runs at the same time.
         db_password: Password of the restricted ``mobsimlab_worker`` role.
         data_dir: Writable directory for run inputs and outputs.
+        sim_nice: How much the worker lowers its own CPU priority (``nice``, 0 to 19), so a run may use every
+            core while the API, the database and the page still get the CPU first.
     """
 
     db_host: str
@@ -36,6 +38,7 @@ class WorkerConfig:
     db_port: int = 5432
     db_name: str = "mobsimlab"
     sim_workers: int = 1
+    sim_nice: int = 10
 
 
 def secret_problem(name: str, value: str, min_len: int = 24) -> str | None:
@@ -104,6 +107,13 @@ def load_config(env: dict[str, str] | None = None) -> WorkerConfig:
             raise ValueError
     except ValueError:
         problems.append(f"MOBSIMLAB_SIM_WORKERS must be a whole number from 1 to {MAX_SIM_WORKERS}")
+    sim_nice = 10
+    try:
+        sim_nice = int(env.get("MOBSIMLAB_SIM_NICE", "10") or "10")
+        if not 0 <= sim_nice <= 19:
+            raise ValueError
+    except ValueError:
+        problems.append("MOBSIMLAB_SIM_NICE must be a whole number from 0 to 19")
     if problems:
         raise ConfigError("MobSimLab worker refuses to start:\n - " + "\n - ".join(problems))
     return WorkerConfig(
@@ -113,4 +123,5 @@ def load_config(env: dict[str, str] | None = None) -> WorkerConfig:
         db_port=db_port,
         db_name=db_name,
         sim_workers=sim_workers,
+        sim_nice=sim_nice,
     )

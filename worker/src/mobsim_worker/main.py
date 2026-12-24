@@ -9,6 +9,7 @@ use separate CPU cores.
 from __future__ import annotations
 
 import multiprocessing
+import os
 import signal
 import sys
 import threading
@@ -199,10 +200,23 @@ def main() -> int:
         print(e, file=sys.stderr)
         return 78
     configure_logging(cfg)
+    # Runs use every core (the kernels' threads, SUMO); at a lower priority the API, the database and the
+    # page still get the CPU the moment they need it. Processes and threads started later inherit it.
+    if cfg.sim_nice and hasattr(os, "nice"):
+        try:
+            os.nice(cfg.sim_nice)
+        except OSError as e:
+            log.warning("could not lower the worker's priority", error=str(e))
     stop = threading.Event()
     signal.signal(signal.SIGTERM, lambda *_: stop.set())
     signal.signal(signal.SIGINT, lambda *_: stop.set())
-    log.info("worker started", version=__version__, db_host=cfg.db_host, processes=cfg.sim_workers)
+    log.info(
+        "worker started",
+        version=__version__,
+        db_host=cfg.db_host,
+        processes=cfg.sim_workers,
+        nice=os.nice(0) if hasattr(os, "nice") else None,
+    )
     if cfg.sim_workers == 1:
         work(cfg, stop)
     else:
