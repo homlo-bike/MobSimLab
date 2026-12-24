@@ -109,10 +109,8 @@ pub(in crate::design) fn switches(dz: &Design, net: &Network, iss: &mut Vec<Issu
             // The end it faces is joined: the lines it takes over led to a station or a switch,
             // which lose their connection.
             let joined = net
-                .switches
-                .iter()
-                .find(|w| w.id == sw.id)
-                .zip(net.tracks.iter().find(|t| t.id == sw.track))
+                .switch(sw.id)
+                .zip(net.track(sw.track))
                 .and_then(|(w, t)| {
                     if w.direction >= 0 {
                         t.end.as_ref()
@@ -146,7 +144,7 @@ pub(in crate::design) fn switches(dz: &Design, net: &Network, iss: &mut Vec<Issu
         // A turnout no track leaves on its diverging side leads nowhere: its branch was never drawn
         // (Syria test, turnout 12 on track 9: placed, flipped, and its branch left out).
         if matches!(sw.kind, SwitchKind::Turnout | SwitchKind::DoubleJunction)
-            && net.switches.iter().any(|w| w.id == sw.id)
+            && net.switch(sw.id).is_some()
             && !net.tracks.iter().any(|t| {
                 [Some(&t.start), t.end.as_ref()]
                     .into_iter()
