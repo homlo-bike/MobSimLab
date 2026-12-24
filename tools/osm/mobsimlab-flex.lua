@@ -68,26 +68,14 @@ local function road_ok(hw)
   return not M.road.exclude[hw]
 end
 
--- Purpose: record a road or railway way that is a bridge or a tunnel (06-gis §2.2 geo.osm_structure).
-local function structure(o, carries)
-  local t = o.tags
-  local layer = int(t.layer)
-  if t.bridge and t.bridge ~= 'no' then
-    T.structure:insert({ tags = t, kind = 'bridge', carries = carries, layer = layer, geom = o:as_linestring() })
-  end
-  if t.tunnel and t.tunnel ~= 'no' then
-    T.structure:insert({ tags = t, kind = 'tunnel', carries = carries, layer = layer, geom = o:as_linestring() })
-  end
-end
-
+-- The barrier, place and structure tables are defined but left empty (tag mapping version 3): nothing reads them.
+-- Stops are kept for the import's summary in the Map data view.
 local function common(o, geom)
   local t = o.tags
   local m = match_any(t, M.pt.match)
   if m then T.pt:insert({ tags = t, name = t.name, kind = m[1] .. '=' .. t[m[1]], geom = geom() }) end
   m = match_any(t, M.poi.match)
   if m then T.poi:insert({ tags = t, class = m[3], name = t.name, geom = geom() }) end
-  if t.barrier then T.barrier:insert({ tags = t, barrier = t.barrier, geom = geom() }) end
-  if t.place and M.place.values[t.place] then T.place:insert({ tags = t, place = t.place, name = t.name, geom = geom() }) end
 end
 
 function osm2pgsql.process_node(o)
@@ -105,7 +93,6 @@ function osm2pgsql.process_way(o)
       is_foot = hw == 'footway' or hw == 'pedestrian' or hw == 'steps' or hw == 'path' or t.sidewalk ~= nil,
       geom = o:as_linestring(),
     })
-    structure(o, 'road')
   end
   if t.railway and (M.rail.values[t.railway] or M.rail.statuses[t.railway]) then
     T.rail:insert({
@@ -113,17 +100,19 @@ function osm2pgsql.process_way(o)
       bridge = t.bridge ~= nil and t.bridge ~= 'no', tunnel = t.tunnel ~= nil and t.tunnel ~= 'no', layer = int(t.layer),
       geom = o:as_linestring(),
     })
-    -- Structures are what carries traffic today: a line in use.
-    if M.rail.values[t.railway] then structure(o, 'rail') end
   end
   if o.is_closed then
     if t.building and t.building ~= 'no' then
       T.building:insert({ tags = t, building = t.building, levels = t['building:levels'], height = t.height, geom = o:as_polygon() })
     end
-    if t.landuse then T.landuse:insert({ tags = t, class = 'landuse', value = t.landuse, geom = o:as_polygon() }) end
-    if t.leisure == 'park' then T.landuse:insert({ tags = t, class = 'leisure', value = 'park', geom = o:as_polygon() }) end
+    if M.landuse.values[t.landuse] then
+      T.landuse:insert({ tags = t, class = 'landuse', value = t.landuse, geom = o:as_polygon() })
+    end
   end
-  if t.waterway then T.water:insert({ tags = t, class = 'waterway', value = t.waterway, geom = o:as_linestring() })
+  if t.waterway then
+    if M.waterway.values[t.waterway] then
+      T.water:insert({ tags = t, class = 'waterway', value = t.waterway, geom = o:as_linestring() })
+    end
   elseif t.natural == 'coastline' then
     T.water:insert({ tags = t, class = 'coastline', value = 'coastline', geom = o:as_linestring() })
   elseif o.is_closed and (t.natural == 'water' or t.water) then
@@ -138,7 +127,9 @@ function osm2pgsql.process_relation(o)
   if t.building and t.building ~= 'no' then
     T.building:insert({ tags = t, building = t.building, levels = t['building:levels'], height = t.height, geom = o:as_multipolygon() })
   end
-  if t.landuse then T.landuse:insert({ tags = t, class = 'landuse', value = t.landuse, geom = o:as_multipolygon() }) end
+  if M.landuse.values[t.landuse] then
+    T.landuse:insert({ tags = t, class = 'landuse', value = t.landuse, geom = o:as_multipolygon() })
+  end
   if t.natural == 'water' or t.water then
     T.water:insert({ tags = t, class = 'water', value = t.water or 'water', geom = o:as_multipolygon() })
   end

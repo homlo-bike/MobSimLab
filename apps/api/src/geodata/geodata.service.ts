@@ -1108,14 +1108,14 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
               ...o.restored,
               ...OSM_SOURCE,
               fromProjectFile: true,
-              tagMapping: "tools/osm/tag_mapping.lua v2",
+              tagMapping: "tools/osm/tag_mapping.lua v3",
             }
           : {
               ...OSM_SOURCE,
               retrievedAt: new Date().toISOString(),
               dataTimestamp,
               via: via ?? `Uploaded file ${String((run.options.upload as { name?: string })?.name ?? "")}`,
-              tagMapping: "tools/osm/tag_mapping.lua v2",
+              tagMapping: "tools/osm/tag_mapping.lua v3",
             },
       );
       // Keep only the extract of the current import.

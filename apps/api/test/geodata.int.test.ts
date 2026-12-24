@@ -235,8 +235,10 @@ describe("geodata import", () => {
       osm_way_road: 1,
       osm_way_rail: 1,
       osm_building: 1,
-      osm_structure: 2,
       osm_water: 1,
+      // The school and the kindergarten; bridges and tunnels are no longer recorded (tag mapping v3).
+      osm_poi: 2,
+      osm_structure: 0,
     });
     // A construction road is left out unless the import asks for planned roads.
     const su2 = await db.superuser();
