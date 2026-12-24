@@ -50,6 +50,8 @@ export const workspaceUiTa = {
   "fix.removeCall": "நிறுத்தத்தை நீக்கு",
   "fix.setFleet": "கடற்படையை {count} ஆக அமை",
   "checks.lastOpened": "கடைசியாகத் திறந்தபோது இருந்தபடி",
+  "checks.fixNext": "முதலில் இதைச் சரிசெய்யவும்",
+  "checks.tripsLost": "இழந்த பயணங்கள்: {count}",
   "checks.ruleDetail": "விதி: {rule} · {cite}",
   "checkRule.stop_spacing": "நிறுத்தங்களுக்கு இடையிலான தூரம்",
   "checkRule.stop_near_junction": "சந்திப்புக்கு சற்று முன் நிறுத்தம்",

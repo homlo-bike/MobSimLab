@@ -48,6 +48,8 @@ export const workspaceUiVi = {
   "fix.removeCall": "Xóa lượt dừng",
   "fix.setFleet": "Đặt đội xe thành {count}",
   "checks.lastOpened": "như lần mở gần nhất",
+  "checks.fixNext": "Sửa trước",
+  "checks.tripsLost": "Chuyến bị mất: {count}",
   "checks.ruleDetail": "Quy tắc: {rule} · {cite}",
   "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",
   "checkRule.stop_near_junction": "Điểm dừng ngay trước giao lộ",

@@ -20,7 +20,7 @@ import { placesOtherThan } from "../naming/registry";
 import { deleteElement, resetSignals, stationPlaces } from "./doc";
 import { type Cursor, type Selection, sigs } from "./editorState";
 import { inHand, RAIL_FOCUS, withNewMode } from "./railEditorDefaults";
-import { fitBox, flyNear, middleOf } from "./railMapMoves";
+import { fitBox, flyNear, middleOf, placeOfElement } from "./railMapMoves";
 import type { NewStationOpts, NewSwitchOpts, NewTrackOpts, RailTool } from "./RailPanel";
 import { doubleToSingles, editViewOf, type TrackEditResult } from "./trackEdit";
 import type { Anchor, LonLat, Network, RailMode, RailView, Track } from "./types";
@@ -186,15 +186,8 @@ export function useRailPanelActions({
     },
     showIssue: (at: LonLat | null, ref: number | null) => {
       if (ref) setSel({ id: ref });
-      // Without a place of its own, the check is shown at the station or track it is about.
-      const track = ref ? view?.tracks.find((x) => x.id === ref) : undefined;
-      const place =
-        at ??
-        (ref
-          ? (view?.stations.find((x) => x.id === ref)?.lonlat ??
-            (track ? middleOf(track) : undefined) ??
-            null)
-          : null);
+      // Without a place of its own, the check is shown at the station, track or switch it is about.
+      const place = at ?? (ref && view ? placeOfElement(view, ref) : null);
       if (place && map) flyNear(map, place);
     },
     doubleToSingles: (id: number) => {
