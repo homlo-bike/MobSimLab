@@ -95,7 +95,7 @@ pub(in crate::design) fn platforms_and_termini(dz: &Design, net: &Network, iss: 
             // tracks into one track: trains turn back on the track they came in on, which is run
             // both ways up to the merge, so it serves as a crossover does.
             let merges = |id: &u32| {
-                net.tracks.iter().find(|t| t.id == *id).is_some_and(|t| {
+                net.track(*id).is_some_and(|t| {
                     let far = u8::from(matches!(
                         t.start,
                         Anchor::Station { station, end, .. } if station == st.id && end == 1 - e

@@ -367,7 +367,7 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
     checks::stations::platforms_and_termini(dz, &net, &mut iss);
     // Speeds.
     for g in &dz.tracks {
-        if let Some(t) = net.tracks.iter().find(|t| t.id == g.id) {
+        if let Some(t) = net.track(g.id) {
             let sp = speed_profile(dz, t, g, &[]);
             dz.speeds.insert(g.id, sp);
         }
