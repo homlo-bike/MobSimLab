@@ -12,6 +12,8 @@ import json
 from collections.abc import Callable
 from typing import Any, Literal, Protocol
 
+from mobsim_worker.jobs import parallel
+
 #: Verdicts that count as working (crates/rail-sim/src/capacity.rs `Verdict`, best first).
 WORKING = ("works", "near_limit")
 
@@ -83,6 +85,7 @@ def run_capacity(
     sweep: bool,
     reporter: Reporter,
     before: dict[str, Any] | None = None,
+    side_by_side: int = 0,
 ) -> tuple[Outcome, dict[str, Any]]:
     """Run the period and, if asked, the frequency sweep.
 
@@ -93,6 +96,7 @@ def run_capacity(
         reporter: Gets the progress after every step and says when to stop.
         before: What a stopped run of the same period had found (its result): the period's run and the sweep
             points it finished are kept, and the run goes on from the next point instead of starting over.
+        side_by_side: How many lines' sweeps run at once (0: ``parallel.checks_at_once``).
 
     Returns:
         ``"done"`` or ``"stopped"`` (stopped between steps), with the result:
@@ -134,22 +138,26 @@ def run_capacity(
             line["sweeping"] = False
         return "stopped", result
 
-    for line in lines:
+    shared = parallel.Shared(reporter)
+
+    def sweep_line(line: dict[str, Any]) -> bool | None:
+        """Sweep one line's frequencies; True when done, None when stopped."""
         li = index.get(str(line["info"]["id"]))
         if li is None or line.get("swept"):
-            line["sweeping"] = False
-            continue
+            with shared.lock:
+                line["sweeping"] = False
+            return True
         works = line["planned"]["verdict"] in WORKING
-        reporter.report({"step": "sweeping", "line": line["info"]["name"]}, result)
-        if reporter.should_stop():
-            return stop_sweeping()
+        shared.report({"step": "sweeping", "line": line["info"]["name"]}, result)
+        if shared.should_stop():
+            return None
         headways: list[float] = json.loads(kernel.sweep_headways(p, li, works))
         for n, h in enumerate(headways, start=1):
             if n <= len(line["sweep"]):
                 continue  # done before the run was stopped
-            if reporter.should_stop():
-                return stop_sweeping()
-            reporter.report(
+            if shared.should_stop():
+                return None
+            shared.report(
                 {
                     "step": "sweeping",
                     "line": line["info"]["name"],
@@ -160,16 +168,24 @@ def run_capacity(
                 result,
             )
             # The kernel asks between its runs here too, so Pause and Stop take effect within one run.
-            point = kernel.sweep_point(p, li, h, reporter.should_stop)
+            point = kernel.sweep_point(p, li, h, shared.should_stop)
             if point is None:
-                return stop_sweeping()
-            line["sweep"].append(json.loads(point))
+                return None
+            with shared.lock:
+                line["sweep"].append(json.loads(point))
             # Shorter headways only get harder: stop after two in a row that do not fit.
             last = line["sweep"][-2:]
             if works and len(last) == 2 and all(x["verdict"] == "not_enough_capacity" for x in last):
                 break
-        line["sweeping"] = False
-        line["swept"] = True
+        with shared.lock:
+            line["sweeping"] = False
+            line["swept"] = True
+        return True
+
+    # The lines' sweeps are independent: several run at once (each point keeps its own settings and seed, so
+    # the points are the same as one line after another).
+    if parallel.map_until(lines, sweep_line, side_by_side or parallel.checks_at_once()) is None:
+        return stop_sweeping()
     for line in lines:
         line.pop("swept", None)
     return "done", result

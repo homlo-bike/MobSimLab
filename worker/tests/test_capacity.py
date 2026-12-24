@@ -191,3 +191,29 @@ def test_the_kernel_lets_the_heartbeat_thread_beat_while_it_runs() -> None:
     assert took > 0.05
     # With the GIL held the thread would not tick at all while the kernel runs.
     assert during >= 10
+
+
+def test_the_lines_sweep_side_by_side_with_the_same_result() -> None:
+    class Slow(FakeKernel):
+        def sweep_point(self, *args: Any, **kw: Any) -> str | None:
+            time.sleep(0.01)
+            return super().sweep_point(*args, **kw)
+
+    _, one = run_capacity(Slow(), {"from_s": 0, "to_s": 3600}, True, Recorder(), side_by_side=1)
+    k = Slow()
+    outcome, both = run_capacity(k, {"from_s": 0, "to_s": 3600}, True, Recorder(), side_by_side=2)
+    assert outcome == "done" and both == one
+    # Both lines' points were asked for, interleaved.
+    points = [c[1] for c in k.calls if c[0] == "point"]
+    assert sorted(set(points)) == [0, 1]
+    assert points != sorted(points)
+
+
+def test_a_stop_while_lines_sweep_side_by_side_keeps_their_points() -> None:
+    k = FakeKernel(stop_in_points=True)
+    outcome, result = run_capacity(
+        k, {"from_s": 0, "to_s": 3600}, True, Recorder(stop_after=5), side_by_side=2
+    )
+    assert outcome == "stopped"
+    assert all(not x["sweeping"] for x in result["lines"])
+    assert sum(len(x["sweep"]) for x in result["lines"]) < 7
