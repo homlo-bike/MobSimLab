@@ -3,6 +3,7 @@ import { AuditService } from "../audit/audit.service";
 import { SessionService } from "../auth/session.service";
 import { CopernicusDemClient } from "../gateway/copernicus-dem.client";
 import { TerrainTilesClient, terrainTilesSettings } from "../gateway/terrain-tiles.client";
+import { JobQueueModule } from "../jobs/job-queue.module";
 import { ProjectDataCache } from "../projects/data-cache";
 import { ProjectsService } from "../projects/projects.service";
 import { AreaDetailService } from "./area-detail";
@@ -19,6 +20,7 @@ import { SharedDataStore } from "./shared-data";
  */
 @Global()
 @Module({
+  imports: [JobQueueModule],
   controllers: [GeodataController],
   providers: [
     AuditService,

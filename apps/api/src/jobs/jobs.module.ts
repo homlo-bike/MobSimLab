@@ -2,6 +2,7 @@ import { type DynamicModule, Module } from "@nestjs/common";
 import { ConfigModule } from "../config/config.module";
 import type { AppConfig } from "../config/env";
 import { LoggingModule } from "../logging/logging.module";
+import { GeodataModule } from "../geodata/geodata.module";
 import { PopulationLayersModule } from "../population/layers.module";
 import { JobQueueModule } from "./job-queue.module";
 
@@ -14,7 +15,13 @@ export class JobsModule {
   static forRoot(config: AppConfig): DynamicModule {
     return {
       module: JobsModule,
-      imports: [ConfigModule.forRoot(config), LoggingModule, JobQueueModule, PopulationLayersModule],
+      imports: [
+        ConfigModule.forRoot(config),
+        LoggingModule,
+        JobQueueModule,
+        GeodataModule,
+        PopulationLayersModule,
+      ],
     };
   }
 }
