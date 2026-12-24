@@ -52,7 +52,7 @@ import * as wasm from "../src/wasm/rail-design/rail_design_wasm.js";
 import { addStation, emptyNetwork, newTrack } from "../src/features/railways/doc";
 import { loadRailEngine } from "../src/features/railways/engine";
 import { RailwayEditor } from "../src/features/railways/RailwayEditor";
-import { addLine } from "../src/features/railways/serviceLines";
+import { addLine, updateLine } from "../src/features/railways/serviceLines";
 import type { Network, RailEngine, RailMode } from "../src/features/railways/types";
 import { consoleText, withConsole } from "./console";
 import { type CheckGroup, ChecksProvider, useCheckGroups } from "../src/shell/checks";
@@ -173,14 +173,19 @@ function panelMarkup(): string {
     if (!ids.has(id)) ids.set(id, `id${ids.size}`);
     return ids.get(id)!;
   };
-  return panel.outerHTML.replace(
-    /(id|for|aria-labelledby|aria-describedby|aria-controls)="([^"]*)"/g,
-    (_m, a, v) =>
-      `${a}="${String(v)
-        .split(" ")
-        .map((x) => (/[:«»]|^_r_/.test(x) ? named(x) : x))
-        .join(" ")}"`,
-  );
+  // Files served from the checkout (vehicle side views) are named from its root, which differs between machines.
+  const root = resolve(__dirname, "../../..");
+  return panel.outerHTML
+    .split(root)
+    .join("<root>")
+    .replace(
+      /(id|for|aria-labelledby|aria-describedby|aria-controls)="([^"]*)"/g,
+      (_m, a, v) =>
+        `${a}="${String(v)
+          .split(" ")
+          .map((x) => (/[:«»]|^_r_/.test(x) ? named(x) : x))
+          .join(" ")}"`,
+    );
 }
 
 describe("map clicks, one per tool", () => {
@@ -244,7 +249,7 @@ describe("map clicks, one per tool", () => {
     expect(doc().tracks).toHaveLength(2);
     expect(
       doc().tracks.map(
-        (t) => [t.start, t.end].filter((a) => a.type === "station" && a.station === st).length,
+        (t) => [t.start, t.end].filter((a) => a?.type === "station" && a.station === st).length,
       ),
     ).toEqual([1, 1]);
     expect(screen.getByRole("button", { name: "Back" })).toBeTruthy();
@@ -523,12 +528,12 @@ describe("railway panel settings and fixes at work", () => {
     const levels = screen.getByRole("radiogroup", { name: "Station level" });
     fireEvent.click(within(levels).getByRole("radio", { name: "+1" }));
     fireEvent.change(screen.getByRole("spinbutton", { name: "Island platforms" }), {
-      target: { value: "1" },
+      target: { value: "2" },
     });
     clickAt(0, 0);
     await waitFor(() => expect(doc().stations).toHaveLength(1));
     expect(doc().stations[0]).toMatchObject({ level: "elevated" });
-    expect(doc().stations[0]!.island_platforms).toBe(1);
+    expect(doc().stations[0]!.island_platforms).toBe(2);
   });
 
   it("draws the next track with the number of tracks and level chosen, and Finish and Cancel do what they say", async () => {
@@ -538,12 +543,15 @@ describe("railway panel settings and fixes at work", () => {
     fireEvent.click(
       within(screen.getByRole("radiogroup", { name: "Level" })).getByRole("radio", { name: "+1" }),
     );
+    fireEvent.change(screen.getByRole("combobox", { name: "Electrification" }), {
+      target: { value: "third_rail" },
+    });
     clickAt(-400, 400);
     await screen.findByText("Drawing track");
     clickAt(0, 400);
     fireEvent.click(screen.getByRole("button", { name: "Finish (Enter)" }));
     await waitFor(() => expect(doc().tracks).toHaveLength(2));
-    expect(doc().tracks[1]).toMatchObject({ tracks: 2 });
+    expect(doc().tracks[1]).toMatchObject({ tracks: 2, power: "third_rail" });
     expect(doc().tracks[1]!.start).toMatchObject({ level: "elevated" });
     clickAt(-400, 800);
     await screen.findByText("Drawing track");
@@ -578,7 +586,19 @@ describe("railway panel settings and fixes at work", () => {
 
 describe("service lines panel parts", () => {
   it("lists the lines, opens a line's details, and its name, stop order and units change the line", async () => {
-    const [net] = addLine(sample("metro"), 115);
+    const [lined, lineId] = addLine(sample("metro"), 115);
+    // Three stops, so the middle one has its own dwell and reversal.
+    const [two, middle] = addStation(lined, [600, 600], {
+      level: "street",
+      sides: 2,
+      islands: 0,
+      platformLength: 120,
+      name: "Midway",
+    });
+    const net = updateLine(two, lineId, (l) => ({
+      ...l,
+      stations: [l.stations[0]!, middle, l.stations[1]!],
+    }));
     const { tool, doc } = await opened(net);
     tool(/Select and move/);
     const list = await screen.findByText("Service lines · 1");
@@ -586,17 +606,57 @@ describe("service lines panel parts", () => {
     expect(panelMarkup()).toMatchSnapshot("list");
     fireEvent.click(screen.getByRole("button", { name: /M1/, expanded: false }));
     expect(await screen.findByLabelText("Line name")).toBeTruthy();
-    expect(screen.getByRole("list", { name: "Stops" }).children).toHaveLength(2);
+    expect(screen.getByRole("list", { name: "Stops" }).children).toHaveLength(3);
     expect(panelMarkup()).toMatchSnapshot("line open");
     // Its settings change the line in the drawing.
     fireEvent.change(screen.getByLabelText("Line name"), { target: { value: "Ring" } });
     await waitFor(() => expect(doc().lines![0]!.name).toBe("Ring"));
-    const [first, second] = doc().lines![0]!.stations;
+    const [first, second, third] = doc().lines![0]!.stations;
     const firstName = doc().stations.find((x) => x.id === first)!.name;
     fireEvent.click(screen.getByRole("button", { name: `Move ${firstName} later` }));
-    await waitFor(() => expect(doc().lines![0]!.stations).toEqual([second, first]));
+    await waitFor(() => expect(doc().lines![0]!.stations).toEqual([second, first, third]));
+    fireEvent.click(screen.getByRole("button", { name: `Move ${firstName} earlier` }));
+    await waitFor(() => expect(doc().lines![0]!.stations).toEqual([first, second, third]));
     fireEvent.change(screen.getByLabelText("Units coupled"), { target: { value: "2" } });
     await waitFor(() => expect(doc().lines![0]!.units).toBe(2));
+    // At most 4 units.
+    fireEvent.change(screen.getByLabelText("Units coupled"), { target: { value: "9" } });
+    fireEvent.blur(screen.getByLabelText("Units coupled"));
+    await waitFor(() => expect(doc().lines![0]!.units).toBe(4));
+    fireEvent.change(screen.getByLabelText("Line colour"), { target: { value: "#123456" } });
+    await waitFor(() => expect(doc().lines![0]!.color).toBe("#123456"));
+    // Each time and value of the line reaches the drawing.
+    const line = () => JSON.stringify(doc().lines![0]);
+    const edits: [string, string, string][] = [
+      ["First departure", "06:15", "375"],
+      ["Peak headway", "7", "7"],
+      ["Dwell at stops", "45", "45"],
+      ["Min turnaround", "9", "9"],
+    ];
+    for (const [label, value, saved] of edits) {
+      const before = line();
+      const input = screen.getByLabelText(label);
+      fireEvent.change(input, { target: { value } });
+      fireEvent.blur(input);
+      await waitFor(() => expect(line()).not.toBe(before));
+      expect(line()).toContain(saved);
+    }
+    const firstStop = doc().stations.find((x) => x.id === first)!.name;
+    const middleStop = doc().stations.find((x) => x.id === second)!.name;
+    const dwell = screen.getByLabelText(`Dwell at ${middleStop}, s (empty: the line's)`);
+    fireEvent.change(dwell, { target: { value: "77" } });
+    fireEvent.blur(dwell);
+    await waitFor(() => expect(line()).toContain("77"));
+    const turning = line();
+    fireEvent.click(screen.getByRole("button", { name: `Trains reverse at ${middleStop}` }));
+    await waitFor(() => expect(line()).not.toBe(turning));
+    // Adding stops is a toggle; while it is on, a stop can be removed even from a line of two.
+    fireEvent.click(screen.getByRole("button", { name: "Add stops" }));
+    expect(screen.getByText(/Click the next station on the map/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: `Remove ${firstStop}` }));
+    await waitFor(() => expect(doc().lines![0]!.stations).toEqual([second, third]));
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    await waitFor(() => expect(screen.queryByText(/Click the next station on the map/)).toBeNull());
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() => expect(screen.queryByLabelText("Line name")).toBeNull());
   });
