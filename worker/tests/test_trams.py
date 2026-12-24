@@ -81,8 +81,11 @@ def test_a_tram_enters_the_street_no_faster_than_the_lane_and_its_top_speed_allo
         def add(self, vid: str, *a: Any, **kw: Any) -> None:
             added.update(kw)
 
+        def setMaxSpeed(self, vid: str, v: float) -> None:  # noqa: N802
+            added["max"] = v
+
         def getMaxSpeed(self, lane: str) -> float:  # noqa: N802
-            return 13.896  # written rounded down: rounded up it is above the limit
+            return 13.896
 
     # Damascus: a 7 m stretch in the kernel is 27 m on the street, so the kernel's 14 m/s became 53 m/s;
     # SUMO refused the departure and stopped the whole run.
@@ -91,10 +94,11 @@ def test_a_tram_enters_the_street_no_faster_than_the_lane_and_its_top_speed_allo
     t = trams.Trams(kernel=None, streets=[st], begin=0.0)
     view = {"length_m": 7.0, "length_train_m": 30.0, "head_m": 0.0, "speed_mps": 14.0, "max_speed_mps": 20.0}
     t._insert(Libsumo(), 1, st, path, view)
-    assert float(added["departSpeed"]) == 13.89
+    assert added["departSpeed"] == "max"  # SUMO picks the highest safe speed up to its top speed
+    assert added["max"] == 13.896
     view = {**view, "speed_mps": 3.0, "max_speed_mps": 2.5}
     t._insert(Libsumo(), 2, st, path, view)
-    assert float(added["departSpeed"]) == pytest.approx(2.5 * 27 / 7, abs=0.01)
+    assert added["max"] == pytest.approx(2.5 * 27 / 7)
 
 
 def test_a_tram_sumo_has_not_let_in_yet_is_left_alone() -> None:
@@ -137,7 +141,7 @@ def test_a_tram_sumo_has_not_let_in_yet_is_left_alone() -> None:
     t = trams.Trams(kernel=Kernel(), streets=[st], begin=0.0, frame_s=1.0)
     t.out[1] = trams._Out(vid="tram:1:1", street=st, path=path, ratio=1.0, last_m=0.0)  # noqa: SLF001
     t.step(Libsumo(), 10.0, 0.5)
-    assert driven == []
+    assert driven == [(1, 0.0, 0.0, False)]  # It waits at the portal: the kernel does not drive it on.
     assert t.out[1].samples == []
 
 

@@ -436,7 +436,9 @@ class Trams:
             try:
                 if not libsumo.vehicle.getRoadID(o.vid):
                     # Not in yet: SUMO holds it back until the way in is safe (a minor junction too close
-                    # for its speed); its distance and place mean nothing until then.
+                    # for its speed); its distance and place mean nothing until then. It waits at the
+                    # portal, so the kernel does not drive it on alone.
+                    self.kernel.drive_on_street(train, 0.0, 0.0, False)
                     continue
                 d = float(libsumo.vehicle.getDistance(o.vid))
             except libsumo.TraCIException:
@@ -620,13 +622,14 @@ class Trams:
         vid = f"{PREFIX}{train}:{self._n}"
         route = f"{vid}:route"
         try:
-            # No faster than the street allows or than the tram may go here (its top speed is set to that
-            # once it is in): SUMO refuses a departure above either and stops the whole run. A short stretch
-            # can be several times longer on the street than in the kernel, and its speed with it.
+            # It enters at its speed in the kernel, as far as the street, its top speed here and the way in
+            # allow: SUMO picks the highest safe speed up to the top speed set below ("max"). A speed given
+            # as a number that is unsafe (a minor junction too close) keeps it out for good, and one above
+            # its top speed stops the whole run. A short stretch can be several times longer on the street
+            # than in the kernel, and its speed with it.
             lane_max = libsumo.lane.getMaxSpeed(f"{path.edges[k]}_{path.lanes[k]}")
             top = float(view.get("max_speed_mps", view["speed_mps"])) * ratio
-            # Rounded down: written with two decimals, a speed rounded up is above the top speed again.
-            speed = math.floor(max(0.0, min(float(view["speed_mps"]) * ratio, top, lane_max)) * 100.0) / 100.0
+            speed = max(0.1, min(float(view["speed_mps"]) * ratio, top, lane_max))
             libsumo.route.add(route, path.edges[k:])
             libsumo.vehicle.add(
                 vid,
@@ -635,9 +638,10 @@ class Trams:
                 depart="now",
                 departLane=str(path.lanes[k]),
                 departPos=f"{pos:.2f}",
-                departSpeed=f"{speed:.2f}",
+                departSpeed="max",
                 arrivalPos=f"{path.to_pos:.2f}",
             )
+            libsumo.vehicle.setMaxSpeed(vid, speed)
             head = float(view["head_m"])
             for d, dwell, until in view.get("stops", []):
                 if float(d) <= head:
