@@ -310,10 +310,10 @@ jobs:
           # The jobs process (ADR-0054) started and made its queues.
           for _ in $(seq 1 20); do
             q=$(docker compose exec -T postgres psql -U postgres -d mobsimlab -tAc \
-              "select count(*) from pgboss.queue where name in ('population-import', 'map-data-import', 'map-data-overpass')" || true)
-            [ "$q" = 3 ] && break; sleep 3
+              "select count(*) from pgboss.queue where name in ('population-import', 'map-data-import', 'map-data-overpass', 'street-tiles')" || true)
+            [ "$q" = 4 ] && break; sleep 3
           done
-          test "$q" = 3 || { echo "the jobs process did not make its queues"; exit 1; }
+          test "$q" = 4 || { echo "the jobs process did not make its queues"; exit 1; }
           code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/setup)
           test "$code" = 401 || { echo "expected 401 from /api/setup, got $code"; exit 1; }
           curl -fsS http://127.0.0.1:8080/.well-known/oauth-protected-resource/mcp | grep -q '"resource"'

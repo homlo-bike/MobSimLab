@@ -21,7 +21,7 @@ flowchart LR
   RP["TLS reverse proxy<br/>(operator-provided)"]
   subgraph mobsimlab["container: mobsimlab (s6-overlay)"]
     API["api<br/>NestJS :8080<br/>serves SPA + REST + WS"]
-    JOBS["jobs<br/>Node, no HTTP<br/>population and map data imports (ADR-0054)"]
+    JOBS["jobs<br/>Node, no HTTP<br/>population and map data imports,<br/>runs' street tiles (ADR-0054)"]
     W1["sim-worker #1<br/>Python + libsumo<br/>+ Rust rail kernel (PyO3)<br/>+ AequilibraE"]
     W2["sim-worker #n"]
     TR["tool-runner<br/>netconvert, osmium,<br/>osm2pgsql, GTFS Validator (JRE), LOOM"]

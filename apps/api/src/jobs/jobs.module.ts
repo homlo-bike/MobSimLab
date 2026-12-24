@@ -4,6 +4,7 @@ import type { AppConfig } from "../config/env";
 import { LoggingModule } from "../logging/logging.module";
 import { GeodataModule } from "../geodata/geodata.module";
 import { PopulationLayersModule } from "../population/layers.module";
+import { SimulationModule } from "../simulation/simulation.module";
 import { JobQueueModule } from "./job-queue.module";
 
 /**
@@ -21,6 +22,7 @@ export class JobsModule {
         JobQueueModule,
         GeodataModule,
         PopulationLayersModule,
+        SimulationModule,
       ],
     };
   }
