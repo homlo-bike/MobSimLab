@@ -4,6 +4,7 @@ import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { BenefitsService } from "../src/benefits/benefits.service";
 import { EconomyService } from "../src/economy/economy.service";
+import { decodeBody } from "../src/geodata/shared-data";
 import { PopulationService } from "../src/population/population.service";
 import { StreetNetworkService } from "../src/street-network/street-network.service";
 import type { AppConfig } from "../src/config/env";
@@ -811,12 +812,14 @@ describe("mslab project files", () => {
       expect(kept.rows.map((r) => r.key)).toContain("climate/52.5,13.4");
       // The live copies belong to the opened project only: no other project is handed them.
       const live = await su2.query(
-        `SELECT u.kind, u.key, s.key AS held, convert_from(s.body, 'UTF8') AS body
+        `SELECT u.kind, u.key, s.key AS held, s.body
          FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
          WHERE u.project_id = $1 ORDER BY u.kind`,
         [id],
       );
-      expect(live.rows).toEqual([
+      // The file's street tile, kept as text in the source project, is stored gzipped; heights stay text.
+      expect(live.rows.map((r) => r.body.subarray(0, 2).toString("hex"))).toEqual(["3335", "1f8b"]);
+      expect(live.rows.map((r) => ({ ...r, body: decodeBody(r.body) }))).toEqual([
         { kind: "height", key: "13.4000,52.5000", held: `file/${id}/13.4000,52.5000`, body: "35" },
         { kind: "osm", key: "streets/14/8802/5373", held: `file/${id}/streets/14/8802/5373`, body: "<osm/>" },
       ]);

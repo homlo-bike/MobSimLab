@@ -1,3 +1,4 @@
+import { gunzipSync, gzipSync } from "node:zlib";
 import { Inject, Injectable, Optional } from "@nestjs/common";
 import { sql } from "kysely";
 import { DATABASE, type Database } from "../db/database";
@@ -20,6 +21,37 @@ const SWEEP_AGAIN_MS = 60 * 1000;
 const SWEEP_BUDGET_MS = 5_000;
 /** Copies the clean-up looks at in one statement. */
 const SWEEP_BATCH = 20_000;
+
+/**
+ * Purpose: the bytes a copy is stored as. OpenStreetMap tiles are gzipped: the tiles cut from an import are OSM XML,
+ * about 10 kB a tile, and the Syria national rail project kept 38.9 MB of them where gzip keeps 4.5 MB (24 Dec 2026).
+ * Heights stay as text (`decodeBody` reads both).
+ */
+export function encodeBody(kind: ProjectSharedKind, body: string): Buffer {
+  return kind === "osm" ? gzipSync(body) : Buffer.from(body, "utf8");
+}
+
+/**
+ * Largest text a gzipped copy may unpack to, bytes: the largest answer Overpass is asked for (`maxsize`), and the
+ * largest body a .mslab file may carry. A copy that would unpack to more throws instead of filling the memory.
+ */
+export const BODY_MAX_BYTES = 67_108_864;
+
+/**
+ * Purpose: the text of a stored copy: gunzipped when it starts with gzip's magic bytes, else read as UTF-8 (tiles
+ * kept before they were gzipped, and heights). A text body never starts with 0x1f 0x8b: XML and JSON start with `<`,
+ * `{`, `[` or white space. Throws when a gzipped copy is corrupt or unpacks to more than BODY_MAX_BYTES.
+ */
+export function decodeBody(body: Uint8Array): string {
+  const b = Buffer.isBuffer(body) ? body : Buffer.from(body);
+  return b.length >= 2 && b[0] === 0x1f && b[1] === 0x8b
+    ? gunzipSync(b, { maxOutputLength: BODY_MAX_BYTES }).toString("utf8")
+    : b.toString("utf8");
+}
+
+/** Purpose: bodies as `encodeBody` stores them, in base64 for `decode(…, 'base64')` in one text array. */
+const base64Of = (kind: ProjectSharedKind, bodies: readonly string[]) =>
+  bodies.map((b) => encodeBody(kind, b).toString("base64"));
 
 /** A store of byte ranges, as the GLO-30 client reads them; `null` marks a cell file that does not exist. */
 export interface RangeStore {
@@ -71,7 +103,7 @@ export class SharedDataStore {
           .where("u.kind", "=", kind)
           .where("u.key", "=", anyOf(keys.slice(i, i + ARRAY_BATCH)))
           .execute();
-        for (const r of rows) out.set(r.key, r.body.toString("utf8"));
+        for (const r of rows) out.set(r.key, decodeBody(r.body));
       }
     } catch {
       // A store that cannot be read is a miss.
@@ -108,7 +140,7 @@ export class SharedDataStore {
           kind,
           rows.map((r) => [r.key, r.id]),
         );
-        for (const r of rows) out.set(r.key, r.body.toString("utf8"));
+        for (const r of rows) out.set(r.key, decodeBody(r.body));
       }
     } catch {
       // A store that cannot be read is a miss.
@@ -129,8 +161,11 @@ export class SharedDataStore {
         const part = unique.slice(i, i + ARRAY_BATCH);
         const rows = await sql<{ id: string; key: string }>`
           INSERT INTO geo.shared_data (kind, key, body)
-          SELECT ${kind}, e.key, convert_to(e.body, 'UTF8')
-          FROM unnest(${part.map(([k]) => k)}::text[], ${part.map(([, b]) => b)}::text[]) AS e (key, body)
+          SELECT ${kind}, e.key, decode(e.body, 'base64')
+          FROM unnest(${part.map(([k]) => k)}::text[], ${base64Of(
+            kind,
+            part.map(([, b]) => b),
+          )}::text[]) AS e (key, body)
           RETURNING id, key`.execute(this.db);
         await this.point(
           projectId,
@@ -178,14 +213,17 @@ export class SharedDataStore {
         }
         // Once, with every copy read: what it returns is all that is written.
         const entries = [
-          ...new Map(update(new Map(before.map((r) => [r.key, r.body.toString("utf8")])))).entries(),
+          ...new Map(update(new Map(before.map((r) => [r.key, decodeBody(r.body)])))).entries(),
         ];
         for (let i = 0; i < entries.length; i += ARRAY_BATCH) {
           const part = entries.slice(i, i + ARRAY_BATCH);
           const rows = await sql<{ id: string; key: string }>`
             INSERT INTO geo.shared_data (kind, key, body)
-            SELECT ${kind}, ${own} || e.key, convert_to(e.body, 'UTF8')
-            FROM unnest(${part.map(([k]) => k)}::text[], ${part.map(([, b]) => b)}::text[]) AS e (key, body)
+            SELECT ${kind}, ${own} || e.key, decode(e.body, 'base64')
+            FROM unnest(${part.map(([k]) => k)}::text[], ${base64Of(
+              kind,
+              part.map(([, b]) => b),
+            )}::text[]) AS e (key, body)
             RETURNING id, key`.execute(tx);
           await this.point(
             projectId,
@@ -268,7 +306,7 @@ export class SharedDataStore {
         LIMIT ${limit}`.execute(tx);
       return {
         projectId,
-        points: rows.rows.map((r) => [r.key, r.body.toString("utf8")] as [string, string]),
+        points: rows.rows.map((r) => [r.key, decodeBody(r.body)] as [string, string]),
       };
     });
   }
