@@ -98,7 +98,8 @@ export function NewProjectDialog({
   const [modes, setModes] = useState<string[]>(["bus", "tram"]);
   const [polygons, setPolygons] = useState<AreaPolygon[]>([]);
   // Whether to download the area's map data (else the tools read OpenStreetMap live), as chosen in the area window.
-  const [download, setDownload] = useState(true);
+  // Off unless the planner ticks it: a new project reads map data live (Homlo, 24 Dec 2026).
+  const [download, setDownload] = useState(false);
   // A project created whose area could not be saved: pressing Create again saves the area only.
   const [created, setCreated] = useState<Project | null>(null);
   const [areaOpen, setAreaOpen] = useState(false);

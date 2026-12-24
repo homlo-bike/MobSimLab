@@ -23,8 +23,11 @@ import { type ProjectActor, ProjectsService } from "./projects.service";
 /** What a planner sends to set the project area: the polygons drawn in the area window. */
 export const areaBody = z.strictObject({
   polygons: areaPolygons,
-  /** Queue the OpenStreetMap, elevation and population imports for the new area. */
-  import: z.boolean().default(true),
+  /**
+   * Queue the OpenStreetMap, elevation and population imports for the new area. Off unless asked for: the tools read
+   * map data live until the planner opts in (Homlo, 24 Dec 2026).
+   */
+  import: z.boolean().default(false),
 });
 export type AreaBody = z.infer<typeof areaBody>;
 
@@ -54,6 +57,11 @@ export interface AreaView {
   bbox: Bbox | null;
   /** When the area's map data was last downloaded (the latest finished OpenStreetMap import), or null. */
   dataDate: string | null;
+  /**
+   * Whether the planner opted in to downloading the area's map data: an OpenStreetMap import was started for the
+   * project, also one still queued or running, or one that failed. Editing the area then downloads its new parts.
+   */
+  downloads: boolean;
   /** The area's countries, looked up once (#140 step 3); null until they are. More than one: it crosses a border. */
   countries?: AreaCountries | null;
 }
@@ -102,10 +110,12 @@ export class ProjectAreaService {
     // Not looked up yet for this area: look up once, in the background.
     if (this.facts && area && !countries) this.facts.lookUp(projectId);
     const polygons = area?.polygons ?? [];
-    const last = await sql<{ finished_at: Date | null }>`
-      SELECT finished_at FROM geo.import
-      WHERE project_id = ${projectId} AND kind = 'osm' AND status = 'done'
-      ORDER BY finished_at DESC LIMIT 1`
+    const last = await sql<{ finished_at: Date | null; started: boolean }>`
+      SELECT
+        (SELECT finished_at FROM geo.import
+         WHERE project_id = ${projectId} AND kind = 'osm' AND status = 'done'
+         ORDER BY finished_at DESC LIMIT 1) AS finished_at,
+        EXISTS (SELECT 1 FROM geo.import WHERE project_id = ${projectId} AND kind = 'osm') AS started`
       .execute(this.db)
       .then((r) => r.rows[0])
       .catch(() => undefined);
@@ -114,6 +124,7 @@ export class ProjectAreaService {
       estimate: estimateArea(polygons, areaLimitMb()),
       bbox: area?.bbox ?? null,
       dataDate: last?.finished_at ? new Date(last.finished_at).toISOString() : null,
+      downloads: !!last?.started,
       countries,
     };
   }

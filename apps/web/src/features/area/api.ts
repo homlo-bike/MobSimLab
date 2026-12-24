@@ -65,6 +65,8 @@ export interface AreaView {
   bbox: [number, number, number, number] | null;
   /** When the area's map data was last downloaded, or null. */
   dataDate: string | null;
+  /** Whether the planner opted in to downloading the area's map data (an import was started, done or not). */
+  downloads?: boolean;
   /** The area's countries, looked up once; the first is the project's country. Null until looked up. */
   countries?: { main: AreaCountry | null; countries: AreaCountry[] } | null;
 }
@@ -92,7 +94,7 @@ export function projectAreaApi(projectId: string, csrf: string): ProjectAreaApi 
   const base = `/api/projects/${encodeURIComponent(projectId)}/area`;
   return {
     get: () => get<AreaView>(base),
-    set: (polygons, importData = true) => send("PUT", base, csrf, { polygons, import: importData }),
+    set: (polygons, importData = false) => send("PUT", base, csrf, { polygons, import: importData }),
     refresh: () => send("POST", `${base}/refresh`, csrf),
     estimate: areaEstimator(csrf),
   };

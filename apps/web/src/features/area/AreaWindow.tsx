@@ -207,7 +207,7 @@ export function AreaWindow({
   onClose,
   search = searchPlaces,
   osmAreas = DEFAULT_OSM_AREAS,
-  initialDownload = true,
+  initialDownload = false,
 }: {
   /** The polygons to start from. */
   initial: readonly AreaPolygon[];
@@ -226,7 +226,10 @@ export function AreaWindow({
   search?: typeof searchPlaces;
   /** The OpenStreetMap regions at a point (tests pass their own). */
   osmAreas?: OsmAreasAt;
-  /** Whether "Download the map data now" starts ticked: the choice made last time the window was open. */
+  /**
+   * Whether "Download the map data now" starts ticked: the choice made last time the window was open, or whether the
+   * project already has its own copy. Off by default: map data is downloaded only when the planner opts in.
+   */
   initialDownload?: boolean;
 }) {
   const { t, tn, language } = useI18n();
