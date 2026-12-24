@@ -290,11 +290,18 @@ export function Workspace({
     setMissing(false);
     api.get(projectId).then(setProject, () => setMissing(true));
   }, [api, projectId]);
-  // Until the project's country is known, read the project again when the server says it changed: the country
-  // is found from the first thing drawn or the area, and the calendar, tables and currency follow it.
-  useProjectsFeed(!!project && !project.country && !STATIC_VIEWER, () => {
+  // Read the project's country again when the server says the project changed: it is found from the first thing
+  // drawn or the area, or another member or tab changes it, and the calendar, tables and currency follow it. Kept on
+  // while the project is open, so two open copies never hold different countries (and undo each other's holidays).
+  useProjectsFeed(!!project && !STATIC_VIEWER, () => {
     api.get(projectId).then(
-      (p) => setProject((cur) => (cur?.id === p.id ? p : cur)),
+      (p) =>
+        setProject((cur) =>
+          cur?.id === p.id &&
+          (cur.country?.code !== p.country?.code || cur.country?.source !== p.country?.source)
+            ? { ...cur, country: p.country ?? null }
+            : cur,
+        ),
       () => undefined,
     );
   });

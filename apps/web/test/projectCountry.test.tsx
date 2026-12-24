@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Project, ProjectsApi } from "../src/projects/api";
@@ -255,5 +256,51 @@ describe("HolidaysKeeper", () => {
     expect(cal.fetchedFor).toBe("DE");
     expect(cal.fetched?.["2026"]?.[0]?.name).toBe("Evacuation Day DE");
     expect(weekendDays(weekendOf(cal))).toEqual([6, 0]);
+  });
+
+  it("settles when two open copies of the project keep one preferences document", async () => {
+    const calls: string[] = [];
+    let saves = 0;
+    const start = {
+      values: {},
+      calendar: { fetched: { "2026": [] }, fetchedFor: "SY", weekend: countryWeekend("SY") },
+    } as PreferencesDoc;
+    let latest = start;
+    // Two pages (another Editor, or another tab) showing the same saved document, both with the new country.
+    function TwoCopies() {
+      const [doc, setDoc] = useState<PreferencesDoc>(start);
+      const save = (d: PreferencesDoc) => {
+        saves++;
+        latest = d;
+        setDoc(d);
+      };
+      return (
+        <>
+          <HolidaysKeeper
+            country="DE"
+            preferences={doc}
+            onPreferences={save}
+            api={holidaysApi(calls)}
+            today={today}
+          />
+          <HolidaysKeeper
+            country="DE"
+            preferences={doc}
+            onPreferences={save}
+            api={holidaysApi(calls)}
+            today={today}
+          />
+        </>
+      );
+    }
+    render(<TwoCopies />);
+    await waitFor(() => expect(calendarFrom(latest).fetchedFor).toBe("DE"));
+    for (let i = 0; i < 5; i++) await act(() => new Promise((r) => setTimeout(r, 10)));
+    const settled = saves;
+    for (let i = 0; i < 5; i++) await act(() => new Promise((r) => setTimeout(r, 10)));
+    expect(saves).toBe(settled);
+    expect(saves).toBeLessThanOrEqual(4);
+    expect(calls.every((c) => c.startsWith("DE/"))).toBe(true);
+    expect(weekendDays(weekendOf(calendarFrom(latest)))).toEqual([6, 0]);
   });
 });
