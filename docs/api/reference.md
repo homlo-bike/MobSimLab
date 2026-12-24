@@ -2599,6 +2599,7 @@ Body (JSON):
 | `description` | string | no |  |
 | `areaName` | string \\| null | no |  |
 | `modes` | "bus" \\| "brt" \\| "trolleybus" \\| "intercity_bus" \\| "tram" \\| "light_rail" \\| "metro" \\| "commuter_rail" \\| "regional_rail" \\| "intercity_rail" \\| "high_speed_rail"[] | no |  |
+| `country` | string \\| null | no |  |
 
 Answer `200` (application/json): OK.
 

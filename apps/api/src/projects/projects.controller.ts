@@ -75,6 +75,13 @@ const updateBody = z
     description: description.optional(),
     areaName: areaName.optional(),
     modes: modes.optional(),
+    /** The project's country, ISO 3166-1 alpha-2 (chosen in Project preferences); null finds it again. */
+    country: z
+      .string()
+      .regex(/^[A-Za-z]{2}$/, "a two-letter country code")
+      .transform((c) => c.toUpperCase())
+      .nullable()
+      .optional(),
   })
   .refine((b) => Object.keys(b).length > 0, "nothing to change");
 const duplicateBody = z.strictObject({ name: name.optional() });

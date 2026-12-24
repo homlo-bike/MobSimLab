@@ -5,8 +5,10 @@ import { EconomyService, namesCountry, type PlaceCountry } from "../economy/econ
 import { NagerClient } from "../gateway/nager.client";
 import { OpenMeteoClient } from "../gateway/openmeteo.client";
 import { factKey, ProjectDataCache } from "./data-cache";
-import { type Bbox, projectArea } from "./project-area";
+import { type Bbox, drawnPoints, projectArea } from "./project-area";
 import { inBackground } from "../logging/activity";
+import type { DrawingKind } from "./drawings";
+import { ProjectsService } from "./projects.service";
 
 /** A country of the project area with the share of the area's sample points in it. */
 export interface AreaCountry {
@@ -34,6 +36,12 @@ export const PRICE_BASE_YEAR = 2023;
 
 /** Shortest time between two look-ups of one project's facts that did not change its area, ms. */
 const RETRY_MS = 10 * 60_000;
+
+/**
+ * The ProjectsService instances a listener for the first thing drawn is registered with: the service is provided
+ * in two modules (app.module.ts and agents.module.ts), and one listener is enough.
+ */
+const listening = new WeakSet<ProjectsService>();
 
 /** Sample points across the box per side (n × n points). */
 const GRID = 3;
@@ -95,11 +103,15 @@ function inRing([x, y]: [number, number], ring: readonly [number, number][]): bo
 }
 
 /**
- * The location facts of the project area, looked up once and kept on the project (#140 step 3): its countries
- * (the main one by share of the area, and a note when the area crosses a border), the main country's public
- * holidays for this year and the next, the climate at the area's centre, and the main country's figures the
+ * The location facts of a project, looked up once and kept on the project (#140 step 3): the countries of its area
+ * (the main one by share of the area, and a note when the area crosses a border), the project's country's public
+ * holidays for this year and the next, the climate at the area's centre, and the project's country's figures the
  * tables use (currency, exchange rate and price levels, GDP per capita, employment, population). Kept in the project's data cache
  * under the keys the calendar and economy endpoints read through, so the tools find them there.
+ *
+ * The project's country (migration 0060) is the one the planner chose, else the country of the first thing drawn,
+ * else the main country of the area: whichever was found first is kept, so it does not change as the network or
+ * the area grows.
  */
 @Injectable()
 export class AreaFactsService {
@@ -115,7 +127,66 @@ export class AreaFactsService {
     @Optional() private readonly nager?: NagerClient,
     @Optional() private readonly openMeteo?: OpenMeteoClient,
     @Optional() private readonly benefits?: BenefitsService,
-  ) {}
+    @Optional() private readonly projects?: ProjectsService,
+  ) {
+    if (projects && !listening.has(projects)) {
+      listening.add(projects);
+      projects.onDrawingSaved((id, kind, doc) => this.firstItem(id, kind, doc));
+    }
+  }
+
+  /** Projects known to have a country, so later saves skip the database read. */
+  private readonly withCountry = new Set<string>();
+
+  /**
+   * Purpose: after a saved drawing, keep the country of the first thing drawn when the project has no country
+   * yet, then look up its facts (holidays, economy figures). In the background; at most one at a time per project.
+   * Inputs: the project, the kind of part saved and its document.
+   */
+  firstItem(projectId: string, kind: DrawingKind, doc: unknown): void {
+    if (!this.economy || !this.projects || this.withCountry.has(projectId)) return;
+    const key = `first:${projectId}`;
+    if (this.running.has(key)) return;
+    this.running.add(key);
+    inBackground(`first item country ${projectId}`, () => this.firstItemNow(projectId, kind, doc))
+      .catch((e: unknown) => this.log.warn(`Project ${projectId}: ${(e as Error).message}`))
+      .finally(() => this.running.delete(key));
+  }
+
+  /** Purpose: firstItem's work. Output: the country kept, or null (one was known, nothing drawn, or at sea). */
+  async firstItemNow(projectId: string, kind: DrawingKind, doc: unknown): Promise<string | null> {
+    if (!this.economy || !this.projects) return null;
+    if (await this.projects.countryOf(projectId)) {
+      this.withCountry.add(projectId);
+      return null;
+    }
+    // The points of the part saved, in the order drawn: the first one on land names the country.
+    const points = drawnPoints({ [kind]: doc }).slice(0, 5);
+    for (const [lon, lat] of points) {
+      let place: PlaceCountry;
+      try {
+        const r = await this.kept.through(
+          projectId,
+          "facts",
+          factKey.countryAt(lon, lat),
+          async () => JSON.stringify(await this.economy!.countryAt(lon, lat)),
+          namesCountry,
+        );
+        place = JSON.parse(r.body) as PlaceCountry;
+      } catch {
+        continue;
+      }
+      if (!place.iso2) continue;
+      if (await this.projects.keepFoundCountry(projectId, place.iso2, "first_item")) {
+        this.withCountry.add(projectId);
+        await this.countryFacts(projectId, place.iso2, place.iso3);
+        return place.iso2.toUpperCase();
+      }
+      this.withCountry.add(projectId);
+      return null;
+    }
+    return null;
+  }
 
   /** Purpose: the countries kept for the project's current area, or null (not looked up yet, or the area changed). */
   async countries(projectId: string, bbox: Bbox | null): Promise<AreaCountries | null> {
@@ -147,7 +218,12 @@ export class AreaFactsService {
   /** Purpose: look up and keep the area's facts. Output: the countries, or null without an area. */
   async lookUpNow(projectId: string): Promise<AreaCountries | null> {
     const area = await projectArea(this.db, projectId);
-    if (!area) return null;
+    if (!area) {
+      // No area: the project's country, when it has one, still gets its facts.
+      const own = await this.projects?.countryOf(projectId);
+      if (own) await this.countryFacts(projectId, own.code, null);
+      return null;
+    }
     const places: PlaceCountry[] = [];
     if (this.economy)
       for (const [lon, lat] of samplePoints(area.bbox, area.polygons)) {
@@ -168,34 +244,17 @@ export class AreaFactsService {
     const out: AreaCountries = { bbox: area.bbox, main: countries[0] ?? null, countries };
     // Kept once a country is known: an area where no point found one is looked up again later.
     if (countries.length) await this.kept.put(projectId, "facts", factKey.areaCountries, JSON.stringify(out));
-    const year = new Date().getUTCFullYear();
-    const main = out.main;
+    // The project's country: the one it has, else the area's main country, kept from now on.
+    let own = (await this.projects?.countryOf(projectId)) ?? null;
+    if (!own && out.main && (await this.projects?.keepFoundCountry(projectId, out.main.iso2, "area")))
+      own = { code: out.main.iso2.toUpperCase(), source: "area" };
+    const code = own?.code ?? out.main?.iso2 ?? null;
+    // Its alpha-3 code when the area names it, as the tables ask with.
+    const iso3 = code
+      ? (countries.find((c) => c.iso2.toUpperCase() === code.toUpperCase())?.iso3 ?? null)
+      : null;
     const tries: Promise<unknown>[] = [];
-    if (main && this.nager)
-      for (const y of [year, year + 1])
-        tries.push(
-          this.kept.through(projectId, "facts", factKey.holidays(main.iso2, y), async () =>
-            JSON.stringify(await this.nager!.holidays(main.iso2, y)),
-          ),
-        );
-    // The main country's figures, under the code the tables ask with (ISO alpha-3, else alpha-2).
-    const code = main ? (main.iso3 ?? main.iso2) : null;
-    if (code && this.economy) {
-      tries.push(
-        this.kept.through(projectId, "facts", factKey.economyCountries, async () =>
-          JSON.stringify(await this.economy!.countries()),
-        ),
-        this.kept.through(projectId, "facts", factKey.economy(code, PRICE_BASE_YEAR), async () =>
-          JSON.stringify(await this.economy!.economy(code, PRICE_BASE_YEAR)),
-        ),
-      );
-    }
-    if (code && this.benefits)
-      tries.push(
-        this.kept.through(projectId, "facts", factKey.benefitIndicators(code), async () =>
-          JSON.stringify(await this.benefits!.indicators(code)),
-        ),
-      );
+    if (code) tries.push(this.countryFacts(projectId, code, iso3));
     if (this.openMeteo) {
       const [w, s, e, n] = area.bbox;
       const lat = Math.round(((s + n) / 2) * 10) / 10;
@@ -208,5 +267,39 @@ export class AreaFactsService {
     }
     await Promise.allSettled(tries);
     return out;
+  }
+
+  /**
+   * Purpose: look up and keep a country's facts for a project: its public holidays this year and next, and the
+   * figures the tables use, under the code they ask with (ISO alpha-3 when known, else alpha-2). Each fact that
+   * cannot be looked up now is left for the tools to fetch (and keep) later.
+   */
+  async countryFacts(projectId: string, iso2: string, iso3: string | null): Promise<void> {
+    const year = new Date().getUTCFullYear();
+    const tries: Promise<unknown>[] = [];
+    if (this.nager)
+      for (const y of [year, year + 1])
+        tries.push(
+          this.kept.through(projectId, "facts", factKey.holidays(iso2, y), async () =>
+            JSON.stringify(await this.nager!.holidays(iso2, y)),
+          ),
+        );
+    const code = iso3 ?? iso2;
+    if (this.economy)
+      tries.push(
+        this.kept.through(projectId, "facts", factKey.economyCountries, async () =>
+          JSON.stringify(await this.economy!.countries()),
+        ),
+        this.kept.through(projectId, "facts", factKey.economy(code, PRICE_BASE_YEAR), async () =>
+          JSON.stringify(await this.economy!.economy(code, PRICE_BASE_YEAR)),
+        ),
+      );
+    if (this.benefits)
+      tries.push(
+        this.kept.through(projectId, "facts", factKey.benefitIndicators(code), async () =>
+          JSON.stringify(await this.benefits!.indicators(code)),
+        ),
+      );
+    await Promise.allSettled(tries);
   }
 }
