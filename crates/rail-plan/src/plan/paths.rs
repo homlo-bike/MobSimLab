@@ -4,6 +4,7 @@
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
+use std::rc::Rc;
 
 use engine_msg::Msg;
 use rail_dynamics::Stop;
@@ -21,6 +22,15 @@ const AGAINST_FACTOR: f64 = 2.0;
 /// ranks' tiers in `depot.rs` (0.5e5) less the longest near run (`MAX_EMPTY_RUN_M`, 30 km), so it
 /// orders runs within a tier and never moves one into another.
 const AGAINST_CAP_M: f64 = 15_000.0;
+
+/// What [`Planner::against_cost`] works with: the track pieces the lines' usual runs pass, with
+/// the direction they run them in, the tracks with a platform, and the cost of each route asked
+/// for so far.
+pub(super) struct Against {
+    ways: HashSet<(PieceId, Dir)>,
+    stations: HashSet<usize>,
+    cost: RefCell<HashMap<RouteId, f64>>,
+}
 
 impl<'a> Planner<'a> {
     /// Purpose: candidates with penalties for call `i` of a line direction.
@@ -100,6 +110,13 @@ impl<'a> Planner<'a> {
     pub(super) fn forget_paths(&self) {
         self.paths.borrow_mut().clear();
         self.depot_paths.borrow_mut().clear();
+    }
+
+    /// Purpose: [`Planner::forget_paths`] after the lines' usual runs (`heads`) changed, dropping
+    /// also what [`Planner::against_cost`] keeps.
+    pub(super) fn forget_heads(&self) {
+        self.forget_paths();
+        *self.against.borrow_mut() = None;
     }
 
     /// Purpose: [`Planner::trip_path`] without the kept answers.
@@ -234,21 +251,34 @@ impl<'a> Planner<'a> {
     /// [`AGAINST_FACTOR`]. Station tracks are left out: a run into or out of a terminal platform
     /// crosses to the other track there whichever way it comes.
     pub(super) fn against_cost(&self) -> impl Fn(RouteId) -> f64 + '_ {
-        let ways: HashSet<(PieceId, Dir)> = self.heads.values().flatten().copied().collect();
-        let stations: HashSet<usize> = self.m.platforms.iter().map(|p| p.track).collect();
+        let kept = self.against.borrow().clone();
+        let a = kept.unwrap_or_else(|| {
+            let a = Rc::new(Against {
+                ways: self.heads.values().flatten().copied().collect(),
+                stations: self.m.platforms.iter().map(|p| p.track).collect(),
+                cost: RefCell::new(HashMap::new()),
+            });
+            *self.against.borrow_mut() = Some(Rc::clone(&a));
+            a
+        });
         move |r: RouteId| -> f64 {
-            self.m.routes[r as usize]
+            if let Some(&c) = a.cost.borrow().get(&r) {
+                return c;
+            }
+            let c = self.m.routes[r as usize]
                 .steps
                 .iter()
                 .filter(|st| {
-                    ways.contains(&(st.piece, st.dir.reverse()))
-                        && !ways.contains(&(st.piece, st.dir))
+                    a.ways.contains(&(st.piece, st.dir.reverse()))
+                        && !a.ways.contains(&(st.piece, st.dir))
                 })
                 .map(|st| &self.m.pieces[st.piece as usize])
-                .filter(|pc| !stations.contains(&pc.track))
+                .filter(|pc| !a.stations.contains(&pc.track))
                 .map(|pc| pc.length_m())
                 .sum::<f64>()
-                * AGAINST_FACTOR
+                * AGAINST_FACTOR;
+            a.cost.borrow_mut().insert(r, c);
+            c
         }
     }
 

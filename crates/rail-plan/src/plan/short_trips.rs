@@ -31,7 +31,7 @@ impl<'a> Planner<'a> {
                 let heads = self.heads.get(&(li, dir)).cloned().unwrap_or_default();
                 self.heads.insert((s, dir), heads);
             }
-            self.forget_paths();
+            self.forget_heads();
             // They turn only in the platforms trains can turn in.
             let turn = self.turn_platforms(s, li);
             let mut ok = !turn.is_empty();
