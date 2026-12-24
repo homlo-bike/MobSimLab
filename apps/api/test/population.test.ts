@@ -13,6 +13,16 @@ import {
   worldPopSettings,
 } from "../src/gateway/worldpop.client";
 import { countries, countryQuery, PopulationService } from "../src/population/population.service";
+
+/** What the shipped borders answer: their own codes when null, else these (`[]` sends the tests to Overpass). */
+const shipped = vi.hoisted(() => ({ codes: null as string[] | null }));
+vi.mock("../src/gateway/country-borders", async (load) => {
+  const real = await load<typeof import("../src/gateway/country-borders")>();
+  return {
+    ...real,
+    borderCodesAt: async (pts: [number, number][]) => shipped.codes ?? real.borderCodesAt(pts),
+  };
+});
 import { buildingHomes, footprints } from "../src/street-network/street-network.service";
 
 /** TIFF LZW encoder (MSB first, early change), the inverse of the reader's decoder. */
@@ -191,6 +201,41 @@ describe("WorldPop catalogue", () => {
   });
 });
 
+describe("countries of an area without Overpass", () => {
+  const offline = () =>
+    new OverpassClient({
+      fetchImpl: (async () => {
+        throw new Error("offline");
+      }) as unknown as typeof fetch,
+      minIntervalMs: 0,
+      sleep: async () => undefined,
+    });
+
+  it("answers from the shipped borders, the country and the territory of each point", async () => {
+    const run = vi.spyOn(OverpassClient.prototype, "run");
+    const svc = new PopulationService(offline(), {} as WorldPopClient);
+    expect(await svc.countriesOf([36.2, 33.4, 36.4, 33.6])).toEqual(["SYR"]);
+    // Across the Lebanese border.
+    expect(await svc.countriesOf([35.9, 33.5, 36.3, 33.7])).toEqual(["LBN", "SYR"]);
+    // Puerto Rico: OpenStreetMap tags the United States and the territory.
+    expect(await svc.countriesOf([-66.2, 18.3, -66.0, 18.45])).toEqual(["PRI", "USA"]);
+    expect(run).not.toHaveBeenCalled();
+    run.mockRestore();
+  });
+
+  it("asks Overpass when the borders place no point in a country", async () => {
+    const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ elements: [] })));
+    const op = new OverpassClient({
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+      minIntervalMs: 0,
+      sleep: async () => undefined,
+    });
+    const svc = new PopulationService(op, {} as WorldPopClient);
+    expect(await svc.countriesOf([-40.1, -40.1, -40, -40])).toEqual([]);
+    expect(fetchImpl).toHaveBeenCalled();
+  });
+});
+
 describe("countries from OpenStreetMap", () => {
   it("asks for the areas at the corners and the centre", () => {
     const q = countryQuery([6, 49.5, 6.2, 49.7]);
@@ -242,8 +287,11 @@ describe("WorldPop grid", () => {
   let dir: string;
   beforeEach(async () => {
     dir = await mkdtemp(join(tmpdir(), "worldpop-"));
+    // The fake files lie at made-up places: the countries come from the fake Overpass.
+    shipped.codes = [];
   });
   afterEach(async () => {
+    shipped.codes = null;
     await rm(dir, { recursive: true, force: true });
   });
 

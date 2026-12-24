@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger, Optional } from "@nestjs/common";
 import { DATABASE, type Database } from "../db/database";
+import { borderCodesAt } from "../gateway/country-borders";
 import { OverpassClient } from "../gateway/overpass.client";
 import { GHSL_SOURCE, GhslClient, nearestEpoch } from "../gateway/ghsl.client";
 import { HRSL_SOURCE, HrslClient } from "../gateway/hrsl.client";
@@ -56,15 +57,21 @@ export type PopulationAnswer =
  * Purpose: Overpass QL for the countries (ISO 3166-1 alpha-3) at the corners and the centre of a box.
  */
 export function countryQuery(b: Bbox): string {
-  const pts: [number, number][] = [
+  const isIn = boxPoints(b)
+    .map(([lon, lat]) => `is_in(${lat.toFixed(6)},${lon.toFixed(6)});`)
+    .join("");
+  return `[out:json][timeout:60];(${isIn});area._["ISO3166-1:alpha3"];out tags;`;
+}
+
+/** Purpose: the corners and the centre of a box `[west, south, east, north]`, as `[lon, lat]`. */
+export function boxPoints(b: Bbox): [number, number][] {
+  return [
     [b[0], b[1]],
     [b[2], b[1]],
     [b[0], b[3]],
     [b[2], b[3]],
     [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2],
   ];
-  const isIn = pts.map(([lon, lat]) => `is_in(${lat.toFixed(6)},${lon.toFixed(6)});`).join("");
-  return `[out:json][timeout:60];(${isIn});area._["ISO3166-1:alpha3"];out tags;`;
 }
 
 /** Purpose: the alpha-3 codes in an Overpass answer to `countryQuery`, once each, sorted. */
@@ -80,8 +87,8 @@ export function countries(json: string): string[] {
 
 /**
  * People per 100 m cell for the noise map's population exposure (ADR-0038 step N2). From WorldPop first: the
- * countries of the area from OpenStreetMap, each country's grid downloaded once to the server, the cells of the
- * area summed over the countries. When WorldPop cannot give them (its server fails, it has no grid for the
+ * countries of the area from the borders shipped with the app (OpenStreetMap where they have none), each
+ * country's grid downloaded once to the server, the cells of the area summed over the countries. When WorldPop cannot give them (its server fails, it has no grid for the
  * country, or the countries cannot be read), from GHSL's 100 m grid of the nearest epoch, and when GHSL cannot
  * either, from Meta's high-resolution maps summed into the same cells. The answer names the source used.
  */
@@ -149,7 +156,7 @@ export class PopulationService {
    * them: WorldPop, GHSL, Meta's maps.
    * Output: `ready` with the grid and its source, `loading` while a file is still downloading (the next request
    * finds it), or `unavailable` with each source's reason.
-   * Side effects: an Overpass request per new area, catalogue requests and downloads of files not yet held.
+   * Side effects: an Overpass request per new area the shipped borders place in no country, catalogue requests and downloads of files not yet held.
    */
   async grid(bbox: Bbox, waitMs = WAIT_MS): Promise<PopulationAnswer> {
     if (bbox[2] - bbox[0] > MAX_SIDE_DEG || bbox[3] - bbox[1] > MAX_SIDE_DEG)
@@ -164,8 +171,7 @@ export class PopulationService {
         `The countries of the area could not be read: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
-    if (codes && !codes.length)
-      return { status: "unavailable", reason: "OpenStreetMap places no country here" };
+    if (codes && !codes.length) return { status: "unavailable", reason: "No country is found here" };
     if (codes) {
       const got = await this.worldPopGrid(bbox, codes, waitMs);
       if (got.status !== "unavailable") return got;
@@ -307,14 +313,20 @@ export class PopulationService {
   }
 
   /**
-   * Purpose: the countries (ISO 3166-1 alpha-3) at the corners and the centre of a box, from OpenStreetMap.
-   * `deadlineMs` takes the place of the Overpass client's deadline (an import in the background waits longer).
+   * Purpose: the countries (ISO 3166-1 alpha-3) at the corners and the centre of a box, from the borders shipped
+   * with the app, so a project works offline; from OpenStreetMap through Overpass only when those place none of
+   * the points in a country. `deadlineMs` takes the place of the Overpass client's deadline (an import in the
+   * background waits longer).
    */
   countriesOf(b: Bbox, deadlineMs?: number): Promise<string[]> {
     const key = b.map((v) => v.toFixed(3)).join(",");
     let p = this.countryCache.get(key);
     if (!p) {
-      p = this.overpass.run(countryQuery(b), undefined, undefined, { deadlineMs }).then(countries);
+      p = borderCodesAt(boxPoints(b)).then(async (codes) =>
+        codes.length
+          ? codes
+          : countries(await this.overpass.run(countryQuery(b), undefined, undefined, { deadlineMs })),
+      );
       p.catch(() => this.countryCache.delete(key));
       if (this.countryCache.size > 512) this.countryCache.delete(this.countryCache.keys().next().value!);
       this.countryCache.set(key, p);

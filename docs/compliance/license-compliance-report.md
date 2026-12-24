@@ -60,6 +60,7 @@
 | helmet | MIT | ✅ |
 | @nestjs/throttler | MIT | ✅ |
 | csrf-csrf | ISC | ✅ |
+| country-coder (`@rapideditor/country-coder`, country borders shipped for offline country look-ups) and which-polygon | ISC | ✅ |
 | Ajv | MIT | ✅ |
 | msgpackr | MIT | ✅ |
 

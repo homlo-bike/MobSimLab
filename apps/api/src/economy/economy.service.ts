@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { type GridIntensity, OwidClient } from "../gateway/owid.client";
+import { borderCountryAt } from "../gateway/country-borders";
 import { OverpassClient, OverpassError } from "../gateway/overpass.client";
 import {
   type IndicatorValue,
@@ -82,10 +83,11 @@ export interface AppraisalFacts {
   sources: typeof APPRAISAL_SOURCES;
 }
 
+/** The countries come from the borders shipped with the app, and from OpenStreetMap where those have none. */
 export const COUNTRY_SOURCE = {
-  name: "OpenStreetMap country boundaries",
-  licence: "© OpenStreetMap contributors, ODbL 1.0",
-  url: "https://www.openstreetmap.org/copyright",
+  name: "country-coder country borders; OpenStreetMap country boundaries where they have none",
+  licence: "ISC; © OpenStreetMap contributors, ODbL 1.0",
+  url: "https://github.com/rapideditor/country-coder",
 } as const;
 
 /** The country a point lies in. */
@@ -155,8 +157,13 @@ export class EconomyService {
     private readonly owid: OwidClient,
   ) {}
 
-  /** Purpose: the country a point lies in, from the OpenStreetMap boundaries. */
+  /**
+   * Purpose: the country a point lies in, from the borders shipped with the app, so a project works offline;
+   * from the OpenStreetMap boundaries through Overpass only where those place the point in no country.
+   */
   async countryAt(lon: number, lat: number): Promise<PlaceCountry> {
+    const here = await borderCountryAt(lon, lat);
+    if (here) return here;
     return parseCountry(await this.overpass.run(countryQuery(lon, lat)));
   }
 
