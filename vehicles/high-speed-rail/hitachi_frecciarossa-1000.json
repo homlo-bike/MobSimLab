@@ -72,6 +72,80 @@
       "sources": [
         "wp-frecciarossa-1000"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 24.95,
+          "wheels": [
+            5.235,
+            21.582
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.65,
+          "wheels": [
+            3.653,
+            20.961
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.65,
+          "wheels": [
+            3.653,
+            20.961
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.65,
+          "wheels": [
+            3.653,
+            20.961
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.65,
+          "wheels": [
+            3.653,
+            20.961
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.65,
+          "wheels": [
+            3.653,
+            20.961
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.65,
+          "wheels": [
+            3.653,
+            20.961
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.95,
+          "wheels": [
+            3.368,
+            19.715
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "cifi-it-reference-for-the-hitachi-frecciarossa-1"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.hitachirail.com/products-and-solutions/rolling-stock/high-speed-trains/etr1000-frecciarossa/, https://www.cifi.it/UplDocumenti/AV_Freccia1000/ANSALDOBREDA%20Il%20Frecciarossa%201000.pdf, https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html."
     }
   },
   "doorsPerSide": {

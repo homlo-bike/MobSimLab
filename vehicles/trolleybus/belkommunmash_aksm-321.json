@@ -64,6 +64,24 @@
       "sources": [
         "wp-ru-aksm-321-321"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.307,
+          "wheels": [
+            2.75,
+            8.65
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "transphoto-org-reference-for-the-belkommunmash-aksm-321"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

@@ -391,6 +391,12 @@ export interface ServiceLine {
   vehicle: string;
   /** Units coupled per train. */
   units: number;
+  /**
+   * Other train types the line runs besides `vehicle` (a mixed fleet), each with its number of trains; `vehicle` runs
+   * the rest. Every trip is timed on the slowest type; each train keeps one type all day and runs with its own
+   * figures. Absent: one type.
+   */
+  other_vehicles?: OtherVehicle[];
   /** First departure, minutes after midnight. */
   first_min: number;
   /** Last departure, minutes after midnight (may pass 24:00). */
@@ -419,6 +425,26 @@ export interface ServiceLine {
   short_turns?: RailShortTurn[];
 }
 
+/** A train type a service line runs besides its main one (Rust `rail_plan::OtherVehicle`, by id here). */
+export interface OtherVehicle {
+  /** Catalogue or own train id. */
+  vehicle: string;
+  /** Units coupled per train. */
+  units: number;
+  /** Trains of this type the line runs (when it needs that many). */
+  trains: number;
+}
+
+/** The trains of one type a line needs (Rust `rail_plan::FleetTrains`). */
+export interface FleetTrains {
+  vehicle: string;
+  units: number;
+  /** Trains of this type asked for; null for the main type, which runs the rest. */
+  asked: number | null;
+  /** Trains of this type the line's trips use. */
+  trains: number;
+}
+
 /** A rail line's short turn: the station its trips turn back at and which trips do. */
 export interface RailShortTurn {
   /** Station id, between the first terminal and the last one (and before the first reversal). */
@@ -434,6 +460,8 @@ export interface LineReport {
   return_s: number | null;
   /** Distinct trains that run its trips; a train shared with other lines counts in each of them. */
   trains: number;
+  /** Its trains by type (absent from reports published before mixed fleets: all of the line's one type). */
+  fleet?: FleetTrains[];
   /**
    * The trains whose block is the line's (`RailVehicleBlock.line`): each train counts in one line, so the lines'
    * fleets add up to the network's (absent from reports published before it: then `trains`).
@@ -509,6 +537,10 @@ export interface RailBlockRun {
 /** The runs one train makes in a day (Rust `rail_plan::VehicleBlock`). */
 export interface RailVehicleBlock {
   vehicle: number;
+  /** Catalogue id of the train's type (absent from plans published before mixed fleets). */
+  vehicle_type?: string;
+  /** Units coupled (absent from older plans). */
+  units?: number;
   /** The line the train belongs to: the one it runs trips of for longest (absent from older publications). */
   line?: string;
   runs: RailBlockRun[];
@@ -568,6 +600,12 @@ export interface EngineServiceLine {
   stations: string[];
   vehicle: Omit<CatalogueTrain, "mode" | "width_m" | "floor_height_mm">;
   units: number;
+  /** Other train types of a mixed fleet, each with its number of trains. */
+  other_vehicles?: {
+    vehicle: Omit<CatalogueTrain, "mode" | "width_m" | "floor_height_mm">;
+    units: number;
+    trains: number;
+  }[];
   mode: RailMode;
   first_s: number;
   last_s: number;

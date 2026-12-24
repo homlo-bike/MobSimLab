@@ -83,6 +83,59 @@
       "sources": [
         "stadler-tramlink-low-floor-light-rail-vehicle-ba"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 7.172,
+          "wheels": [
+            5.237
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.022,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.886,
+          "wheels": [
+            1.951
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.03,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.886,
+          "wheels": [
+            1.935
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.022,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 7.172,
+          "wheels": [
+            1.935
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadlerrail-com-reference-for-the-stadler-tramlink-blt-b"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {

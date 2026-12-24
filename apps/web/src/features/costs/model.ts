@@ -3,7 +3,7 @@
  * quantities from the railway design and the street lines, times unit costs from the assumption library
  * (low, central, high), converted to the project's country and today's prices.
  */
-import { hhmm, lineMode, trainById } from "../railways/serviceLines";
+import { fleetCounts, hhmm, lineMode, trainById } from "../railways/serviceLines";
 import type { Level, LineReport, Network, RailMode, RailView, Track } from "../railways/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { streetBlockCount } from "../street-lines/inService";
@@ -689,14 +689,16 @@ export function estimate(input: EstimateInput): Estimate {
         });
         continue;
       }
-      const units = Math.max(1, Math.round(l.units));
-      const trainM = train.length_m * units;
       const spare = v("mode.spare_share", mode);
       // A train that also runs other lines' trips is bought once, with the line it runs most (DAM-N3: the trams
       // shared by T1, T2 and T3 were in each line's fleet), as the Vehicle blocks table counts it.
       const own = r.fleet_trains ?? r.trains;
-      // A small tolerance keeps 20 × 1.15 at 23, not 24, as the Vehicle blocks table rounds.
-      const fleet = spare.map((s) => Math.ceil(own * (1 + s) - 1e-9)) as Triple;
+      // A mixed fleet: each type its own trains. With trains shared with other lines, the line's own trains are given
+      // out over its types as the planner does.
+      const types = fleetCounts(l, own === r.trains ? r : { trains: own }).filter((f) => f.count > 0);
+      // Spares rounded up per type, as the Vehicle blocks table rounds them; a small tolerance keeps 20 × 1.15 at 23.
+      const fleetOf = (trains: number): Triple =>
+        spare.map((s) => Math.ceil(trains * (1 + s) - 1e-9)) as Triple;
       // The trips' own time and distance: short trips count as short (older reports: whole trips).
       const serviceS = railServiceS(r);
       const trainHours: Triple = mul(days, serviceS / 3600);
@@ -708,35 +710,40 @@ export function estimate(input: EstimateInput): Estimate {
         color: l.color,
         lengthKm,
         inService: r.trains,
-        fleet: fleet[1] * units,
+        fleet: types.reduce((a, f) => a + fleetOf(f.count)[1] * f.units, 0),
         hoursPerYear: trainHours[1],
         kmPerYear: trainKm[1],
         hoursPerWeekday: serviceS / 3600,
       });
-      const vehicleRate = mul(v("cost.vehicle_per_train_m", mode), market * 1e6 * trainM);
-      items.push({
-        category: "vehicles",
-        mode,
-        line: id,
-        label: t("cost.x.trains", { train: train.name, units, m: trainM.toFixed(0) }),
-        quantity: fleet[1],
-        unit: t("cost.unit.trains"),
-        rate: vehicleRate,
-        amount: prod(vehicleRate, fleet),
-        param: "cost.vehicle_per_train_m",
-      });
-      const depotRate = mul(v("cost.depot_per_train_m", mode), ppp * 1e6 * trainM);
-      items.push({
-        category: "depots",
-        mode,
-        line: id,
-        label: t("cost.x.depotFleet"),
-        quantity: fleet[1],
-        unit: t("cost.unit.trains"),
-        rate: depotRate,
-        amount: prod(depotRate, fleet),
-        param: "cost.depot_per_train_m",
-      });
+      for (const f of types) {
+        const { train, units } = f;
+        const trainM = train.length_m * units;
+        const fleet = fleetOf(f.count);
+        const vehicleRate = mul(v("cost.vehicle_per_train_m", mode), market * 1e6 * trainM);
+        items.push({
+          category: "vehicles",
+          mode,
+          line: id,
+          label: t("cost.x.trains", { train: train.name, units, m: trainM.toFixed(0) }),
+          quantity: fleet[1],
+          unit: t("cost.unit.trains"),
+          rate: vehicleRate,
+          amount: prod(vehicleRate, fleet),
+          param: "cost.vehicle_per_train_m",
+        });
+        const depotRate = mul(v("cost.depot_per_train_m", mode), ppp * 1e6 * trainM);
+        items.push({
+          category: "depots",
+          mode,
+          line: id,
+          label: t("cost.x.depotFleet"),
+          quantity: fleet[1],
+          unit: t("cost.unit.trains"),
+          rate: depotRate,
+          amount: prod(depotRate, fleet),
+          param: "cost.depot_per_train_m",
+        });
+      }
       const hourRate = mul(v("cost.opex.train_hour", mode), ppp);
       items.push({
         category: "service",
@@ -752,18 +759,25 @@ export function estimate(input: EstimateInput): Estimate {
       const carKmRate = mul(v("cost.opex.car_km", mode), ppp);
       // The per car-km rate is for cars of `cost.opex.car_length_m`; the train's length sets how many.
       const carM = Math.max(1, v("cost.opex.car_length_m", mode)[1]);
-      const cars = trainM / carM;
-      items.push({
-        category: "service",
-        mode,
-        line: id,
-        label: t("cost.x.carKm", { cars: cars.toFixed(1), m: carM }),
-        quantity: trainKm[1] * cars,
-        unit: t("cost.unit.carKm"),
-        rate: carKmRate,
-        amount: prod(carKmRate, mul(trainKm, cars)),
-        param: "cost.opex.car_km",
-      });
+      // Car-km by the trains that run the line's trips, its own or not: a line whose trains all belong to another line
+      // still runs its train-km.
+      const runners = fleetCounts(l, r).filter((f) => f.count > 0);
+      const inTypes = runners.reduce((a, f) => a + f.count, 0);
+      for (const f of runners) {
+        const cars = (f.train.length_m * f.units) / carM;
+        const km = mul(trainKm, inTypes > 0 ? f.count / inTypes : 0);
+        items.push({
+          category: "service",
+          mode,
+          line: id,
+          label: t("cost.x.carKm", { cars: cars.toFixed(1), m: carM }),
+          quantity: km[1] * cars,
+          unit: t("cost.unit.carKm"),
+          rate: carKmRate,
+          amount: prod(carKmRate, mul(km, cars)),
+          param: "cost.opex.car_km",
+        });
+      }
     }
   }
 

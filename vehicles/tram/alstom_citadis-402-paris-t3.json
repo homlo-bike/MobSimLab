@@ -47,54 +47,55 @@
     "sections": {
       "value": [
         {
-          "length": 7.426,
+          "length": 7.236,
           "wheels": [
-            5.137
+            5.136
           ],
           "joint": "articulation"
         },
         {
-          "length": 6.564,
+          "length": 6.184,
           "wheels": [],
           "joint": "articulation"
         },
         {
-          "length": 4.578,
+          "length": 4.198,
           "wheels": [
-            2.289
+            2.099
           ],
           "joint": "articulation"
         },
         {
-          "length": 6.564,
+          "length": 6.184,
           "wheels": [],
           "joint": "articulation"
         },
         {
-          "length": 4.578,
+          "length": 4.198,
           "wheels": [
-            2.289
+            2.1
           ],
           "joint": "articulation"
         },
         {
-          "length": 6.565,
+          "length": 6.185,
           "wheels": [],
           "joint": "articulation"
         },
         {
-          "length": 7.425,
+          "length": 7.235,
           "wheels": [
-            2.289
+            2.099
           ]
         }
       ],
       "unit": "m",
       "assumed": false,
-      "basis": "cited",
+      "basis": "documented",
       "sources": [
         "alstom-alstom-citadis-402-dimensioned-side-and"
-      ]
+      ],
+      "rationale": "Module lengths and bogie centres from Alstom's dimensioned Citadis 402 drawing (43.7 m); the body lengths here leave the 0.38 m articulations out, as drawn in the side view."
     }
   },
   "seats": {

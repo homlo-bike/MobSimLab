@@ -77,6 +77,46 @@
         "wp-glasgow-subway-rolling-stock"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 11.7,
+          "wheels": [
+            2.916,
+            9.926
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 7.375,
+          "wheels": [
+            5.069
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 7.375,
+          "wheels": [
+            2.306
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 11.7,
+          "wheels": [
+            1.774,
+            8.784
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-metro-glasgow-emu-strathclyde-partnershi"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.railwaygazette.com/innotrans/driverless-small-profile-metro-train-for-glasgow-presented/47234.article."
     }
   },
   "doorsPerSide": {

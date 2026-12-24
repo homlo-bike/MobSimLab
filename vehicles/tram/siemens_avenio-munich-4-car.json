@@ -79,6 +79,44 @@
       "sources": [
         "siemens-avenio-tram-munich-germany-first-eight-v"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 9.078,
+          "wheels": [
+            5.273
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 7.67,
+          "wheels": [
+            3.835
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 7.67,
+          "wheels": [
+            3.835
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 9.078,
+          "wheels": [
+            3.835
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-avenio-tram-tz-munich-germany-data-sheet"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:fe5785e6-6b17-4498-8eb5-d1c688870536/avenio-munich-uk.pdf."
     }
   },
   "doorsPerSide": {

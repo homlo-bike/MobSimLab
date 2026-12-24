@@ -78,6 +78,38 @@
       "sources": [
         "wikipedia-vossloh-citylink"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 13.2,
+          "wheels": [
+            3.938
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 9.214,
+          "wheels": [
+            2.28,
+            6.953
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 13.2,
+          "wheels": [
+            9.262
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

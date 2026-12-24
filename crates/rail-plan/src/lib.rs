@@ -29,6 +29,7 @@ pub mod closures;
 pub mod conflicts;
 pub mod demand;
 pub mod examples;
+pub mod fleet;
 pub mod journeys;
 pub mod line;
 pub mod network;
@@ -49,16 +50,17 @@ pub use demand::{
     FrequencySuggestion, Period, PeriodKind, CLOCK_FACE_HEADWAYS_S,
 };
 pub use journeys::{journey_timetable, JourneyTimetable, RouteInfo};
-pub use line::{resolve, Call, Chain, LineSpec, Pick, Short, ShortTrips};
+pub use line::{resolve, Call, Chain, FleetPart, LineSpec, Pick, Short, ShortTrips};
 pub use network::{check_lines, plan_findings, Finding};
 pub use path::{find_path, reached_stations, FoundPath, Place};
 pub use plan::{plan, CallTime, Issue, Plan, PlanParams, PlannedRun, RunKind, TripStart};
 pub use published::{gtfs_time, publish, Published, StopRow, StopTimeRow, TripRow};
 pub use report::{report, HourCapacity, MaxCapacity, Report};
 pub use service::{
-    line_parts, line_spec, line_spec_with_roles, publish_service, publish_service_with,
-    reach_model, service_bands, short_specs, station_reachable, station_reachable_in, train_params,
-    train_params_with, BlockRun, LineReport, PublishOptions, Reach, SectionTrains, ServiceLine,
+    fleet_parts, line_parts, line_spec, line_spec_with_roles, pacing_train, publish_service,
+    publish_service_with, reach_model, service_bands, short_specs, station_reachable,
+    station_reachable_in, train_params, train_params_with, BlockRun, FleetTrains, FleetType,
+    LineReport, OtherVehicle, PublishOptions, Reach, SectionTrains, ServiceLine,
     ServicePublication, ServiceShortTurn, ServiceVehicle, ShiftedTrip, StationKm, UnplacedTrip,
     VehicleBlock,
 };

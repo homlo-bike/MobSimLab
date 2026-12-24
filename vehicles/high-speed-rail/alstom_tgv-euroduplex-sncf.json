@@ -57,7 +57,7 @@
     "sections": {
       "value": [
         {
-          "length": 22.15,
+          "length": 21.97,
           "wheels": [
             5.6,
             18.95
@@ -65,54 +65,54 @@
           "joint": "coupler"
         },
         {
-          "length": 21.845,
+          "length": 21.485,
           "wheels": [
-            2.7
+            2.52
           ],
           "joint": "jacobs"
         },
         {
-          "length": 18.7,
+          "length": 18.34,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 18.7,
+          "length": 18.34,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 18.7,
+          "length": 18.34,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 18.7,
+          "length": 18.34,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 18.7,
+          "length": 18.34,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 18.7,
+          "length": 18.34,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 21.845,
+          "length": 21.485,
           "wheels": [
-            19.145
+            18.965
           ],
           "joint": "coupler"
         },
         {
-          "length": 22.15,
+          "length": 21.97,
           "wheels": [
-            3.2,
-            16.55
+            3.02,
+            16.37
           ]
         }
       ],
@@ -122,7 +122,7 @@
       "sources": [
         "seat61-com-tgv-duplex-2n-euroduplex-seat-map"
       ],
-      "rationale": "TGV Duplex car lengths (power cars 22.15 m, end trailers 21.845 m, middle trailers 18.7 m on Jacobs bogies) add up to the cited 200.19 m; bogie places estimated."
+      "rationale": "TGV Duplex car lengths (power cars 22.15 m, end trailers 21.845 m, middle trailers 18.7 m on Jacobs bogies) add up to the cited 200.19 m over the couplers; the body lengths here leave the 0.36 m joints out, as drawn in the side view. Bogie places estimated."
     }
   },
   "seats": {

@@ -94,6 +94,80 @@
       "sources": [
         "wp-renfe-class-103"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 25.425,
+          "wheels": [
+            5.4,
+            22.775
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.425,
+          "wheels": [
+            2.65,
+            20.025
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-gmb-high-speed-trainset-velaro-e-for-spanish"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:c993a507-4e7c-406f-b644-9a9641b8a639/factsheet-high-speed-trainset-velaro-e.pdf."
     }
   },
   "doorsPerSide": {

@@ -98,6 +98,80 @@
       "sources": [
         "wp-london-underground-s7-and-s8-stock"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 17.739,
+          "wheels": [
+            3.862,
+            14.682
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.434,
+          "wheels": [
+            2.307,
+            13.127
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.434,
+          "wheels": [
+            2.307,
+            13.127
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.434,
+          "wheels": [
+            2.307,
+            13.127
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.434,
+          "wheels": [
+            2.307,
+            13.127
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.434,
+          "wheels": [
+            2.307,
+            13.127
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.434,
+          "wheels": [
+            2.307,
+            13.127
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 17.739,
+          "wheels": [
+            3.057,
+            13.877
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "transport-for-london-s-stock-information-sheet-july-2010"
+      ],
+      "rationale": "Body lengths and bogie centres from the DM, M1/M2 and MS side elevations (DM 17 439 mm, others 15 434 mm over body ends); DM-M1-M2-MS-MS-M2-M1-DM, each car on two bogies, joined by semi-permanent couplers with a gangway. The 0.3 m coupler at each end of the train is counted in the end cars."
     }
   },
   "doorsPerSide": {
@@ -251,7 +325,7 @@
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "foi-tfl-gov-uk-london-underground"
+      "transport-for-london-s-stock-information-sheet-july-2010"
     ],
     "rationale": "approximation of the London Underground corporate livery (TfL information sheet): white body, red cab ends, blue band and dark grey lower body"
   },

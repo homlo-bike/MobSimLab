@@ -83,6 +83,40 @@
       "sources": [
         "wp-british-rail-class-185"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.535,
+          "wheels": [
+            5.2,
+            20.235
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.306,
+          "wheels": [
+            3.3,
+            20.006
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.535,
+          "wheels": [
+            3.3,
+            18.335
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "eversholtrail-co-uk-reference-for-the-siemens-class-185-3-ca"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.tpexpress.co.uk/-/media/PDFs/Accessibility/TPE-Rolling-Stock-Accessibility-Information-April-2024.pdf, https://www.globalrailwayreview.com/article/2729/the-bogies-for-desiro-dmu-uk-class-185/, https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines."
     }
   },
   "doorsPerSide": {

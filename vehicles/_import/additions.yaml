@@ -99,6 +99,27 @@ siemens-velaro-e-renfe-s103:
     accessed: '2026-12-23'
     kind: primary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:c993a507-4e7c-406f-b644-9a9641b8a639/factsheet-high-speed-trainset-velaro-e.pdf."
+  value:
+  - {length: 25.425, wheels: [5.4, 22.775], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 25.425, wheels: [2.65, 20.025]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:b546889f-1ed4-41ff-8042-cc4af5bba79c/siemens-mobility-velaro-e-datasheet-en.pdf"
+    title: "Reference for the Siemens Velaro E (AVE S-103) (8-car) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 van-hool-exquicity-24-hybrid:
 - field: seats
   value: 51
@@ -188,6 +209,22 @@ van-hool-exquicity-24-hybrid:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 1 900 mm, wheelbases 6 600 / 6 710 / 6 710 mm, rear overhang 1 900 mm (23 820 mm); the same axle positions are already in the catalogue import. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.5, wheels: [1.9, 8.5], joint: articulation}
+  - {length: 5.4, wheels: [4.41], joint: articulation}
+  - {length: 6.32, wheels: [4.42]}
+  source:
+    url: "https://www.vanhool.be/en/vehicles/public-transport/batteryelectric/exquicity24-electric"
+    title: "Exqui.City24 Electric"
+    publisher: "Van Hool"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Product page read through a search-result extract, 2026-12-22; the host is not reachable from this environment."
 higer-azure-12:
 - field: seats
   value: 42
@@ -281,6 +318,19 @@ higer-azure-12:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "The distributor page leaves the wheelbase blank. No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://higer.ie/higer-range/azure-12/"
+    title: "Azure 12"
+    publisher: "Higer Ireland (distributor)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 yutong-e12:
 - field: seats
   value: 33
@@ -382,6 +432,19 @@ yutong-e12:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 12.17, wheels: [2.7, 8.7]}
+  source:
+    url: "https://cdnsrc-men.yutong.com/products/ZK6128BEVG-europe.shtml"
+    title: "ZK6128BEVG (Europe)"
+    publisher: "Yutong"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 yutong-ic12e:
 - field: seats
   value: 61
@@ -469,6 +532,19 @@ yutong-ic12e:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbase 6 380 mm on a 12 660 mm body from the data sheet; the 2.84 m front overhang is read off the reviewed side view."
+  value:
+  - {length: 12.66, wheels: [2.84, 9.22]}
+  source:
+    url: "https://en.yutong.com/z/2026NME/images/pdf/IC12E.pdf"
+    title: "IC12E (data sheet)"
+    publisher: "Yutong"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 alstom-citadis-401-luas:
 - field: consist.suspendedModules
   value: 3
@@ -639,6 +715,24 @@ alstom-citadis-401-luas:
     accessed: '2026-12-22'
     kind: primary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "From the dimensioned side diagram: end bodies 1 920 + 10 129 mm, 830 mm joints, 3 898 mm bogie modules, bogie centres 4 935.5 / 9 883 / 11 148 mm apart; the middle module hangs between the bogie modules."
+  value:
+  - {length: 12.049, wheels: [4.935], joint: articulation}
+  - {length: 3.898, wheels: [1.939], joint: articulation}
+  - {length: 5.586, wheels: [], joint: articulation}
+  - {length: 3.898, wheels: [1.943], joint: articulation}
+  - {length: 12.049, wheels: [7.114]}
+  source:
+    url: "https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf"
+    title: "CITADIS in Dublin"
+    publisher: "Alstom Transport (2003 product sheet)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Dimensioned side diagram of the 40 m version, read 2026-12-22."
 ckd-tatra-t3:
 - field: floorHeight
   value: 900
@@ -830,28 +924,6 @@ yutong-zk5120c:
     checked_via: direct
     note: The 2025 specification sheet linked there (Descargas) gives the same 18,400 kg and no empty weight.
 alstom-mp14-paris-8-car:
-- field: consist.sections
-  unit: m
-  basis: educated-guess
-  rationale: Eight cars with full-width open gangways ("intercirculation intégrale"); English Wikipedia gives a car
-    length of 15.04 m, here rounded to 15.0 m so the cars add up to the 120 m train. No dimensioned drawing was found;
-    the two bogies of each car are placed 2.85 m from the car ends (9.3 m apart), an estimate from photos.
-  value:
-  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
-  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
-  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
-  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
-  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
-  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
-  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
-  - {length: 15.0, wheels: [2.85, 12.15]}
-  source:
-    url: https://en.wikipedia.org/wiki/MP_14_(Paris_Metro)
-    title: MP 14 (Paris Metro)
-    publisher: Wikipedia
-    accessed: '2026-12-23'
-    kind: secondary
-    checked_via: direct
 - field: seats
   value: 184
   unit: count
@@ -961,23 +1033,28 @@ alstom-mp14-paris-8-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
-bombardier-art-mark-ii-2-car:
 - field: consist.sections
   unit: m
-  basis: educated-guess
-  rationale: Two cars of 17.35 m (cited) forming a married pair. No dimensioned drawing was found; the two bogies of
-    each car are placed 3.4 m from the cab end and 3.4 m from the coupled end (10.55 m apart), estimated from side
-    photos of Mark II cars.
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it. The published car lengths are over couplers; here the gap between cars is left out of the sections, as drawn, so each section is the car length less that gap."
   value:
-  - {length: 17.35, wheels: [3.4, 13.95], joint: coupler}
-  - {length: 17.35, wheels: [3.4, 13.95]}
+  - {length: 14.85, wheels: [2.85, 12.15], joint: coupler}
+  - {length: 14.7, wheels: [2.7, 12.0], joint: coupler}
+  - {length: 14.7, wheels: [2.7, 12.0], joint: coupler}
+  - {length: 14.7, wheels: [2.7, 12.0], joint: coupler}
+  - {length: 14.7, wheels: [2.7, 12.0], joint: coupler}
+  - {length: 14.7, wheels: [2.7, 12.0], joint: coupler}
+  - {length: 14.7, wheels: [2.7, 12.0], joint: coupler}
+  - {length: 14.85, wheels: [2.7, 12.0]}
   source:
-    url: https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock
-    title: SkyTrain (Vancouver) rolling stock
-    publisher: Wikipedia
-    accessed: '2026-12-23'
-    kind: secondary
-    checked_via: direct
+    url: "https://alstom.com/sites/alstom.com/files/2024/06/24/20240624_PR_Metro_Line_14_Extension_FR.pdf"
+    title: "Reference for the Alstom MP 14 (8-car automated set (Line 14)) side view"
+    publisher: "alstom.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+bombardier-art-mark-ii-2-car:
 - field: supplySystems
   value:
   - third-rail-650v-dc
@@ -1146,6 +1223,21 @@ bombardier-art-mark-ii-2-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it. The published car lengths are over couplers; here the gap between cars is left out of the sections, as drawn, so each section is the car length less that gap."
+  value:
+  - {length: 17.2, wheels: [3.4, 13.95], joint: coupler}
+  - {length: 17.2, wheels: [3.25, 13.8]}
+  source:
+    url: "https://www.railpictures.net/photo/34493/"
+    title: "Reference for the Bombardier ART Mark II (2nd generation, 2-car train) side view"
+    publisher: "railpictures.net"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 crrc-changchun-mtr-kwun-tong-8-car:
 - field: height
   value: 3.7275
@@ -1153,29 +1245,6 @@ crrc-changchun-mtr-kwun-tong-8-car:
   basis: cited
   rationale: Overall height with the pantograph and air conditioners (3,727.5 mm); the 3,698 mm figure used before
     is the height without them. The catalogue gives the overall height, as for the other trains.
-  source:
-    url: https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
-    title: MTR CNR Changchun EMU
-    publisher: Wikipedia
-    accessed: '2026-12-23'
-    kind: secondary
-    checked_via: direct
-- field: consist.sections
-  unit: m
-  basis: educated-guess
-  rationale: Car lengths of 23.09 m (A control cars) and 21.6 m (B and C motor cars) are cited and add up to the
-    175.78 m train, so the sections have no gaps between them. Bogie positions are an estimate, as no drawing was
-    found - 15 m bogie centres on every car, placed 3.3 m from the car ends on the B and C cars and 4.8 m from the
-    cab end on the A cars, whose cab end overhangs further.
-  value:
-  - {length: 23.09, wheels: [4.8, 19.8], joint: coupler}
-  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
-  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
-  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
-  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
-  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
-  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
-  - {length: 23.09, wheels: [3.29, 18.29]}
   source:
     url: https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
     title: MTR CNR Changchun EMU
@@ -1269,23 +1338,28 @@ crrc-changchun-mtr-kwun-tong-8-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
-siemens-val-208-2-car:
 - field: consist.sections
   unit: m
-  basis: educated-guess
-  rationale: Two cars of 13.07 m (cited) coupled without a gangway, each running on two single rubber-tyred axles
-    (A'A' + A'A'). No dimensioned drawing was found; the axles sit under the end windows, about 1.45 m from the cab
-    end and 1.52 m from the coupled end, estimated from side photos of Lille VAL 208 cars.
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it. The published car lengths are over couplers; here the gap between cars is left out of the sections, as drawn, so each section is the car length less that gap."
   value:
-  - {length: 13.07, wheels: [1.45, 11.55], joint: coupler}
-  - {length: 13.07, wheels: [1.52, 11.62]}
+  - {length: 22.94, wheels: [4.8, 19.8], joint: coupler}
+  - {length: 21.3, wheels: [3.15, 18.15], joint: coupler}
+  - {length: 21.3, wheels: [3.15, 18.15], joint: coupler}
+  - {length: 21.3, wheels: [3.15, 18.15], joint: coupler}
+  - {length: 21.3, wheels: [3.15, 18.15], joint: coupler}
+  - {length: 21.3, wheels: [3.15, 18.15], joint: coupler}
+  - {length: 21.3, wheels: [3.15, 18.15], joint: coupler}
+  - {length: 22.94, wheels: [3.14, 18.14]}
   source:
-    url: https://fr.wikipedia.org/wiki/VAL_208
-    title: VAL 208
-    publisher: Wikipedia (fr)
-    accessed: '2026-12-23'
-    kind: secondary
-    checked_via: direct
+    url: "https://www.railpictures.net/photo/777089/"
+    title: "Reference for the CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) side view"
+    publisher: "railpictures.net"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+siemens-val-208-2-car:
 - field: seats
   value: 30
   unit: count
@@ -1374,6 +1448,21 @@ siemens-val-208-2-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it. The published car lengths are over couplers; here the gap between cars is left out of the sections, as drawn, so each section is the car length less that gap."
+  value:
+  - {length: 12.92, wheels: [1.45, 11.55], joint: coupler}
+  - {length: 12.92, wheels: [1.37, 11.47]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:d29eb250-9e67-4085-8d0a-ff3b982cbfe5/val-paris-datasheet.pdf"
+    title: "Reference for the Siemens VAL 208 (2-car trainset) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 crrc-crh6f-8-car:
 - field: consist.sections
   unit: m
@@ -1666,6 +1755,27 @@ hitachi-frecciarossa-1000:
     accessed: '2026-12-23'
     kind: primary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.hitachirail.com/products-and-solutions/rolling-stock/high-speed-trains/etr1000-frecciarossa/, https://www.cifi.it/UplDocumenti/AV_Freccia1000/ANSALDOBREDA%20Il%20Frecciarossa%201000.pdf, https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html."
+  value:
+  - {length: 24.95, wheels: [5.235, 21.582], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.95, wheels: [3.368, 19.715]}
+  source:
+    url: "https://www.cifi.it/UplDocumenti/AV_Freccia1000/TRENITALIA%20ETR1000.pdf"
+    title: "Reference for the Hitachi Frecciarossa 1000 (ETR 1000) (8-car) side view"
+    publisher: "cifi.it"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 obb-railjet:
 - field: floorHeight
   value: 1250
@@ -1746,6 +1856,27 @@ obb-railjet:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:ab1e5333-84c6-4a40-84ad-ad60781ef609/siemens-mobility-viaggio-comfort-railjet-en.pdf."
+  value:
+  - {length: 18.68, wheels: [4.69, 14.59], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 26.5, wheels: [3.0, 22.0]}
+  source:
+    url: "https://www1.deutschebahn.com/resource/blob/12723924/f1a3bec686617cc9cf936d7c5e028236/OeBB-80-90_10-2016-data.pdf"
+    title: "Reference for the Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) side view"
+    publisher: "www1.deutschebahn.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-class-185:
 - field: floorHeight
   value: 1247
@@ -1818,6 +1949,22 @@ siemens-class-185:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.tpexpress.co.uk/-/media/PDFs/Accessibility/TPE-Rolling-Stock-Accessibility-Information-April-2024.pdf, https://www.globalrailwayreview.com/article/2729/the-bogies-for-desiro-dmu-uk-class-185/, https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines."
+  value:
+  - {length: 23.535, wheels: [5.2, 20.235], joint: coupler}
+  - {length: 23.306, wheels: [3.3, 20.006], joint: coupler}
+  - {length: 23.535, wheels: [3.3, 18.335]}
+  source:
+    url: "https://eversholtrail.co.uk/fleet/class-185/"
+    title: "Reference for the Siemens Class 185 (3-car) side view"
+    publisher: "eversholtrail.co.uk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 alstom-metropolis-sydney-6-car:
 - field: floorHeight
   value: 1200
@@ -1880,6 +2027,25 @@ alstom-metropolis-sydney-6-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 20.03, wheels: [4.2, 17.65], joint: coupler}
+  - {length: 19.81, wheels: [2.38, 17.43], joint: coupler}
+  - {length: 19.81, wheels: [2.38, 17.43], joint: coupler}
+  - {length: 19.81, wheels: [2.38, 17.43], joint: coupler}
+  - {length: 19.81, wheels: [2.38, 17.43], joint: coupler}
+  - {length: 20.03, wheels: [2.38, 15.83]}
+  source:
+    url: "https://www.sydneymetro.info/sites/default/files/2025-01/The%20Sydney%20Metro%20M1%20line%20train.pdf"
+    title: "Reference for the Alstom Metropolis Stock (Sydney Metro 6-car set) side view"
+    publisher: "sydneymetro.info"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-citylink-saarbahn:
 - field: floorHeight
   value: 380
@@ -1976,6 +2142,22 @@ stadler-citylink-saarbahn:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 12.549, wheels: [4.37], joint: articulation}
+  - {length: 10.815, wheels: [1.957, 8.879], joint: articulation}
+  - {length: 12.081, wheels: [8.175]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf"
+    title: "Reference for the Stadler Citylink (Saarbahn (VDV TramTrain, 3-car)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-citylink-avg:
 - field: floorHeight
   value: 550
@@ -2073,6 +2255,22 @@ stadler-citylink-avg:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/Fahrzeuge/AVG_TramTrain_de.pdf, https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf."
+  value:
+  - {length: 12.228, wheels: [4.162], joint: articulation}
+  - {length: 10.972, wheels: [2.021, 8.951], joint: articulation}
+  - {length: 12.248, wheels: [8.085]}
+  source:
+    url: "https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf"
+    title: "Reference for the Stadler Citylink (AVG (VDV TramTrain, 3-car)) side view"
+    publisher: "avg.info"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-dt8-16-stuttgart-2car:
 - field: floorHeight
   value: 970
@@ -2154,6 +2352,21 @@ stadler-dt8-16-stuttgart-2car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/de/events/innotrans/stadtbahn-stuttgart-innotran-2026, https://www.ssb-ag.de/unternehmen/informationen-fakten/fahrzeuge/s-dt-816/."
+  value:
+  - {length: 19.117, wheels: [4.257, 16.256], joint: articulation}
+  - {length: 19.117, wheels: [2.861, 14.859]}
+  source:
+    url: "https://a.storyblok.com/f/269997/x/3ea014bbd1/tailor-made-lrv-ssb-en.pdf"
+    title: "Reference for the Stadler DT 8 (DT 8.16) side view"
+    publisher: "a.storyblok.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 vossloh-citylink-fgv-4100:
 - field: width
   value: 2.55
@@ -2250,6 +2463,22 @@ vossloh-citylink-fgv-4100:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 13.191, wheels: [3.906], joint: articulation}
+  - {length: 9.252, wheels: [2.287, 6.966], joint: articulation}
+  - {length: 13.191, wheels: [9.265]}
+  source:
+    url: "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf"
+    title: "Reference for the Vossloh Citylink (FGV Alicante 4100 series) side view"
+    publisher: "applrguk.co.uk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 # Standing places estimated (ADR-0026 amendment, 2026-12-22): the makers publish seats only.
 # Passenger places per metre of train (seats + quoted standing) / length over couplers, from the
 # single-deck regional units with quoted standing in the catalogue: FLIRT 756/1 4.49, FLIRT H2 4.58,
@@ -2350,6 +2579,24 @@ stadler-flirt-bmu-greater-anglia-4-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/solutions/references/flirt-greater-anglia-bmu, https://www.flickr.com/search/?text=class%20755%20greater%20anglia."
+  value:
+  - {length: 20.95, wheels: [5.48, 19.83], joint: coupler}
+  - {length: 15.09, wheels: [1.09, 13.99], joint: coupler}
+  - {length: 6.74, wheels: [1.12, 5.59], joint: coupler}
+  - {length: 15.06, wheels: [1.1, 13.96], joint: coupler}
+  - {length: 20.95, wheels: [1.11, 15.47]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/b3f84a8738/flirt_greater-anglia_bmu_de.pdf"
+    title: "Reference for the Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-mireo-plus-b-ortenau:
 - field: height
   value: 4.22
@@ -2451,6 +2698,21 @@ siemens-mireo-plus-b-ortenau:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:0a451202-2be4-485d-a736-974d74263e63/siemens-mobility-mireo-plus-b-mireo-plus-h-en.pdf, https://www.flickr.com/search/?text=Mireo%20Plus%20B%20563."
+  value:
+  - {length: 23.04, wheels: [5.34, 21.97], joint: coupler}
+  - {length: 23.04, wheels: [1.05, 17.7]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:288bc2d8-64c9-426d-bcd1-17ef0024d762/mors-b10022-01dbmireoplusbortenaudeo2eenus-144.pdf"
+    title: "Reference for the Siemens Mireo Plus B (SFBW Ortenau (2-car)) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-mireo-plus-h-2-car:
 - field: length
   value: 46.56
@@ -2562,6 +2824,21 @@ siemens-mireo-plus-h-2-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:4c3fe5f8-a500-44d9-ad0c-7f3fe792c71f/mors-b10040-00dbmireoplusplattformenus-72.pdf, https://assets.new.siemens.com/siemens/assets/api/uuid:288bc2d8-64c9-426d-bcd1-17ef0024d762/mors-b10022-01dbmireoplusbortenaudeo2eenus-144.pdf, https://www.flickr.com/search/?text=Mireo%20Plus%20H%20Heidekrautbahn."
+  value:
+  - {length: 23.04, wheels: [5.34, 21.97], joint: coupler}
+  - {length: 23.04, wheels: [1.05, 17.7]}
+  source:
+    url: "https://www.neb.de/fileadmin/redakteure/Presse/Datenblatt_MireoPlusH_Heidekrautbahn_de.PDF"
+    title: "Reference for the Siemens Mireo Plus H (2-car) side view"
+    publisher: "neb.de"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-s70-ultra-short-salt-lake-city:
 - field: consist.articulations
   value: 2
@@ -2603,6 +2880,22 @@ siemens-s70-ultra-short-salt-lake-city:
     kind: primary
     checked_via: direct
     note: Read from the technical data table and the side elevation, 2026-12-22.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 10.028, wheels: [3.45], joint: articulation}
+  - {length: 3.456, wheels: [1.728], joint: articulation}
+  - {length: 10.028, wheels: [6.578]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf"
+    title: "Reference for the Siemens S70 Ultra Short (UTA TRAX) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 bombardier-flexity-berlin-gt8-08zr:
 - field: length
   value: 40.55
@@ -2619,6 +2912,26 @@ bombardier-flexity-berlin-gt8-08zr:
     kind: primary
     checked_via: direct
     note: Read from the dimensioned side and plan views on page 2, 2026-12-22.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 7.105, wheels: [5.082], joint: articulation}
+  - {length: 5.151, wheels: [], joint: articulation}
+  - {length: 4.07, wheels: [2.047], joint: articulation}
+  - {length: 3.76, wheels: [], joint: articulation}
+  - {length: 4.058, wheels: [2.058], joint: articulation}
+  - {length: 5.162, wheels: [], joint: articulation}
+  - {length: 7.105, wheels: [2.023]}
+  source:
+    url: "https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf"
+    title: "Reference for the Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) side view"
+    publisher: "trampicturebook.de"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 
 - field: doorsPerSide
   value: 5
@@ -2767,6 +3080,25 @@ siemens-class-717:
     accessed: '2026-12-23'
     kind: primary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 20.133, wheels: [3.562, 17.241], joint: coupler}
+  - {length: 19.984, wheels: [2.893, 17.091], joint: coupler}
+  - {length: 19.983, wheels: [2.892, 17.091], joint: coupler}
+  - {length: 19.983, wheels: [2.892, 17.091], joint: coupler}
+  - {length: 19.984, wheels: [2.893, 17.091], joint: coupler}
+  - {length: 20.133, wheels: [2.892, 16.571]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:f3fefc372beb2112fe20b2704888468d2157dc27/db-desiro-city-moorgate-en.pdf"
+    title: "Reference for the Siemens Class 717 (6-car) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-mireo-rhine-neckar-3-car:
 - field: totalCapacityQuoted
   remove: true
@@ -2836,6 +3168,22 @@ siemens-mireo-rhine-neckar-3-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 24.86, wheels: [5.4], joint: jacobs}
+  - {length: 19.34, wheels: [], joint: jacobs}
+  - {length: 24.86, wheels: [19.46]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf"
+    title: "Reference for the Siemens Mireo (S-Bahn Rhein-Neckar 3-car) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-flirt-ns-4-car:
 - field: totalCapacityQuoted
   remove: true
@@ -2932,6 +3280,23 @@ stadler-flirt-ns-4-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 22.775, wheels: [5.49], joint: jacobs}
+  - {length: 16.975, wheels: [], joint: jacobs}
+  - {length: 16.975, wheels: [], joint: jacobs}
+  - {length: 22.775, wheels: [17.285]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/3145dc2e7e/flirt_ns_en.pdf"
+    title: "Reference for the Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 alstom-regiolis-b85000-6-car:
 - field: totalCapacityQuoted
   remove: true
@@ -3079,6 +3444,25 @@ alstom-regiolis-b85000-6-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 21.179, wheels: [3.0], joint: jacobs}
+  - {length: 16.343, wheels: [], joint: jacobs}
+  - {length: 16.343, wheels: [13.868], joint: coupler}
+  - {length: 16.343, wheels: [2.475], joint: jacobs}
+  - {length: 16.343, wheels: [], joint: jacobs}
+  - {length: 21.179, wheels: [18.179]}
+  source:
+    url: "https://www.railway-technology.com/projects/alstom-rgiolis-regional-trains/"
+    title: "Reference for the Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode) side view"
+    publisher: "railway-technology.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 caf-class-195-0:
 - field: totalCapacityQuoted
   remove: true
@@ -3170,6 +3554,21 @@ caf-class-195-0:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
+  value:
+  - {length: 23.575, wheels: [4.35, 20.35], joint: coupler}
+  - {length: 23.575, wheels: [3.225, 19.225]}
+  source:
+    url: "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5"
+    title: "Reference for the CAF Class 195/0 (2-car) side view"
+    publisher: "cdn.prgloo.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 caf-class-195-1:
 - field: totalCapacityQuoted
   remove: true
@@ -3261,6 +3660,22 @@ caf-class-195-1:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
+  value:
+  - {length: 23.575, wheels: [4.35, 20.35], joint: coupler}
+  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
+  - {length: 23.575, wheels: [3.225, 19.225]}
+  source:
+    url: "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5"
+    title: "Reference for the CAF Class 195/1 (3-car) side view"
+    publisher: "cdn.prgloo.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 caf-class-331-1:
 - field: totalCapacityQuoted
   remove: true
@@ -3352,6 +3767,23 @@ caf-class-331-1:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/caf-class-331-interoperability-authorisation.pdf."
+  value:
+  - {length: 23.575, wheels: [4.36, 20.36], joint: coupler}
+  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
+  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
+  - {length: 23.575, wheels: [3.215, 19.215]}
+  source:
+    url: "https://cdn.prgloo.com/media/download/76be7533c8ff4e539af0e580e23c67d9"
+    title: "Reference for the CAF Class 331/1 (4-car) side view"
+    publisher: "cdn.prgloo.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-desiro-hc-rrx-4-car:
 - field: height
   value: 4.64
@@ -3441,6 +3873,23 @@ siemens-desiro-hc-rrx-4-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:111a416e-9976-41cb-bd15-97514e8356f6/siemens-mobility-desiro-hc-israel-en.pdf, https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf."
+  value:
+  - {length: 26.3, wheels: [4.56, 23.2], joint: coupler}
+  - {length: 25.426, wheels: [3.25, 22.176], joint: coupler}
+  - {length: 25.426, wheels: [3.25, 22.176], joint: coupler}
+  - {length: 26.3, wheels: [3.1, 21.74]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf"
+    title: "Reference for the Siemens Desiro HC (Rhein-Ruhr-Express 4-car) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 yutong-v6-14-seat:
 - field: standingQuoted
   value: 0
@@ -3541,6 +3990,20 @@ yutong-v6-14-seat:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.yutong.com/products/qkv6.shtml."
+  value:
+  - {length: 5.99, wheels: [0.99, 4.84]}
+  source:
+    url: "https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf"
+    title: "Reference for the Yutong V6 (14+1-seat passenger van, diesel) side view"
+    publisher: "en.yutong.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 # Bus top speed estimated (ADR-0026 second amendment, 2026-12-22): Yutong publishes none for these
 # export city buses. Central 80 km/h; low 69 and high 95 km/h span the published figures below.
 yutong-zk6126hg:
@@ -3644,6 +4107,20 @@ yutong-zk6126hg:
     kind: primary
     checked_via: direct
     note: No floor or entrance height on the sheet; air suspension with ECAS lifting listed.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.yutong.ph/products/ZK6126HG.shtml, https://en.yutong.com/products/ZK6126HG.shtml."
+  value:
+  - {length: 12.17, wheels: [2.74, 8.74]}
+  source:
+    url: "https://www.yutong.ph/static/res/2025/12/22/product/cpzl/4007ed752ac84c7e905582c7afb8e795.pdf"
+    title: "Reference for the Yutong ZK6126HG (12 m diesel city bus (export)) side view"
+    publisher: "yutong.ph"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 yutong-zk6890hg:
 - field: topSpeed
   value: 80
@@ -3768,6 +4245,20 @@ yutong-zk6890hg:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://qaztehna.kz/products/gorodskie-avtobusy/yutong-zk6890hg-dizel/?lang=en, https://en.yutong.com/products/ZK6890HG.shtml."
+  value:
+  - {length: 8.94, wheels: [2.0, 6.35]}
+  source:
+    url: "https://en.yutong.com/res/res/2026/1/28/product/cpzl/2016325674423422976.pdf"
+    title: "Reference for the Yutong ZK6890HG (9 m diesel city midibus (export)) side view"
+    publisher: "en.yutong.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 # Looked up 2026-12-22/23 for the buses, coaches, BRT vehicles and trolleybuses (catalogue audit of 22 Dec 2026).
 iveco-daily-rosero-p-city:
 - field: costRecords
@@ -3845,6 +4336,20 @@ iveco-daily-rosero-p-city:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Axle and joint positions read off the reviewed side view, which was redrawn to the side schematic on the imhd.sk type page."
+  value:
+  - {length: 6.95, wheels: [0.9, 5.01]}
+  source:
+    url: "https://imhd.sk/ba/popis-typu-vozidla/423/Iveco-Daily-Ro%C5%A1ero-P-City"
+    title: "Iveco Daily Rošero P-City (vehicle type page)"
+    publisher: "imhd.sk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Reference of the redrawn side view; positions read off that view, 2026-12-22."
 iveco-urbanway-12m-bratislava:
 - field: consist.sections
   unit: m
@@ -3926,6 +4431,20 @@ iveco-urbanway-18m-banska-bystrica:
     checked_via: direct
     note: 'quote: ''Počet miest na státie | 97 (91 s invalidným vozíkom) (1. séria)'' and ''Oproti druhým dverám vyčlenili
       priestor pre kočík a invalidný vozík.'''
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbases 5 355 and 6 675 mm (17 910 mm long); the Iveco sheets are not reachable from this environment. The front overhang (2.7 m, leaving a 3.18 m rear overhang) is read off the reviewed side view. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.25, wheels: [2.7, 8.055], joint: articulation}
+  - {length: 7.41, wheels: [4.23]}
+  source:
+    url: "https://imhd.sk/po/vehicle-type-description/1123/Iveco-Urbanway-18M"
+    title: "Iveco Urbanway 18M (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 karsan-atak-poprad:
 - field: turningCircle
   value: 16.25
@@ -3959,6 +4478,19 @@ karsan-atak-poprad:
     checked_via: direct
     note: 'passenger capacity table: Wheelchair column ''1'' in all 5 layouts; text: ''Practical ramp located at the back
       door enables passengers with wheelchair to enter Atak easily ... wheelchair space located in the middle area.'''
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbase 4 580 mm on an 8 154 mm body (imhd.sk); front overhang 1 955 mm from the transbus.org sheet for the 8.15 m Atak (rear 1 615 mm). The newer 8 315 mm Atak has a 2 040 mm front overhang."
+  value:
+  - {length: 8.154, wheels: [1.955, 6.535]}
+  source:
+    url: "https://imhd.sk/tatry/vehicle-type-description/866/Karsan-Atak"
+    title: "Karsan Atak (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 karsan-e-jest:
 - field: turningCircle
   value: 13.986
@@ -4036,6 +4568,19 @@ karsan-e-jest:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 1 200 mm, wheelbase 3 750 mm, rear overhang 895 mm."
+  value:
+  - {length: 5.845, wheels: [1.2, 4.95]}
+  source:
+    url: "https://cdn.karsan.com/Delivery/Public/File/e-jest-catalog-01-20-26-en_hnwl54e66a.pdf"
+    title: "e-JEST catalogue (2026)"
+    publisher: "Karsan"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 man-lions-city-12c-presov:
 - field: turningCircle
   value: 21.494
@@ -4109,6 +4654,20 @@ man-lions-city-12c-presov:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 775 mm, wheelbase 6 005 mm, rear overhang 3 405 mm (12 185 mm)."
+  value:
+  - {length: 12.185, wheels: [2.775, 8.78]}
+  source:
+    url: "https://man.eu/ntg_media/media/si/content_medien/doc/bw_master/bus_1/datenblaetter/man_lions_city_12.pdf"
+    title: "MAN Lion's City 12 (data sheet)"
+    publisher: "MAN Truck & Bus"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Figures read from a search-result extract of the sheet, 2026-12-22; the host is not reachable from this environment. imhd.sk gives the same 6 005 mm wheelbase for the Prešov buses."
 mercedes-benz-citaro-c2-k-poprad:
 - field: turningCircle
   value: 17.284
@@ -4160,6 +4719,19 @@ mercedes-benz-citaro-c2-k-poprad:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Citaro K: front overhang 2 805 mm, wheelbase 4 398 mm, rear overhang 3 430 mm."
+  value:
+  - {length: 10.633, wheels: [2.805, 7.203]}
+  source:
+    url: "https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf"
+    title: "Citaro: facts and figures (data sheet)"
+    publisher: "Daimler Buses (Mercedes-Benz)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 mercedes-benz-citaro-c2-poprad:
 - field: turningCircle
   value: 22.97
@@ -4188,6 +4760,19 @@ mercedes-benz-citaro-c2-poprad:
     kind: secondary
     checked_via: direct
     note: 'quote: ''Oproti druhým dverám vyčlenili priestor pre kočík a invalidný vozík.'''
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 805 mm, wheelbase 5 900 mm, rear overhang 3 430 mm."
+  value:
+  - {length: 12.135, wheels: [2.805, 8.705]}
+  source:
+    url: "https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf"
+    title: "Citaro: facts and figures (data sheet)"
+    publisher: "Daimler Buses (Mercedes-Benz)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 otokar-e-kent-c-12:
 - field: wheelchairSpaces
   value: 1
@@ -4226,6 +4811,20 @@ otokar-e-kent-c-12:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Axle and joint positions read off the reviewed side view, which was redrawn to a 2021 e-Kent C sheet giving a 2.7 m front overhang and 5.9 m wheelbase (the KENT brochure itself has only icons)."
+  value:
+  - {length: 12.13, wheels: [2.7, 8.6]}
+  source:
+    url: "https://commercial.otokar.com.tr/OtokarTicari/media/Otokar-Ticari/pdf/pdf-en/kent-en.pdf"
+    title: "Otokar KENT brochure"
+    publisher: "Otokar"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Reference of the redrawn side view; positions read off that view, 2026-12-22."
 otokar-kent-c-18-75:
 - field: wheelchairSpaces
   value: 1
@@ -4259,6 +4858,20 @@ otokar-kent-c-18-75:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 10.15, wheels: [2.7, 8.6], joint: articulation}
+  - {length: 8.05, wheels: [4.64]}
+  source:
+    url: "https://imhd.sk/ba/popis-typu-vozidla/997/Otokar-Kent-C-18-75"
+    title: "Otokar Kent C 18,75 (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 solaris-urbino-12-hydrogen:
 - field: weightEmpty
   value: 13.2
@@ -4310,6 +4923,19 @@ solaris-urbino-12-hydrogen:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "The Urbino 12 hydrogen uses the Urbino 12 body; front overhang 2 700 mm and wheelbase 5 900 mm as on the Urbino 12 electric data sheet (the hydrogen sheet is not reachable from this environment)."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_05_11_UITP_zapro/Technical_details_Solaris_Urbino_12_electric.pdf"
+    title: "Technical details: Solaris Urbino 12 electric (UITP 2023)"
+    publisher: "Solaris Bus & Coach"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 solaris-urbino-18-gen4:
 - field: turningCircle
   value: 22.95
@@ -4342,6 +4968,20 @@ solaris-urbino-18-gen4:
     checked_via: direct
     note: 'quote: ''Oproti druhým dverám vyčlenili priestor pre kočík, invalidný vozík a bicykel. ... Priestor pre jeden detský
       kočík vyčlenili aj oproti tretím dverám.'''
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2.70 m, wheelbases 5.90 m and 6.00 m, rear overhang 3.40 m. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.65, wheels: [2.7, 8.6], joint: articulation}
+  - {length: 6.85, wheels: [3.45]}
+  source:
+    url: "https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_10_06_BUSWORLD/Technical_details_Solaris_Urbino_18_electric.pdf"
+    title: "Technical details: Solaris Urbino 18 electric (Busworld 2023)"
+    publisher: "Solaris Bus & Coach"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 sor-ns-12-electric:
 - field: floorHeight
   value: 340
@@ -4393,6 +5033,19 @@ sor-ns-12-electric:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Axle base 5 900 mm on a 12 000 mm body from the brochure; the split of the 6 100 mm of overhangs is not given, and the 2.7 m front overhang is read off the reviewed side view."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://www.sor.cz/wp-content/uploads/2019/11/NS_12_electric_ANG_NEW_LoRes_23.10.2019.pdf"
+    title: "NS 12 electric (brochure, 2019)"
+    publisher: "SOR Libchavy"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 alexander-dennis-enviro500ev-hong-kong:
 - field: wheelchairSpaces
   value: 2
@@ -4482,6 +5135,20 @@ alexander-dennis-enviro500ev-hong-kong:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Wheelbases 5.6 m + 1.5 m, overhangs 2.5 m front / 2.4 m rear on the product page; an older Alexander Dennis Hong Kong sheet swaps the two overhangs, and the 2.5 m front overhang matches the side view."
+  value:
+  - {length: 12.0, wheels: [2.5, 8.1, 9.6]}
+  source:
+    url: "https://www.alexander-dennis.com/buses-coaches/enviro500ev/"
+    title: "Enviro500EV"
+    publisher: "Alexander Dennis"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Product page read through a search-result extract, 2026-12-22."
 byd-k8-japan:
 - field: turningCircle
   value: 20.0
@@ -4573,6 +5240,19 @@ byd-k8-japan:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "10.5 m Japanese K8. No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 10.5, wheels: [2.3, 7.6]}
+  source:
+    url: "https://en.wikipedia.org/wiki/BYD_K_series"
+    title: "BYD K series"
+    publisher: "Wikipedia"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 byd-k9-gemilang-singapore:
 - field: costRecords
   value:
@@ -4652,6 +5332,19 @@ byd-k9-gemilang-singapore:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.8]}
+  source:
+    url: "https://landtransportguru.net/byd-k9-gemilang/"
+    title: "BYD K9 (Gemilang)"
+    publisher: "Land Transport Guru"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 iveco-crossway-le-line-12m-arriva-bratislava:
 - field: consist.sections
   unit: m
@@ -4760,6 +5453,20 @@ iveco-evadys-12m:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 605 mm, wheelbase 6 200 mm, rear overhang 3 292 mm (12 097 mm)."
+  value:
+  - {length: 12.097, wheels: [2.605, 8.805]}
+  source:
+    url: "https://www.ivecocr.cz/data/files/filemanager/275/ts-iveco-bus-evadys-rear-door-e2re-c9-euro-vi-step-e-2021-v2021-02-2275.pdf"
+    title: "Evadys Euro VI step E (technical sheet, February 2021)"
+    publisher: "Iveco Bus"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Figures read from a search-result extract of the sheet, 2026-12-22; the host is not reachable from this environment."
 setra-s-531-dt:
 - field: floorHeight
   value: 370
@@ -4823,6 +5530,19 @@ setra-s-531-dt:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 705 mm, front to drive axle 6 700 mm, drive to trailing axle 1 350 mm, rear overhang 3 245 mm."
+  value:
+  - {length: 14.0, wheels: [2.705, 9.405, 10.755]}
+  source:
+    url: "https://www.setra-bus.com/int/en/models/tc-dt-models/facts-tc-dt-models.pdf"
+    title: "TopClass S 531 DT: facts and figures (data sheet)"
+    publisher: "Daimler Buses (Setra)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 yutong-t15e:
 - field: power
   value: 250
@@ -4919,6 +5639,20 @@ yutong-t15e:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbase 7 100 + 1 515 mm on a 14 950 mm body; the 2.75 m front overhang is read off the reviewed side view."
+  value:
+  - {length: 14.95, wheels: [2.75, 9.85, 11.365]}
+  source:
+    url: "https://www.yutong.co.nl/products/T15E-param.shtml"
+    title: "T15E parameters"
+    publisher: "Yutong (Netherlands)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Read through a search-result extract, 2026-12-22."
 irizar-ie-tram-12-aixpress:
 - field: wheelchairSpaces
   value: 1
@@ -4955,6 +5689,19 @@ irizar-ie-tram-12-aixpress:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Wheelbase 5 955 mm, overhangs 2 805 / 3 400 mm."
+  value:
+  - {length: 12.16, wheels: [2.805, 8.76]}
+  source:
+    url: "https://irizar-emobility.com/images/01-vehiculos/fichas-tecnicas/Ie%20tram12%20m_EN.pdf"
+    title: "ie tram 12 m (technical data sheet)"
+    publisher: "Irizar e-mobility"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 mercedes-benz-capacity:
 - field: turningCircle
   value: 22.926
@@ -4991,6 +5738,20 @@ mercedes-benz-capacity:
     checked_via: direct
     note: page says the space for a stroller and wheelchair is opposite the second doors, with a manual fold-out platform;
       no explicit count
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "This is the first CapaCity (O 530 GL, 19 540 mm). The current CapaCity data sheet (19 725 mm: 2 805 mm front overhang, 5 900 / 5 990 / 1 600 mm wheelbases) is a longer later model and was not used. No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 9.5, wheels: [2.7, 8.545], joint: articulation}
+  - {length: 8.94, wheels: [3.935, 5.535]}
+  source:
+    url: "https://imhd.sk/ba/popis-typu-vozidla/428/Mercedes-Benz-CapaCity"
+    title: "Mercedes-Benz CapaCity (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 skoda-26-tr-solaris-zilina:
 - field: turningCircle
   value: 21.4
@@ -5025,6 +5786,19 @@ skoda-26-tr-solaris-zilina:
     kind: secondary
     checked_via: direct
     note: 'quote: ''Priestor pre detský kočík a invalidný vozík situovali oproti druhým dverám.'''
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "The 26 Tr is built on the Solaris Urbino 12 body; front overhang 2 700 mm and wheelbase 5 900 mm as on the Urbino 12 data sheet."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_05_11_UITP_zapro/Technical_details_Solaris_Urbino_12_electric.pdf"
+    title: "Technical details: Solaris Urbino 12 electric (UITP 2023)"
+    publisher: "Solaris Bus & Coach"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 skoda-27-tra-solaris:
 - field: weightEmpty
   value: 18.31
@@ -5075,6 +5849,20 @@ skoda-27-tra-solaris:
     kind: secondary
     checked_via: direct
     note: 'quote: ''Oproti druhým dverám a aj vedľa nich je vyčlenený priestor pre kočík, invalidný vozík a bicykel.'''
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbases 5 900 / 6 000 mm on an 18 250 mm body, the Solaris Urbino 18 body whose data sheet gives a 2.70 m front overhang. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.7, wheels: [2.7, 8.6], joint: articulation}
+  - {length: 7.05, wheels: [3.4]}
+  source:
+    url: "https://imhd.sk/ba/vehicle-type-description/1032/Skoda-27-Tr-Solaris"
+    title: "Škoda 27 Tr Solaris (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 skoda-30-tr-sor:
 - field: turningCircle
   value: 24.0
@@ -5107,6 +5895,19 @@ skoda-30-tr-sor:
     kind: secondary
     checked_via: direct
     note: 'page: space for a child pram and wheelchair (''invalidný vozík'', singular) opposite the third doors; no count'
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbase 6 180 mm on a 12 180 mm body; the front overhang (2.45 m) is read off the side view redrawn by the bus drawing work."
+  value:
+  - {length: 12.18, wheels: [2.45, 8.63]}
+  source:
+    url: "https://imhd.sk/po/vehicle-type-description/842/Skoda-30-Tr-SOR"
+    title: "Škoda 30 Tr SOR (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 skoda-solaris-trollino-24:
 - field: turningCircle
   value: 22.796
@@ -5140,6 +5941,21 @@ skoda-solaris-trollino-24:
     kind: secondary
     checked_via: direct
     note: 'quote: ''Oproti druhým dverám a aj vedľa nich je vyčlenený priestor pre kočík, invalidný vozík a bicykel.'''
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbases 5 900 / 6 000 / 7 350 mm on a 24 700 mm body; 2.70 m front overhang as on the Urbino 18 body it shares. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.52, wheels: [2.7, 8.6], joint: articulation}
+  - {length: 5.35, wheels: [3.58], joint: articulation}
+  - {length: 6.83, wheels: [4.08]}
+  source:
+    url: "https://imhd.sk/za/vehicle-type-description/1107/Skoda-Solaris-Trollino-24"
+    title: "Škoda-Solaris Trollino 24 (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 sor-tns-12:
 - field: turningCircle
   value: 21.8
@@ -5172,6 +5988,19 @@ sor-tns-12:
     kind: secondary
     checked_via: direct
     note: 'page: space for ''invalidný vozík'' opposite the second doors; ''manuálna výklopná plošina pre cestujúcich na vozíku'''
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "The TNS 12 trolleybus uses the SOR NS 12 body, axle base 5 900 mm; the 2.7 m front overhang is read off the reviewed side view."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://www.sor.cz/wp-content/uploads/2019/11/NS_12_electric_ANG_NEW_LoRes_23.10.2019.pdf"
+    title: "NS 12 electric (brochure, 2019)"
+    publisher: "SOR Libchavy"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 yutong-zk6186hg:
 - field: power
   value: 294
@@ -5276,6 +6105,21 @@ yutong-zk6186hg:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.yutong.com/af/products/ZK6186HG.shtml, https://en.yutong.com/products/ZK6186HG.shtml."
+  value:
+  - {length: 10.6, wheels: [2.9, 9.3], joint: articulation}
+  - {length: 6.57, wheels: [3.6]}
+  source:
+    url: "https://en.yutong.com/af-res/res/2025/5/9/product/cpzl/1920795049642299392.pdf"
+    title: "Reference for the Yutong ZK6186HG (18 m low-entry diesel articulated city bus (export)) side view"
+    publisher: "en.yutong.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 yutong-zk6122h9:
 - field: power
   value: 243
@@ -5357,6 +6201,20 @@ yutong-zk6122h9:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 12.0, wheels: [2.62, 8.67]}
+  source:
+    url: "https://auto-che.com/v/zk/zk6122h9-240-yutong.html"
+    title: "Reference for the Yutong ZK6122H9 (12 m diesel coach (Chinese type approval, batch 240)) side view"
+    publisher: "auto-che.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 solaris-urbino-12-electric-stoag:
 - field: weightEmpty
   value: 13.39
@@ -5456,6 +6314,19 @@ solaris-urbino-12-electric-stoag:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 700 mm and wheelbase 5 900 mm from the data sheet."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_05_11_UITP_zapro/Technical_details_Solaris_Urbino_12_electric.pdf"
+    title: "Technical details: Solaris Urbino 12 electric (UITP 2023)"
+    publisher: "Solaris Bus & Coach"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 man-lions-city-18-magdeburg:
 - field: weightEmpty
   value: 17.2
@@ -5531,6 +6402,21 @@ man-lions-city-18-magdeburg:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Axle and joint positions read off the reviewed side view, which was redrawn to the side view of the Lion's City 18 E, which has the same body, scaled to 18.04 m."
+  value:
+  - {length: 9.0, wheels: [2.72, 7.92], joint: articulation}
+  - {length: 7.54, wheels: [4.16]}
+  source:
+    url: "https://media.man.eu/is/content/MAN/Brochure-MAN-Lions-City-E-DEpdf"
+    title: "MAN Lion's City E brochure"
+    publisher: "MAN Truck & Bus"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Reference of the redrawn side view; positions read off that view, 2026-12-22."
 yutong-u12dd:
 - field: weightEmpty
   value: 15.37
@@ -5624,6 +6510,19 @@ yutong-u12dd:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 11.98, wheels: [2.5, 8.0, 9.4]}
+  source:
+    url: "https://en.yutong.com/products/U12DD.shtml"
+    title: "U12DD"
+    publisher: "Yutong"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 king-long-xmq6127:
 - field: weightEmpty
   value: 12.58
@@ -5729,6 +6628,19 @@ king-long-xmq6127:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 12.0, wheels: [2.6, 8.6]}
+  source:
+    url: "https://www.chinabuses.com/english/spotlight/kinglong005.htm"
+    title: "XMQ6127 to be launched in the UK"
+    publisher: "ChinaBuses.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 mercedes-benz-sprinter-416-cdi-minibus:
 - field: floorHeight
   value: 298
@@ -5788,6 +6700,19 @@ mercedes-benz-sprinter-416-cdi-minibus:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 6.59, wheels: [1.0, 5.025]}
+  source:
+    url: "https://imhd.sk/ba/popis-typu-vozidla/219/Mercedes-Benz-Sprinter"
+    title: "Mercedes-Benz Sprinter (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 mercedes-benz-ecitaro-zvb:
 - field: doorsPerSide
   value: 3
@@ -5827,6 +6752,19 @@ mercedes-benz-ecitaro-zvb:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 805 mm, wheelbase 5 900 mm, rear overhang 3 430 mm."
+  value:
+  - {length: 12.135, wheels: [2.805, 8.705]}
+  source:
+    url: "https://www.mercedes-benz-bus.com/int/en/models/ecitaro/facts-ecitaro.pdf"
+    title: "eCitaro: facts and figures (data sheet)"
+    publisher: "Daimler Buses (Mercedes-Benz)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 scania-citywide-lf-12-cng-zvolen:
 - field: wheelchairSpaces
   value: 1
@@ -5870,6 +6808,20 @@ scania-citywide-lf-12-cng-zvolen:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
       type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Axle and joint positions read off the reviewed side view, which was redrawn to the 2-2-2 side view in the Citywide LF brochure, scaled to 12.0 m."
+  value:
+  - {length: 11.995, wheels: [2.64, 8.6]}
+  source:
+    url: "https://www.scania.com/content/dam/www/market/master/products/buses-and-coaches/pdfs/product-brochure-scania-citywide-lf.pdf"
+    title: "Scania Citywide LF product brochure"
+    publisher: "Scania"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Reference of the redrawn side view; positions read off that view, 2026-12-22."
 
 siemens-s70-twin-cities:
 - field: floorHeight
@@ -5912,6 +6864,22 @@ siemens-s70-twin-cities:
     kind: primary
     checked_via: direct
     note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Scaled from the side elevation to the 28 742 mm length over couplers: two end sections, each on a motor bogie, and a short centre section on a trailer bogie; the end sections include the coupler overhang."
+  value:
+  - {length: 11.984, wheels: [4.262], joint: articulation}
+  - {length: 3.396, wheels: [1.698], joint: articulation}
+  - {length: 11.984, wheels: [7.722]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:8bdeb615058534866abb0890338b4cfcc1110406/twin-cities-s70-data-sheet.pdf"
+    title: "S70 Light Rail Vehicle, Minneapolis/St. Paul (data sheet)"
+    publisher: "Siemens Mobility"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Side elevation scaled to the length over couplers; read by the trams and light rail drawing work, 2026-12-22."
 siemens-s700-minneapolis:
 - field: floorHeight
   value: 356
@@ -5953,6 +6921,22 @@ siemens-s700-minneapolis:
     kind: primary
     checked_via: direct
     note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Scaled from the side elevation to the 28 742 mm length over couplers; the end sections include the coupler overhang."
+  value:
+  - {length: 11.996, wheels: [4.3], joint: articulation}
+  - {length: 3.564, wheels: [1.782], joint: articulation}
+  - {length: 11.996, wheels: [7.696]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf"
+    title: "S700 Light Rail Vehicle, Minneapolis/St. Paul (data sheet)"
+    publisher: "Siemens Mobility"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Side elevation scaled to the length over couplers; read by the trams and light rail drawing work, 2026-12-22."
 siemens-s700-san-diego:
 - field: floorHeight
   value: 356
@@ -5994,6 +6978,22 @@ siemens-s700-san-diego:
     kind: primary
     checked_via: direct
     note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Scaled from the side elevation to the 24 800 mm length over couplers; the end sections include the coupler overhang."
+  value:
+  - {length: 10.02, wheels: [3.407], joint: articulation}
+  - {length: 3.478, wheels: [1.739], joint: articulation}
+  - {length: 10.02, wheels: [6.613]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf"
+    title: "S700 Light Rail Vehicle, San Diego (data sheet)"
+    publisher: "Siemens Mobility"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Side elevation scaled to the length over couplers; read by the trams and light rail drawing work, 2026-12-22."
 # Rail vehicle values looked up 2026-12-23 from maker and operator data sheets first, then trade press
 # and Wikipedia; each entry names its source. costRecords entries add published order values.
 siemens-avenio-munich-4-car:
@@ -6080,6 +7080,23 @@ siemens-avenio-munich-4-car:
     accessed: '2026-12-22'
     kind: primary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:fe5785e6-6b17-4498-8eb5-d1c688870536/avenio-munich-uk.pdf."
+  value:
+  - {length: 9.078, wheels: [5.273], joint: articulation}
+  - {length: 7.67, wheels: [3.835], joint: articulation}
+  - {length: 7.67, wheels: [3.835], joint: articulation}
+  - {length: 9.078, wheels: [3.835]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:cc8e5045-622e-415a-b009-9c2ddc927c4a/siemens-mobility-avenio-munichtz-datasheet-en.pdf"
+    title: "Reference for the Siemens Avenio (Munich TZ 4-car) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-citylink-rsb-neckar-alb:
 - field: costRecords
   value:
@@ -6178,6 +7195,22 @@ stadler-citylink-rsb-neckar-alb:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf."
+  value:
+  - {length: 12.228, wheels: [4.162], joint: articulation}
+  - {length: 10.972, wheels: [2.021, 8.951], joint: articulation}
+  - {length: 12.248, wheels: [8.085]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf"
+    title: "Reference for the Stadler Citylink (Regional-Stadtbahn Neckar-Alb (VDV TramTrain, 3-car)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-citylink-salzburg:
 - field: costRecords
   value:
@@ -6275,6 +7308,22 @@ stadler-citylink-salzburg:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf."
+  value:
+  - {length: 12.228, wheels: [4.162], joint: articulation}
+  - {length: 10.972, wheels: [2.021, 8.951], joint: articulation}
+  - {length: 12.248, wheels: [8.085]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf"
+    title: "Reference for the Stadler Citylink (Schiene Salzburg (VDV TramTrain, 3-car)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-citylink-schiene-ooe:
 - field: costRecords
   value:
@@ -6373,6 +7422,22 @@ stadler-citylink-schiene-ooe:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf."
+  value:
+  - {length: 12.228, wheels: [4.162], joint: articulation}
+  - {length: 10.972, wheels: [2.021, 8.951], joint: articulation}
+  - {length: 12.248, wheels: [8.085]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf"
+    title: "Reference for the Stadler Citylink (Schiene OÖ (VDV TramTrain, 3-car)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-citylink-vbk:
 - field: costRecords
   value:
@@ -6470,6 +7535,22 @@ stadler-citylink-vbk:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf."
+  value:
+  - {length: 12.225, wheels: [4.172], joint: articulation}
+  - {length: 10.938, wheels: [2.018, 8.92], joint: articulation}
+  - {length: 12.206, wheels: [8.034]}
+  source:
+    url: "https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf"
+    title: "Reference for the Stadler Citylink (VBK (VDV TramTrain, 3-car)) side view"
+    publisher: "avg.info"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 vossloh-citylink-net-2012:
 - field: costRecords
   value:
@@ -6507,6 +7588,22 @@ vossloh-citylink-net-2012:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 12.578, wheels: [4.064], joint: articulation}
+  - {length: 10.392, wheels: [2.238, 8.167], joint: articulation}
+  - {length: 12.631, wheels: [8.567]}
+  source:
+    url: "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf"
+    title: "Reference for the Vossloh Citylink (VBK NET 2012) side view"
+    publisher: "applrguk.co.uk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 vossloh-citylink-chemnitz:
 - field: wheelchairSpaces
   value: 2
@@ -6570,6 +7667,22 @@ vossloh-citylink-chemnitz:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.city-bahn.de/en/ueber-uns/fahrzeuge/citylink-zweisystemfahrzeug/."
+  value:
+  - {length: 13.106, wheels: [4.556], joint: articulation}
+  - {length: 10.255, wheels: [2.144, 8.107], joint: articulation}
+  - {length: 12.955, wheels: [8.555]}
+  source:
+    url: "https://applrguk.co.uk/media/files/lr%20vossloh%20chemnitz_tram_train_chemnitz_757_e.pdf"
+    title: "Reference for the Vossloh Citylink (Chemnitz (electric/diesel)) side view"
+    publisher: "applrguk.co.uk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-tramlink-blt-basel:
 - field: supplySystems
   value:
@@ -6645,6 +7758,26 @@ stadler-tramlink-blt-basel:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 7.172, wheels: [5.237], joint: articulation}
+  - {length: 6.022, wheels: [], joint: articulation}
+  - {length: 3.886, wheels: [1.951], joint: articulation}
+  - {length: 6.03, wheels: [], joint: articulation}
+  - {length: 3.886, wheels: [1.935], joint: articulation}
+  - {length: 6.022, wheels: [], joint: articulation}
+  - {length: 7.172, wheels: [1.935]}
+  source:
+    url: "https://www.stadlerrail.com/api/docs/x/f6df7f1948/tramlink_blt_en.pdf"
+    title: "Reference for the Stadler Tramlink (BLT Basel 7-section) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-s70-twin-cities-3car:
 - field: costRecords
   value:
@@ -6787,6 +7920,22 @@ stadler-citylink-mav-szeged:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 12.634, wheels: [4.044], joint: articulation}
+  - {length: 10.231, wheels: [2.097, 8.134], joint: articulation}
+  - {length: 12.634, wheels: [8.559]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/126fd016ff/citylink_mav_en.pdf"
+    title: "Reference for the Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 bombardier-flexity-outlook-toronto:
 - field: costRecords
   value:
@@ -6895,6 +8044,24 @@ bombardier-flexity-outlook-toronto:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://transphoto.org/photo/830860/, https://transphoto.org/photo/1158639/, https://transphoto.org/model/4360/."
+  value:
+  - {length: 7.31, wheels: [4.55], joint: articulation}
+  - {length: 4.49, wheels: [], joint: articulation}
+  - {length: 4.72, wheels: [2.3], joint: articulation}
+  - {length: 4.79, wheels: [], joint: articulation}
+  - {length: 6.89, wheels: [2.49]}
+  source:
+    url: "https://transphoto.org/photo/830861/"
+    title: "Reference for the Bombardier Flexity Outlook (Toronto (TTC LFLRV)) side view"
+    publisher: "transphoto.org"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-combino-d1-melbourne:
 - field: doorsPerSide
   value: 3
@@ -6930,6 +8097,22 @@ siemens-combino-d1-melbourne:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://transphoto.org/photo/368608/, https://transphoto.org/photo/368663/, https://victoriancollections.net.au/media/collectors/61c11435820f25839e392b96/items/6611e2aa08632213361fed5f/item-media/6611e31408632213361fefe7/original.pdf."
+  value:
+  - {length: 5.92, wheels: [3.95], joint: articulation}
+  - {length: 7.3, wheels: [], joint: articulation}
+  - {length: 5.92, wheels: [1.97]}
+  source:
+    url: "https://transphoto.org/photo/974095/"
+    title: "Reference for the Siemens Combino (D1 class) side view"
+    publisher: "transphoto.org"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-combino-d2-melbourne:
 - field: doorsPerSide
   value: 4
@@ -6965,6 +8148,24 @@ siemens-combino-d2-melbourne:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://transphoto.org/photo/2250246/, https://transphoto.org/photo/361393/, https://victoriancollections.net.au/media/collectors/61c11435820f25839e392b96/items/6611e2aa08632213361fed5f/item-media/6611e31408632213361fefe7/original.pdf."
+  value:
+  - {length: 5.9, wheels: [3.95], joint: articulation}
+  - {length: 6.12, wheels: [], joint: articulation}
+  - {length: 4.01, wheels: [2.005], joint: articulation}
+  - {length: 6.12, wheels: [], joint: articulation}
+  - {length: 5.9, wheels: [1.95]}
+  source:
+    url: "https://transphoto.org/photo/448917/"
+    title: "Reference for the Siemens Combino (D2 class) side view"
+    publisher: "transphoto.org"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-combino-supra-budapest:
 - field: doorsPerSide
   value: 8
@@ -7038,6 +8239,25 @@ siemens-combino-supra-budapest:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://transphoto.org/photo/846371/, https://transphoto.org/photo/984785/, https://transphoto.org/model/460/."
+  value:
+  - {length: 9.03, wheels: [5.1], joint: articulation}
+  - {length: 8.26, wheels: [4.13], joint: articulation}
+  - {length: 8.205, wheels: [4.11], joint: articulation}
+  - {length: 8.205, wheels: [4.095], joint: articulation}
+  - {length: 8.26, wheels: [4.13], joint: articulation}
+  - {length: 9.03, wheels: [3.93]}
+  source:
+    url: "https://transphoto.org/photo/668463/"
+    title: "Reference for the Siemens Combino Supra (NF12B Budapest) side view"
+    publisher: "transphoto.org"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 skoda-15t-forcity-prague:
 - field: costRecords
   value:
@@ -7098,6 +8318,22 @@ skoda-15t-forcity-prague:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 10.7, wheels: [4.5], joint: jacobs}
+  - {length: 9.2, wheels: [], joint: jacobs}
+  - {length: 10.7, wheels: [5.8]}
+  source:
+    url: "https://fdrive.cz/clanky/praha-se-po-16-letech-docka-novych-tramvaji-umeji-samy-brzdit-pred-prekazkou-11795"
+    title: "Reference for the Škoda 15T ForCity Alfa (Prague) side view"
+    publisher: "fdrive.cz"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 pesa-swing-120na-warsaw:
 - field: consist.sections
   unit: m
@@ -7283,6 +8519,22 @@ skoda-10t-portland:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 5.907, wheels: [4.15], joint: articulation}
+  - {length: 6.914, wheels: [], joint: articulation}
+  - {length: 5.907, wheels: [1.757]}
+  source:
+    url: "https://www.skodagroup.com/reference/tramcar-elektra-portland"
+    title: "Reference for the Škoda 10 T (Portland Streetcar / Tacoma Link) side view"
+    publisher: "skodagroup.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 vossloh-citylink-sfm-mallorca:
 - field: costRecords
   value:
@@ -7323,6 +8575,22 @@ vossloh-citylink-sfm-mallorca:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 13.2, wheels: [3.938], joint: articulation}
+  - {length: 9.214, wheels: [2.28, 6.953], joint: articulation}
+  - {length: 13.2, wheels: [9.262]}
+  source:
+    url: "https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF"
+    title: "Reference for the Vossloh Citylink (SFM Mallorca) side view"
+    publisher: "letbaner.dk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 alstom-metropolis-amsterdam-m5-6-car:
 - field: costRecords
   value:
@@ -7354,6 +8622,25 @@ alstom-metropolis-amsterdam-m5-6-car:
     accessed: '2026-12-23'
     kind: primary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 20.096, wheels: [2.9, 17.746], joint: coupler}
+  - {length: 18.49, wheels: [2.35, 16.14], joint: coupler}
+  - {length: 18.49, wheels: [2.35, 16.14], joint: coupler}
+  - {length: 18.49, wheels: [2.35, 16.14], joint: coupler}
+  - {length: 18.49, wheels: [2.35, 16.14], joint: coupler}
+  - {length: 20.144, wheels: [2.35, 17.244]}
+  source:
+    url: "https://www.alstom.com/press-releases-news/2013/7/metropolis-is-up-and-running-in-amsterdam"
+    title: "Reference for the Alstom Metropolis (Amsterdam M5 6-car) side view"
+    publisher: "alstom.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 bombardier-london-2009-stock-8-car:
 - field: floorHeight
   value: 735
@@ -7460,6 +8747,26 @@ bombardier-london-2009-stock-8-car:
     accessed: '2026-12-23'
     kind: primary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "A cars 16 595 mm over body ends with a 167.5 mm front coupler (counted in the end cars), inner cars 16 345 mm with 120 mm at each end; bogie centres 3 375 mm from the A-car front body end and 3 125 mm from every other body end. A-B-C-D+D-C-B-A, each car on two bogies."
+  value:
+  - {length: 16.763, wheels: [3.543, 13.638], joint: coupler}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: coupler}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: coupler}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: coupler}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: coupler}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: coupler}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: coupler}
+  - {length: 16.763, wheels: [3.125, 13.22]}
+  source:
+    url: "https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf"
+    title: "Rolling Stock Data Sheet, 2009 Tube Stock, Victoria line (January 2011)"
+    publisher: "Transport for London"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 bombardier-london-s8-stock-8-car:
 - field: weightEmpty
   value: 241.2
@@ -7521,6 +8828,26 @@ bombardier-london-s8-stock-8-car:
     accessed: '2026-12-23'
     kind: primary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Body lengths and bogie centres from the DM, M1/M2 and MS side elevations (DM 17 439 mm, others 15 434 mm over body ends); DM-M1-M2-MS-MS-M2-M1-DM, each car on two bogies, joined by semi-permanent couplers with a gangway. The 0.3 m coupler at each end of the train is counted in the end cars."
+  value:
+  - {length: 17.739, wheels: [3.862, 14.682], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 17.739, wheels: [3.057, 13.877]}
+  source:
+    url: "https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf"
+    title: "S Stock information sheet (July 2010)"
+    publisher: "Transport for London"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 bombardier-toronto-rocket-6-car:
 - field: costRecords
   value:
@@ -7575,6 +8902,25 @@ bombardier-toronto-rocket-6-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 23.04, wheels: [3.618, 19.712], joint: coupler}
+  - {length: 22.56, wheels: [3.279, 19.281], joint: coupler}
+  - {length: 22.56, wheels: [3.279, 19.281], joint: coupler}
+  - {length: 22.56, wheels: [3.279, 19.281], joint: coupler}
+  - {length: 22.56, wheels: [3.279, 19.281], joint: coupler}
+  - {length: 23.04, wheels: [3.328, 19.422]}
+  source:
+    url: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/operating-statistics-2016/toronto-rocket-subway-trains"
+    title: "Reference for the Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) side view"
+    publisher: "ttc.ca"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 bombardier-toronto-rocket-4-car:
 - field: costRecords
   value:
@@ -7642,6 +8988,23 @@ bombardier-toronto-rocket-4-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 23.04, wheels: [3.618, 19.712], joint: coupler}
+  - {length: 22.56, wheels: [3.279, 19.281], joint: coupler}
+  - {length: 22.56, wheels: [3.279, 19.281], joint: coupler}
+  - {length: 23.04, wheels: [3.328, 19.422]}
+  source:
+    url: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/operating-statistics-2016/toronto-rocket-subway-trains"
+    title: "Reference for the Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) side view"
+    publisher: "ttc.ca"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-inspiro-warsaw-6-car:
 - field: costRecords
   value:
@@ -7726,6 +9089,25 @@ siemens-inspiro-warsaw-6-car:
     accessed: '2026-12-23'
     kind: secondary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:57a4da3e-f078-4ed4-a96d-3fd0d5f27583/metro-inspiro-en.pdf."
+  value:
+  - {length: 19.95, wheels: [3.384, 17.085], joint: coupler}
+  - {length: 19.1, wheels: [2.76, 16.34], joint: coupler}
+  - {length: 19.1, wheels: [2.76, 16.34], joint: coupler}
+  - {length: 19.1, wheels: [2.76, 16.34], joint: coupler}
+  - {length: 19.1, wheels: [2.76, 16.34], joint: coupler}
+  - {length: 19.95, wheels: [2.865, 16.566]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:68efc7133287d03bf86a2acc6a3637d9b540ffad/metro-warsaw-en.pdf"
+    title: "Reference for the Siemens Inspiro (Metro Warszawskie 6-car) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 hyundai-rotem-canada-line-2-car:
 - field: weightEmpty
   value: 76
@@ -7864,6 +9246,21 @@ hyundai-rotem-canada-line-2-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.progressiverailroading.com/mechanical/news/British-Columbias-Canada-Line-receives-first-trainsets--9752."
+  value:
+  - {length: 19.8, wheels: [3.0, 16.7], joint: coupler}
+  - {length: 19.8, wheels: [3.1, 16.8]}
+  source:
+    url: "https://www.railwaygazette.com/canada-line-cars-ordered/25489.article"
+    title: "Reference for the Hyundai Rotem Canada Line EMU (2-car articulated unit) side view"
+    publisher: "railwaygazette.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 hitachi-honolulu-skyline-4-car:
 - field: doorsPerSide
   value: 12
@@ -8023,6 +9420,23 @@ hitachi-honolulu-skyline-4-car:
     accessed: '2026-12-23'
     kind: secondary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://railway-news.com/hitachi-unveil-honolulu-metro-cars/, https://planning.hawaii.gov/wp-content/uploads/HART-presentation.pdf."
+  value:
+  - {length: 19.6, wheels: [3.7, 16.4], joint: coupler}
+  - {length: 18.9, wheels: [2.6, 16.3], joint: coupler}
+  - {length: 18.9, wheels: [2.6, 16.3], joint: coupler}
+  - {length: 19.6, wheels: [3.2, 15.9]}
+  source:
+    url: "https://www.hitachirail.com/products-and-solutions/rolling-stock/driverless-trains/honolulu/"
+    title: "Reference for the Hitachi Skyline train (4-car set (Honolulu)) side view"
+    publisher: "hitachirail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-bvg-j-4-car:
 - field: costRecords
   value:
@@ -8116,6 +9530,23 @@ stadler-bvg-j-4-car:
     accessed: '2026-12-23'
     kind: primary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 15.9, wheels: [3.275, 12.775], joint: coupler}
+  - {length: 15.75, wheels: [3.125, 12.625], joint: coupler}
+  - {length: 15.75, wheels: [3.125, 12.625], joint: coupler}
+  - {length: 15.9, wheels: [3.125, 12.625]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/3ba2a9bbf5/metro_j_bvg_en.pdf"
+    title: "Reference for the Stadler Class J (Berlin U-Bahn large profile, 4-car) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-glasgow-subway-4-car:
 - field: costRecords
   value:
@@ -8175,6 +9606,23 @@ stadler-glasgow-subway-4-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.railwaygazette.com/innotrans/driverless-small-profile-metro-train-for-glasgow-presented/47234.article."
+  value:
+  - {length: 11.7, wheels: [2.916, 9.926], joint: coupler}
+  - {length: 7.375, wheels: [5.069], joint: coupler}
+  - {length: 7.375, wheels: [2.306], joint: coupler}
+  - {length: 11.7, wheels: [1.774, 8.784]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/3c2214052a/metro-glasgow-spt-en.pdf"
+    title: "Reference for the Stadler Metro Glasgow EMU (SPT Glasgow Subway) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-kiss-mav-6-car:
 - field: consist.sections
   unit: m
@@ -8374,6 +9822,25 @@ stadler-kiss-sbb-rabe-512:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/solutions/references/kiss-sbb-ir."
+  value:
+  - {length: 26.275, wheels: [5.1, 23.53], joint: coupler}
+  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
+  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
+  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
+  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
+  - {length: 26.275, wheels: [2.745, 21.175]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/1e89320dda/kiss_sbb-ir-2021_en.pdf"
+    title: "Reference for the Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-flirt-h2-sbcta:
 - field: consist.cars
   value: 2
@@ -8471,6 +9938,22 @@ stadler-flirt-h2-sbcta:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/en/solutions/references/flirt-h2-sbcta, https://www.flickr.com/search/?text=ZEMU%20Arrow%20Redlands%20hydrogen%20train."
+  value:
+  - {length: 21.02, wheels: [5.65, 19.94], joint: coupler}
+  - {length: 8.38, wheels: [1.08, 7.3], joint: coupler}
+  - {length: 21.02, wheels: [1.08, 15.37]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/cede610cde/flirt-h2_sbcta_en.pdf"
+    title: "Reference for the Stadler FLIRT H2 (SBCTA (California)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-flirt-class-756-1-4-car:
 - field: wheelchairSpaces
   value: 2
@@ -8504,6 +9987,24 @@ stadler-flirt-class-756-1-4-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.flickr.com/search/?text=class%20756%20transport%20for%20wales."
+  value:
+  - {length: 20.98, wheels: [5.48, 19.86], joint: coupler}
+  - {length: 15.06, wheels: [1.09, 13.96], joint: coupler}
+  - {length: 6.75, wheels: [1.12, 5.6], joint: coupler}
+  - {length: 15.05, wheels: [1.1, 13.95], joint: coupler}
+  - {length: 20.98, wheels: [1.14, 15.5]}
+  source:
+    url: "https://cdn.prgloo.com/media/download/38508e444de84940ae913eb1d60dd3dc"
+    title: "Reference for the Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) side view"
+    publisher: "cdn.prgloo.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 alstom-coradia-lint-41-erixx:
 - field: doorsPerSide
   value: 2
@@ -8577,6 +10078,21 @@ alstom-coradia-lint-41-erixx:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.alstom.com/de/press-releases-news/2007/11/2007-11-10_CL_SH_de, https://loco-info.com/view.aspx?id=9982&t=."
+  value:
+  - {length: 20.625, wheels: [4.64, 19.48], joint: coupler}
+  - {length: 20.625, wheels: [1.145, 15.985]}
+  source:
+    url: "https://www1.deutschebahn.com/resource/blob/12724014/51c6bac7044817e5b8da12a76af0f95a/HEB-2648_09-2022-data.pdf"
+    title: "Reference for the Alstom Coradia LINT 41 (erixx (2-car)) side view"
+    publisher: "www1.deutschebahn.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 crrc-crh6a-8-car:
 - field: doorsPerSide
   value: 16
@@ -8652,6 +10168,27 @@ crrc-crh6a-8-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/EN/Trains/Model/Detail-26003-201-S.html, https://china-emu.cn/Trains/Model/FN-26003-201-6.html."
+  value:
+  - {length: 24.989, wheels: [4.8, 22.3], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.989, wheels: [2.689, 20.189]}
+  source:
+    url: "https://china-emu.cn/Trains/Model/CRH6A-A-2.0/"
+    title: "Reference for the CRRC CRH6A (8-car (4M4T)) side view"
+    publisher: "china-emu.cn"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-flirt-akku-nah-sh:
 - field: costRecords
   value:
@@ -8730,6 +10267,21 @@ stadler-flirt-akku-nah-sh:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/solutions/references/flirt-akku-nah-sh."
+  value:
+  - {length: 22.65, wheels: [5.45, 21.5], joint: coupler}
+  - {length: 22.65, wheels: [1.15, 17.2]}
+  source:
+    url: "https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf"
+    title: "Reference for the Stadler FLIRT Akku (NAH.SH 2-car) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-ice-4-13-car:
 - field: doorsPerSide
   value: 24
@@ -8786,6 +10338,32 @@ siemens-ice-4-13-car:
     accessed: '2026-12-23'
     kind: primary
     checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:7fcccac1-32f9-4fb2-9763-a4584bed5cc8/data-sheet-ice4-e.pdf."
+  value:
+  - {length: 28.575, wheels: [5.2, 24.275], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.575, wheels: [4.3, 23.375]}
+  source:
+    url: "https://www1.deutschebahn.com/resource/blob/12769324/4f034b0a28a988f4fe314756ad734c7f/DB-412_12-13T_01-2024-data.pdf"
+    title: "Reference for the Siemens ICE 4 (13-car (class 412, XXL)) side view"
+    publisher: "www1.deutschebahn.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-velaro-d-db-class-407:
 - field: consist.sections
   unit: m
@@ -8987,6 +10565,33 @@ talgo-avril-renfe-106:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.railwaygazette.com/high-speed/avril-high-speed-trains-enter-service/66594.article."
+  value:
+  - {length: 22.675, wheels: [5.8, 18.375], joint: coupler}
+  - {length: 12.55, wheels: [0.275], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [12.275], joint: coupler}
+  - {length: 22.675, wheels: [4.3, 16.875]}
+  source:
+    url: "https://vialibre-ffe.com/pdf/Informe613_NuevoTrenAV.pdf"
+    title: "Reference for the Talgo AVRIL (Renfe class 106 (standard gauge)) side view"
+    publisher: "vialibre-ffe.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 hitachi-class-800-0:
 - field: costRecords
   value:
@@ -9070,6 +10675,24 @@ hitachi-class-800-0:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.hitachirail.com/products-and-solutions/rolling-stock/intercity-trains/class-800-series-800-810/, https://www.wikipedia.com/wiki/BR_Class_800, https://dawlishtrains.com/class-800.html."
+  value:
+  - {length: 25.35, wheels: [4.6, 22.2], joint: coupler}
+  - {length: 25.0, wheels: [3.75, 21.25], joint: coupler}
+  - {length: 25.0, wheels: [3.75, 21.25], joint: coupler}
+  - {length: 25.0, wheels: [3.75, 21.25], joint: coupler}
+  - {length: 25.35, wheels: [3.15, 20.75]}
+  source:
+    url: "https://www.hitachihyoron.com/jp/pdf/2014/09/2014_09_04.pdf"
+    title: "Reference for the Hitachi Class 800/0 (5-car bi-mode (GWR)) side view"
+    publisher: "hitachihyoron.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-smile-giruno-sbb:
 - field: doorsPerSide
   value: 12
@@ -9104,6 +10727,30 @@ stadler-smile-giruno-sbb:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 22.025, wheels: [5.5, 20.9], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 22.025, wheels: [1.125, 16.525]}
+  source:
+    url: "https://www.stadlerrail.com/api/docs/x/a56791c29b/smile_sbb_en.pdf"
+    title: "Reference for the Stadler SMILE (Giruno) (SBB RABe 501, 11-car) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-flirt-pkp-intercity-ed160:
 - field: costRecords
   value:
@@ -9166,6 +10813,27 @@ stadler-flirt-pkp-intercity-ed160:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://ftp.funet.fi/pub/pics/railways/Poland/intercity/index.html."
+  value:
+  - {length: 22.7, wheels: [5.4, 21.55], joint: coupler}
+  - {length: 16.7, wheels: [1.15, 15.55], joint: coupler}
+  - {length: 17.2, wheels: [1.15, 16.05], joint: coupler}
+  - {length: 18.45, wheels: [1.15, 15.0], joint: coupler}
+  - {length: 18.4, wheels: [3.2, 17.25], joint: coupler}
+  - {length: 17.0, wheels: [1.15, 15.85], joint: coupler}
+  - {length: 16.8, wheels: [1.15, 15.65], joint: coupler}
+  - {length: 22.85, wheels: [1.15, 17.45]}
+  source:
+    url: "https://www.stadlerrail.com/api/docs/x/c7781cb689/flirt_pkp-intercity_en.pdf"
+    title: "Reference for the Stadler FLIRT ED160 (PKP Intercity 8-car) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 crrc-cr400af-8-car:
 - field: weightEmpty
   value: 437.1
@@ -9253,6 +10921,27 @@ crrc-cr400af-8-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/Trains/Model/CR400AF-A/, https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html."
+  value:
+  - {length: 26.966, wheels: [6.9, 24.7], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 26.966, wheels: [2.266, 20.066]}
+  source:
+    url: "https://china-emu.cn/Trains/Model/CR400AF-0/"
+    title: "Reference for the CRRC CR400AF (8-car (4M4T)) side view"
+    publisher: "china-emu.cn"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 crrc-cr400af-a-16-car:
 - field: weightEmpty
   value: 865.8
@@ -9339,6 +11028,35 @@ crrc-cr400af-a-16-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/Trains/Model/CR400AF-A/, https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html."
+  value:
+  - {length: 26.908, wheels: [6.9, 24.7], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 26.908, wheels: [2.208, 20.008]}
+  source:
+    url: "https://china-emu.cn/Trains/Model/CR400AF-0/"
+    title: "Reference for the CRRC CR400AF-A (16-car (8M8T)) side view"
+    publisher: "china-emu.cn"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 crrc-cr400bf-8-car:
 - field: weightEmpty
   value: 445
@@ -9425,6 +11143,27 @@ crrc-cr400bf-8-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html."
+  value:
+  - {length: 27.007, wheels: [6.4, 24.2], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 27.007, wheels: [2.807, 20.607]}
+  source:
+    url: "https://china-emu.cn/Trains/Model/CR400BF-0/"
+    title: "Reference for the CRRC CR400BF (8-car (4M4T)) side view"
+    publisher: "china-emu.cn"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 crrc-crh380a-8-car:
 - field: weightEmpty
   value: 411.4
@@ -9511,6 +11250,27 @@ crrc-crh380a-8-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 26.065, wheels: [8.0, 24.25], joint: coupler}
+  - {length: 24.562, wheels: [1.233, 4.781, 21.031], joint: coupler}
+  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
+  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
+  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
+  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
+  - {length: 24.562, wheels: [3.531, 21.031, 24.377], joint: coupler}
+  - {length: 26.065, wheels: [1.815, 18.065]}
+  source:
+    url: "https://china-emu.cn/Trains/Model/CRH380A/"
+    title: "Reference for the CRRC CRH380A (8-car (6M2T)) side view"
+    publisher: "china-emu.cn"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-variobahn-london-tramlink:
 - field: maxAcceleration
   value: 1.16
@@ -9554,6 +11314,24 @@ stadler-variobahn-london-tramlink:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 6.26, wheels: [4.383], joint: articulation}
+  - {length: 6.887, wheels: [], joint: articulation}
+  - {length: 3.019, wheels: [1.509], joint: articulation}
+  - {length: 7.071, wheels: [], joint: articulation}
+  - {length: 6.15, wheels: [1.805]}
+  source:
+    url: "https://foi.tfl.gov.uk/FOI-4043-2324/Stadler%20Website%20Croydon%20Variobahn%20Spec%20Sheet.pdf"
+    title: "Reference for the Stadler Variobahn (London Tramlink (Croydon)) side view"
+    publisher: "foi.tfl.gov.uk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 vossloh-citylink-class-399:
 - field: wheelchairSpaces
   value: 2
@@ -9576,6 +11354,22 @@ vossloh-citylink-class-399:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 12.704, wheels: [4.074], joint: articulation}
+  - {length: 10.297, wheels: [2.174, 8.165], joint: articulation}
+  - {length: 12.669, wheels: [8.595]}
+  source:
+    url: "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf"
+    title: "Reference for the Vossloh Citylink (Sheffield Class 399) side view"
+    publisher: "applrguk.co.uk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 kinki-sharyo-tokyo-metro-17000-8-car:
 - field: power
   value: 3524
@@ -9619,6 +11413,27 @@ kinki-sharyo-tokyo-metro-17000-8-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 20.22, wheels: [3.57, 17.37], joint: coupler}
+  - {length: 19.5, wheels: [2.85, 16.65], joint: coupler}
+  - {length: 19.5, wheels: [2.85, 16.65], joint: coupler}
+  - {length: 19.5, wheels: [2.85, 16.65], joint: coupler}
+  - {length: 19.5, wheels: [2.85, 16.65], joint: coupler}
+  - {length: 19.5, wheels: [2.85, 16.65], joint: coupler}
+  - {length: 19.5, wheels: [2.85, 16.65], joint: coupler}
+  - {length: 20.22, wheels: [2.85, 16.65]}
+  source:
+    url: "https://www.tokyometro.jp/corporate/enterprise/passenger_rail/cars/working/yur-fuk_17000/index.html"
+    title: "Reference for the Kinki Sharyo Tokyo Metro 17000 series (8-car set) side view"
+    publisher: "tokyometro.jp"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 jr-east-e657-series:
 - field: power
   value: 8144
@@ -9685,6 +11500,29 @@ jr-east-e657-series:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.jreast.co.jp/press/2025/20250610_ho03.pdf."
+  value:
+  - {length: 20.875, wheels: [3.7, 17.5], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 20.875, wheels: [3.375, 17.175]}
+  source:
+    url: "https://media.jreast.co.jp/articles/4458"
+    title: "Reference for the Hitachi E657 series (10-car limited express) side view"
+    publisher: "media.jreast.co.jp"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-venture-via-rail:
 - field: weightEmpty
   value: 306.4
@@ -9751,6 +11589,25 @@ siemens-venture-via-rail:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html."
+  value:
+  - {length: 21.493, wheels: [5.2, 17.693], joint: coupler}
+  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
+  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
+  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
+  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
+  - {length: 25.608, wheels: [3.172, 21.308]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:49168602-e72b-4c82-866f-6038a4f05411/VIA-Rail-Venture-Trainsets-Data-Sheet_original.pdf"
+    title: "Reference for the Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 jr-central-n700s:
 - field: supplySystems
   value:
@@ -9883,6 +11740,35 @@ jr-central-n700s:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.aluminum.or.jp/railway_vehicle/meeting/18/files/18_03.pdf."
+  value:
+  - {length: 27.1, wheels: [6.1, 23.6], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 27.1, wheels: [3.5, 21.0]}
+  source:
+    url: "https://railway.jr-central.co.jp/train/shinkansen/n700s/"
+    title: "Reference for the Hitachi N700S Shinkansen (16-car) side view"
+    publisher: "railway.jr-central.co.jp"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 metrovagonmash-ra3-2-car:
 - field: consist.sections
   unit: m
@@ -10825,6 +12711,93 @@ duewag-db-class-628-4:
     checked_via: direct
     note: Infobox read directly, 2026-12-23; its 628.4 dimensions, masses, seats and floor height cite the TU Darmstadt
       rail vehicle lecture notes (Siemens, 2020).
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 22.97, wheels: [4.4, 19.5], joint: coupler}
+  - {length: 22.97, wheels: [3.47, 18.57]}
+  source:
+    url: "https://www.deutschebahn.com/resource/blob/12724102/fefc746d8c9a0c570d9c30e7a59bf5c3/DB-628_928____2014-04-data.pdf"
+    title: "Reference for the Duewag DB Class 628.4 (2-car, second-hand (ex-DB Regio)) side view"
+    publisher: "deutschebahn.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+belkommunmash-aksm-321:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 12.307, wheels: [2.75, 8.65]}
+  source:
+    url: "https://transphoto.org/city/62/"
+    title: "Reference for the Belkommunmash AKSM-321 (12 m low-floor, 3 doors) side view"
+    publisher: "transphoto.org"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+ckd-tatra-kt4d:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 8.905, wheels: [4.605], joint: articulation}
+  - {length: 8.905, wheels: [4.3]}
+  source:
+    url: "https://www.berliner-zeitung.de/mensch-metropole/abschied-fuer-immer-am-freitag-rollen-zum-letzten-mal-tatra-bahnen-durch-berlin-li.156711"
+    title: "Reference for the ČKD Tatra KT4D (single-ended, standard gauge, second-hand (ex-GDR cities)) side view"
+    publisher: "berliner-zeitung.de"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+crrc-madaraka-express-df11-25g:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 20.0, wheels: [4.3, 15.65], joint: coupler}
+  - {length: 25.5, wheels: [3.75, 21.75], joint: coupler}
+  - {length: 25.5, wheels: [3.75, 21.75], joint: coupler}
+  - {length: 25.5, wheels: [3.75, 21.75], joint: coupler}
+  - {length: 25.5, wheels: [3.75, 21.75], joint: coupler}
+  - {length: 25.5, wheels: [3.75, 21.75], joint: coupler}
+  - {length: 25.5, wheels: [3.75, 21.75], joint: coupler}
+  - {length: 25.5, wheels: [3.75, 21.75], joint: coupler}
+  - {length: 25.5, wheels: [3.75, 21.75], joint: coupler}
+  - {length: 25.5, wheels: [3.75, 21.75], joint: coupler}
+  - {length: 25.5, wheels: [3.75, 21.75], joint: coupler}
+  - {length: 26.05, wheels: [3.75, 21.75]}
+  source:
+    url: "https://nation.africa/kenya/news/madaraka-express-adds-coaches-to-cater-for-easter-rush-155570"
+    title: "Reference for the CRRC DF11 + 25G coaches (Madaraka Express set (Kenya Railways): DF11 locomotive + generator car + 2 first-class + 8 economy coaches) side view"
+    publisher: "nation.africa"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+niigata-kiha-40-2000:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 21.3, wheels: [3.5, 17.8]}
+  source:
+    url: "https://www.jreast.co.jp/press/2015/20150717.pdf"
+    title: "Reference for the Niigata Tekkō KiHa 40 (2000 subseries, single car, second-hand (ex-JR, Myanma Railways)) side view"
+    publisher: "jreast.co.jp"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 alstom-tgv-euroduplex-sncf:
 - field: standingQuoted
   value: 0
@@ -10845,18 +12818,18 @@ alstom-tgv-euroduplex-sncf:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: TGV Duplex car lengths (power cars 22.15 m, end trailers 21.845 m, middle trailers 18.7 m on Jacobs bogies) add up to the cited 200.19 m; bogie places estimated.
+  rationale: TGV Duplex car lengths (power cars 22.15 m, end trailers 21.845 m, middle trailers 18.7 m on Jacobs bogies) add up to the cited 200.19 m over the couplers; the body lengths here leave the 0.36 m joints out, as drawn in the side view. Bogie places estimated.
   value:
-  - {length: 22.15, wheels: [5.6, 18.95], joint: coupler}
-  - {length: 21.845, wheels: [2.7], joint: jacobs}
-  - {length: 18.7, wheels: [], joint: jacobs}
-  - {length: 18.7, wheels: [], joint: jacobs}
-  - {length: 18.7, wheels: [], joint: jacobs}
-  - {length: 18.7, wheels: [], joint: jacobs}
-  - {length: 18.7, wheels: [], joint: jacobs}
-  - {length: 18.7, wheels: [], joint: jacobs}
-  - {length: 21.845, wheels: [19.145], joint: coupler}
-  - {length: 22.15, wheels: [3.2, 16.55]}
+  - {length: 21.97, wheels: [5.6, 18.95], joint: coupler}
+  - {length: 21.485, wheels: [2.52], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 21.485, wheels: [18.965], joint: coupler}
+  - {length: 21.97, wheels: [3.02, 16.37]}
   source: {url: 'https://www.seat61.com/reference/trainseatplans/tgv-duplex-seat-map-2026.pdf', title: TGV Duplex 2N & Euroduplex seat map, publisher: seat61.com, accessed: '2026-12-22', kind: secondary, checked_via: direct, note: 'Side view of the 10-car train with door places, 2026-12-22.'}
 
 # Body sections for the hand-drawn side views (vehicles/_schematics/README.md), 2026-12-22.
@@ -10864,26 +12837,27 @@ alstom-citadis-302-metro-ligero-madrid:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: Module lengths and bogie centres from Alstom's dimensioned Citadis 302 drawing (Paris T2, 33.03 m); the two cab modules are shortened by 0.51 m each to Madrid's cited 32.0 m.
+  rationale: Module lengths and bogie centres from Alstom's dimensioned Citadis 302 drawing (Paris T2, 33.03 m); the two cab modules are shortened by 0.51 m each to Madrid's cited 32.0 m. Body lengths leave the 0.38 m articulations out, as drawn in the side view.
   value:
-  - {length: 7.145, wheels: [4.859], joint: articulation}
-  - {length: 6.565, wheels: [], joint: articulation}
-  - {length: 4.58, wheels: [2.29], joint: articulation}
-  - {length: 6.565, wheels: [], joint: articulation}
-  - {length: 7.145, wheels: [2.286]}
+  - {length: 6.955, wheels: [4.859], joint: articulation}
+  - {length: 6.185, wheels: [], joint: articulation}
+  - {length: 4.2, wheels: [2.1], joint: articulation}
+  - {length: 6.185, wheels: [], joint: articulation}
+  - {length: 6.955, wheels: [2.096]}
   source: {url: 'https://transphoto.org/photo/1287607/', title: Alstom Citadis 302 dimensioned side and plan drawing (Paris T2), publisher: Alstom (via transphoto.org), accessed: '2026-12-22', kind: primary, checked_via: direct, note: 'Module lengths and bogie centres read off the dimensioned drawing, 2026-12-22.'}
 alstom-citadis-402-paris-t3:
 - field: consist.sections
   unit: m
-  basis: cited
+  basis: documented
+  rationale: Module lengths and bogie centres from Alstom's dimensioned Citadis 402 drawing (43.7 m); the body lengths here leave the 0.38 m articulations out, as drawn in the side view.
   value:
-  - {length: 7.426, wheels: [5.137], joint: articulation}
-  - {length: 6.564, wheels: [], joint: articulation}
-  - {length: 4.578, wheels: [2.289], joint: articulation}
-  - {length: 6.564, wheels: [], joint: articulation}
-  - {length: 4.578, wheels: [2.289], joint: articulation}
-  - {length: 6.565, wheels: [], joint: articulation}
-  - {length: 7.425, wheels: [2.289]}
+  - {length: 7.236, wheels: [5.136], joint: articulation}
+  - {length: 6.184, wheels: [], joint: articulation}
+  - {length: 4.198, wheels: [2.099], joint: articulation}
+  - {length: 6.184, wheels: [], joint: articulation}
+  - {length: 4.198, wheels: [2.1], joint: articulation}
+  - {length: 6.185, wheels: [], joint: articulation}
+  - {length: 7.235, wheels: [2.099]}
   source: {url: 'https://transphoto.org/photo/1287605/', title: Alstom Citadis 402 dimensioned side and plan drawing (43.7 m), publisher: Alstom (via transphoto.org), accessed: '2026-12-22', kind: primary, checked_via: direct, note: 'Module lengths and bogie centres read off the dimensioned drawing, 2026-12-22.'}
 alstom-metropolis-tmb-9000:
 - field: consist.sections

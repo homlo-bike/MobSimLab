@@ -101,6 +101,25 @@
         "alexander-dennis-enviro500ev-asia-pacific"
       ],
       "rationale": "Derived from the cited source; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.0,
+          "wheels": [
+            2.5,
+            8.1,
+            9.6
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "alexander-dennis-enviro500ev"
+      ],
+      "rationale": "Wheelbases 5.6 m + 1.5 m, overhangs 2.5 m front / 2.4 m rear on the product page; an older Alexander Dennis Hong Kong sheet swaps the two overhangs, and the 2.5 m front overhang matches the side view."
     }
   },
   "turningCircle": {

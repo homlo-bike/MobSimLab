@@ -90,6 +90,38 @@
       "sources": [
         "wikipedia-vossloh-citylink"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 13.191,
+          "wheels": [
+            3.906
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 9.252,
+          "wheels": [
+            2.287,
+            6.966
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 13.191,
+          "wheels": [
+            9.265
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-stadler-tram-train-citylink-of-sheffield"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

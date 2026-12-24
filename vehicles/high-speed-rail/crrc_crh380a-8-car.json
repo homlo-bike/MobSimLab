@@ -77,6 +77,82 @@
       "sources": [
         "wp-china-railway-crh380a"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 26.065,
+          "wheels": [
+            8.0,
+            24.25
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.562,
+          "wheels": [
+            1.233,
+            4.781,
+            21.031
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.562,
+          "wheels": [
+            3.531,
+            21.031
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.562,
+          "wheels": [
+            3.531,
+            21.031
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.562,
+          "wheels": [
+            3.531,
+            21.031
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.562,
+          "wheels": [
+            3.531,
+            21.031
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.562,
+          "wheels": [
+            3.531,
+            21.031,
+            24.377
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.065,
+          "wheels": [
+            1.815,
+            18.065
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "china-emu-cn-reference-for-the-crrc-crh380a-8-car-6m2"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

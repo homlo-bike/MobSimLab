@@ -89,6 +89,48 @@
       "sources": [
         "wp-toronto-rocket"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.04,
+          "wheels": [
+            3.618,
+            19.712
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.56,
+          "wheels": [
+            3.279,
+            19.281
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.56,
+          "wheels": [
+            3.279,
+            19.281
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.04,
+          "wheels": [
+            3.328,
+            19.422
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "ttc-ca-reference-for-the-bombardier-toronto-roc"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {

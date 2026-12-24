@@ -47,6 +47,7 @@ fn line(
         stations: stations.iter().map(|s| s.to_string()).collect(),
         vehicle: v,
         units: 1,
+        other_vehicles: Vec::new(),
         mode: mode.into(),
         first_s: first_min * 60.0,
         last_s: 9.0 * 3600.0,
@@ -116,8 +117,17 @@ fn regional_trains_wait_in_a_station_for_the_ice_to_pass() {
         .collect();
     let same = run(&alike, &m);
     snapshot::check("overtaking-ranked-alike", &same);
+    // Ranked first, the ICE runs every trip; ranked alike it runs no more (it used to lose some,
+    // until empty runs kept off the track of the trains coming the other way).
     assert!(
-        trips(&ranked, 1) > trips(&same, 1),
+        !ranked.issues.iter().any(
+            |i| matches!(i, rail_plan::Issue::Unplaced { trip, .. } if trip.starts_with("ice-"))
+        ),
+        "{:?}",
+        ranked.issues
+    );
+    assert!(
+        trips(&ranked, 1) >= trips(&same, 1),
         "ICE trips {} ranked, {} alike",
         trips(&ranked, 1),
         trips(&same, 1)

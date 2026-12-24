@@ -118,6 +118,7 @@ fn line(name: &str, stops: &[u32], mode: &str) -> ServiceLine {
         stations: stops.iter().map(|s| format!("st{s}")).collect(),
         vehicle: train(160.0),
         units: 1,
+        other_vehicles: Vec::new(),
         mode: mode.into(),
         first_s: 6.0 * 3600.0,
         last_s: 20.0 * 3600.0,

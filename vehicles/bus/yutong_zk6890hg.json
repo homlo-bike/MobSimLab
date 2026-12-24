@@ -83,6 +83,24 @@
         "yutong-zk6890hg-9m-city-bus"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 8.94,
+          "wheels": [
+            2.0,
+            6.35
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-bus-co-ltd-yutong-zk6890hgq-brochure-january-2022-e"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://qaztehna.kz/products/gorodskie-avtobusy/yutong-zk6890hg-dizel/?lang=en, https://en.yutong.com/products/ZK6890HG.shtml."
     }
   },
   "turningCircle": {

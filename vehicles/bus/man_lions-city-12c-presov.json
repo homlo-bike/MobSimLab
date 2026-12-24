@@ -88,6 +88,24 @@
       "sources": [
         "imhd-sk-man-lion-s-city-12c-vehicle-type-descrip"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.185,
+          "wheels": [
+            2.775,
+            8.78
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "man-truck-bus-man-lion-s-city-12-data-sheet"
+      ],
+      "rationale": "Front overhang 2 775 mm, wheelbase 6 005 mm, rear overhang 3 405 mm (12 185 mm)."
     }
   },
   "turningCircle": {

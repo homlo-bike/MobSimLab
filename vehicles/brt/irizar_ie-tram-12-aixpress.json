@@ -97,6 +97,24 @@
       "sources": [
         "irizar-e-mobility-irizar-ie-tram-12-m-ficha-tecnica"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.16,
+          "wheels": [
+            2.805,
+            8.76
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "irizar-e-mobility-ie-tram-12-m-technical-data-sheet"
+      ],
+      "rationale": "Wheelbase 5 955 mm, overhangs 2 805 / 3 400 mm."
     }
   },
   "turningCircle": {

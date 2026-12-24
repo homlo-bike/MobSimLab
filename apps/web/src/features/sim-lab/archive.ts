@@ -36,6 +36,7 @@ import type { SavedStreetLine } from "../street-lines/saved";
 import { paramNumber, sameNameStationM } from "../../workspace/preferences";
 import type { LineStopBoardings } from "../road-sim/replayRiders";
 import type { SimulationDetail } from "./api";
+import { engineTrains } from "../railways/lineFleet";
 
 /** What the summary is worked out from, besides the simulation. */
 export interface ArchiveInputs {
@@ -158,7 +159,7 @@ export async function simulationDwells(
     const usual = l.dwell_s ?? paramNumber("mode.dwell_s", prefs, l.mode);
     out[l.id] = stopDwells(
       line,
-      l.vehicle.length_m * l.units,
+      engineTrains(l).meanLengthM ?? l.vehicle.length_m * l.units,
       usual,
       dwellModel(prefs, l.mode),
       w.from_s,
@@ -310,7 +311,7 @@ export async function simulationLoads(
       const line: LoadLine = { ...p, perHour: (h) => trainsPerHour(l, h), boardings: boardingsOf(p) };
       const { longest } = stopDwells(
         line,
-        l.vehicle.length_m * l.units,
+        engineTrains(l).meanLengthM ?? l.vehicle.length_m * l.units,
         l.dwell_s ?? paramNumber("mode.dwell_s", prefs, l.mode),
         dwellModel(prefs, l.mode),
         w.from_s,

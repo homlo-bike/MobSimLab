@@ -73,6 +73,80 @@
       "sources": [
         "wikipedia-railjet-1-generation"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 18.68,
+          "wheels": [
+            4.69,
+            14.59
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.9,
+          "wheels": [
+            3.45,
+            22.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.9,
+          "wheels": [
+            3.45,
+            22.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.9,
+          "wheels": [
+            3.45,
+            22.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.9,
+          "wheels": [
+            3.45,
+            22.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.9,
+          "wheels": [
+            3.45,
+            22.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.9,
+          "wheels": [
+            3.45,
+            22.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.5,
+          "wheels": [
+            3.0,
+            22.0
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "www1-deutschebahn-co-reference-for-the-siemens-railjet-1st-ge"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:ab1e5333-84c6-4a40-84ad-ad60781ef609/siemens-mobility-viaggio-comfort-railjet-en.pdf."
     }
   },
   "doorsPerSide": {
