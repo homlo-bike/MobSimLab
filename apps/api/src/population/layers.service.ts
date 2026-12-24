@@ -221,6 +221,13 @@ export type ViewRequest = z.infer<typeof viewRequest>;
 export const RETRY_AFTER_MS = [5 * 60_000, 15 * 60_000, 45 * 60_000];
 
 /**
+ * How many WorldPop or GHSL imports run at once on the instance. An import reads and sums millions of cells on the
+ * API's own thread, so several at once left every page and agent waiting (Webtop, 23 Dec: an import over 65.8M
+ * cells held the API for minutes). The others wait their turn, oldest first, with the step `waiting`.
+ */
+export const POPULATION_IMPORTS_AT_ONCE = 1;
+
+/**
  * Purpose: whether an import failed on an outage that passes, so the same import may work later: no Overpass
  * server answered in time or one was busy (429, 502, 503, 504), or a download timed out. A query a server
  * rejected, a file that cannot be read and an area without a country are not.
@@ -317,6 +324,11 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
   private readonly retries = new Map<string, NodeJS.Timeout>();
   /** The waits before each new try (`RETRY_AFTER_MS`; shorter in tests). */
   private readonly retryAfterMs: readonly number[] = RETRY_AFTER_MS;
+  /** Imports running now, and those waiting for a turn (`POPULATION_IMPORTS_AT_ONCE`), oldest first. */
+  private importing = 0;
+  private readonly waitingTurn: Array<() => void> = [];
+  /** How many imports may run at once (`POPULATION_IMPORTS_AT_ONCE`; tests may change it). */
+  importsAtOnce = POPULATION_IMPORTS_AT_ONCE;
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -650,9 +662,9 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     const pending = this.retries.get(id);
     if (pending) clearTimeout(pending);
     this.retries.delete(id);
-    const job = run()
-      .then(async () => {
-        if (!origin?.replaces) return;
+    const job = this.inTurn(id, run)
+      .then(async (ran) => {
+        if (!ran || !origin?.replaces) return;
         // The new layer is ready whether or not the earlier one could be taken away.
         await this.replace(actor, projectId, origin.replaces, id).catch((e: unknown) =>
           this.log.warn(`population layer ${origin.replaces} was not replaced by ${id}: ${String(e)}`),
@@ -686,6 +698,35 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
       })
       .finally(() => this.running.delete(job));
     this.running.add(job);
+  }
+
+  /**
+   * Purpose: run a layer's import once it has a turn (`POPULATION_IMPORTS_AT_ONCE`). While it waits the layer shows
+   * the step `waiting`; a layer deleted meanwhile is left alone. Output: whether the import ran.
+   */
+  private async inTurn(id: string, run: () => Promise<void>): Promise<boolean> {
+    // The place in line is taken before anything is awaited: an import that ends while this one notes that it waits
+    // must find it in line, or its turn would never come.
+    if (this.importing < this.importsAtOnce) this.importing++;
+    else {
+      const turn = new Promise<void>((go) => this.waitingTurn.push(go));
+      await this.progress(id, { step: "waiting" }).catch(() => undefined);
+      await turn;
+    }
+    try {
+      const still = await this.db
+        .selectFrom("geo.population_layer")
+        .select("status")
+        .where("id", "=", id)
+        .executeTakeFirst();
+      if (still?.status !== "importing") return false;
+      await run();
+      return true;
+    } finally {
+      const next = this.waitingTurn.shift();
+      if (next) next();
+      else this.importing--;
+    }
   }
 
   /**

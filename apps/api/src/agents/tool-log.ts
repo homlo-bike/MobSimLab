@@ -1,3 +1,4 @@
+import { begin } from "../logging/activity";
 import type { AppLogger } from "../logging/logger";
 import { agentCall } from "./agent-call";
 
@@ -59,6 +60,8 @@ export function loggedTool<H extends (...a: never[]) => unknown>(
 ): H {
   const wrapped = async (...a: Parameters<H>) => {
     const start = process.hrtime.bigint();
+    // Under way until it answers, so a block of the API's thread names the tool (activity.ts).
+    const ended = begin(`MCP tool ${tool}${caller.clientName ? ` (${caller.clientName.slice(0, 40)})` : ""}`);
     const args = a.length > 1 ? (a[0] as unknown) : undefined;
     const waitS = Number((args as { wait_s?: unknown } | undefined)?.wait_s);
     const allowedMs = SLOW_TOOL_MS + (Number.isFinite(waitS) && waitS > 0 ? waitS * 1000 : 0);
@@ -101,6 +104,8 @@ export function loggedTool<H extends (...a: never[]) => unknown>(
         stack: err.stack,
       });
       throw e;
+    } finally {
+      ended();
     }
   };
   return wrapped as unknown as H;

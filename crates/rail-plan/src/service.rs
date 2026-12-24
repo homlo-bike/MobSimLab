@@ -291,6 +291,9 @@ pub struct UnplacedTrip {
     pub blocked_by_name: Option<String>,
     /// The same as a message, for the app to show in the user's language.
     pub blocked_by_msg: Option<Msg>,
+    /// The train detection section where it was held up, for a conflict.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub section: Option<String>,
 }
 
 /// The published timetable and the per-line report.
@@ -1272,7 +1275,7 @@ pub fn publish_service_with(
                     trip,
                     reason,
                     blocked_by,
-                    ..
+                    section,
                 },
                 Some(i),
             ) => {
@@ -1287,6 +1290,7 @@ pub fn publish_service_with(
                     blocked_by: blocked_by.clone(),
                     blocked_by_name: by.as_ref().map(Msg::english),
                     blocked_by_msg: by,
+                    section: section.clone(),
                 });
                 unplaced[i]
                     .entry(reason.english())

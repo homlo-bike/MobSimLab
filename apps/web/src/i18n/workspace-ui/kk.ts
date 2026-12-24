@@ -48,6 +48,8 @@ export const workspaceUiKk = {
   "fix.removeCall": "Тоқтауды жою",
   "fix.setFleet": "Автопарікті {count} етіп орнату",
   "checks.lastOpened": "соңғы рет ашылғандағыдай",
+  "checks.fixNext": "Алдымен түзету",
+  "checks.tripsLost": "Жоғалған рейстер: {count}",
   "checks.ruleDetail": "Ереже: {rule} · {cite}",
   "checkRule.stop_spacing": "Аялдамалар арасындағы қашықтық",
   "checkRule.stop_near_junction": "Қиылыстың алдындағы аялдама",

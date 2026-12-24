@@ -48,6 +48,8 @@ export const workspaceUiTe = {
   "fix.removeCall": "ఆగడాన్ని తొలగించండి",
   "fix.setFleet": "ఫ్లీట్‌ను {count}కు సెట్ చేయండి",
   "checks.lastOpened": "చివరిసారి తెరిచినప్పటిలా",
+  "checks.fixNext": "ముందు దీన్ని సరిచేయండి",
+  "checks.tripsLost": "కోల్పోయిన ట్రిప్పులు: {count}",
   "checks.ruleDetail": "నియమం: {rule} · {cite}",
   "checkRule.stop_spacing": "స్టాప్‌ల మధ్య దూరం",
   "checkRule.stop_near_junction": "కూడలికి ముందే ఉన్న స్టాప్",

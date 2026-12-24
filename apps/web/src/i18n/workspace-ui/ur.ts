@@ -47,6 +47,8 @@ export const workspaceUiUr = {
   "fix.removeCall": "ٹھہراؤ ہٹائیں",
   "fix.setFleet": "بیڑے کو {count} پر سیٹ کریں",
   "checks.lastOpened": "جیسا آخری بار کھولنے پر تھا",
+  "checks.fixNext": "پہلے یہ ٹھیک کریں",
+  "checks.tripsLost": "ضائع شدہ سفر: {count}",
   "checks.ruleDetail": "قاعدہ: {rule} · {cite}",
   "checkRule.stop_spacing": "اسٹاپوں کا درمیانی فاصلہ",
   "checkRule.stop_near_junction": "چوراہے سے بالکل پہلے اسٹاپ",

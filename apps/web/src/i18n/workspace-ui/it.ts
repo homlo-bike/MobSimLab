@@ -49,6 +49,8 @@ export const workspaceUiIt = {
   "fix.removeCall": "Rimuovi servizio",
   "fix.setFleet": "Imposta la flotta a {count}",
   "checks.lastOpened": "come all’ultima apertura",
+  "checks.fixNext": "Da correggere prima",
+  "checks.tripsLost": "Corse perse: {count}",
   "checks.ruleDetail": "Regola: {rule} · {cite}",
   "checkRule.stop_spacing": "Distanza tra le fermate",
   "checkRule.stop_near_junction": "Fermata subito prima di un incrocio",

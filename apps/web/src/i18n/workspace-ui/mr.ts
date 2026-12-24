@@ -48,6 +48,8 @@ export const workspaceUiMr = {
   "fix.removeCall": "थांबा काढा",
   "fix.setFleet": "ताफा {count} वर ठेवा",
   "checks.lastOpened": "शेवटच्या वेळी उघडले तेव्हासारख्या",
+  "checks.fixNext": "आधी हे दुरुस्त करा",
+  "checks.tripsLost": "गमावलेल्या फेऱ्या: {count}",
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "थांब्यांमधील अंतर",
   "checkRule.stop_near_junction": "चौकाच्या अगदी आधी थांबा",

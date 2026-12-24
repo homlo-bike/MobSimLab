@@ -5,6 +5,7 @@ import { DATABASE, type Database } from "../db/database";
 import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON } from "../projects/value-history";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { factGroup } from "./fetched";
+import { inBackground } from "../logging/activity";
 
 /** How long a project's measured contents serve later reads, ms. */
 const CONTENTS_KEEP_MS = 30_000;
@@ -274,7 +275,7 @@ export class MslabContentsService {
     const failed = this.countFailed.get(id);
     if (failed !== undefined && Date.now() - failed < COUNT_RETRY_MS) return null;
     p = this.countQueue
-      .then(() => this.countNow(id))
+      .then(() => inBackground(`shared data count ${id}`, () => this.countNow(id)))
       .then(
         () => void this.countFailed.delete(id),
         (e: unknown) => {
