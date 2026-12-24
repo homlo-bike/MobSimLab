@@ -17,6 +17,10 @@ use crate::path::{
 
 /// How much more a metre of empty run against the way the lines run costs than one with it.
 const AGAINST_FACTOR: f64 = 2.0;
+/// The most [`Planner::depot_against_m`] adds to a depot run's rank, m: below the gap between the
+/// ranks' tiers in `depot.rs` (0.5e5) less the longest near run (`MAX_EMPTY_RUN_M`, 30 km), so it
+/// orders runs within a tier and never moves one into another.
+const AGAINST_CAP_M: f64 = 15_000.0;
 
 impl<'a> Planner<'a> {
     /// Purpose: candidates with penalties for call `i` of a line direction.
@@ -250,10 +254,14 @@ impl<'a> Planner<'a> {
 
     /// Purpose: the extra cost of a depot run's path for the track it runs against the lines'
     /// trains ([`Planner::against_cost`]), m. Inputs: the path. Output: the cost, to add to its
-    /// length where depot runs are ranked.
+    /// length where depot runs are ranked, at most [`AGAINST_CAP_M`].
     pub(super) fn depot_against_m(&self, fp: &FoundPath) -> f64 {
         let extra = self.against_cost();
-        fp.routes.iter().map(|&r| extra(r)).sum()
+        fp.routes
+            .iter()
+            .map(|&r| extra(r))
+            .sum::<f64>()
+            .min(AGAINST_CAP_M)
     }
 
     /// Purpose: [`Planner::depot_path`] without the kept answers. A path is chosen keeping off the
@@ -294,7 +302,12 @@ impl<'a> Planner<'a> {
             };
             let mut calls: Vec<Vec<Candidate>> = part.iter().map(|&p| vec![(p, 0.0)]).collect();
             calls.push(end.to_vec());
-            if let Some(fp) = way(&calls) {
+            // Along the line the other way's track only if no way along it keeps off it (bug 9: a
+            // run along the line is kept before a shorter one off it).
+            let plain = || {
+                find_path(self.m, start, &calls, self.p.max_routes).filter(|fp| fp.cost <= limit)
+            };
+            if let Some(fp) = way(&calls).or_else(plain) {
                 return Some(fp);
             }
         }

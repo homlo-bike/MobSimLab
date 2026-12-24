@@ -617,6 +617,24 @@ impl<'a> Planner<'a> {
                         let room = (ideal - ve.ready_s - 60.0).max(0.0);
                         self.search_time(&mk, ideal, false, room, v, Some(ve.last_run), idx)
                     });
+                // Not in front of a train that leaves after it arrives: then after that train has
+                // left, if the train can wait that long (overtaking test: a regional train ran 43
+                // min empty to the far end of the line while the siding next to its terminal held
+                // an intercity train that left 4 min after it would have come in).
+                let shut_in = found.as_ref().ok().and_then(|(timing, t, _)| {
+                    let arrive = t + timing.profile.total_time_s();
+                    Some((arrive - t, self.stacks[si].leaves_after(arrive)?))
+                });
+                let found = match shut_in {
+                    Some((run_s, gone))
+                        if gone + 60.0 - run_s - ideal <= self.p.max_depot_shift_s =>
+                    {
+                        let from = gone + 60.0 - run_s;
+                        let left = ideal + self.p.max_depot_shift_s - from;
+                        self.search_time(&mk, from, true, left, v, Some(ve.last_run), idx)
+                    }
+                    _ => found,
+                };
                 match found {
                     Ok((timing, t, prev_t)) => {
                         // Not in front of a train that leaves after it arrives.

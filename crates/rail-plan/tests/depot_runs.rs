@@ -34,6 +34,8 @@ fn a_longer_tram_runs_about_as_many_trips() {
     let usual = trips(30.12);
     let longer = trips(37.12);
     println!("trips: {usual} with the usual tram, {longer} with a longer one");
+    // A floor too, so that both counts falling together does not pass (120 of 211 today).
+    assert!(usual >= 110, "{usual} trips with the usual tram");
     assert!(
         longer * 10 >= usual * 8,
         "{longer} trips with a longer tram, {usual} with the usual"

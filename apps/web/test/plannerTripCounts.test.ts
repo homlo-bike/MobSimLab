@@ -74,7 +74,9 @@ const PINNED: Record<string, Record<string, number>> = {
   // R1 17 → 16, R3 22 → 21, S1 57 → 59, IC1b 6 → 5, IC1c 10 → 8 (Dec 2026, B092 retest): the planner's repair step
   // now tries every line that runs short each round and keeps the best day it finds, 117 trips in all where it ran 116.
   // IC1a 8 → 9, R1 16 → 21, R3 21 → 18, S1 59 → 64, IC1c 8 → 11 (Dec 2026): depot runs keep off the track the
-  // lines' trains run the other way (the Damascus lost trips), 128 trips in all where it ran 117.
+  // lines' trains run the other way (the Damascus lost trips), 128 trips in all where it ran 117. R3 shares its track
+  // with R1, S1 and IC1c, which run 13 more trips: 2 more R3 trips find no free slot, and 1 more finds no train
+  // back in time on the sidings t116 and t119, whose trains now run more of R1's and S1's trips.
   "Syria N1": { IC1a: 9, R1: 21, R3: 18, S1: 64, IC1b: 5, IC1c: 11 },
 };
 
