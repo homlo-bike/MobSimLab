@@ -559,6 +559,370 @@ fn straight_leads(
     }
 }
 
+/// What [`level_ramps`] needs of a fitted track.
+#[derive(Clone, Copy)]
+pub struct RampInput<'a> {
+    /// The track.
+    pub track: &'a Track,
+    /// Level at the start anchor.
+    pub start_level: Option<Level>,
+    /// Level at the end anchor.
+    pub end_level: Option<Level>,
+    /// Level per vertex of the fitted polygon.
+    pub levels: &'a [Level],
+    /// Chainage of each vertex, m.
+    pub vert_s: &'a [f64],
+    /// The fitted polygon.
+    pub verts: &'a [P2],
+    /// Length of the track, m.
+    pub length: f64,
+    /// Chainage ranges a ramp from the track's ends should stay off, m.
+    pub keep_clear: &'a [[f64; 2]],
+    /// Mode values.
+    pub params: &'a ModeParams,
+}
+
+/// Share of the maximum gradient a ramp still climbs relative to the ground when the ground itself
+/// rises (or falls) almost as steeply in the same direction: it bounds the ramp's length, and the
+/// terrain check reports the steep ground.
+const MIN_RAMP_GRADIENT_SHARE: f64 = 0.25;
+
+/// Purpose: the length of a ramp of height difference `dh` (signed, along the chainage) whose rail
+/// top climbs at no more than the maximum gradient `g` over the ground `z` (height by chainage): the
+/// ramp climbs relative to the ground at `g` less the ground's own slope along it in the ramp's
+/// direction, so it is longer where the ground rises with it and shorter where the ground falls
+/// away. The slope is the ground's mean over the ramp where `place` puts it, found again until the
+/// length settles. A ramp longer than the track is kept to the track's length (or the flat-ground
+/// length when even that does not fit).
+/// Output: (length m, rail gradient of the ramp's straight part in m per m, unsigned).
+fn on_ground(
+    z: &dyn Fn(f64) -> f64,
+    dh: f64,
+    flat: f64,
+    length: f64,
+    rv: f64,
+    g: f64,
+    place: &dyn Fn(f64) -> (f64, f64),
+) -> (f64, f64) {
+    let up = dh.signum();
+    let slope = |len: f64| {
+        let (s0, s1) = place(len);
+        let (a, b) = (s0.clamp(0.0, length), s1.clamp(0.0, length));
+        if b - a > 1e-6 {
+            (z(b) - z(a)) / (b - a)
+        } else {
+            0.0
+        }
+    };
+    let cap = flat.max(length);
+    // The gradient of the ramp's straight part relative to the ground, and the ramp's length.
+    let size = |sigma: f64| {
+        let ge = (g - up * sigma).clamp(g * MIN_RAMP_GRADIENT_SHARE, 2.0 * g);
+        (ge, dh.abs() / ge + rv * ge)
+    };
+    let mut len = flat;
+    for k in 0..12 {
+        let next = size(slope(len)).1.min(cap);
+        if (next - len).abs() < 0.1 {
+            len = next;
+            break;
+        }
+        // Where the ramp's position decides its slope and the two disagree, meet half way.
+        len = if k < 6 { next } else { (len + next) / 2.0 };
+    }
+    let sigma = slope(len);
+    let (ge, need) = size(sigma);
+    // Kept shorter than it needs: of the gradients whose ramp has that length, the one nearer the
+    // gradient it needed.
+    let rel = if need <= len + 0.5 {
+        ge
+    } else if rv <= 0.0 {
+        dh.abs() / len.max(1e-9)
+    } else {
+        let disc = len * len - 4.0 * rv * dh.abs();
+        if disc < 0.0 {
+            ge
+        } else {
+            let (a, b) = (
+                (len - disc.sqrt()) / (2.0 * rv),
+                (len + disc.sqrt()) / (2.0 * rv),
+            );
+            if (a - ge).abs() <= (b - ge).abs() {
+                a
+            } else {
+                b
+            }
+        }
+    };
+    (len, (sigma + up * rel).abs())
+}
+
+/// Purpose: the ramps between the levels of a fitted track and its level zones. Each ramp sits
+/// against the deeper (or higher) end of its level change. Without `ground` (height by chainage) it
+/// is sized for flat ground; with it, for the ground under it ([`on_ground`]). A track whose level
+/// comes from its ends gets one ramp at the gentlest gradient over the longest stretch clear of
+/// switches. Side effects: adds the ramps' findings to `issues`.
+pub fn level_ramps(
+    inp: &RampInput,
+    ground: Option<&dyn Fn(f64) -> f64>,
+    issues: &mut Vec<Issue>,
+) -> (Vec<Ramp>, Vec<Zone>) {
+    let RampInput {
+        track: t,
+        levels,
+        vert_s,
+        verts,
+        length,
+        params: p,
+        ..
+    } = *inp;
+    let n = levels.len().min(vert_s.len()).min(verts.len());
+    let g = p.max_gradient().max(1e-4);
+    let mut ramps: Vec<(Ramp, usize, P2)> = Vec::new();
+    // The same ramps as on flat ground, to fall back on.
+    let mut flat_ramps: Vec<Ramp> = Vec::new();
+    for i in 1..n {
+        if levels[i - 1] == levels[i] {
+            continue;
+        }
+        let (h0, h1) = (levels[i - 1].height_m(p), levels[i].height_m(p));
+        let dh = (h1 - h0).abs();
+        let rv = p.vertical_radius_m;
+        let flat = dh / g + rv * g;
+        let deep_prev = h0.abs() >= h1.abs();
+        let place = |len: f64| {
+            let (mut s0, mut s1) = if deep_prev {
+                (vert_s[i - 1], vert_s[i - 1] + len)
+            } else {
+                (vert_s[i] - len, vert_s[i])
+            };
+            // Against the deeper end it would run past the track's end (a level change at a short
+            // lead before a station): end it at the other point instead, or slide it onto the track.
+            if s0 < -0.5 || s1 > length + 0.5 {
+                let (a0, a1) = if deep_prev {
+                    (vert_s[i] - len, vert_s[i])
+                } else {
+                    (vert_s[i - 1], vert_s[i - 1] + len)
+                };
+                if a0 >= -0.5 && a1 <= length + 0.5 {
+                    (s0, s1) = (a0, a1);
+                } else if len <= length + 0.5 {
+                    s0 = s0.clamp(0.0, (length - len).max(0.0));
+                    s1 = s0 + len;
+                }
+            }
+            (s0, s1)
+        };
+        let (len, gradient) = match ground {
+            None => (flat, g),
+            Some(z) => on_ground(z, h1 - h0, flat, length, rv, g, &place),
+        };
+        let (s0, s1) = place(len);
+        let at = verts[if deep_prev { i - 1 } else { i }];
+        if s0 < -0.5 || s1 > length + 0.5 {
+            issues.push(Issue::error(
+                msg!(
+                    "rail.alignment.ramp_too_long",
+                    from = levels[i - 1].label_msg(),
+                    to = levels[i].label_msg(),
+                    ramp = fmt_m(len),
+                    gradient = format!("{:.1} ‰", p.max_gradient_permille),
+                    vertical_radius = fmt_m(p.vertical_radius_m),
+                    length = fmt_m(length),
+                    short = fmt_m(len - length)
+                ),
+                Some(at),
+                t.id,
+            ));
+        }
+        let ramp = Ramp {
+            s0: s0.clamp(0.0, length),
+            s1: s1.clamp(0.0, length),
+            from: levels[i - 1],
+            to: levels[i],
+            dh,
+            length: len,
+            gradient_permille: gradient * 1000.0,
+        };
+        let (f0, f1) = place(flat);
+        flat_ramps.push(Ramp {
+            s0: f0.clamp(0.0, length),
+            s1: f1.clamp(0.0, length),
+            length: flat,
+            gradient_permille: g * 1000.0,
+            ..ramp
+        });
+        ramps.push((ramp, i, at));
+    }
+    // Sized for the ground, two ramps may run into each other where on flat ground they don't (a
+    // short level stretch on a steep slope): those keep their flat-ground length and place, and the
+    // terrain check reports the steep ground.
+    if ground.is_some() {
+        let apart = |a: &Ramp, b: &Ramp| a.s1 <= b.s0 + 0.5 || b.s1 <= a.s0 + 0.5;
+        let mut changed = true;
+        while changed {
+            changed = false;
+            for x in 0..ramps.len() {
+                for y in x + 1..ramps.len() {
+                    if !apart(&ramps[x].0, &ramps[y].0) && apart(&flat_ramps[x], &flat_ramps[y]) {
+                        for k in [x, y] {
+                            if ramps[k].0 != flat_ramps[k] {
+                                ramps[k].0 = flat_ramps[k].clone();
+                                changed = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    // A track whose level comes from its ends (both ends at a level, no point with a level of
+    // its own, the track's level that of one end): one ramp at the gentlest gradient that fits the
+    // longest stretch clear of switches.
+    let derived = derived_levels(t, inp.start_level, inp.end_level);
+    if let (Some((l0, l1)), [(r, _, at)]) = (derived, ramps.as_mut_slice()) {
+        let stretch = longest_clear(length, inp.keep_clear);
+        let (c0, c1) = stretch;
+        match gentlest_gradient(r.dh, c1 - c0, p.vertical_radius_m, g) {
+            Some(gx) => {
+                r.s0 = c0;
+                r.s1 = c1;
+                r.length = c1 - c0;
+                r.gradient_permille = gx * 1000.0;
+            }
+            None if r.length <= length + 0.5 && c1 - c0 < length - 0.5 => {
+                issues.push(Issue::error(
+                    msg!(
+                        "rail.alignment.ramp_not_clear",
+                        from = l0.label_msg(),
+                        to = l1.label_msg(),
+                        ramp = fmt_m(r.length),
+                        gradient = format!("{:.1} ‰", p.max_gradient_permille),
+                        clear = fmt_m(c1 - c0),
+                        start = fmt_m(c0),
+                        end = fmt_m(c1)
+                    ),
+                    Some(*at),
+                    t.id,
+                ));
+            }
+            None => {}
+        }
+    }
+    ramps.sort_by(|x, y| x.0.s0.total_cmp(&y.0.s0));
+    for w in ramps.windows(2) {
+        if w[1].0.s0 < w[0].0.s1 - 0.5 {
+            issues.push(Issue::error(
+                msg!(
+                    "rail.alignment.ramps_overlap",
+                    first = fmt_m(w[0].0.length),
+                    second = fmt_m(w[1].0.length)
+                ),
+                Some(w[1].2),
+                t.id,
+            ));
+        }
+    }
+    let derived_ramp = derived.and_then(|l| ramps.first().map(|r| (l, r.0.s0)));
+    let flat_level = |x: f64| -> Level {
+        if let Some(((l0, l1), s0)) = derived_ramp {
+            return if x < s0 { l0 } else { l1 };
+        }
+        for j in 0..n.saturating_sub(1) {
+            if x >= vert_s[j] - 1e-6 && x <= vert_s[j + 1] + 1e-6 {
+                if levels[j] == levels[j + 1] {
+                    return levels[j];
+                }
+                return match ramps.iter().find(|r| r.1 == j + 1) {
+                    Some(r) if x < r.0.s0 => levels[j],
+                    _ => levels[j + 1],
+                };
+            }
+        }
+        *levels.last().unwrap_or(&t.level)
+    };
+    let mut bounds = vec![0.0, length];
+    for r in &ramps {
+        bounds.push(r.0.s0);
+        bounds.push(r.0.s1);
+    }
+    bounds.sort_by(f64::total_cmp);
+    let mut zones: Vec<Zone> = Vec::new();
+    for w in bounds.windows(2) {
+        let (z0, z1) = (w[0], w[1]);
+        if z1 - z0 < 0.01 {
+            continue;
+        }
+        let mid = (z0 + z1) / 2.0;
+        let ramp = ramps.iter().position(|r| mid > r.0.s0 && mid < r.0.s1);
+        let z = Zone {
+            s0: z0,
+            s1: z1,
+            level: if ramp.is_some() {
+                None
+            } else {
+                Some(flat_level(mid))
+            },
+            ramp,
+        };
+        match zones.last_mut() {
+            Some(l) if l.level.is_some() && l.level == z.level => l.s1 = z1,
+            Some(l) if l.ramp.is_some() && l.ramp == z.ramp => l.s1 = z1,
+            _ => zones.push(z),
+        }
+    }
+    if zones.is_empty() {
+        zones.push(Zone {
+            s0: 0.0,
+            s1: length,
+            level: Some(levels.first().copied().unwrap_or(t.level)),
+            ramp: None,
+        });
+    }
+    (ramps.into_iter().map(|r| r.0).collect(), zones)
+}
+
+/// Purpose: size and place a fitted track's ramps again for the ground under it (height by chainage),
+/// and its level zones with them. Output: the ramps' findings, in place of the flat-ground ones the
+/// fitting gave ([`RAMP_FINDINGS`]).
+pub fn ramps_on_ground(
+    geo: &mut TrackGeo,
+    track: &Track,
+    params: &ModeParams,
+    keep_clear: &[[f64; 2]],
+    ground: &dyn Fn(f64) -> f64,
+) -> Vec<Issue> {
+    let mut issues = Vec::new();
+    let (ramps, zones) = level_ramps(
+        &RampInput {
+            track,
+            start_level: geo.start.level,
+            end_level: geo.end.and_then(|e| e.level),
+            levels: &geo.vert_levels,
+            vert_s: &geo.vert_s,
+            verts: &geo.verts,
+            length: geo.length,
+            keep_clear,
+            params,
+        },
+        Some(ground),
+        &mut issues,
+    );
+    geo.ramps = ramps;
+    geo.zones = zones;
+    geo.issues
+        .retain(|i| !(i.ref_id == Some(geo.id) && RAMP_FINDINGS.contains(&i.msg.key.as_str())));
+    geo.issues.extend(issues.iter().cloned());
+    issues
+}
+
+/// Catalog keys of the findings [`level_ramps`] gives.
+pub const RAMP_FINDINGS: [&str; 3] = [
+    "rail.alignment.ramp_too_long",
+    "rail.alignment.ramp_not_clear",
+    "rail.alignment.ramps_overlap",
+];
+
 /// Purpose: fit the alignment and derive its tracks, levels and ramps.
 /// Output: the geometry with the fitting's own findings (radius, sharp turns, ramps).
 pub fn fit(inp: &FitInput) -> TrackGeo {
@@ -1049,172 +1413,23 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
         }
     };
 
-    // Level changes: a ramp sits against the deeper (or higher) end.
-    let g = p.max_gradient().max(1e-4);
-    let mut ramps: Vec<(Ramp, usize, P2)> = Vec::new();
-    for i in 1..n {
-        if levels[i - 1] == levels[i] {
-            continue;
-        }
-        let (h0, h1) = (levels[i - 1].height_m(p), levels[i].height_m(p));
-        let dh = (h1 - h0).abs();
-        let rv = p.vertical_radius_m;
-        let len = dh / g + rv * g;
-        let deep_prev = h0.abs() >= h1.abs();
-        let (mut s0, mut s1) = if deep_prev {
-            (vert_s[i - 1], vert_s[i - 1] + len)
-        } else {
-            (vert_s[i] - len, vert_s[i])
-        };
-        // Against the deeper end it would run past the track's end (a level change at a short
-        // lead before a station): end it at the other point instead, or slide it onto the track.
-        if s0 < -0.5 || s1 > length + 0.5 {
-            let (a0, a1) = if deep_prev {
-                (vert_s[i] - len, vert_s[i])
-            } else {
-                (vert_s[i - 1], vert_s[i - 1] + len)
-            };
-            if a0 >= -0.5 && a1 <= length + 0.5 {
-                (s0, s1) = (a0, a1);
-            } else if len <= length + 0.5 {
-                s0 = s0.clamp(0.0, (length - len).max(0.0));
-                s1 = s0 + len;
-            }
-        }
-        let at = verts[if deep_prev { i - 1 } else { i }];
-        if s0 < -0.5 || s1 > length + 0.5 {
-            issues.push(Issue::error(
-                msg!(
-                    "rail.alignment.ramp_too_long",
-                    from = levels[i - 1].label_msg(),
-                    to = levels[i].label_msg(),
-                    ramp = fmt_m(len),
-                    gradient = format!("{:.1} ‰", p.max_gradient_permille),
-                    vertical_radius = fmt_m(p.vertical_radius_m),
-                    length = fmt_m(length),
-                    short = fmt_m(len - length)
-                ),
-                Some(at),
-                t.id,
-            ));
-        }
-        ramps.push((
-            Ramp {
-                s0: s0.clamp(0.0, length),
-                s1: s1.clamp(0.0, length),
-                from: levels[i - 1],
-                to: levels[i],
-                dh,
-                length: len,
-                gradient_permille: g * 1000.0,
-            },
-            i,
-            at,
-        ));
-    }
-    // A track whose level comes from its ends (both ends at a level, no point with a level of
-    // its own, the track's level that of one end): one ramp at the gentlest gradient that fits the
-    // longest stretch clear of switches.
-    let derived = derived_levels(t, a.level, e_anchor.and_then(|e| e.level));
-    if let (Some((l0, l1)), [(r, _, at)]) = (derived, ramps.as_mut_slice()) {
-        let stretch = longest_clear(length, inp.keep_clear);
-        let (c0, c1) = stretch;
-        match gentlest_gradient(r.dh, c1 - c0, p.vertical_radius_m, g) {
-            Some(gx) => {
-                r.s0 = c0;
-                r.s1 = c1;
-                r.length = c1 - c0;
-                r.gradient_permille = gx * 1000.0;
-            }
-            None if r.length <= length + 0.5 && c1 - c0 < length - 0.5 => {
-                issues.push(Issue::error(
-                    msg!(
-                        "rail.alignment.ramp_not_clear",
-                        from = l0.label_msg(),
-                        to = l1.label_msg(),
-                        ramp = fmt_m(r.length),
-                        gradient = format!("{:.1} ‰", p.max_gradient_permille),
-                        clear = fmt_m(c1 - c0),
-                        start = fmt_m(c0),
-                        end = fmt_m(c1)
-                    ),
-                    Some(*at),
-                    t.id,
-                ));
-            }
-            None => {}
-        }
-    }
-    ramps.sort_by(|x, y| x.0.s0.total_cmp(&y.0.s0));
-    for w in ramps.windows(2) {
-        if w[1].0.s0 < w[0].0.s1 - 0.5 {
-            issues.push(Issue::error(
-                msg!(
-                    "rail.alignment.ramps_overlap",
-                    first = fmt_m(w[0].0.length),
-                    second = fmt_m(w[1].0.length)
-                ),
-                Some(w[1].2),
-                t.id,
-            ));
-        }
-    }
-    let derived_ramp = derived.and_then(|l| ramps.first().map(|r| (l, r.0.s0)));
-    let flat_level = |x: f64| -> Level {
-        if let Some(((l0, l1), s0)) = derived_ramp {
-            return if x < s0 { l0 } else { l1 };
-        }
-        for j in 0..n.saturating_sub(1) {
-            if x >= vert_s[j] - 1e-6 && x <= vert_s[j + 1] + 1e-6 {
-                if levels[j] == levels[j + 1] {
-                    return levels[j];
-                }
-                return match ramps.iter().find(|r| r.1 == j + 1) {
-                    Some(r) if x < r.0.s0 => levels[j],
-                    _ => levels[j + 1],
-                };
-            }
-        }
-        *levels.last().unwrap_or(&t.level)
-    };
-    let mut bounds = vec![0.0, length];
-    for r in &ramps {
-        bounds.push(r.0.s0);
-        bounds.push(r.0.s1);
-    }
-    bounds.sort_by(f64::total_cmp);
-    let mut zones: Vec<Zone> = Vec::new();
-    for w in bounds.windows(2) {
-        let (z0, z1) = (w[0], w[1]);
-        if z1 - z0 < 0.01 {
-            continue;
-        }
-        let mid = (z0 + z1) / 2.0;
-        let ramp = ramps.iter().position(|r| mid > r.0.s0 && mid < r.0.s1);
-        let z = Zone {
-            s0: z0,
-            s1: z1,
-            level: if ramp.is_some() {
-                None
-            } else {
-                Some(flat_level(mid))
-            },
-            ramp,
-        };
-        match zones.last_mut() {
-            Some(l) if l.level.is_some() && l.level == z.level => l.s1 = z1,
-            Some(l) if l.ramp.is_some() && l.ramp == z.ramp => l.s1 = z1,
-            _ => zones.push(z),
-        }
-    }
-    if zones.is_empty() {
-        zones.push(Zone {
-            s0: 0.0,
-            s1: length,
-            level: Some(levels.first().copied().unwrap_or(t.level)),
-            ramp: None,
-        });
-    }
+    // Level changes: a ramp sits against the deeper (or higher) end, sized for flat ground here; the
+    // terrain pass sizes it again for the ground under it (crate::terrain).
+    let (ramps, zones) = level_ramps(
+        &RampInput {
+            track: t,
+            start_level: a.level,
+            end_level: e_anchor.and_then(|e| e.level),
+            levels: &levels,
+            vert_s: &vert_s,
+            verts: &verts,
+            length,
+            keep_clear: inp.keep_clear,
+            params: p,
+        },
+        None,
+        &mut issues,
+    );
 
     let mut geo = TrackGeo {
         id: t.id,
@@ -1233,7 +1448,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
         spacing_end: e_e,
         spread_start: spread(e_s - e),
         spread_end: spread(e_e - e),
-        ramps: ramps.into_iter().map(|r| r.0).collect(),
+        ramps,
         zones,
         start: a,
         end: e_anchor,
@@ -1595,6 +1810,137 @@ mod tests {
         assert_eq!(g.lines.len(), 2);
         let mid = crate::geom::at_s(&g.lines[0], 500.0).p;
         assert!((mid.y - p.track_centre_m / 2.0).abs() < 1e-6);
+    }
+
+    /// The metro track of [`level_change_makes_a_ramp_of_the_right_length`] (street level, going
+    /// underground at 1000 m) with its ramp sized again for ground of slope `k` (m per m, rising
+    /// with the chainage). Output: the track, its rail gradient along the ramp (signed, m per m) and
+    /// the ramp's findings.
+    fn ramp_on_slope(k: f64) -> (TrackGeo, f64, Vec<Issue>) {
+        let pis = vec![Pi {
+            x: 1000.0,
+            y: 0.0,
+            radius_m: None,
+            transition_m: None,
+            level: Some(Level::Underground),
+        }];
+        let t = track(pis, 2);
+        let mut g = fit_metro(&t, P2::new(2000.0, 0.0));
+        let p = defaults().mode(RailMode::Metro);
+        let ground = |s: f64| 100.0 + k * s;
+        let found = ramps_on_ground(&mut g, &t, p, &[], &ground);
+        let r = &g.ramps[0];
+        let dh = r.to.height_m(p) - r.from.height_m(p);
+        // The rail top as the terrain profile gives it: the ground plus the level's height, linear
+        // along the ramp, so the ramp's mean gradient; its straight part is steeper by the vertical
+        // curves at its ends.
+        let straight = r.length - p.vertical_radius_m * (dh.abs() / r.length);
+        let grade = k + dh / straight.max(1.0);
+        (g, grade, found)
+    }
+
+    #[test]
+    fn a_ramp_on_flat_ground_stays_as_fitted() {
+        let pis = vec![Pi {
+            x: 1000.0,
+            y: 0.0,
+            radius_m: None,
+            transition_m: None,
+            level: Some(Level::Underground),
+        }];
+        let t = track(pis, 2);
+        let fitted = fit_metro(&t, P2::new(2000.0, 0.0));
+        let (g, _, found) = ramp_on_slope(0.0);
+        assert!(found.is_empty(), "{found:?}");
+        assert_eq!(g.ramps.len(), 1);
+        assert!((g.ramps[0].length - fitted.ramps[0].length).abs() < 1e-6);
+        assert!((g.ramps[0].s0 - fitted.ramps[0].s0).abs() < 1e-6);
+        assert!((g.ramps[0].gradient_permille - fitted.ramps[0].gradient_permille).abs() < 1e-6);
+        assert_eq!(g.zones, fitted.zones);
+    }
+
+    #[test]
+    fn a_ramp_on_a_slope_keeps_the_rail_within_the_maximum_gradient() {
+        let p = defaults().mode(RailMode::Metro);
+        let flat = ramp_on_slope(0.0).0.ramps[0].length;
+        // Going underground (falling) on ground that falls with the chainage: the ground takes
+        // part of the gradient, so the ramp gets longer.
+        let (g, grade, found) = ramp_on_slope(-0.015);
+        let r = &g.ramps[0];
+        assert!(found.is_empty(), "{found:?}");
+        assert!(r.length > flat + 50.0, "{} vs {flat}", r.length);
+        assert!(grade.abs() <= p.max_gradient() + 1e-3, "{grade}");
+        assert!(
+            (r.gradient_permille - p.max_gradient_permille).abs() < 0.5,
+            "{r:?}"
+        );
+        // The ramp still ends at the point where the level changes, and the zones follow it.
+        assert!((r.s1 - 1000.0).abs() < 1e-6, "{r:?}");
+        assert!(g.zones.iter().any(|z| z.ramp == Some(0)
+            && (z.s0 - r.s0).abs() < 1e-6
+            && (z.s1 - r.s1).abs() < 1e-6));
+        // On ground that rises with the chainage the ramp falls against it and is shorter.
+        let (g, grade, _) = ramp_on_slope(0.015);
+        assert!(
+            g.ramps[0].length < flat - 20.0,
+            "{} vs {flat}",
+            g.ramps[0].length
+        );
+        assert!(grade.abs() <= p.max_gradient() + 1e-3, "{grade}");
+    }
+
+    #[test]
+    fn ramps_on_steep_ground_do_not_run_into_each_other() {
+        // Street level, underground from 900 m to 1300 m, street level again from 1600 m.
+        let pi = |x: f64, level: Level| Pi {
+            x,
+            y: 0.0,
+            radius_m: None,
+            transition_m: None,
+            level: Some(level),
+        };
+        let t = track(
+            vec![
+                pi(900.0, Level::Underground),
+                pi(1300.0, Level::Underground),
+                pi(1600.0, Level::Street),
+            ],
+            1,
+        );
+        let mut g = fit_metro(&t, P2::new(2000.0, 0.0));
+        assert_eq!(g.ramps.len(), 2);
+        assert!(g
+            .issues
+            .iter()
+            .all(|i| !RAMP_FINDINGS.contains(&i.msg.key.as_str())));
+        let p = defaults().mode(RailMode::Metro);
+        for k in [p.max_gradient(), -p.max_gradient(), 0.02, -0.02] {
+            let mut on = g.clone();
+            let ground = |s: f64| 100.0 + k * s;
+            let found = ramps_on_ground(&mut on, &t, p, &[], &ground);
+            assert!(found.is_empty(), "{k}: {found:?} {:?}", on.ramps);
+            assert_eq!(on.ramps.len(), 2);
+            assert!(
+                on.ramps[0].s1 <= on.ramps[1].s0 + 0.5,
+                "{k}: {:?}",
+                on.ramps
+            );
+        }
+        // Flat ground gives the fitted ramps.
+        let fitted = g.ramps.clone();
+        ramps_on_ground(&mut g, &t, p, &[], &|_| 100.0);
+        assert_eq!(g.ramps, fitted);
+    }
+
+    #[test]
+    fn a_ramp_on_ground_as_steep_as_the_maximum_stays_on_the_track() {
+        let p = defaults().mode(RailMode::Metro);
+        // Ground falling at the maximum gradient: no length keeps the rail within it, so the ramp
+        // is bounded and fits the track; the terrain check reports the steep ground.
+        let (g, _, found) = ramp_on_slope(-p.max_gradient());
+        let r = &g.ramps[0];
+        assert!(r.s0 >= -1e-6 && r.s1 <= g.length + 1e-6, "{r:?}");
+        assert!(found.is_empty(), "{found:?}");
     }
 
     #[test]

@@ -10,6 +10,9 @@
 //!   surface model), a running mean the remaining noise.
 //! - The rail top is the smoothed ground plus the height of the track's level (street, elevated
 //!   +1 or +2, underground −1 or −2), changing linearly along a ramp between two levels.
+//! - Each ramp is sized again for the smoothed ground under it, so that its rail top climbs or falls
+//!   at the mode's maximum gradient: longer where the ground rises with it, shorter where the ground
+//!   falls away ([`crate::alignment::ramps_on_ground`]).
 //! - Stations are level: the rail top along the platforms is the mean smoothed ground under them
 //!   plus the station's level. A track starting or ending at a station, or at a switch on
 //!   another track, ties in to that height and takes up the difference over a length set by
@@ -385,6 +388,10 @@ pub fn profiles(dz: &mut Design, terrain: &Terrain) {
     }
     let mut h = Heights::default();
     let mut issues: Vec<Issue> = Vec::new();
+    // Ramps sized for the ground under them, before the profiles that follow them.
+    if !terrain.is_empty() {
+        ramps_on_ground(dz, terrain, &mut issues);
+    }
     let ground = |p: P2| {
         let [lon, lat] = dz.proj.to_lonlat(p);
         terrain.height(lon, lat)
@@ -474,6 +481,82 @@ pub fn profiles(dz: &mut Design, terrain: &Terrain) {
     }
     dz.issues.extend(issues);
     dz.heights = h;
+}
+
+/// Purpose: size and place every track's ramps again for the smoothed ground under it (the fitting
+/// sized them for flat ground), so a ramp on a slope keeps its rail top within the mode's maximum
+/// gradient: longer where the ground rises with it, shorter where the ground falls away. A track
+/// with an imported rail top, or without ground data along it, keeps its ramps. The ramp findings
+/// of the fitting, and the switches-on-a-ramp warnings, are given again for the ramps as they now
+/// lie. Side effects: changes the tracks' ramps and level zones and the design's findings; adds
+/// the new findings to `issues`.
+fn ramps_on_ground(dz: &mut Design, terrain: &Terrain, issues: &mut Vec<Issue>) {
+    let proj = dz.proj;
+    let ground = |p: P2| {
+        let [lon, lat] = proj.to_lonlat(p);
+        terrain.height(lon, lat)
+    };
+    let mut moved: Vec<u32> = Vec::new();
+    for k in 0..dz.tracks.len() {
+        let id = dz.tracks[k].id;
+        let Some(t) = dz.doc_track(id) else {
+            continue;
+        };
+        if t.design_profile
+            .as_ref()
+            .is_some_and(|d| !d.pvis.is_empty())
+        {
+            continue;
+        }
+        let g = &dz.tracks[k];
+        if g.ramps.is_empty() {
+            continue;
+        }
+        let p = dz.track_params(id);
+        let s = stations_along(g.length);
+        let raw: Vec<Option<f64>> = s.iter().map(|x| ground(at_s(&g.centre, *x).p)).collect();
+        let Some(filled) = fill(&s, &raw) else {
+            continue;
+        };
+        let sm = smooth(&s, &filled, p.terrain_smoothing_window_m);
+        let clear: Vec<[f64; 2]> = dz
+            .switches
+            .iter()
+            .filter(|sw| sw.track == id)
+            .map(|sw| [sw.s0, sw.s1])
+            .collect();
+        let (t, p) = (t.clone(), p.clone());
+        let at = |x: f64| interp(&s, &sm, x);
+        let found = crate::alignment::ramps_on_ground(&mut dz.tracks[k], &t, &p, &clear, &at);
+        dz.issues.retain(|i| {
+            !(i.ref_id == Some(id) && crate::alignment::RAMP_FINDINGS.contains(&i.msg.key.as_str()))
+        });
+        issues.extend(found);
+        moved.push(id);
+    }
+    // Switches on a ramp, as the design checks give them, for the ramps that moved.
+    let mut redone: Vec<u32> = Vec::new();
+    for sw in &dz.switches {
+        if !moved.contains(&sw.track) {
+            continue;
+        }
+        let Some(g) = dz.track(sw.track) else {
+            continue;
+        };
+        redone.push(sw.id);
+        let no_room =
+            sw.kind == crate::model::SwitchKind::Merge && (sw.s0 < -0.5 || sw.s1 > g.length + 0.5);
+        if !no_room && g.ramps.iter().any(|r| !(sw.s1 < r.s0 || sw.s0 > r.s1)) {
+            issues.push(Issue::warning(
+                msg!("rail.switch.on_ramp", name = &sw.label),
+                sw.toes.first().copied(),
+                sw.id,
+            ));
+        }
+    }
+    dz.issues.retain(|i| {
+        !(i.msg.key == "rail.switch.on_ramp" && i.ref_id.is_some_and(|r| redone.contains(&r)))
+    });
 }
 
 /// Purpose: a rail top as near to `z` as the maximum gradient `g` (m per m) allows: half way between
@@ -1032,6 +1115,72 @@ mod tests {
         assert!(r.iter().zip(&z).all(|(a, b)| (a - b).abs() <= 6.5));
         // Ends further apart than the gradient allows: left as it is, to be reported.
         assert!(within_gradient(&s, &z, 0.02, Some(50.0), Some(80.0)).is_none());
+    }
+
+    /// The sample network of `mode` with track 3 raised onto a viaduct between its street-level
+    /// stations, on ground rising east at `per_mille`: a ramp at each end of the track.
+    fn viaduct_on_slope(mode: crate::params::RailMode, per_mille: f64) -> Design {
+        let mut net = crate::sample::sample(mode, 13.4, 52.5);
+        let t = net.tracks.iter_mut().find(|t| t.id == 3).unwrap();
+        t.level = Level::Elevated;
+        on_ground(&net, per_mille)
+    }
+
+    #[test]
+    fn ramps_on_a_slope_follow_the_ground() {
+        use crate::params::RailMode;
+        for mode in [RailMode::Tram, RailMode::RegionalRail] {
+            let flat = viaduct_on_slope(mode, 0.0);
+            let dz = viaduct_on_slope(mode, 15.0);
+            let (g0, g) = (flat.track(3).unwrap(), dz.track(3).unwrap());
+            let p = dz.track_params(3);
+            assert_eq!(
+                g.ramps.len(),
+                2,
+                "{mode:?} {:?} {:?}",
+                g.ramps,
+                g.vert_levels
+            );
+            // Climbing east the ground adds to the ramp up onto the viaduct, which gets longer than
+            // on flat ground; each ramp's straight part climbs or falls at the maximum gradient.
+            for (r, r0) in g.ramps.iter().zip(&g0.ramps) {
+                if r.to.height_m(p) > r.from.height_m(p) {
+                    assert!(r.length > r0.length + 10.0, "{mode:?} {r:?} {r0:?}");
+                }
+                assert!((r.length - r0.length).abs() > 5.0, "{mode:?} {r:?} {r0:?}");
+                assert!(
+                    (r.gradient_permille - p.max_gradient_permille).abs() < 0.5,
+                    "{mode:?} {r:?}"
+                );
+            }
+            // The rail top keeps within the gradient along the ramps, and on the viaduct between
+            // them it is the viaduct's height above the ground (not evened out).
+            let prof = &dz.heights.tracks[&3];
+            let limit = p.max_gradient_permille + GRADIENT_TOLERANCE_PERMILLE;
+            for (i, gr) in prof.grade_permille.iter().enumerate() {
+                let mid = (prof.s[i] + prof.s[i + 1]) / 2.0;
+                if g.ramps.iter().any(|r| mid > r.s0 && mid < r.s1) {
+                    // Away from the tie-ins to the stations at the ends.
+                    let tie = prof.s[i] < 30.0 || prof.s[i + 1] > g.length - 30.0;
+                    assert!(tie || gr.abs() <= limit, "{mode:?} {gr} ‰ at {mid}");
+                }
+            }
+            let (a, b) = (g.ramps[0].s1, g.ramps[1].s0);
+            let mid = (a + b) / 2.0;
+            let i = prof.s.partition_point(|x| *x < mid);
+            let over = prof.rail[i] - prof.ground_smooth[i];
+            assert!(
+                (over - Level::Elevated.height_m(p)).abs() < 0.5,
+                "{mode:?} {over} m"
+            );
+            assert!(
+                !dz.issues
+                    .iter()
+                    .any(|i| i.ref_id == Some(3) && i.text.contains("ramp")),
+                "{mode:?} {:?}",
+                dz.issues
+            );
+        }
     }
 
     #[test]
