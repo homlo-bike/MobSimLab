@@ -12,8 +12,10 @@ import {
   Optional,
   NotFoundException,
   type OnApplicationBootstrap,
+  type OnModuleDestroy,
   ServiceUnavailableException,
 } from "@nestjs/common";
+import { JobQueue, type JobQueueSpec } from "../jobs/job-queue";
 import { type Kysely, sql } from "kysely";
 import { AuditService, projectChain } from "../audit/audit.service";
 import { type DB, DATABASE, type Database, type RunKind, type RunStatus } from "../db/database";
@@ -419,13 +421,37 @@ export const RESTARTED_WHILE_LOADING =
   "the server restarted while the run's streets were loading; run it again";
 
 /**
+ * The queue the jobs process loads runs' street tiles from (ADR-0054): one run at a time. A job whose jobs process
+ * stopped is taken again once (loading again is safe: a run whose tiles are in is skipped).
+ */
+export const STREET_TILES_QUEUE: JobQueueSpec = {
+  name: "street-tiles",
+  atOnce: 1,
+  expireInSeconds: 3 * 3600,
+  retryLimit: 1,
+};
+
+/** A street tiles job: the run and what `prepareStreets` loads for it. */
+export interface StreetsJob {
+  runId: string;
+  projectId: string;
+  kind: "demand" | "road" | "simulation";
+  tiles: [number, number][];
+  gbfsUrl?: string;
+  simulation?: { roadTiles: number; bikesFor?: [number, number][] };
+}
+
+/** How often the jobs process looks for runs whose street tiles job ended without loading them. */
+const LOST_STREETS_SWEEP_MS = 5 * 60_000;
+
+/**
  * Simulation runs saved with a project (ADR-0003, ADR-0023). Owners and Editors start, stop, run again and
  * delete runs; every
  * member who can read the project sees them. The run is stored first and then queued; a sim-worker process
  * does the work and writes progress and the result to the run.
  */
 @Injectable()
-export class RunsService implements OnApplicationBootstrap {
+export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly log = new Logger("RunsService");
   /**
    * The street tile loading of each run that loads its streets in this process: the newest one alone goes on.
@@ -433,6 +459,9 @@ export class RunsService implements OnApplicationBootstrap {
    * the first, and both queued the run (code review 21 Dec, D4).
    */
   private readonly loading = new Map<string, object>();
+  /** Runs found waiting for streets with no job at the last sweep (`failLost`), failed if still so at the next. */
+  private lostOnce = new Set<string>();
+  private sweep: ReturnType<typeof setInterval> | undefined;
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -447,6 +476,8 @@ export class RunsService implements OnApplicationBootstrap {
     @Optional() private readonly terrain?: TerrainService,
     // Absent in some tests: open pages then see a deleted run's comments go at their next read.
     @Optional() private readonly live?: LiveHub,
+    // Absent in some tests: street tiles then load in this process.
+    @Optional() private readonly jobs?: JobQueue,
   ) {}
 
   /**
@@ -455,6 +486,8 @@ export class RunsService implements OnApplicationBootstrap {
    * stayed "queued" in Saved runs for good (Webtop retest, a demand run whose Overpass request timed out).
    */
   async onApplicationBootstrap(): Promise<void> {
+    // On the queue the jobs process loads them, and a restart of the API does not touch them (`failLost`).
+    if (this.jobs?.queued) return;
     try {
       await this.db
         .updateTable("simulation.run")
@@ -600,13 +633,13 @@ export class RunsService implements OnApplicationBootstrap {
     });
     // A demand or road run is queued once its streets are loaded, in the background (they can take minutes).
     if (streets)
-      void this.prepareStreets(
-        id,
+      await this.loadStreets({
+        runId: id,
         projectId,
-        input.kind === "demand" ? "demand" : "road",
-        streets.tiles,
-        input.kind === "demand" ? input.gbfsUrl : undefined,
-      );
+        kind: input.kind === "demand" ? "demand" : "road",
+        tiles: streets.tiles,
+        ...(input.kind === "demand" && input.gbfsUrl ? { gbfsUrl: input.gbfsUrl } : {}),
+      });
     else await this.enqueue(id);
     return this.get(actor, projectId, id);
   }
@@ -690,14 +723,15 @@ export class RunsService implements OnApplicationBootstrap {
     if (own && (own.road || own.demand)) {
       const road = own.road ? roadTiles(own.road) : [];
       const zones = own.demand ? demandTiles(own.demand) : [];
-      void this.prepareStreets(
+      const gbfsUrl = (sim?.input as StoredInput | undefined)?.demand?.gbfsUrl;
+      await this.loadStreets({
         runId,
         projectId,
-        "simulation",
-        simulationTiles(road, zones),
-        (sim?.input as StoredInput | undefined)?.demand?.gbfsUrl,
-        { roadTiles: road.length, ...(own.demand ? { bikesFor: zones } : {}) },
-      );
+        kind: "simulation",
+        tiles: simulationTiles(road, zones),
+        ...(gbfsUrl ? { gbfsUrl } : {}),
+        simulation: { roadTiles: road.length, ...(own.demand ? { bikesFor: zones } : {}) },
+      });
       return;
     }
     const stored = await this.db
@@ -706,16 +740,22 @@ export class RunsService implements OnApplicationBootstrap {
       .where("id", "=", runId)
       .where("network", "=", "{}")
       .executeTakeFirst();
-    if (stored?.kind === "demand")
-      void this.prepareStreets(
+    if (stored?.kind === "demand") {
+      const gbfsUrl = (stored.input as StoredInput).gbfsUrl;
+      await this.loadStreets({
         runId,
         projectId,
-        "demand",
-        demandTiles(stored.lines),
-        (stored.input as StoredInput).gbfsUrl,
-      );
-    else if (stored?.kind === "road")
-      void this.prepareStreets(runId, projectId, "road", roadTiles(JSON.parse(stored.lines) as RoadScenario));
+        kind: "demand",
+        tiles: demandTiles(stored.lines),
+        ...(gbfsUrl ? { gbfsUrl } : {}),
+      });
+    } else if (stored?.kind === "road")
+      await this.loadStreets({
+        runId,
+        projectId,
+        kind: "road",
+        tiles: roadTiles(JSON.parse(stored.lines) as RoadScenario),
+      });
     else await this.enqueue(runId);
   }
 
@@ -1258,9 +1298,13 @@ export class RunsService implements OnApplicationBootstrap {
       return r.id;
     });
     if (tiles.length)
-      void this.prepareStreets(id, projectId, "simulation", tiles, demand?.gbfsUrl, {
-        roadTiles: roadTiles.length,
-        ...(demand ? { bikesFor: zoneTiles } : {}),
+      await this.loadStreets({
+        runId: id,
+        projectId,
+        kind: "simulation",
+        tiles,
+        ...(demand?.gbfsUrl ? { gbfsUrl: demand.gbfsUrl } : {}),
+        simulation: { roadTiles: roadTiles.length, ...(demand ? { bikesFor: zoneTiles } : {}) },
       });
     else await this.enqueue(id);
     return this.get(actor, projectId, id);
@@ -1335,6 +1379,98 @@ export class RunsService implements OnApplicationBootstrap {
         `the zones cover too large an area for one demand run (${tiles.length} street tiles, at most ${MAX_DEMAND_TILES}); use a smaller buffer or fewer lines`,
       );
     return { stored: { kind: "demand", ...input.summary }, network: "{}", lines: input.bundle, tiles };
+  }
+
+  /**
+   * Purpose: have a run's street tiles loaded in the background (`prepareStreets`): by the jobs process when jobs
+   * go on the queue (ADR-0054), else in this process. A run whose job cannot be queued fails with the reason.
+   */
+  private async loadStreets(job: StreetsJob): Promise<void> {
+    if (!this.jobs?.queued) {
+      void this.prepareStreets(job.runId, job.projectId, job.kind, job.tiles, job.gbfsUrl, job.simulation);
+      return;
+    }
+    try {
+      await this.jobs.send(STREET_TILES_QUEUE, job, { singletonKey: job.runId });
+    } catch (e) {
+      this.log.warn(`${job.kind} run ${job.runId}: its street tiles could not be queued: ${String(e)}`);
+      await this.settle(job.runId, "failed", "the run could not be queued; try again in a moment").catch(
+        () => undefined,
+      );
+    }
+  }
+
+  /**
+   * Purpose: in the jobs process (ADR-0054), load the street tiles of the runs the API queues, one at a time, and
+   * look every few minutes for runs whose job ended without loading them (`failLost`).
+   */
+  async workQueue(): Promise<void> {
+    if (!this.jobs) return;
+    await this.failLost().catch((e: unknown) =>
+      this.log.warn(`looking for lost street loadings: ${String(e)}`),
+    );
+    this.sweep = setInterval(() => {
+      void this.failLost().catch((e: unknown) =>
+        this.log.warn(`looking for lost street loadings: ${String(e)}`),
+      );
+    }, LOST_STREETS_SWEEP_MS);
+    this.sweep.unref?.();
+    await this.jobs.work<StreetsJob>(STREET_TILES_QUEUE, (job) => this.fromQueue(job));
+  }
+
+  onModuleDestroy(): void {
+    clearInterval(this.sweep);
+  }
+
+  /**
+   * Purpose: load a queued job's street tiles, unless the run no longer waits for them: stopped, paused, deleted,
+   * or loaded already (by an earlier try of the job, or an earlier job of a run paused and resumed meanwhile).
+   */
+  private async fromQueue(job: StreetsJob): Promise<void> {
+    const waiting = await this.db
+      .selectFrom("simulation.run")
+      .select("id")
+      .where("id", "=", job.runId)
+      .where("status", "=", "queued")
+      .where("job_id", "is", null)
+      .where(sql<number>`strpos(network, '"tiles_gz"')`, "=", 0)
+      .executeTakeFirst();
+    if (!waiting) return;
+    await this.prepareStreets(job.runId, job.projectId, job.kind, job.tiles, job.gbfsUrl, job.simulation);
+  }
+
+  /**
+   * Purpose: fail the runs that wait for their streets with no job to load them (a job lost with its process, or
+   * one that could not be queued). A run is failed when two sweeps in a row find it so, so a run whose job is
+   * being sent as the sweep looks is left alone.
+   */
+  private async failLost(): Promise<void> {
+    if (!this.jobs) return;
+    const rows = await this.db
+      .selectFrom("simulation.run")
+      .select("id")
+      .where("status", "=", "queued")
+      .where("job_id", "is", null)
+      .where("kind", "in", ["demand", "road", "simulation"])
+      .where(sql<number>`strpos(network, '"tiles_gz"')`, "=", 0)
+      .execute();
+    const lost = new Set<string>();
+    for (const { id } of rows) {
+      if (await this.jobs.pending(STREET_TILES_QUEUE, id)) continue;
+      if (!this.lostOnce.has(id)) {
+        lost.add(id);
+        continue;
+      }
+      this.log.warn(`run ${id}: its street tiles job ended without loading them; marking it failed`);
+      await this.db
+        .updateTable("simulation.run")
+        .set({ status: "failed", error: RESTARTED_WHILE_LOADING, finished_at: new Date(), progress: null })
+        .where("id", "=", id)
+        .where("status", "=", "queued")
+        .where("job_id", "is", null)
+        .execute();
+    }
+    this.lostOnce = lost;
   }
 
   /**

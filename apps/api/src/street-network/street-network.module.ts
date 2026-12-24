@@ -1,4 +1,6 @@
 import { Module } from "@nestjs/common";
+import { APP_CONFIG } from "../config/config.module";
+import type { AppConfig } from "../config/env";
 import { INTERACTIVE_DEADLINE_MS, OverpassClient } from "../gateway/overpass.client";
 import { StreetNetworkController } from "./street-network.controller";
 import { StreetNetworkService } from "./street-network.service";
@@ -10,8 +12,11 @@ import { StreetNetworkService } from "./street-network.service";
     StreetNetworkService,
     {
       provide: OverpassClient,
-      // Street tiles use up to 3 of a server's slots at once (the main mirror has 8; O76).
-      useFactory: () => new OverpassClient({ deadlineMs: INTERACTIVE_DEADLINE_MS, parallel: 3 }),
+      // Street tiles use up to 3 of a server's slots at once (the main mirror has 8; O76); the jobs process, which
+      // loads runs' tiles, 2 more.
+      useFactory: (config?: AppConfig) =>
+        new OverpassClient({ deadlineMs: INTERACTIVE_DEADLINE_MS, parallel: config?.jobsProcess ? 2 : 3 }),
+      inject: [{ token: APP_CONFIG, optional: true }],
     },
   ],
   exports: [StreetNetworkService],

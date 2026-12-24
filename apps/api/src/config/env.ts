@@ -124,6 +124,8 @@ export interface AppConfig {
   jobs?: "here" | "queue";
   /** Most database connections this process opens. Absent: 10 (the API); the jobs process sets 5. */
   dbPoolMax?: number;
+  /** Set in the jobs process (`src/jobs.ts`): the API's upkeep (moving kept heights) runs in the API alone. */
+  jobsProcess?: boolean;
 }
 
 /** The OIDC provider used for the first login (more providers are added in the setup wizard later). */

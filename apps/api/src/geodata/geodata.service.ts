@@ -276,7 +276,8 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     @Optional() private readonly jobs?: JobQueue,
     @Optional() live?: LiveHub,
   ) {
-    // Imports on the queue end in the jobs process: the API learns of it from the database's announcements.
+    // Imports on the queue end in the jobs process, and are removed in the API: each process learns of the other's
+    // changes from the database's announcements, and drops what its readers kept.
     if (jobs?.queued) {
       live?.watch((projectId, kind) => kind === "imports" && this.importsMoved(projectId));
       live?.watchMissed((since) => void this.importsMissed(since));

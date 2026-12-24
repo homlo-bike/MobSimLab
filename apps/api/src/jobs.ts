@@ -9,6 +9,7 @@ import { NestWinstonLogger } from "./logging/nest-logger";
 import { watchProcess } from "./logging/process-watch";
 import { GeodataService } from "./geodata/geodata.service";
 import { PopulationLayersService } from "./population/layers.service";
+import { RunsService } from "./simulation/runs.service";
 
 /** Most database connections the jobs process opens: the API keeps its own 10 (ADR-0054). */
 const JOBS_DB_POOL = 5;
@@ -22,7 +23,7 @@ async function bootstrap(): Promise<void> {
   setDownloadPartTag("jobs");
   let config;
   try {
-    config = { ...loadConfig(), jobs: "queue" as const, dbPoolMax: JOBS_DB_POOL };
+    config = { ...loadConfig(), jobs: "queue" as const, dbPoolMax: JOBS_DB_POOL, jobsProcess: true };
   } catch (e) {
     if (e instanceof ConfigError) {
       process.stderr.write(`${e.message}\n`);
@@ -36,6 +37,7 @@ async function bootstrap(): Promise<void> {
   app.enableShutdownHooks();
   await app.get(PopulationLayersService).workQueue();
   await app.get(GeodataService).workQueue();
+  await app.get(RunsService).workQueue();
 }
 
 void bootstrap();

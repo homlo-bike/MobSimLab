@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { AuditService } from "../audit/audit.service";
 import { GbfsClient } from "../gateway/gbfs.client";
+import { JobQueueModule } from "../jobs/job-queue.module";
 import { ProjectsService } from "../projects/projects.service";
 import { StreetNetworkModule } from "../street-network/street-network.module";
 import { TerrainModule } from "../terrain/terrain.module";
@@ -14,7 +15,7 @@ import { LineDesignService } from "./line-design.service";
  * (ADR-0035 §7) share one pg-boss client.
  */
 @Module({
-  imports: [StreetNetworkModule, TerrainModule],
+  imports: [JobQueueModule, StreetNetworkModule, TerrainModule],
   providers: [
     AuditService,
     DrawnNetworkService,
