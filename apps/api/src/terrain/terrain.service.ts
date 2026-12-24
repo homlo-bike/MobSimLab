@@ -1,5 +1,8 @@
+import { APP_CONFIG } from "../config/config.module";
+import type { AppConfig } from "../config/env";
 import { ProjectDataCache } from "../projects/data-cache";
 import {
+  Inject,
   Injectable,
   Logger,
   type OnApplicationBootstrap,
@@ -225,6 +228,7 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
     @Optional() private readonly fallback?: OpenElevationClient,
     @Optional() private readonly kept?: ProjectDataCache,
     @Optional() private readonly tiles?: TerrainTilesClient,
+    @Optional() @Inject(APP_CONFIG) private readonly config?: AppConfig,
   ) {
     // A new or removed elevation import changes the project's heights.
     imported?.onChange?.((projectId) => {
@@ -232,9 +236,12 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
     });
   }
 
-  /** Purpose: start moving heights kept a point at a time into their tiles, a minute after the API starts. */
+  /**
+   * Purpose: start moving heights kept a point at a time into their tiles, a minute after the API starts (not in
+   * the jobs process, which loads road runs' heights only).
+   */
   onApplicationBootstrap(): void {
-    if (this.kept) this.scheduleMove(MOVE_POINTS_AGAIN_MS);
+    if (this.kept && !this.config?.jobsProcess) this.scheduleMove(MOVE_POINTS_AGAIN_MS);
   }
 
   onModuleDestroy(): void {

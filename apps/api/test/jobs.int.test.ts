@@ -11,6 +11,9 @@ import { HrslClient } from "../src/gateway/hrsl.client";
 import { GeodataService } from "../src/geodata/geodata.service";
 import { JobsModule } from "../src/jobs/jobs.module";
 import { PopulationLayersService } from "../src/population/layers.service";
+import { RunQueue } from "../src/simulation/queue";
+import { RESTARTED_WHILE_LOADING, RunsService } from "../src/simulation/runs.service";
+import { StreetNetworkService } from "../src/street-network/street-network.service";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
@@ -19,7 +22,7 @@ import { buildTiff, buildZip } from "./support/tiff";
 /**
  * Integration: the jobs process (ADR-0054). With `MOBSIMLAB_JOBS=queue` the API puts population and map data
  * imports on their queues and runs nothing itself; the jobs process (here a second Nest context, as `src/jobs.ts`
- * builds it) takes them, and the layer or import turns ready.
+ * builds it) takes them, and the layer or import turns ready. Runs' street tiles load there too.
  */
 describe("jobs process", () => {
   let db: TestDatabase;
@@ -146,6 +149,7 @@ describe("jobs process", () => {
     await jobs.init();
     await jobs.get(PopulationLayersService).workQueue();
     await jobs.get(GeodataService).workQueue();
+    await jobs.get(RunsService).workQueue();
 
     let layer: { status: string; featureCount: number; peopleTotal: number } | undefined;
     for (let i = 0; i < 300; i++) {
@@ -218,4 +222,89 @@ describe("jobs process", () => {
     }
     expect(last).toMatchObject({ id, status: "cancelled" });
   }, 120_000);
+
+  it("leaves a run's street tiles to the jobs process, which loads them and queues the run", async () => {
+    const project = (await get("/api/projects")).body.projects[0].id as string;
+    const me = (await get("/api/auth/me")).body.user.id as string;
+    // A simulation with one street line, saved before its tiles are loaded.
+    const road = { lines: [{ legs: [{ coords: [[6.11, 49.6]] }] }], depots: [] };
+    const su = await db.superuser();
+    const { rows } = await su.query(
+      `INSERT INTO simulation.run (project_id, kind, input, network, lines, created_by)
+       VALUES ($1, 'simulation', '{}', '{"rail":null}', $2, $3) RETURNING id`,
+      [project, JSON.stringify({ road }), me],
+    );
+    const id = rows[0].id as string;
+    const empty = '<?xml version="1.0"?><osm version="0.6"></osm>';
+    const here = vi.spyOn(app.get(StreetNetworkService), "tile").mockResolvedValue(empty);
+    const there = vi.spyOn(jobs!.get(StreetNetworkService), "tile").mockResolvedValue(empty);
+    const send = vi
+      .spyOn(jobs!.get(RunQueue), "send")
+      .mockResolvedValue("00000000-0000-4000-8000-000000000002");
+
+    await (app.get(RunsService) as unknown as { requeue(p: string, r: string): Promise<void> }).requeue(
+      project,
+      id,
+    );
+    for (let i = 0; i < 300 && !send.mock.calls.length; i++) await new Promise((r) => setTimeout(r, 100));
+
+    // Loaded in the jobs process alone, and queued once for the simulation worker.
+    expect(here).not.toHaveBeenCalled();
+    expect(there).toHaveBeenCalled();
+    expect(send).toHaveBeenCalledTimes(1);
+    const run = await su.query(`SELECT status, job_id, network FROM simulation.run WHERE id = $1`, [id]);
+    expect(run.rows[0]).toMatchObject({ status: "queued", job_id: "00000000-0000-4000-8000-000000000002" });
+    expect(JSON.parse(run.rows[0].network)).toMatchObject({ rail: null, tiles_gz: expect.any(String) });
+
+    // A job taken again (its process stopped) skips the run whose tiles are in, so it is not loaded or queued twice.
+    there.mockClear();
+    await (jobs!.get(RunsService) as unknown as { fromQueue(j: object): Promise<void> }).fromQueue({
+      runId: id,
+      projectId: project,
+      kind: "simulation",
+      tiles: [[1, 2]],
+      simulation: { roadTiles: 1 },
+    });
+    expect(there).not.toHaveBeenCalled();
+    expect(send).toHaveBeenCalledTimes(1);
+    await su.end();
+  }, 120_000);
+
+  it("fails a run left waiting for its streets with no job, at the second look", async () => {
+    const project = (await get("/api/projects")).body.projects[0].id as string;
+    const me = (await get("/api/auth/me")).body.user.id as string;
+    const su = await db.superuser();
+    const { rows } = await su.query(
+      `INSERT INTO simulation.run (project_id, kind, input, network, lines, created_by)
+       VALUES ($1, 'road', '{}', '{}', '{}', $2) RETURNING id`,
+      [project, me],
+    );
+    const id = rows[0].id as string;
+    const sweep = () => (jobs!.get(RunsService) as unknown as { failLost(): Promise<void> }).failLost();
+    const status = async () =>
+      (await su.query(`SELECT status, error FROM simulation.run WHERE id = $1`, [id])).rows[0];
+
+    await sweep();
+    expect(await status()).toMatchObject({ status: "queued" });
+    await sweep();
+    expect(await status()).toMatchObject({ status: "failed", error: RESTARTED_WHILE_LOADING });
+    await su.end();
+  }, 60_000);
+
+  it("drops what the jobs process kept of an import the API removes", async () => {
+    const project = (await get("/api/projects")).body.projects[0].id as string;
+    const su = await db.superuser();
+    const { rows } = await su.query(
+      `SELECT id FROM geo.import WHERE project_id = $1 AND status = 'done' LIMIT 1`,
+      [project],
+    );
+    await su.end();
+    const id = rows[0].id as string;
+    const changed = vi.spyOn(jobs!.get(GeodataService) as unknown as { changed(p: string): void }, "changed");
+    expect(
+      (await write(request(server()).delete(`/api/projects/${project}/geodata/imports/${id}`))).status,
+    ).toBe(204);
+    for (let i = 0; i < 100 && !changed.mock.calls.length; i++) await new Promise((r) => setTimeout(r, 100));
+    expect(changed).toHaveBeenCalledWith(project);
+  }, 60_000);
 });
