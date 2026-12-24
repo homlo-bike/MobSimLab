@@ -216,6 +216,18 @@ impl Network {
         let c = self.changeovers.iter().map(|o| o.id);
         s.chain(t).chain(w).chain(y).chain(c).max().unwrap_or(0) + 1
     }
+    /// Purpose: a track of the drawing by id.
+    pub fn track(&self, id: u32) -> Option<&Track> {
+        self.tracks.iter().find(|t| t.id == id)
+    }
+    /// Purpose: a station of the drawing by id.
+    pub fn station(&self, id: u32) -> Option<&Station> {
+        self.stations.iter().find(|s| s.id == id)
+    }
+    /// Purpose: a switch of the drawing by id.
+    pub fn switch(&self, id: u32) -> Option<&Switch> {
+        self.switches.iter().find(|s| s.id == id)
+    }
 }
 
 /// A station: platforms with one track per platform edge (ADR-0030 point 1).
