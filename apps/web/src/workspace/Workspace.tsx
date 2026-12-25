@@ -8,7 +8,7 @@ import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
 import { useCalculatedResults } from "./useCalculatedResults";
 import { useStoryMap } from "./useStoryMap";
-import { type Build, SUGGEST_LINES, useCreateTools } from "./useCreateTools";
+import { type Build, useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
@@ -31,7 +31,6 @@ import { CalcProgressBar, NotCalculatedNotice, CalcJob } from "../projects/CalcP
 import { projectTimetable } from "../features/benefits/timetable";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
-import type { FaresDoc } from "../features/fares/model";
 import type { PluginLineInput } from "../features/journey-planner/network";
 import type { Timetable } from "../features/journey-planner/types";
 import type { SchematicDoc } from "../features/schematic/Schematic";
@@ -51,9 +50,7 @@ import { engineErrorText } from "../i18n/engine";
 import type { MessageKey } from "../i18n/messages";
 import { lineToolId, pluginLineOf, type PluginLinesDoc, type SavedPluginLine } from "../kits/saved";
 import type { DemandZone } from "../kits/ZoneEditor";
-import { MapView } from "../map/MapView";
 import { MapDataPanel } from "../features/geodata/MapDataPanel";
-import { MapToolButton, MapToolGroup } from "../map/MapTools";
 import { pluginTabs } from "../plugins/registry";
 import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
 import {
@@ -78,38 +75,34 @@ import { checkSettingsFrom } from "./checkRules";
 import { JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { isOn, type LayerStack } from "../map/layerStack";
-import { LayerStackContext } from "../map/layerStackContext";
-import { PinnedLayers, PINNABLE, projectElements, type ProjectContent } from "./PinnedLayers";
+import { PINNABLE, projectElements, type ProjectContent } from "./PinnedLayers";
 import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
 import { RunsWatcher } from "../projects/RunsWatcher";
 import { COMMENT_KIND } from "../shell/CommentNoticeList";
-import { OtherModesLayer } from "./OtherModesLayer";
-import { OtherProjectLayers } from "./OtherProjectLayers";
 import { useOtherProjectRows } from "./OtherProjectsPanel";
 import type { OtherProjectsDoc } from "../features/other-projects/snapshot";
 import { chapterFrom, viewOf, withoutView } from "../features/story/story";
-import { HelperLayers, helperLegends } from "./HelperLayers";
-import { FleetLayer } from "./FleetLayer";
+import { helperLegends } from "./HelperLayers";
+import { WorkspaceMap } from "./WorkspaceMap";
 import { useHeldWhileHidden } from "../shell/usePageVisible";
 import { isPhone } from "../shell/coarsePointer";
 import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import { PROJECT_TOUR, Tour } from "../shell/Tour";
-import { calendarFrom, simulationYearsFrom } from "./calendar";
+import { calendarFrom } from "./calendar";
 import { WeekendContext } from "./dayTypeLabel";
-import { type PreferencesDoc, sameNameStationM, streetRulesFrom, helperColorsFrom } from "./preferences";
+import { type PreferencesDoc, streetRulesFrom, helperColorsFrom } from "./preferences";
 import { VehiclesOffContext } from "./projectVehicles";
 import { drawnBox } from "../features/area/drawnBox";
 import { useAreaZoom } from "../features/area/useAreaZoom";
 import { useDrawings } from "./useDrawings";
 import { TablesTab } from "./TablesTab";
 import { ScenariosContext, useScenarios } from "../features/scenarios/useScenarios";
-import { CreateTools } from "./CreateTools";
 import { GisPanel } from "./GisPanel";
 import { SimulationFindingsProvider } from "../features/capacity/simulationFindings";
 import { type SimView, SimulatorPanel } from "./SimulatorPanel";
 import { RIDERSHIP_PART, riderSimulations } from "../features/sim-lab/api";
-import { type GisView, GisTools } from "./GisTools";
+import type { GisView } from "./GisTools";
 import { PluginFrame } from "../plugins/code/PluginFrame";
 import { STATIC_VIEWER } from "../static/mode";
 import {
@@ -121,15 +114,12 @@ import {
   useLive,
   useProjectsFeed,
 } from "../collab/live";
-import { PeerOutlines } from "../collab/PeerOutlines";
 import { peopleOf } from "../collab/PeopleBar";
-import { ShareWhere } from "../collab/ShareWhere";
 import { ShareReport } from "../collab/ShareReport";
 import { useAgentChat } from "../features/agent-chat/chat";
 import { AgentChatSharing } from "../features/agent-chat/AgentChatPanel";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
-import { MapComments } from "../features/comments/MapComments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
 import { CommentsPanel } from "../features/comments/CommentsPanel";
 import { useCommentNotices } from "../features/comments/notices";
@@ -142,18 +132,11 @@ import { HolidaysKeeper } from "./HolidaysKeeper";
 const PHONE_TOUR = PROJECT_TOUR.filter((s) => s.tab !== "create");
 
 // Editors and screens downloaded when first opened, so opening a project fetches only the tab shown.
-const CargoBikeTab = lazyNamed(() => import("../features/cargo-bike/CargoBikeTab"), "CargoBikeTab");
-const JourneyOnDay = lazyNamed(() => import("../features/journey-planner/JourneyOnDay"), "JourneyOnDay");
 const Schematic = lazyNamed(() => import("../features/schematic/Schematic"), "Schematic");
-const StreetLayoutLayer = lazyNamed(
-  () => import("../features/street-layout/StreetLayoutLayer"),
-  "StreetLayoutLayer",
-);
 const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
 const TrackImport = lazyNamed(() => import("../features/railways/TrackImport"), "TrackImport");
 const ProjectPreferences = lazyNamed(() => import("./ProjectPreferences"), "ProjectPreferences");
 const StoryPanel = lazyNamed(() => import("../features/story/StoryPanel"), "StoryPanel");
-const StoryPresenter = lazyNamed(() => import("../features/story/StoryPresenter"), "StoryPresenter");
 
 type IconFn = (p: { size?: number }) => ReactNode;
 const TAB_ICONS: Record<CoreTab, IconFn> = {
@@ -1071,268 +1054,99 @@ export function Workspace({
         />
       )}
       <main className="relative flex min-h-0 flex-1 flex-col overflow-clip md:flex-row">
-        <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${onMap ? "" : "hidden"}`}>
-          <div
-            className={
-              storyShown
-                ? "fixed inset-0 z-[70] bg-white [&_.maplibregl-ctrl-top-right]:hidden"
-                : "relative min-h-0 flex-1"
-            }
-          >
-            <LayerStackContext.Provider value={stackState}>
-              <MapView onReady={setMap} legends={legends} />
-            </LayerStackContext.Provider>
-            {/* Story mode: a button under the Sim Lab map's zoom and north buttons switches to the story and back. */}
-            {project && (tab === "simulator" || tab === "story") && !storyShown && (
-              <MapToolGroup map={map} label={t("story.title")}>
-                <MapToolButton
-                  label={tab === "story" ? t("layout.storyExit") : t("layout.story")}
-                  icon={tab === "story" ? <CloseIcon size={17} /> : <StoryIcon size={17} />}
-                  pressed={tab === "story"}
-                  testId="story-mode"
-                  onClick={() => onTab(tab === "story" ? "simulator" : "story")}
-                />
-              </MapToolGroup>
-            )}
-            {storyShown && (
-              <Suspense fallback={null}>
-                <StoryPresenter
-                  chapters={chapters}
-                  index={Math.max(
-                    0,
-                    chapters.findIndex((c) => c.id === storyChapter?.id),
-                  )}
-                  onIndex={(i) => setStoryPick(chapters[i]?.id ?? null)}
-                  onClose={() => setPresenting(false)}
-                />
-              </Suspense>
-            )}
-            {project && live.connected && <PeerOutlines map={map} peers={live.peers} nameOf={peerName} />}
-            {project && live.connected && (
-              <ShareWhere
-                send={live.send}
-                tab={tab}
-                view={
-                  tab === "create" ? (chosen ?? null) : tab === "simulator" ? sim : tab === "gis" ? gis : null
-                }
-                street={
-                  tab === "create" &&
-                  chosen === "street" &&
-                  editedStreet !== null &&
-                  savedStreet[editedStreet]?.id
-                    ? { id: savedStreet[editedStreet]!.id!, view: line?.view ?? null }
-                    : null
-                }
-                selected={tab === "create" ? selected : null}
-              />
-            )}
-            {project && drawings.loaded && onMap && (
-              <FleetLayer
-                map={map}
-                visible={isOn(stack, "element:vehicles") && tab !== "simulator"}
-                depots={depotsDoc?.depots ?? NO_DEPOTS}
-                streetLines={savedStreet}
-                fleet={fleetRaw ? fleet : null}
-                prefs={backdropValues}
-                railway={backdropRailway}
-                onOpenDepots={
-                  editable && !phone
-                    ? () => {
-                        if (tab !== "create") onTab("create");
-                        setBuild("depots");
-                      }
-                    : undefined
-                }
-              />
-            )}
-            {/* Map pins and comments on streets, on every map tab (Map layers switches them). Tapping one opens it,
-              except on the Create tab's editors, which take the taps. */}
-            {project && drawings.loaded && onMap && (
-              <MapComments
-                map={map}
-                visible={isOn(stack, "element:comments")}
-                clickable={!(tab === "create" && editable)}
-              />
-            )}
-            {project && drawings.loaded && pinned.size > 0 && (
-              <PinnedLayers map={map} pinned={pinned} content={pinContent} />
-            )}
-            {project && drawings.loaded && onMap && (
-              <HelperLayers
-                map={map}
-                buildings={isOn(stack, "helper:buildings")}
-                streets={isOn(stack, "helper:streets")}
-                railway={backdropRailway}
-                streetLines={savedStreet}
-                colors={helperColors}
-                checkBuildings={checkBuildings}
-              />
-            )}
-            {/* The street layout (streets, lanes, junctions, bridges, tunnels), the same on every map tab and
-              read-only: on the GIS tab the street setup tool draws it itself, with its editing tools on top. */}
-            {project && drawings.loaded && onMap && tab !== "gis" && (
-              <Suspense fallback={null}>
-                <StreetLayoutLayer
-                  map={map}
-                  setups={setups}
-                  junctions={junctionSetups}
-                  trafficSide={streetRules.traffic_side}
-                />
-              </Suspense>
-            )}
-            {/* Other projects picked in Map layers, read-only, from the snapshot saved with this project. */}
-            {project && drawings.loaded && onMap && (otherProjects?.layers.length ?? 0) > 0 && (
-              <OtherProjectLayers
-                map={map}
-                layers={otherProjects!.layers}
-                isOn={(id) => isOn(stack, `project:${id}`)}
-              />
-            )}
-            {/* The drawn network (track, stations, platforms, street lines and stops, depots) stays in view on
-              every map tab: faded under the tool in use on Create, and as the backdrop elsewhere. Each kind of
-              thing is switched on or off in Map layers. */}
-            {project && drawings.loaded && onMap && (
-              <OtherModesLayer
-                map={map}
-                active={
-                  tab === "create" && editable && !(chosen === "street" && editedStreet === null)
-                    ? (lineKey ?? chosen)
-                    : null
-                }
-                railway={backdropRailway}
-                // The line open in the street tool draws its own stops (its handles).
-                streetLines={
-                  tab === "create" && editable && chosen === "street" && editedStreet !== null
-                    ? otherStreet
-                    : savedStreet
-                }
-                depots={depotsDoc?.depots ?? NO_DEPOTS}
-                pluginLines={pluginSaved}
-              />
-            )}
-            {tab === "create" && (
-              <CreateTools
-                project={project}
-                drawings={drawings}
-                projectId={projectId}
-                editable={editable}
-                chosen={chosen}
-                chosenPlugin={chosenPlugin}
-                setBuild={setBuild}
-                map={map}
-                panel={panel}
-                preferences={preferences}
-                setups={setups}
-                delays={delays}
-                streetRules={streetRules}
-                savedStreet={savedStreet}
-                suggestStreet={
-                  editable
-                    ? {
-                        preferences,
-                        simulated: simRiders,
-                        demandRuns,
-                        area: areaView?.polygons,
-                        onAdd: addStreetLines,
-                      }
-                    : undefined
-                }
-                suggestFirst={streetIndex === SUGGEST_LINES}
-                openSuggest={() => switchStreet(SUGGEST_LINES)}
-                editedStreet={editedStreet}
-                streetSwitch={streetSwitch}
-                frameStreet={framePick === streetSwitch}
-                onStreetFramed={() => setFramePick(-1)}
-                switchStreet={switchStreet}
-                setLine={setLine}
-                saveStreet={saveStreet}
-                deleteStreet={deleteStreet}
-                cancelStreet={cancelStreet}
-                streetIsNew={streetIsNew}
-                otherStreet={otherStreet}
-                pickDepot={pickDepot}
-                railTopology={railTopology}
-                setRailTopology={setRailTopology}
-                depotsDoc={depotsDoc}
-                depots={depotsDoc?.depots ?? NO_DEPOTS}
-                designValues={designValues}
-                designTexts={designTexts}
-                switchChoice={switchChoice}
-                existingRailways={existingRailways}
-                area={areaView?.polygons}
-                onOpenArea={() => onTab("preferences")}
-                railway={railway}
-                lineKey={lineKey}
-                toolKeys={toolKeys}
-                pluginSaved={pluginSaved}
-                savePluginLine={savePluginLine}
-                lineList={lineList}
-                setDemandZones={setDemandZones}
-              />
-            )}
-            {tab === "gis" && (
-              <GisTools
-                project={project}
-                drawings={drawings}
-                api={api}
-                projectId={projectId}
-                gis={gis}
-                editable={editable}
-                map={map}
-                panel={panel}
-                regions={regions}
-                regionCurrency={currency?.code ?? costInfo?.currency ?? null}
-                networkTimetable={networkTimetable}
-                preferences={preferences}
-                setups={setups}
-                changeSetups={changeSetups}
-                junctionSetups={junctionSetups}
-                changeJunctions={changeJunctions}
-                delays={delays}
-                trafficSide={streetRules.traffic_side}
-                savedStreet={savedStreet}
-              />
-            )}
-            {project && drawings.loaded && pluginTab?.view === "cargo-bike" && (
-              <Suspense fallback={null}>
-                <CargoBikeTab
-                  key={`${projectId}-${drawings.generation("cargo-bike")}`}
-                  map={map}
-                  panel={panel}
-                  doc={drawings.doc<CargoBikeDoc>("cargo-bike")}
-                  onDoc={editable ? (d) => drawings.set("cargo-bike", d) : undefined}
-                  setups={setups}
-                  currency={currency}
-                />
-              </Suspense>
-            )}
-            {project && tab === "simulator" && sim === "journey" && (
-              <Suspense fallback={null}>
-                <JourneyOnDay
-                  map={map}
-                  panel={panel}
-                  savedStreet={savedStreet}
-                  weekdayRail={railLines}
-                  railway={railway}
-                  cal={calendarFrom(preferences)}
-                  years={simulationYearsFrom(preferences)}
-                  values={preferences?.values ?? null}
-                  pluginLines={pluginLineList}
-                  demandZones={demandZoneList}
-                  sameNameM={sameNameStationM(preferences?.values)}
-                  projectSettings={journeySettings}
-                  stationNet={stationNet}
-                  schematic={drawings.doc<SchematicDoc>("schematic")}
-                  fares={drawings.doc<FaresDoc>("fares")}
-                  farePrices={farePrices}
-                  parkValues={parkValues}
-                />
-              </Suspense>
-            )}
-          </div>
-          {/* App settings: the messages of the map tools, docked under the map instead of floating over it. */}
-          {onMap && <MessageConsole comments={consoleComments} agentChat={agentChat} />}
-        </div>
+        <WorkspaceMap
+          onMap={onMap}
+          tab={tab}
+          onTab={onTab}
+          project={project}
+          projectId={projectId}
+          editable={editable}
+          phone={phone}
+          drawings={drawings}
+          api={api}
+          map={map}
+          setMap={setMap}
+          panel={panel}
+          legends={legends}
+          stackState={stackState}
+          stack={stack}
+          storyShown={storyShown}
+          chapters={chapters}
+          storyChapter={storyChapter}
+          setStoryPick={setStoryPick}
+          setPresenting={setPresenting}
+          live={live}
+          peerName={peerName}
+          sim={sim}
+          gis={gis}
+          selected={selected}
+          line={line}
+          depotsDoc={depotsDoc}
+          fleetRaw={fleetRaw}
+          fleet={fleet}
+          backdropValues={backdropValues}
+          backdropRailway={backdropRailway}
+          pinned={pinned}
+          pinContent={pinContent}
+          helperColors={helperColors}
+          checkBuildings={checkBuildings}
+          junctionSetups={junctionSetups}
+          otherProjects={otherProjects}
+          pluginTab={pluginTab}
+          chosen={chosen}
+          chosenPlugin={chosenPlugin}
+          setBuild={setBuild}
+          preferences={preferences}
+          setups={setups}
+          delays={delays}
+          streetRules={streetRules}
+          savedStreet={savedStreet}
+          simRiders={simRiders}
+          demandRuns={demandRuns}
+          areaView={areaView}
+          addStreetLines={addStreetLines}
+          streetIndex={streetIndex}
+          editedStreet={editedStreet}
+          streetSwitch={streetSwitch}
+          framePick={framePick}
+          setFramePick={setFramePick}
+          switchStreet={switchStreet}
+          setLine={setLine}
+          saveStreet={saveStreet}
+          deleteStreet={deleteStreet}
+          cancelStreet={cancelStreet}
+          streetIsNew={streetIsNew}
+          otherStreet={otherStreet}
+          pickDepot={pickDepot}
+          railTopology={railTopology}
+          setRailTopology={setRailTopology}
+          designValues={designValues}
+          designTexts={designTexts}
+          switchChoice={switchChoice}
+          existingRailways={existingRailways}
+          railway={railway}
+          lineKey={lineKey}
+          toolKeys={toolKeys}
+          pluginSaved={pluginSaved}
+          savePluginLine={savePluginLine}
+          lineList={lineList}
+          setDemandZones={setDemandZones}
+          regions={regions}
+          currency={currency}
+          costInfo={costInfo}
+          networkTimetable={networkTimetable}
+          changeSetups={changeSetups}
+          changeJunctions={changeJunctions}
+          railLines={railLines}
+          pluginLineList={pluginLineList}
+          demandZoneList={demandZoneList}
+          journeySettings={journeySettings}
+          stationNet={stationNet}
+          farePrices={farePrices}
+          parkValues={parkValues}
+          consoleComments={consoleComments}
+          agentChat={agentChat}
+        />
 
         {!onMap && project && tab === "preferences" && (
           <div className="min-h-0 flex-1">
