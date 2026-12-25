@@ -1,5 +1,4 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import type { SignalCorridorsDoc } from "../features/signal-plan/types";
 import type { AccessResult } from "../features/accessibility/AccessibilityAnalysis";
 import { useByValue } from "../shell/useByValue";
 import { useLiveDataNote } from "./useLiveDataNote";
@@ -8,10 +7,10 @@ import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
 import { useCalculatedResults } from "./useCalculatedResults";
 import { useStoryMap } from "./useStoryMap";
-import { type Build, useCreateTools } from "./useCreateTools";
+import { useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
 import { useTableEstimates } from "./useTableEstimates";
-import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
+import { BottomTabs, TopTabs } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { schematicNetwork } from "../features/schematic/lines";
 import type { DemandResult } from "../features/demand/api";
@@ -55,8 +54,6 @@ import { pluginTabs } from "../plugins/registry";
 import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
 import {
   CargoBikeIcon,
-  ChevronDownIcon,
-  CloseIcon,
   GearIcon,
   LayersIcon,
   PenIcon,
@@ -81,9 +78,9 @@ import { RunsWatcher } from "../projects/RunsWatcher";
 import { COMMENT_KIND } from "../shell/CommentNoticeList";
 import { useOtherProjectRows } from "./OtherProjectsPanel";
 import type { OtherProjectsDoc } from "../features/other-projects/snapshot";
-import { chapterFrom, viewOf, withoutView } from "../features/story/story";
 import { helperLegends } from "./HelperLayers";
 import { WorkspaceMap } from "./WorkspaceMap";
+import { SidePanel } from "./SidePanel";
 import { useHeldWhileHidden } from "../shell/usePageVisible";
 import { isPhone } from "../shell/coarsePointer";
 import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
@@ -98,9 +95,8 @@ import { useAreaZoom } from "../features/area/useAreaZoom";
 import { useDrawings } from "./useDrawings";
 import { TablesTab } from "./TablesTab";
 import { ScenariosContext, useScenarios } from "../features/scenarios/useScenarios";
-import { GisPanel } from "./GisPanel";
 import { SimulationFindingsProvider } from "../features/capacity/simulationFindings";
-import { type SimView, SimulatorPanel } from "./SimulatorPanel";
+import type { SimView } from "./SimulatorPanel";
 import { RIDERSHIP_PART, riderSimulations } from "../features/sim-lab/api";
 import type { GisView } from "./GisTools";
 import { PluginFrame } from "../plugins/code/PluginFrame";
@@ -121,7 +117,6 @@ import { AgentChatSharing } from "../features/agent-chat/AgentChatPanel";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
-import { CommentsPanel } from "../features/comments/CommentsPanel";
 import { useCommentNotices } from "../features/comments/notices";
 import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
@@ -136,7 +131,6 @@ const Schematic = lazyNamed(() => import("../features/schematic/Schematic"), "Sc
 const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
 const TrackImport = lazyNamed(() => import("../features/railways/TrackImport"), "TrackImport");
 const ProjectPreferences = lazyNamed(() => import("./ProjectPreferences"), "ProjectPreferences");
-const StoryPanel = lazyNamed(() => import("../features/story/StoryPanel"), "StoryPanel");
 
 type IconFn = (p: { size?: number }) => ReactNode;
 const TAB_ICONS: Record<CoreTab, IconFn> = {
@@ -932,18 +926,6 @@ export function Workspace({
       </div>
     );
 
-  const panelLabel =
-    tab === "simulator" || tab === "story"
-      ? tabLabel(tab)
-      : tab === "create"
-        ? chosen === "rail"
-          ? t("create.rail")
-          : chosen === "depots"
-            ? t("create.depots")
-            : chosenPlugin
-              ? chosenPlugin.label
-              : t("create.street")
-        : tabLabel(pluginTab ? pluginTab.id : "gis");
   // On-demand zones of a plugin that is now off are left out of the journey planner too.
   const demandZoneList = Object.entries(demandZones)
     .filter(([id]) => toolOn(id))
@@ -1294,211 +1276,66 @@ export function Workspace({
         )}
 
         {hasPanel && (
-          <aside
-            id="side-panel"
-            aria-label={panelLabel}
-            data-tour="panel"
-            data-sheet={sheetFull ? "full" : "half"}
-            className={`${panelShown ? "flex" : "hidden"} fixed inset-x-0 bottom-0 z-50 ${sheetFull ? "top-14" : "h-[55dvh]"} flex-col overflow-hidden rounded-t-2xl border-t border-slate-200 bg-white shadow-[0_-4px_20px_rgba(15,23,42,.18)] md:static md:z-auto md:flex md:h-auto md:shrink-0 md:rounded-none md:border-t-0 md:border-s md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-96 lg:w-[26rem]" : "md:w-80 lg:w-96"}`}
-          >
-            {/* The sheet's top edge: pull it up or down, or use the buttons. */}
-            <div
-              className="flex shrink-0 touch-none items-center gap-1 p-1 md:hidden"
-              data-testid="sheet-handle"
-              onPointerDown={(e) => {
-                if (e.target instanceof Element && e.target.closest("button")) return;
-                sheetPull.current = { y: e.clientY };
-                e.currentTarget.setPointerCapture?.(e.pointerId);
-              }}
-              onPointerUp={(e) => {
-                const from = sheetPull.current;
-                sheetPull.current = null;
-                if (!from) return;
-                const dy = e.clientY - from.y;
-                if (dy < -40) setSheetFull(true);
-                else if (dy > 40) {
-                  if (sheetFull) setSheetFull(false);
-                  else setPanelShown(false);
-                }
-              }}
-              onPointerCancel={() => (sheetPull.current = null)}
-            >
-              <button
-                type="button"
-                className="icon-btn"
-                aria-label={sheetFull ? t("layout.sheet.shrink") : t("layout.sheet.grow")}
-                aria-pressed={sheetFull}
-                onClick={() => setSheetFull((v) => !v)}
-              >
-                <span className={sheetFull ? "" : "rotate-180"}>
-                  <ChevronDownIcon />
-                </span>
-              </button>
-              <span className="mx-auto h-1.5 w-10 rounded-full bg-slate-300" aria-hidden="true" />
-              <button
-                type="button"
-                className="icon-btn"
-                aria-label={t("common.close")}
-                onClick={() => setPanelShown(false)}
-              >
-                <CloseIcon />
-              </button>
-            </div>
-            {tab === "simulator" && (
-              <ViewSwitch<SimView>
-                label={tabLabel("simulator")}
-                onChoose={setSim}
-                views={[
-                  { id: "test", label: t("sim.test"), chosen: sim === "test" },
-                  {
-                    id: "journey",
-                    label: t("sim.journey"),
-                    chosen: sim === "journey",
-                    ...(fullSim ? {} : { disabled: t("simlab.journeyFirst") }),
-                  },
-                ]}
-              />
-            )}
-            {tab === "gis" && (
-              <ViewSwitch<GisView>
-                label={tabLabel("gis")}
-                onChoose={setGis}
-                views={[
-                  { id: "streets", label: t("gis.streetsView"), chosen: gis === "streets" },
-                  { id: "regions", label: t("gis.regionsView"), chosen: gis === "regions" },
-                  { id: "zones", label: t("gis.zonesView"), chosen: gis === "zones" },
-                ]}
-              />
-            )}
-            {tab === "create" && editable && (
-              <ViewSwitch<Build>
-                label={tabLabel("create")}
-                onChoose={setBuild}
-                views={[
-                  ...(showStreet
-                    ? [
-                        {
-                          id: "street",
-                          label: t("create.street"),
-                          chosen: chosen === "street" || chosen === "depots",
-                        },
-                      ]
-                    : []),
-                  ...(showRail ? [{ id: "rail", label: t("create.rail"), chosen: chosen === "rail" }] : []),
-                  ...PLUGIN_TOOLS.map((x) => ({ id: x.id, label: x.label, chosen: chosen === x.id })),
-                ]}
-              />
-            )}
-            {/* Scrolls on its own, both ways for text wider than the panel, and never scrolls the page or the map. */}
-            <div className="min-h-0 flex-1 overflow-auto overscroll-contain">
-              {tab === "simulator" && (
-                <SimulatorPanel
-                  project={project}
-                  drawings={drawings}
-                  results={results}
-                  fleet={drawings.loaded ? fleet : null}
-                  usedRidership={usedRidership}
-                  networkTimetable={networkTimetable}
-                  regions={regions}
-                  benefitsDoc={benefitsDoc}
-                  sim={sim}
-                  editable={editable}
-                  onTab={onTab}
-                  map={map}
-                  preferences={preferences}
-                  railway={railway}
-                  streetLines={streetLines}
-                  pluginLines={pluginSaved}
-                  depotsDoc={depotsDoc}
-                  setups={setups}
-                  junctionSetups={junctionSetups}
-                  corridors={drawings.doc<SignalCorridorsDoc>("signal-corridors")?.corridors}
-                  simulations={simulations}
-                  onSimulations={setSimulations}
-                  tableFigures={tableFigures}
-                  costCurrency={costInfo?.currency ?? null}
-                />
-              )}
-              {tab === "create" && !editable && (
-                <div className="px-4 py-5 md:px-5">
-                  <h2 className="text-lg font-semibold">
-                    {commenter ? t("comments.canComment") : t("create.readOnlyTitle")}
-                  </h2>
-                  <p className="mt-1 text-slate-600">
-                    {commenter ? t("comments.canCommentNote") : t("create.readOnly")}
-                  </p>
-                  {drawings.loaded && (
-                    <div className="mt-5 border-t border-slate-200 pt-5">
-                      <CommentsPanel objects={commentObjects} />
-                    </div>
-                  )}
-                </div>
-              )}
-              {tab === "create" && editable && chosen === null && (
-                <div className="flex flex-col gap-3 px-4 py-5 md:px-5">
-                  <p className="text-slate-600">{t("create.chooseFirst")}</p>
-                  {project && !project.areaName && (
-                    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3">
-                      <p className="min-w-48 flex-1 text-xs text-slate-700">{t("create.noArea")}</p>
-                      <button type="button" className="btn min-h-10" onClick={() => onTab("gis")}>
-                        {t("create.setArea")}
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-              {/* The street line tool, railway editor, journey planner and street setup render their panels here. */}
-              <div key={`${tab}-${sim}-${chosen}-${gis}`} ref={setPanel} />
-              {tab === "gis" && (
-                <GisPanel
-                  project={project}
-                  drawings={drawings}
-                  gis={gis}
-                  editable={editable}
-                  walkOpen={walkOpen}
-                  setWalkOpen={setWalkOpen}
-                  map={map}
-                  fetchPeople={fetchPeople}
-                  streetLines={streetLines}
-                  railway={railway}
-                  preferences={preferences}
-                  junctionSetups={junctionSetups}
-                  results={results}
-                  population={population}
-                  setPopulationVersion={setPopulationVersion}
-                  networkTimetable={networkTimetable}
-                  benefitsApi={benefitsApiOfProject}
-                  onAccess={setAccessResult}
-                />
-              )}
-              {tab === "story" && (
-                <Suspense fallback={null}>
-                  <StoryPanel
-                    chapters={chapters}
-                    picked={storyChapter?.id ?? null}
-                    onPick={setStoryPick}
-                    onPresent={startStory}
-                    onChapters={saveChapters}
-                    newChapter={
-                      map
-                        ? (title) => (madeChapter.current = chapterFrom(viewOf(map), stack, title))
-                        : undefined
-                    }
-                    onView={
-                      map && saveChapters
-                        ? (id, use) =>
-                            saveChapters(
-                              chapters.map((c) =>
-                                c.id !== id ? c : use ? { ...c, view: viewOf(map) } : withoutView(c),
-                              ),
-                            )
-                        : undefined
-                    }
-                  />
-                </Suspense>
-              )}
-            </div>
-          </aside>
+          <SidePanel
+            tab={tab}
+            onTab={onTab}
+            tabLabel={tabLabel}
+            pluginTab={pluginTab}
+            project={project}
+            drawings={drawings}
+            editable={editable}
+            commenter={commenter}
+            map={map}
+            panelShown={panelShown}
+            setPanelShown={setPanelShown}
+            sheetFull={sheetFull}
+            setSheetFull={setSheetFull}
+            sheetPull={sheetPull}
+            setPanel={setPanel}
+            sim={sim}
+            setSim={setSim}
+            fullSim={fullSim}
+            gis={gis}
+            setGis={setGis}
+            chosen={chosen}
+            chosenPlugin={chosenPlugin}
+            setBuild={setBuild}
+            showStreet={showStreet}
+            showRail={showRail}
+            PLUGIN_TOOLS={PLUGIN_TOOLS}
+            results={results}
+            fleet={fleet}
+            usedRidership={usedRidership}
+            networkTimetable={networkTimetable}
+            regions={regions}
+            benefitsDoc={benefitsDoc}
+            preferences={preferences}
+            railway={railway}
+            streetLines={streetLines}
+            pluginSaved={pluginSaved}
+            depotsDoc={depotsDoc}
+            setups={setups}
+            junctionSetups={junctionSetups}
+            simulations={simulations}
+            setSimulations={setSimulations}
+            tableFigures={tableFigures}
+            costInfo={costInfo}
+            commentObjects={commentObjects}
+            walkOpen={walkOpen}
+            setWalkOpen={setWalkOpen}
+            fetchPeople={fetchPeople}
+            population={population}
+            setPopulationVersion={setPopulationVersion}
+            benefitsApiOfProject={benefitsApiOfProject}
+            setAccessResult={setAccessResult}
+            stack={stack}
+            chapters={chapters}
+            storyChapter={storyChapter}
+            setStoryPick={setStoryPick}
+            startStory={startStory}
+            saveChapters={saveChapters}
+            madeChapter={madeChapter}
+          />
         )}
       </main>
       {(calculated.stale || (others.stale && !othersAdopting)) && !calcBusy && (
