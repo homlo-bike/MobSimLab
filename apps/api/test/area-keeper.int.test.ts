@@ -1,6 +1,6 @@
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { AppConfig } from "../src/config/env";
 import { DATABASE, type Database } from "../src/db/database";
 import { OverpassClient } from "../src/gateway/overpass.client";
@@ -236,5 +236,86 @@ describe("the area keeper", () => {
     const area = (await as("alice").get(`/api/projects/${copyId}/area`)).body;
     expect(area).toMatchObject({ mode: "auto", distances: { stationM: 1000, lineM: 300 } });
     expect(area.polygons).toEqual((await projectArea(sqlDb, id))!.polygons);
+  });
+
+  it("saves once when two updates read the same state", async () => {
+    const id = (await as("alice").post("/api/projects", { name: "Twice" })).body.project.id as string;
+    await save(id, line(A, B));
+    await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto" });
+    const now = Date.now();
+    const both = await Promise.all([keeper.update(id, now), keeper.update(id, now)]);
+    expect(both.map((r) => r.outcome).sort()).toEqual(["changed", "skipped"]);
+    expect(await updates(id)).toHaveLength(1);
+  });
+
+  it("keeps a change saved after an update read the project for the next update", async () => {
+    const id = (await as("alice").post("/api/projects", { name: "Meanwhile" })).body.project.id as string;
+    await save(id, line(A, B));
+    await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto" });
+    // The save lands while the update works the area out: its mark is newer than the one the update read.
+    const read = sqlDb.selectFrom.bind(sqlDb);
+    let marked = false;
+    const spy = vi.spyOn(sqlDb, "selectFrom").mockImplementation(((table: string) => {
+      if (table === "project.drawing" && !marked) {
+        marked = true;
+        return {
+          select: (cols: never) => ({
+            where: (...a: never[]) => ({
+              where: (...b: never[]) => ({
+                execute: async () => {
+                  await sqlDb
+                    .updateTable("project.project")
+                    .set({ area_changed_at: new Date(Date.now() + 1000) })
+                    .where("id", "=", id)
+                    .execute();
+                  return read("project.drawing" as never)
+                    .select(cols)
+                    .where(...(a as [never, never, never]))
+                    .where(...(b as [never, never, never]))
+                    .execute();
+                },
+              }),
+            }),
+          }),
+        } as never;
+      }
+      return read(table as never);
+    }) as never);
+    try {
+      const r = await keeper.update(id);
+      expect(r.outcome).toBe("changed");
+      expect(r.againInMs).toBeGreaterThan(0);
+    } finally {
+      spy.mockRestore();
+    }
+    expect((await marks(id)).area_changed_at).not.toBeNull();
+  });
+
+  it("does not work the area out again when the same mode and distances are chosen", async () => {
+    const id = (await as("alice").post("/api/projects", { name: "Same choice" })).body.project.id as string;
+    await save(id, line(A, B));
+    await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto" });
+    await keeper.update(id);
+    const done = await marks(id);
+    const again = await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto", stationM: 1000 });
+    expect(again.status).toBe(200);
+    expect(await marks(id)).toEqual(done);
+  });
+
+  it("downloads nothing for an automatic area larger than a project may hold", async () => {
+    const id = (await as("alice").post("/api/projects", { name: "Too large" })).body.project.id as string;
+    await save(id, line([30, 30], [40, 30]));
+    await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto", stationM: 10_000, lineM: 5000 });
+    await keeper.update(id);
+    vi.stubEnv("MOBSIMLAB_AREA_MAX_MB", "1");
+    try {
+      const res = await as("alice").post(`/api/projects/${id}/area/refresh`);
+      expect(res.status).toBe(200);
+      expect(res.body.imports).toHaveLength(3);
+      for (const i of res.body.imports) expect(i).toMatchObject({ status: "failed" });
+      expect(res.body.imports[0].reason).toContain("a project may hold");
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });

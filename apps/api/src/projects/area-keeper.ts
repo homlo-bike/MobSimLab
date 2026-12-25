@@ -13,7 +13,7 @@ import type { AppConfig } from "../config/env";
 import { DATABASE, type Database } from "../db/database";
 import { JobQueue, type JobQueueSpec } from "../jobs/job-queue";
 import { inBackground } from "../logging/activity";
-import { type AreaPolygon, polygonsKm2 } from "./area-polygons";
+import { type AreaPolygon, areaLimitMb, estimateArea, polygonsKm2 } from "./area-polygons";
 import { autoArea, autoAreaTiles, drawnNetwork } from "./auto-area";
 import type { DrawingKind } from "./drawings";
 import { areaPolygonsOf } from "./project-area";
@@ -129,7 +129,7 @@ export class AreaKeeper implements OnApplicationBootstrap, BeforeApplicationShut
       .returning(["area_changed_at", "auto_area_at"])
       .executeTakeFirst();
     if (row?.area_changed_at)
-      await this.plan(projectId, dueAt(row.area_changed_at, row.auto_area_at) - Date.now());
+      await this.plan(projectId, dueAt(row.area_changed_at, row.auto_area_at) - Date.now(), !!o.now);
   }
 
   /**
@@ -169,11 +169,11 @@ export class AreaKeeper implements OnApplicationBootstrap, BeforeApplicationShut
       SELECT EXISTS (SELECT 1 FROM geo.import WHERE project_id = ${projectId} AND kind = 'osm') AS on`
       .execute(this.db)
       .then((r) => !!r.rows[0]?.on);
-    const polygons = autoArea(drawnNetwork(docs), {
-      stationM: p.area_station_m,
-      lineM: p.area_line_m,
-      demandM: downloads ? DEMAND_M : null,
-    });
+    const network = drawnNetwork(docs);
+    const distances = { stationM: p.area_station_m, lineM: p.area_line_m };
+    let polygons = autoArea(network, { ...distances, demandM: downloads ? DEMAND_M : null });
+    // The demand band only while the area stays within the map data a project may hold (the area window's limit).
+    if (downloads && estimateArea(polygons, areaLimitMb()).overLimit) polygons = autoArea(network, distances);
     const before = areaPolygonsOf({ area_mode: "auto", auto_area_polygons: p.auto_area_polygons });
     const changed = JSON.stringify(before) !== JSON.stringify(polygons);
     const tilesBefore = tileKeys(before);
@@ -226,12 +226,15 @@ export class AreaKeeper implements OnApplicationBootstrap, BeforeApplicationShut
 
   /**
    * Purpose: plan a project's update in `inMs` ms: on the jobs queue unless one waits or runs for it already (that
-   * one plans the next when the project changed meanwhile), else with a timer in this process.
+   * one plans the next when the project changed meanwhile), else with a timer in this process. `sooner`: an update
+   * waiting for later is dropped first, so this one is not held up by it (the planner just chose the automatic area
+   * or new distances).
    */
-  private async plan(projectId: string, inMs: number): Promise<void> {
+  private async plan(projectId: string, inMs: number, sooner = false): Promise<void> {
     if (this.stopped) return;
     const delay = Math.max(0, inMs);
     if (this.jobs?.queued) {
+      if (sooner) await this.jobs.dropWaiting(AREA_QUEUE, projectId);
       if (await this.jobs.pending(AREA_QUEUE, projectId)) return;
       await this.jobs.send(
         AREA_QUEUE,
@@ -240,7 +243,9 @@ export class AreaKeeper implements OnApplicationBootstrap, BeforeApplicationShut
       );
       return;
     }
-    if (timers.has(projectId)) return;
+    const waiting = timers.get(projectId);
+    if (waiting && !sooner) return;
+    if (waiting) clearTimeout(waiting);
     const t = setTimeout(() => {
       timers.delete(projectId);
       void inBackground(`project area ${projectId}`, () => this.update(projectId))

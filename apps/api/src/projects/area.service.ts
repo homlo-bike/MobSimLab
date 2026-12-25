@@ -86,6 +86,11 @@ export interface AreaView {
   countries?: AreaCountries | null;
 }
 
+/** Purpose: the sentence saying an area holds more map data than a project may. */
+const tooLarge = (est: AreaEstimate) =>
+  `The area holds about ${Math.round(est.bytes / 1024 / 1024)} MB of map data, more than the ` +
+  `${Math.round(est.limitBytes / 1024 / 1024)} MB a project may hold.`;
+
 const covers = (outer: readonly number[] | null | undefined, inner: Bbox) =>
   !!outer && outer[0]! <= inner[0] && outer[1]! <= inner[1] && outer[2]! >= inner[2] && outer[3]! >= inner[3];
 
@@ -175,9 +180,7 @@ export class ProjectAreaService {
     const est = estimateArea(body.polygons, areaLimitMb());
     if (est.overLimit)
       throw new BadRequestException(
-        `The area holds about ${Math.round(est.bytes / 1024 / 1024)} MB of map data, more than the ` +
-          `${Math.round(est.limitBytes / 1024 / 1024)} MB a project may hold. Make it smaller, or set polygons ` +
-          "along routes to main roads and railways only.",
+        `${tooLarge(est)} Make it smaller, or set polygons along routes to main roads and railways only.`,
       );
     await this.db.transaction().execute(async (tx) => {
       await this.projects.access(actor, projectId, "edit", tx, true);
@@ -231,7 +234,7 @@ export class ProjectAreaService {
    * area is the one last drawn. Owners and Editors. Output: the area.
    */
   async setMode(actor: ProjectActor, projectId: string, body: AreaModeBody): Promise<AreaView> {
-    await this.db.transaction().execute(async (tx) => {
+    const changed = await this.db.transaction().execute(async (tx) => {
       await this.projects.access(actor, projectId, "edit", tx, true);
       refuseWhenProposing(projectId);
       const cur = await tx
@@ -249,7 +252,7 @@ export class ProjectAreaService {
         next.area_station_m === cur.area_station_m &&
         next.area_line_m === cur.area_line_m
       )
-        return;
+        return false;
       await tx
         .updateTable("project.project")
         .set({ ...next, ...(body.mode === "drawn" ? { area_changed_at: null } : {}), updated_at: new Date() })
@@ -268,7 +271,10 @@ export class ProjectAreaService {
         view(next),
         tx,
       );
+      return true;
     });
+    // The same choice again changes nothing, and does not work the area out again.
+    if (!changed) return this.get(actor, projectId);
     this.details?.forget(projectId);
     // Worked out now from what is drawn (and again after each change); the facts follow the area once it is kept.
     if (body.mode === "auto") await this.keeper?.mark(projectId, { now: true });
@@ -323,6 +329,12 @@ export class ProjectAreaService {
   async queueImports(actor: ProjectActor, projectId: string, again = false): Promise<AreaImport[]> {
     const area = await projectArea(this.db, projectId);
     if (!area) return [];
+    // An automatic area is not checked when it is saved (it follows the drawing): too large, nothing is downloaded.
+    const est = estimateArea(area.polygons, areaLimitMb());
+    if (est.overLimit) {
+      const reason = `${tooLarge(est)} Make the automatic area's distances smaller, or draw the area.`;
+      return (["osm", "dem", "population"] as const).map((kind) => ({ kind, status: "failed", reason }));
+    }
     const status = await this.geodata.status(actor, projectId);
     const running = (s: string | undefined) => s === "queued" || s === "running";
     const attempt = async (kind: AreaImport["kind"], f: () => Promise<unknown>): Promise<AreaImport> => {
