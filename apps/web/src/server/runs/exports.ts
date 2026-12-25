@@ -241,6 +241,9 @@ export interface FeedAsk {
   agencyUrl: string;
   /** IANA time zone of the feed's times. */
   timezone: string;
+  /** First day of the feed (YYYY-MM-DD, UTC); today when left out. A fixed day keeps the feed the same whatever the
+   * date, since which holidays fall in its year depends on its first day. */
+  from?: string;
 }
 
 /**
@@ -297,7 +300,8 @@ export async function timetableExport(
       }
       const tt = allDays(byDay, publications);
       if (!tt) return null;
-      const today = new Date();
+      const today =
+        feed.from && /^\d{4}-\d{2}-\d{2}$/.test(feed.from) ? new Date(`${feed.from}T00:00:00Z`) : new Date();
       const day = (d: Date) => d.toISOString().slice(0, 10).replaceAll("-", "");
       const end = new Date(today.getTime() + 365 * 86_400_000);
       const holidays = feedHolidays(cal, today, end);

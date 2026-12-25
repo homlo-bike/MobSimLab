@@ -499,7 +499,10 @@ describe.skipIf(!projectRunsBuilt())("a project's exports made on the server, as
 });
 
 describe.skipIf(!projectRunsBuilt())("a project's timetables and zones exported on the server", () => {
-  const FEED = { agencyUrl: "https://example.org", timezone: "Asia/Damascus" };
+  // A fixed first day: the feed's year holds the holidays from that day on, so it would change with the date the
+  // tests run (from 25 December the year from today holds two Christmas Days). 24 December 2026 is the day the
+  // GTFS pin was made.
+  const FEED = { agencyUrl: "https://example.org", timezone: "Asia/Damascus", from: "2026-12-24" };
 
   it("exports every stop time of every line and day type as CSV", async () => {
     const r = await buildInThread<File>(
