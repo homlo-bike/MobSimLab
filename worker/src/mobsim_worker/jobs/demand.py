@@ -30,6 +30,23 @@ class RunFile:
     content: bytes
 
 
+def with_tiles(network: str, packed: bytes | memoryview | None) -> str:
+    """A run's network with its street tile set written back in as ``tiles_gz``, as ``street_tiles`` reads it.
+
+    The API keeps a run's tiles once per distinct set (``simulation.street_tiles``, the gzipped JSON list of
+    tiles) and the run points to it; runs kept before that carry ``tiles_gz`` in their network already.
+
+    Args:
+        network: The run's network column.
+        packed: The run's tile set, or None when it points to none.
+    """
+    if packed is None or not network:
+        return network
+    net = json.loads(network)
+    net["tiles_gz"] = base64.b64encode(bytes(packed)).decode("ascii")
+    return json.dumps(net)
+
+
 def street_tiles(network: str) -> list[str]:
     """The OSM XML street tiles of a demand or road run's network column.
 

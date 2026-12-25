@@ -17,7 +17,7 @@ from typing import Any, Literal
 
 import numpy as np
 
-from mobsim_worker.jobs.demand import Reporter, street_bikes, street_tiles
+from mobsim_worker.jobs.demand import Reporter, street_bikes, street_tiles, with_tiles
 
 
 @dataclass
@@ -36,7 +36,9 @@ class DemandRun:
 DemandLoader = Callable[[str], DemandRun | None]
 
 LOAD_RUN = """
-SELECT kind, status, input, network, lines FROM simulation.run WHERE id = %(id)s::uuid
+SELECT r.kind, r.status, r.input, r.network, r.lines, t.data
+FROM simulation.run r LEFT JOIN simulation.street_tiles t ON t.id = r.tiles_id
+WHERE r.id = %(id)s::uuid
 """
 
 LOAD_OD = """
@@ -56,7 +58,8 @@ def db_loader(conn: Any) -> DemandLoader:
         row = conn.execute(LOAD_RUN, {"id": run_id}).fetchone()
         if row is None or row[0] not in ("demand", "simulation"):
             return None
-        kind, status, given, network, lines = row
+        kind, status, given, network, lines, *more = row
+        network = with_tiles(network, more[0] if more else None)
         given = given if isinstance(given, dict) else {}
         if kind == "simulation":
             demand = given.get("demand")
