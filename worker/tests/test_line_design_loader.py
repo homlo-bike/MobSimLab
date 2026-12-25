@@ -62,3 +62,16 @@ def test_a_simulation_that_kept_no_trips_reads_as_unfinished() -> None:
     run = ("simulation", "done", {"demand": {"values": {}}}, SIM_NETWORK, SIM_LINES)
     got = line_design.db_loader(Conn(run, None))("s")
     assert got is not None and got.od is None
+
+
+def test_reads_a_simulations_tiles_from_its_tile_set() -> None:
+    # 0061: the loader joins the run's tile set and gives the same streets as a network carrying them.
+    import base64
+    import gzip
+
+    packed = gzip.compress(json.dumps(["<osm/>"]).encode())
+    given = {"demand": {"quick": False, "values": {}}}
+    run = ("simulation", "done", given, '{"rail": null}', SIM_LINES, packed)
+    got = line_design.db_loader(Conn(run, b"omx"))("r")
+    assert got is not None
+    assert json.loads(got.network)["tiles_gz"] == base64.b64encode(packed).decode()

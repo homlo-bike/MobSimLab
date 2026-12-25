@@ -466,6 +466,14 @@ export interface DB {
     finished_at: Date | null;
     /** The agent connection that started the run (db/migrations/0008_agent_runs.sql), null for people. */
     agent_connection_id: Generated<string | null>;
+    /** The run's street tiles, kept once per distinct set (db/migrations/0061_run_street_tiles.sql); null: none. */
+    tiles_id: Generated<string | null>;
+  };
+  /** Street tiles of runs, gzipped JSON of OSM XML tiles, by the SHA-256 of `data` (0061). */
+  "simulation.street_tiles": {
+    id: string;
+    data: Buffer;
+    created_at: Generated<Date>;
   };
   /** The replay of a road run, gzipped JSON (db/migrations/0009_road_runs.sql). */
   "simulation.run_replay": {
