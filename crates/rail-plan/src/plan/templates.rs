@@ -67,13 +67,13 @@ impl<'a> Planner<'a> {
                 (line, dir),
                 steps.iter().map(|st| (st.piece, st.dir)).collect(),
             );
-            pl.forget_paths();
+            pl.forget_heads();
             let back = pl.trip_path(line, 1 - dir, end, d, &[]);
             match old {
                 Some(h) => pl.heads.insert((line, dir), h),
                 None => pl.heads.remove(&(line, dir)),
             };
-            pl.forget_paths();
+            pl.forget_heads();
             back
         };
         // Outbound paths to try: the best from each first platform, and each with one of its places

@@ -47,7 +47,7 @@ impl<'a> Planner<'a> {
                                 .map(|st| (st.piece, st.dir))
                                 .collect();
                             self.heads.insert((part, dir), heads);
-                            self.forget_paths();
+                            self.forget_heads();
                         }
                         Err(reason) => {
                             let gap = if reason.is_none() {

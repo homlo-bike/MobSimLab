@@ -156,6 +156,10 @@ struct Planner<'a> {
     paths: RefCell<TripPaths>,
     /// Depot paths already found ([`Planner::depot_path`]), dropped with the trip paths.
     depot_paths: RefCell<DepotPaths>,
+    /// What [`Planner::against_cost`] works with, kept until the lines' usual runs (`heads`) change
+    /// ([`Planner::forget_heads`]): working it out again for each depot run option took about a
+    /// quarter of the planning time on the Syria N1 railway (Dec 2026).
+    against: RefCell<Option<Rc<paths::Against>>>,
     /// The trip each placed passenger run serves, by run index.
     trip_of_run: HashMap<usize, usize>,
     /// Where each placed pull-out took its train from, by run index: the stack, the train's
@@ -408,6 +412,7 @@ fn planner<'a>(
         other_dwells: Rc::new(RefCell::new(HashMap::new())),
         paths: RefCell::new(HashMap::new()),
         depot_paths: RefCell::new(HashMap::new()),
+        against: RefCell::new(None),
         trip_of_run: HashMap::new(),
         pulled_from: HashMap::new(),
         stood: HashMap::new(),
