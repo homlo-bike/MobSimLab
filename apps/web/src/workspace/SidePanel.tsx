@@ -14,7 +14,6 @@ import type { SignalCorridorsDoc } from "../features/signal-plan/types";
 import { chapterFrom, viewOf, withoutView } from "../features/story/story";
 import { useI18n } from "../i18n/i18n";
 import type { LayerStack } from "../map/layerStack";
-import { ChevronDownIcon, CloseIcon } from "../shell/icons";
 import type { Project } from "../projects/api";
 import { lazyNamed } from "../shell/lazy";
 import type { Tab } from "../shell/route";
@@ -25,6 +24,7 @@ import type { Build, useCreateTools } from "./useCreateTools";
 import type { Drawings } from "./useDrawings";
 import type { useStoryMap } from "./useStoryMap";
 import { ViewSwitch } from "./WorkspaceTabs";
+import { SheetHandle } from "./PhoneLayout";
 
 // Downloaded when first opened, so opening a project fetches only the tab shown.
 const StoryPanel = lazyNamed(() => import("../features/story/StoryPanel"), "StoryPanel");
@@ -193,48 +193,12 @@ export function SidePanel({
       className={`${panelShown ? "flex" : "hidden"} fixed inset-x-0 bottom-0 z-50 ${sheetFull ? "top-14" : "h-[55dvh]"} flex-col overflow-hidden rounded-t-2xl border-t border-slate-200 bg-white shadow-[0_-4px_20px_rgba(15,23,42,.18)] md:static md:z-auto md:flex md:h-auto md:shrink-0 md:rounded-none md:border-t-0 md:border-s md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-96 lg:w-[26rem]" : "md:w-80 lg:w-96"}`}
     >
       {/* The sheet's top edge: pull it up or down, or use the buttons. */}
-      <div
-        className="flex shrink-0 touch-none items-center gap-1 p-1 md:hidden"
-        data-testid="sheet-handle"
-        onPointerDown={(e) => {
-          if (e.target instanceof Element && e.target.closest("button")) return;
-          sheetPull.current = { y: e.clientY };
-          e.currentTarget.setPointerCapture?.(e.pointerId);
-        }}
-        onPointerUp={(e) => {
-          const from = sheetPull.current;
-          sheetPull.current = null;
-          if (!from) return;
-          const dy = e.clientY - from.y;
-          if (dy < -40) setSheetFull(true);
-          else if (dy > 40) {
-            if (sheetFull) setSheetFull(false);
-            else setPanelShown(false);
-          }
-        }}
-        onPointerCancel={() => (sheetPull.current = null)}
-      >
-        <button
-          type="button"
-          className="icon-btn"
-          aria-label={sheetFull ? t("layout.sheet.shrink") : t("layout.sheet.grow")}
-          aria-pressed={sheetFull}
-          onClick={() => setSheetFull((v) => !v)}
-        >
-          <span className={sheetFull ? "" : "rotate-180"}>
-            <ChevronDownIcon />
-          </span>
-        </button>
-        <span className="mx-auto h-1.5 w-10 rounded-full bg-slate-300" aria-hidden="true" />
-        <button
-          type="button"
-          className="icon-btn"
-          aria-label={t("common.close")}
-          onClick={() => setPanelShown(false)}
-        >
-          <CloseIcon />
-        </button>
-      </div>
+      <SheetHandle
+        sheetFull={sheetFull}
+        setSheetFull={setSheetFull}
+        setPanelShown={setPanelShown}
+        sheetPull={sheetPull}
+      />
       {tab === "simulator" && (
         <ViewSwitch<SimView>
           label={tabLabel("simulator")}
