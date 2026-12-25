@@ -291,6 +291,11 @@ def joined(edges: Sequence[Any]) -> bool:
     )
 
 
+def _road_lane(lane: Any) -> bool:
+    """Whether a lane is one road vehicles drive on (not a sidewalk or a cycle lane)."""
+    return bool(lane.allows("passenger") or lane.allows("bus"))
+
+
 def patch_network(
     net_file: str,
     workdir: str,
@@ -304,10 +309,11 @@ def patch_network(
     A ``mixed`` stretch lets trams use the lane next to the middle of the street (its highest index, in
     both driving sides); a ``reserved`` one adds a lane there for trams only. Each track has its own lane
     (two tracks on one lane kept each other's trams out: Damascus, 10:32): a second track the same way along
-    an edge (two tracks side by side in a street) takes the next lane in, or where the street has none left,
-    a lane added for trams only. The ways trams are planned to take (``planned``: stretch index and end; all
-    when not given) get their lanes first; a way no tram is planned to take gets a lane the street has left
-    or is dropped. Consecutive edges of a path are joined on those lanes. Sets ``Path.lanes``.
+    an edge (two tracks side by side in a street) takes the next lane in, or where the street has none left
+    (a sidewalk or a cycle lane is not one), a lane added for trams only. The ways trams are planned to take
+    (``planned``: stretch index and end; all when not given) get their lanes first; a way no tram is planned
+    to take gets a lane the street has left or is dropped. Consecutive edges of a path are joined on those
+    lanes. Sets ``Path.lanes``.
 
     Returns:
         How many edges were changed.
@@ -332,8 +338,9 @@ def patch_network(
             if st.index in mine or eid in taken:
                 lanes.append(mine.get(st.index, taken.get(eid, -1)))
                 continue
-            n = net.getEdge(eid).getLaneNumber()
-            free = [x for x in range(n - 1, -1, -1) if x not in mine.values()]
+            e = net.getEdge(eid)
+            n = e.getLaneNumber()
+            free = [x for x in range(n - 1, -1, -1) if x not in mine.values() and _road_lane(e.getLane(x))]
             lane = free[0] if free and st.running != "reserved" else -1
             if lane < 0 and (st.running == "reserved" or wanted):
                 lane = n + added.get(eid, 0) + extra.get(eid, 0)

@@ -534,17 +534,18 @@ def test_a_line_counts_only_its_trams_in_the_reported_period_and_their_departure
     assert r["mean_delay_s"] == pytest.approx(30.0) and r["punctuality"] == 1.0
 
 
-def _net(tmp_path: Path, lanes: int) -> str:
+def _net(tmp_path: Path, lanes: int, sidewalk: bool = False) -> str:
     from mobsim_worker.jobs.road import network  # noqa: PLC0415
 
     nod = tmp_path / "n.nod.xml"
+    walk = ' sidewalkWidth="2"' if sidewalk else ""
     edg = tmp_path / "n.edg.xml"
     nod.write_text(
         '<nodes><node id="a" x="0" y="0"/><node id="b" x="100" y="0"/><node id="c" x="200" y="0"/></nodes>'
     )
     edg.write_text(
-        f'<edges><edge id="ab" from="a" to="b" numLanes="{lanes}" speed="13.9"/>'
-        f'<edge id="bc" from="b" to="c" numLanes="{lanes}" speed="13.9"/></edges>'
+        f'<edges><edge id="ab" from="a" to="b" numLanes="{lanes}" speed="13.9"{walk}/>'
+        f'<edge id="bc" from="b" to="c" numLanes="{lanes}" speed="13.9"{walk}/></edges>'
     )
     out = str(tmp_path / "n.net.xml")
     import subprocess  # noqa: PLC0415
@@ -585,6 +586,14 @@ def test_two_tracks_side_by_side_in_a_street_get_a_lane_each(tmp_path: Path) -> 
     assert [s.paths[0].lanes for s in streets] == [[0, 0], [1, 1]]
     lanes = sumolib.net.readNet(net).getEdge("ab").getLanes()
     assert [sorted(ln.getPermissions()) == ["tram"] for ln in lanes] == [False, True]
+
+    net = _net(tmp_path, 1, sidewalk=True)  # A sidewalk is not a lane for the second track.
+    streets = _two_tracks("mixed")
+    trams.patch_network(net, str(tmp_path), streets)
+    assert [s.paths[0].lanes for s in streets] == [[1, 1], [2, 2]]
+    lanes = sumolib.net.readNet(net).getEdge("ab").getLanes()
+    assert [sorted(ln.getPermissions()) == ["tram"] for ln in lanes] == [False, False, True]
+    assert "tram" not in lanes[0].getPermissions()
 
     net = _net(tmp_path, 1)  # Reserved: a lane added for each.
     streets = _two_tracks("reserved")
