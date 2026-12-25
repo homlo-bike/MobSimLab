@@ -11,7 +11,7 @@ import { useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs } from "./WorkspaceTabs";
-import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { schematicNetwork } from "../features/schematic/lines";
 import type { DemandResult } from "../features/demand/api";
 import { periodWindows, transitOf } from "../features/demand/bundle";
@@ -24,7 +24,6 @@ import {
 import { paramValue as benefitParam } from "../features/benefits/params";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
-import { setDataProject, setTerrainImports } from "../geodata/projectData";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
 import { CalcProgressBar, NotCalculatedNotice, CalcJob } from "../projects/CalcProgress";
 import { projectTimetable } from "../features/benefits/timetable";
@@ -32,7 +31,6 @@ import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
 import type { PluginLineInput } from "../features/journey-planner/network";
 import type { Timetable } from "../features/journey-planner/types";
-import type { SchematicDoc } from "../features/schematic/Schematic";
 import type { Network } from "../features/railways/types";
 import type { LinePaths } from "../features/railways/linePaths";
 import { PlannedModesProvider } from "../projects/plannedModes";
@@ -49,7 +47,6 @@ import { engineErrorText } from "../i18n/engine";
 import type { MessageKey } from "../i18n/messages";
 import { lineToolId, pluginLineOf, type PluginLinesDoc, type SavedPluginLine } from "../kits/saved";
 import type { DemandZone } from "../kits/ZoneEditor";
-import { MapDataPanel } from "../features/geodata/MapDataPanel";
 import { pluginTabs } from "../plugins/registry";
 import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
 import {
@@ -81,10 +78,10 @@ import type { OtherProjectsDoc } from "../features/other-projects/snapshot";
 import { helperLegends } from "./HelperLayers";
 import { WorkspaceMap } from "./WorkspaceMap";
 import { SidePanel } from "./SidePanel";
+import { TabBodies } from "./TabBodies";
 import { useHeldWhileHidden } from "../shell/usePageVisible";
 import { isPhone } from "../shell/coarsePointer";
 import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
-import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import { PROJECT_TOUR, Tour } from "../shell/Tour";
 import { calendarFrom } from "./calendar";
 import { WeekendContext } from "./dayTypeLabel";
@@ -99,7 +96,6 @@ import { SimulationFindingsProvider } from "../features/capacity/simulationFindi
 import type { SimView } from "./SimulatorPanel";
 import { RIDERSHIP_PART, riderSimulations } from "../features/sim-lab/api";
 import type { GisView } from "./GisTools";
-import { PluginFrame } from "../plugins/code/PluginFrame";
 import { STATIC_VIEWER } from "../static/mode";
 import {
   LiveSelectionContext,
@@ -113,7 +109,6 @@ import {
 import { peopleOf } from "../collab/PeopleBar";
 import { ShareReport } from "../collab/ShareReport";
 import { useAgentChat } from "../features/agent-chat/chat";
-import { AgentChatSharing } from "../features/agent-chat/AgentChatPanel";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
@@ -125,12 +120,6 @@ import { HolidaysKeeper } from "./HolidaysKeeper";
 
 /** The tour on a phone, which has no Create tab: without the stops that open Create. */
 const PHONE_TOUR = PROJECT_TOUR.filter((s) => s.tab !== "create");
-
-// Editors and screens downloaded when first opened, so opening a project fetches only the tab shown.
-const Schematic = lazyNamed(() => import("../features/schematic/Schematic"), "Schematic");
-const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
-const TrackImport = lazyNamed(() => import("../features/railways/TrackImport"), "TrackImport");
-const ProjectPreferences = lazyNamed(() => import("./ProjectPreferences"), "ProjectPreferences");
 
 type IconFn = (p: { size?: number }) => ReactNode;
 const TAB_ICONS: Record<CoreTab, IconFn> = {
@@ -1130,101 +1119,38 @@ export function Workspace({
           agentChat={agentChat}
         />
 
-        {!onMap && project && tab === "preferences" && (
-          <div className="min-h-0 flex-1">
-            <LoadingScreen>
-              <ProjectPreferences
-                key={project.updatedAt}
-                api={api}
-                project={project}
-                onSaved={setProject}
-                preferences={drawings.loaded ? preferences : null}
-                onPreferences={drawings.loaded ? (d) => drawings.set("preferences", d) : undefined}
-                currency={currencyState}
-                fleet={drawings.loaded ? fleet : null}
-                onFleet={drawings.loaded ? (d) => drawings.set("fleet", d) : undefined}
-                depots={depotsDoc?.depots ?? NO_DEPOTS}
-                country={placeCountry}
-                place={climateAt}
-                climateLines={climateLines}
-                onTab={onTab}
-                onRecalculate={resultsStale ? startCalculation : null}
-                chatSharing={agentChat ? <AgentChatSharing chat={agentChat} /> : null}
-                mapData={
-                  <MapDataPanel
-                    key={projectId}
-                    api={geodata}
-                    onOsmImport={(id) => setDataProject(projectId, id)}
-                    onTerrainImports={setTerrainImports}
-                  />
-                }
-                imports={
-                  drawings.loaded && editable ? (
-                    <Suspense fallback={null}>
-                      <TrackImport
-                        railway={railway}
-                        onRailway={(d) => drawings.set("railway", d)}
-                        optsKey={`msl.rail.new.${projectId}`}
-                      />
-                    </Suspense>
-                  ) : null
-                }
-                mapExports={
-                  drawings.loaded && calculated.ready ? (
-                    // Its own wait, so the rest of the preferences show while the export code loads.
-                    <Suspense fallback={null}>
-                      {railwayNotice}
-                      <MapExports
-                        railway={calculated.doc}
-                        streetLines={streetLines}
-                        pluginLines={pluginLineList}
-                        pluginTools={pluginSaved}
-                        prefs={preferences?.values}
-                        doc={drawings.doc<SchematicDoc>("schematic")}
-                        projectName={project.name}
-                      />
-                    </Suspense>
-                  ) : null
-                }
-              />
-            </LoadingScreen>
-          </div>
-        )}
-        {!onMap && project && drawings.loaded && pluginTab?.ui && (
-          <PluginFrame
-            plugin={activePlugins.find((p) => p.id === pluginTab.plugin)!}
-            tab={pluginTab}
-            data={{ timetable: networkTimetable, streetLines: streetLines?.lines ?? [] }}
-          />
-        )}
-        {!onMap && tab === "schematic" && (
-          <div className="flex min-h-0 flex-1 flex-col">
-            {project && drawings.loaded ? (
-              <div className="min-h-0 flex-1">
-                <LoadingScreen>
-                  {/* Drawn at once from the service lines as they are; the strip maps' rail details come from
-                      the railway as last calculated. */}
-                  <Schematic
-                    railway={railway}
-                    detailsRailway={calculated.ready && !calculated.pending ? calculated.doc : null}
-                    streetLines={streetLines}
-                    pluginLines={pluginLineList}
-                    pluginTools={pluginSaved}
-                    prefs={preferences?.values}
-                    doc={drawings.doc<SchematicDoc>("schematic")}
-                    onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
-                    projectName={project.name}
-                    onCreate={editable && !phone ? () => onTab("create") : undefined}
-                  />
-                </LoadingScreen>
-              </div>
-            ) : (
-              <p role="status" className="mt-6 text-center text-slate-500">
-                {t("common.loading")}
-              </p>
-            )}
-          </div>
-        )}
+        <TabBodies
+          onMap={onMap}
+          tab={tab}
+          onTab={onTab}
+          project={project}
+          setProject={setProject}
+          projectId={projectId}
+          api={api}
+          editable={editable}
+          phone={phone}
+          drawings={drawings}
+          preferences={preferences}
+          currencyState={currencyState}
+          fleet={fleet}
+          depotsDoc={depotsDoc}
+          placeCountry={placeCountry}
+          climateAt={climateAt}
+          climateLines={climateLines}
+          resultsStale={resultsStale}
+          startCalculation={startCalculation}
+          agentChat={agentChat}
+          geodata={geodata}
+          railway={railway}
+          calculated={calculated}
+          railwayNotice={railwayNotice}
+          streetLines={streetLines}
+          pluginLineList={pluginLineList}
+          pluginSaved={pluginSaved}
+          pluginTab={pluginTab}
+          activePlugins={activePlugins}
+          networkTimetable={networkTimetable}
+        />
         {!onMap && tab === "tables" && (
           <TablesTab
             project={project}
