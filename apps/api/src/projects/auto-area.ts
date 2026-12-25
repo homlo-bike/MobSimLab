@@ -110,20 +110,73 @@ export function drawnNetwork(docs: Partial<Record<string, unknown>>): DrawnNetwo
       const xy = xyOf(s);
       if (xy) places.push(deg(xy));
     }
-    for (const d of arr(rail.depots)) {
-      const xy = xyOf(d);
-      if (xy) places.push(deg(xy));
-    }
-    for (const t of arr(rail.tracks)) {
-      const track = obj(t);
-      const xy = arr(track.points)
-        .map(xyOf)
-        .filter((p): p is [number, number] => p !== null);
-      const path = xy.map(deg).filter(isLonLat);
-      if (path.length >= 2) lines.push(path);
+    for (const path of railPaths(rail)) {
+      const ll = path.map(deg).filter(isLonLat);
+      if (ll.length >= 2) lines.push(ll);
     }
   }
   return { places, lines };
+}
+
+type Xy = [number, number];
+
+/**
+ * Purpose: each railway track as a line in the railway's metres, from its start through its intersection points
+ * to its end. A track's `points` hold only the corners between its ends (rail-design model.rs `Track.points`), so
+ * its ends are added: a station's position, a free end's own x/y, or the place of a switch, `s` m along the track
+ * it lies on (that track's line worked out first, at most a few switches deep). An end that cannot be placed is
+ * left out.
+ */
+function railPaths(rail: Record<string, unknown>): Xy[][] {
+  const stations = new Map<unknown, Xy>();
+  for (const st of arr(rail.stations)) {
+    const xy = xyOf(st);
+    if (xy) stations.set(obj(st).id, xy);
+  }
+  const switches = new Map<unknown, Record<string, unknown>>();
+  for (const sw of arr(rail.switches)) switches.set(obj(sw).id, obj(sw));
+  const tracks = new Map<unknown, Record<string, unknown>>();
+  for (const t of arr(rail.tracks)) tracks.set(obj(t).id, obj(t));
+  const done = new Map<unknown, Xy[]>();
+  const at = (path: readonly Xy[], s: number): Xy | null => {
+    let left = s;
+    for (let i = 0; i + 1 < path.length; i++) {
+      const [ax, ay] = path[i]!;
+      const [bx, by] = path[i + 1]!;
+      const len = Math.hypot(bx - ax, by - ay);
+      if (left <= len || i + 2 === path.length) {
+        const f = len ? Math.min(1, Math.max(0, left / len)) : 0;
+        return [ax + f * (bx - ax), ay + f * (by - ay)];
+      }
+      left -= len;
+    }
+    return path[0] ?? null;
+  };
+  const end = (a: unknown, depth: number): Xy | null => {
+    const e = obj(a);
+    if (e.type === "station") return stations.get(e.station) ?? null;
+    if (e.type === "free") return xyOf(e);
+    if (e.type === "switch" && depth < 8) {
+      const sw = switches.get(e.switch);
+      const host = sw ? tracks.get(sw.track) : undefined;
+      if (!sw || !host || typeof sw.s !== "number") return null;
+      return at(pathOf(host, depth + 1), sw.s);
+    }
+    return null;
+  };
+  const pathOf = (t: Record<string, unknown>, depth: number): Xy[] => {
+    const had = done.get(t.id);
+    if (had) return had;
+    const mid = arr(t.points)
+      .map(xyOf)
+      .filter((p): p is Xy => p !== null);
+    const a = end(t.start, depth);
+    const b = end(t.end, depth);
+    const path = [...(a ? [a] : []), ...mid, ...(b ? [b] : [])];
+    done.set(t.id, path);
+    return path;
+  };
+  return [...tracks.values()].map((t) => pathOf(t, 0)).filter((p) => p.length >= 2);
 }
 
 /** Purpose: a circle of `r` m round a point, `n` corners, closed, in degrees. */
@@ -180,6 +233,8 @@ function simplifyLine(path: readonly LonLat[], tol: number): LonLat[] {
  */
 function bandShapes(path: readonly LonLat[], r: number): LonLat[][] {
   const out: LonLat[][] = [];
+  // In order along the line (each piece, then the circle at its far end), so neighbours meet in the same union.
+  out.push(circle(path[0]!, r, 16));
   for (let i = 0; i + 1 < path.length; i++) {
     const a = path[i]!;
     const b = path[i + 1]!;
@@ -198,8 +253,8 @@ function bandShapes(path: readonly LonLat[], r: number): LonLat[][] {
       [a[0] - ox, a[1] - oy],
       [a[0] + ox, a[1] + oy],
     ]);
+    out.push(circle(b, r, 16));
   }
-  for (const p of path) out.push(circle(p, r, 16));
   return out;
 }
 
@@ -243,22 +298,27 @@ function unionAll(geoms: MultiPolygon[]): MultiPolygon {
   return unionAll([unionAll(geoms.slice(0, half)), unionAll(geoms.slice(half))]);
 }
 
-/** Shapes joined in one union: small enough that a failed one is cheap to split, large enough to be fast. */
-const BATCH = 256;
+/** Shapes joined in one union at the first level (measured fastest: a city of 60 lines took 0.8 s, 4 s at 256). */
+const BATCH = 4;
 
 /**
  * Purpose: the union of some rings, as outer rings only (holes inside the network are filled). The rings are
- * joined in batches of neighbours (sorted west to east), then the batches' results together.
+ * sorted along the network, joined in small batches of neighbours, and the results joined two by two, so each
+ * union sees few shapes: one union over thousands of overlapping shapes is many times slower.
  */
 function merged(rings: LonLat[][]): LonLat[][] {
-  const sorted = rings
-    .filter((r) => r.length >= 4)
-    .sort((a, b) => a[0]![0] - b[0]![0] || a[0]![1] - b[0]![1]);
-  const batches: MultiPolygon[] = [];
-  for (let i = 0; i < sorted.length; i += BATCH)
-    batches.push(unionAll(sorted.slice(i, i + BATCH).map((r) => [[r]] as MultiPolygon)));
-  const out = unionAll(batches);
-  return out.map((poly) => poly[0] as LonLat[]).filter((r) => r.length >= 4);
+  const list = rings.filter((r) => r.length >= 4);
+  let level: MultiPolygon[] = [];
+  for (let i = 0; i < list.length; i += BATCH)
+    level.push(unionAll(list.slice(i, i + BATCH).map((r) => [[r]] as MultiPolygon)));
+  while (level.length > 1) {
+    const next: MultiPolygon[] = [];
+    for (let i = 0; i < level.length; i += 2)
+      next.push(i + 1 < level.length ? unionAll([level[i]!, level[i + 1]!]) : level[i]!);
+    // Holes are dropped as soon as they appear, so later unions carry fewer rings.
+    level = next.map((m) => m.map((poly) => [poly[0]!]));
+  }
+  return (level[0] ?? []).map((poly) => poly[0] as LonLat[]).filter((r) => r.length >= 4);
 }
 
 /** Purpose: the area of a ring, m² (shoelace in local metres). */
@@ -272,18 +332,30 @@ function ringAreaM2(ring: readonly LonLat[]): number {
 }
 
 /**
- * Purpose: a ring with at most MAX_POLYGON_POINTS corners and corners at most `tol` m off its outline (doubled
- * until it fits), closed; null when nothing with an inside is left.
+ * Purpose: a ring with at most MAX_POLYGON_POINTS corners and corners at most `tol` m off its outline, closed. The
+ * tolerance is doubled while the ring has too many corners, up to `maxTol` (a quarter of the band, so the outline
+ * never cuts across it); a ring that still has too many becomes its convex hull, which covers all of it. Null when
+ * nothing with an inside is left.
  */
-function simplifyRing(ring: readonly LonLat[], tol: number): LonLat[] | null {
-  let t = tol;
-  for (let i = 0; i < 20; i++, t *= 2) {
+function simplifyRing(ring: readonly LonLat[], tol: number, maxTol: number): LonLat[] | null {
+  for (let t = tol; t <= maxTol; t *= 2) {
     // Simplified as a line from its first corner round to itself, so the closing corner stays.
     const s = simplifyLine(ring, t);
     if (s.length < 4) return null;
     if (s.length <= MAX_POLYGON_POINTS) return ringAreaM2(s) > 1 ? s : null;
   }
-  return null;
+  return fitHull(ring);
+}
+
+/** Purpose: the convex hull of a ring with at most MAX_POLYGON_POINTS corners (every k-th corner of a larger one). */
+function fitHull(ring: readonly LonLat[]): LonLat[] | null {
+  let h = hull(ring);
+  if (h.length > MAX_POLYGON_POINTS) {
+    const k = Math.ceil((h.length - 1) / (MAX_POLYGON_POINTS - 1));
+    const open = h.slice(0, -1).filter((_, i) => i % k === 0);
+    h = [...open, open[0]!];
+  }
+  return h.length >= 4 && ringAreaM2(h) > 1 ? h : null;
 }
 
 /** Purpose: the convex hull of some points, closed (monotone chain). */
@@ -328,36 +400,149 @@ const boxOf = (ring: readonly LonLat[]): [number, number, number, number] => {
 const boxGap = (a: Piece["box"], b: Piece["box"]) =>
   Math.hypot(Math.max(0, a[0] - b[2], b[0] - a[2]), Math.max(0, a[1] - b[3], b[1] - a[3]));
 
+/** Purpose: the middle of a box. */
+const mid = (b: Piece["box"]): LonLat => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+
+/** Most corners a group of pieces may hold before it is simplified, so it still fits one polygon (MAX_POLYGON_POINTS). */
+const GROUP_CORNERS = Math.round(1.25 * MAX_POLYGON_POINTS);
+
+/** Neighbours each piece is paired with along each axis when looking for the closest pairs. */
+const NEIGHBOURS = 12;
+
 /**
- * Purpose: at most `max` pieces: while there are more, the two closest pieces of the detail that has more are
- * joined into their convex hull, which adds the least ground. A network of many far-apart places (more than 50
- * groups) is the only case that needs it.
+ * Purpose: at most `max` pieces. A network of many far-apart groups (more than 50) is the only case that needs
+ * it: the closest pieces of the same detail are grouped first (single linkage over the gaps between their boxes,
+ * Kruskal on a union-find), and each group becomes one polygon: its pieces joined by thin corridors. The pairs looked at are each
+ * piece's nearest neighbours by longitude and by latitude, so it takes about n log n, not n³; when they do not
+ * group enough, every pair of what is left is looked at.
  */
-function withinLimit(pieces: Piece[], max: number, tol: number): Piece[] {
-  const out = [...pieces];
-  while (out.length > max) {
-    const full = out.filter((p) => p.detail === "full").length;
-    const detail: AreaDetail = full * 2 > out.length ? "full" : "main";
-    let best: [number, number] | null = null;
-    let gap = Infinity;
-    for (let i = 0; i < out.length; i++) {
-      if (out[i]!.detail !== detail) continue;
-      for (let j = i + 1; j < out.length; j++) {
-        if (out[j]!.detail !== detail) continue;
-        const g = boxGap(out[i]!.box, out[j]!.box);
-        if (g < gap) {
-          gap = g;
-          best = [i, j];
+function withinLimit(pieces: Piece[], max: number, maxTol: Record<AreaDetail, number>): Piece[] {
+  if (pieces.length <= max) return pieces;
+  const n = pieces.length;
+  const parent = Array.from({ length: n }, (_, i) => i);
+  const root = (i: number): number => {
+    while (parent[i] !== i) i = parent[i] = parent[parent[i]!]!;
+    return i;
+  };
+  let groups = n;
+  // The pairs that joined two groups: each becomes a thin corridor between the two pieces.
+  const links: [number, number][] = [];
+  // Corners each group holds, so a chain of many pieces does not grow past what one polygon may hold.
+  const corners = pieces.map((p) => p.ring.length + 5);
+  const join = (pairs: [number, number, number][], capped: boolean) => {
+    pairs.sort((x, y) => x[0] - y[0]);
+    for (const [, i, j] of pairs) {
+      if (groups <= max) return;
+      const a = root(i);
+      const b = root(j);
+      if (a === b || (capped && corners[a]! + corners[b]! > GROUP_CORNERS)) continue;
+      parent[b] = a;
+      corners[a]! += corners[b]!;
+      groups--;
+      links.push([i, j]);
+    }
+  };
+  const pairsOf = (ids: number[]): [number, number, number][] => {
+    const out: [number, number, number][] = [];
+    for (const axis of [0, 1] as const) {
+      const order = [...ids].sort((x, y) => mid(pieces[x]!.box)[axis] - mid(pieces[y]!.box)[axis]);
+      for (let k = 0; k < order.length; k++)
+        for (let m = k + 1; m < Math.min(order.length, k + 1 + NEIGHBOURS); m++) {
+          const i = order[k]!;
+          const j = order[m]!;
+          if (pieces[i]!.detail === pieces[j]!.detail)
+            out.push([boxGap(pieces[i]!.box, pieces[j]!.box), i, j]);
         }
+    }
+    return out;
+  };
+  join(pairsOf(pieces.map((_, i) => i)), true);
+  for (const capped of [true, false]) {
+    if (groups <= max) break;
+    // Every pair of what is left: one piece per group.
+    const reps = [...new Set(pieces.map((_, i) => root(i)))];
+    const boxes = new Map<number, Piece["box"]>();
+    pieces.forEach((p, i) => {
+      const r = root(i);
+      const b = boxes.get(r);
+      boxes.set(
+        r,
+        b
+          ? [
+              Math.min(b[0], p.box[0]),
+              Math.min(b[1], p.box[1]),
+              Math.max(b[2], p.box[2]),
+              Math.max(b[3], p.box[3]),
+            ]
+          : p.box,
+      );
+    });
+    const all: [number, number, number][] = [];
+    for (let x = 0; x < reps.length; x++)
+      for (let y = x + 1; y < reps.length; y++) {
+        const i = reps[x]!;
+        const j = reps[y]!;
+        if (pieces[i]!.detail === pieces[j]!.detail) all.push([boxGap(boxes.get(i)!, boxes.get(j)!), i, j]);
+      }
+    join(all, capped);
+  }
+
+  const byGroup = new Map<number, { pieces: Piece[]; links: LonLat[][] }>();
+  const groupOf = (r: number) => {
+    let g = byGroup.get(r);
+    if (!g) byGroup.set(r, (g = { pieces: [], links: [] }));
+    return g;
+  };
+  pieces.forEach((p, i) => groupOf(root(i)).pieces.push(p));
+  for (const [i, j] of links) groupOf(root(i)).links.push(corridor(pieces[i]!.ring, pieces[j]!.ring));
+  return [...byGroup.values()].map(({ pieces: g, links: c }) => {
+    if (g.length === 1) return g[0]!;
+    // The pieces joined by thin corridors: one polygon that adds almost no ground. Should the union not give one
+    // polygon, the convex hull of the pieces covers them all, so no stop is lost.
+    const one = merged([...g.map((p) => p.ring), ...c]);
+    const ring =
+      (one.length === 1 ? simplifyRing(one[0]!, 5, maxTol[g[0]!.detail]) : null) ??
+      fitHull(g.flatMap((p) => p.ring)) ??
+      hull(g.flatMap((p) => p.ring));
+    return { detail: g[0]!.detail, ring, box: boxOf(ring) };
+  });
+}
+
+/** Width of the corridor that joins two far-apart pieces into one polygon, m. */
+const CORRIDOR_M = 20;
+
+/**
+ * Purpose: a thin strip between the closest corners of two rings, reaching 50 m into each, so their union is one
+ * polygon.
+ */
+function corridor(a: readonly LonLat[], b: readonly LonLat[]): LonLat[] {
+  let best: [LonLat, LonLat] = [a[0]!, b[0]!];
+  let gap = Infinity;
+  // Every corner of the smaller ring against every corner of the other (circles have about 30, bands more).
+  for (const p of a)
+    for (const q of b) {
+      const kx = mPerDegLon(p[1]);
+      const g = Math.hypot((q[0] - p[0]) * kx, (q[1] - p[1]) * M_PER_DEG_LAT);
+      if (g < gap) {
+        gap = g;
+        best = [p, q];
       }
     }
-    if (!best) break;
-    const [i, j] = best;
-    const ring = simplifyRing(hull([...out[i]!.ring, ...out[j]!.ring]), tol) ?? out[i]!.ring;
-    out.splice(j, 1);
-    out[i] = { detail, ring, box: boxOf(ring) };
-  }
-  return out;
+  const [p, q] = best;
+  const lat = (p[1] + q[1]) / 2;
+  const kx = mPerDegLon(lat);
+  const dx = (q[0] - p[0]) * kx;
+  const dy = (q[1] - p[1]) * M_PER_DEG_LAT;
+  const len = Math.hypot(dx, dy) || 1;
+  const [ux, uy] = [dx / len, dy / len];
+  const ext = 50;
+  const half = CORRIDOR_M / 2;
+  const pt = (base: LonLat, along: number, side: number): LonLat => [
+    base[0] + (ux * along - uy * side) / kx,
+    base[1] + (uy * along + ux * side) / M_PER_DEG_LAT,
+  ];
+  const s = pt(p, -ext, half);
+  return [s, pt(q, ext, half), pt(q, ext, -half), pt(p, -ext, -half), s];
 }
 
 /**
@@ -372,7 +557,10 @@ export function autoArea(network: DrawnNetwork, d: AutoAreaDistances = AUTO_AREA
   if (!places.length && !lines.length) return [];
   // Corners closer than a tenth of the band to the line are left out: the band hardly moves, the union is faster.
   const simple = lines.map((l) => simplifyLine(l, Math.max(5, d.lineM / 10)));
-  const fullShapes = places.map((p) => circle(p, d.stationM, 32));
+  // Sorted west to east, so circles that touch meet in the same first unions.
+  const fullShapes = [...places]
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    .map((p) => circle(p, d.stationM, 32));
   const mainShapes = simple.flatMap((l) => bandShapes(l, d.lineM));
   const demand = d.demandM && d.demandM > 0 ? d.demandM : null;
   if (demand) {
@@ -386,15 +574,16 @@ export function autoArea(network: DrawnNetwork, d: AutoAreaDistances = AUTO_AREA
   const tolFull = Math.max(5, d.stationM / 40);
   const tolMain = Math.max(5, d.lineM / 40);
   const pieces: Piece[] = [];
-  for (const [detail, shapes, tol] of [
-    ["full", fullShapes, tolFull],
-    ["main", mainShapes, tolMain],
+  // At most a quarter of the circle's or band's distance off the outline, so it never cuts across a band.
+  for (const [detail, shapes, tol, maxTol] of [
+    ["full", fullShapes, tolFull, d.stationM / 4],
+    ["main", mainShapes, tolMain, d.lineM / 4],
   ] as const)
     for (const r of merged(shapes)) {
-      const ring = simplifyRing(r, tol);
+      const ring = simplifyRing(r, tol, maxTol);
       if (ring) pieces.push({ detail, ring, box: boxOf(ring) });
     }
-  const kept = withinLimit(pieces, MAX_AREA_POLYGONS, Math.max(tolFull, tolMain));
+  const kept = withinLimit(pieces, MAX_AREA_POLYGONS, { full: d.stationM / 4, main: d.lineM / 4 });
   // A stable order, so the same network gives the same polygons: full first, then west to east.
   kept.sort((a, b) =>
     a.detail !== b.detail ? (a.detail === "full" ? -1 : 1) : a.box[0] - b.box[0] || a.box[1] - b.box[1],
@@ -405,7 +594,14 @@ export function autoArea(network: DrawnNetwork, d: AutoAreaDistances = AUTO_AREA
     id: p.detail === "full" ? `aauto-f${++nFull}` : `aauto-m${++nMain}`,
     name: p.detail === "full" ? "Round stations, stops and depots" : "Along lines",
     detail: p.detail,
-    ring: p.ring.map(([x, y]) => [Math.round(x * 1e6) / 1e6, Math.round(y * 1e6) / 1e6] as LonLat),
+    // Rounded to about 0.1 m, and kept within the longitudes and latitudes an area may hold.
+    ring: p.ring.map(
+      ([x, y]) =>
+        [
+          Math.min(180, Math.max(-180, Math.round(x * 1e6) / 1e6)),
+          Math.min(85, Math.max(-85, Math.round(y * 1e6) / 1e6)),
+        ] as LonLat,
+    ),
   }));
 }
 

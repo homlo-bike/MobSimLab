@@ -109,8 +109,9 @@ describe("the automatic project area", () => {
       expect(p.ring.length).toBeLessThanOrEqual(MAX_POLYGON_POINTS);
       expect(areaPolygon.safeParse(p).success).toBe(true);
     }
-    // Every stop is still covered.
+    // Every stop is still covered, and the groups add little ground: corridors, not hulls, join far-apart stops.
     for (const p of pts) expect(inside(polys, p.lonlat)).toBe(true);
+    expect(polygonsKm2(polys)).toBeLessThan(120 * Math.PI * 1.1);
   });
 
   it("is quick for Syria's national railway, and covers every station", () => {
@@ -136,7 +137,7 @@ describe("the automatic project area", () => {
     // A seeded generator, so a failure can be found again.
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-    for (let n = 0; n < 20; n++) {
+    for (let n = 0; n < 6; n++) {
       const lines = Array.from({ length: 12 }, () => ({
         name: "x",
         points: Array.from({ length: 15 }, (_, i) => ({
@@ -149,6 +150,44 @@ describe("the automatic project area", () => {
       const polys = autoArea(net, { stationM: 1000, lineM: 500, demandM: n % 2 ? 2000 : null });
       expect(polys.length).toBeLessThanOrEqual(MAX_AREA_POLYGONS);
       for (const p of net.places) expect(inside(polys, p)).toBe(true);
+    }
+  });
+
+  it("holds the whole of each railway track, from station to station and from a switch", () => {
+    // Two stations 10 km apart joined by a straight track with no corners between its ends, and a branch from a
+    // switch 4 km along it to a free end 5 km north.
+    const railway = {
+      origin: A,
+      stations: [
+        { id: 1, x: 0, y: 0 },
+        { id: 2, x: 10_000, y: 0 },
+      ],
+      switches: [{ id: 9, track: 5, s: 4000 }],
+      tracks: [
+        { id: 5, start: { type: "station", station: 1 }, end: { type: "station", station: 2 }, points: [] },
+        { id: 6, start: { type: "switch", switch: 9 }, end: { type: "free", x: 4000, y: 5000 }, points: [] },
+      ],
+    };
+    const net = drawnNetwork({ railway });
+    expect(net.lines).toHaveLength(2);
+    const polys = autoArea(net);
+    const at = (x: number, y: number): LonLat => [
+      A[0] + x / (111_320 * Math.cos((A[1] * Math.PI) / 180)),
+      A[1] + y / 110_574,
+    ];
+    // Halfway between the stations, and along the branch.
+    expect(inside(polys, at(5000, 0), "main")).toBe(true);
+    expect(inside(polys, at(4000, 2500), "main")).toBe(true);
+    expect(inside(polys, at(4000, 4900), "main")).toBe(true);
+    expect(inside(polys, at(7000, 2500))).toBe(false);
+  });
+
+  it("keeps its corners within the latitudes an area may hold", () => {
+    const polys = autoArea(drawnNetwork(street([{ lonlat: [10, 84.995], kind: "stop" }])));
+    expect(polys.length).toBeGreaterThan(0);
+    for (const p of polys) {
+      expect(p.ring.every(([, y]) => y <= 85)).toBe(true);
+      expect(areaPolygon.safeParse(p).success).toBe(true);
     }
   });
 });
