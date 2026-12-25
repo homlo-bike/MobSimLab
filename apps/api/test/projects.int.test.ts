@@ -317,10 +317,25 @@ describe("projects", () => {
     expect(second.body.drawing.version).toBe(2);
     expect((await as("alice").put(`${path}/railway`, { doc: railway, baseVersion: 1 })).status).toBe(409);
 
-    await as("alice").put(`${path}/street-setups`, { doc: [{ way: 42, bus_lane: true }], baseVersion: null });
+    // The answer passes each document on as Postgres's JSON text: the same part as a save gives back, and text
+    // and numbers come back as saved.
+    const odd = [
+      {
+        way: 42,
+        bus_lane: true,
+        note: 'a "quoted" \\ back\u2028slash, Ünïcödé 🚋 دمشق',
+        share: 0.1 + 0.2,
+        tiny: 1e-7,
+      },
+    ];
+    const setups = await as("alice").put(`${path}/street-setups`, { doc: odd, baseVersion: null });
+    expect(setups.status).toBe(200);
     const all = (await as("alice").get(path)).body.drawings;
     expect(Object.keys(all).sort()).toEqual(["railway", "street-setups"]);
     expect(all.railway.doc).toEqual(moved);
+    expect(all.railway).toEqual(second.body.drawing);
+    expect(all["street-setups"]).toEqual(setups.body.drawing);
+    expect(all["street-setups"].doc).toEqual(odd);
     // One kind only, as a window loads a drawing someone else just saved.
     const one = (await as("alice").get(`${path}?kind=railway`)).body.drawings;
     expect(Object.keys(one)).toEqual(["railway"]);
