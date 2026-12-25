@@ -158,4 +158,9 @@ export const calendarPl = {
     "Energia obejmuje {hvac} MWh na ogrzewanie i klimatyzację w pojazdach oraz {switches} MWh na ogrzewanie rozjazdów.",
   "calrun.weatherMethod":
     "Dni upalne, bardzo upalne i mroźne to wartości oczekiwane ze średniej i rozrzutu każdego miesiąca, więc mogą mieć części dziesiętne. Ograniczenia z powodu upału są symulowane w ich godzinach, zamarznięte rozjazdy przez cały dzień. Pojazdokilometry, pojazdogodziny i pasażerowie pozostają takie same przy każdej pogodzie.",
+  "proj.country": "Kraj",
+  "proj.countryFound": "{code}, ustalony z mapy. Kalendarz, pogoda, waluta i tabele się do niego stosują.",
+  "proj.countryChosen": "{code}, wybrany tutaj. Wyczyść pole i zapisz, aby ustalić go ponownie z mapy.",
+  "proj.countryNone":
+    "Ustalany z pierwszego elementu narysowanego na mapie lub z obszaru projektu. Wpisz dwuliterowy kod, np. DE, aby go ustawić.",
 } satisfies CalendarMessages;

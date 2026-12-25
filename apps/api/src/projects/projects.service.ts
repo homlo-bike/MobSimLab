@@ -29,6 +29,7 @@ import {
   type Database,
   type InstanceRole,
   type ProjectRole,
+  type CountrySource,
   type ProjectVisibility,
 } from "../db/database";
 import { ProjectMembersService } from "./members.service";
@@ -67,6 +68,11 @@ export interface ProjectSummary {
   description: string;
   areaName: string | null;
   modes: string[];
+  /**
+   * The project's country, ISO 3166-1 alpha-2, and where it came from: the first thing drawn, the project area or
+   * the planner (Project preferences). Null until known.
+   */
+  country: { code: string; source: CountrySource } | null;
   /** The caller's effective role: project role capped by the instance role (05 §3.2). */
   myRole: ProjectRole;
   /** True when the caller is not a member and reaches the project only because it is public (read-only). */
@@ -233,6 +239,8 @@ export interface ProjectRow {
   description: string;
   area_name: string | null;
   modes: string[];
+  country: string | null;
+  country_source: CountrySource | null;
   visibility: ProjectVisibility;
   agent_chat_shared: boolean;
   viewers_comment: boolean;
@@ -280,7 +288,15 @@ export interface ProjectsCore {
   listsChanged(id: string, also?: readonly string[], everyone?: boolean): Promise<void>;
   get(actor: ProjectActor, id: string): Promise<ProjectSummary>;
   asSeenBy<T extends { kind: string; doc: unknown } | null>(actor: ProjectActor, d: T): Promise<T>;
+  /** Tells the listeners of `onDrawingSaved` that a part of a project changed. */
+  drawingSaved(projectId: string, kind: DrawingKind, doc: unknown): void;
 }
+
+/** Called after a part of a project was saved with a change (projects.service.ts `onDrawingSaved`). */
+export type DrawingSavedListener = (projectId: string, kind: DrawingKind, doc: unknown) => void;
+
+/** Called after the planner set or cleared a project's country (projects.service.ts `onCountryChanged`). */
+export type CountryChangedListener = (projectId: string, code: string | null) => void;
 
 /** Projects, their memberships and the actions on the projects home (rename, share, duplicate, archive, delete). */
 @Injectable()
@@ -290,6 +306,8 @@ export class ProjectsService {
   private readonly proposalService: ProjectProposalsService;
   private readonly drawingService: ProjectDrawingsService;
   private readonly versionService: ProjectVersionsService;
+  private readonly savedListeners: DrawingSavedListener[] = [];
+  private readonly countryListeners: CountryChangedListener[] = [];
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -305,11 +323,70 @@ export class ProjectsService {
       listsChanged: (...a) => this.listsChanged(...a),
       get: (...a) => this.get(...a),
       asSeenBy: (...a) => this.asSeenBy(...a),
+      drawingSaved: (...a) => {
+        for (const l of this.savedListeners) {
+          try {
+            l(...a);
+          } catch (e) {
+            this.logger.warn(`A listener of saved drawings failed: ${(e as Error).message}`);
+          }
+        }
+      },
     };
     this.memberService = new ProjectMembersService(core);
     this.proposalService = new ProjectProposalsService(core);
     this.drawingService = new ProjectDrawingsService(core, this.proposalService);
     this.versionService = new ProjectVersionsService(core, this.drawingService);
+  }
+
+  /**
+   * Purpose: a project's country and where it came from, or null while unknown. No access check: for the
+   * services that look the country up (area-facts.ts), not for answering a person.
+   */
+  async countryOf(id: string): Promise<{ code: string; source: CountrySource } | null> {
+    const r = await this.db
+      .selectFrom("project.project")
+      .select(["country", "country_source"])
+      .where("id", "=", id)
+      .executeTakeFirst();
+    return r?.country && r.country_source ? { code: r.country, source: r.country_source } : null;
+  }
+
+  /**
+   * Purpose: keep a country found for a project that has none yet: the country of the first thing drawn, or the
+   * main country of its area. A country the planner chose, or one found before, stays.
+   * Output: whether it was kept. Side effects: the project lists refresh, so open pages see the country.
+   */
+  async keepFoundCountry(id: string, code: string, source: "first_item" | "area"): Promise<boolean> {
+    if (!/^[A-Za-z]{2}$/.test(code)) return false;
+    const r = await this.db
+      .updateTable("project.project")
+      .set({ country: code.toUpperCase(), country_source: source })
+      .where("id", "=", id)
+      .where("country", "is", null)
+      .where("deleted_at", "is", null)
+      .executeTakeFirst();
+    const kept = Number(r.numUpdatedRows) > 0;
+    if (kept) await this.listsChanged(id);
+    return kept;
+  }
+
+  /**
+   * Purpose: be told after each saved part of a project that changed (the person's save, an agent's, an accepted
+   * proposal), outside its transaction. The listener must not throw or wait; it starts its own work in the
+   * background (projects/area-facts.ts: the country of the first thing drawn).
+   */
+  onDrawingSaved(listener: DrawingSavedListener): void {
+    this.savedListeners.push(listener);
+  }
+
+  /**
+   * Purpose: be told after the planner set (code) or cleared (null) a project's country, outside its transaction.
+   * The listener must not throw or wait (projects/area-facts.ts: finds a cleared country again, or fetches the
+   * facts of the chosen one).
+   */
+  onCountryChanged(listener: CountryChangedListener): void {
+    this.countryListeners.push(listener);
   }
 
   /**
@@ -429,16 +506,26 @@ export class ProjectsService {
   async update(
     actor: ProjectActor,
     id: string,
-    patch: { name?: string; description?: string; areaName?: string | null; modes?: string[] },
+    patch: {
+      name?: string;
+      description?: string;
+      areaName?: string | null;
+      modes?: string[];
+      /** The planner's country, ISO alpha-2; null clears it, so the next look-up finds it again. */
+      country?: string | null;
+    },
   ): Promise<ProjectSummary> {
+    let countryChanged = false;
     await this.db.transaction().execute(async (tx) => {
       const { row } = await this.load(actor, id, "edit", tx, true);
+      countryChanged = patch.country !== undefined && (patch.country ?? null) !== (row.country ?? null);
       refuseWhenProposing(id);
       const before = {
         name: row.name,
         description: row.description,
         areaName: row.area_name,
         modes: row.modes,
+        ...(patch.country !== undefined && { country: row.country }),
       };
       await tx
         .updateTable("project.project")
@@ -447,12 +534,24 @@ export class ProjectsService {
           ...(patch.description !== undefined && { description: patch.description }),
           ...(patch.areaName !== undefined && { area_name: patch.areaName }),
           ...(patch.modes !== undefined && { modes: patch.modes }),
+          ...(patch.country !== undefined && {
+            country: patch.country,
+            country_source: patch.country === null ? null : ("planner" as const),
+          }),
           updated_at: new Date(),
         })
         .where("id", "=", id)
         .execute();
       await this.log(actor, id, "project.updated", before, patch, tx);
     });
+    if (countryChanged)
+      for (const l of this.countryListeners) {
+        try {
+          l(id, patch.country ?? null);
+        } catch (e) {
+          this.logger.warn(`A listener of country changes failed: ${(e as Error).message}`);
+        }
+      }
     await this.listsChanged(id);
     return this.get(actor, id);
   }
@@ -499,6 +598,8 @@ export class ProjectsService {
             description: row.description,
             area_name: row.area_name,
             modes: row.modes,
+            country: row.country,
+            country_source: row.country_source,
             area_polygons: JSON.stringify(area.area_polygons ?? []),
             copied_from: id,
             updated_at: new Date(),
@@ -899,6 +1000,8 @@ export class ProjectsService {
         "p.description",
         "p.area_name",
         "p.modes",
+        "p.country",
+        "p.country_source",
         "p.visibility",
         "p.agent_chat_shared",
         "p.viewers_comment",
@@ -1013,6 +1116,8 @@ export class ProjectsService {
       description: string;
       area_name: string | null;
       modes: string[];
+      country: string | null;
+      country_source: CountrySource | null;
       visibility: ProjectVisibility;
       agent_chat_shared: boolean;
       viewers_comment: boolean;
@@ -1034,6 +1139,7 @@ export class ProjectsService {
       description: r.description,
       areaName: r.area_name,
       modes: r.modes,
+      country: r.country && r.country_source ? { code: r.country, source: r.country_source } : null,
       myRole: role,
       viaPublic,
       owner: { id: r.owner_id, displayName: r.owner_name },
