@@ -764,6 +764,11 @@ export class ProjectsService {
     return this.drawingService.drawings(actor, id, kind, from);
   }
 
+  /** Purpose: `drawings` as the JSON text of `{ drawings }`, for the drawings call (ProjectDrawingsService). */
+  drawingsJson(actor: ProjectActor, id: string, kind?: DrawingKind): Promise<string> {
+    return this.drawingService.drawingsJson(actor, id, kind);
+  }
+
   /** Purpose: which drawings a project has saved, without their documents (ProjectDrawingsService.drawingList). */
   drawingList(actor: ProjectActor, id: string): Promise<(Omit<ProjectDrawing, "doc"> & { bytes: number })[]> {
     return this.drawingService.drawingList(actor, id);

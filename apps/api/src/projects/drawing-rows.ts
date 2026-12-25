@@ -1,3 +1,4 @@
+import { sql } from "kysely";
 import type { Database } from "../db/database";
 import type { DrawingKind } from "./drawings";
 import type { ProjectDrawing } from "./projects.service";
@@ -20,6 +21,20 @@ export type DrawingRow = {
  * version for its person (its kept version says so); the caller adds the project and kind.
  */
 export function drawingQuery(db: Database) {
+  return drawingMetaQuery(db).select("d.doc");
+}
+
+/**
+ * Purpose: `drawingQuery` with each document as its JSON text (`doc`), for an answer that passes it on as it is:
+ * parsing a large drawing and writing it out again held the API's one thread for tens of ms a call (load test,
+ * 24 Dec: the drawings call was the slowest page call).
+ */
+export function drawingTextQuery(db: Database) {
+  return drawingMetaQuery(db).select(sql<string>`d.doc::text`.as("doc"));
+}
+
+/** Purpose: `drawingQuery` without the document. */
+function drawingMetaQuery(db: Database) {
   return db
     .selectFrom("project.drawing as d")
     .leftJoin("iam.user as du", "du.id", "d.updated_by")
@@ -32,7 +47,6 @@ export function drawingQuery(db: Database) {
     .select([
       "d.kind",
       "d.schema_version",
-      "d.doc",
       "d.version",
       "d.updated_at",
       "d.updated_by",

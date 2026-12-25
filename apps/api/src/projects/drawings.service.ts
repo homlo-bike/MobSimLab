@@ -4,13 +4,16 @@ import { recordEdit } from "../agents/edits";
 import { agentAccess, stopIfCallerGone } from "../agents/agent-call";
 import { projectChain } from "../audit/audit.service";
 import type { Database } from "../db/database";
-import { drawing, drawingQuery, type DrawingRow, savedBy } from "./drawing-rows";
+import { drawing, drawingQuery, type DrawingRow, drawingTextQuery, savedBy } from "./drawing-rows";
 import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES, sameDocument, withoutThumb } from "./drawings";
 import { hasVersion, keepVersion, lastKeptVersion } from "./drawing-versions";
 import { keepHiddenSnapshots, OTHER_PROJECTS_KIND } from "./other-projects-access";
 import type { DrawingChange, ProjectActor, ProjectDrawing, ProjectsCore } from "./projects.service";
 import type { ProjectProposalsService } from "./proposals.service";
 import { VALUE_OBJECT, valueChanges } from "./value-history";
+
+/** A saved part with its document as `T`: the document itself, or its JSON text. */
+type Part<T> = Omit<ProjectDrawing, "doc"> & { doc: T };
 
 /**
  * A project's saved drawings (its parts): reading them, listing them, saving one or several at once, and taking
@@ -39,9 +42,59 @@ export class ProjectDrawingsService {
     await this.core.load(actor, id, "read");
     let q = drawingQuery(this.core.db).where("d.project_id", "=", id);
     if (kind) q = q.where("d.kind", "=", kind);
-    const rows = await q.execute();
-    const out: Partial<Record<DrawingKind, ProjectDrawing>> = {};
-    for (const r of rows) if (Object.hasOwn(DRAWING_KINDS, r.kind)) out[r.kind as DrawingKind] = drawing(r);
+    const out: Partial<Record<DrawingKind, ProjectDrawing>> = await this.withDrafts(
+      actor,
+      id,
+      await q.execute(),
+      kind,
+      from,
+      (doc) => doc,
+    );
+    const other = out[OTHER_PROJECTS_KIND];
+    if (other) out[OTHER_PROJECTS_KIND] = await this.core.asSeenBy(actor, other);
+    return out;
+  }
+
+  /**
+   * Purpose: `drawings` (without `from`) as the JSON text of `{ drawings }`, for the drawings call. Each saved
+   * document goes out as the text Postgres gives, not parsed and written out again: for a large drawing that took
+   * tens of ms of the API's one thread a call, and the drawings call was the slowest page call at 30 users (load
+   * test, 24 Dec).
+   */
+  async drawingsJson(actor: ProjectActor, id: string, kind?: DrawingKind): Promise<string> {
+    await this.core.load(actor, id, "read");
+    let q = drawingTextQuery(this.core.db).where("d.project_id", "=", id);
+    if (kind) q = q.where("d.kind", "=", kind);
+    const out = await this.withDrafts(actor, id, await q.execute(), kind, undefined, (doc) =>
+      JSON.stringify(doc),
+    );
+    const other = out[OTHER_PROJECTS_KIND];
+    if (other) {
+      const seen = await this.core.asSeenBy(actor, { ...other, doc: JSON.parse(other.doc) as unknown });
+      out[OTHER_PROJECTS_KIND] = { ...seen, doc: JSON.stringify(seen.doc) };
+    }
+    const parts = Object.entries(out).map(([k, part]) => {
+      const { doc, ...rest } = part;
+      return `${JSON.stringify(k)}:{"doc":${doc},${JSON.stringify(rest).slice(1)}`;
+    });
+    return `{"drawings":{${parts.join(",")}}}`;
+  }
+
+  /**
+   * Purpose: the saved parts of `rows` by kind, with an agent's proposal's parts in place of the saved ones (see
+   * `drawings`). `draftDoc` turns a proposal's document into the form of the rows' documents.
+   */
+  private async withDrafts<T>(
+    actor: ProjectActor,
+    id: string,
+    rows: (DrawingRow & { doc: T })[],
+    kind: DrawingKind | undefined,
+    from: { kind: DrawingKind; version: number | null } | undefined,
+    draftDoc: (doc: unknown) => T,
+  ): Promise<Partial<Record<DrawingKind, Part<T>>>> {
+    const out: Partial<Record<DrawingKind, Part<T>>> = {};
+    for (const r of rows)
+      if (Object.hasOwn(DRAWING_KINDS, r.kind)) out[r.kind as DrawingKind] = { ...drawing(r), doc: r.doc };
     // An agent that proposes its changes reads its proposal's parts in place of the saved ones, except a part it
     // starts again from the project's own version.
     for (const d of await this.proposalService.drafts(id)) {
@@ -55,15 +108,13 @@ export class ProjectDrawingsService {
         out[d.kind as DrawingKind] = {
           kind: d.kind as DrawingKind,
           schemaVersion: DRAWING_KINDS[d.kind as DrawingKind].schemaVersion,
-          doc: d.doc,
+          doc: draftDoc(d.doc),
           version: d.version,
           updatedAt: d.updatedAt.toISOString(),
           updatedBy: { id: actor.userId, displayName: null },
           proposal: { id: d.proposalId, liveVersion: live },
         };
     }
-    const other = out[OTHER_PROJECTS_KIND];
-    if (other) out[OTHER_PROJECTS_KIND] = await this.core.asSeenBy(actor, other);
     return out;
   }
 
