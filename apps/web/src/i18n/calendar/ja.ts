@@ -158,4 +158,9 @@ export const calendarJa = {
     "エネルギーには車内の暖房・空調 {hvac} MWh と分岐器加熱 {switches} MWh が含まれます。",
   "calrun.weatherMethod":
     "暑い日・猛暑日・冬日は各月の平均とばらつきから求めた期待値なので、小数になることがあります。高温による速度制限はその時間帯に、分岐器の凍結は終日でシミュレーションします。車両キロ、車両時間、旅客数はどの天候でも同じです。",
+  "proj.country": "国",
+  "proj.countryFound": "{code}（地図から判定）。カレンダー、天候、通貨、表はこれに従います。",
+  "proj.countryChosen": "{code}（ここで選択）。空にして保存すると、地図から再び判定します。",
+  "proj.countryNone":
+    "地図に最初に描いたもの、またはプロジェクト区域から判定します。設定するには DE のような2文字のコードを入力してください。",
 } satisfies CalendarMessages;

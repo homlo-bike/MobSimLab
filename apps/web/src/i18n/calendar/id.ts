@@ -160,4 +160,9 @@ export const calendarId = {
     "Energi termasuk {hvac} MWh untuk pemanas dan AC di kendaraan serta {switches} MWh untuk pemanas wesel.",
   "calrun.weatherMethod":
     "Hari panas, sangat panas, dan beku adalah angka harapan dari rata-rata dan sebaran tiap bulan, jadi bisa berdesimal. Pembatasan karena panas disimulasikan pada jamnya, wesel beku sepanjang hari. Kendaraan-km, kendaraan-jam, dan penumpang tetap sama dalam cuaca apa pun.",
+  "proj.country": "Negara",
+  "proj.countryFound": "{code}, ditemukan dari peta. Kalender, cuaca, mata uang, dan tabel mengikutinya.",
+  "proj.countryChosen": "{code}, dipilih di sini. Kosongkan lalu simpan untuk menemukannya lagi dari peta.",
+  "proj.countryNone":
+    "Ditemukan dari objek pertama yang digambar di peta, atau dari area proyek. Ketik kode dua huruf seperti DE untuk menetapkannya.",
 } satisfies CalendarMessages;

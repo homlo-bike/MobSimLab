@@ -161,4 +161,11 @@ export const calendarDe = {
     "Die Energie enthält {hvac} MWh für Heizung und Klimatisierung an Bord und {switches} MWh für die Weichenheizung.",
   "calrun.weatherMethod":
     "Heiße, sehr heiße und Frosttage sind Erwartungswerte aus Mittel und Streuung jedes Monats und können daher Nachkommastellen haben. Hitze-Langsamfahrstellen werden über ihre Stunden simuliert, eingefrorene Weichen über den ganzen Tag. Fahrzeug-km, Fahrzeugstunden und Fahrgäste bleiben bei jedem Wetter gleich.",
+  "proj.country": "Land",
+  "proj.countryFound":
+    "{code}, aus der Karte ermittelt. Kalender, Wetter, Währung und Tabellen richten sich danach.",
+  "proj.countryChosen":
+    "{code}, hier gewählt. Leeren und speichern, um es wieder aus der Karte zu ermitteln.",
+  "proj.countryNone":
+    "Wird aus dem ersten Element auf der Karte oder aus dem Projektgebiet ermittelt. Geben Sie einen Code aus zwei Buchstaben wie DE ein, um es festzulegen.",
 } satisfies CalendarMessages;

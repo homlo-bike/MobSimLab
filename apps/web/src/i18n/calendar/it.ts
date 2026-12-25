@@ -162,4 +162,9 @@ export const calendarIt = {
     "L'energia comprende {hvac} MWh per riscaldamento e climatizzazione a bordo e {switches} MWh per il riscaldamento degli scambi.",
   "calrun.weatherMethod":
     "I giorni caldi, molto caldi e di gelo sono valori attesi dalla media e dalla dispersione di ogni mese, quindi possono avere decimali. I rallentamenti per caldo sono simulati nelle loro ore, gli scambi gelati per tutto il giorno. Veicoli-km, veicoli-ora e passeggeri restano uguali con ogni tempo.",
+  "proj.country": "Paese",
+  "proj.countryFound": "{code}, ricavato dalla mappa. Calendario, meteo, valuta e tabelle lo seguono.",
+  "proj.countryChosen": "{code}, scelto qui. Svuota il campo e salva per ricavarlo di nuovo dalla mappa.",
+  "proj.countryNone":
+    "Ricavato dal primo elemento disegnato sulla mappa o dall'area del progetto. Inserisci un codice di due lettere come DE per fissarlo.",
 } satisfies CalendarMessages;

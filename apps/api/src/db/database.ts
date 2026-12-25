@@ -27,6 +27,9 @@ export type ProjectRole = (typeof PROJECT_ROLES)[number];
 /** Who can open a project: its members only, or anyone signed in to this instance, read-only (0013). */
 export const PROJECT_VISIBILITIES = ["private", "public"] as const;
 export type ProjectVisibility = (typeof PROJECT_VISIBILITIES)[number];
+/** Where a project's country came from (migration 0060). */
+export const COUNTRY_SOURCES = ["first_item", "area", "planner"] as const;
+export type CountrySource = (typeof COUNTRY_SOURCES)[number];
 
 /** How a simulation run stands (db/migrations/0007_simulation_runs.sql; a simulation may be paused, 0041). */
 export const RUN_STATUSES = ["queued", "running", "paused", "done", "failed", "cancelled"] as const;
@@ -342,6 +345,10 @@ export interface DB {
     agent_chat_cleared_at: ColumnType<Date | null, Date | null | undefined, Date | null>;
     /** Owners let the project's Viewers comment (db/migrations/0038_comment_status_mentions.sql). */
     viewers_comment: Generated<boolean>;
+    /** The project's country, ISO 3166-1 alpha-2, or null until known (migration 0060). */
+    country: ColumnType<string | null, string | null | undefined, string | null>;
+    /** Where the country came from: the first thing drawn, the project area, or the planner (migration 0060). */
+    country_source: ColumnType<CountrySource | null, CountrySource | null | undefined, CountrySource | null>;
   };
   "project.data_cache": {
     project_id: string;

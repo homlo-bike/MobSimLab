@@ -56,6 +56,7 @@ export function useProjectSettings({
   setups,
   depotsDoc,
   areaView,
+  projectCountry = null,
 }: {
   projectId: string;
   editable: boolean;
@@ -66,19 +67,21 @@ export function useProjectSettings({
   setups: StreetSetup[];
   depotsDoc: DepotsDoc | null;
   areaView: AreaView | null;
+  /** The country the project keeps (the first thing drawn, its area or the planner's choice), when known. */
+  projectCountry?: string | null;
 }) {
   // The currency all money is shown in, and its exchange rate (Project preferences).
   const currencyState = useProjectCurrency(preferences, ECONOMY);
   // The country at the project's location, for the calendar's public holidays (Project preferences).
   const place = railway?.origin ?? streetLines?.lines[0]?.points[0]?.lonlat ?? null;
-  // The project's country: the main one of its area, looked up once (#140 step 3); else at the drawing. The
+  // The project's country: the one it keeps; else the main one of its area (#140 step 3); else at the drawing. The
   // drawing is not looked up live when Calendar and years names a country, which the tools that need one read
   // first (Tables): opened from a .mslab file without its area's facts, the project waited on OpenStreetMap's
   // Overpass for nothing (MSL-1). The Calendar's country stays the holidays' country, not the location's.
   const statedCountry = useByValue((p) => calendarFrom(p).country ?? null, preferences);
-  const lookUp = drawings.loaded && !areaView?.countries?.main && !statedCountry;
+  const lookUp = drawings.loaded && !projectCountry && !areaView?.countries?.main && !statedCountry;
   const drawnCountry = usePlaceCountry(lookUp ? place : null);
-  const placeCountry = areaView?.countries?.main?.iso2 ?? drawnCountry;
+  const placeCountry = projectCountry ?? areaView?.countries?.main?.iso2 ?? drawnCountry;
   // A new project keeps to the driving side of its country (Project preferences → Parameters), set once the
   // country is known and before any street line or street setup is drawn, so existing street work keeps its side.
   const sideToSet =

@@ -162,6 +162,11 @@ export const calendarEn = {
     "Energy includes {hvac} MWh for heating and air conditioning on board and {switches} MWh for switch heating.",
   "calrun.weatherMethod":
     "Hot, very hot and frost days are expected numbers from each month's average and spread, so they can have decimals. Heat restrictions are simulated over their hours, frozen switches over the whole day. Vehicle-km, vehicle-hours and passengers stay the same in any weather.",
+  "proj.country": "Country",
+  "proj.countryFound": "{code}, found from the map. The calendar, weather, currency and tables follow it.",
+  "proj.countryChosen": "{code}, chosen here. Clear it and save to find it again from the map.",
+  "proj.countryNone":
+    "Found from the first thing drawn on the map, or from the project area. Type a two-letter code such as DE to set it.",
 };
 
 /** A language's calendar messages: every key of the English ones. */

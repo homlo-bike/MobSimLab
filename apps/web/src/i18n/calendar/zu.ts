@@ -163,4 +163,10 @@ export const calendarZu = {
     "Amandla ahlanganisa u-{hvac} MWh wokufudumeza nokupholisa ngaphakathi nemoto no-{switches} MWh wokufudumeza amaswishi.",
   "calrun.weatherMethod":
     "Izinsuku ezishisayo, ezishisa kakhulu nezeqhwa ziyizinombolo ezilindelekile ezivela esilinganisweni nasekusabalaleni kwenyanga ngayinye, ngakho zingaba namadesimali. Imikhawulo yokushisa ilingiswa emahoreni ayo, amaswishi aqandekile usuku lonke. Imoto-km, imoto-amahora nabagibeli ahlala efana kunoma yisiphi isimo sezulu.",
+  "proj.country": "Izwe",
+  "proj.countryFound":
+    "{code}, litholwe emephini. Ikhalenda, isimo sezulu, imali namathebula kulandela lona.",
+  "proj.countryChosen": "{code}, likhethwe lapha. Lisuse bese ulondoloza ukuze liphinde litholwe emephini.",
+  "proj.countryNone":
+    "Litholwa entweni yokuqala edwetshwe emephini, noma endaweni yephrojekthi. Bhala ikhodi yezinhlamvu ezimbili efana ne-DE ukuze ulisethe.",
 } satisfies CalendarMessages;

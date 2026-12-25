@@ -53,6 +53,11 @@ export interface Project {
   archivedAt: string | null;
   /** The network as the Schematic tab last drew it, for the card; absent or null until it has lines. */
   thumb?: SchematicThumb | null;
+  /**
+   * The project's country (ISO alpha-2) and where it came from: the first thing drawn, the area, or the planner;
+   * null until one is found; absent from older servers.
+   */
+  country?: { code: string; source: "first_item" | "area" | "planner" } | null;
 }
 
 export interface Member {
@@ -225,8 +230,12 @@ export function projectsApi(csrf: string) {
       ),
     create: (body: { name: string; areaName?: string | null; modes?: string[]; description?: string }) =>
       send<{ project: Project }>("POST", base, csrf, body).then((r) => r.project),
-    update: (id: string, body: Partial<Pick<Project, "name" | "description" | "areaName" | "modes">>) =>
-      send<{ project: Project }>("PATCH", one(id), csrf, body).then((r) => r.project),
+    update: (
+      id: string,
+      body: Partial<Pick<Project, "name" | "description" | "areaName" | "modes">> & {
+        country?: string | null;
+      },
+    ) => send<{ project: Project }>("PATCH", one(id), csrf, body).then((r) => r.project),
     duplicate: (id: string, name?: string) => duplicateProject(one(id), csrf, name),
     archive: (id: string, archived: boolean) =>
       send<{ project: Project }>("POST", `${one(id)}/${archived ? "archive" : "unarchive"}`, csrf).then(
