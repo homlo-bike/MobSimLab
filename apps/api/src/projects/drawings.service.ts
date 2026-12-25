@@ -276,6 +276,7 @@ export class ProjectDrawingsService {
   ): Promise<ProjectDrawing> {
     const saved = await this.core.asSeenBy(actor, drawing(result.row));
     if (!result.changed) return saved;
+    this.core.drawingSaved(id, kind, result.row.doc);
     // Everyone with the project open loads the new version (10 §1.2 change feed).
     this.core.live?.saved(id, {
       kind,

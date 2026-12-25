@@ -23,6 +23,7 @@ import {
   withServiceWindow,
   withSimulationYears,
   withCountryCustoms,
+  withCountryMoved,
   observesEid,
   withWeekend,
   WEEKEND_DAYS,
@@ -113,6 +114,7 @@ export function CalendarSection({
         if (editable && (now.country ?? detectedCountry ?? "").toUpperCase() === country) {
           let next = now;
           for (const [y, days] of got) next = withFetched(next, y, days);
+          next = { ...next, fetchedFor: country };
           onPreferences(withCalendar(latest.current, withCountryCustoms(next, country)));
         } else
           setSession((s) => ({ ...s, ...Object.fromEntries(got.map(([y, d]) => [`${country}/${y}`, d])) }));
@@ -188,7 +190,12 @@ export function CalendarSection({
           pattern={/^[A-Za-z]{2}$/}
           placeholder={detectedCountry?.toUpperCase() ?? "DE"}
           editable={editable}
-          onChange={(v) => setCal({ ...cal, country: v ? v.toUpperCase() : undefined, fetched: undefined })}
+          onChange={(v) => {
+            const to = v ? v.toUpperCase() : undefined;
+            // The old country's holidays go, and its usual weekend unless the planner chose another one.
+            const moved = withCountryMoved(cal, country, to ?? detectedCountry);
+            setCal({ ...moved, country: to, fetched: undefined, fetchedFor: undefined });
+          }}
         />
         <CodeField
           label={t("cal.region")}

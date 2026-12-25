@@ -42,6 +42,8 @@ export interface ServiceCalendar {
   region?: string;
   /** The project's copy of the fetched public holidays, by year ("2027"). */
   fetched?: Record<string, Holiday[]>;
+  /** The country (ISO alpha-2) the fetched holidays are of; absent in projects saved before it was kept. */
+  fetchedFor?: string;
   /** Days off the project adds. */
   added?: Holiday[];
   /** Dates of fetched holidays the project does not count. */
@@ -507,6 +509,26 @@ export function withFetched(cal: ServiceCalendar, year: number, days: readonly H
 export interface CalendarApi {
   /** A country's public holidays in a year (Nager.Date through the API). */
   holidays(country: string, year: number): Promise<Holiday[]>;
+}
+
+/**
+ * Purpose: the calendar once its country changed from `from` to `to` (ISO alpha-2): the old country's fetched
+ * holidays go, and its usual weekend too unless the planner chose another one; the added and removed days stay.
+ * The same calendar when nothing changed.
+ */
+export function withCountryMoved(
+  cal: ServiceCalendar,
+  from: string | null | undefined,
+  to: string | null | undefined,
+): ServiceCalendar {
+  const a = (from ?? "").toUpperCase();
+  const b = (to ?? "").toUpperCase();
+  if (!a || a === b) return cal;
+  const next: ServiceCalendar = { ...cal };
+  delete next.fetched;
+  delete next.fetchedFor;
+  if (cal.weekend && sameWeekend(cal.weekend, countryWeekend(a))) delete next.weekend;
+  return next;
 }
 
 /** Purpose: the calendar API over HTTP, with answers kept for the session. */

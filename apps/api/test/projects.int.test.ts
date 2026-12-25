@@ -132,6 +132,19 @@ describe("projects", () => {
       (await as("bob").patch(`/api/projects/${lakeside}`, { name: "Lakeside 2030" })).body.project.name,
     ).toBe("Lakeside 2030");
     expect((await as("carol").patch(`/api/projects/${lakeside}`, { name: "x" })).status).toBe(403);
+    // The project's country: chosen by an Editor, cleared to be found again; not by a Viewer, not a bad code.
+    expect((await as("alice").get(`/api/projects/${lakeside}`)).body.project.country).toBeNull();
+    expect(
+      (await as("bob").patch(`/api/projects/${lakeside}`, { country: "sy" })).body.project.country,
+    ).toEqual({
+      code: "SY",
+      source: "planner",
+    });
+    expect((await as("carol").patch(`/api/projects/${lakeside}`, { country: "LB" })).status).toBe(403);
+    expect((await as("bob").patch(`/api/projects/${lakeside}`, { country: "SYR" })).status).toBe(400);
+    expect(
+      (await as("bob").patch(`/api/projects/${lakeside}`, { country: null })).body.project.country,
+    ).toBeNull();
     expect(
       (
         await as("bob").post(`/api/projects/${lakeside}/members`, {
@@ -645,6 +658,9 @@ describe("projects", () => {
       "project.created",
       "project.member_added",
       "project.member_added",
+      "project.updated",
+      // The country chosen, then cleared.
+      "project.updated",
       "project.updated",
       "project.member_role_changed",
       "project.member_left",

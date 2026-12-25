@@ -159,4 +159,11 @@ export const calendarSw = {
     "Nishati inajumuisha MWh {hvac} za kupasha joto na kiyoyozi ndani ya magari na MWh {switches} za kupasha joto swichi.",
   "calrun.weatherMethod":
     "Siku za joto, joto kali na barafu ni idadi zinazotarajiwa kutoka wastani na mtawanyiko wa kila mwezi, kwa hivyo zinaweza kuwa na desimali. Vizuizi vya joto huigwa kwa saa zake, swichi zilizoganda kwa siku nzima. Gari-km, gari-saa na abiria hubaki vilevile katika hali yoyote ya hewa.",
+  "proj.country": "Nchi",
+  "proj.countryFound":
+    "{code}, imepatikana kutoka kwenye ramani. Kalenda, hali ya hewa, sarafu na majedwali huifuata.",
+  "proj.countryChosen":
+    "{code}, imechaguliwa hapa. Ifute na uhifadhi ili ipatikane tena kutoka kwenye ramani.",
+  "proj.countryNone":
+    "Hupatikana kutoka kitu cha kwanza kuchorwa kwenye ramani, au eneo la mradi. Andika msimbo wa herufi mbili kama DE kuiweka.",
 } satisfies CalendarMessages;
