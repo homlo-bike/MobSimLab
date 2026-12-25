@@ -190,4 +190,42 @@ describe("the automatic project area", () => {
       expect(areaPolygon.safeParse(p).success).toBe(true);
     }
   });
+
+  it("cuts a long, narrow band into polygons that keep its shape, not its convex hull", () => {
+    // A winding line 300 km long with the narrowest band (100 m): no outline of it fits 2,000 corners.
+    const pts: LonLat[] = [];
+    for (let k = 0; k <= 3000; k++) {
+      const p = east(A, k * 100);
+      pts.push([p[0], p[1] + 0.01 * Math.sin(k / 3)]);
+    }
+    const polys = autoArea(
+      drawnNetwork({
+        "street-lines": {
+          lines: [{ name: "1", points: pts.map((lonlat) => ({ lonlat, kind: "via", name: null })) }],
+        },
+      }),
+      { stationM: 1000, lineM: 100 },
+    );
+    for (const p of polys) {
+      expect(areaPolygon.safeParse(p).success).toBe(true);
+      expect(p.ring.length).toBeLessThanOrEqual(MAX_POLYGON_POINTS);
+    }
+    expect(polys.length).toBeLessThanOrEqual(MAX_AREA_POLYGONS);
+    // About the band's own ground (the line's length by 200 m); its convex hull would be some 660 km².
+    let km = 0;
+    for (let k = 1; k < pts.length; k++)
+      km += Math.hypot(
+        (pts[k]![0] - pts[k - 1]![0]) * 111.32 * Math.cos((A[1] * Math.PI) / 180),
+        (pts[k]![1] - pts[k - 1]![1]) * 110.574,
+      );
+    expect(polygonsKm2(polys)).toBeLessThan(km * 0.2 * 1.25);
+    for (let k = 0; k <= 3000; k += 37) expect(inside(polys, pts[k]!)).toBe(true);
+  });
+
+  it("holds the cargo bike route's start and destination at full detail", () => {
+    const B = east(A, 5000);
+    const polys = autoArea(drawnNetwork({ "cargo-bike": { start: A, destination: B } }));
+    expect(inside(polys, A, "full")).toBe(true);
+    expect(inside(polys, B, "full")).toBe(true);
+  });
 });

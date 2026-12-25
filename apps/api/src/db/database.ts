@@ -27,6 +27,10 @@ export type ProjectRole = (typeof PROJECT_ROLES)[number];
 /** Who can open a project: its members only, or anyone signed in to this instance, read-only (0013). */
 export const PROJECT_VISIBILITIES = ["private", "public"] as const;
 export type ProjectVisibility = (typeof PROJECT_VISIBILITIES)[number];
+/** Where a project's area comes from: drawn by the planner, or worked out from what is drawn (migration 0062). */
+export const AREA_MODES = ["drawn", "auto"] as const;
+export type AreaMode = (typeof AREA_MODES)[number];
+
 /** Where a project's country came from (migration 0060). */
 export const COUNTRY_SOURCES = ["first_item", "area", "planner"] as const;
 export type CountrySource = (typeof COUNTRY_SOURCES)[number];
@@ -349,6 +353,18 @@ export interface DB {
     country: ColumnType<string | null, string | null | undefined, string | null>;
     /** Where the country came from: the first thing drawn, the project area, or the planner (migration 0060). */
     country_source: ColumnType<CountrySource | null, CountrySource | null | undefined, CountrySource | null>;
+    /** The area the planner drew (`area_polygons`) or the automatic one round what is drawn (migration 0062). */
+    area_mode: ColumnType<AreaMode, AreaMode | undefined, AreaMode>;
+    /** The automatic area's polygons (projects/auto-area.ts), as `area_polygons` holds them (migration 0062). */
+    auto_area_polygons: ColumnType<unknown, string | undefined, string>;
+    /** The automatic area's distance round stations, stops and depots, m (migration 0062). */
+    area_station_m: ColumnType<number, number | undefined, number>;
+    /** The automatic area's distance either side of the lines, m (migration 0062). */
+    area_line_m: ColumnType<number, number | undefined, number>;
+    /** When the drawing changed since the automatic area was last worked out, or null (migration 0062). */
+    area_changed_at: ColumnType<Date | null, Date | null | undefined, Date | null>;
+    /** When the automatic area was last worked out, or null (migration 0062). */
+    auto_area_at: ColumnType<Date | null, Date | null | undefined, Date | null>;
   };
   "project.data_cache": {
     project_id: string;
@@ -668,9 +684,7 @@ export function createDatabase(config: AppConfig, poolWaitMs = POOL_WAIT_MS): Da
   // of its own, which logs; a query on it fails with the error as before.
   pool.on("error", () => undefined);
   pool.on("connect", (client) =>
-    client.on("error", (e) =>
-      new Logger("Database").warn(`Database connection closed: ${e.message}`),
-    ),
+    client.on("error", (e) => new Logger("Database").warn(`Database connection closed: ${e.message}`)),
   );
   // Every query is timed for its request and slow ones are logged (logging/timing.ts).
   return new Kysely<DB>({ dialect: new PostgresDialect({ pool }), log: onQuery });
