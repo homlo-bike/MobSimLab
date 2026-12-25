@@ -24,6 +24,13 @@ const comment = (over: Partial<ProjectComment>): ProjectComment => ({
   ...over,
 });
 
+/**
+ * Purpose: wait for a comment or reply with `text` in the thread. The box it was typed in holds the same text
+ * until the comment is saved, so a plain `findByText` found the box at once and the test went on before the
+ * thread showed it (CI, 24 Dec: no Reply button yet under load).
+ */
+const posted = (text: string) => screen.findByText(text, { ignore: "script, style, textarea" });
+
 /** A comments API kept in memory, like the server: adding, resolving and deleting change what `list` returns. */
 function fakeApi(initial: ProjectComment[]) {
   let rows = [...initial];
@@ -141,7 +148,7 @@ describe("comments on objects", () => {
       target: { value: "  Needs a lift  " },
     });
     fireEvent.click(screen.getByRole("button", { name: "Comment" }));
-    await screen.findByText("Needs a lift");
+    await posted("Needs a lift");
     expect(api.add).toHaveBeenCalledWith({
       objectType: "station",
       objectId: "7",
@@ -152,7 +159,7 @@ describe("comments on objects", () => {
     fireEvent.click(screen.getByRole("button", { name: "Reply" }));
     fireEvent.change(screen.getByPlaceholderText("Write a reply…"), { target: { value: "Agreed" } });
     fireEvent.submit(screen.getByPlaceholderText("Write a reply…").closest("form")!);
-    await screen.findByText("Agreed");
+    await posted("Agreed");
     expect(api.add).toHaveBeenLastCalledWith({
       objectType: "station",
       objectId: "7",
