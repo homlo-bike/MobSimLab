@@ -317,6 +317,9 @@ class FakeKernel:
     def stretches(self) -> str:
         return json.dumps([{"id": "sr3", "line": 0, "parts": []}])
 
+    def planned_entries(self) -> str:
+        return json.dumps([[0, 0]])
+
     def line_names(self) -> str:
         return json.dumps(["T1"])
 
@@ -529,3 +532,103 @@ def test_a_line_counts_only_its_trams_in_the_reported_period_and_their_departure
     (r,) = t.line_results()
     assert r["line"] == "T1" and r["trams"] == 1 and r["departures"] == 1
     assert r["mean_delay_s"] == pytest.approx(30.0) and r["punctuality"] == 1.0
+
+
+def _net(tmp_path: Path, lanes: int, sidewalk: bool = False) -> str:
+    from mobsim_worker.jobs.road import network  # noqa: PLC0415
+
+    nod = tmp_path / "n.nod.xml"
+    walk = ' sidewalkWidth="2"' if sidewalk else ""
+    edg = tmp_path / "n.edg.xml"
+    nod.write_text(
+        '<nodes><node id="a" x="0" y="0"/><node id="b" x="100" y="0"/><node id="c" x="200" y="0"/></nodes>'
+    )
+    edg.write_text(
+        f'<edges><edge id="ab" from="a" to="b" numLanes="{lanes}" speed="13.9"{walk}/>'
+        f'<edge id="bc" from="b" to="c" numLanes="{lanes}" speed="13.9"{walk}/></edges>'
+    )
+    out = str(tmp_path / "n.net.xml")
+    import subprocess  # noqa: PLC0415
+
+    subprocess.run(  # noqa: S603 (fixed arguments)
+        [network.sumo_binary("netconvert"), "-n", str(nod), "-e", str(edg), "-o", out],
+        env=network.tool_env(),
+        check=True,
+        capture_output=True,
+    )
+    return out
+
+
+def _two_tracks(running: str) -> list[trams.Street]:
+    def street(index: int) -> trams.Street:
+        path = StreetPath(edges=["ab", "bc"], from_pos=10.0, to_pos=90.0, lengths=[100.0, 100.0])
+        return trams.Street(
+            index=index, id="s", line=index, way=0, running=running, line_lonlat=[], paths={0: path}
+        )
+
+    return [street(0), street(1)]
+
+
+def test_two_tracks_side_by_side_in_a_street_get_a_lane_each(tmp_path: Path) -> None:
+    # Damascus, 10:32: two tracks the same way along one street shared its tram lane, so a tram standing
+    # on one kept the tram on the other out, which held the route the first one needed: a deadlock.
+    sumolib = pytest.importorskip("sumolib")
+    net = _net(tmp_path, 2)
+    streets = _two_tracks("mixed")
+    assert trams.patch_network(net, str(tmp_path), streets) == 2
+    assert [s.paths[0].lanes for s in streets] == [[1, 1], [0, 0]]
+    lanes = sumolib.net.readNet(net).getEdge("ab").getLanes()
+    assert all("tram" in ln.getPermissions() for ln in lanes)
+
+    net = _net(tmp_path, 1)  # No second lane: one is added for the second track's trams.
+    streets = _two_tracks("mixed")
+    trams.patch_network(net, str(tmp_path), streets)
+    assert [s.paths[0].lanes for s in streets] == [[0, 0], [1, 1]]
+    lanes = sumolib.net.readNet(net).getEdge("ab").getLanes()
+    assert [sorted(ln.getPermissions()) == ["tram"] for ln in lanes] == [False, True]
+
+    net = _net(tmp_path, 1, sidewalk=True)  # A sidewalk is not a lane for the second track.
+    streets = _two_tracks("mixed")
+    trams.patch_network(net, str(tmp_path), streets)
+    assert [s.paths[0].lanes for s in streets] == [[1, 1], [2, 2]]
+    lanes = sumolib.net.readNet(net).getEdge("ab").getLanes()
+    assert [sorted(ln.getPermissions()) == ["tram"] for ln in lanes] == [False, False, True]
+    assert "tram" not in lanes[0].getPermissions()
+
+    net = _net(tmp_path, 1)  # Reserved: a lane added for each.
+    streets = _two_tracks("reserved")
+    trams.patch_network(net, str(tmp_path), streets)
+    assert [s.paths[0].lanes for s in streets] == [[1, 1], [2, 2]]
+    assert sumolib.net.readNet(net).getEdge("ab").getLaneNumber() == 3
+
+
+def test_the_way_trams_are_planned_to_take_gets_the_lane_first(tmp_path: Path) -> None:
+    # A double track is planned one way along each of its tracks: the way no tram takes along the first
+    # track neither takes the street's one lane nor gets a lane added.
+    sumolib = pytest.importorskip("sumolib")
+    net = _net(tmp_path, 1)
+    streets = _two_tracks("mixed")
+    trams.patch_network(net, str(tmp_path), streets, planned=[(1, 0)])
+    assert streets[0].paths == {}
+    assert streets[1].paths[0].lanes == [0, 0]
+    assert sumolib.net.readNet(net).getEdge("ab").getLaneNumber() == 1
+
+
+def test_a_path_with_no_lane_on_one_edge_leaves_its_other_edges_free(tmp_path: Path) -> None:
+    pytest.importorskip("sumolib")
+    net = _net(tmp_path, 1)
+    streets = _two_tracks("mixed")
+    streets[1].paths[0] = StreetPath(edges=["bc"], from_pos=0.0, to_pos=90.0, lengths=[100.0])
+    third = trams.Street(
+        index=2,
+        id="t",
+        line=0,
+        way=0,
+        running="mixed",
+        line_lonlat=[],
+        paths={0: StreetPath(edges=["ab"], from_pos=10.0, to_pos=100.0, lengths=[100.0])},
+    )
+    trams.patch_network(net, str(tmp_path), [streets[1], streets[0], third], planned=[(1, 0), (2, 0)])
+    assert streets[0].paths == {}  # Not planned, and track 1 has the lane along bc.
+    assert streets[1].paths[0].lanes == [0]
+    assert third.paths[0].lanes == [0]  # Along ab, which track 0 did not keep.

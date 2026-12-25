@@ -33,7 +33,7 @@ use engine_msg::{msg, Msg};
 use rail_model::{Dir, Model, PieceId};
 use serde::{Deserialize, Serialize};
 
-use super::{NetworkSim, Status, Train};
+use super::{NetworkSim, Path, Status, Train};
 
 /// A tram reported at a stop this close to the kernel's stop point is put on it, m (the road
 /// network's lanes are a little shorter or longer than the track).
@@ -362,6 +362,26 @@ impl NetworkSim<'_> {
         &self.street.stretches
     }
 
+    /// Purpose: the ways the planned runs take along the street: each stretch end a run's path
+    /// (with the way behind its start) enters by.
+    /// Output: (stretch index, end: 0 its start, 1 its end), each once, in order.
+    pub fn planned_street_entries(&self) -> Vec<(usize, u8)> {
+        let mut out = std::collections::BTreeSet::new();
+        if self.street.stretches.is_empty() {
+            return Vec::new();
+        }
+        for tr in &self.trains {
+            for run in tr.runs.iter().filter(|r| !r.routes.is_empty()) {
+                let back = tr.params.length_m + 400.0;
+                let path = super::build_path(self.m, &self.il, &run.routes, back, None);
+                for o in on_path(self.m, &self.street, &path) {
+                    out.insert((o.stretch, o.end));
+                }
+            }
+        }
+        out.into_iter().collect()
+    }
+
     /// Purpose: say whether the street has room for a tram entering a stretch at one end.
     /// Inputs: stretch index, end (0 its start, 1 its end), whether there is room.
     pub fn set_entry_open(&mut self, stretch: usize, end: u8, open: bool) {
@@ -473,12 +493,11 @@ fn ensure_on_path(sim: &mut NetworkSim, ti: usize) {
     if sim.trains[ti].street.on_path.is_some() || sim.street.stretches.is_empty() {
         return;
     }
-    let found = on_path(sim.m, &sim.street, &sim.trains[ti]);
+    let found = on_path(sim.m, &sim.street, &sim.trains[ti].path);
     sim.trains[ti].street.on_path = Some(found);
 }
 
-fn on_path(m: &Model, st: &Street, tr: &Train) -> Vec<OnPath> {
-    let path = &tr.path;
+fn on_path(m: &Model, st: &Street, path: &Path) -> Vec<OnPath> {
     // (on path, where it enters and leaves along the stretch).
     let mut found: Vec<(OnPath, f64, f64)> = Vec::new();
     for (i, step) in path.steps.iter().enumerate() {
@@ -855,5 +874,47 @@ mod tests {
             (head(&mut s, join(at - 10.0)) - 310.0).abs() < 1e-6,
             "10 m past it, 300 m along"
         );
+    }
+
+    #[test]
+    fn the_planned_ways_along_the_street_are_the_ways_trams_take() {
+        let spec = examples::metro_line();
+        let m = Model::compile(&spec).unwrap();
+        let p = plan(
+            &m,
+            &[rail_plan::examples::metro_m1()],
+            &PlanParams::default(),
+        )
+        .unwrap();
+        let mut s = NetworkSim::new(&m, &p, NetParams::default()).unwrap();
+        s.set_street(vec![
+            Stretch {
+                id: "sr-high-street".into(),
+                line: 0,
+                parts: vec![("e1".into(), 100.0, 800.0)],
+            },
+            Stretch {
+                id: "sr-high-street".into(),
+                line: 1,
+                parts: vec![("w1".into(), 100.0, 800.0)],
+            },
+            Stretch {
+                id: "sr-nowhere".into(),
+                line: 0,
+                parts: vec![("no-such-track".into(), 0.0, 100.0)],
+            },
+        ]);
+        let planned = s.planned_street_entries();
+        let mut taken = std::collections::BTreeSet::new();
+        while s.time() < 6.0 * 3600.0 && s.trains.iter().any(|tr| tr.status != Status::Done) {
+            s.step().unwrap();
+            for e in s.street_events() {
+                if let StreetEvent::HandedOut { stretch, end, .. } = e {
+                    taken.insert((stretch, end));
+                }
+            }
+        }
+        assert_eq!(taken.len(), 2, "trams went along both tracks, one way each");
+        assert_eq!(planned, taken.into_iter().collect::<Vec<_>>());
     }
 }
