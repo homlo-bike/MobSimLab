@@ -17,6 +17,7 @@ import { ProjectResultsService } from "../projects/results";
 import { BenefitsModule } from "../benefits/benefits.module";
 import { EconomyModule } from "../economy/economy.module";
 import { AreaFactsService } from "../projects/area-facts";
+import { AreaKeeperModule } from "../projects/area-keeper.module";
 import { ProjectAreaService } from "../projects/area.service";
 import { CommentsService } from "../comments/comments.service";
 import { BasemapsService } from "../basemaps/basemaps.service";
@@ -54,6 +55,7 @@ import { ScenariosService } from "./scenarios.service";
     GeodataModule,
     PopulationModule,
     PopulationLayersModule,
+    AreaKeeperModule,
   ],
   controllers: [McpController, OAuthController, AgentsController, AgentChatController, AssignmentsController],
   providers: [

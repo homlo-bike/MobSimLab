@@ -10,6 +10,7 @@ import { GhslClient } from "../src/gateway/ghsl.client";
 import { HrslClient } from "../src/gateway/hrsl.client";
 import { GeodataService } from "../src/geodata/geodata.service";
 import { JobsModule } from "../src/jobs/jobs.module";
+import { AreaKeeper } from "../src/projects/area-keeper";
 import { PopulationLayersService } from "../src/population/layers.service";
 import { RunQueue } from "../src/simulation/queue";
 import { RESTARTED_WHILE_LOADING, RunsService } from "../src/simulation/runs.service";
@@ -314,4 +315,41 @@ describe("jobs process", () => {
     for (let i = 0; i < 100 && !changed.mock.calls.length; i++) await new Promise((r) => setTimeout(r, 100));
     expect(changed).toHaveBeenCalledWith(project);
   }, 60_000);
+
+  it("leaves the automatic project area to the jobs process, which works it out", async () => {
+    const project = (await post("/api/projects", { name: "Automatic area" })).body.project.id as string;
+    const lines = {
+      lines: [
+        {
+          name: "1",
+          points: [
+            { lonlat: [6.1, 49.6], kind: "stop", name: null },
+            { lonlat: [6.13, 49.6], kind: "stop", name: null },
+          ],
+        },
+      ],
+    };
+    expect(
+      (await put(`/api/projects/${project}/drawings/street-lines`, { doc: lines, baseVersion: null })).status,
+    ).toBe(200);
+    const chosen = await put(`/api/projects/${project}/area/mode`, { mode: "auto" });
+    expect(chosen.body).toMatchObject({ mode: "auto", updating: true, polygons: [] });
+    // The jobs process takes the update the API queued (started by the first test, else here).
+    jobs ??= await Test.createTestingModule({ imports: [JobsModule.forRoot(config)] })
+      .overrideProvider(GhslClient)
+      .useValue(ghsl)
+      .overrideProvider(HrslClient)
+      .useValue(null)
+      .compile();
+    await jobs.init();
+    await jobs.get(AreaKeeper).workQueue();
+    let area: { updating: boolean; polygons: unknown[] } | undefined;
+    for (let i = 0; i < 300; i++) {
+      area = (await get(`/api/projects/${project}/area`)).body;
+      if (!area?.updating) break;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    expect(area).toMatchObject({ updating: false });
+    expect(area!.polygons.length).toBeGreaterThan(0);
+  }, 120_000);
 });

@@ -18,6 +18,7 @@ import {
 } from "./area-polygons";
 import { type Bbox, projectArea } from "./project-area";
 import { AreaDetailService } from "../geodata/area-detail";
+import { AreaKeeper } from "./area-keeper";
 import { type ProjectActor, ProjectsService } from "./projects.service";
 
 /** What a planner sends to set the project area: the polygons drawn in the area window. */
@@ -30,6 +31,19 @@ export const areaBody = z.strictObject({
   import: z.boolean().default(false),
 });
 export type AreaBody = z.infer<typeof areaBody>;
+
+/**
+ * What a planner sends to choose where the project area comes from: the polygons drawn in the area window
+ * (`drawn`, the area as last drawn), or worked out from what is drawn (`auto`, optional project area): circles of
+ * `stationM` round the stations, stops and depots and bands of `lineM` either side of the lines. A distance left out
+ * stays as it is.
+ */
+export const areaModeBody = z.strictObject({
+  mode: z.enum(["drawn", "auto"]),
+  stationM: z.int().min(100).max(10_000).optional(),
+  lineM: z.int().min(100).max(5000).optional(),
+});
+export type AreaModeBody = z.infer<typeof areaModeBody>;
 
 /** What a planner sends to estimate an area while drawing it. */
 export const estimateBody = z.strictObject({
@@ -49,7 +63,13 @@ export interface AreaImport {
 
 /** What `GET /api/projects/:id/area` answers. */
 export interface AreaView {
-  /** The polygons of the area; empty until the planner draws one. */
+  /** Where the area comes from: drawn by the planner, or worked out from what is drawn (`auto`). */
+  mode: "drawn" | "auto";
+  /** The automatic area's distances, m: round stations, stops and depots, and either side of the lines. */
+  distances: { stationM: number; lineM: number };
+  /** In automatic mode, whether the area waits for an update after a change to the drawing. */
+  updating: boolean;
+  /** The polygons of the area; empty until the planner draws one (in automatic mode, until something is drawn). */
   polygons: AreaPolygon[];
   /** What the polygons hold and the instance's limit. */
   estimate: AreaEstimate;
@@ -100,7 +120,11 @@ export class ProjectAreaService {
     private readonly population: PopulationLayersService,
     @Optional() private readonly facts?: AreaFactsService,
     @Optional() private readonly details?: AreaDetailService,
-  ) {}
+    @Optional() private readonly keeper?: AreaKeeper,
+  ) {
+    // Saves through this module's projects service mark its projects' automatic areas.
+    keeper?.listen(projects);
+  }
 
   /** Purpose: the project's polygons, what they hold and the box imports cover. Every member. */
   async get(actor: ProjectActor, projectId: string): Promise<AreaView> {
@@ -112,6 +136,11 @@ export class ProjectAreaService {
     // Looked up before the project kept a country: the area's main country becomes it.
     else if (this.facts && countries) this.facts.areaCountryKnown(projectId, countries);
     const polygons = area?.polygons ?? [];
+    const own = await this.db
+      .selectFrom("project.project")
+      .select(["area_mode", "area_station_m", "area_line_m", "area_changed_at"])
+      .where("id", "=", projectId)
+      .executeTakeFirst();
     const last = await sql<{ finished_at: Date | null; started: boolean }>`
       SELECT
         (SELECT finished_at FROM geo.import
@@ -122,6 +151,9 @@ export class ProjectAreaService {
       .then((r) => r.rows[0])
       .catch(() => undefined);
     return {
+      mode: own?.area_mode ?? "drawn",
+      distances: { stationM: own?.area_station_m ?? 1000, lineM: own?.area_line_m ?? 500 },
+      updating: own?.area_mode === "auto" && !!own.area_changed_at,
       polygons,
       estimate: estimateArea(polygons, areaLimitMb()),
       bbox: area?.bbox ?? null,
@@ -158,6 +190,9 @@ export class ProjectAreaService {
         .updateTable("project.project")
         // The polygons name the area (Preferences has no separate area name to type).
         .set({
+          // Drawing the area takes it over from the automatic one.
+          area_mode: "drawn",
+          area_changed_at: null,
           area_polygons: JSON.stringify(body.polygons),
           area_name: body.polygons.length
             ? body.polygons
@@ -188,6 +223,57 @@ export class ProjectAreaService {
     // A new area: look up its country, holidays and climate once, in the background.
     this.facts?.lookUp(projectId, true);
     return { ...(await this.get(actor, projectId)), imports };
+  }
+
+  /**
+   * Purpose: choose where the project area comes from (`areaModeBody`), and the automatic area's distances. The
+   * automatic area is worked out at once, in the background (projects/area-keeper.ts); back in drawn mode the
+   * area is the one last drawn. Owners and Editors. Output: the area.
+   */
+  async setMode(actor: ProjectActor, projectId: string, body: AreaModeBody): Promise<AreaView> {
+    await this.db.transaction().execute(async (tx) => {
+      await this.projects.access(actor, projectId, "edit", tx, true);
+      refuseWhenProposing(projectId);
+      const cur = await tx
+        .selectFrom("project.project")
+        .select(["area_mode", "area_station_m", "area_line_m"])
+        .where("id", "=", projectId)
+        .executeTakeFirstOrThrow();
+      const next = {
+        area_mode: body.mode,
+        area_station_m: body.stationM ?? cur.area_station_m,
+        area_line_m: body.lineM ?? cur.area_line_m,
+      };
+      if (
+        next.area_mode === cur.area_mode &&
+        next.area_station_m === cur.area_station_m &&
+        next.area_line_m === cur.area_line_m
+      )
+        return;
+      await tx
+        .updateTable("project.project")
+        .set({ ...next, ...(body.mode === "drawn" ? { area_changed_at: null } : {}), updated_at: new Date() })
+        .where("id", "=", projectId)
+        .execute();
+      const view = (r: typeof cur) => ({
+        mode: r.area_mode,
+        stationM: r.area_station_m,
+        lineM: r.area_line_m,
+      });
+      await this.projects.logProject(
+        actor,
+        projectId,
+        "project.area_mode_changed",
+        view(cur),
+        view(next),
+        tx,
+      );
+    });
+    this.details?.forget(projectId);
+    // Worked out now from what is drawn (and again after each change); the facts follow the area once it is kept.
+    if (body.mode === "auto") await this.keeper?.mark(projectId, { now: true });
+    else this.facts?.lookUp(projectId, true);
+    return this.get(actor, projectId);
   }
 
   /**

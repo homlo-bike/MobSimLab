@@ -66,7 +66,8 @@ const xyOf = (o: unknown): [number, number] | null => {
  * Purpose: the places and lines of a project's drawings, in degrees.
  * Inputs: the drawing documents by kind, as saved. The railway is stored in metres on a transverse Mercator
  * centred on its origin (crates/rail-design/src/proj.rs) and turned back here.
- * Output: the stations, stops and depots (a depot at the middle of its boundary), and the lines: each railway
+ * Output: the stations, stops and depots (a depot at the middle of its boundary, the cargo bike route's start and
+ * destination), and the lines: each railway
  * track, each street line along its last route (else its points), each plugin line through its stops. Malformed
  * parts are skipped.
  */
@@ -91,6 +92,9 @@ export function drawnNetwork(docs: Partial<Record<string, unknown>>): DrawnNetwo
         ring.reduce((a, p) => a + p[1], 0) / ring.length,
       ]);
   }
+  // The cargo bike route's start and destination (its depot and the place it serves), as stops are.
+  const bike = obj(docs["cargo-bike"]);
+  for (const p of [bike.start, bike.destination]) if (isLonLat(p)) places.push(p);
   for (const t of Object.values(obj(obj(docs["plugin-lines"]).tools))) {
     const stops = arr(obj(obj(t).line).stops)
       .map((s) => obj(s).lonlat)
@@ -338,13 +342,100 @@ function ringAreaM2(ring: readonly LonLat[]): number {
  * nothing with an inside is left.
  */
 function simplifyRing(ring: readonly LonLat[], tol: number, maxTol: number): LonLat[] | null {
-  for (let t = tol; t <= maxTol; t *= 2) {
+  const s = simplified(ring, tol, maxTol);
+  return s === TOO_MANY ? fitHull(ring) : s;
+}
+
+/** What `simplified` answers when the ring still has too many corners at its largest tolerance. */
+const TOO_MANY = Symbol("too many corners");
+
+/**
+ * Purpose: a ring simplified with tolerance `tol`, doubled while it has more than MAX_POLYGON_POINTS corners, up to
+ * `maxTol` (tried at least once at `tol`, also when `maxTol` is smaller). Null when nothing with an inside is left;
+ * TOO_MANY when it still has too many corners.
+ */
+function simplified(ring: readonly LonLat[], tol: number, maxTol: number): LonLat[] | null | typeof TOO_MANY {
+  for (let t = tol; ; t *= 2) {
     // Simplified as a line from its first corner round to itself, so the closing corner stays.
     const s = simplifyLine(ring, t);
     if (s.length < 4) return null;
     if (s.length <= MAX_POLYGON_POINTS) return ringAreaM2(s) > 1 ? s : null;
+    if (t * 2 > maxTol) return TOO_MANY;
   }
-  return fitHull(ring);
+}
+
+/** How many times a ring is cut in two at most, so a long narrow band fits in polygons of few enough corners. */
+const MAX_CUTS = 8;
+
+/**
+ * Purpose: a merged outline as rings of at most MAX_POLYGON_POINTS corners, simplified as `simplifyRing` does. A
+ * ring that still has too many corners (a long, narrow band) is cut in two across the longer side of its box, and
+ * each half fitted on its own, so the band keeps its shape: its convex hull could cover far more ground. A ring
+ * that cannot be cut becomes its convex hull, which covers all of it.
+ */
+function fittedRings(ring: readonly LonLat[], tol: number, maxTol: number, depth = 0): LonLat[][] {
+  const s = simplified(ring, tol, maxTol);
+  if (s === null) return [];
+  if (s !== TOO_MANY) return [s];
+  const h = depth < MAX_CUTS ? halves(ring) : null;
+  if (!h) {
+    const hull = fitHull(ring);
+    return hull ? [hull] : [];
+  }
+  return h.flatMap((r) => fittedRings(r, tol, maxTol, depth + 1));
+}
+
+/** Purpose: a ring cut in two across the longer side of its box, as the outer rings of each half; null on failure. */
+function halves(ring: readonly LonLat[]): LonLat[][] | null {
+  const [w, s, e, n] = boxOf(ring);
+  const wide = (e - w) * mPerDegLon((s + n) / 2) >= (n - s) * M_PER_DEG_LAT;
+  const cut = wide ? (w + e) / 2 : (s + n) / 2;
+  // A little past the box, so no corner lies on the cut's edge.
+  const pad = 1e-3;
+  const boxes: LonLat[][] = wide
+    ? [
+        [
+          [w - pad, s - pad],
+          [cut, s - pad],
+          [cut, n + pad],
+          [w - pad, n + pad],
+          [w - pad, s - pad],
+        ],
+        [
+          [cut, s - pad],
+          [e + pad, s - pad],
+          [e + pad, n + pad],
+          [cut, n + pad],
+          [cut, s - pad],
+        ],
+      ]
+    : [
+        [
+          [w - pad, s - pad],
+          [e + pad, s - pad],
+          [e + pad, cut],
+          [w - pad, cut],
+          [w - pad, s - pad],
+        ],
+        [
+          [w - pad, cut],
+          [e + pad, cut],
+          [e + pad, n + pad],
+          [w - pad, n + pad],
+          [w - pad, cut],
+        ],
+      ];
+  try {
+    const out = boxes.flatMap((b) =>
+      polygonClipping
+        .intersection([[ring as LonLat[]]], [[b]])
+        .map((poly) => poly[0] as LonLat[])
+        .filter((r) => r.length >= 4),
+    );
+    return out.length ? out : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Purpose: the convex hull of a ring with at most MAX_POLYGON_POINTS corners (every k-th corner of a larger one). */
@@ -403,8 +494,16 @@ const boxGap = (a: Piece["box"], b: Piece["box"]) =>
 /** Purpose: the middle of a box. */
 const mid = (b: Piece["box"]): LonLat => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
 
-/** Most corners a group of pieces may hold before it is simplified, so it still fits one polygon (MAX_POLYGON_POINTS). */
-const GROUP_CORNERS = Math.round(1.25 * MAX_POLYGON_POINTS);
+/**
+ * Most corners a group of pieces may hold (each piece's corners and five for its corridor), so the joined outline
+ * fits one polygon (MAX_POLYGON_POINTS) without simplifying it past GROUP_TOL_M.
+ */
+const GROUP_CORNERS = MAX_POLYGON_POINTS - 100;
+
+/** Width of the corridor that joins two far-apart pieces into one polygon, m. */
+const CORRIDOR_M = 20;
+/** Largest tolerance a joined group's outline is simplified with, m: under half the corridor, so it stays open. */
+const GROUP_TOL_M = CORRIDOR_M / 2 - 1;
 
 /** Neighbours each piece is paired with along each axis when looking for the closest pairs. */
 const NEIGHBOURS = 12;
@@ -501,15 +600,12 @@ function withinLimit(pieces: Piece[], max: number, maxTol: Record<AreaDetail, nu
     // polygon, the convex hull of the pieces covers them all, so no stop is lost.
     const one = merged([...g.map((p) => p.ring), ...c]);
     const ring =
-      (one.length === 1 ? simplifyRing(one[0]!, 5, maxTol[g[0]!.detail]) : null) ??
+      (one.length === 1 ? simplifyRing(one[0]!, 5, Math.min(maxTol[g[0]!.detail], GROUP_TOL_M)) : null) ??
       fitHull(g.flatMap((p) => p.ring)) ??
       hull(g.flatMap((p) => p.ring));
     return { detail: g[0]!.detail, ring, box: boxOf(ring) };
   });
 }
-
-/** Width of the corridor that joins two far-apart pieces into one polygon, m. */
-const CORRIDOR_M = 20;
 
 /**
  * Purpose: a thin strip between the closest corners of two rings, reaching 50 m into each, so their union is one
@@ -579,10 +675,8 @@ export function autoArea(network: DrawnNetwork, d: AutoAreaDistances = AUTO_AREA
     ["full", fullShapes, tolFull, d.stationM / 4],
     ["main", mainShapes, tolMain, d.lineM / 4],
   ] as const)
-    for (const r of merged(shapes)) {
-      const ring = simplifyRing(r, tol, maxTol);
-      if (ring) pieces.push({ detail, ring, box: boxOf(ring) });
-    }
+    for (const r of merged(shapes))
+      for (const ring of fittedRings(r, tol, maxTol)) pieces.push({ detail, ring, box: boxOf(ring) });
   const kept = withinLimit(pieces, MAX_AREA_POLYGONS, { full: d.stationM / 4, main: d.lineM / 4 });
   // A stable order, so the same network gives the same polygons: full first, then west to east.
   kept.sort((a, b) =>

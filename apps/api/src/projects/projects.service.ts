@@ -588,7 +588,14 @@ export class ProjectsService {
         // The area's polygons come along, and the imports below.
         const area = await tx
           .selectFrom("project.project")
-          .select("area_polygons")
+          .select([
+            "area_polygons",
+            "area_mode",
+            "auto_area_polygons",
+            "area_station_m",
+            "area_line_m",
+            "area_changed_at",
+          ])
           .where("id", "=", id)
           .executeTakeFirstOrThrow();
         const p = await tx
@@ -601,6 +608,12 @@ export class ProjectsService {
             country: row.country,
             country_source: row.country_source,
             area_polygons: JSON.stringify(area.area_polygons ?? []),
+            // An automatic area comes along with its distances, and is worked out again if it was due.
+            area_mode: area.area_mode,
+            auto_area_polygons: JSON.stringify(area.auto_area_polygons ?? []),
+            area_station_m: area.area_station_m,
+            area_line_m: area.area_line_m,
+            area_changed_at: area.area_changed_at,
             copied_from: id,
             updated_at: new Date(),
             archived_at: null,

@@ -7262,6 +7262,91 @@
         ]
       }
     },
+    "/api/projects/{id}/area/mode": {
+      "put": {
+        "operationId": "ProjectArea_setMode",
+        "tags": [
+          "Project area"
+        ],
+        "summary": "Choose a drawn or an automatic project area",
+        "description": "Body: `{ mode, stationM?, lineM? }`. `auto`: the area follows what is drawn, circles of `stationM` m round the stations, stops and depots and bands of `lineM` m along the lines, updated a minute after each change. `drawn`: the area last drawn.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "drawn",
+                      "auto"
+                    ]
+                  },
+                  "stationM": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 10000
+                  },
+                  "lineM": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 5000
+                  }
+                },
+                "required": [
+                  "mode"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The area.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
     "/api/projects/{id}/area/refresh": {
       "post": {
         "operationId": "ProjectArea_refresh",
