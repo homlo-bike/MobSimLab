@@ -1,53 +1,35 @@
-import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
-import { type Dispatch, type MutableRefObject, type SetStateAction, useEffect } from "react";
+import { Marker, type MapMouseEvent } from "maplibre-gl";
+import { useEffect } from "react";
 import { useShiftClickSelect } from "../../map/shiftClick";
-import { activeLanguage, tNow } from "../../i18n/i18n";
-import { basemapLabels, featuresFromLabels, preferTransitKind } from "../naming/labels";
-import { describeChoice, nameForNewPlace, STATION_PLACE_RADIUS_M } from "../naming/names";
-import { placesOtherThan } from "../naming/registry";
-import { snapToOtherProjects } from "../other-projects/snap";
+import { tNow } from "../../i18n/i18n";
 import {
   addSignal,
   addChangeover,
-  addStation,
   addSwitch,
   autoLeads,
-  fallbackStationName,
   insertPoint,
   kindOf,
   pickElement,
-  type LeadRule,
-  type LocalConnection,
-  stationPlaces,
   update,
   updateChangeover,
   updateSignal,
 } from "./doc";
-import { labelElement, stationAt } from "./editorDom";
-import {
-  type Cursor,
-  type DraggingRef,
-  draftLevel,
-  type LatestRef,
-  type Selection,
-  sigs,
-  toggleInSelection,
-} from "./editorState";
+import { labelElement } from "./editorDom";
+import { draftLevel, sigs, toggleInSelection } from "./editorState";
 import { HIT_LAYERS, ISSUE_LAYERS } from "./mapLayers";
-import type { RailTool } from "./railPanelTypes";
-import { updateLine } from "./serviceLines";
 import { facingStart } from "./connectionPick";
 import { addMerge, mergeLengthM, stationStub, stubLengthM } from "./merges";
 import { newTrack } from "./doc";
-import type { TrackEnd } from "./trackEnds";
 import type { RailEditorEngine } from "./editorEngine";
 import type { Anchor, ConnectionView, ExistingSnap, LonLat, Network, Track, TrackHit } from "./types";
-import { engineErrorText, engineTextNow } from "../../i18n/engine";
-import { type Branch, branching } from "./editorState";
-import type { ConsoleKind } from "../../shell/messageConsole";
-import { editViewOf, splitTrack, stationOnTrack, type TrackEditResult } from "./trackEdit";
+import { engineErrorText } from "../../i18n/engine";
+import { branching } from "./editorState";
+import { editViewOf, splitTrack } from "./trackEdit";
 import { type SideHit, sideTrackAt, turnoutToward } from "./turnoutFollow";
 import { addCrossoverBetween, crossoverBetween, type LadderStep } from "./crossoverLink";
+import type { ClickContext, ClickState, MapEditingOptions } from "./map-clicks/context";
+import { lineClick } from "./map-clicks/lineClick";
+import { stationClick } from "./map-clicks/stationClick";
 
 /** How far a split may move from the click to a straight, level stretch, m. */
 const SPLIT_SEARCH_M = 300;
@@ -99,54 +81,13 @@ export function useMapEditing({
   pendingTurnout,
   editTracks,
   local,
-}: {
-  map: MapLibreMap | null;
-  engine: MutableRefObject<RailEditorEngine | null>;
-  latest: LatestRef;
-  dragging: DraggingRef;
-  /** Holds the drawing back while a drag is under way, so the drag is one change to undo. */
-  hold: (on: boolean) => void;
-  say: (m: string, kind?: "warning" | "error") => void;
-  setDoc: Dispatch<SetStateAction<Network | null>>;
-  setSel: Dispatch<SetStateAction<Selection | null>>;
-  setTool: Dispatch<SetStateAction<RailTool>>;
-  setNote: (text: string | null, kind?: ConsoleKind) => void;
-  setDraft: Dispatch<SetStateAction<Track | null>>;
-  setCursor: Dispatch<SetStateAction<Cursor | null>>;
-  connectionAt: (
-    pt: { x: number; y: number },
-    wantTracks: number | null,
-    from?: [number, number] | null,
-    /** An anchor that is no hit: the start of the track being drawn. */
-    not?: Anchor | null,
-  ) => ConnectionView | null;
-  /** Names the station tracks of the connection point the next click takes, where points overlap. */
-  showHint: (taken: ConnectionView | null) => void;
-  /** Whether a station end with connections for `wantTracks` tracks is within `px` of a point. */
-  stationEndNear: (pt: { x: number; y: number }, px: number, wantTracks: number) => boolean;
-  trackEndAt: (pt: { x: number; y: number }, wantTracks: number | null) => TrackEnd | null;
-  connLocal: (a: Anchor) => LocalConnection | null;
-  finishDraft: (end: Anchor | null) => number | null;
-  /** The station stub drawn for the track being drawn, which goes again if that track is dropped. */
-  pendingStub: MutableRefObject<{ draft: number; track: number } | null>;
-  startDraft: (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => void;
-  minLead: number | LeadRule;
-  pxToM: (px: number) => number;
-  /** Opens what the clicked error and warning markers are about (indexes into the view's issues) at a point. */
-  showIssues: (ns: number[], at: { x: number; y: number }) => void;
-  /** The turnout the Turnout tool placed last, whose branch is being drawn (see `branching`). */
-  branchOf: MutableRefObject<Branch | null>;
-  /** The turnout placed for the track being drawn as its branch, removed again when that is dropped. */
-  pendingTurnout: MutableRefObject<{ draft: number; switch: number } | null>;
-  /** Applies a split, a join or two single tracks, or says why it could not be made. */
-  editTracks: (r: TrackEditResult, done: (ids: number[]) => string) => void;
-  /** Degrees to the drawing's local metres. */
-  local: (ll: LonLat) => [number, number];
-}) {
+}: MapEditingOptions) {
   // Shift-click adds tracks and stations to the selection, so box zoom must not take Shift.
   useShiftClickSelect(map);
   useEffect(() => {
     if (!map) return;
+    // What the clicks of each tool work with (map-clicks/).
+    const clicks: ClickContext = { map, engine, say, setDoc, setSel, setTool, setNote, pxToM, local };
     // Where the track being drawn comes from: its last point, or its start.
     const comesFrom = (dr: Track): [number, number] | null => {
       const last = dr.points[dr.points.length - 1];
@@ -503,107 +444,9 @@ export function useMapEditing({
       if (!e || !s.doc) return;
       const ll: LonLat = [ev.lngLat.lng, ev.lngLat.lat];
       const at = e.toLocal(s.doc.origin, ll);
-      const params = s.view?.params;
-      // Creating a service line: each click on a station adds the next stop, if trains can get there.
-      const pickLine = s.tool === "line" && s.picking ? s.doc.lines?.find((l) => l.id === s.picking) : null;
-      if (s.tool === "line") {
-        if (!pickLine) return;
-        const station = stationAt(map, ev.point, s.doc, s.view);
-        if (station === null) return say(tNow("rail.pick.clickStation"));
-        const name = s.doc.stations.find((x) => x.id === station)?.name ?? tNow("rail.pick.thisStation");
-        const last = pickLine.stations[pickLine.stations.length - 1];
-        if (last === station) return say(tNow("rail.pick.lastAlready", { name }));
-        if (pickLine.stations.includes(station)) return say(tNow("rail.pick.already", { name }));
-        const add = () => {
-          setDoc(
-            (d) =>
-              d &&
-              updateLine(d, pickLine.id, (l) =>
-                // A second click while the engine was still checking the first.
-                l.stations[l.stations.length - 1] === station
-                  ? l
-                  : { ...l, stations: [...l.stations, station] },
-              ),
-          );
-          setNote(
-            pickLine.stations.length === 0
-              ? tNow("rail.pick.first", { name })
-              : tNow("rail.pick.added", { name }),
-            "tool",
-          );
-        };
-        if (last === undefined) return add();
-        // The engine says whether trains can get there from the last stop.
-        void e.reachable(last, station).then(
-          (reach) => {
-            if (engine.current !== e) return;
-            if (!reach.ok)
-              return say(
-                reach.reason
-                  ? engineTextNow({ text: reach.reason, msg: reach.reason_msg })
-                  : tNow("rail.pick.unreachable", { name }),
-              );
-            add();
-          },
-          (err: unknown) => say(engineErrorText(err), "error"),
-        );
-        return;
-      }
+      if (s.tool === "line") return lineClick(clicks, ev, s as ClickState, e);
       if (s.tool === "station") {
-        // Next to an existing stop or station it is part of that one; otherwise named from the map.
-        const places = [...placesOtherThan("rail"), ...stationPlaces(s.doc, s.view)];
-        const choice = nameForNewPlace(ll, {
-          places,
-          // A station is named after the place it serves, which can be a few kilometres off in open country.
-          features: preferTransitKind(
-            featuresFromLabels(basemapLabels(map, ll, STATION_PLACE_RADIUS_M), ll, "station"),
-            "rail",
-          ),
-          kind: "station",
-          fallback: fallbackStationName(
-            s.doc,
-            places.map((p) => p.name),
-          ),
-          radiusM: s.stationGroupingM,
-          language: activeLanguage(),
-        });
-        setNote(describeChoice(choice, "station"), "suggestion");
-        // Close to a stop or station of another project shown on the map: onto it.
-        const snapped = snapToOtherProjects(map, ll);
-        const [d, id] = addStation(s.doc, snapped ? e.toLocal(s.doc.origin, snapped.lonlat) : at, {
-          ...s.stationOpts,
-          platformLength: params?.platform_length_m ?? 120,
-          name: choice.name,
-        });
-        const place = (doc: Network) => {
-          setDoc(doc);
-          setSel({ id });
-          setTool("select");
-        };
-        // Dropped on a track: on its line, turned along it, and the track runs through it (B059 / O53). One change,
-        // so one Undo takes it back.
-        if (snapped || !s.view) return place(d);
-        const view = s.view;
-        void e.nearestTrack(ll, pxToM(10)).then(
-          (hit) => {
-            if (engine.current !== e) return;
-            if (!hit || !d.tracks.some((t) => t.id === hit.track)) return place(d);
-            const r = stationOnTrack(d, editViewOf(view), id, hit.track, hit.s, local);
-            if ("error" in r) {
-              place(d);
-              return say(tNow("rail.say.stationNotOnTrack", { why: tNow(r.error) }));
-            }
-            place(r.doc);
-            // Moved along the track to where it fits: say how far, as a split does.
-            const moved = Math.round(r.movedM ?? 0);
-            const onTrack = tNow("rail.say.stationOnTrack");
-            setNote(
-              moved >= 1 ? `${onTrack} ${tNow("rail.say.stationMoved", { m: moved })}` : onTrack,
-              "system",
-            );
-          },
-          () => place(d),
-        );
+        stationClick(clicks, s as ClickState, e, ll, at);
       } else if (s.tool === "track") {
         // The branch of a turnout just placed, not drawn yet: a click back on the turnout's track
         // places the next turnout there instead (Damascus test, B097: the click drew a stray
