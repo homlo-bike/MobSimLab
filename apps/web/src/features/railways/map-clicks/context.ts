@@ -73,6 +73,14 @@ export type ClickContext = Pick<
   | "trackEndAt"
   | "showIssues"
   | "editTracks"
+  | "setDraft"
+  | "setCursor"
+  | "connectionAt"
+  | "stationEndNear"
+  | "connLocal"
+  | "finishDraft"
+  | "pendingStub"
+  | "minLead"
 > & { map: MapLibreMap };
 
 /** The editor's state at a click, once it has a drawing. */
