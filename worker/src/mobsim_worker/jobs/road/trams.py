@@ -37,7 +37,7 @@ import math
 import os
 import shutil
 import subprocess  # noqa: S404 (runs SUMO's own netconvert with fixed arguments)
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 from xml.sax.saxutils import quoteattr
@@ -291,18 +291,29 @@ def joined(edges: Sequence[Any]) -> bool:
     )
 
 
+def _road_lane(lane: Any) -> bool:
+    """Whether a lane is one road vehicles drive on (not a sidewalk or a cycle lane)."""
+    return bool(lane.allows("passenger") or lane.allows("bus"))
+
+
 def patch_network(
     net_file: str,
     workdir: str,
     streets: Sequence[Street],
     left_hand: bool = False,
     should_stop: Callable[[], bool] | None = None,
+    planned: Collection[tuple[int, int]] | None = None,
 ) -> int:
     """Give trams their lanes on the matched streets: change the network file in place with ``netconvert``.
 
     A ``mixed`` stretch lets trams use the lane next to the middle of the street (its highest index, in
-    both driving sides); a ``reserved`` one adds a lane there for trams only. Consecutive edges of a path
-    are joined on those lanes. Sets ``Path.lanes``.
+    both driving sides); a ``reserved`` one adds a lane there for trams only. Each track has its own lane
+    (two tracks on one lane kept each other's trams out: Damascus, 10:32): a second track the same way along
+    an edge (two tracks side by side in a street) takes the next lane in, or where the street has none left
+    (a sidewalk or a cycle lane is not one), a lane added for trams only. The ways trams are planned to take
+    (``planned``: stretch index and end; all when not given) get their lanes first; a way no tram is planned
+    to take gets a lane the street has left or is dropped. Consecutive edges of a path are joined on those
+    lanes. Sets ``Path.lanes``.
 
     Returns:
         How many edges were changed.
@@ -310,47 +321,76 @@ def patch_network(
     import sumolib  # noqa: PLC0415
 
     net = sumolib.net.readNet(net_file, withInternal=False)
-    changed: dict[str, tuple[int, str]] = {}  # edge -> (tram lane, edit)
-    for st in streets:
-        for path in st.paths.values():
-            path.lanes = []
-            for eid in path.edges:
-                if eid in changed:
-                    path.lanes.append(changed[eid][0])
-                    continue
-                e = net.getEdge(eid)
-                n = e.getLaneNumber()
-                if st.running == "reserved":
-                    lane = n
-                    edit = (
-                        f'<edge id={quoteattr(eid)} numLanes="{n + 1}">'
-                        f'<lane index="{lane}" allow="tram"/></edge>'
-                    )
-                else:
-                    lane = n - 1
-                    allowed = sorted(set(e.getLane(lane).getPermissions()) | {"tram"})
-                    perms = quoteattr(" ".join(allowed))
-                    edit = f'<edge id={quoteattr(eid)}><lane index="{lane}" allow={perms}/></edge>'
-                changed[eid] = (lane, edit)
-                path.lanes.append(lane)
+    # edge -> track (street index) -> its lane; lanes added to each edge.
+    lanes_of: dict[str, dict[int, int]] = {}
+    added: dict[str, int] = {}
+    ways = [(st, end, path) for st in streets for end, path in st.paths.items()]
+    first = None if planned is None else set(planned)
+    if first is not None:
+        ways.sort(key=lambda w: (w[0].index, w[1]) not in first)  # Stable: planned ways first.
+    for st, end, path in ways:
+        wanted = first is None or (st.index, end) in first
+        lanes: list[int] = []
+        taken: dict[str, int] = {}  # Lanes this path takes, kept only when it has one on every edge.
+        extra: dict[str, int] = {}
+        for eid in path.edges:
+            mine = lanes_of.get(eid, {})
+            if st.index in mine or eid in taken:
+                lanes.append(mine.get(st.index, taken.get(eid, -1)))
+                continue
+            e = net.getEdge(eid)
+            n = e.getLaneNumber()
+            free = [x for x in range(n - 1, -1, -1) if x not in mine.values() and _road_lane(e.getLane(x))]
+            lane = free[0] if free and st.running != "reserved" else -1
+            if lane < 0 and (st.running == "reserved" or wanted):
+                lane = n + added.get(eid, 0) + extra.get(eid, 0)
+                extra[eid] = extra.get(eid, 0) + 1
+            if lane < 0:
+                break
+            taken[eid] = lane
+            lanes.append(lane)
+        if len(lanes) < len(path.edges):
+            del st.paths[end]  # A way no tram is planned to take, and no lane left for it.
+            continue
+        for eid, lane in taken.items():
+            lanes_of.setdefault(eid, {})[st.index] = lane
+        for eid, k in extra.items():
+            added[eid] = added.get(eid, 0) + k
+        path.lanes = lanes
+    changed: dict[str, str] = {}
+    for eid, mine in lanes_of.items():
+        if not mine:
+            continue
+        e = net.getEdge(eid)
+        n = e.getLaneNumber()
+        more = added.get(eid, 0)
+        parts = []
+        for lane in sorted(set(mine.values())):
+            if lane >= n:
+                parts.append(f'<lane index="{lane}" allow="tram"/>')
+            else:
+                allowed = sorted(set(e.getLane(lane).getPermissions()) | {"tram"})
+                parts.append(f'<lane index="{lane}" allow={quoteattr(" ".join(allowed))}/>')
+        size = f' numLanes="{n + more}"' if more else ""
+        changed[eid] = f"<edge id={quoteattr(eid)}{size}>{''.join(parts)}</edge>"
     if not changed:
         return 0
     edges_file = os.path.join(workdir, "trams.edg.xml")
     cons_file = os.path.join(workdir, "trams.con.xml")
     with open(edges_file, "w", encoding="utf-8") as f:
         f.write("<edges>\n")
-        f.writelines(f"  {edit}\n" for _, edit in changed.values())
+        f.writelines(f"  {edit}\n" for edit in changed.values())
         f.write("</edges>\n")
     with open(cons_file, "w", encoding="utf-8") as f:
         f.write("<connections>\n")
-        seen: set[tuple[str, str]] = set()
+        seen: set[tuple[str, str, int, int]] = set()
         for st in streets:
             for path in st.paths.values():
                 for k in range(len(path.edges) - 1):
                     a, b = path.edges[k], path.edges[k + 1]
-                    if (a, b) in seen:
+                    if (a, b, path.lanes[k], path.lanes[k + 1]) in seen:
                         continue
-                    seen.add((a, b))
+                    seen.add((a, b, path.lanes[k], path.lanes[k + 1]))
                     f.write(
                         f"  <connection from={quoteattr(a)} to={quoteattr(b)} "
                         f'fromLane="{path.lanes[k]}" toLane="{path.lanes[k + 1]}"/>\n'

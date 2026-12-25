@@ -329,6 +329,12 @@ impl PyStreetCoSim {
         serde_json::to_string(self.sim.stretches()).map_err(json_err)
     }
 
+    /// Purpose: the ways the planned runs take along the street, as JSON: `[stretch, end]` pairs
+    /// (end 0: a run enters the stretch by its start; 1: by its end).
+    fn planned_entries(&self) -> PyResult<String> {
+        serde_json::to_string(&self.sim.planned_street_entries()).map_err(json_err)
+    }
+
     /// Purpose: current time, s.
     fn time(&self) -> f64 {
         self.sim.time()

@@ -583,7 +583,8 @@ def _tram_streets(
     index_point_edges(net)
     trams.match(net, streets)
     try:
-        changed = trams.patch_network(net_file, workdir, streets, left_hand, should_stop)
+        planned = [(int(k), int(e)) for k, e in json.loads(first.planned_entries())]
+        changed = trams.patch_network(net_file, workdir, streets, left_hand, should_stop, planned)
     except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
         why = str(e)
         result["notes"].append(note(f"Trams are not in this run: {why}.", "road.note.tramsLeftOut", why=why))
