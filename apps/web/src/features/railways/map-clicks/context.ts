@@ -58,7 +58,21 @@ export interface MapEditingOptions {
 /** Purpose: what a map click by one tool works with: the map and the editor's options it uses. */
 export type ClickContext = Pick<
   MapEditingOptions,
-  "engine" | "say" | "setDoc" | "setSel" | "setTool" | "setNote" | "pxToM" | "local"
+  | "engine"
+  | "latest"
+  | "say"
+  | "setDoc"
+  | "setSel"
+  | "setTool"
+  | "setNote"
+  | "pxToM"
+  | "local"
+  | "startDraft"
+  | "branchOf"
+  | "pendingTurnout"
+  | "trackEndAt"
+  | "showIssues"
+  | "editTracks"
 > & { map: MapLibreMap };
 
 /** The editor's state at a click, once it has a drawing. */
