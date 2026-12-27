@@ -1,7 +1,13 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { calculatedKey, useCalculatedDoc } from "../src/projects/calculatedDoc";
-import { answersReady, forgetAnswers, keepAnswersFor, recallAnswer } from "../src/projects/keptAnswers";
+import { calculatedKey, scenarioCalculatedName, useCalculatedDoc } from "../src/projects/calculatedDoc";
+import {
+  answersReady,
+  forgetAnswers,
+  keepAnswersFor,
+  recallAnswer,
+  rememberAnswer,
+} from "../src/projects/keptAnswers";
 import type { ResultKind, ResultsApi, SavedResult } from "../src/projects/results";
 
 interface Doc {
@@ -136,5 +142,27 @@ describe("the drawing the tabs calculate from", () => {
     act(() => h.result.current.settle());
     act(() => h.result.current.cancel());
     expect(h.result.current).toMatchObject({ doc: null, pending: true });
+  });
+  it("keeps each scenario's own, and the base scenario takes over what was kept before scenarios had their own", async () => {
+    keepAnswersFor("p1", store(), true);
+    await answersReady();
+    rememberAnswer(calculatedKey("p1", "railway"), '{"tracks":[7]}');
+    const base = scenarioCalculatedName("railway", "default");
+    const other = scenarioCalculatedName("railway", "s2");
+    const h = renderHook(
+      ({ name, former, doc }) => useCalculatedDoc("p1", name, doc, true, empty, true, former),
+      { initialProps: { name: base, former: "railway" as string | undefined, doc: { tracks: [7] } as Doc } },
+    );
+    await waitFor(() => expect(h.result.current.ready).toBe(true));
+    expect(h.result.current).toMatchObject({ doc: { tracks: [7] }, stale: false, pending: false });
+    // Another scenario has nothing calculated yet; once calculated, switching back and forth keeps both.
+    h.rerender({ name: other, former: undefined, doc: { tracks: [8] } });
+    await waitFor(() => expect(h.result.current.pending).toBe(true));
+    act(() => h.result.current.recalculate());
+    expect(recallAnswer(calculatedKey("p1", other))).toBe('{"tracks":[8]}');
+    h.rerender({ name: base, former: "railway", doc: { tracks: [7] } });
+    await waitFor(() => expect(h.result.current).toMatchObject({ doc: { tracks: [7] }, stale: false }));
+    h.rerender({ name: other, former: undefined, doc: { tracks: [8] } });
+    await waitFor(() => expect(h.result.current).toMatchObject({ doc: { tracks: [8] }, stale: false }));
   });
 });
