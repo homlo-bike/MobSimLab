@@ -117,9 +117,8 @@ import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
 import { ClimateKeeper } from "./ClimateKeeper";
 import { HolidaysKeeper } from "./HolidaysKeeper";
-
-/** The tour on a phone, which has no Create tab: without the stops that open Create. */
-const PHONE_TOUR = PROJECT_TOUR.filter((s) => s.tab !== "create");
+import { CreateOnPhone, PHONE_TOUR } from "./PhoneLayout";
+import { usePhoneSheet } from "./usePhoneSheet";
 
 type IconFn = (p: { size?: number }) => ReactNode;
 const TAB_ICONS: Record<CoreTab, IconFn> = {
@@ -208,19 +207,8 @@ export function Workspace({
   const [gis, setGis] = useState<GisView>("streets");
   // The Walk to a stop analysis under Demand zones, folded away until opened.
   const [walkOpen, setWalkOpen] = useState(false);
-  // On a phone the side panel is a sheet from the bottom, behind the panel button in the top bar; Escape closes it.
-  // It opens at half height, so the map above it stays in view and can be edited, and can be pulled up to the top.
-  const [panelShown, setPanelShown] = useState(false);
-  const [sheetFull, setSheetFull] = useState(false);
-  const sheetPull = useRef<{ y: number } | null>(null);
-  // However it was closed, the sheet opens again at half height.
-  if (!panelShown && sheetFull) setSheetFull(false);
-  useEffect(() => {
-    if (!panelShown) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanelShown(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [panelShown]);
+  // On a phone the side panel is a sheet from the bottom, behind the panel button in the top bar (usePhoneSheet.ts).
+  const { panelShown, setPanelShown, sheetFull, setSheetFull, sheetPull } = usePhoneSheet();
   // What the Tables tab's sections work out and hand to each other (costs, benefits, fares, energy).
   const {
     costInfo,
@@ -889,17 +877,7 @@ export function Workspace({
     [pluginLines],
   );
 
-  if (createOnPhone && !missing)
-    return (
-      <div className="flex h-full flex-col">
-        {top}
-        <main className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
-          <h1 className="text-xl font-semibold">{t("create.phone.title")}</h1>
-          <p className="max-w-md text-slate-600">{t("create.phone.hint")}</p>
-        </main>
-        {bottomTabs}
-      </div>
-    );
+  if (createOnPhone && !missing) return <CreateOnPhone top={top} bottomTabs={bottomTabs} />;
 
   if (missing)
     return (
