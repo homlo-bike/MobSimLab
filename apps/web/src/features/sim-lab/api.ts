@@ -183,12 +183,21 @@ export const hasFullSimulation = (list: readonly Simulation[]) =>
 export const RIDERSHIP_PART = "ridership-result";
 
 /**
- * Purpose: the finished full simulations that were asked for riders, newest first: the project's ridership is the
- * first of them whose Ridership step saved its result (a one-period test's quick estimate never counts).
+ * Purpose: the finished full simulations of a scenario that were asked for riders, newest first: the scenario's
+ * ridership is the first of them whose Ridership step saved its result (a one-period test's quick estimate never
+ * counts, nor does a simulation of another scenario or one from before runs had tags (the server's
+ * `RunsService.latestRidership` takes the same for the base scenario).
+ * Inputs: the saved simulations and the scenario shown.
  */
-export const riderSimulations = (list: readonly Simulation[]) =>
+export const riderSimulations = (list: readonly Simulation[], scenario: string) =>
   list
-    .filter((r) => r.status === "done" && r.simulation.scope.kind === "full" && r.simulation.checks.ridership)
+    .filter(
+      (r) =>
+        r.status === "done" &&
+        r.simulation.scope.kind === "full" &&
+        r.simulation.checks.ridership &&
+        r.tag?.id === scenario,
+    )
     .sort((a, b) => (b.finishedAt ?? "").localeCompare(a.finishedAt ?? ""));
 
 /** Whether a simulation is queued, running or paused (it can still go on). */

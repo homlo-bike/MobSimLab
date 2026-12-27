@@ -224,13 +224,21 @@ describe("simulation street tiles loading", () => {
         .send({ name: "Riders", modes: ["bus"] })
     ).body.project.id as string;
     const su = await db.superuser();
-    const saved = async (scope: string, finished: string, riders: number | null) => {
+    const saved = async (
+      scope: string,
+      finished: string,
+      riders: number | null,
+      tag: string | null = "default",
+    ) => {
       const { rows } = await su.query(
         `INSERT INTO simulation.run (project_id, kind, status, input, network, lines, created_by, finished_at)
          VALUES ($1, 'simulation', 'done', $2, '{}', '{}', $3, $4) RETURNING id`,
         [
           project,
-          JSON.stringify({ simulation: { scope: { kind: scope }, checks: { ridership: true } } }),
+          JSON.stringify({
+            simulation: { scope: { kind: scope }, checks: { ridership: true } },
+            ...(tag ? { tag: { id: tag, name: tag } } : {}),
+          }),
           alice.id,
           finished,
         ],
@@ -262,6 +270,10 @@ describe("simulation street tiles loading", () => {
       status: "done",
       result: { totals: { trips: 100 }, transit: { lines: [] }, zones: [] },
     });
+    // Later simulations of another scenario, or from before runs had tags, leave it as it is.
+    await saved("full", "2026-12-05T10:00:00Z", 200, "s2");
+    await saved("full", "2026-12-06T10:00:00Z", 300, null);
+    expect((await runs.latestRidership(actor, project))?.id).toBe(full);
     // Every member reads it as a part of the simulation.
     const part = await request(app.getHttpServer())
       .get(`/api/projects/${project}/simulation-runs/${full}/parts/ridership-result`)
