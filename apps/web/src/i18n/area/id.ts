@@ -90,4 +90,24 @@ export const areaId = {
   "aw.outside.depot": "Depo {name} keluar dari area proyek, tempat tidak ada data peta.",
   "aw.outside.cargoBike": "Rute sepeda kargo keluar dari area proyek, tempat tidak ada data peta.",
   "aw.outside.fix": "Perluas area di Preferensi proyek, Area proyek.",
+  "aw.mode": "Area dari",
+  "aw.mode.auto": "Ikuti gambar saya",
+  "aw.mode.autoHelp":
+    "Area dibuat di sekitar stasiun, halte, depo, dan jalur Anda, dan mengikutinya saat Anda menggambar.",
+  "aw.mode.drawNow": "Gambar area sekarang",
+  "aw.mode.drawNowHelp": "Gambar batas proyek di peta sebelum mulai.",
+  "aw.mode.keep": "Pertahankan areanya",
+  "aw.mode.keepHelp": "Salinan mencakup area yang sama dengan proyek asalnya.",
+  "aw.mode.drawn": "Area digambar",
+  "aw.mode.drawnHelp": "Poligon yang Anda gambar di jendela area.",
+  "aw.dist.station": "Sekitar stasiun (m)",
+  "aw.dist.line": "Sepanjang jalur (m)",
+  "aw.dist.help":
+    "Halte dan depo dihitung sebagai stasiun. Dengan data peta diunduh, area juga mencakup 2 km di sekitarnya.",
+  "aw.dist.apply": "Terapkan jarak",
+  "aw.auto.none":
+    "Belum ada yang digambar. Area muncul di sekitar stasiun, halte, depo, atau jalur pertama yang Anda gambar.",
+  "aw.auto.drawHint": "Menggambar area sendiri membuatnya berhenti mengikuti gambar.",
+  "aw.updating": "Memperbarui area proyek",
+  "aw.updatingStep": "Mengikuti gambar",
 } satisfies AreaMessages;

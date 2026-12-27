@@ -95,6 +95,26 @@ export const areaEn = {
   "aw.outside.cargoBike":
     "The cargo bike route reaches outside the project area, where there is no map data.",
   "aw.outside.fix": "Extend the area in Project preferences, Project area.",
+  "aw.mode": "Area from",
+  "aw.mode.auto": "Follow my drawing",
+  "aw.mode.autoHelp":
+    "The area is worked out round your stations, stops, depots and lines, and follows them as you draw.",
+  "aw.mode.drawNow": "Draw area now",
+  "aw.mode.drawNowHelp": "Draw the edges of the project on a map before you start.",
+  "aw.mode.keep": "Keep its area",
+  "aw.mode.keepHelp": "The copy covers the same area as the project it comes from.",
+  "aw.mode.drawn": "Drawn area",
+  "aw.mode.drawnHelp": "The polygons you draw in the area window.",
+  "aw.dist.station": "Round stations (m)",
+  "aw.dist.line": "Along lines (m)",
+  "aw.dist.help":
+    "Stops and depots count as stations. With map data downloaded, the area also covers 2 km round them.",
+  "aw.dist.apply": "Apply distances",
+  "aw.auto.none":
+    "Nothing drawn yet. The area appears round the first station, stop, depot or line you draw.",
+  "aw.auto.drawHint": "Drawing the area yourself stops it following the drawing.",
+  "aw.updating": "Updating project area",
+  "aw.updatingStep": "Following the drawing",
 } as const;
 
 type AreaKey = keyof typeof areaEn;

@@ -91,4 +91,24 @@ export const areaIg = {
   "aw.outside.depot": "Depot {name} gafere mpaghara ọrụ, ebe enweghị data maapụ.",
   "aw.outside.cargoBike": "Ụzọ igwe kaagọ gafere mpaghara ọrụ, ebe enweghị data maapụ.",
   "aw.outside.fix": "Gbasaa mpaghara ahụ na Mmasị ọrụ, Mpaghara ọrụ.",
+  "aw.mode": "Mpaghara si",
+  "aw.mode.auto": "Soro ihe m sere",
+  "aw.mode.autoHelp":
+    "A na-emepụta mpaghara gburugburu ọdụ, ebe nkwụsị, depo na ahịrị gị, ọ na-esokwa ha ka ị na-ese.",
+  "aw.mode.drawNow": "See mpaghara ugbu a",
+  "aw.mode.drawNowHelp": "See oke ọrụ ahụ na map tupu ị malite.",
+  "aw.mode.keep": "Debe mpaghara ya",
+  "aw.mode.keepHelp": "Mbipụta ahụ na-ekpuchi otu mpaghara ahụ ọrụ o si na ya.",
+  "aw.mode.drawn": "Mpaghara e sere",
+  "aw.mode.drawnHelp": "Polygon ị na-ese na windo mpaghara.",
+  "aw.dist.station": "Gburugburu ọdụ (m)",
+  "aw.dist.line": "N'akụkụ ahịrị (m)",
+  "aw.dist.help":
+    "A na-agụ ebe nkwụsị na depo dị ka ọdụ. Ọ bụrụ na ebudatala data map, mpaghara na-ekpuchikwa km 2 gburugburu ha.",
+  "aw.dist.apply": "Tinye anya ebe",
+  "aw.auto.none":
+    "O nweghị ihe e sere ugbu a. Mpaghara ga-apụta gburugburu ọdụ, ebe nkwụsị, depo ma ọ bụ ahịrị mbụ ị sere.",
+  "aw.auto.drawHint": "Ọ bụrụ na i sere mpaghara n'onwe gị, ọ gaghị esokwa ihe e sere.",
+  "aw.updating": "Na-emelite mpaghara ọrụ",
+  "aw.updatingStep": "Na-eso ihe e sere",
 } satisfies AreaMessages;

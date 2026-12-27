@@ -90,4 +90,23 @@ export const areaVi = {
   "aw.outside.depot": "Depot {name} vượt ra ngoài khu vực dự án, nơi không có dữ liệu bản đồ.",
   "aw.outside.cargoBike": "Tuyến xe đạp chở hàng vượt ra ngoài khu vực dự án, nơi không có dữ liệu bản đồ.",
   "aw.outside.fix": "Mở rộng khu vực trong Tùy chọn dự án, Khu vực dự án.",
+  "aw.mode": "Khu vực từ",
+  "aw.mode.auto": "Theo bản vẽ của tôi",
+  "aw.mode.autoHelp":
+    "Khu vực được tạo quanh các ga, điểm dừng, depot và tuyến của bạn, và theo chúng khi bạn vẽ.",
+  "aw.mode.drawNow": "Vẽ khu vực ngay",
+  "aw.mode.drawNowHelp": "Vẽ ranh giới dự án trên bản đồ trước khi bắt đầu.",
+  "aw.mode.keep": "Giữ khu vực",
+  "aw.mode.keepHelp": "Bản sao bao phủ cùng khu vực với dự án gốc.",
+  "aw.mode.drawn": "Khu vực đã vẽ",
+  "aw.mode.drawnHelp": "Các đa giác bạn vẽ trong cửa sổ khu vực.",
+  "aw.dist.station": "Quanh ga (m)",
+  "aw.dist.line": "Dọc tuyến (m)",
+  "aw.dist.help":
+    "Điểm dừng và depot được tính là ga. Khi đã tải dữ liệu bản đồ, khu vực còn bao phủ 2 km quanh chúng.",
+  "aw.dist.apply": "Áp dụng khoảng cách",
+  "aw.auto.none": "Chưa vẽ gì. Khu vực sẽ xuất hiện quanh ga, điểm dừng, depot hoặc tuyến đầu tiên bạn vẽ.",
+  "aw.auto.drawHint": "Tự vẽ khu vực sẽ khiến nó không còn theo bản vẽ.",
+  "aw.updating": "Đang cập nhật khu vực dự án",
+  "aw.updatingStep": "Đang theo bản vẽ",
 } satisfies AreaMessages;

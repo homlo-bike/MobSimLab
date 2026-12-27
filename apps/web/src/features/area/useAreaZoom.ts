@@ -1,5 +1,8 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
+import { onLiveChange } from "../../collab/live";
+import { useI18n } from "../../i18n/i18n";
+import { usePublishJob } from "../../shell/jobs";
 import type { AreaView } from "./api";
 import { AREA_CHANGED, drawAreaLayer } from "./areaLayer";
 import type { Bbox } from "./drawnBox";
@@ -15,8 +18,10 @@ const DRAWN_MAX_ZOOM = 15;
  * Inputs: the map, the project id, how to read its area and how to read the box round its drawing (each `null`
  * when it cannot be read).
  * Output: the area as last read (its countries too), or null before.
- * Side effects: reads the area from the server, and again when it is saved (`notifyAreaChanged`); draws its
- * edges as the Project area layer (areaLayer.ts); moves the map once.
+ * Side effects: reads the area from the server, and again when it is saved (`notifyAreaChanged`) or the server
+ * says it changed (an automatic area worked out again after the drawing changed); draws its edges as the Project
+ * area layer (areaLayer.ts); moves the map once. While an automatic area waits for its update, the bar at the
+ * bottom says so.
  */
 export function useAreaZoom(
   map: MapLibreMap | null,
@@ -74,6 +79,7 @@ export function useAreaZoom(
         .catch(() => {});
     };
     window.addEventListener(AREA_CHANGED, reload);
+    const stopLive = onLiveChange("area", reload);
     const fit = (b: Bbox | null, maxZoom?: number) => {
       if (!live || movedByOthers() || !b) return;
       lastFit = () => {
@@ -116,7 +122,16 @@ export function useAreaZoom(
       map.off?.("resize", onResize);
       map.off?.("moveend", onMoveEnd);
       window.removeEventListener(AREA_CHANGED, reload);
+      stopLive();
     };
   }, [map, projectId]);
-  return area?.projectId === projectId ? area.view : null;
+  const view = area?.projectId === projectId ? area.view : null;
+  const { t } = useI18n();
+  usePublishJob(
+    view?.mode === "auto" && view.updating
+      ? { label: t("aw.updating"), step: t("aw.updatingStep"), overall: null }
+      : null,
+    "project-area",
+  );
+  return view;
 }

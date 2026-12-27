@@ -101,4 +101,24 @@ export const areaFr = {
   "aw.outside.cargoBike":
     "L'itinéraire du vélo cargo dépasse la zone du projet, où il n'y a pas de données cartographiques.",
   "aw.outside.fix": "Agrandissez la zone dans Préférences du projet, Zone du projet.",
+  "aw.mode": "Zone depuis",
+  "aw.mode.auto": "Suivre mon dessin",
+  "aw.mode.autoHelp":
+    "La zone est calculée autour de vos gares, arrêts, dépôts et lignes, et les suit pendant que vous dessinez.",
+  "aw.mode.drawNow": "Dessiner la zone maintenant",
+  "aw.mode.drawNowHelp": "Dessinez les limites du projet sur une carte avant de commencer.",
+  "aw.mode.keep": "Garder sa zone",
+  "aw.mode.keepHelp": "La copie couvre la même zone que le projet d’origine.",
+  "aw.mode.drawn": "Zone dessinée",
+  "aw.mode.drawnHelp": "Les polygones que vous dessinez dans la fenêtre de la zone.",
+  "aw.dist.station": "Autour gares (m)",
+  "aw.dist.line": "Le long lignes (m)",
+  "aw.dist.help":
+    "Les arrêts et dépôts comptent comme des gares. Avec les données cartographiques téléchargées, la zone couvre aussi 2 km autour d’eux.",
+  "aw.dist.apply": "Appliquer les distances",
+  "aw.auto.none":
+    "Rien n’est encore dessiné. La zone apparaît autour de la première gare, du premier arrêt, dépôt ou de la première ligne que vous dessinez.",
+  "aw.auto.drawHint": "Si vous dessinez la zone vous-même, elle ne suit plus le dessin.",
+  "aw.updating": "Mise à jour de la zone du projet",
+  "aw.updatingStep": "Suit le dessin",
 } satisfies AreaMessages;

@@ -95,4 +95,24 @@ export const areaNl = {
   "aw.outside.depot": "De remise {name} reikt buiten het projectgebied, waar geen kaartgegevens zijn.",
   "aw.outside.cargoBike": "De bakfietsroute reikt buiten het projectgebied, waar geen kaartgegevens zijn.",
   "aw.outside.fix": "Vergroot het gebied in Projectvoorkeuren, Projectgebied.",
+  "aw.mode": "Gebied uit",
+  "aw.mode.auto": "Mijn tekening volgen",
+  "aw.mode.autoHelp":
+    "Het gebied wordt bepaald rond uw stations, haltes, remises en lijnen, en volgt ze terwijl u tekent.",
+  "aw.mode.drawNow": "Gebied nu tekenen",
+  "aw.mode.drawNowHelp": "Teken de randen van het project op een kaart voordat u begint.",
+  "aw.mode.keep": "Gebied behouden",
+  "aw.mode.keepHelp": "De kopie beslaat hetzelfde gebied als het project waar ze vandaan komt.",
+  "aw.mode.drawn": "Getekend gebied",
+  "aw.mode.drawnHelp": "De polygonen die u in het gebiedsvenster tekent.",
+  "aw.dist.station": "Rond stations (m)",
+  "aw.dist.line": "Langs lijnen (m)",
+  "aw.dist.help":
+    "Haltes en remises tellen als stations. Met gedownloade kaartgegevens beslaat het gebied ook 2 km eromheen.",
+  "aw.dist.apply": "Afstanden toepassen",
+  "aw.auto.none":
+    "Nog niets getekend. Het gebied verschijnt rond het eerste station, de eerste halte, remise of lijn die u tekent.",
+  "aw.auto.drawHint": "Als u het gebied zelf tekent, volgt het de tekening niet meer.",
+  "aw.updating": "Projectgebied bijwerken",
+  "aw.updatingStep": "Volgt de tekening",
 } satisfies AreaMessages;

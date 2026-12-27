@@ -70,6 +70,7 @@ import {
 import { AREA_LINE, AREA_SOURCE, notifyAreaChanged } from "../src/features/area/areaLayer";
 import { drawnBox } from "../src/features/area/drawnBox";
 import { useAreaZoom } from "../src/features/area/useAreaZoom";
+import { JobsProvider, useRunningJobs } from "../src/shell/jobs";
 import { consoleText, withConsole } from "./console";
 import { NewProjectDialog } from "../src/projects/ProjectDialogs";
 import type { ProjectsApi } from "../src/projects/api";
@@ -633,6 +634,40 @@ describe("Project preferences, Project area", () => {
     expect(await screen.findByText("Damascus")).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Edit area/ })).toBeNull();
   });
+
+  it("switches between the automatic and the drawn area, and sets the automatic area's distances", async () => {
+    const auto = (over: Partial<AreaView> = {}) =>
+      view([], { mode: "auto", distances: { stationM: 1000, lineM: 500 }, updating: false, ...over });
+    const api = { ...fakeApi(view([damascus], { mode: "drawn" })), setMode: vi.fn() };
+    api.setMode
+      .mockResolvedValueOnce(auto({ updating: true }))
+      .mockResolvedValueOnce(auto({ distances: { stationM: 2000, lineM: 300 }, updating: true }));
+    render(withConsole(<AreaSection api={api} editable />));
+    const follow = await screen.findByRole("radio", { name: /Follow my drawing/ });
+    expect(screen.getByRole("radio", { name: /Drawn area/ }).getAttribute("aria-checked")).toBe("true");
+    expect(screen.queryByLabelText("Round stations (m)")).toBeNull();
+    fireEvent.click(follow);
+    await waitFor(() => expect(api.setMode).toHaveBeenCalledWith("auto", undefined));
+    expect(await screen.findByText(/Nothing drawn yet/)).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toContain("Updating project area");
+    // Distances out of range cannot be applied; in range, they are.
+    const station = screen.getByLabelText("Round stations (m)");
+    const apply = screen.getByRole("button", { name: "Apply distances" }) as HTMLButtonElement;
+    expect(apply.disabled).toBe(true);
+    fireEvent.change(station, { target: { value: "50" } });
+    expect(apply.disabled).toBe(true);
+    fireEvent.change(station, { target: { value: "2000" } });
+    fireEvent.change(screen.getByLabelText("Along lines (m)"), { target: { value: "300" } });
+    expect(apply.disabled).toBe(false);
+    fireEvent.click(apply);
+    await waitFor(() => expect(api.setMode).toHaveBeenLastCalledWith("auto", { stationM: 2000, lineM: 300 }));
+  });
+
+  it("shows no mode choice to a server without the automatic area", async () => {
+    render(<AreaSection api={fakeApi(view([damascus]))} editable />);
+    expect(await screen.findByText("Damascus")).toBeTruthy();
+    expect(screen.queryByRole("radio", { name: /Follow my drawing/ })).toBeNull();
+  });
 });
 
 describe("area geometry in the app", () => {
@@ -681,6 +716,19 @@ describe("Opening a project puts the map on its area", () => {
       [37.0, 36.1],
       [37.3, 36.3],
     ]);
+  });
+
+  it("says in the bar at the bottom while an automatic area is being updated", async () => {
+    const { map } = fakeMap();
+    const load = vi.fn(async () => ({ ...boxView(null), mode: "auto" as const, updating: true }));
+    const { result } = renderHook(
+      () => {
+        useAreaZoom(map as unknown as MapLibreMap, "p1", load);
+        return useRunningJobs();
+      },
+      { wrapper: JobsProvider },
+    );
+    await waitFor(() => expect(result.current.map((j) => j.job.label)).toEqual(["Updating project area"]));
   });
 
   const poly = (id: string, ring: AreaPolygon["ring"]): AreaPolygon => ({
@@ -825,14 +873,16 @@ describe("new project", () => {
       .fn()
       .mockRejectedValueOnce(new Error("the server is busy"))
       .mockResolvedValue({ polygons: [], imports: [] });
+    const setMode = vi.fn(async () => view([], { mode: "auto" }));
+    const copy = { id: "p-copy", name: "Homs copy" };
     const api = {
       create: vi.fn(async () => project),
-      duplicate: vi.fn(),
+      duplicate: vi.fn(async () => copy),
       update: vi.fn(),
-      area: vi.fn(() => ({ set })),
+      area: vi.fn(() => ({ set, setMode })),
       estimateArea: async (ps: AreaPolygon[]) => estimateOf(ps),
     };
-    return { api, set, project };
+    return { api, set, setMode, project, copy };
   };
 
   /** Purpose: draw one polygon in the open area window and save it, opting in to the download when `download`. */
@@ -861,6 +911,9 @@ describe("new project", () => {
     );
     fireEvent.change(screen.getByLabelText("Project name"), { target: { value: "Homs buses" } });
     const create = screen.getByRole("button", { name: "Create and open" }) as HTMLButtonElement;
+    // The area follows the drawing unless the planner chooses to draw it now: then it needs polygons first.
+    expect(create.disabled).toBe(false);
+    fireEvent.click(screen.getByRole("radio", { name: /Draw area now/ }));
     expect(create.disabled).toBe(true);
     expect(screen.getByText(/A project needs an area before it is created/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /Select area/ }));
@@ -890,6 +943,7 @@ describe("new project", () => {
       />,
     );
     fireEvent.change(screen.getByLabelText("Project name"), { target: { value: "Homs buses" } });
+    fireEvent.click(screen.getByRole("radio", { name: /Draw area now/ }));
     fireEvent.click(screen.getByRole("button", { name: /Select area/ }));
     await drawArea();
     expect(await screen.findByText(/live map data/)).toBeTruthy();
@@ -907,5 +961,51 @@ describe("new project", () => {
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(onCreated).toHaveBeenCalledWith(project);
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("creates a project whose area follows the drawing by default", async () => {
+    const { api, set, setMode, project } = fakeProjects();
+    const onCreated = vi.fn();
+    render(
+      <NewProjectDialog
+        api={api as unknown as ProjectsApi}
+        projects={[]}
+        onCreated={onCreated}
+        onClose={() => {}}
+      />,
+    );
+    expect(
+      (screen.getByRole("radio", { name: /Follow my drawing/ }) as HTMLElement).getAttribute("aria-checked"),
+    ).toBe("true");
+    fireEvent.change(screen.getByLabelText("Project name"), { target: { value: "Homs buses" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create and open" }));
+    await waitFor(() => expect(onCreated).toHaveBeenCalledWith(project));
+    expect(setMode).toHaveBeenCalledWith("auto");
+    expect(set).not.toHaveBeenCalled();
+  });
+
+  it("keeps a copy's own area unless the planner draws a new one", async () => {
+    const { api, set, setMode, copy } = fakeProjects();
+    const onCreated = vi.fn();
+    render(
+      <NewProjectDialog
+        api={api as unknown as ProjectsApi}
+        projects={[{ id: "p-old", name: "Homs" } as never]}
+        onCreated={onCreated}
+        onClose={() => {}}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Project name"), { target: { value: "Homs copy" } });
+    fireEvent.click(screen.getByRole("radio", { name: /Copy a project/ }));
+    expect(
+      (screen.getByRole("radio", { name: /Keep its area/ }) as HTMLElement).getAttribute("aria-checked"),
+    ).toBe("true");
+    expect(screen.queryByRole("radio", { name: /Follow my drawing/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Create and open" }));
+    await waitFor(() => expect(onCreated).toHaveBeenCalledWith(copy));
+    expect(api.duplicate).toHaveBeenCalledWith("p-old", "Homs copy");
+    expect(api.update).not.toHaveBeenCalled();
+    expect(set).not.toHaveBeenCalled();
+    expect(setMode).not.toHaveBeenCalled();
   });
 });
