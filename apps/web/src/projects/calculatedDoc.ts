@@ -125,9 +125,14 @@ export function useCalculatedDoc<T>(
   const cancel = useCallback(() => {
     const b = before.current;
     before.current = null;
-    if (!b || b.key !== key) {
+    if (!b) {
       // Not started by `recalculate` (results that were no longer kept): back to not calculated, for now.
       setKept({ key, json: NOTHING });
+      return;
+    }
+    if (b.key !== key) {
+      // Started for another scenario, switched from since: that scenario goes back, the one shown stays.
+      rememberAnswer(b.key, b.json);
       return;
     }
     setKept(b);

@@ -165,4 +165,22 @@ describe("the drawing the tabs calculate from", () => {
     h.rerender({ name: other, former: undefined, doc: { tracks: [8] } });
     await waitFor(() => expect(h.result.current).toMatchObject({ doc: { tracks: [8] }, stale: false }));
   });
+  it("cancels a calculation started in another scenario there, leaving the scenario shown as it is", async () => {
+    keepAnswersFor("p1", store(), true);
+    await answersReady();
+    const a = scenarioCalculatedName("railway", "a");
+    const b = scenarioCalculatedName("railway", "b");
+    rememberAnswer(calculatedKey("p1", a), '{"tracks":[1]}');
+    rememberAnswer(calculatedKey("p1", b), '{"tracks":[2]}');
+    const h = renderHook(({ name, doc }) => useCalculatedDoc("p1", name, doc, true, empty), {
+      initialProps: { name: a, doc: { tracks: [1, 9] } as Doc },
+    });
+    await waitFor(() => expect(h.result.current.stale).toBe(true));
+    act(() => h.result.current.recalculate());
+    h.rerender({ name: b, doc: { tracks: [2] } });
+    await waitFor(() => expect(h.result.current).toMatchObject({ doc: { tracks: [2] }, stale: false }));
+    act(() => h.result.current.cancel());
+    expect(h.result.current).toMatchObject({ doc: { tracks: [2] }, stale: false, pending: false });
+    expect(recallAnswer(calculatedKey("p1", a))).toBe('{"tracks":[1]}');
+  });
 });
