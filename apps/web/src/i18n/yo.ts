@@ -207,8 +207,6 @@ export const yo: Messages = {
   "new.name": "Orúkọ iṣẹ́ àkànṣe",
   "new.area": "Agbègbè",
   "new.areaPlaceholder": "Fún àpẹẹrẹ: Etí adágún, ààlà ìlú",
-  "new.areaNote":
-    "A gbé àwọn òpópónà àti ibùdókọ̀ wọlé láti OpenStreetMap. O lè tún ya agbègbè náà nígbà míì nínú GIS.",
   "new.startFrom": "Bẹ̀rẹ̀ láti",
   "new.empty": "Nẹ́tíwọ̀ọ̀kì òfo",
   "new.emptyHint": "Agbègbè náà nìkan",
@@ -342,6 +340,11 @@ export const yo: Messages = {
     "Kò tíì sí agbègbè ìwádìí. Kọ́kọ́ gbé àwọn òpópónà àti iye ènìyàn wọlé láti OpenStreetMap fún ìṣètò ọ̀nà àti ìṣirò èrò.",
   "create.setArea": "Ṣètò agbègbè nínú GIS",
   "create.chooseFirst": "Yan ohun tí o fẹ́ yà láti bẹ̀rẹ̀.",
+  "create.hiddenStreet":
+    "Iṣẹ́ náà kò ṣètò ọ̀nà ìrìnnà òpópónà kankan, nítorí náà a fi àwọn irinṣẹ́ òpópónà pamọ́.",
+  "create.hiddenRail":
+    "Iṣẹ́ náà kò ṣètò ọ̀nà ìrìnnà ojú-irin kankan, nítorí náà a fi àwọn irinṣẹ́ ojú-irin pamọ́.",
+  "create.changeModes": "Yí àwọn ọ̀nà ìrìnnà padà",
   "create.readOnlyTitle": "Wíwò nìkan",
   "create.readOnly": "O lè wo iṣẹ́ àkànṣe yìí ṣùgbọ́n o kò lè yí i padà. Béèrè ààyè Olóòtú lọ́wọ́ olùní.",
 
@@ -627,11 +630,13 @@ export const yo: Messages = {
   "tour.layers.body":
     "Yí padà láàrin máàpù òpópónà àti àwòrán láti òkè, kí o sì fi àwọn ìpele iṣẹ́ àkànṣe hàn tàbí pa wọ́n mọ́.",
   "tour.simulator.title": "Ìṣàfarawé",
-  "tour.simulator.body": "Ṣe ìdánwò agbára ọ̀nà ojú irin kí o sì ṣètò ìrìn-àjò lórí àwọn ìlà tí o yà.",
+  "tour.simulator.body":
+    "Ṣiṣẹ́ gbogbo ètò náà tàbí àkókò kan lórí olupin, kí o sì ṣètò ìrìn-àjò lórí àwọn ìlà tí o yà.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Ṣètò àwọn òpópónà fún bọ́ọ̀sì àti tram, kí o sì ṣe ìṣirò máàpù ariwo ní àyíká àwọn ìlà.",
+  "tour.gis.body":
+    "Ṣètò àwọn òpópónà, ya àwọn agbègbè àti agbègbè ìbéèrè, yan iye ènìyàn kí o sì wọn ìbòòrí ìrìn ẹsẹ̀.",
   "tour.tables.title": "Àwọn tábìlì",
-  "tour.tables.body": "Ìṣirò iye owó ìkọ́lé àti ìṣiṣẹ́ àwọn ìlà.",
+  "tour.tables.body": "Iye owó, àǹfààní, èrò, owó ọkọ̀ àti àyẹ̀wò àwọn ìlà.",
   "tour.save.title": "A ń fi pamọ́ fún ọ",
   "tour.save.body":
     "A ń fi àwọn àyípadà pamọ́ sínú iṣẹ́ àkànṣe ní kété lẹ́yìn tí o ṣe wọ́n. Èyí fi hàn bóyá wọ́n ti wà níbẹ̀.",

@@ -208,8 +208,6 @@ export const it: Messages = {
   "new.name": "Nome del progetto",
   "new.area": "Area di studio",
   "new.areaPlaceholder": "es. Lungolago, confini comunali",
-  "new.areaNote":
-    "Strade e fermate vengono importate da OpenStreetMap. Puoi ridisegnare l'area più tardi nel GIS.",
   "new.startFrom": "Parti da",
   "new.empty": "Rete vuota",
   "new.emptyHint": "Solo l'area",
@@ -344,6 +342,11 @@ export const it: Messages = {
     "Non c'è ancora un'area di studio. Importa prima strade e popolazione da OpenStreetMap, così instradamento e stime dei passeggeri saranno disponibili.",
   "create.setArea": "Imposta l'area nel GIS",
   "create.chooseFirst": "Scegli cosa disegnare per iniziare.",
+  "create.hiddenStreet":
+    "Il progetto non prevede modi stradali, quindi gli strumenti stradali sono nascosti.",
+  "create.hiddenRail":
+    "Il progetto non prevede modi ferroviari, quindi gli strumenti ferroviari sono nascosti.",
+  "create.changeModes": "Cambia i modi",
   "create.readOnlyTitle": "Sola lettura",
   "create.readOnly":
     "Puoi vedere questo progetto ma non modificarlo. Chiedi al proprietario il ruolo di editor.",
@@ -630,11 +633,13 @@ export const it: Messages = {
   "tour.layers.body":
     "Passa dalle mappe stradali alle immagini aeree e mostra o nascondi i livelli del progetto.",
   "tour.simulator.title": "Simulare",
-  "tour.simulator.body": "Esegui il test di capacità ferroviaria e pianifica viaggi sulle linee disegnate.",
+  "tour.simulator.body":
+    "Simula l'intero sistema o un periodo sul server e pianifica viaggi sulle linee disegnate.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Configura le strade per autobus e tram e calcola la mappa del rumore attorno alle linee.",
+  "tour.gis.body":
+    "Disegna le strade, le regioni e le zone di domanda, scegli la popolazione e misura la copertura a piedi.",
   "tour.tables.title": "Tabelle",
-  "tour.tables.body": "Stime dei costi di costruzione e di esercizio delle linee.",
+  "tour.tables.body": "Costi, benefici, passeggeri, ricavi tariffari e valutazione delle linee.",
   "tour.save.title": "Salvato per te",
   "tour.save.body": "Le modifiche vengono salvate nel progetto poco dopo averle fatte. Qui vedi se lo sono.",
   "tour.print.title": "Stampa o salva come PDF",

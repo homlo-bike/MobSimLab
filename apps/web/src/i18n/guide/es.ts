@@ -17,8 +17,8 @@ export const guideEs: Guide = [
     body: [
       "**MSL** te lleva de vuelta a la página de proyectos (en el móvil lo hace la flecha atrás). Junto a ella está el nombre del proyecto: si puedes modificar el proyecto, haz clic en el nombre para cambiarlo y pulsa Intro o haz clic fuera para conservar el nuevo nombre, o Escape para dejarlo como estaba.",
       "El símbolo que sigue al nombre indica si tu trabajo está guardado. Todo se guarda un momento después de cada cambio; no hay botón de guardar. Una **marca verde** significa guardado, **flechas grises** significan guardando, una **advertencia amarilla** significa que se cortó la conexión y tus cambios se conservan en este dispositivo mientras MobSimLab sigue intentándolo, y un **error rojo** significa que el servidor rechazó el cambio: haz clic para intentarlo de nuevo. Apunta al símbolo para leer los detalles.",
-      "Siguen las pestañas: **Simulador**, **Crear**, **Esquema**, **SIG**, **Tablas** y **Preferencias**, además de una pestaña por cada complemento que usa el proyecto. En el móvil están en la parte inferior de la pantalla.",
-      "A la derecha están **Deshacer** y **Rehacer** (también ⌘Z o Ctrl+Z, y ⌘⇧Z o Ctrl+Y), la **campana** con las comprobaciones de todos los modos y tu foto, que abre tu menú.",
+      "Siguen las pestañas: **Sim Lab**, **Crear**, **Esquema**, **SIG**, **Tablas** y **Preferencias**, además de una pestaña por cada complemento que usa el proyecto. En el móvil están en la parte inferior de la pantalla.",
+      "A la derecha están **Deshacer** y **Rehacer** (también ⌘Z o Ctrl+Z, y ⌘⇧Z o Ctrl+Y), el **Historial de versiones**, las personas que tienen el proyecto abierto y tu foto, que abre tu menú.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideEs: Guide = [
   },
   {
     id: "simulator",
-    title: "Simulador",
+    title: "Sim Lab",
     body: [
-      "**Probar el sistema** hace circular las líneas del proyecto durante un periodo que elijas (hora punta de la mañana, mediodía, hora punta de la tarde, noche u otras horas) y te dice si las líneas ferroviarias caben en las vías, si los trenes y autobuses circulan a tiempo, si los pequeños retrasos se extinguen, cuántos trenes podría llevar cada línea y si todos caben. Mira la reproducción en el mapa.",
-      "**Tiempo de viaje A → B** planifica viajes de puerta a puerta por tu red: haz clic en A, luego en B, y elige **Salida a las** o **Llegada antes de**.",
-      "La **Simulación vial** hace circular tus líneas por calle con tráfico, con coches y semáforos, desde sus cocheras y de vuelta, en el servidor. **Años** simula un día típico de cada tipo de día y los suma a lo largo de los años o fechas que elijas.",
-      "Las ejecuciones se guardan con el proyecto para que otros puedan abrirlas.",
+      "**Probar el sistema** ejecuta el proyecto en el servidor: una **Simulación completa** de los años de simulación o **Un periodo** de un día. Marca lo que debe calcular: **Hallar la capacidad máxima**, **Estimaciones de viajeros**, **Simular horas punta de calle** (las líneas de calle en el tráfico, desde sus cocheras y de vuelta) y **Contar conflictos de vehículos**.",
+      "La consola de mensajes muestra cada paso mientras se ejecuta; después mira la reproducción en el mapa. Los años de simulación se fijan en **Preferencias**, **Calendario y años**.",
+      "**Tiempo de viaje A → B** planifica viajes puerta a puerta por tu red una vez que ha corrido una simulación completa: haz clic en A, luego en B, y elige **Salida a las** o **Llegada antes de**.",
+      "Las ejecuciones se guardan en **Simulaciones guardadas** con el escenario que simularon, para que otros puedan abrirlas. Las Tablas toman la demanda de la última simulación completa con **Estimaciones de viajeros**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideEs: Guide = [
     id: "gis",
     title: "SIG",
     body: [
-      "**Calles**: toca una calle para disponerla tú mismo, tramo a tramo (carriles bus, vías de tranvía, cerrada a los coches), donde OpenStreetMap se equivoca o para probar un cambio. Tu disposición la usan las herramientas de línea y la simulación vial. La misma vista mide la **cobertura a pie** alrededor de las paradas, la **distancia entre paradas** a lo largo de cada línea y el **mapa de ruido**.",
-      "**Regiones**: dibuja o importa áreas e introduce lo que sabes de ellas (población, empleos, valor del suelo), lo cual tiene prioridad sobre los datos abiertos. Las **Zonas de demanda** son las zonas del modelo de demanda.",
-      "**Población** importa WorldPop o GHSL, o tus propios archivos, y elige la capa que usa el proyecto. **Datos del mapa** guarda con el proyecto una copia de OpenStreetMap y de las alturas del terreno, de modo que las herramientas son más rápidas y todos ven los mismos datos.",
+      "**Calles**: toca una calle para trazarla tú mismo, tramo a tramo (carriles bus, bici y tranvía, velocidades, catenarias), donde OpenStreetMap se equivoca o para probar un cambio. Las herramientas de líneas y la simulación vial usan tu trazado.",
+      "**Regiones**: dibuja o importa zonas e indica lo que sabes de ellas (población, empleos, valor del suelo), que tiene prioridad sobre los datos abiertos. Debajo, **Población** importa WorldPop o GHSL, o tus propios archivos, y elige la capa que usa el proyecto.",
+      "Las **Zonas de demanda** son las zonas del modelo de demanda. Debajo, **A pie hasta una parada** mide la cobertura a pie y la distancia entre paradas, y **Acceso a oportunidades** lo que la gente puede alcanzar. El mapa de ruido es una capa: actívalo con el botón de capas.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideEs: Guide = [
     title: "Preferencias",
     body: [
       "La pestaña **Preferencias** contiene lo que se aplica a todo el proyecto: su descripción y su zona, la moneda, el tiempo de recorrido con tráfico, las reglas de diseño por modo, los vehículos (los vehículos del catálogo que usa el proyecto, tus propios vehículos y la flota), el calendario y los años, los valores del modelo de demanda y los complementos que usa el proyecto. Los cambios allí se aplican dondequiera que se use el valor; **Usar el valor de la biblioteca** devuelve uno a su valor.",
+      "**Área del proyecto** y **Datos del mapa** (si OpenStreetMap y las alturas del terreno se descargan o se leen en directo) están al principio de la pestaña.",
     ],
   },
   {
     id: "checks",
     title: "Comprobaciones y comentarios",
     body: [
-      "La **campana** lista las comprobaciones de todos los modos, los errores primero, con las líneas, ferrocarriles y cocheras a los que se refieren. Elige una para ir a ella.",
-      "Los comentaristas, los editores y los propietarios pueden dejar comentarios en el mapa y en los dibujos; la campana también te avisa de los comentarios nuevos en tus proyectos.",
+      "La pestaña **Comprobaciones** de la consola de mensajes, en la parte inferior de la pantalla, lista las comprobaciones de cada modo, primero los errores, con las líneas, vías y cocheras afectadas. Elige una para ir a ella.",
+      "Comentaristas, editores y propietarios pueden dejar comentarios en el mapa y en los dibujos. La pestaña **Comentarios** de la consola de mensajes los lista.",
     ],
   },
   {

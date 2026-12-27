@@ -17,8 +17,8 @@ export const guideId: Guide = [
     body: [
       "**MSL** membawa Anda kembali ke beranda proyek (di ponsel, panah kembali yang melakukannya). Di sebelahnya ada nama proyek: jika Anda boleh mengubah proyek, klik nama untuk mengganti, lalu tekan Enter atau klik di tempat lain untuk menyimpan nama baru, atau Escape untuk membiarkannya seperti semula.",
       "Simbol setelah nama menunjukkan apakah pekerjaan Anda sudah tersimpan. Semuanya disimpan sesaat setelah setiap perubahan; tidak ada tombol Simpan. **Tanda centang hijau** berarti tersimpan, **panah abu-abu** berarti sedang menyimpan, **peringatan kuning** berarti koneksi terputus dan perubahan Anda disimpan di perangkat ini sementara MobSimLab terus mencoba, dan **galat merah** berarti server menolak perubahan: klik untuk mencoba lagi. Arahkan penunjuk ke simbol untuk membaca rinciannya.",
-      "Berikutnya tab: **Simulator**, **Buat**, **Skema**, **GIS**, **Tabel**, dan **Preferensi**, ditambah satu tab untuk setiap plugin yang dipakai proyek. Di ponsel, tab ada di bagian bawah layar.",
-      "Di kanan ada **Urungkan** dan **Ulangi** (juga ⌘Z atau Ctrl+Z, dan ⌘⇧Z atau Ctrl+Y), **lonceng** berisi pemeriksaan semua moda, dan gambar Anda, yang membuka menu Anda.",
+      "Berikutnya tab: **Sim Lab**, **Buat**, **Skema**, **GIS**, **Tabel**, dan **Preferensi**, ditambah satu tab untuk setiap plugin yang dipakai proyek. Di ponsel, tab ada di bagian bawah layar.",
+      "Di kanan ada **Urungkan** dan **Ulangi** (juga ⌘Z atau Ctrl+Z, dan ⌘⇧Z atau Ctrl+Y), **Riwayat versi**, orang yang sedang membuka proyek, dan foto Anda, yang membuka menu Anda.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideId: Guide = [
   },
   {
     id: "simulator",
-    title: "Simulator",
+    title: "Sim Lab",
     body: [
-      "**Uji sistem** menjalankan jalur proyek untuk periode yang Anda pilih (puncak pagi, tengah hari, puncak sore, malam, atau waktu lain) dan memberi tahu apakah jalur kereta muat di rel, apakah kereta dan bus berjalan tepat waktu, apakah keterlambatan kecil mereda, berapa kereta yang dapat diangkut tiap jalur, dan apakah semua orang muat. Tonton pemutaran ulang di peta.",
-      "**Waktu perjalanan A → B** merencanakan perjalanan dari pintu ke pintu di jaringan Anda: klik A, lalu B, dan pilih **Berangkat pukul** atau **Tiba sebelum**.",
-      "**Simulasi jalan** menjalankan jalur jalan Anda dalam lalu lintas, dengan mobil dan lampu lalu lintas, dari depo dan kembali, di server. **Tahun** menjalankan satu hari tipikal untuk setiap jenis hari dan menjumlahkannya selama tahun atau tanggal yang Anda pilih.",
-      "Hasil jalannya disimpan bersama proyek agar orang lain dapat membukanya.",
+      "**Uji sistem** menjalankan proyek di server: **Simulasi penuh** sepanjang tahun simulasi, atau **Satu periode** dalam sehari. Centang apa yang harus dihitung: **Cari kapasitas maksimum**, **Perkiraan penumpang**, **Simulasikan puncak jalan** (jalur jalan dalam lalu lintas, dari depo dan kembali) dan **Hitung konflik kendaraan**.",
+      "Konsol pesan menampilkan setiap langkah saat berjalan; lalu tonton tayangan ulang di peta. Tahun simulasi diatur di **Preferensi**, **Kalender dan tahun**.",
+      "**Waktu perjalanan A → B** merencanakan perjalanan dari pintu ke pintu di jaringan Anda setelah simulasi penuh dijalankan: klik A, lalu B, dan pilih **Berangkat pukul** atau **Tiba sebelum**.",
+      "Hasil jalan disimpan di **Simulasi tersimpan** bersama skenario yang dijalankan, sehingga orang lain dapat membukanya. Tabel mengambil jumlah penumpang dari simulasi penuh terakhir dengan **Perkiraan penumpang**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideId: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Jalan**: ketuk sebuah jalan untuk menata sendiri, ruas demi ruas (lajur bus, rel trem, tertutup untuk mobil), di tempat OpenStreetMap salah atau untuk menguji perubahan. Tata Anda dipakai oleh alat jalur dan simulasi jalan. Tampilan yang sama mengukur **jangkauan jalan kaki** di sekitar halte, **jarak antarhalte** di sepanjang setiap jalur, dan **peta kebisingan**.",
-      "**Wilayah**: gambar atau impor area dan masukkan apa yang Anda ketahui tentangnya (penduduk, pekerjaan, nilai tanah), yang diutamakan daripada data terbuka. **Zona permintaan** adalah zona model permintaan.",
-      "**Penduduk** mengimpor WorldPop atau GHSL, atau berkas Anda sendiri, dan memilih lapisan yang dipakai proyek. **Data peta** menyimpan salinan OpenStreetMap dan ketinggian medan bersama proyek, sehingga alat lebih cepat dan semua orang melihat data yang sama.",
+      "**Jalan**: ketuk jalan untuk menatanya sendiri, ruas demi ruas (lajur bus, sepeda, dan trem, kecepatan, kabel atas), di tempat OpenStreetMap keliru atau untuk menguji perubahan. Alat jalur dan simulasi jalan memakai tata letak Anda.",
+      "**Wilayah**: gambar atau impor wilayah dan masukkan apa yang Anda ketahui tentangnya (penduduk, lapangan kerja, nilai tanah), yang lebih diutamakan daripada data terbuka. Di bawahnya, **Penduduk** mengimpor WorldPop atau GHSL, atau berkas Anda sendiri, dan memilih lapisan yang dipakai proyek.",
+      "**Zona permintaan** adalah zona model permintaan. Di bawahnya, **Berjalan ke halte** mengukur cakupan jalan kaki dan jarak halte, dan **Akses ke tujuan** mengukur tempat yang dapat dicapai orang. Peta kebisingan adalah lapisan: nyalakan lewat tombol lapisan.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideId: Guide = [
     title: "Preferensi",
     body: [
       "Tab **Preferensi** berisi hal yang berlaku untuk seluruh proyek: deskripsi dan areanya, mata uang, waktu tempuh dalam lalu lintas, aturan desain per moda, kendaraan (kendaraan katalog yang dipakai proyek, kendaraan Anda sendiri, dan armada), kalender dan tahun, nilai model permintaan, dan plugin yang dipakai proyek. Perubahan di sana berlaku di mana pun nilai itu dipakai; **Gunakan nilai pustaka** mengembalikan satu nilai.",
+      "**Wilayah proyek** dan **Data peta** (apakah OpenStreetMap dan ketinggian medan diunduh atau dibaca langsung) ada di bagian atas tab.",
     ],
   },
   {
     id: "checks",
     title: "Pemeriksaan dan komentar",
     body: [
-      "**Lonceng** mencantumkan pemeriksaan semua moda, galat lebih dulu, bersama jalur, jalur kereta, dan depo yang dimaksud. Pilih satu untuk menuju ke sana.",
-      "Pemberi komentar, editor, dan pemilik dapat meninggalkan komentar di peta dan pada gambar; lonceng juga memberi tahu Anda tentang komentar baru di proyek Anda.",
+      "Tab **Pemeriksaan** pada konsol pesan, di bagian bawah layar, mencantumkan pemeriksaan setiap moda, galat lebih dulu, beserta jalur, rel, dan depo yang terkait. Pilih salah satu untuk menujunya.",
+      "Pemberi komentar, Editor, dan Pemilik dapat meninggalkan komentar di peta dan pada gambar. Tab **Komentar** pada konsol pesan mencantumkannya.",
     ],
   },
   {

@@ -17,8 +17,8 @@ export const guideNl: Guide = [
     body: [
       "**MSL** brengt je terug naar de projectenpagina (op een telefoon doet de terugpijl dat). Ernaast staat de naam van het project: mag je het project wijzigen, klik dan op de naam om die te wijzigen, druk op Enter of klik elders om de nieuwe naam te bewaren, of op Escape om hem te laten zoals hij was.",
       "Het symbool na de naam zegt of je werk is opgeslagen. Alles wordt kort na elke wijziging opgeslagen; er is geen knop Opslaan. Een **groen vinkje** betekent opgeslagen, **grijze pijlen** betekenen bezig met opslaan, een **gele waarschuwing** betekent dat de verbinding is weggevallen en je wijzigingen op dit apparaat blijven staan terwijl MobSimLab het blijft proberen, en een **rode fout** betekent dat de server de wijziging heeft geweigerd: klik erop om het opnieuw te proberen. Wijs het symbool aan om de details te lezen.",
-      "Dan volgen de tabbladen: **Simulator**, **Maken**, **Schema**, **GIS**, **Tabellen** en **Voorkeuren**, plus een tabblad voor elke plug-in die het project gebruikt. Op een telefoon staan ze onderaan het scherm.",
-      "Rechts staan **Ongedaan maken** en **Opnieuw** (ook ⌘Z of Ctrl+Z, en ⌘⇧Z of Ctrl+Y), de **bel** met de controles van elke vervoerwijze en je afbeelding, die je menu opent.",
+      "Dan volgen de tabbladen: **Sim Lab**, **Maken**, **Schema**, **GIS**, **Tabellen** en **Voorkeuren**, plus een tabblad voor elke plug-in die het project gebruikt. Op een telefoon staan ze onderaan het scherm.",
+      "Rechts staan **Ongedaan maken** en **Opnieuw** (ook ⌘Z of Ctrl+Z, en ⌘⇧Z of Ctrl+Y), de **Versiegeschiedenis**, de mensen die het project open hebben en je foto, die je menu opent.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideNl: Guide = [
   },
   {
     id: "simulator",
-    title: "Simulator",
+    title: "Sim Lab",
     body: [
-      "**Systeem testen** laat de lijnen van het project rijden voor een periode naar keuze (ochtendspits, middag, avondspits, avond of andere tijden) en vertelt je of de spoorlijnen op de sporen passen, of treinen en bussen op tijd rijden, of kleine vertragingen uitdoven, hoeveel treinen elke lijn zou kunnen vervoeren en of iedereen past. Bekijk de herhaling op de kaart.",
-      "**Reistijd A → B** plant deur-tot-deurreizen over je netwerk: klik op A, dan op B, en kies **Vertrek om** of **Aankomst voor**.",
-      "De **Wegsimulatie** laat je wegroutes in het verkeer rijden, met auto's en verkeerslichten, vanuit hun stallingen en terug, op de server. **Jaren** draait één typische dag van elk dagtype en telt ze op over de gekozen jaren of data.",
-      "Runs worden met het project opgeslagen, zodat anderen ze kunnen openen.",
+      "**Systeem testen** rekent het project door op de server: een **Volledige simulatie** over de simulatiejaren of **Eén periode** van een dag. Vink aan wat het moet uitrekenen: **Maximale capaciteit zoeken**, **Reizigersschattingen**, **Straatpieken simuleren** (straatlijnen in het verkeer, vanaf hun stalling en terug) en **Voertuigconflicten tellen**.",
+      "De berichtenconsole toont elke stap terwijl die loopt; bekijk daarna de weergave op de kaart. De simulatiejaren stel je in bij **Voorkeuren**, **Kalender en jaren**.",
+      "**Reistijd A → B** plant reizen van deur tot deur over je netwerk zodra een volledige simulatie is gedraaid: klik op A, dan op B, en kies **Vertrek om** of **Aankomst voor**.",
+      "Runs blijven bewaard onder **Opgeslagen simulaties** met het scenario dat ze doorrekenden, zodat anderen ze kunnen openen. De Tabellen nemen de reizigersaantallen uit de laatste volledige simulatie met **Reizigersschattingen**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideNl: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Straten**: tik op een straat om die zelf in te richten, stuk voor stuk (busbanen, tramsporen, afgesloten voor auto's), waar OpenStreetMap het mis heeft of om een wijziging te testen. Je inrichting wordt gebruikt door de lijngereedschappen en de wegsimulatie. Dezelfde weergave meet het **loopbereik** rond de haltes, de **halteafstand** langs elke lijn en de **geluidskaart**.",
-      "**Gebieden**: teken of importeer gebieden en voer in wat je ervan weet (bevolking, banen, grondwaarde); dat gaat voor op open gegevens. **Vraagzones** zijn de zones van het vraagmodel.",
-      "**Bevolking** importeert WorldPop of GHSL, of je eigen bestanden, en kiest de laag die het project gebruikt. **Kaartgegevens** bewaart een kopie van OpenStreetMap en van de terreinhoogtes bij het project, zodat de gereedschappen sneller zijn en iedereen dezelfde gegevens ziet.",
+      "**Straten**: tik op een straat om die zelf in te delen, deel voor deel (bus-, fiets- en tramstroken, snelheden, bovenleiding), waar OpenStreetMap niet klopt of om een wijziging te testen. De lijntools en de wegsimulatie gebruiken jouw indeling.",
+      "**Gebieden**: teken of importeer gebieden en vul in wat je ervan weet (bevolking, banen, grondwaarde); dat gaat voor open data. Daaronder importeert **Bevolking** WorldPop of GHSL, of je eigen bestanden, en kiest de laag die het project gebruikt.",
+      "**Vraagzones** zijn de zones van het vraagmodel. Daaronder meet **Lopen naar een halte** de loopafstand-dekking en haltespreiding, en **Bereikbaarheid van bestemmingen** wat mensen kunnen bereiken. De geluidskaart is een laag: zet die aan met de knop Lagen.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideNl: Guide = [
     title: "Voorkeuren",
     body: [
       "Het tabblad **Voorkeuren** bevat wat voor het hele project geldt: beschrijving en gebied, de valuta, de rijtijd in het verkeer, ontwerpregels per vervoerwijze, voertuigen (de cataloguvoertuigen die het project gebruikt, je eigen voertuigen en de vloot), de kalender en de jaren, de waarden van het vraagmodel en de plug-ins die het project gebruikt. Wijzigingen daar gelden overal waar de waarde wordt gebruikt; **Waarde van de bibliotheek gebruiken** zet een waarde terug.",
+      "**Projectgebied** en **Kaartgegevens** (of OpenStreetMap en terreinhoogtes worden gedownload of live gelezen) staan bovenaan het tabblad.",
     ],
   },
   {
     id: "checks",
     title: "Controles en opmerkingen",
     body: [
-      "De **bel** toont de controles van elke vervoerwijze, fouten eerst, met de lijnen, spoorwegen en stallingen waar ze over gaan. Kies er een om ernaartoe te gaan.",
-      "Commentatoren, bewerkers en eigenaren kunnen opmerkingen achterlaten op de kaart en bij tekeningen; de bel meldt ook nieuwe opmerkingen in je projecten.",
+      "Het tabblad **Controles** van de berichtenconsole, onderaan het scherm, toont de controles van elke modaliteit, fouten eerst, met de lijnen, sporen en stallingen waar ze over gaan. Kies er een om ernaartoe te gaan.",
+      "Commentatoren, bewerkers en eigenaren kunnen opmerkingen achterlaten op de kaart en bij tekeningen. Het tabblad **Opmerkingen** van de berichtenconsole toont ze.",
     ],
   },
   {

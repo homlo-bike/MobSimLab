@@ -210,8 +210,6 @@ export const es: Messages = {
   "new.name": "Nombre del proyecto",
   "new.area": "Zona",
   "new.areaPlaceholder": "Por ejemplo: Ribera, límite municipal",
-  "new.areaNote":
-    "Las calles y paradas se importan de OpenStreetMap. Puedes volver a dibujar la zona más tarde en SIG.",
   "new.startFrom": "Empezar desde",
   "new.empty": "Red vacía",
   "new.emptyHint": "Solo la zona",
@@ -346,6 +344,11 @@ export const es: Messages = {
     "Todavía no hay zona de estudio. Importa primero calles y población de OpenStreetMap para el trazado y la estimación de viajeros.",
   "create.setArea": "Definir zona en SIG",
   "create.chooseFirst": "Elige qué dibujar para empezar.",
+  "create.hiddenStreet":
+    "El proyecto no planea ningún modo de calle, así que las herramientas de calle están ocultas.",
+  "create.hiddenRail":
+    "El proyecto no planea ningún modo ferroviario, así que las herramientas ferroviarias están ocultas.",
+  "create.changeModes": "Cambiar los modos",
   "create.readOnlyTitle": "Solo lectura",
   "create.readOnly": "Puedes ver este proyecto pero no cambiarlo. Pide al propietario acceso de editor.",
 
@@ -632,12 +635,12 @@ export const es: Messages = {
     "Cambia entre mapas de calles e imágenes aéreas, y muestra u oculta las capas del proyecto.",
   "tour.simulator.title": "Simular",
   "tour.simulator.body":
-    "Ejecuta la prueba de capacidad ferroviaria y planifica viajes por las líneas que dibujaste.",
+    "Simula todo el sistema o un periodo en el servidor y planifica viajes por las líneas que dibujaste.",
   "tour.gis.title": "SIG",
   "tour.gis.body":
-    "Configura calles para autobuses y tranvías, y calcula el mapa de ruido alrededor de las líneas.",
+    "Traza calles, dibuja regiones y zonas de demanda, elige la población y mide la cobertura a pie.",
   "tour.tables.title": "Tablas",
-  "tour.tables.body": "Estimaciones de costes de construcción y explotación de las líneas.",
+  "tour.tables.body": "Costes, beneficios, demanda, ingresos por tarifas y evaluación de las líneas.",
   "tour.save.title": "Guardado por ti",
   "tour.save.body":
     "Los cambios se guardan en el proyecto un momento después de hacerlos. Aquí ves si lo están.",

@@ -17,8 +17,8 @@ export const guidePl: Guide = [
     body: [
       "**MSL** wraca do strony projektów (na telefonie robi to strzałka wstecz). Obok jest nazwa projektu: jeśli możesz zmieniać projekt, kliknij nazwę, aby ją zmienić, potem naciśnij Enter lub kliknij gdzie indziej, aby zachować nową nazwę, albo Escape, aby zostawić poprzednią.",
       "Symbol po nazwie mówi, czy Twoja praca jest zapisana. Wszystko zapisuje się chwilę po każdej zmianie; nie ma przycisku Zapisz. **Zielony znacznik** oznacza zapisane, **szare strzałki** oznaczają zapisywanie, **żółte ostrzeżenie** oznacza, że połączenie zostało przerwane, a zmiany pozostają na tym urządzeniu, podczas gdy MobSimLab próbuje dalej, a **czerwony błąd** oznacza, że serwer odrzucił zmianę: kliknij go, aby spróbować ponownie. Najedź na symbol, aby przeczytać szczegóły.",
-      "Dalej są karty: **Symulator**, **Tworzenie**, **Schemat**, **GIS**, **Tabele** i **Preferencje**, plus karta dla każdej wtyczki używanej w projekcie. Na telefonie znajdują się na dole ekranu.",
-      "Po prawej są **Cofnij** i **Ponów** (także ⌘Z lub Ctrl+Z oraz ⌘⇧Z lub Ctrl+Y), **dzwonek** z kontrolami wszystkich rodzajów transportu oraz Twoje zdjęcie, które otwiera Twoje menu.",
+      "Dalej są karty: **Sim Lab**, **Tworzenie**, **Schemat**, **GIS**, **Tabele** i **Preferencje**, plus karta dla każdej wtyczki używanej w projekcie. Na telefonie znajdują się na dole ekranu.",
+      "Po prawej są **Cofnij** i **Ponów** (także ⌘Z lub Ctrl+Z oraz ⌘⇧Z lub Ctrl+Y), **Historia wersji**, osoby, które mają projekt otwarty, oraz Twoje zdjęcie, które otwiera menu.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guidePl: Guide = [
   },
   {
     id: "simulator",
-    title: "Symulator",
+    title: "Sim Lab",
     body: [
-      "**Testuj system** uruchamia linie projektu przez wybrany okres (szczyt poranny, południe, szczyt popołudniowy, wieczór lub inne pory) i mówi, czy linie szynowe mieszczą się na torach, czy pociągi i autobusy jeżdżą punktualnie, czy drobne opóźnienia wygasają, ile pociągów mogłaby przewieźć każda linia i czy wszyscy się mieszczą. Obejrzyj powtórkę na mapie.",
-      "**Czas podróży A → B** planuje podróże od drzwi do drzwi po Twojej sieci: kliknij A, potem B i wybierz **Odjazd o** lub **Przyjazd do**.",
-      "**Symulacja drogowa** uruchamia Twoje linie drogowe w ruchu ulicznym, z samochodami i sygnalizacją, z zajezdni i z powrotem, na serwerze. **Lata** symuluje jeden typowy dzień każdego rodzaju dnia i sumuje je za wybrane lata lub daty.",
-      "Przebiegi są zapisywane z projektem, żeby inni mogli je otworzyć.",
+      "**Testuj system** uruchamia projekt na serwerze: **Pełna symulacja** dla lat symulacji albo **Jeden okres** jednego dnia. Zaznacz, co ma zostać obliczone: **Znajdź maksymalną pojemność**, **Szacunki liczby pasażerów**, **Symuluj szczyty uliczne** (linie uliczne w ruchu, z zajezdni i z powrotem) oraz **Zlicz konflikty pojazdów**.",
+      "Konsola komunikatów pokazuje każdy krok w trakcie; potem obejrzyj odtworzenie na mapie. Lata symulacji ustawia się w **Preferencje**, **Kalendarz i lata**.",
+      "**Czas podróży A → B** planuje podróże od drzwi do drzwi w Twojej sieci, gdy pełna symulacja już się odbyła: kliknij A, potem B, i wybierz **Odjazd o** lub **Przyjazd do**.",
+      "Przebiegi są przechowywane w **Zapisane symulacje** razem ze scenariuszem, który symulowały, więc inni mogą je otworzyć. Tabele biorą liczbę pasażerów z ostatniej pełnej symulacji z opcją **Szacunki liczby pasażerów**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guidePl: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Ulice**: dotknij ulicy, aby samodzielnie ją rozplanować, odcinek po odcinku (buspasy, torowiska tramwajowe, zamknięcie dla samochodów), tam gdzie OpenStreetMap się myli lub aby przetestować zmianę. Twój układ jest używany przez narzędzia linii i symulację drogową. Ten sam widok mierzy **zasięg pieszy** wokół przystanków, **odległości między przystankami** wzdłuż każdej linii i **mapę hałasu**.",
-      "**Obszary**: rysuj lub importuj obszary i wpisuj to, co o nich wiesz (ludność, miejsca pracy, wartość gruntów); ma to pierwszeństwo przed danymi otwartymi. **Strefy popytu** to strefy modelu popytu.",
-      "**Ludność** importuje WorldPop lub GHSL albo Twoje pliki i wybiera warstwę używaną przez projekt. **Dane mapy** przechowują z projektem kopię OpenStreetMap i wysokości terenu, dzięki czemu narzędzia są szybsze, a wszyscy widzą te same dane.",
+      "**Ulice**: dotknij ulicy, aby samodzielnie ułożyć jej przekrój, odcinek po odcinku (pasy autobusowe, rowerowe i tramwajowe, prędkości, sieć trakcyjna), tam gdzie OpenStreetMap się myli albo aby przetestować zmianę. Narzędzia linii i symulacja drogowa korzystają z Twojego układu.",
+      "**Obszary**: narysuj lub zaimportuj obszary i wpisz, co o nich wiesz (ludność, miejsca pracy, wartość gruntów); ma to pierwszeństwo przed otwartymi danymi. Poniżej **Ludność** importuje WorldPop lub GHSL albo własne pliki i wybiera warstwę używaną przez projekt.",
+      "**Strefy popytu** to strefy modelu popytu. Poniżej **Pieszo do przystanku** mierzy zasięg pieszy i odstępy przystanków, a **Dostępność celów podróży** to, dokąd ludzie mogą dotrzeć. Mapa hałasu jest warstwą: włącz ją przyciskiem warstw.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guidePl: Guide = [
     title: "Preferencje",
     body: [
       "Karta **Preferencje** zawiera to, co dotyczy całego projektu: opis i obszar, walutę, czas przejazdu w ruchu, zasady projektowe dla każdego rodzaju transportu, pojazdy (pojazdy z katalogu używane w projekcie, Twoje własne i tabor), kalendarz i lata, wartości modelu popytu oraz wtyczki używane w projekcie. Zmiany tam obowiązują wszędzie, gdzie wartość jest używana; **Użyj wartości z biblioteki** przywraca wartość.",
+      "**Obszar projektu** i **Dane mapy** (czy OpenStreetMap i wysokości terenu są pobierane, czy czytane na bieżąco) są na górze karty.",
     ],
   },
   {
     id: "checks",
     title: "Kontrole i komentarze",
     body: [
-      "**Dzwonek** wymienia kontrole wszystkich rodzajów transportu, najpierw błędy, razem z liniami, kolejami i zajezdniami, których dotyczą. Wybierz jedną, aby do niej przejść.",
-      "Komentujący, edytorzy i właściciele mogą zostawiać komentarze na mapie i na rysunkach; dzwonek informuje też o nowych komentarzach w Twoich projektach.",
+      "Karta **Kontrole** konsoli komunikatów, na dole ekranu, wymienia sprawdzenia każdego środka transportu, najpierw błędy, z liniami, torami i zajezdniami, których dotyczą. Wybierz jedno, aby do niego przejść.",
+      "Komentujący, edytorzy i właściciele mogą zostawiać komentarze na mapie i na rysunkach. Karta **Komentarze** konsoli komunikatów je wymienia.",
     ],
   },
   {

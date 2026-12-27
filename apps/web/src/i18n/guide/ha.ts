@@ -17,8 +17,8 @@ export const guideHa: Guide = [
     body: [
       "**MSL** yana mayar da kai shafin ayyuka (a waya, kibiyar komawa tana yin haka). A kusa da shi akwai sunan aikin: idan an yarda maka ka canza aikin, danna sunan don canza shi, sannan danna Enter ko ka danna wani wuri don riƙe sabon sunan, ko Escape don barin shi yadda yake.",
       "Alamar bayan suna tana nuna ko an ajiye aikinka. Ana ajiye komai jim kaɗan bayan kowane canji; babu maɓallin Ajiye. **Alamar kore ta daidai** tana nufin an ajiye, **kibiyoyin toka** suna nufin ana ajiyewa, **gargaɗin rawaya** yana nufin haɗin ya katse kuma ana riƙe canje-canjenka a wannan na'ura yayin da MobSimLab ke ci gaba da ƙoƙari, kuma **kuskuren ja** yana nufin sabar ta ƙi canjin: danna shi don sake gwadawa. Nuna alamar da maɓallin linzamin don karanta cikakkun bayanai.",
-      "Shafuka suna biyo baya: **Mai kwaikwayo**, **Ƙirƙira**, **Taswirar zane**, **GIS**, **Teburori** da **Zaɓuɓɓuka**, tare da shafi ɗaya ga kowace ƙarin manhaja da aikin ke amfani da ita. A waya suna ƙasan allo.",
-      "A dama akwai **Soke** da **Sake yi** (haka kuma ⌘Z ko Ctrl+Z, da ⌘⇧Z ko Ctrl+Y), **ƙararrawa** mai ɗauke da binciken kowace hanyar sufuri, da hotonka, wanda ke buɗe menu naka.",
+      "Shafuka suna biyo baya: **Sim Lab**, **Ƙirƙira**, **Taswirar zane**, **GIS**, **Teburori** da **Zaɓuɓɓuka**, tare da shafi ɗaya ga kowace ƙarin manhaja da aikin ke amfani da ita. A waya suna ƙasan allo.",
+      "A dama akwai **Soke** da **Maimaita** (haka kuma ⌘Z ko Ctrl+Z, da ⌘⇧Z ko Ctrl+Y), **Tarihin sigogi**, mutanen da suka buɗe aikin, da hotonka, wanda ke buɗe menu ɗinka.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideHa: Guide = [
   },
   {
     id: "simulator",
-    title: "Mai kwaikwayo",
+    title: "Sim Lab",
     body: [
-      "**Gwada tsarin** yana gudanar da layukan aikin na tsawon lokacin da ka zaɓa (cunkoson safe, rana, cunkoson yamma, maraice ko wasu lokuta) kuma yana gaya maka ko layukan dogo sun dace da dogayen dogo, ko jiragen ƙasa da bas suna tafiya a kan lokaci, ko ƙananan jinkiri suna ɓacewa, jirage nawa kowane layi zai iya ɗauka kuma ko kowa ya dace. Kalli sake kunnawa a taswira.",
-      "**Lokacin tafiya A → B** yana tsara tafiye-tafiye daga ƙofa zuwa ƙofa a hanyar sadarwarka: danna A, sannan B, ka zaɓi **Tashi a** ko **Isa kafin**.",
-      "**Kwaikwayon hanya** yana gudanar da layukan titinka cikin cunkoson ababen hawa, tare da motoci da fitilun zirga-zirga, daga wuraren ajiye motocinsu da komawa, a kan sabar. **Shekaru** yana gudanar da rana ɗaya ta al'ada ta kowane nau'in rana yana jimlanta su cikin shekarun ko kwanakin da ka zaɓa.",
-      "Ana ajiye sakamakon gudanarwa tare da aikin domin wasu su buɗe su.",
+      "**Gwada tsarin** yana gudanar da aikin a kan sabar: **Cikakken kwaikwayo** a tsawon shekarun kwaikwayo, ko **Lokaci ɗaya** na rana ɗaya. Yi alama kan abin da za a lissafa: **Nemo mafi girman iya ɗauka**, **Kiyasin fasinjoji**, **Kwaikwayon kololuwar titi** (layukan titi cikin cunkoso, daga ma'ajiyarsu da komawa) da **Ƙidaya karo na ababen hawa**.",
+      "Allon saƙonni yana nuna kowane mataki yayin da yake gudana; sannan ka kalli maimaitawar a taswira. Ana saita shekarun kwaikwayo a **Zaɓuɓɓuka**, **Kalanda da shekaru**.",
+      "**Lokacin tafiya A → B** yana tsara tafiye-tafiye daga ƙofa zuwa ƙofa a kan hanyar sadarwarka bayan an gudanar da cikakken kwaikwayo: danna A, sannan B, ka zaɓi **Tashi a** ko **Isa kafin**.",
+      "Ana adana gudanarwa a **Kwaikwayon da aka adana** tare da yanayin da suka gudanar, don wasu su iya buɗe su. Teburori suna ɗaukar adadin fasinjoji daga cikakken kwaikwayo na ƙarshe mai **Kiyasin fasinjoji**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideHa: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Tituna**: taɓa titi don tsara shi da kanka, sashe bayan sashe (hanyar bas, dogon tram, rufe ga motoci), inda OpenStreetMap ya yi kuskure ko don gwada canji. Kayan aikin layi da kwaikwayon hanya suna amfani da tsarinka. Wannan kallo ɗaya yana auna **isa da ƙafa** a kewayen tashoshi, **tazarar tashoshi** tare da kowane layi da **taswirar hayaniya**.",
-      "**Yankuna**: zana ko shigo da wurare ka shigar da abin da ka sani game da su (yawan jama'a, ayyuka, ƙimar ƙasa), wanda ke gaba da bayanan buɗe. **Yankunan bukata** su ne yankunan tsarin buƙatar tafiya.",
-      "**Yawan jama'a** yana shigo da WorldPop ko GHSL, ko fayilolinka, kuma yana zaɓar matakin da aikin ke amfani da shi. **Bayanan taswira** yana riƙe kwafin OpenStreetMap da tsayin ƙasa tare da aikin, don kayan aiki su yi sauri kuma kowa ya ga bayanai iri ɗaya.",
+      "**Tituna**: taɓa titi don ka tsara shi da kanka, sashe bayan sashe (hanyoyin bas, keke da tram, gudu, wayoyin sama), inda OpenStreetMap ya yi kuskure ko don gwada canji. Kayan aikin layi da kwaikwayon hanya suna amfani da tsarinka.",
+      "**Yankuna**: zana ko shigo da yankuna ka shigar da abin da ka sani game da su (yawan jama'a, ayyuka, darajar ƙasa), wanda ke da fifiko kan bayanan buɗe. A ƙasansu, **Yawan jama'a** yana shigo da WorldPop ko GHSL, ko fayilolinka, kuma yana zaɓar layin da aikin ke amfani da shi.",
+      "**Yankunan bukata** su ne yankunan tsarin buƙata. A ƙasansu, **Tafiya zuwa tasha** yana auna isar tafiya da ƙafa da tazarar tashoshi, **Isa ga wurare** kuma yana auna inda mutane za su iya isa. Taswirar hayaniya layi ce: kunna ta daga maɓallin layuka.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideHa: Guide = [
     title: "Zaɓuɓɓuka",
     body: [
       "Shafin **Zaɓuɓɓuka** yana ɗauke da abin da ya shafi dukan aikin: bayaninsa da yankinsa, kuɗin ƙasa, lokacin tafiya cikin cunkoso, dokokin ƙira ga kowace hanyar sufuri, ababen hawa (ababen hawa na jerin da aikin ke amfani da su, ababen hawanka da rundunar motoci), kalanda da shekaru, ƙimomin tsarin buƙatar tafiya, da ƙarin manhajojin da aikin ke amfani da su. Canje-canje a can suna aiki a duk inda ake amfani da ƙimar; **Yi amfani da ƙimar ɗakin** yana dawo da ƙima.",
+      "**Yankin aiki** da **Bayanan taswira** (ko ana sauke OpenStreetMap da tsayin ƙasa ko ana karanta su kai tsaye) suna saman shafin.",
     ],
   },
   {
     id: "checks",
     title: "Bincike da sharhi",
     body: [
-      "**Ƙararrawa** tana lissafa binciken kowace hanyar sufuri, kurakurai da farko, tare da layukan, dogayen dogo da wuraren ajiye motoci da suka shafa. Zaɓi ɗaya don zuwa gare shi.",
-      "Masu sharhi, masu gyara da masu mallaka za su iya barin sharhi a taswira da kan zane-zane; ƙararrawar tana kuma sanar da kai sabbin sharhi a ayyukanka.",
+      "Shafin **Bincike** na allon saƙonni, a ƙasan allo, yana jera binciken kowace hanyar sufuri, kurakurai da farko, tare da layuka, hanyoyin jirgin ƙasa da ma'ajiyar da suka shafa. Zaɓi ɗaya don zuwa can.",
+      "Masu sharhi, Masu gyara da Masu shi za su iya barin sharhi a taswira da kan zane-zane. Shafin **Sharhi** na allon saƙonni yana jera su.",
     ],
   },
   {
