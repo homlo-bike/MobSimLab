@@ -213,7 +213,7 @@ export function NewProjectDialog({
             <span className={dot(from === "empty")} />
             <span>
               <b className="block">{t("new.empty")}</b>
-              <span className="text-[13px] text-slate-500">{t("new.emptyHint")}</span>
+              <span className="text-[13px] text-slate-600">{t("new.emptyHint")}</span>
             </span>
           </button>
           <button
@@ -227,7 +227,7 @@ export function NewProjectDialog({
             <span className={dot(from === "copy")} />
             <span>
               <b className="block">{t("new.copy")}</b>
-              <span className="text-[13px] text-slate-500">{t("new.copyHint")}</span>
+              <span className="text-[13px] text-slate-600">{t("new.copyHint")}</span>
             </span>
           </button>
         </div>

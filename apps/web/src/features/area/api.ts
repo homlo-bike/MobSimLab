@@ -65,6 +65,8 @@ export interface AreaDistances {
   lineM: number;
 }
 
+/** How often an automatic area waiting for its update is read again, in case its ping was lost, ms. */
+export const AREA_RECHECK_MS = 30_000;
 /** The automatic area's distances a project starts with (apps/api/src/projects/auto-area.ts). */
 export const AREA_DISTANCES: AreaDistances = { stationM: 1000, lineM: 500 };
 /** The distances a planner may choose, m, as the API takes them. */

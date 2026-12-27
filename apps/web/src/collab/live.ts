@@ -156,11 +156,12 @@ function setChangesUp(up: boolean) {
 
 /**
  * Purpose: call `fn` on each ping of `kind` for the open project, outside React (a loop that waits, say).
- * Output: a function that stops listening.
+ * Inputs: with `whenUp`, `fn` is also called each time the live connection comes (back) up, as pings sent while it
+ * was down are lost. Output: a function that stops listening.
  */
-export function onLiveChange(kind: LiveChangeKind, fn: () => void): () => void {
+export function onLiveChange(kind: LiveChangeKind, fn: () => void, { whenUp = false } = {}): () => void {
   const l = (k: LiveChangeKind | null) => {
-    if (k === kind) fn();
+    if (k === kind || (whenUp && k === null && changesUp)) fn();
   };
   changeListeners.add(l);
   return () => {

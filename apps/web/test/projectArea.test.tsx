@@ -60,6 +60,7 @@ vi.mock("maplibre-gl", () => {
 import { AreaSection } from "../src/features/area/AreaSection";
 import { AreaWindow } from "../src/features/area/AreaWindow";
 import {
+  AREA_RECHECK_MS,
   type AreaEstimate,
   type AreaPolygon,
   type AreaView,
@@ -729,6 +730,39 @@ describe("Opening a project puts the map on its area", () => {
       { wrapper: JobsProvider },
     );
     await waitFor(() => expect(result.current.map((j) => j.job.label)).toEqual(["Updating project area"]));
+  });
+
+  it("reads an automatic area again now and then while it waits, so a lost ping never leaves the bar behind", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const { map } = fakeMap();
+      const waiting = { ...boxView(null), mode: "auto" as const, updating: true };
+      const load = vi
+        .fn()
+        .mockResolvedValueOnce(waiting)
+        .mockResolvedValueOnce({ ...waiting, updating: false });
+      const { result } = renderHook(
+        () => {
+          useAreaZoom(map as unknown as MapLibreMap, "p1", load);
+          return useRunningJobs();
+        },
+        { wrapper: JobsProvider },
+      );
+      await waitFor(() => expect(result.current).toHaveLength(1));
+      // No ping comes: the area is read again after a while, and the bar clears.
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(AREA_RECHECK_MS);
+      });
+      await waitFor(() => expect(result.current).toHaveLength(0));
+      expect(load).toHaveBeenCalledTimes(2);
+      // Up to date: no more reads.
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(AREA_RECHECK_MS * 3);
+      });
+      expect(load).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   const poly = (id: string, ring: AreaPolygon["ring"]): AreaPolygon => ({

@@ -1,6 +1,14 @@
 import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fitReport, fitShape, type Peer, type Shape, shapeBounds, useLive } from "../src/collab/live";
+import {
+  fitReport,
+  fitShape,
+  onLiveChange,
+  type Peer,
+  type Shape,
+  shapeBounds,
+  useLive,
+} from "../src/collab/live";
 import { reportedKind } from "../src/collab/ShareReport";
 import { PeerOutlines, peerFeatures } from "../src/collab/PeerOutlines";
 import { PeopleBar, peopleOf } from "../src/collab/PeopleBar";
@@ -397,5 +405,40 @@ describe("the live connection's chat pings", () => {
     act(() => handlers.chat!());
     act(() => handlers.chat!());
     expect(h.result.current.chatPing).toBe(2);
+  });
+});
+
+describe("the live connection's change pings", () => {
+  it("also calls a listener that asks for it when the connection comes back, as pings sent meanwhile are lost", () => {
+    const handlers: Record<string, (...a: unknown[]) => void> = {};
+    const socket = {
+      connected: false,
+      on: (e: string, f: (...a: unknown[]) => void) => (handlers[e] = f),
+      emit: vi.fn((event: string, _id: unknown, ack?: (r: unknown) => void) => {
+        if (event === "join") ack?.({ ok: true, me: "s1", peers: [] });
+      }),
+      removeAllListeners: vi.fn(),
+      disconnect: vi.fn(),
+    };
+    const area = vi.fn();
+    const pingsOnly = vi.fn();
+    const stopArea = onLiveChange("area", area, { whenUp: true });
+    const stopPings = onLiveChange("area", pingsOnly);
+    const connect = () => socket as never;
+    const h = renderHook(() => useLive("p1", true, () => {}, connect));
+    act(() => handlers.connect!());
+    expect(area).toHaveBeenCalledTimes(1);
+    act(() => handlers.area!());
+    expect(area).toHaveBeenCalledTimes(2);
+    expect(pingsOnly).toHaveBeenCalledTimes(1);
+    // Down, then back: the ping sent meanwhile is made up for by one more call.
+    act(() => handlers.disconnect!());
+    expect(area).toHaveBeenCalledTimes(2);
+    act(() => handlers.connect!());
+    expect(area).toHaveBeenCalledTimes(3);
+    expect(pingsOnly).toHaveBeenCalledTimes(1);
+    stopArea();
+    stopPings();
+    h.unmount();
   });
 });

@@ -1,9 +1,10 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { onLiveChange } from "../../collab/live";
 import { formatInt, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import {
   AREA_DISTANCES,
+  AREA_RECHECK_MS,
   type AreaDistances,
   type AreaImport,
   type AreaMode,
@@ -107,7 +108,7 @@ export function ChoiceCard({
       />
       <span>
         <b className="block">{title}</b>
-        <span className="text-[13px] text-slate-500">{help}</span>
+        <span className="text-[13px] text-slate-600">{help}</span>
       </span>
     </button>
   );
@@ -160,8 +161,12 @@ function DistancesForm({
           value={v}
           disabled={disabled}
           aria-invalid={!inRange(Number(v), [lo, hi])}
+          aria-describedby={`${id}-range pa-dist-help`}
           onChange={(e) => set(e.target.value)}
         />
+      </div>
+      <div id={`${id}-range`} className="mt-1 text-xs text-slate-600">
+        {formatInt(lo)}–{formatInt(hi)} m
       </div>
     </div>
   );
@@ -179,7 +184,9 @@ function DistancesForm({
           {t("aw.dist.apply")}
         </button>
       </div>
-      <p className="mt-1.5 text-xs text-slate-500">{t("aw.dist.help")}</p>
+      <p id="pa-dist-help" className="mt-1.5 text-xs text-slate-600">
+        {t("aw.dist.help")}
+      </p>
     </div>
   );
 }
@@ -202,21 +209,36 @@ export function AreaSection({
   const [state, setState] = useState<"idle" | "busy" | "saved" | { error: string }>("idle");
   const [imports, setImports] = useState<AreaImport[]>([]);
   const [open, setOpen] = useState(false);
+  const readNow = useRef<(() => void) | null>(null);
   useEffect(() => {
     let live = true;
-    const read = () =>
+    // Only the latest read counts, so an older answer that comes last does not bring the old area back.
+    let reads = 0;
+    const read = () => {
+      const n = ++reads;
       api
         .get()
-        .then((a) => live && setView(a))
-        .catch((e: unknown) => live && setState({ error: engineErrorText(e) }));
-    void read();
-    // An automatic area is worked out again after the drawing changed: the server says when.
-    const stop = onLiveChange("area", () => void read());
+        .then((a) => live && n === reads && setView(a))
+        .catch((e: unknown) => live && n === reads && setState({ error: engineErrorText(e) }));
+    };
+    read();
+    readNow.current = read;
+    // An automatic area is worked out again after the drawing changed: the server says when, and pings sent while
+    // the connection was down are made up for by reading again when it comes back.
+    const stop = onLiveChange("area", read, { whenUp: true });
     return () => {
       live = false;
+      readNow.current = null;
       stop();
     };
   }, [api]);
+  const waiting = view?.mode === "auto" && !!view.updating;
+  // A ping can also be lost on the server's side: while the area waits for its update, read it again now and then.
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = window.setInterval(() => readNow.current?.(), AREA_RECHECK_MS);
+    return () => window.clearInterval(timer);
+  }, [waiting]);
   const save = async (polygons: AreaPolygon[], download: boolean) => {
     const r = await api.set(polygons, download);
     setView(r);
@@ -265,7 +287,7 @@ export function AreaSection({
       <h2 id="pp-area" className="caps m-0">
         {t("area.title")}
       </h2>
-      <p className="mt-1 text-sm text-slate-600">{t(auto ? "aw.mode.autoHelp" : "aw.prefsIntro")}</p>
+      {!auto && <p className="mt-1 text-sm text-slate-600">{t("aw.prefsIntro")}</p>}
       {view && api.setMode && (
         <>
           <div className="mt-3 mb-1.5 text-sm font-semibold" id="pa-mode">

@@ -230,7 +230,7 @@ export class AreaKeeper implements OnApplicationBootstrap, BeforeApplicationShut
       return still?.area_changed_at
         ? {
             outcome: "skipped",
-            againInMs: Math.max(0, dueAt(still.area_changed_at, still.auto_area_at) - Date.now()),
+            againInMs: Math.max(0, dueAt(still.area_changed_at, still.auto_area_at) - now),
           }
         : { outcome: "skipped" };
     }
