@@ -37,6 +37,7 @@ import { BenefitsModule } from "./benefits/benefits.module";
 import { PopulationLayersController } from "./population/layers.controller";
 import { AreaEstimateController, ProjectAreaController } from "./projects/area.controller";
 import { AreaFactsService } from "./projects/area-facts";
+import { AreaKeeperModule } from "./projects/area-keeper.module";
 import { ProjectAreaService } from "./projects/area.service";
 import { ProjectResultsController, ProjectResultsService } from "./projects/results";
 import { PopulationLayersModule } from "./population/layers.module";
@@ -94,6 +95,7 @@ export class AppModule {
         SimulationModule,
         PluginsModule,
         AgentsModule,
+        AreaKeeperModule,
       ],
       controllers: [
         HealthController,

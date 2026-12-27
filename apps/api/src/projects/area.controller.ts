@@ -2,7 +2,7 @@ import { Body, Controller, ForbiddenException, Get, HttpCode, Param, Post, Put, 
 import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { Requires } from "../iam/requires";
-import { areaBody, estimateBody, ProjectAreaService } from "./area.service";
+import { areaBody, areaModeBody, estimateBody, ProjectAreaService } from "./area.service";
 import type { ProjectActor } from "./projects.service";
 import { parseNamed } from "../http/parse";
 import { ApiDoc, ApiTag } from "../openapi/doc";
@@ -57,6 +57,25 @@ export class ProjectAreaController {
   @Requires("projects.read")
   async set(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     return this.area.set(this.actor(req), parse(uuid, id), parse(areaBody, body));
+  }
+
+  /**
+   * Purpose: choose whether the area is the one drawn or worked out from what is drawn, and the automatic area's
+   * distances. Answers the area.
+   */
+  @Put("mode")
+  @ApiDoc({
+    summary: "Choose a drawn or an automatic project area",
+    description:
+      "Body: `{ mode, stationM?, lineM? }`. `auto`: the area follows what is drawn, circles of `stationM` m round the " +
+      "stations, stops and depots and bands of `lineM` m along the lines, updated a minute after each change. " +
+      "`drawn`: the area last drawn.",
+    returns: "The area.",
+    body: areaModeBody,
+  })
+  @Requires("projects.read")
+  async setMode(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    return this.area.setMode(this.actor(req), parse(uuid, id), parse(areaModeBody, body));
   }
 
   /** Purpose: download the area's map data again (Refresh map data). Answers what happened to each import. */
