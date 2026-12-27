@@ -69,7 +69,7 @@ import {
 import type { MslabReadResult } from "./read.mts";
 import { mslabMaxBytes } from "./upload";
 import { storedPolygons } from "../projects/area-polygons";
-import { areaRoundDrawing } from "../projects/project-area";
+import { areaPolygonsOf, areaRoundDrawing } from "../projects/project-area";
 import { type MapDataSummary, MslabMapService } from "./map-data";
 import {
   ALL_FETCHED,
@@ -399,7 +399,9 @@ export class MslabService {
         "modes",
         "created_at",
         "updated_at",
+        "area_mode",
         "area_polygons",
+        "auto_area_polygons",
       ])
       .where("id", "=", id)
       .executeTakeFirstOrThrow();
@@ -447,7 +449,8 @@ export class MslabService {
         createdAt: p.created_at.toISOString(),
         updatedAt: p.updated_at.toISOString(),
       };
-      const polygons = storedPolygons(p.area_polygons);
+      // The area as the project holds it now: an automatic one is written as polygons, as a drawn one is.
+      const polygons = areaPolygonsOf(p);
       if (polygons.length) project.areaPolygons = polygons;
       add(FILES.project, project);
       const pluginsFile: PluginsFile = {

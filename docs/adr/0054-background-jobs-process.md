@@ -41,6 +41,7 @@ Python worker through pg-boss (ADR-0023). Background jobs are the part left on t
    | `map-data-import` (OSM, GLO-30, terrain tiles) | 1 per lane, as now | import | none |
    | `area-facts`, `shared-data-count` | 2 | project | none |
    | `street-tiles` | 1 | run | none |
+   | `project-area` (the automatic project area, `projects/area-keeper.ts`) | 2 | project | 2 |
 
    Opening and saving `.mslab` files stays as it is: the person waits for it, and its parsing already runs in the
    tool runner's child process.

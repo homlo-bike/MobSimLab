@@ -18,7 +18,7 @@ export type Bbox = [number, number, number, number];
 export interface ProjectArea {
   /** The box round the polygons, `[west, south, east, north]` in degrees: what box-based imports cover. */
   bbox: Bbox;
-  /** The polygons the planner drew. Never empty. */
+  /** The polygons the planner drew, or the automatic ones round what is drawn. Never empty. */
   polygons: AreaPolygon[];
 }
 
@@ -105,16 +105,29 @@ export function areaRoundDrawing(docs: Record<string, unknown>, name: string): A
 }
 
 /**
- * Purpose: a project's area. Inputs: database, project id. Output: the area, or null when the planner has not
- * drawn one yet. The caller checks access first.
+ * Purpose: the polygons of a project's area as stored: the drawn ones, or in automatic mode (migration 0062) the
+ * ones worked out from what is drawn (projects/area-keeper.ts).
+ */
+export function areaPolygonsOf(row: {
+  area_mode?: string | null;
+  area_polygons?: unknown;
+  auto_area_polygons?: unknown;
+}): AreaPolygon[] {
+  return storedPolygons(row.area_mode === "auto" ? row.auto_area_polygons : row.area_polygons);
+}
+
+/**
+ * Purpose: a project's area: the polygons the planner drew, or in automatic mode the ones round what is drawn, in
+ * the same shape, so every reader works with either. Inputs: database, project id. Output: the area, or null when
+ * the project has none yet (nothing drawn in automatic mode). The caller checks access first.
  */
 export async function projectArea(db: Database, projectId: string): Promise<ProjectArea | null> {
   const p = await db
     .selectFrom("project.project")
-    .select("area_polygons")
+    .select(["area_mode", "area_polygons", "auto_area_polygons"])
     .where("id", "=", projectId)
     .executeTakeFirst();
-  const polygons = storedPolygons(p?.area_polygons);
+  const polygons = p ? areaPolygonsOf(p) : [];
   const bbox = polygonsBox(polygons);
   return bbox ? { bbox, polygons } : null;
 }

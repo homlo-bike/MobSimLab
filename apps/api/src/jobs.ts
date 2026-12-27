@@ -10,6 +10,7 @@ import { watchProcess } from "./logging/process-watch";
 import { GeodataService } from "./geodata/geodata.service";
 import { PopulationLayersService } from "./population/layers.service";
 import { RunsService } from "./simulation/runs.service";
+import { AreaKeeper } from "./projects/area-keeper";
 
 /** Most database connections the jobs process opens: the API keeps its own 10 (ADR-0054). */
 const JOBS_DB_POOL = 5;
@@ -38,6 +39,7 @@ async function bootstrap(): Promise<void> {
   await app.get(PopulationLayersService).workQueue();
   await app.get(GeodataService).workQueue();
   await app.get(RunsService).workQueue();
+  await app.get(AreaKeeper).workQueue();
 }
 
 void bootstrap();

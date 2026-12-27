@@ -7,6 +7,7 @@ import { GeodataModule } from "../geodata/geodata.module";
 import { PopulationLayersModule } from "../population/layers.module";
 import { SimulationModule } from "../simulation/simulation.module";
 import { JobQueueModule } from "./job-queue.module";
+import { AreaKeeperModule } from "../projects/area-keeper.module";
 
 /**
  * What the jobs process (`src/jobs.ts`, ADR-0054) loads: the configuration, the database, the log, and the
@@ -26,6 +27,8 @@ export class JobsModule {
         GeodataModule,
         PopulationLayersModule,
         SimulationModule,
+        // The automatic project areas (projects/area-keeper.ts).
+        AreaKeeperModule,
       ],
     };
   }

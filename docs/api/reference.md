@@ -2396,6 +2396,28 @@ Body (JSON):
 
 Answer `200` (application/json): The area and the imports.
 
+### `PUT /api/projects/{id}/area/mode`
+
+Choose a drawn or an automatic project area
+
+Body: `{ mode, stationM?, lineM? }`. `auto`: the area follows what is drawn, circles of `stationM` m round the stations, stops and depots and bands of `lineM` m along the lines, updated a minute after each change. `drawn`: the area last drawn.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `mode` | "drawn" \\| "auto" | yes |  |
+| `stationM` | integer | no |  |
+| `lineM` | integer | no |  |
+
+Answer `200` (application/json): The area.
+
 ### `POST /api/projects/{id}/area/refresh`
 
 Download the area's map data again
