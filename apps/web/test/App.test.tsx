@@ -114,7 +114,9 @@ function stubApi(me: Me | Me[], overrides: Record<string, unknown> = {}) {
   let i = 0;
   vi.stubGlobal(
     "fetch",
-    vi.fn(async (url: string, init?: RequestInit) => {
+    vi.fn(async (input: string | URL, init?: RequestInit) => {
+      // The engines' WebAssembly is fetched by URL object, so the calls keep the address as text.
+      const url = String(input);
       const method = init?.method ?? "GET";
       const body = typeof init?.body === "string" ? JSON.parse(init.body) : (init?.body ?? undefined);
       calls.push({ url, method, body, headers: (init?.headers as Record<string, string>) ?? {} });
@@ -543,7 +545,8 @@ describe("projects home", () => {
       target: { value: "Riverside tram study" },
     });
     fireEvent.click(within(dlg).getByRole("button", { name: "Metro" }));
-    // A project needs its area first.
+    // A new project follows the drawing unless the planner draws its area now; then it needs the area first.
+    fireEvent.click(within(dlg).getByRole("radio", { name: /Draw area now/ }));
     const create = within(dlg).getByRole("button", { name: "Create and open" }) as HTMLButtonElement;
     expect(create.disabled).toBe(true);
     expect(within(dlg).getByText(/A project needs an area before it is created/)).toBeTruthy();
