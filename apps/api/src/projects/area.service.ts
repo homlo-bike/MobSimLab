@@ -14,9 +14,10 @@ import {
   areaPolygons,
   estimateArea,
   largestPolygon,
+  polygonsBox,
   polygonsCover,
 } from "./area-polygons";
-import { type Bbox, projectArea } from "./project-area";
+import { areaPolygonsOf, type Bbox, projectArea } from "./project-area";
 import { AreaDetailService } from "../geodata/area-detail";
 import { AreaKeeper } from "./area-keeper";
 import { type ProjectActor, ProjectsService } from "./projects.service";
@@ -136,17 +137,14 @@ export class ProjectAreaService {
   /** Purpose: the project's polygons, what they hold and the box imports cover. Every member. */
   async get(actor: ProjectActor, projectId: string): Promise<AreaView> {
     await this.projects.access(actor, projectId, "read");
-    const area = await projectArea(this.db, projectId);
-    const countries = this.facts ? await this.facts.countries(projectId, area?.bbox ?? null) : null;
-    // Not looked up yet for this area: look up once, in the background.
-    if (this.facts && area && !countries) this.facts.lookUp(projectId);
-    // Looked up before the project kept a country: the area's main country becomes it.
-    else if (this.facts && countries) this.facts.areaCountryKnown(projectId, countries);
-    const polygons = area?.polygons ?? [];
+    // The area and whether it waits for its update in one read, so an update saved in between cannot show the
+    // area from before it as up to date.
     const own = await this.db
       .selectFrom("project.project")
       .select([
         "area_mode",
+        "area_polygons",
+        "auto_area_polygons",
         "area_station_m",
         "area_line_m",
         "area_changed_at",
@@ -154,6 +152,14 @@ export class ProjectAreaService {
       ])
       .where("id", "=", projectId)
       .executeTakeFirst();
+    const polygons = own ? areaPolygonsOf(own) : [];
+    const box = polygonsBox(polygons);
+    const area = box ? { bbox: box, polygons } : null;
+    const countries = this.facts ? await this.facts.countries(projectId, area?.bbox ?? null) : null;
+    // Not looked up yet for this area: look up once, in the background.
+    if (this.facts && area && !countries) this.facts.lookUp(projectId);
+    // Looked up before the project kept a country: the area's main country becomes it.
+    else if (this.facts && countries) this.facts.areaCountryKnown(projectId, countries);
     const last = await sql<{ finished_at: Date | null; started: boolean }>`
       SELECT
         (SELECT finished_at FROM geo.import
