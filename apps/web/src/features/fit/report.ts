@@ -76,8 +76,8 @@ export function modelledCount(result: DemandResult, kind: "line" | "stop", id: s
       0,
     );
   }
-  const own = t.stops[id];
-  if (own) return own.boardings;
+  // Own keys only: a name such as "constructor" is not one of the object's stops.
+  if (Object.hasOwn(t.stops, id)) return t.stops[id]!.boardings;
   const named = Object.values(t.stops).filter((s) => norm(s.name) === key);
   return named.length ? named.reduce((s, x) => s + x.boardings, 0) : null;
 }
@@ -132,6 +132,21 @@ export function r2(pairs: [number, number][]): number | null {
 }
 
 /**
+ * Purpose: the observed mode shares as the calibration reads them: scaled to add up to 1, a mode left out counting
+ * as 0. Null when none is given or they add up to 0.
+ */
+export function observedShares(shares: ObservedData["shares"]): Record<Mode, number> | null {
+  const vals = MODES.map((m) => {
+    const v = shares?.[m];
+    return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : 0;
+  });
+  const given = MODES.some((m) => typeof shares?.[m] === "number");
+  const total = vals.reduce((a, b) => a + b, 0);
+  if (!given || total <= 0) return null;
+  return Object.fromEntries(MODES.map((m, i) => [m, vals[i]! / total])) as Record<Mode, number>;
+}
+
+/**
  * Purpose: the fit report of a run's riders against what the planner observed.
  * Inputs: the full simulation's demand result (null before one has run), the demand drawing's observed data, the
  * boardings typed per station (by name) and the hours a weekday count is spread over for GEH.
@@ -151,13 +166,13 @@ export function fitReport(
   if (!counts.length && !stations.length && observed?.shares === undefined && observed?.meanCarKm == null)
     notes.push("nothing observed yet: add counts in Tables, Demand, or boardings per station");
   const trips = result ? Math.max(result.totals.trips, 1e-9) : 0;
+  const typed = observedShares(observed?.shares);
   const shares = Object.fromEntries(
     MODES.map((m) => {
-      const o = observed?.shares?.[m];
       return [
         m,
         {
-          observed: typeof o === "number" && Number.isFinite(o) ? round(o / 100, 4) : null,
+          observed: typed ? round(typed[m], 4) : null,
           modelled: result ? round((result.totals.by_mode[m] ?? 0) / trips, 4) : null,
         },
       ];
@@ -170,7 +185,7 @@ export function fitReport(
     stations: fitStats(stations, result, gehHours),
     mode_shares: shares,
     mean_car_km: {
-      observed: observed?.meanCarKm ?? null,
+      observed: observed?.meanCarKm && observed.meanCarKm > 0 ? observed.meanCarKm : null,
       modelled: result?.totals.car_km ?? null,
     },
     notes,

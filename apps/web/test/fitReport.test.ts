@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DemandResult } from "../src/features/demand/api";
-import { fitReport, fitStats, geh, modelledCount, r2 } from "../src/features/fit/report";
+import { fitReport, fitStats, geh, modelledCount, observedShares, r2 } from "../src/features/fit/report";
 
 /** A demand result with two lines and three stops; only what the report reads. */
 function result(): DemandResult {
@@ -26,6 +26,18 @@ function result(): DemandResult {
 }
 
 describe("the fit report", () => {
+  it("reads the observed shares as the calibration does", () => {
+    expect(observedShares({ car: 40, transit: 20, walk: 20, cycle: 10 })).toEqual({
+      car: 40 / 90,
+      transit: 20 / 90,
+      walk: 20 / 90,
+      cycle: 10 / 90,
+    });
+    expect(observedShares({ car: 0.5, transit: 0.5 })).toMatchObject({ car: 0.5, walk: 0 });
+    expect(observedShares(undefined)).toBeNull();
+    expect(observedShares({ car: 0 })).toBeNull();
+  });
+
   it("works GEH out as for hourly flows", () => {
     expect(geh(100, 100)).toBe(0);
     expect(geh(0, 0)).toBe(0);
@@ -40,6 +52,9 @@ describe("the fit report", () => {
     // Every stop of a name together (a station served by several lines).
     expect(modelledCount(r, "stop", "CENTRAL")).toBe(240);
     expect(modelledCount(r, "stop", "Nowhere")).toBeNull();
+    // Not a key the object inherits (code review).
+    expect(modelledCount(r, "stop", "constructor")).toBeNull();
+    expect(modelledCount(r, "stop", "toString")).toBeNull();
   });
 
   it("gives the share under GEH 5, %RMSE and R² of the counts the run has", () => {
@@ -96,8 +111,10 @@ describe("the fit report", () => {
       ["Central", 240],
       ["Harbour", 100],
     ]);
-    expect(f.mode_shares.transit).toEqual({ observed: 0.3, modelled: 0.25 });
-    expect(f.mode_shares.walk).toEqual({ observed: null, modelled: 0.2 });
+    // Scaled to add up to 1 as the calibration reads them; a mode left out counts as 0.
+    expect(f.mode_shares.transit).toEqual({ observed: 0.375, modelled: 0.25 });
+    expect(f.mode_shares.car).toEqual({ observed: 0.625, modelled: 0.5 });
+    expect(f.mode_shares.walk).toEqual({ observed: 0, modelled: 0.2 });
     expect(f.mean_car_km).toEqual({ observed: 8, modelled: 7.5 });
     expect(f.notes).toEqual([]);
   });
