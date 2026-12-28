@@ -62,6 +62,10 @@ async function connect(
     get: vi.fn(async () => ({ polygons: [] })),
     set: vi.fn(async (_a: unknown, _id: string, body: Record<string, unknown>) => ({ ...body, imports: [] })),
     refresh: vi.fn(async () => [{ kind: "osm", status: "queued" }]),
+    setMode: vi.fn(async (_a: unknown, _id: string, body: Record<string, unknown>) => ({
+      ...body,
+      polygons: [],
+    })),
   };
   const comments = {
     list: vi.fn(async () => [{ id: COMMENT, body: "Move this stop" }]),
@@ -139,7 +143,7 @@ describe("project and comment tools", () => {
   });
 
   it("create, change, copy and archive projects with the agent recorded", async () => {
-    const { call, projects } = await connect(["project:write"]);
+    const { call, projects, area } = await connect(["project:write"]);
     const c = await call("create_project", {
       name: "Tram study",
       area_name: "Aleppo",
@@ -154,6 +158,16 @@ describe("project and comment tools", () => {
     const [actor, input] = projects.create.mock.calls[0] as unknown[];
     expect(actor).toMatchObject({ userId: "u1", agent: { connectionId: "c1", tool: "create_project" } });
     expect(input).toEqual({ name: "Tram study", areaName: "Aleppo", modes: ["tram"] });
+    // As New project does, the area follows the drawing unless it is to be drawn.
+    expect(c.json.area_mode).toBe("auto");
+    expect(area.setMode.mock.calls[0]).toEqual([
+      expect.objectContaining({ agent: expect.objectContaining({ tool: "create_project" }) }),
+      PROJECT,
+      { mode: "auto" },
+    ]);
+    const drawn = await call("create_project", { name: "Drawn study", area_mode: "drawn" });
+    expect(drawn.json.area_mode).toBe("drawn");
+    expect(area.setMode).toHaveBeenCalledTimes(1);
 
     expect((await call("change_project", { project_id: PROJECT })).text).toContain("nothing to change");
     const ch = await call("change_project", { project_id: PROJECT, description: "Phase 1" });
@@ -196,6 +210,29 @@ describe("project and comment tools", () => {
     expect(body).toMatchObject({ import: true });
     const r = await call("refresh_map_data", { project_id: PROJECT });
     expect(r.json.imports).toEqual([{ kind: "osm", status: "queued" }]);
+  });
+
+  it("let the project area follow the drawing, with its distances, or go back to the drawn one", async () => {
+    const { call, area } = await connect(["project:read", "project:write"]);
+    const auto = await call("set_project_area", { project_id: PROJECT, area_mode: "auto", line_m: 300 });
+    expect(auto.isError).toBe(false);
+    expect(area.setMode.mock.calls[0]![2]).toEqual({ mode: "auto", lineM: 300 });
+    const back = await call("set_project_area", { project_id: PROJECT, area_mode: "drawn" });
+    expect(back.isError).toBe(false);
+    expect(area.setMode.mock.calls[1]![2]).toEqual({ mode: "drawn" });
+    // Polygons are a drawn area: not with the automatic area's choice.
+    const polygons = [{ id: "a1", name: "Centre", ring, detail: "full" }];
+    const both = await call("set_project_area", { project_id: PROJECT, polygons, area_mode: "auto" });
+    expect(both.isError).toBe(true);
+    expect(both.text).toContain("not both");
+    const none = await call("set_project_area", { project_id: PROJECT });
+    expect(none.isError).toBe(true);
+    const odd = await call("set_project_area", { project_id: PROJECT, area_mode: "drawn", station_m: 500 });
+    expect(odd.isError).toBe(true);
+    const far = await call("set_project_area", { project_id: PROJECT, area_mode: "auto", station_m: 50_000 });
+    expect(far.isError).toBe(true);
+    expect(area.setMode).toHaveBeenCalledTimes(2);
+    expect(area.set).not.toHaveBeenCalled();
   });
 
   it("list, add, reply to, edit and resolve comments, and read the new ones", async () => {
