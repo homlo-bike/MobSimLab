@@ -227,7 +227,7 @@ export function RunSourceNotice({
       </p>
       {onRun && (
         <button type="button" className="btn min-h-9 self-start text-sm" onClick={onRun}>
-          {t("results.runInSimLab")}
+          {t("results.openSimLab")}
         </button>
       )}
     </div>

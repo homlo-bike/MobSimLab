@@ -13,7 +13,7 @@ export const resultsYo = {
   "results.calculate": "Ṣírò",
   "results.noRun":
     "Kò sí ìṣàpẹẹrẹ kíkún ti {scenario} síbẹ̀: iye èrò ń wá láti inú ìṣirò fọ́múlà títí tí a ó fi ṣe ọ̀kan.",
-  "results.runInSimLab": "Ṣiṣẹ́ nínú Sim Lab",
+  "results.openSimLab": "Ṣí Sim Lab",
   "results.fromRun": "Iye èrò láti inú ìṣàpẹẹrẹ kíkún ti {when}.",
   "results.calculating": "Ó ń ṣírò",
   "results.step.railway": "Ó ń kọ́ ojú irin",

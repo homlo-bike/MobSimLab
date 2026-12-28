@@ -13,7 +13,7 @@ export const resultsId = {
   "results.calculate": "Hitung",
   "results.noRun":
     "Belum ada simulasi penuh untuk {scenario}: jumlah penumpang berasal dari perkiraan rumus sampai satu dijalankan.",
-  "results.runInSimLab": "Jalankan di Sim Lab",
+  "results.openSimLab": "Buka Sim Lab",
   "results.fromRun": "Jumlah penumpang dari simulasi penuh {when}.",
   "results.calculating": "Menghitung",
   "results.step.railway": "Membangun jalur kereta",

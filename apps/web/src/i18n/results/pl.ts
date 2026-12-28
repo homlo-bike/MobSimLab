@@ -13,7 +13,7 @@ export const resultsPl = {
   "results.calculate": "Oblicz",
   "results.noRun":
     "Brak jeszcze pełnej symulacji dla {scenario}: liczba pasażerów pochodzi z szacunków formułowych, dopóki jakaś nie zostanie uruchomiona.",
-  "results.runInSimLab": "Uruchom w Sim Lab",
+  "results.openSimLab": "Otwórz Sim Lab",
   "results.fromRun": "Liczba pasażerów z pełnej symulacji z {when}.",
   "results.calculating": "Obliczanie",
   "results.step.railway": "Budowanie kolei",

@@ -13,7 +13,7 @@ export const resultsUz = {
   "results.calculate": "Hisoblash",
   "results.noRun":
     "{scenario} uchun hali to'liq simulyatsiya yo'q: biri ishga tushirilmaguncha yo'lovchilar soni formula baholaridan olinadi.",
-  "results.runInSimLab": "Sim Lab'da ishga tushirish",
+  "results.openSimLab": "Sim Lab'ni ochish",
   "results.fromRun": "Yo'lovchilar soni {when} dagi to'liq simulyatsiyadan.",
   "results.calculating": "Hisoblanmoqda",
   "results.step.railway": "Temir yo‘l qurilmoqda",

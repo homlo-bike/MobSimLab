@@ -13,7 +13,7 @@ export const resultsJa = {
   "results.calculate": "計算する",
   "results.noRun":
     "{scenario} の完全シミュレーションはまだありません：実行されるまで、利用者数は式による推計です。",
-  "results.runInSimLab": "Sim Lab で実行",
+  "results.openSimLab": "Sim Lab を開く",
   "results.fromRun": "利用者数は {when} の完全シミュレーションによるものです。",
   "results.calculating": "計算中",
   "results.step.railway": "鉄道を構築中",

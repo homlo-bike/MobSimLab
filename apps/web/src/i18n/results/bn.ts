@@ -13,7 +13,7 @@ export const resultsBn = {
   "results.calculate": "গণনা করুন",
   "results.noRun":
     "{scenario}-এর এখনো কোনো পূর্ণ সিমুলেশন নেই: একটি না চলা পর্যন্ত যাত্রী সংখ্যা সূত্রভিত্তিক অনুমান থেকে আসে।",
-  "results.runInSimLab": "Sim Lab-এ চালান",
+  "results.openSimLab": "Sim Lab খুলুন",
   "results.fromRun": "যাত্রী সংখ্যা {when}-এর পূর্ণ সিমুলেশন থেকে।",
   "results.calculating": "গণনা চলছে",
   "results.step.railway": "রেলপথ তৈরি হচ্ছে",

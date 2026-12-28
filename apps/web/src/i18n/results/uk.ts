@@ -13,7 +13,7 @@ export const resultsUk = {
   "results.calculate": "Розрахувати",
   "results.noRun":
     "Повної симуляції для {scenario} ще немає: пасажиропотік береться з оцінок за формулами, доки її не буде виконано.",
-  "results.runInSimLab": "Запустити в Sim Lab",
+  "results.openSimLab": "Відкрити Sim Lab",
   "results.fromRun": "Пасажиропотік із повної симуляції від {when}.",
   "results.calculating": "Розрахунок",
   "results.step.railway": "Побудова залізниці",

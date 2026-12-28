@@ -13,7 +13,7 @@ export const resultsKo = {
   "results.calculate": "계산",
   "results.noRun":
     "{scenario}의 전체 시뮬레이션이 아직 없습니다. 실행되기 전까지 이용객 수는 공식 추정치에서 나옵니다.",
-  "results.runInSimLab": "Sim Lab에서 실행",
+  "results.openSimLab": "Sim Lab 열기",
   "results.fromRun": "이용객 수는 {when} 전체 시뮬레이션에서 나왔습니다.",
   "results.calculating": "계산 중",
   "results.step.railway": "철도 구축 중",

@@ -13,7 +13,7 @@ export const resultsHa = {
   "results.calculate": "Ƙididdige",
   "results.noRun":
     "Har yanzu babu cikakken kwaikwayo na {scenario}: yawan fasinjoji yana fitowa daga ƙiyasin dabara har sai an gudanar da ɗaya.",
-  "results.runInSimLab": "Gudanar a Sim Lab",
+  "results.openSimLab": "Buɗe Sim Lab",
   "results.fromRun": "Yawan fasinjoji daga cikakken kwaikwayo na {when}.",
   "results.calculating": "Ana ƙididdigewa",
   "results.step.railway": "Ana gina layin dogo",

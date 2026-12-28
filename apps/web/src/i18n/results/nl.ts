@@ -13,7 +13,7 @@ export const resultsNl = {
   "results.calculate": "Berekenen",
   "results.noRun":
     "Nog geen volledige simulatie van {scenario}: reizigersaantallen komen uit de formuleramingen tot er een gedraaid heeft.",
-  "results.runInSimLab": "Uitvoeren in Sim Lab",
+  "results.openSimLab": "Sim Lab openen",
   "results.fromRun": "Reizigersaantallen uit de volledige simulatie van {when}.",
   "results.calculating": "Bezig met berekenen",
   "results.step.railway": "Spoorweg wordt opgebouwd",

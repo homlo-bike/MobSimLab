@@ -13,7 +13,7 @@ export const resultsHi = {
   "results.calculate": "गणना करें",
   "results.noRun":
     "{scenario} का अभी कोई पूर्ण सिमुलेशन नहीं: जब तक एक न चले, यात्री संख्या सूत्र अनुमानों से आती है।",
-  "results.runInSimLab": "Sim Lab में चलाएँ",
+  "results.openSimLab": "Sim Lab खोलें",
   "results.fromRun": "यात्री संख्या {when} के पूर्ण सिमुलेशन से।",
   "results.calculating": "गणना हो रही है",
   "results.step.railway": "रेलवे बनाया जा रहा है",

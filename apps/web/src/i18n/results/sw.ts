@@ -13,7 +13,7 @@ export const resultsSw = {
   "results.calculate": "Kokotoa",
   "results.noRun":
     "Bado hakuna uigaji kamili wa {scenario}: idadi ya abiria inatoka kwenye makadirio ya fomula hadi mmoja uendeshwe.",
-  "results.runInSimLab": "Endesha katika Sim Lab",
+  "results.openSimLab": "Fungua Sim Lab",
   "results.fromRun": "Idadi ya abiria kutoka uigaji kamili wa {when}.",
   "results.calculating": "Inakokotoa",
   "results.step.railway": "Inajenga reli",

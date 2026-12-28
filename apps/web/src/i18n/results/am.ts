@@ -12,7 +12,7 @@ export const resultsAm = {
   "results.notCalculated": "ገና አልተሰላም፦ ከዚህ የባቡር መስመር እስካሁን ምንም አልተሰላም።",
   "results.calculate": "አስላ",
   "results.noRun": "ለ{scenario} እስካሁን ሙሉ ማስመሰል የለም፤ አንድ እስኪሄድ ድረስ የተሳፋሪ ብዛት ከቀመር ግምቶች ይመጣል።",
-  "results.runInSimLab": "በSim Lab ውስጥ አሂድ",
+  "results.openSimLab": "Sim Lab ክፈት",
   "results.fromRun": "የተሳፋሪ ብዛት ከ{when} ሙሉ ማስመሰል።",
   "results.calculating": "በማስላት ላይ",
   "results.step.railway": "የባቡር መስመሩ በመገንባት ላይ",

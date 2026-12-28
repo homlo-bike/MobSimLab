@@ -14,7 +14,7 @@ export const resultsTa = {
   "results.calculate": "கணக்கிடு",
   "results.noRun":
     "{scenario}க்கு இன்னும் முழு உருவகப்படுத்தல் இல்லை: ஒன்று இயங்கும் வரை பயணிகள் எண்ணிக்கை சூத்திர மதிப்பீடுகளிலிருந்து வருகிறது.",
-  "results.runInSimLab": "Sim Lab இல் இயக்கு",
+  "results.openSimLab": "Sim Lab ஐத் திற",
   "results.fromRun": "பயணிகள் எண்ணிக்கை {when} முழு உருவகப்படுத்தலில் இருந்து.",
   "results.calculating": "கணக்கிடுகிறது",
   "results.step.railway": "இரயில்பாதை உருவாக்கப்படுகிறது",

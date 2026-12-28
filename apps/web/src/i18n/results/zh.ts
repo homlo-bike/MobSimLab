@@ -12,7 +12,7 @@ export const resultsZh = {
   "results.notCalculated": "尚未计算：尚未根据这条铁路计算任何结果。",
   "results.calculate": "计算",
   "results.noRun": "{scenario} 还没有完整仿真：在运行之前，客流来自公式估算。",
-  "results.runInSimLab": "在 Sim Lab 中运行",
+  "results.openSimLab": "打开 Sim Lab",
   "results.fromRun": "客流来自 {when} 的完整仿真。",
   "results.calculating": "正在计算",
   "results.step.railway": "正在构建铁路",

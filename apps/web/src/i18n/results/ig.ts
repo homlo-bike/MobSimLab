@@ -13,7 +13,7 @@ export const resultsIg = {
   "results.calculate": "Gbakọọ",
   "results.noRun":
     "Enweghị ịme ihe atụ zuru ezu nke {scenario} ka ugbu a: ọnụ ọgụgụ ndị njem si n'atụmatụ usoro ruo mgbe a ga-eme otu.",
-  "results.runInSimLab": "Mee na Sim Lab",
+  "results.openSimLab": "Mepee Sim Lab",
   "results.fromRun": "Ọnụ ọgụgụ ndị njem site n'ịme ihe atụ zuru ezu nke {when}.",
   "results.calculating": "Na-agbakọ",
   "results.step.railway": "Na-ewu okporo ụzọ ụgbọ oloko",

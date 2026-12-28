@@ -13,7 +13,7 @@ export const resultsTr = {
   "results.calculate": "Hesapla",
   "results.noRun":
     "{scenario} için henüz tam simülasyon yok: biri çalıştırılana kadar yolcu sayıları formül tahminlerinden gelir.",
-  "results.runInSimLab": "Sim Lab'de çalıştır",
+  "results.openSimLab": "Sim Lab'i aç",
   "results.fromRun": "Yolcu sayıları {when} tarihli tam simülasyondan.",
   "results.calculating": "Hesaplanıyor",
   "results.step.railway": "Demiryolu oluşturuluyor",

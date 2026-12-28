@@ -13,7 +13,7 @@ export const resultsFa = {
   "results.calculate": "محاسبه",
   "results.noRun":
     "هنوز شبیه‌سازی کاملی از {scenario} نیست: تا اجرای یکی، تعداد مسافران از برآوردهای فرمولی می‌آید.",
-  "results.runInSimLab": "اجرا در Sim Lab",
+  "results.openSimLab": "باز کردن Sim Lab",
   "results.fromRun": "تعداد مسافران از شبیه‌سازی کامل {when}.",
   "results.calculating": "در حال محاسبه",
   "results.step.railway": "در حال ساخت راه‌آهن",

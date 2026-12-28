@@ -13,7 +13,7 @@ export const resultsFr = {
   "results.calculate": "Calculer",
   "results.noRun":
     "Pas encore de simulation complète de {scenario} : la fréquentation vient des estimations par formule jusqu'à ce qu'une ait tourné.",
-  "results.runInSimLab": "Lancer dans Sim Lab",
+  "results.openSimLab": "Ouvrir Sim Lab",
   "results.fromRun": "Fréquentation issue de la simulation complète du {when}.",
   "results.calculating": "Calcul en cours",
   "results.step.railway": "Construction du réseau ferré",

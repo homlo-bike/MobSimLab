@@ -13,7 +13,7 @@ export const resultsKk = {
   "results.calculate": "Есептеу",
   "results.noRun":
     "{scenario} үшін әлі толық симуляция жоқ: біреуі іске қосылғанша жолаушылар саны формула бағалауларынан алынады.",
-  "results.runInSimLab": "Sim Lab-та іске қосу",
+  "results.openSimLab": "Sim Lab ашу",
   "results.fromRun": "Жолаушылар саны {when} толық симуляциясынан.",
   "results.calculating": "Есептелуде",
   "results.step.railway": "Теміржол құрылуда",

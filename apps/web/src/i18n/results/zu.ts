@@ -14,7 +14,7 @@ export const resultsZu = {
   "results.calculate": "Bala",
   "results.noRun":
     "Akukabikho ukulingisa okuphelele kwe-{scenario}: inani labagibeli livela ezilinganisweni zefomula kuze kuqhutshwe okukodwa.",
-  "results.runInSimLab": "Qhuba ku-Sim Lab",
+  "results.openSimLab": "Vula i-Sim Lab",
   "results.fromRun": "Inani labagibeli livela ekulingiseni okuphelele kwangomhla ka-{when}.",
   "results.calculating": "Kuyabalwa",
   "results.step.railway": "Kwakhiwa ujantshi",

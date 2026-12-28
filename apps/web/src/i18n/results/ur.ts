@@ -13,7 +13,7 @@ export const resultsUr = {
   "results.calculate": "حساب کریں",
   "results.noRun":
     "{scenario} کی ابھی کوئی مکمل سمولیشن نہیں: جب تک ایک نہ چلے، مسافروں کی تعداد فارمولا اندازوں سے آتی ہے۔",
-  "results.runInSimLab": "Sim Lab میں چلائیں",
+  "results.openSimLab": "Sim Lab کھولیں",
   "results.fromRun": "مسافروں کی تعداد {when} کی مکمل سمولیشن سے۔",
   "results.calculating": "حساب ہو رہا ہے",
   "results.step.railway": "ریلوے بنائی جا رہی ہے",

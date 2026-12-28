@@ -13,7 +13,7 @@ export const resultsMr = {
   "results.calculate": "गणना करा",
   "results.noRun":
     "{scenario} चे अजून पूर्ण सिम्युलेशन नाही: एक चालेपर्यंत प्रवासी संख्या सूत्र अंदाजांतून येते.",
-  "results.runInSimLab": "Sim Lab मध्ये चालवा",
+  "results.openSimLab": "Sim Lab उघडा",
   "results.fromRun": "प्रवासी संख्या {when} च्या पूर्ण सिम्युलेशनमधून.",
   "results.calculating": "गणना होत आहे",
   "results.step.railway": "रेल्वे तयार होत आहे",

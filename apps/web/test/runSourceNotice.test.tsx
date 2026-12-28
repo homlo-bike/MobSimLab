@@ -17,7 +17,7 @@ describe("where the Tables tab's ridership comes from", () => {
     const onRun = vi.fn();
     render(<RunSourceNotice scenario="2030" run={null} onRun={onRun} />);
     expect(screen.getByRole("status").textContent).toContain("No full simulation of 2030 yet");
-    fireEvent.click(screen.getByRole("button", { name: "Run in Sim Lab" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open Sim Lab" }));
     expect(onRun).toHaveBeenCalledTimes(1);
   });
   it("offers no Run to people who may not run, and shows nothing while the run's riders load", () => {
