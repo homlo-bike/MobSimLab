@@ -11,6 +11,10 @@ export const resultsMr = {
   "results.saveFailed": "प्रकल्पासोबत जतन करता आले नाही: {error}",
   "results.notCalculated": "अद्याप गणना झालेली नाही: या रेल्वेवरून अद्याप काहीही काढलेले नाही.",
   "results.calculate": "गणना करा",
+  "results.noRun":
+    "{scenario} चे अजून पूर्ण सिम्युलेशन नाही: एक चालेपर्यंत प्रवासी संख्या सूत्र अंदाजांतून येते.",
+  "results.openSimLab": "Sim Lab उघडा",
+  "results.fromRun": "प्रवासी संख्या {when} च्या पूर्ण सिम्युलेशनमधून.",
   "results.calculating": "गणना होत आहे",
   "results.step.railway": "रेल्वे तयार होत आहे",
   "results.step.service": "कामकाजाच्या दिवसाच्या सेवेचे नियोजन होत आहे",

@@ -11,6 +11,10 @@ export const resultsVi = {
   "results.saveFailed": "Không thể lưu cùng dự án: {error}",
   "results.notCalculated": "Chưa tính: chưa có gì được tính từ tuyến đường sắt này.",
   "results.calculate": "Tính",
+  "results.noRun":
+    "Chưa có mô phỏng đầy đủ cho {scenario}: lượng hành khách lấy từ ước tính theo công thức cho đến khi chạy một mô phỏng.",
+  "results.openSimLab": "Mở Sim Lab",
+  "results.fromRun": "Lượng hành khách từ mô phỏng đầy đủ lúc {when}.",
   "results.calculating": "Đang tính",
   "results.step.railway": "Đang dựng đường sắt",
   "results.step.service": "Đang lập kế hoạch chạy tàu ngày thường",

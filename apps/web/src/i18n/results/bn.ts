@@ -11,6 +11,10 @@ export const resultsBn = {
   "results.saveFailed": "প্রকল্পের সাথে সংরক্ষণ করা যায়নি: {error}",
   "results.notCalculated": "এখনও গণনা করা হয়নি: এই রেলপথ থেকে এখনও কিছুই গণনা করা হয়নি।",
   "results.calculate": "গণনা করুন",
+  "results.noRun":
+    "{scenario}-এর এখনো কোনো পূর্ণ সিমুলেশন নেই: একটি না চলা পর্যন্ত যাত্রী সংখ্যা সূত্রভিত্তিক অনুমান থেকে আসে।",
+  "results.openSimLab": "Sim Lab খুলুন",
+  "results.fromRun": "যাত্রী সংখ্যা {when}-এর পূর্ণ সিমুলেশন থেকে।",
   "results.calculating": "গণনা চলছে",
   "results.step.railway": "রেলপথ তৈরি হচ্ছে",
   "results.step.service": "কর্মদিবসের পরিষেবা পরিকল্পনা করা হচ্ছে",

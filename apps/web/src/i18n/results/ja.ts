@@ -11,6 +11,10 @@ export const resultsJa = {
   "results.saveFailed": "プロジェクトに保存できませんでした：{error}",
   "results.notCalculated": "未計算：この鉄道からはまだ何も計算されていません。",
   "results.calculate": "計算する",
+  "results.noRun":
+    "{scenario} の完全シミュレーションはまだありません：実行されるまで、利用者数は式による推計です。",
+  "results.openSimLab": "Sim Lab を開く",
+  "results.fromRun": "利用者数は {when} の完全シミュレーションによるものです。",
   "results.calculating": "計算中",
   "results.step.railway": "鉄道を構築中",
   "results.step.service": "平日ダイヤを計画中",
