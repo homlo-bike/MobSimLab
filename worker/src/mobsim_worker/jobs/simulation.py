@@ -315,6 +315,8 @@ def run_simulation(
     params = {k: v for k, v in dict(settings.get("params") or {}).items() if k not in ("from_s", "to_s")}
     frame_s = float(settings.get("frame_s") or DEFAULT_FRAME_S)
     kernels: dict[str | None, CapacityKernel] = {}
+    # The gzipped replay of each day's movement run so far, by its own lines and service day.
+    movements: dict[tuple[str | None, float, float], bytes] = {}
 
     def kernel(own: str | None = None) -> CapacityKernel:
         if own not in kernels:
@@ -381,11 +383,19 @@ def run_simulation(
             own = None
             if step["key"] != "movement:test":
                 own = settings["plan"]["day_types"].get(step["day_type"], {}).get("lines")
-            text = kernel(own).replay(
-                json.dumps({**params, "from_s": step["from_s"], "to_s": step["to_s"]}), frame_s
-            )
+            # Day types with the same service lines over the same service day move the same way: the replay
+            # of the first is saved for the others too, instead of running the day again (each took 25 s on
+            # the Damascus example, tools/sim-benchmark).
+            same = (own, step["from_s"], step["to_s"])
+            data = movements.get(same)
+            if data is None:
+                text = kernel(own).replay(
+                    json.dumps({**params, "from_s": step["from_s"], "to_s": step["to_s"]}), frame_s
+                )
+                data = gzip.compress(text.encode())
+                movements[same] = data
             name = f"movement-{step['day_type']}" if step["key"] != "movement:test" else "movement-test"
-            save_part(name, gzip.compress(text.encode()))
+            save_part(name, data)
             result["parts"].append(name)
         elif kind == "capacity":
             sweep = bool(checks.get("max_capacity"))
