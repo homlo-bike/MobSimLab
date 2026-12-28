@@ -314,9 +314,9 @@ export class ProjectRunsTables {
   }
 
   /**
-   * Purpose: the project's ridership from the demand model: the riders of the base scenario's latest full
-   * simulation with its Ridership step, or null before one has run. The page takes the scenario shown instead
-   * (Workspace `runRidership`).
+   * Purpose: the project's ridership from the demand model: the riders of the base scenario's full simulation the
+   * Tables read (the one chosen in Sim Lab as its source, else the latest with its Ridership step), or null before
+   * one has run. The page takes the scenario shown instead (`useScenarioRiders`).
    */
   private simulatedRidership(
     actor: ProjectActor,
