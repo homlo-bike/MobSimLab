@@ -187,6 +187,97 @@ def run_sumo(
     """
     import libsumo  # noqa: PLC0415 (only in the worker image and local builds with the ``sim`` extra)
 
+    args = _sumo_args(files, plans, begin, end, step_s, seed, conflicts)
+    watches = {v.id: Watch(v) for p in plans for v in p.vehicles}
+    energy_ids = {v.id for p in plans if p.energy in ("battery", "trolleybus") for v in p.vehicles}
+    span = end - begin
+    frame_s = frame_interval(len(watches), span)
+    events: list[dict[str, Any]] = []
+    hotspots: dict[str, Hotspot] = {}
+    teleports = 0
+    collisions = 0
+    inserted_bg = 0
+    removed_bg = 0
+    wall0 = time.monotonic()
+    libsumo.start(args)
+    stopped = False
+    try:
+        t = begin
+        next_frame = begin
+        next_report = begin
+        next_check = begin + CAR_CHECK_EVERY_S
+        last_wall = -PROGRESS_MIN_WALL_S
+        active: set[str] = set()
+        parked: set[str] = set()
+        left = set(watches)
+        while t < end:
+            libsumo.simulationStep()
+            t = float(libsumo.simulation.getTime())
+            inserted_bg += _vehicles_in_and_out(libsumo, watches, energy_ids, active, parked, left, t)
+            teleports += int(libsumo.simulation.getStartingTeleportNumber())
+            collisions += int(libsumo.simulation.getCollidingVehiclesNumber())
+            frame = t >= next_frame
+            for vid in active:
+                _watch_step(
+                    libsumo,
+                    vid,
+                    watches[vid],
+                    t,
+                    step_s,
+                    frame,
+                    energy_ids,
+                    events,
+                    hotspots,
+                    begin,
+                    frame_s,
+                    period,
+                )
+            if frame:
+                next_frame += frame_s
+            if each_step is not None:
+                each_step(libsumo, t, step_s)
+            if t >= next_check:
+                next_check = t + CAR_CHECK_EVERY_S
+                removed_bg += _clear_stuck_cars(libsumo, watches)
+            if t >= next_report and time.monotonic() - last_wall >= PROGRESS_MIN_WALL_S:
+                next_report = t + PROGRESS_EVERY_S
+                last_wall = time.monotonic()
+                report(t, end)
+                if should_stop():
+                    stopped = True
+                    break
+            if not left and t >= max((v.vehicle.depart for v in watches.values()), default=begin):
+                break
+    finally:
+        libsumo.close()
+    events.extend(_not_back(watches, t))
+    return SimOutcome(
+        watches=watches,
+        events=events,
+        teleports=teleports,
+        collisions=collisions,
+        background_inserted=inserted_bg,
+        background_removed=removed_bg,
+        sim_end=t,
+        wall_s=time.monotonic() - wall0,
+        stopped=stopped,
+        frame_s=frame_s,
+        begin=begin,
+        frames=int((t - begin) / frame_s) + 1,
+        hotspots=hotspots,
+    )
+
+
+def _sumo_args(
+    files: Mapping[str, str],
+    plans: Sequence[LinePlan],
+    begin: float,
+    end: float,
+    step_s: float,
+    seed: int,
+    conflicts: ConflictLimits | None,
+) -> list[str]:
+    """SUMO's command line for ``run_sumo``."""
     args = [
         sumo_binary("sumo"),
         "-n",
@@ -241,141 +332,133 @@ def run_sumo(
             "--device.ssm.write-na",
             "false",
         ]
-    watches = {v.id: Watch(v) for p in plans for v in p.vehicles}
-    energy_ids = {v.id for p in plans if p.energy in ("battery", "trolleybus") for v in p.vehicles}
-    span = end - begin
-    frame_s = frame_interval(len(watches), span)
-    events: list[dict[str, Any]] = []
-    hotspots: dict[str, Hotspot] = {}
-    teleports = 0
-    collisions = 0
+    return args
+
+
+def _vehicles_in_and_out(
+    libsumo: Any,
+    watches: dict[str, Watch],
+    energy_ids: set[str],
+    active: set[str],
+    parked: set[str],
+    left: set[str],
+    t: float,
+) -> int:
+    """Follow the vehicles that entered, left their slot, arrived or parked back in this step (``run_sumo``).
+
+    Returns the number of background cars that entered.
+    """
     inserted_bg = 0
-    removed_bg = 0
-    wall0 = time.monotonic()
-    libsumo.start(args)
-    stopped = False
-    try:
-        t = begin
-        next_frame = begin
-        next_report = begin
-        next_check = begin + CAR_CHECK_EVERY_S
-        last_wall = -PROGRESS_MIN_WALL_S
-        active: set[str] = set()
-        parked: set[str] = set()
-        left = set(watches)
-        while t < end:
-            libsumo.simulationStep()
-            t = float(libsumo.simulation.getTime())
-            for vid in libsumo.simulation.getDepartedIDList():
-                if vid in watches:
-                    # A vehicle parked in its depot slot is watched once it leaves it (depot_parking).
-                    (parked if watches[vid].vehicle.parks else active).add(vid)
-                elif not vid.startswith(TRAM_PREFIX):
-                    inserted_bg += 1
-            for vid in list(parked):
-                if t >= watches[vid].vehicle.depart and not libsumo.vehicle.getStopState(vid) & 1:
-                    parked.discard(vid)
-                    active.add(vid)
-                    watches[vid].left_slot_s = t
-                    if vid in energy_ids:
-                        _leave_slot_charged(libsumo, vid, watches[vid])
-            for vid in libsumo.simulation.getArrivedIDList():
-                if vid in watches:
-                    active.discard(vid)
-                    left.discard(vid)
-                    watches[vid].arrived = True
-            for vid in [v for v in active if watches[v].vehicle.parks and watches[v].vehicle.parks_back]:
-                w = watches[vid]
-                back = _parked_back(libsumo, vid, w.vehicle)
-                if not back and _held_up_at_slot(libsumo, vid, w, t):
-                    # Held up on its depot lane by a vehicle standing short of its slot (the vehicles came
-                    # back in another order than planned): it is back, and leaves the run so it does not
-                    # block the lane for the ones behind it.
-                    libsumo.vehicle.remove(vid)
-                    back = True
-                if back:
-                    active.discard(vid)
-                    left.discard(vid)
-                    w.arrived = True
-                    w.back_s = t
-            teleports += int(libsumo.simulation.getStartingTeleportNumber())
-            collisions += int(libsumo.simulation.getCollidingVehiclesNumber())
-            frame = t >= next_frame
-            for vid in active:
-                w = watches[vid]
-                speed = float(libsumo.vehicle.getSpeed(vid))
-                at_stop = bool(libsumo.vehicle.getStopState(vid) & 1)
-                if speed < STANDING_MPS and not at_stop:
-                    tls = libsumo.vehicle.getNextTLS(vid)
-                    red = _held_by_light(libsumo, vid, tls)
-                    if red:
-                        w.lost_signals_s += step_s
-                    else:
-                        w.lost_traffic_s += step_s
-                    in_period = period is None or period[0] <= t < period[1]
-                    _lose(libsumo, hotspots, vid, w, step_s, str(tls[0][0]) if red else None, in_period)
-                    if w.stood_since is None:
-                        w.stood_since = t
-                    elif not w.gridlocked and not red and t - w.stood_since >= GRIDLOCK_S:
-                        w.gridlocked = True
-                        x, y = libsumo.vehicle.getPosition(vid)
-                        lon, lat = libsumo.simulation.convertGeo(x, y)
-                        events.append(
-                            {
-                                "kind": "gridlock",
-                                "t": t,
-                                "vehicle": vid,
-                                "line": w.vehicle.line,
-                                "lonlat": [round(lon, 6), round(lat, 6)],
-                                "edge": libsumo.vehicle.getRoadID(vid),
-                            }
-                        )
-                else:
-                    w.stood_since = None
-                if frame or vid in energy_ids and int(t) % 10 == 0:
-                    w.distance_m = float(libsumo.vehicle.getDistance(vid))
-                    if vid in energy_ids:
-                        _energy(libsumo, vid, w, t, events)
-                if frame:
-                    x, y = libsumo.vehicle.getPosition(vid)
-                    lon, lat = libsumo.simulation.convertGeo(x, y)
-                    w.last_lonlat = (lon, lat)
-                    k = int(round((t - begin) / frame_s))
-                    if w.frame0 < 0:
-                        w.frame0 = k
-                    # Fill frames the vehicle was in the network but not sampled (should not happen).
-                    while w.frame0 + len(w.samples) // 5 < k:
-                        w.samples.extend(w.samples[-5:] if w.samples else [0, 0, 0, 0, -1])
-                    soc = -1
-                    if w.capacity_wh > 0 and w.min_charge_wh is not None:
-                        soc = int(round(100 * _charge(libsumo, vid) / w.capacity_wh))
-                    w.samples.extend(
-                        [
-                            int(round(lon * 1e5)),
-                            int(round(lat * 1e5)),
-                            int(round(float(libsumo.vehicle.getAngle(vid)))) % 360,
-                            int(round(speed * 3.6)),
-                            soc,
-                        ]
-                    )
-            if frame:
-                next_frame += frame_s
-            if each_step is not None:
-                each_step(libsumo, t, step_s)
-            if t >= next_check:
-                next_check = t + CAR_CHECK_EVERY_S
-                removed_bg += _clear_stuck_cars(libsumo, watches)
-            if t >= next_report and time.monotonic() - last_wall >= PROGRESS_MIN_WALL_S:
-                next_report = t + PROGRESS_EVERY_S
-                last_wall = time.monotonic()
-                report(t, end)
-                if should_stop():
-                    stopped = True
-                    break
-            if not left and t >= max((v.vehicle.depart for v in watches.values()), default=begin):
-                break
-    finally:
-        libsumo.close()
+    for vid in libsumo.simulation.getDepartedIDList():
+        if vid in watches:
+            # A vehicle parked in its depot slot is watched once it leaves it (depot_parking).
+            (parked if watches[vid].vehicle.parks else active).add(vid)
+        elif not vid.startswith(TRAM_PREFIX):
+            inserted_bg += 1
+    for vid in list(parked):
+        if t >= watches[vid].vehicle.depart and not libsumo.vehicle.getStopState(vid) & 1:
+            parked.discard(vid)
+            active.add(vid)
+            watches[vid].left_slot_s = t
+            if vid in energy_ids:
+                _leave_slot_charged(libsumo, vid, watches[vid])
+    for vid in libsumo.simulation.getArrivedIDList():
+        if vid in watches:
+            active.discard(vid)
+            left.discard(vid)
+            watches[vid].arrived = True
+    for vid in [v for v in active if watches[v].vehicle.parks and watches[v].vehicle.parks_back]:
+        w = watches[vid]
+        back = _parked_back(libsumo, vid, w.vehicle)
+        if not back and _held_up_at_slot(libsumo, vid, w, t):
+            # Held up on its depot lane by a vehicle standing short of its slot (the vehicles came
+            # back in another order than planned): it is back, and leaves the run so it does not
+            # block the lane for the ones behind it.
+            libsumo.vehicle.remove(vid)
+            back = True
+        if back:
+            active.discard(vid)
+            left.discard(vid)
+            w.arrived = True
+            w.back_s = t
+    return inserted_bg
+
+
+def _watch_step(
+    libsumo: Any,
+    vid: str,
+    w: Watch,
+    t: float,
+    step_s: float,
+    frame: bool,
+    energy_ids: set[str],
+    events: list[dict[str, Any]],
+    hotspots: dict[str, Hotspot],
+    begin: float,
+    frame_s: float,
+    period: tuple[float, float] | None,
+) -> None:
+    """Measure a street line vehicle in this step: time lost, distance, energy and its replay frame."""
+    speed = float(libsumo.vehicle.getSpeed(vid))
+    at_stop = bool(libsumo.vehicle.getStopState(vid) & 1)
+    if speed < STANDING_MPS and not at_stop:
+        tls = libsumo.vehicle.getNextTLS(vid)
+        red = _held_by_light(libsumo, vid, tls)
+        if red:
+            w.lost_signals_s += step_s
+        else:
+            w.lost_traffic_s += step_s
+        in_period = period is None or period[0] <= t < period[1]
+        _lose(libsumo, hotspots, vid, w, step_s, str(tls[0][0]) if red else None, in_period)
+        if w.stood_since is None:
+            w.stood_since = t
+        elif not w.gridlocked and not red and t - w.stood_since >= GRIDLOCK_S:
+            w.gridlocked = True
+            x, y = libsumo.vehicle.getPosition(vid)
+            lon, lat = libsumo.simulation.convertGeo(x, y)
+            events.append(
+                {
+                    "kind": "gridlock",
+                    "t": t,
+                    "vehicle": vid,
+                    "line": w.vehicle.line,
+                    "lonlat": [round(lon, 6), round(lat, 6)],
+                    "edge": libsumo.vehicle.getRoadID(vid),
+                }
+            )
+    else:
+        w.stood_since = None
+    if frame or vid in energy_ids and int(t) % 10 == 0:
+        w.distance_m = float(libsumo.vehicle.getDistance(vid))
+        if vid in energy_ids:
+            _energy(libsumo, vid, w, t, events)
+    if frame:
+        x, y = libsumo.vehicle.getPosition(vid)
+        lon, lat = libsumo.simulation.convertGeo(x, y)
+        w.last_lonlat = (lon, lat)
+        k = int(round((t - begin) / frame_s))
+        if w.frame0 < 0:
+            w.frame0 = k
+        # Fill frames the vehicle was in the network but not sampled (should not happen).
+        while w.frame0 + len(w.samples) // 5 < k:
+            w.samples.extend(w.samples[-5:] if w.samples else [0, 0, 0, 0, -1])
+        soc = -1
+        if w.capacity_wh > 0 and w.min_charge_wh is not None:
+            soc = int(round(100 * _charge(libsumo, vid) / w.capacity_wh))
+        w.samples.extend(
+            [
+                int(round(lon * 1e5)),
+                int(round(lat * 1e5)),
+                int(round(float(libsumo.vehicle.getAngle(vid)))) % 360,
+                int(round(speed * 3.6)),
+                soc,
+            ]
+        )
+
+
+def _not_back(watches: Mapping[str, Watch], t: float) -> list[dict[str, Any]]:
+    """An event for each vehicle that left and was not back when the run ended at ``t``."""
+    events: list[dict[str, Any]] = []
     for vid, w in watches.items():
         if not w.arrived and w.vehicle.depart < t:
             events.append(
@@ -389,21 +472,7 @@ def run_sumo(
                     else None,
                 }
             )
-    return SimOutcome(
-        watches=watches,
-        events=events,
-        teleports=teleports,
-        collisions=collisions,
-        background_inserted=inserted_bg,
-        background_removed=removed_bg,
-        sim_end=t,
-        wall_s=time.monotonic() - wall0,
-        stopped=stopped,
-        frame_s=frame_s,
-        begin=begin,
-        frames=int((t - begin) / frame_s) + 1,
-        hotspots=hotspots,
-    )
+    return events
 
 
 def _lose(
