@@ -9,6 +9,8 @@ import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResult
 import { useScenarioRiders } from "./useScenarioRiders";
 import { useNetworkData } from "./useNetworkData";
 import { useLiveProject } from "./useLiveProject";
+import { useVersionPreview } from "./useVersionPreview";
+import { ResultsStaleNotice, WorkspaceNotices } from "./WorkspaceNotices";
 import { useRunTimetable } from "./useRunTimetable";
 import type { RunTimetable } from "../features/timetables/runTimetable";
 import { useStoryMap } from "./useStoryMap";
@@ -19,13 +21,7 @@ import { BottomTabs, TopTabs } from "./WorkspaceTabs";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
-import {
-  CalcProgressBar,
-  CalcJob,
-  NotCalculatedNotice,
-  RunSourceNotice,
-  runTime,
-} from "../projects/CalcProgress";
+import { CalcProgressBar, CalcJob, NotCalculatedNotice, RunSourceNotice } from "../projects/CalcProgress";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
 import type { Timetable } from "../features/journey-planner/types";
@@ -40,8 +36,7 @@ import {
 } from "../features/street-lines/saved";
 import { forgetSetups, loadSetups } from "../features/street-setup/model";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
-import { formatDateTime, useI18n } from "../i18n/i18n";
-import { engineErrorText } from "../i18n/engine";
+import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import type { PluginLinesDoc } from "../kits/saved";
 import type { DemandZone } from "../kits/ZoneEditor";
@@ -60,12 +55,10 @@ import {
 import { usePeerNavigation, WorkspaceTopBar } from "./WorkspaceTopBar";
 import { WorkspaceChecks } from "./WorkspaceChecks";
 import { VersionHistory } from "./VersionHistory";
-import { clearVersionPreview, showVersionPreview } from "./versionPreview";
-import type { DrawingVersion } from "../projects/versions";
 import { ChecksProvider } from "../shell/checks";
 import { checkSettingsFrom } from "./checkRules";
 import { JobsProvider } from "../shell/jobs";
-import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
+import { MessageConsole } from "../shell/messageConsole";
 import { isOn, type LayerStack } from "../map/layerStack";
 import { PINNABLE, projectElements, type ProjectContent } from "./PinnedLayers";
 import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
@@ -276,28 +269,12 @@ export function Workspace({
   const [phone] = useState(isPhone);
   // A Create link opened on a phone: the page says Create needs a larger screen, and has no side panel.
   const createOnPhone = phone && tab === "create";
-  // Version history: the panel, and an earlier railway version shown on the map.
-  const [historyOpen, setHistoryOpen] = useState(false);
-  const [previewed, setPreviewed] = useState<DrawingVersion | null>(null);
-  const [previewError, setPreviewError] = useState<string | null>(null);
-  useEffect(() => {
-    if (!map || !previewed || typeof api.versionPreview !== "function") return;
-    let gone = false;
-    setPreviewError(null);
-    api.versionPreview(projectId, previewed.version).then(
-      (data) => {
-        if (!gone) showVersionPreview(map, data);
-      },
-      (e: unknown) => {
-        if (!gone) setPreviewError(engineErrorText(e));
-      },
-    );
-    return () => {
-      gone = true;
-      clearVersionPreview(map);
-    };
-  }, [map, previewed, api, projectId]);
-  useEffect(() => setPreviewed(null), [projectId]);
+  // Version history: the panel, and an earlier railway version shown on the map (useVersionPreview.ts).
+  const { historyOpen, setHistoryOpen, previewed, setPreviewed, previewError } = useVersionPreview(
+    api,
+    projectId,
+    map,
+  );
   // A Commenter cannot change the network but can comment: the badge and the Create tab say so.
   const commenter = !editable && project?.myRole === "commenter" && !project.viaPublic;
   // The project's server connections (comments, results, simulations, demand, population, map data) and what
@@ -787,52 +764,20 @@ export function Workspace({
   const body = (
     <div className="flex h-full flex-col overflow-clip">
       {top}
-      {/* These notices are lines in the message console, with their buttons. */}
-      {drawings.clash && (
-        <ConsoleNotice
-          id="project.clash"
-          kind="warning"
-          source={t("tab.label")}
-          text={t("save.conflict", {
-            who: drawings.clash.by ?? t("save.someone"),
-            drawing: t(`drawing.${drawings.clash.kind}` as MessageKey),
-          })}
-          actions={[
-            { label: t("save.keepMine"), run: drawings.keepMine },
-            { label: t("save.takeTheirs"), run: drawings.takeTheirs, primary: true },
-          ]}
-        />
-      )}
-      {drawings.removal && (
-        <ConsoleNotice
-          id="project.bigRemoval"
-          kind="warning"
-          source={t("tab.label")}
-          text={t("history.bigRemoval", {
-            removed: drawings.removal.before - drawings.removal.after,
-            total: drawings.removal.before,
-          })}
-          actions={[
-            { label: t("history.saveAnyway"), run: drawings.saveRemoval },
-            { label: t("undo.undo"), run: drawings.undo, primary: true },
-          ]}
-        />
-      )}
-      {previewed && (
-        <ConsoleNotice
-          id="project.versionPreview"
-          kind={previewError ? "error" : "suggestion"}
-          source={t("history.title")}
-          text={
-            previewError ??
-            t("history.previewing", { n: previewed.version, when: formatDateTime(previewed.savedAt) })
-          }
-          actions={[
-            { label: t("history.back"), run: () => setHistoryOpen(true), primary: true },
-            { label: t("history.closePreview"), run: () => setPreviewed(null) },
-          ]}
-        />
-      )}
+      {/* These notices are lines in the message console, with their buttons (WorkspaceNotices.tsx). */}
+      <WorkspaceNotices
+        drawings={drawings}
+        preview={{
+          previewed,
+          error: previewError,
+          onBack: () => setHistoryOpen(true),
+          onClose: () => setPreviewed(null),
+        }}
+        agentChat={agentChat}
+        live={{ note: liveNote, data: liveData, hide: hideLiveNote }}
+        tab={tab}
+        onTab={onTab}
+      />
       {historyOpen && project && typeof api.versions === "function" && (
         <VersionHistory
           api={api}
@@ -845,46 +790,6 @@ export function Workspace({
             if (!onMap) onTab(phone ? "simulator" : "create");
           }}
           onClose={() => setHistoryOpen(false)}
-        />
-      )}
-      {agentChat && agentChat.participants.agents.length > 0 && agentChat.summaryKeptBy === null && (
-        <ConsoleNotice
-          id="agentChat.noKeeper"
-          kind="warning"
-          source={t("agentChat.tab")}
-          text={t("agentChat.keeper.missing")}
-          actions={[{ label: t("agentChat.keeper.choose"), run: () => onTab("preferences"), primary: true }]}
-        />
-      )}
-      {drawings.loadError && (
-        <ConsoleNotice
-          id="project.loadError"
-          kind="error"
-          source={t("tab.label")}
-          text={t("save.loadFailed", { error: drawings.loadError })}
-          actions={[{ label: t("save.retry"), run: drawings.reload }]}
-        />
-      )}
-      {liveNote && (
-        <ConsoleNotice
-          id="project.liveData"
-          kind="suggestion"
-          source={t("data.title")}
-          text={t(liveData.noImport ? "data.liveNoImport" : "data.liveNotice", {
-            tiles: liveData.tiles,
-            heights: liveData.heights,
-          })}
-          actions={[
-            ...(tab !== "preferences"
-              ? [
-                  {
-                    label: t(liveData.noImport ? "data.startImport" : "data.extendImport"),
-                    run: () => onTab("preferences"),
-                  },
-                ]
-              : []),
-            { label: t("data.hideLive"), run: hideLiveNote },
-          ]}
         />
       )}
       <main className="relative flex min-h-0 flex-1 flex-col overflow-clip md:flex-row">
@@ -1135,23 +1040,13 @@ export function Workspace({
           />
         )}
       </main>
-      {(calculated.stale || (others.stale && !othersAdopting)) && !calcBusy && (
-        <ConsoleNotice
-          id="project.resultsStale"
-          kind="warning"
-          source={t("console.source.results")}
-          text={
-            shownSimRiders
-              ? t("results.changedSinceRun", { when: runTime(shownSimRiders.finishedAt) })
-              : t(editable ? "results.staleBarRun" : "results.staleBar")
-          }
-          actions={
-            editable && tab !== "simulator"
-              ? [{ label: t("results.openSimLab"), run: () => onTab("simulator"), primary: true }]
-              : []
-          }
-        />
-      )}
+      <ResultsStaleNotice
+        shown={(calculated.stale || (others.stale && !othersAdopting)) && !calcBusy}
+        run={shownSimRiders}
+        editable={editable}
+        tab={tab}
+        onTab={onTab}
+      />
       {/* On the tabs without a map, the message console sits at the bottom of the page. */}
       {!onMap && <MessageConsole comments={consoleComments} agentChat={agentChat} />}
       {bottomTabs}
