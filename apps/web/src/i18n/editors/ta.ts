@@ -1454,6 +1454,10 @@ export const editorsTa = {
   "jp.engineFailed": "திட்டமிடுபவர் தோல்வி: {error}",
   "jp.streetLine": "தெரு வழித்தடம் “{name}” (ஒவ்வொரு {headway} நிமி, நெரிசல் நேரத்தில் ஒவ்வொரு {peak} நிமி)",
   "jp.railLines": "ரயில்: {names} · {trips} பயணங்கள்",
+  "jp.railFrom": "சூழ்நிலை {scenario} · {when} இயக்கம்",
+  "jp.railFromEarlier": "சூழ்நிலை {scenario} · முந்தைய இயக்கத்திலிருந்து",
+  "jp.railNoRun":
+    "இந்த சூழ்நிலைக்கு இன்னும் ரயில் கால அட்டவணை இல்லை: அதன் ரயில் வழிகளில் பயணிக்க Sim Lab இல் இயக்கவும்.",
   "jp.ferry": "படகு “{name}” (ஒவ்வொரு {headway})",
   "jp.cableCar": "கேபிள் கார் “{name}” (ஒவ்வொரு {headway})",
   "jp.noTimetable":

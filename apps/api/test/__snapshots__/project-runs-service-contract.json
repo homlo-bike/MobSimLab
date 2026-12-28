@@ -804,7 +804,8 @@
             "railway": "<railway doc>",
             "preferences": "<preferences doc>",
             "fleet": null,
-            "scenarios": null
+            "scenarios": null,
+            "rail-timetable": "<rail-timetable doc>"
           },
           ["cable-car"],
           { "scenario": "stage-2" }
@@ -814,9 +815,17 @@
     "calls": [
       ["projects.access", "<actor>", "p1", "edit"],
       ["projects.drawings", "<actor>", "p1", null, { "kind": "railway", "version": 14 }],
-      ["plugins.forProject", "<actor>", "p1"]
+      ["plugins.forProject", "<actor>", "p1"],
+      ["projects.saveDrawing", "<actor>", "p1", "rail-timetable", "<doc c6aa4555b87e6e69>", 13]
     ],
-    "out": { "lines": [], "findings": [], "error": null, "version": null, "updatedAt": null, "trips": 0 }
+    "out": {
+      "lines": [],
+      "findings": [],
+      "error": null,
+      "version": 14,
+      "updatedAt": "2026-12-23T09:00:00.000Z",
+      "trips": 146
+    }
   },
   "fileImport": {
     "threads": [

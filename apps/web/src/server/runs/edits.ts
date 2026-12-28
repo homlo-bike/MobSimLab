@@ -75,7 +75,16 @@ import {
   railwayPinned,
   railwayPublishing,
 } from "../railEdit";
-import { railwayIn, type StageAsk, type StageDone, stageOf, stageResult } from "../railStages";
+import {
+  projectScenarios,
+  railwayIn,
+  type StageAsk,
+  type StageDone,
+  stageOf,
+  stageResult,
+} from "../railStages";
+import type { RunTimetable } from "../../features/timetables/runTimetable";
+import { type RunTimetableDoc, withScenarioTimetable } from "../../features/timetables/scenarioTimetables";
 import { loadRailEngine } from "../../features/railways/engine";
 import type { LonLat, Network } from "../../features/railways/types";
 import type { SavedDepot } from "../../features/depots/types";
@@ -298,11 +307,22 @@ export async function railwayPublish(
   // As the railway tool publishes the scenario it shows.
   const where = stageOf(docs.scenarios, { scenario: ask.scenario });
   const railway = railwayIn((docs.railway ?? null) as Network | null, where.stage, where.base);
-  return withRailRules(docs, () =>
+  const done = await withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
       railwayPublishing(railway, prefs, (points) => api.heights(points)),
     ),
   );
+  if (!done.timetable) return done;
+  // As Run saves it: the scenario's own timetable, the other scenarios' kept (`runTimetable.ts`).
+  const timetable = withScenarioTimetable(
+    (docs["rail-timetable"] ?? null) as RunTimetableDoc | null,
+    done.timetable as RunTimetable,
+    where.stage ?? where.base,
+    where.base,
+    projectScenarios(docs.scenarios).map((s) => s.id),
+    new Date().toISOString(),
+  );
+  return { ...done, timetable };
 }
 
 /**

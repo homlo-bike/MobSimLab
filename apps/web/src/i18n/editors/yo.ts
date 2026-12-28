@@ -1384,6 +1384,10 @@ export const editorsYo = {
   "jp.engineFailed": "Olùṣètò kùnà: {error}",
   "jp.streetLine": "Ìlà òpópónà “{name}” (ní gbogbo ìṣẹ́jú {headway}, ìkọ̀lù ní gbogbo ìṣẹ́jú {peak})",
   "jp.railLines": "Ojú irin: {names} · ìrìn {trips}",
+  "jp.railFrom": "Ìṣẹ̀lẹ̀ {scenario} · ìṣiṣẹ́ ti {when}",
+  "jp.railFromEarlier": "Ìṣẹ̀lẹ̀ {scenario} · láti ìṣiṣẹ́ ìṣáájú",
+  "jp.railNoRun":
+    "Ìṣẹ̀lẹ̀ yìí kò tíì ní àkókò ìrìn ọkọ̀ ojú irin: ṣe é nínú Sim Lab láti wọ àwọn ọ̀nà ojú irin rẹ̀.",
   "jp.ferry": "Ọkọ̀ ojú omi “{name}” (ní gbogbo {headway})",
   "jp.cableCar": "Ọkọ̀ okùn “{name}” (ní gbogbo {headway})",
   "jp.noTimetable":

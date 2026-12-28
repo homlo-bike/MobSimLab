@@ -1429,6 +1429,10 @@ export const editorsPt = {
   "jp.engineFailed": "O planeador falhou: {error}",
   "jp.streetLine": "Linha em rua “{name}” (a cada {headway} min, no pico a cada {peak} min)",
   "jp.railLines": "Ferrovia: {names} · {trips} viagens",
+  "jp.railFrom": "Cenário {scenario} · execução de {when}",
+  "jp.railFromEarlier": "Cenário {scenario} · de uma execução anterior",
+  "jp.railNoRun":
+    "Este cenário ainda não tem horário ferroviário: execute-o no Sim Lab para viajar nas suas linhas ferroviárias.",
   "jp.ferry": "Balsa “{name}” (a cada {headway})",
   "jp.cableCar": "Teleférico “{name}” (a cada {headway})",
   "jp.noTimetable":

@@ -1471,6 +1471,10 @@ export const editorsRu = {
   "jp.engineFailed": "Сбой планировщика: {error}",
   "jp.streetLine": "Уличная линия «{name}» (каждые {headway} мин, в пик каждые {peak} мин)",
   "jp.railLines": "Рельсы: {names} · {trips} рейсов",
+  "jp.railFrom": "Сценарий {scenario} · запуск от {when}",
+  "jp.railFromEarlier": "Сценарий {scenario} · из прежнего запуска",
+  "jp.railNoRun":
+    "У этого сценария ещё нет расписания поездов: запустите его в Sim Lab, чтобы ездить по его железнодорожным линиям.",
   "jp.ferry": "Паром «{name}» (каждые {headway})",
   "jp.cableCar": "Канатная дорога «{name}» (каждые {headway})",
   "jp.noTimetable":

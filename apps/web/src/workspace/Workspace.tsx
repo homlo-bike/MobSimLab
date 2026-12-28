@@ -14,7 +14,7 @@ import { WorkspaceKeepers } from "./WorkspaceKeepers";
 import { useVersionPreview } from "./useVersionPreview";
 import { ResultsStaleNotice, WorkspaceNotices } from "./WorkspaceNotices";
 import { useRunTimetable } from "./useRunTimetable";
-import type { RunTimetable } from "../features/timetables/runTimetable";
+import { type RunTimetableDoc, scenarioTimetable } from "../features/timetables/runTimetable";
 import { useStoryMap } from "./useStoryMap";
 import { useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
@@ -25,7 +25,6 @@ import type { Region, RegionsDoc } from "../features/benefits/regions";
 import { CalcProgressBar, NotCalculatedNotice, RunSourceNotice } from "../projects/CalcProgress";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
-import type { Timetable } from "../features/journey-planner/types";
 import type { Network } from "../features/railways/types";
 import type { LinePaths } from "../features/railways/linePaths";
 import { PlannedModesProvider } from "../projects/plannedModes";
@@ -296,8 +295,12 @@ export function Workspace({
   // this page is in the background, so a tab left open there does not build it on the server again for each save
   // made in another tab, only once for the latest when it is shown again (useHeldWhileHidden).
   const backdropRailway = useHeldWhileHidden(railway);
-  // The trains of the rail service lines as last published in the railway tool, for the journey planner.
-  const railLines = drawings.doc<Timetable>("rail-timetable");
+  // The trains of the rail service lines as the scenario shown's latest Run saved them, for the journey planner.
+  const railLines = scenarioTimetable(
+    drawings.doc<RunTimetableDoc>("rail-timetable"),
+    scenarios.shown,
+    scenarios.base,
+  );
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
   const setups = drawings.doc<StreetSetup[]>("street-setups") ?? NO_SETUPS;
   // The riders of the latest full simulation of the scenario shown (useScenarioRiders.ts).
@@ -336,8 +339,11 @@ export function Workspace({
     railway,
     preferences,
     editable,
-    saved: drawings.doc<RunTimetable>("rail-timetable"),
+    saved: drawings.doc<RunTimetableDoc>("rail-timetable"),
     save: (tt) => drawings.set("rail-timetable", tt),
+    scenario: scenarios.shown,
+    base: scenarios.base,
+    scenarioIds: scenarios.list.map((x) => x.id),
   });
   // The project values the fleet's homes are planned with (a server rail build and a whole day's run), held while
   // the page is in the background as the railway is (backdropRailway).
