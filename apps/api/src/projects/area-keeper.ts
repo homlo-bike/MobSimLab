@@ -108,9 +108,15 @@ export class AreaKeeper implements OnApplicationBootstrap, BeforeApplicationShut
     listening.add(projects);
     projects.onDrawingSaved((id, kind) => {
       if (!FOLLOWED.has(kind)) return;
-      return this.mark(id).catch((e: unknown) =>
-        this.log.warn(`Project ${id}: could not mark the area: ${String(e)}`),
-      );
+      // Only the mark is waited for; planning the update (a queue job) goes on in the background.
+      return this.markRow(id, {})
+        .then((row) => {
+          if (row)
+            this.planMarked(id, row).catch((e: unknown) =>
+              this.log.warn(`Project ${id}: could not plan the area: ${String(e)}`),
+            );
+        })
+        .catch((e: unknown) => this.log.warn(`Project ${id}: could not mark the area: ${String(e)}`));
     });
   }
 
@@ -119,6 +125,15 @@ export class AreaKeeper implements OnApplicationBootstrap, BeforeApplicationShut
    * planner just switched to the automatic area). Nothing happens for a project with a drawn area.
    */
   async mark(projectId: string, o: { now?: boolean } = {}): Promise<void> {
+    const row = await this.markRow(projectId, o);
+    if (row) await this.planMarked(projectId, row, !!o.now);
+  }
+
+  /** Purpose: write the mark of `mark`. Output: the marks, or null for a project with a drawn area. */
+  private async markRow(
+    projectId: string,
+    o: { now?: boolean },
+  ): Promise<{ area_changed_at: Date; auto_area_at: Date | null } | null> {
     // Kept to the millisecond, as a JavaScript date holds it, so the update can tell whether it changed since.
     const at = o.now
       ? sql<Date>`date_trunc('milliseconds', now()) - make_interval(secs => ${QUIET_MS / 1000})`
@@ -131,8 +146,18 @@ export class AreaKeeper implements OnApplicationBootstrap, BeforeApplicationShut
       .where("deleted_at", "is", null)
       .returning(["area_changed_at", "auto_area_at"])
       .executeTakeFirst();
-    if (row?.area_changed_at)
-      await this.plan(projectId, dueAt(row.area_changed_at, row.auto_area_at) - Date.now(), !!o.now);
+    return row?.area_changed_at
+      ? { area_changed_at: row.area_changed_at, auto_area_at: row.auto_area_at }
+      : null;
+  }
+
+  /** Purpose: plan the update of a project just marked, when it is due. */
+  private planMarked(
+    projectId: string,
+    row: { area_changed_at: Date; auto_area_at: Date | null },
+    sooner = false,
+  ): Promise<void> {
+    return this.plan(projectId, dueAt(row.area_changed_at, row.auto_area_at) - Date.now(), sooner);
   }
 
   /**
