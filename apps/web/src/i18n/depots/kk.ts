@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsKk = {
   "drawing.depots": "автобус парктері",
   "create.depots": "Парктер",
+  "create.next.depot": "Келесі: көше желілерінің көліктері күнді бастап, аяқтайтын депоны орналастырыңыз.",
+  "create.next.depotGo": "Депоны орналастыру",
   "depot.title": "Автобус парктері",
   "depot.failed": "Депо тексеруі сәтсіз: {error}",
   "depot.failed.load": "Депо орналасу модулі жүктелмеді: {error}",

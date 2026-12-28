@@ -329,7 +329,7 @@ export const zh: Messages = {
   "create.street": "道路线路",
   "create.rail": "轨道线路",
   "create.noArea": "还没有研究区域。请先从 OpenStreetMap 导入街道和人口，用于路径规划和客流估算。",
-  "create.setArea": "在 GIS 中设置区域",
+  "create.setArea": "设置项目区域",
   "create.chooseFirst": "选择要绘制的内容开始。",
   "create.hiddenStreet": "项目未计划任何道路方式，因此隐藏了道路工具。",
   "create.hiddenRail": "项目未计划任何轨道方式，因此隐藏了轨道工具。",

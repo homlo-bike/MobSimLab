@@ -22,6 +22,7 @@ import type { SpanDoc } from "../kits/SpanLineEditor";
 import type { LineList as KitLineList } from "../kits/LinePicker";
 import type { WaterDoc } from "../kits/WaterRouteEditor";
 import { lazyNamed } from "../shell/lazy";
+import { ConsoleNotice } from "../shell/messageConsole";
 import { calendarFrom } from "./calendar";
 import {
   junctionTimingFrom,
@@ -211,6 +212,16 @@ export function CreateTools({
   );
   return (
     <>
+      {/* The next step once a street line is saved: its vehicles start and end the day in a depot. */}
+      {streetTool && savedStreet.length > 0 && !depots?.length && (
+        <ConsoleNotice
+          id="create.nextDepot"
+          kind="suggestion"
+          source={t("create.street")}
+          text={t("create.next.depot")}
+          actions={[{ label: t("create.next.depotGo"), run: () => setBuild("depots"), primary: true }]}
+        />
+      )}
       {streetTool && editedStreet === null && (
         <>
           {streetPalette(suggestFirst ? "suggest" : "lines")}

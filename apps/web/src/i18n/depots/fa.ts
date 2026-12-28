@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsFa = {
   "drawing.depots": "پارکینگ‌های اتوبوس",
   "create.depots": "پارکینگ‌ها",
+  "create.next.depot":
+    "گام بعد: پارکینگی بگذارید که وسایل نقلیهٔ خطوط خیابانی روز را از آنجا آغاز و در آن تمام کنند.",
+  "create.next.depotGo": "گذاشتن پارکینگ",
   "depot.title": "پارکینگ‌های اتوبوس",
   "depot.failed": "بررسی دپو ناموفق بود: {error}",
   "depot.failed.load": "ماژول چیدمان دپو بارگذاری نشد: {error}",

@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsAm = {
   "drawing.depots": "የአውቶቡስ ማቆሚያ ጣቢያዎች",
   "create.depots": "ማቆሚያ ጣቢያዎች",
+  "create.next.depot": "ቀጣይ፦ የመንገድ መስመሮቹ ተሽከርካሪዎች ቀኑን የሚጀምሩበትና የሚያበቁበትን ዴፖ ያስቀምጡ።",
+  "create.next.depotGo": "ዴፖ ያስቀምጡ",
   "depot.title": "የአውቶቡስ ማቆሚያ ጣቢያዎች",
   "depot.failed": "የዴፖ ፍተሻ አልተሳካም፦ {error}",
   "depot.failed.load": "የዴፖ አቀማመጥ ሞጁል አልተጫነም፦ {error}",

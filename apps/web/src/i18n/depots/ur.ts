@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsUr = {
   "drawing.depots": "بس ڈپو",
   "create.depots": "ڈپو",
+  "create.next.depot": "اگلا قدم: ایک ڈپو رکھیں، جہاں سڑک کی لائنوں کی گاڑیاں دن شروع اور ختم کرتی ہیں۔",
+  "create.next.depotGo": "ڈپو رکھیں",
   "depot.title": "بس ڈپو",
   "depot.failed": "ڈپو کی جانچ ناکام: {error}",
   "depot.failed.load": "ڈپو ترتیب کا ماڈیول لوڈ نہیں ہوا: {error}",

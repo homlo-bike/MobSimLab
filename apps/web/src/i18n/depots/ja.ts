@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsJa = {
   "drawing.depots": "道路車庫",
   "create.depots": "車庫",
+  "create.next.depot": "次へ：路線の車両が一日を始め、終える車庫を配置します。",
+  "create.next.depotGo": "車庫を配置",
   "depot.title": "道路車庫",
   "depot.failed": "車庫の検査に失敗しました：{error}",
   "depot.failed.load": "車庫配置モジュールを読み込めませんでした：{error}",

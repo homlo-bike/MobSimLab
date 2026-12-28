@@ -27,7 +27,7 @@ import { TopBar } from "./shell/TopBar";
 import { type SettingsSection, UserMenu } from "./shell/UserMenu";
 import { serverName } from "./shell/serverNames";
 import { NewVersionBar } from "./shell/newVersion";
-import { largerTargetsOn } from "./shell/coarsePointer";
+import { isPhone, largerTargetsOn } from "./shell/coarsePointer";
 
 // Screens downloaded when first opened, so the sign-in page and the projects list load quickly.
 const AdminPanel = lazyNamed(() => import("./admin/AdminPanel"), "AdminPanel");
@@ -339,9 +339,11 @@ function Shell({
           api={api}
           meId={user.id}
           canCreate={canCreate}
-          onOpen={(p, fresh = false, tab) =>
-            go({ page: "project", id: p.id, tab: tab ?? (fresh ? "create" : "simulator"), fresh })
-          }
+          onOpen={(p, fresh = false, tab) => {
+            // A new project opens on Create, to start drawing; on a phone, where Create is hidden, on Sim Lab.
+            const create = fresh && !isPhone();
+            go({ page: "project", id: p.id, tab: tab ?? (create ? "create" : "simulator"), fresh: create });
+          }}
         />
       </div>
       {setup}

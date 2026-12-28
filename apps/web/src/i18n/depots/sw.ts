@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsSw = {
   "drawing.depots": "karakana za mabasi",
   "create.depots": "Karakana",
+  "create.next.depot": "Ifuatayo: weka bohari, ambapo magari ya njia za barabarani huanza na kumaliza siku.",
+  "create.next.depotGo": "Weka bohari",
   "depot.title": "Karakana za mabasi",
   "depot.failed": "Ukaguzi wa karakana umeshindwa: {error}",
   "depot.failed.load": "Moduli ya mpangilio wa karakana haikupakia: {error}",

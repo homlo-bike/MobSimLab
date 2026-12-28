@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsAr = {
   "drawing.depots": "مرائب الحافلات",
   "create.depots": "المرائب",
+  "create.next.depot": "الخطوة التالية: ضع مستودعًا تبدأ منه مركبات خطوط الشوارع يومها وتنهيه فيه.",
+  "create.next.depotGo": "وضع مستودع",
   "depot.title": "مرائب الحافلات",
   "depot.failed": "فشل فحص المستودع: {error}",
   "depot.failed.load": "لم تُحمَّل وحدة تخطيط المستودع: {error}",

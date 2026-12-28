@@ -340,7 +340,7 @@ export const tr: Messages = {
   "create.rail": "Raylı hatlar",
   "create.noArea":
     "Henüz çalışma alanı yok. Rota ve yolcu tahminlerinin kullanılabilmesi için önce OpenStreetMap'ten sokakları ve nüfusu içe aktarın.",
-  "create.setArea": "Alanı CBS'de belirle",
+  "create.setArea": "Proje alanını belirle",
   "create.chooseFirst": "Başlamak için ne çizeceğinizi seçin.",
   "create.hiddenStreet": "Projede cadde ulaşım türü planlanmadığı için cadde araçları gizli.",
   "create.hiddenRail": "Projede raylı ulaşım türü planlanmadığı için raylı araçlar gizli.",
