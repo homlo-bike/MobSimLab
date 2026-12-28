@@ -67,6 +67,7 @@ export const areaTr = {
   "aw.data.area": "Proje alanı: {names}. İçe aktarmalar yalnızca bu çokgenleri kapsar, {area} km².",
   "aw.pop.none": "Henüz proje alanı yok. Proje tercihleri'nde çizin.",
   "aw.pop.box": "Proje alanının çokgenleri: {km2} km². İçe aktarmalar yalnızca onları kapsar.",
+  "aw.pop.view": "Henüz proje alanı yok: içe aktarma gördüğünüz haritayı kapsar.",
   "aw.tiles.other": "{count} harita karosu",
   "aw.count.other": "{count} çokgen",
   "aw.out.title": "Proje alanının dışındaki harita verileri indirilsin mi?",

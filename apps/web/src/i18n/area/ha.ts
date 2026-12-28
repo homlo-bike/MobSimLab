@@ -68,6 +68,7 @@ export const areaHa = {
   "aw.data.area": "Yankin aiki: {names}. Shigo da bayanai yana rufe waɗannan polygons kawai, km² {area}.",
   "aw.pop.none": "Babu yankin aiki tukuna. Zana shi a Zaɓuɓɓukan aiki.",
   "aw.pop.box": "Polygons na yankin aiki: km² {km2}. Shigo da bayanai yana rufe su kawai.",
+  "aw.pop.view": "Babu yankin aiki tukuna: shigo da bayanan zai rufe taswirar da kuke gani.",
   "aw.tiles.other": "tayil {count} na taswira",
   "aw.count.other": "siffofi {count}",
   "aw.out.title": "A sauke bayanan taswira a wajen yankin aikin?",

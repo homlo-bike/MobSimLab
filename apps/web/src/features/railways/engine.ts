@@ -418,10 +418,12 @@ export const fetchRailOverview = async (b: [number, number, number, number]): Pr
 
 /**
  * Purpose: fetch every railway of the project's OpenStreetMap import as OSM XML, to take existing railways over;
- * null when the project has no import (or in the static viewer).
+ * without an import, read live for the project area or, for a project without an area yet, for the map view `view`.
+ * Null when there is nothing to read them for (or in the static viewer).
  */
-export const fetchRailArea = async (): Promise<string | null> => {
-  const res = await fetch(withProject("/api/street-network/rail-area"));
+export const fetchRailArea = async (view?: [number, number, number, number]): Promise<string | null> => {
+  const bbox = view ? `?bbox=${view.map((v) => v.toFixed(2)).join(",")}` : "";
+  const res = await fetch(withProject(`/api/street-network/rail-area${bbox}`));
   if (res.status === 204 || res.status === 404) return null;
   if (!res.ok) throw new Error(tNow("rail.osmUnavailable"));
   return res.text();

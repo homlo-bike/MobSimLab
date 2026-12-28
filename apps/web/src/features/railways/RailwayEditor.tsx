@@ -39,6 +39,8 @@ import type {
 import { markChecked } from "./takeover";
 import { OsmChangesSection } from "./OsmChangesSection";
 import { TakeoverPanel } from "./TakeoverPanel";
+import { boxRing, mapViewBox } from "../area/viewBox";
+import type { Bbox } from "../area/drawnBox";
 import type { Timetable } from "../journey-planner/types";
 import { useEditHandles } from "./useEditHandles";
 import { useEditorKeys } from "./useEditorKeys";
@@ -86,8 +88,11 @@ interface Props {
   onTopologyChange?: (topology: unknown) => void;
   /** Railway tile loader (OSM XML) for existing railways; tests inject a fake. */
   fetchRails?: TileFetcher;
-  /** Every railway of the project's OSM import (OSM XML, null without one), to take over; tests inject a fake. */
-  fetchArea?: () => Promise<string | null>;
+  /**
+   * Every railway of the project's OSM import (OSM XML, null without one), to take over; without an import and an
+   * area, those of the map view `view`. Tests inject a fake.
+   */
+  fetchArea?: (view?: Bbox) => Promise<string | null>;
   /** The overview of existing railways in a box, drawn while zoomed out past the railway tiles. */
   fetchOverview?: (b: [number, number, number, number]) => Promise<FeatureCollection>;
   /** Ground heights at points (m, null without data) for the tracks' vertical profiles; tests inject a fake. */
@@ -272,7 +277,21 @@ export function RailwayEditor({
     () => !!doc && !!area?.length && outsideDrawings({ railway: doc }, area).length > 0,
     [doc, area],
   );
-  const areaRings = useMemo(() => (area ?? []).map((a) => a.ring), [area]);
+  const projectRings = useMemo(() => (area ?? []).map((a) => a.ring), [area]);
+  // A project without an area yet (one that follows its drawing, with nothing drawn) takes railways over from the
+  // map view, as it was when the tool was picked.
+  const takeoverBox = useMemo(
+    () => (tool === "takeover" && !projectRings.length ? mapViewBox(map) : null),
+    [tool, projectRings.length, map],
+  );
+  const areaRings = useMemo(
+    () => (takeoverBox ? [boxRing(takeoverBox)] : projectRings),
+    [takeoverBox, projectRings],
+  );
+  const fetchTakeover = useCallback(
+    () => (takeoverBox ? fetchArea(takeoverBox) : fetchArea()),
+    [fetchArea, takeoverBox],
+  );
   const docRef = useRef(doc);
   docRef.current = doc;
   const local = useCallback(
@@ -570,7 +589,7 @@ export function RailwayEditor({
       view,
       optsKey,
       areaRings,
-      fetchArea,
+      fetchArea: fetchTakeover,
       setDoc,
       setSel,
       setTool,
@@ -587,7 +606,7 @@ export function RailwayEditor({
             doc={doc}
             area={areaRings}
             areaKey={areaKey}
-            fetchArea={fetchArea}
+            fetchArea={fetchTakeover}
             onNoImport={setTakeoverNoImport}
             onTakeOver={takeOverFor(doc, view)}
           />

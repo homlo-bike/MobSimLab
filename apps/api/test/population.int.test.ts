@@ -184,6 +184,22 @@ describe("population layers", () => {
     const empty = (await as("alice").get(base())).body;
     expect(empty).toMatchObject({ area: null, layers: [] });
     expect((await as("alice").post(`${base()}/imports`, { source: "ghsl" })).status).toBe(400);
+    // Without an area yet, an import covers the map view it is given (an area that follows the drawing).
+    const bad = await as("alice").post(`${base()}/imports`, { source: "ghsl", view: [6.2, 49.6, 6.1, 49.7] });
+    expect(bad.status).toBe(400);
+    const huge = await as("alice").post(`${base()}/imports`, { source: "ghsl", view: [0, 40, 10, 50] });
+    expect(huge.status).toBe(400);
+    expect(huge.body.message).toMatch(/map view .* zoom in/);
+    const viewed = await as("alice").post(`${base()}/imports`, {
+      source: "ghsl",
+      view: [6.09, 49.59, 6.13, 49.62],
+    });
+    expect(viewed.status).toBe(201);
+    const vl = await waitReady(viewed.body.layer.id);
+    expect(vl).toMatchObject({ status: "ready" });
+    expect(vl.options.bbox).toEqual([6.09, 49.59, 6.13, 49.62]);
+    expect(vl.featureCount).toBeGreaterThan(0);
+    await as("alice").del(`${base()}/layers/${vl.id}`);
     const [w, s, e, n] = [6.086, 49.591, 6.134, 49.619];
     const ring = [
       [w, s],

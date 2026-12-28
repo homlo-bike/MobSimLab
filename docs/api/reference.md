@@ -1609,10 +1609,13 @@ Answer `200` (application/json): `{ places: [{ id, kind, lonlat, name? }] }`; 50
 
 OSM XML with every railway of the project's OpenStreetMap import, or read live for its area
 
+Query: `project` (read access checked) and, optionally, `bbox=west,south,east,north`: the map view, read for a project without an area yet.
+
 Who may call it: Owners, Admins, Users and Viewers.
 
 | Parameter | In | Type | Required | About |
 | --- | --- | --- | --- | --- |
+| `bbox` | query | string | no |  |
 | `project` | query | string | no |  |
 
 Answer `200` (application/xml): OSM XML; 204 when the project has no import and no area small enough to read live; 502 or 504 when OpenStreetMap is unavailable.
@@ -2213,12 +2216,14 @@ Body (JSON):
 | `year` | integer | no |  |
 | `name` | string | no |  |
 | `confidence` | "high" \\| "medium" \\| "low" | no |  |
+| `view` | any[] | no |  |
 | *one of, form 2* | | | |
 | `source` | "ghsl" | yes |  |
 | `epoch` | integer | no |  |
 | `resolution` | "3ss" \\| "30ss" | no |  |
 | `name` | string | no |  |
 | `confidence` | "high" \\| "medium" \\| "low" | no |  |
+| `view` | any[] | no |  |
 
 Answer `201` (application/json): `{ layer }`, importing; poll `GET layers/:layerId` until it is ready or failed.
 

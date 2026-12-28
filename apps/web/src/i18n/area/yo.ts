@@ -68,6 +68,7 @@ export const areaYo = {
   "aw.data.area": "Agbègbè iṣẹ́: {names}. Àwọn ìkówọlé bo àwọn polygon wọ̀nyí nìkan, {area} km².",
   "aw.pop.none": "Kò sí agbègbè iṣẹ́ akanṣe síbẹ̀. Ya á nínú Àwọn ààyò iṣẹ́ akanṣe.",
   "aw.pop.box": "Àwọn polygon agbègbè iṣẹ́: {km2} km². Àwọn ìkówọlé bo wọ́n nìkan.",
+  "aw.pop.view": "Kò sí agbègbè iṣẹ́ àkànṣe síbẹ̀: gbígbéwọlé yóò bo máàpù tí o ń rí.",
   "aw.tiles.other": "táìlì máàpù {count}",
   "aw.count.other": "àwòrán onígun {count}",
   "aw.out.title": "Ṣe kí a gba dátà máàpù jáde lóde agbègbè iṣẹ́ náà?",

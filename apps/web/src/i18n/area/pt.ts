@@ -68,6 +68,7 @@ export const areaPt = {
   "aw.data.area": "Área do projeto: {names}. As importações cobrem só estes polígonos, {area} km².",
   "aw.pop.none": "Ainda não há área do projeto. Desenhe-a nas Preferências do projeto.",
   "aw.pop.box": "Os polígonos da área do projeto: {km2} km². As importações cobrem só eles.",
+  "aw.pop.view": "Ainda não há área do projeto: a importação cobre o mapa que você vê.",
   "aw.tiles.one": "{count} bloco de mapa",
   "aw.tiles.other": "{count} blocos de mapa",
   "aw.count.one": "{count} polígono",

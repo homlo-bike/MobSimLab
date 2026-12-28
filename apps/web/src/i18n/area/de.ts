@@ -70,6 +70,7 @@ export const areaDe = {
   "aw.data.area": "Projektgebiet: {names}. Die Importe decken nur diese Polygone ab, {area} km².",
   "aw.pop.none": "Noch kein Projektgebiet. Zeichnen Sie es in den Projekteinstellungen.",
   "aw.pop.box": "Die Polygone des Projektgebiets: {km2} km². Die Importe decken nur sie ab.",
+  "aw.pop.view": "Noch kein Projektgebiet: Der Import deckt die Karte ab, die Sie sehen.",
   "aw.tiles.one": "{count} Kartenkachel",
   "aw.tiles.other": "{count} Kartenkacheln",
   "aw.count.one": "{count} Polygon",

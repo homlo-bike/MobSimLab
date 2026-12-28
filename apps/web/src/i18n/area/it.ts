@@ -69,6 +69,7 @@ export const areaIt = {
   "aw.data.area": "Area del progetto: {names}. Le importazioni coprono solo questi poligoni, {area} km².",
   "aw.pop.none": "Ancora nessuna area del progetto. Disegnala in Preferenze del progetto.",
   "aw.pop.box": "I poligoni dell'area del progetto: {km2} km². Le importazioni coprono solo loro.",
+  "aw.pop.view": "Nessuna area di progetto ancora: l’importazione copre la mappa che vedi.",
   "aw.tiles.one": "{count} tassello di mappa",
   "aw.tiles.other": "{count} tasselli di mappa",
   "aw.count.one": "{count} poligono",

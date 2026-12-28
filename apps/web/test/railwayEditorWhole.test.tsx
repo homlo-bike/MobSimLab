@@ -216,6 +216,25 @@ describe("Railway editor wiring", () => {
     expect(screen.getByRole("button", { name: /Delete track/ })).toBeTruthy();
   });
 
+  it("takes railways over from the map view in a project without an area yet, and from the area once it has one", async () => {
+    setDataProject("p-view", null);
+    const fetchArea = vi.fn(async () => osmArea(50));
+    const { rerender } = await open(null, { optsKey: "take-view", fetchArea });
+    fireEvent.click(screen.getByRole("button", { name: /OSM rail/ }));
+    expect(await screen.findByRole("button", { name: /^Take over \(1\)/ }, { timeout: 10_000 })).toBeTruthy();
+    // The map view, rounded in to 0.01°.
+    expect(fetchArea).toHaveBeenLastCalledWith([6.99, 50.89, 7.01, 50.91]);
+    const ring: [number, number][] = [
+      [6.9, 50.8],
+      [7.1, 50.8],
+      [7.1, 51],
+      [6.9, 51],
+      [6.9, 50.8],
+    ];
+    rerender({ optsKey: "take-view", fetchArea, area: [{ ring }] });
+    await waitFor(() => expect(fetchArea).toHaveBeenLastCalledWith());
+  });
+
   it("lists what OSM changed under taken-over tracks after a new import, and marks it checked", async () => {
     setDataProject("p-osm", "import-1");
     let area = osmArea(50);

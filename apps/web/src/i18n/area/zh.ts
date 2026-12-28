@@ -63,6 +63,7 @@ export const areaZh = {
   "aw.data.area": "项目区域：{names}。导入只覆盖这些多边形，{area} km²。",
   "aw.pop.none": "还没有项目范围。请在项目偏好设置中绘制。",
   "aw.pop.box": "项目区域的多边形：{km2} km²。导入只覆盖它们。",
+  "aw.pop.view": "尚无项目区域：导入将覆盖您当前看到的地图。",
   "aw.tiles.other": "{count} 个地图瓦片",
   "aw.count.other": "{count} 个多边形",
   "aw.out.title": "下载项目区域外的地图数据？",

@@ -68,6 +68,7 @@ export const areaZu = {
   "aw.data.area": "Indawo yephrojekthi: {names}. Ukungenisa kumboza lezi zipholigoni kuphela, km² {area}.",
   "aw.pop.none": "Ayikho indawo yephrojekthi okwamanje. Yidwebe kokuthandayo kwephrojekthi.",
   "aw.pop.box": "Izipholigoni zendawo yephrojekthi: km² {km2}. Ukungenisa kumboza zona kuphela.",
+  "aw.pop.view": "Akukabi khona indawo yephrojekthi: ukungenisa kuzomboza imephu oyibonayo.",
   "aw.tiles.one": "ithayela lemephu elingu-{count}",
   "aw.tiles.other": "amathayela emephu angu-{count}",
   "aw.count.one": "i-polygon engu-{count}",
