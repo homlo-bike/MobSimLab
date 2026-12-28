@@ -209,8 +209,6 @@ export const zu: Messages = {
   "new.name": "Igama lephrojekthi",
   "new.area": "Indawo",
   "new.areaPlaceholder": "Isibonelo: Ngasechibini, umngcele wedolobha",
-  "new.areaNote":
-    "Imigwaqo neziteshi kungeniswa kusuka ku-OpenStreetMap. Ungaphinda udwebe indawo kamuva ku-GIS.",
   "new.startFrom": "Qala kusuka ku-",
   "new.empty": "Inethiwekhi engenalutho",
   "new.emptyHint": "Indawo kuphela",
@@ -347,6 +345,11 @@ export const zu: Messages = {
     "Ayikho indawo yokufunda okwamanje. Qala ngokungenisa imigwaqo nenani labantu kusuka ku-OpenStreetMap ukuze uhlele imizila futhi ulinganise abagibeli.",
   "create.setArea": "Setha indawo ku-GIS",
   "create.chooseFirst": "Khetha ozokudweba ukuze uqale.",
+  "create.hiddenStreet":
+    "Iphrojekthi ayihleli noma iyiphi imodi yomgwaqo, ngakho amathuluzi omgwaqo afihliwe.",
+  "create.hiddenRail":
+    "Iphrojekthi ayihleli noma iyiphi imodi kaloliwe, ngakho amathuluzi kaloliwe afihliwe.",
+  "create.changeModes": "Shintsha amamodi",
   "create.readOnlyTitle": "Ukubuka kuphela",
   "create.readOnly":
     "Ungayibuka le phrojekthi kodwa awukwazi ukuyishintsha. Cela umnikazi ukufinyelela koMhleli.",
@@ -636,11 +639,13 @@ export const zu: Messages = {
   "tour.layers.body":
     "Shintsha phakathi kwamamephu emigwaqo nezithombe zasemoyeni, futhi ubonise noma ufihle izendlalelo zephrojekthi.",
   "tour.simulator.title": "Ukulingisa",
-  "tour.simulator.body": "Sebenzisa ukuhlolwa komthamo kajantshi futhi uhlele uhambo emizileni oyidwebile.",
+  "tour.simulator.body":
+    "Qhuba lonke uhlelo noma isikhathi esisodwa kuseva, futhi uhlele uhambo emigqeni oyidwebile.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Hlela imigwaqo yamabhasi namathilamu, futhi ubale imephu yomsindo ezungeze imizila.",
+  "tour.gis.body":
+    "Hlela imigwaqo, dweba izindawo nezindawo zesidingo, khetha inani labantu futhi ulinganise ukufinyelela ngezinyawo.",
   "tour.tables.title": "Amathebula",
-  "tour.tables.body": "Izilinganiso zezindleko zokwakha nokusebenzisa imizila.",
+  "tour.tables.body": "Izindleko, izinzuzo, abagibeli, imali yokugibela nokuhlolwa kwemigqa.",
   "tour.save.title": "Kugcinelwa wena",
   "tour.save.body":
     "Izinguquko zigcinwa ephrojekthini ngemuva nje kokuthi uzenze. Lokhu kubonisa ukuthi zigciniwe yini.",

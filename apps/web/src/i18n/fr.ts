@@ -210,8 +210,6 @@ export const fr: Messages = {
   "new.name": "Nom du projet",
   "new.area": "Zone",
   "new.areaPlaceholder": "Par exemple : bord du lac, limites de la ville",
-  "new.areaNote":
-    "Les rues et les arrêts sont importés d’OpenStreetMap. Vous pourrez redessiner la zone plus tard dans SIG.",
   "new.startFrom": "Partir de",
   "new.empty": "Réseau vide",
   "new.emptyHint": "Juste la zone",
@@ -347,6 +345,10 @@ export const fr: Messages = {
     "Pas encore de zone d’étude. Importez d’abord les rues et la population depuis OpenStreetMap pour le tracé et l’estimation des voyageurs.",
   "create.setArea": "Définir la zone dans SIG",
   "create.chooseFirst": "Choisissez ce que vous voulez dessiner pour commencer.",
+  "create.hiddenStreet": "Le projet ne prévoit aucun mode routier, les outils routiers sont donc masqués.",
+  "create.hiddenRail":
+    "Le projet ne prévoit aucun mode ferroviaire, les outils ferroviaires sont donc masqués.",
+  "create.changeModes": "Changer les modes",
   "create.readOnlyTitle": "Lecture seule",
   "create.readOnly":
     "Vous pouvez consulter ce projet mais pas le modifier. Demandez un accès éditeur au propriétaire.",
@@ -635,12 +637,12 @@ export const fr: Messages = {
     "Passez des cartes routières à l’imagerie aérienne, et affichez ou masquez les couches du projet.",
   "tour.simulator.title": "Simuler",
   "tour.simulator.body":
-    "Lancez le test de capacité ferroviaire et planifiez des trajets sur les lignes dessinées.",
+    "Simulez tout le système ou une période sur le serveur, et planifiez des trajets sur les lignes dessinées.",
   "tour.gis.title": "SIG",
   "tour.gis.body":
-    "Aménagez les rues pour les bus et les tramways, et calculez la carte de bruit autour des lignes.",
+    "Aménagez les rues, dessinez les régions et les zones de demande, choisissez la population et mesurez la couverture à pied.",
   "tour.tables.title": "Tableaux",
-  "tour.tables.body": "Estimations des coûts de construction et d’exploitation des lignes.",
+  "tour.tables.body": "Coûts, bénéfices, fréquentation, recettes tarifaires et évaluation des lignes.",
   "tour.save.title": "Enregistré pour vous",
   "tour.save.body":
     "Les modifications sont enregistrées dans le projet peu après. Ceci indique si elles le sont.",

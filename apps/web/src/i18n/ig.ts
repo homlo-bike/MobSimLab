@@ -209,8 +209,6 @@ export const ig: Messages = {
   "new.name": "Aha ọrụ",
   "new.area": "Mpaghara",
   "new.areaPlaceholder": "Dịka ọmụmaatụ: N'akụkụ ọdọ mmiri, oke obodo",
-  "new.areaNote":
-    "A na-ebubata okporo ụzọ na ebe nkwụsị site na OpenStreetMap. Ị nwere ike ise mpaghara ahụ ọzọ ma emechaa na GIS.",
   "new.startFrom": "Malite site na",
   "new.empty": "Netwọk efu",
   "new.emptyHint": "Naanị mpaghara ahụ",
@@ -343,6 +341,9 @@ export const ig: Messages = {
     "Enwebeghị mpaghara ọmụmụ. Buru ụzọ bubata okporo ụzọ na ọnụ ọgụgụ ndị mmadụ site na OpenStreetMap maka nhazi ụzọ na atụmatụ ndị njem.",
   "create.setArea": "Debe mpaghara na GIS",
   "create.chooseFirst": "Họrọ ihe ị ga-ese ka ịmalite.",
+  "create.hiddenStreet": "Ọrụ ahụ ezubeghị ụdị njem okporo ụzọ ọ bụla, ya mere e zoro ngwaọrụ okporo ụzọ.",
+  "create.hiddenRail": "Ọrụ ahụ ezubeghị ụdị njem ụgbọ oloko ọ bụla, ya mere e zoro ngwaọrụ ụgbọ oloko.",
+  "create.changeModes": "Gbanwee ụdị njem",
   "create.readOnlyTitle": "Naanị ilele",
   "create.readOnly":
     "Ị nwere ike ilele ọrụ a mana ị nweghị ike ịgbanwe ya. Rịọ onye nwe ya maka ohere Onye ndezi.",
@@ -628,11 +629,12 @@ export const ig: Messages = {
   "tour.layers.title": "Map ntọala na ọkwa",
   "tour.layers.body": "Gbanwee n'etiti map okporo ụzọ na foto site n'elu, ma gosi ma ọ bụ zoo ọkwa ọrụ.",
   "tour.simulator.title": "Ịme ka ezigbo",
-  "tour.simulator.body": "Mee ule ikike ụzọ ụgbọ oloko ma hazie njem n'ahịrị ndị ị sere.",
+  "tour.simulator.body": "Gbaa usoro niile ma ọ bụ otu oge na sava, ma mee atụmatụ njem n'ahịrị ndị ị sere.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Hazie okporo ụzọ maka bọs na tram, ma gbakọọ map mkpọtụ gburugburu ahịrị.",
+  "tour.gis.body":
+    "Hazie okporo ụzọ, see mpaghara na mpaghara ọchịchọ, họrọ ọnụ ọgụgụ mmadụ ma tụọ mkpuchi ije ụkwụ.",
   "tour.tables.title": "Tebụl",
-  "tour.tables.body": "Atụmatụ ego iwu na ọrụ ahịrị.",
+  "tour.tables.body": "Ọnụ ahịa, uru, ndị njem, ego ụgwọ njem na nyocha nke ahịrị.",
   "tour.save.title": "A na-echekwara gị",
   "tour.save.body":
     "A na-echekwa mgbanwe n'ime ọrụ obere oge ka i mechara ha. Nke a na-egosi ma e chekwara ha.",

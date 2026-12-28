@@ -17,8 +17,8 @@ export const guideIt: Guide = [
     body: [
       "**MSL** ti riporta alla pagina dei progetti (sul telefono lo fa la freccia indietro). Accanto c'è il nome del progetto: se puoi modificare il progetto, fai clic sul nome per cambiarlo, poi premi Invio o fai clic altrove per tenere il nuovo nome, oppure Esc per lasciarlo com'era.",
       "Il simbolo dopo il nome dice se il tuo lavoro è salvato. Tutto viene salvato un attimo dopo ogni modifica; non c'è un pulsante Salva. Un **segno di spunta verde** significa salvato, le **frecce grigie** significano salvataggio in corso, un **avviso giallo** significa che la connessione è caduta e le modifiche restano su questo dispositivo mentre MobSimLab continua a riprovare, e un **errore rosso** significa che il server ha rifiutato la modifica: fai clic per riprovare. Passa il puntatore sul simbolo per leggere i dettagli.",
-      "Seguono le schede: **Simulatore**, **Crea**, **Schema**, **GIS**, **Tabelle** e **Preferenze**, più una scheda per ogni plugin usato dal progetto. Sul telefono sono in basso sullo schermo.",
-      "A destra ci sono **Annulla** e **Ripeti** (anche ⌘Z o Ctrl+Z, e ⌘⇧Z o Ctrl+Y), la **campanella** con le verifiche di tutte le modalità e la tua immagine, che apre il tuo menu.",
+      "Seguono le schede: **Sim Lab**, **Crea**, **Schema**, **GIS**, **Tabelle** e **Preferenze**, più una scheda per ogni plugin usato dal progetto. Sul telefono sono in basso sullo schermo.",
+      "A destra ci sono **Annulla** e **Ripeti** (anche ⌘Z o Ctrl+Z, e ⌘⇧Z o Ctrl+Y), la **Cronologia delle versioni**, le persone che hanno il progetto aperto e la tua foto, che apre il tuo menu.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideIt: Guide = [
   },
   {
     id: "simulator",
-    title: "Simulatore",
+    title: "Sim Lab",
     body: [
-      "**Verifica il sistema** fa girare le linee del progetto per un periodo a tua scelta (ora di punta del mattino, mezzogiorno, ora di punta della sera, sera o altri orari) e ti dice se le linee ferroviarie stanno sui binari, se treni e autobus rispettano gli orari, se i piccoli ritardi si spengono, quanti treni potrebbe portare ogni linea e se tutti ci stanno. Guarda la riproduzione sulla mappa.",
-      "**Tempo di viaggio A → B** pianifica viaggi porta a porta sulla tua rete: fai clic su A, poi su B, e scegli **Partenza alle** o **Arrivo entro**.",
-      "La **Simulazione stradale** fa girare le tue linee su strada nel traffico, con auto e semafori, dai loro depositi e ritorno, sul server. **Anni** simula un giorno tipico per ogni tipo di giorno e li somma sugli anni o sulle date scelti.",
-      "Le simulazioni sono salvate con il progetto, così altri possono aprirle.",
+      "**Verifica il sistema** esegue il progetto sul server: una **Simulazione completa** sugli anni di simulazione oppure **Un periodo** di una giornata. Spunta cosa deve calcolare: **Trova la capacità massima**, **Stime dei passeggeri**, **Simula le punte stradali** (le linee stradali nel traffico, dai depositi e ritorno) e **Conta i conflitti tra veicoli**.",
+      "La console dei messaggi mostra ogni passo mentre viene eseguito; poi guarda la riproduzione sulla mappa. Gli anni di simulazione si impostano in **Preferenze**, **Calendario e anni**.",
+      "**Tempo di viaggio A → B** pianifica viaggi porta a porta sulla tua rete dopo che è stata eseguita una simulazione completa: fai clic su A, poi su B, e scegli **Partenza alle** o **Arrivo entro**.",
+      "Le esecuzioni restano in **Simulazioni salvate** con lo scenario simulato, così altri possono aprirle. Le Tabelle prendono i passeggeri dall'ultima simulazione completa con **Stime dei passeggeri**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideIt: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Strade**: tocca una strada per disporla tu stesso, tratto per tratto (corsie bus, binari del tram, chiusa alle auto), dove OpenStreetMap sbaglia o per provare una modifica. La tua disposizione è usata dagli strumenti di linea e dalla simulazione stradale. La stessa vista misura la **copertura a piedi** intorno alle fermate, la **distanza tra le fermate** lungo ogni linea e la **mappa del rumore**.",
-      "**Aree**: disegna o importa aree e inserisci ciò che sai su di esse (popolazione, posti di lavoro, valore del terreno), che ha la priorità sui dati aperti. Le **Zone di domanda** sono le zone del modello di domanda.",
-      "**Popolazione** importa WorldPop o GHSL, o i tuoi file, e sceglie il livello usato dal progetto. **Dati cartografici** conserva con il progetto una copia di OpenStreetMap e delle quote del terreno, così gli strumenti sono più veloci e tutti vedono gli stessi dati.",
+      "**Strade**: tocca una strada per disegnarne tu la sezione, tratto per tratto (corsie bus, bici e tram, velocità, linee aeree), dove OpenStreetMap sbaglia o per provare una modifica. Gli strumenti delle linee e la simulazione stradale usano la tua sezione.",
+      "**Aree**: disegna o importa aree e inserisci ciò che sai di loro (popolazione, posti di lavoro, valore dei terreni), che ha la precedenza sui dati aperti. Sotto, **Popolazione** importa WorldPop o GHSL, o i tuoi file, e sceglie il livello usato dal progetto.",
+      "Le **Zone di domanda** sono le zone del modello di domanda. Sotto, **A piedi fino a una fermata** misura la copertura a piedi e la distanza tra le fermate, e **Accesso alle opportunità** ciò che le persone possono raggiungere. La mappa del rumore è un livello: attivala dal pulsante dei livelli.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideIt: Guide = [
     title: "Preferenze",
     body: [
       "La scheda **Preferenze** contiene ciò che vale per l'intero progetto: descrizione e area, valuta, tempo di percorrenza nel traffico, regole di progetto per modalità, veicoli (i veicoli del catalogo usati dal progetto, i tuoi veicoli e la flotta), calendario e anni, i valori del modello di domanda e i plugin usati dal progetto. Le modifiche lì valgono ovunque il valore sia usato; **Usa il valore della libreria** ne ripristina uno.",
+      "**Area del progetto** e **Dati della mappa** (se OpenStreetMap e le quote del terreno vengono scaricati o letti dal vivo) si trovano in cima alla scheda.",
     ],
   },
   {
     id: "checks",
     title: "Verifiche e commenti",
     body: [
-      "La **campanella** elenca le verifiche di tutte le modalità, prima gli errori, con le linee, le ferrovie e i depositi a cui si riferiscono. Scegline una per andarci.",
-      "Commentatori, editor e proprietari possono lasciare commenti sulla mappa e sui disegni; la campanella ti avvisa anche dei nuovi commenti nei tuoi progetti.",
+      "La scheda **Controlli** della console dei messaggi, in fondo allo schermo, elenca i controlli di ogni modo, prima gli errori, con le linee, le ferrovie e i depositi interessati. Scegline uno per andarci.",
+      "Commentatori, Editor e Proprietari possono lasciare commenti sulla mappa e sui disegni. La scheda **Commenti** della console dei messaggi li elenca.",
     ],
   },
   {

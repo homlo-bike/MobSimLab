@@ -208,8 +208,6 @@ export const sw: Messages = {
   "new.name": "Jina la mradi",
   "new.area": "Eneo",
   "new.areaPlaceholder": "Kwa mfano: Ufukweni, mpaka wa jiji",
-  "new.areaNote":
-    "Barabara na vituo vinaletwa kutoka OpenStreetMap. Unaweza kuchora eneo upya baadaye kwenye GIS.",
   "new.startFrom": "Anza kutoka",
   "new.empty": "Mtandao mtupu",
   "new.emptyHint": "Eneo tu",
@@ -342,6 +340,9 @@ export const sw: Messages = {
     "Bado hakuna eneo la utafiti. Leta kwanza barabara na idadi ya watu kutoka OpenStreetMap kwa njia na makadirio ya abiria.",
   "create.setArea": "Weka eneo kwenye GIS",
   "create.chooseFirst": "Chagua cha kuchora ili kuanza.",
+  "create.hiddenStreet": "Mradi haupangi njia yoyote ya barabarani, kwa hiyo zana za barabarani zimefichwa.",
+  "create.hiddenRail": "Mradi haupangi njia yoyote ya reli, kwa hiyo zana za reli zimefichwa.",
+  "create.changeModes": "Badilisha njia za usafiri",
   "create.readOnlyTitle": "Kutazama tu",
   "create.readOnly":
     "Unaweza kuutazama mradi huu lakini si kuubadilisha. Mwombe mmiliki ufikiaji wa Mhariri.",
@@ -627,11 +628,13 @@ export const sw: Messages = {
   "tour.layers.body":
     "Badilisha kati ya ramani za barabara na picha za angani, na onyesha au ficha tabaka za mradi.",
   "tour.simulator.title": "Kuiga",
-  "tour.simulator.body": "Endesha jaribio la uwezo wa reli na upange safari kwenye njia ulizochora.",
+  "tour.simulator.body":
+    "Endesha mfumo mzima au kipindi kimoja kwenye seva, na upange safari kwenye njia ulizochora.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Panga barabara kwa mabasi na tramu, na ukokotoe ramani ya kelele kuzunguka njia.",
+  "tour.gis.body":
+    "Panga barabara, chora maeneo na kanda za mahitaji, chagua idadi ya watu na upime ufikiaji kwa miguu.",
   "tour.tables.title": "Majedwali",
-  "tour.tables.body": "Makadirio ya gharama za ujenzi na uendeshaji wa njia.",
+  "tour.tables.body": "Gharama, manufaa, abiria, mapato ya nauli na tathmini ya njia.",
   "tour.save.title": "Huhifadhiwa kwa ajili yako",
   "tour.save.body":
     "Mabadiliko huhifadhiwa kwenye mradi muda mfupi baada ya kuyafanya. Hapa unaona kama yamehifadhiwa.",

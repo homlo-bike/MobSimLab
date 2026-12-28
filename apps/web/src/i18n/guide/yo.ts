@@ -17,8 +17,8 @@ export const guideYo: Guide = [
     body: [
       "**MSL** ń mú ọ padà sí ojú-ìwé àwọn iṣẹ́ àkànṣe (lórí fóònù, ọfà ìpadàsẹ́yìn ló ń ṣe é). Lẹ́gbẹ̀ẹ́ rẹ̀ ni orúkọ iṣẹ́ àkànṣe náà wà: tí o bá lè yí iṣẹ́ àkànṣe náà padà, tẹ orúkọ náà láti yí i padà, lẹ́yìn náà tẹ Enter tàbí tẹ ibòmíràn láti pa orúkọ tuntun mọ́, tàbí Escape láti fi sílẹ̀ bí ó ṣe wà.",
       "Àmì tó wà lẹ́yìn orúkọ ń sọ bóyá a ti fi iṣẹ́ rẹ pamọ́. A ń fi ohun gbogbo pamọ́ láìpẹ́ lẹ́yìn àyípadà kọ̀ọ̀kan; kò sí bọ́tìnì Fipamọ́. **Àmì àyẹ̀wò aláwọ̀ ewé** túmọ̀ sí a ti fi pamọ́, **àwọn ọfà aláwọ̀ eérú** túmọ̀ sí à ń fipamọ́, **ìkìlọ̀ aláwọ̀ ofeefee** túmọ̀ sí ìsopọ̀ ti já, a sì ń tọ́jú àwọn àyípadà rẹ sórí ẹ̀rọ yìí nígbà tí MobSimLab ń gbìyànjú síwájú, àti **àṣìṣe pupa** túmọ̀ sí olùpèsè kọ àyípadà náà: tẹ̀ ẹ́ láti tún gbìyànjú. Tọ́ka sí àmì náà láti ka àwọn àlàyé.",
-      "Àwọn táàbù ń tẹ̀lé e: **Afarawé**, **Ṣẹ̀dá**, **Àwòrán àtòjọ**, **GIS**, **Àwọn tábìlì** àti **Àwọn àyànfẹ́**, pẹ̀lú táàbù kan fún afikún kọ̀ọ̀kan tí iṣẹ́ àkànṣe náà ń lò. Lórí fóònù wọ́n wà ní ìsàlẹ̀ ojú-ìbòjú.",
-      "Ní ọ̀tún ni **Dá padà** àti **Tún ṣe** (àti ⌘Z tàbí Ctrl+Z, àti ⌘⇧Z tàbí Ctrl+Y), **agogo** pẹ̀lú àwọn àyẹ̀wò gbogbo ọ̀nà ìrìnnà, àti àwòrán rẹ, èyí tó ń ṣí àtòjọ rẹ.",
+      "Àwọn táàbù ń tẹ̀lé e: **Sim Lab**, **Ṣẹ̀dá**, **Àwòrán àtòjọ**, **GIS**, **Àwọn tábìlì** àti **Àwọn àyànfẹ́**, pẹ̀lú táàbù kan fún afikún kọ̀ọ̀kan tí iṣẹ́ àkànṣe náà ń lò. Lórí fóònù wọ́n wà ní ìsàlẹ̀ ojú-ìbòjú.",
+      "Ní ọ̀tún ni **Ṣàtúnṣe padà** àti **Ṣe é lẹ́ẹ̀kan sí i** wà (bákan náà ⌘Z tàbí Ctrl+Z, àti ⌘⇧Z tàbí Ctrl+Y), **Ìtàn ẹ̀yà**, àwọn tí wọ́n ṣí iṣẹ́ náà, àti àwòrán rẹ, tí ó ń ṣí àkójọ rẹ.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideYo: Guide = [
   },
   {
     id: "simulator",
-    title: "Afarawé",
+    title: "Sim Lab",
     body: [
-      "**Dán ètò náà wò** ń ṣiṣẹ́ àwọn ọ̀nà iṣẹ́ àkànṣe náà fún àkókò tí o yàn (ìkún òwúrọ̀, ọ̀sán, ìkún ìrọ̀lẹ́, ìrọ̀lẹ́ tàbí àwọn àkókò mìíràn) ó sì ń sọ fún ọ bóyá àwọn ọ̀nà ojú irin wọ àwọn ojú irin, bóyá àwọn ọkọ̀ ojú irin àti bọ́ọ̀sì ń ṣiṣẹ́ ní àkókò, bóyá àwọn ìdádúró kékeré ń parẹ́, ọkọ̀ ojú irin mélòó ni ọ̀nà kọ̀ọ̀kan lè gbé àti bóyá gbogbo ènìyàn wọlé. Wo ìtúnṣe lórí máàpù.",
-      "**Àkókò ìrìn-àjò A → B** ń ṣètò ìrìn láti ẹnu ọ̀nà dé ẹnu ọ̀nà lórí ìsopọ̀ rẹ: tẹ A, lẹ́yìn náà B, kí o sì yan **Gbéra ní** tàbí **Dé kí ó tó**.",
-      "**Àfarawé ọ̀nà òpópónà** ń ṣiṣẹ́ àwọn ọ̀nà òpópónà rẹ nínú súnkẹrẹ-fàkẹrẹ, pẹ̀lú àwọn ọkọ̀ àti iná ọ̀nà, láti àwọn ibùdó ọkọ̀ wọn àti padà, lórí olùpèsè. **Ọdún** ń ṣiṣẹ́ ọjọ́ àpẹẹrẹ kan ti irú ọjọ́ kọ̀ọ̀kan ó sì ń kó wọn jọ láàrín àwọn ọdún tàbí ọjọ́ tí o yàn.",
-      "A ń fi àwọn ìṣiṣẹ́ pamọ́ pẹ̀lú iṣẹ́ àkànṣe náà kí àwọn ẹlòmíràn lè ṣí wọn.",
+      "**Dán ètò náà wò** ń ṣiṣẹ́ iṣẹ́ náà lórí olupin: **Ìṣàfarawé kíkún** jákèjádò àwọn ọdún àfarawé, tàbí **Àkókò kan** ti ọjọ́ kan. Fi àmì sí ohun tí ó yẹ kí ó ṣírò: **Wá agbára gbígbà tó ga jù**, **Ìṣirò àwọn èrò**, **Ṣàfarawé ìgbà ìkún òpópónà** (àwọn ìlà òpópónà nínú ọkọ̀ tí ń lọ, láti ibùdó wọn àti padà) àti **Ka ìjàmbá àwọn ọkọ̀**.",
+      "Àpótí ìfiránṣẹ́ ń fi ìgbésẹ̀ kọ̀ọ̀kan hàn bí ó ṣe ń ṣiṣẹ́; lẹ́yìn náà wo àtúnṣe lórí máàpù. A ń ṣètò àwọn ọdún àfarawé ní **Àwọn àyànfẹ́**, **Kàlẹ́ńdà àti ọdún**.",
+      "**Àkókò ìrìn-àjò A → B** ń ṣètò ìrìn-àjò láti ilẹ̀kùn dé ilẹ̀kùn lórí nẹ́tíwọ̀ọ̀kì rẹ lẹ́yìn tí àfarawé kíkún bá ti ṣiṣẹ́: tẹ A, lẹ́yìn náà B, kí o yan **Gbéra ní** tàbí **Dé kí ó tó**.",
+      "A ń pa àwọn ìṣiṣẹ́ mọ́ sí **Àwọn ìṣàfarawé tí a tọ́jú** pẹ̀lú ìṣẹ̀lẹ̀ tí wọ́n ṣiṣẹ́, kí àwọn mìíràn lè ṣí wọn. Àwọn Tábìlì ń mú iye èrò láti inú àfarawé kíkún tó kẹ́yìn tí ó ní **Ìṣirò àwọn èrò**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideYo: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Àwọn òpópónà**: tẹ òpópónà kan láti ṣètò rẹ̀ fúnra rẹ, apá lẹ́yìn apá (ọ̀nà bọ́ọ̀sì, ojú irin tírámù, tí a ti ti ọ̀nà fún àwọn ọkọ̀), níbi tí OpenStreetMap ti ṣìṣe tàbí láti dán àyípadà wò. Àwọn irinṣẹ́ ọ̀nà àti àfarawé ọ̀nà òpópónà ń lo ìṣètò rẹ. Ìwòye kan náà ń wọn **ibi tí a lè rìn dé** yí àwọn ibùdúró ká, **àlàfo ibùdúró** lẹ́gbẹ̀ẹ́ ọ̀nà kọ̀ọ̀kan àti **máàpù ariwo**.",
-      "**Àwọn agbègbè**: fa tàbí kó àwọn àgbègbè wọlé kí o sì tẹ ohun tí o mọ̀ nípa wọn (iye ènìyàn, iṣẹ́, iye ilẹ̀), èyí tó ṣáájú dátà ṣíṣí. **Àwọn agbègbè ìbéèrè** jẹ́ àwọn agbègbè àwòṣe ìbéèrè ìrìn-àjò.",
-      "**Iye ènìyàn** ń kó WorldPop tàbí GHSL, tàbí àwọn fáìlì tìrẹ wọlé, ó sì ń yan ìpele tí iṣẹ́ àkànṣe náà ń lò. **Dátà máàpù** ń pa ẹ̀dà OpenStreetMap àti gíga ilẹ̀ mọ́ pẹ̀lú iṣẹ́ àkànṣe náà, kí àwọn irinṣẹ́ lè yára, kí gbogbo ènìyàn sì rí dátà kan náà.",
+      "**Àwọn òpópónà**: tẹ òpópónà kan láti ṣètò rẹ̀ fúnra rẹ, apá kan sí apá kan (ọ̀nà bọ́ọ̀sì, kẹ̀kẹ́ àti tram, ìyára, wáyà òkè), níbi tí OpenStreetMap ti ṣe àṣìṣe tàbí láti dán ìyípadà wò. Àwọn irinṣẹ́ ìlà àti àfarawé ọ̀nà ń lo ètò rẹ.",
+      "**Àwọn agbègbè**: ya tàbí kó àwọn agbègbè wọlé kí o sì tẹ ohun tí o mọ̀ nípa wọn (iye ènìyàn, iṣẹ́, iye ilẹ̀), èyí tí ó ṣáájú dátà ṣíṣí. Ní ìsàlẹ̀ wọn, **Iye ènìyàn** ń kó WorldPop tàbí GHSL, tàbí fáìlì tìrẹ wọlé, ó sì ń yan ìpele tí iṣẹ́ náà ń lò.",
+      "**Àwọn agbègbè ìbéèrè** ni àwọn agbègbè àwòṣe ìbéèrè. Ní ìsàlẹ̀ wọn, **Rírìn dé ibùdókọ̀** ń wọn ìbòòrí ìrìn ẹsẹ̀ àti àlàfo ibùdókọ̀, **Ìráyè sí àwọn ibi** sì ń wọn ibi tí àwọn ènìyàn lè dé. Máàpù ariwo jẹ́ ìpele kan: tàn án láti bọ́tìnì àwọn ìpele.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideYo: Guide = [
     title: "Àwọn àyànfẹ́",
     body: [
       "Táàbù **Àwọn àyànfẹ́** ní ohun tó kan gbogbo iṣẹ́ àkànṣe náà: àpèjúwe rẹ̀ àti agbègbè, owó, àkókò ìrìn nínú súnkẹrẹ-fàkẹrẹ, àwọn òfin àwòrán fún ọ̀nà ìrìnnà kọ̀ọ̀kan, àwọn ọkọ̀ (àwọn ọkọ̀ àtòjọ tí iṣẹ́ àkànṣe náà ń lò, àwọn ọkọ̀ tìrẹ àti àkójọ ọkọ̀), kàlẹ́ńdà àti àwọn ọdún, àwọn iye àwòṣe ìbéèrè ìrìn-àjò àti àwọn afikún tí iṣẹ́ àkànṣe náà ń lò. Àwọn àyípadà níbẹ̀ kan ibikíbi tí a bá ti lo iye náà; **Lo iye ti ilé ìkàwé** ń dá iye kan padà.",
+      "**Agbègbè iṣẹ́ akanṣe** àti **Dátà máàpù** (bóyá a ń ṣe ìgbàsílẹ̀ OpenStreetMap àti gíga ilẹ̀ tàbí a ń kà wọ́n tààrà) wà ní òkè táàbù náà.",
     ],
   },
   {
     id: "checks",
     title: "Àwọn àyẹ̀wò àti àwọn àròyé",
     body: [
-      "**Agogo** ń ṣe àtòjọ àwọn àyẹ̀wò gbogbo ọ̀nà ìrìnnà, àwọn àṣìṣe lákọ̀ọ́kọ́, pẹ̀lú àwọn ọ̀nà, ojú irin àti ibùdó ọkọ̀ tí wọ́n kàn. Yan ọ̀kan láti lọ sí ọ̀dọ̀ rẹ̀.",
-      "Àwọn aláròyé, àwọn olóòtú àti àwọn olùní lè fi àròyé sílẹ̀ lórí máàpù àti lórí àwọn àwòrán; agogo náà tún ń sọ fún ọ nípa àwọn àròyé tuntun nínú àwọn iṣẹ́ àkànṣe rẹ.",
+      "Táàbù **Àyẹ̀wò** ti àpótí ìfiránṣẹ́, ní ìsàlẹ̀ ojú-ìbojú, ń to àwọn àyẹ̀wò gbogbo ọ̀nà ìrìnnà, àṣìṣe ní àkọ́kọ́, pẹ̀lú àwọn ìlà, ojú-irin àti ibùdó tí wọ́n kàn. Yan ọ̀kan láti lọ síbẹ̀.",
+      "Àwọn olùsọ̀rọ̀, Olóòtú àti Onínǹkan lè fi àsọyé sílẹ̀ lórí máàpù àti lórí àwọn àwòrán. Táàbù **Àsọyé** ti àpótí ìfiránṣẹ́ ń to wọ́n.",
     ],
   },
   {

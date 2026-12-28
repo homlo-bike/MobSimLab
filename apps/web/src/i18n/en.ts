@@ -207,7 +207,6 @@ export const en = {
   "new.name": "Project name",
   "new.area": "Area",
   "new.areaPlaceholder": "For example: Lakeside, city boundary",
-  "new.areaNote": "Streets and stops are imported from OpenStreetMap. You can redraw the area later in GIS.",
   "new.startFrom": "Start from",
   "new.empty": "Empty network",
   "new.emptyHint": "Just the area",
@@ -337,6 +336,9 @@ export const en = {
     "No study area yet. Import streets and population from OpenStreetMap first for routing and passenger estimates.",
   "create.setArea": "Set area in GIS",
   "create.chooseFirst": "Choose what to draw to start.",
+  "create.hiddenStreet": "The project plans no street mode, so the street tools are hidden.",
+  "create.hiddenRail": "The project plans no rail mode, so the rail tools are hidden.",
+  "create.changeModes": "Change the modes",
   "create.readOnlyTitle": "View only",
   "create.readOnly": "You can look at this project but not change it. Ask the owner for Editor access.",
 
@@ -619,11 +621,13 @@ export const en = {
   "tour.layers.title": "Basemap and layers",
   "tour.layers.body": "Switch between street maps and aerial imagery, and show or hide the project's layers.",
   "tour.simulator.title": "Simulate",
-  "tour.simulator.body": "Run the rail capacity test and plan journeys over the lines you drew.",
+  "tour.simulator.body":
+    "Run the whole system or one period on the server, and plan journeys over the lines you drew.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Set up streets for buses and trams, and compute the noise map round the lines.",
+  "tour.gis.body":
+    "Lay out streets, draw regions and demand zones, choose the population and measure walk coverage.",
   "tour.tables.title": "Tables",
-  "tour.tables.body": "Construction and operating cost estimates for the lines.",
+  "tour.tables.body": "Costs, benefits, ridership, fares and the appraisal of the lines.",
   "tour.save.title": "Saved for you",
   "tour.save.body":
     "Changes are saved to the project a moment after you make them. This shows whether they are.",

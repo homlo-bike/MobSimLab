@@ -17,8 +17,8 @@ export const guideZu: Guide = [
     body: [
       "I-**MSL** ikubuyisela ekhasini lamaphrojekthi (efonini, umcibisholo wokubuyela emuva wenza lokho). Eduze kwayo kunegama lephrojekthi: uma ungashintsha iphrojekthi, chofoza igama ukulihlele, bese ucindezela u-Enter noma uchofoze kwenye indawo ukuze ulondoloze igama elisha, noma u-Escape ukuze lihlale njengoba linjalo.",
       "Uphawu olulandela igama lukutshela ukuthi umsebenzi wakho ulondoloziwe yini. Konke kulondolozwa ngokuzenzakalelayo ngemva kwesikhashana kuguquko ngalunye; asikho isikhinkhi sokulondoloza. **Uphawu oluluhlaza** lusho ukuthi kulondoloziwe, **imicibisholo empunga** isho ukuthi kuyalondolozwa, **isexwayiso esiphuzi** sisho ukuthi uxhumano lunqamukile futhi izinguquko zakho zigcinwe kule divayisi ngenkathi i-MobSimLab izama futhi, kanti **iphutha elibomvu** lisho ukuthi iseva yala inguquko: lichofoze ukuze uzame futhi. Beka isikhombi phezu kophawu ukuze ufunde imininingwane.",
-      "Amathebhu alandela: **Isilingisi**, **Dala**, **Imephu yesikimu**, **GIS**, **Amatafula** ne-**Okuthandwayo**, kanye nethebhu eyodwa kwesinye nesinye isengezo iphrojekthi esisebenzisayo. Efonini asezansi kwesikrini.",
-      "Ngakwesokudla kukhona **Hlehlisa** ne-**Phinda**, (kanye no-⌘Z noma Ctrl+Z, no-⌘⇧Z noma Ctrl+Y), **insimbi** enokuhlolwa kwayo yonke imizila, kanye nesithombe sakho, esivula imenyu yakho.",
+      "Amathebhu alandela: **Sim Lab**, **Dala**, **Imephu yesikimu**, **GIS**, **Amatafula** ne-**Okuthandwayo**, kanye nethebhu eyodwa kwesinye nesinye isengezo iphrojekthi esisebenzisayo. Efonini asezansi kwesikrini.",
+      "Ngakwesokudla kukhona **Hlehlisa** no-**Phinda** (futhi ⌘Z noma Ctrl+Z, no-⌘⇧Z noma Ctrl+Y), **Umlando wezinguqulo**, abantu abavule iphrojekthi, nesithombe sakho, esivula imenyu yakho.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideZu: Guide = [
   },
   {
     id: "simulator",
-    title: "Isilingisi",
+    title: "Sim Lab",
     body: [
-      "I-**Hlola uhlelo** igijimisa imizila yephrojekthi isikhathi osikhethile (ukuphithizela kwasekuseni, emini, ukuphithizela kwakusihlwa, kusihlwa noma ezinye) futhi ikutshela ukuthi imizila ihambisana yini namathrekhi, ukuthi izitimela namabhasi ayasebenza ngesikhathi, ukuthi ukulibaziseka okuncane kuyanyamalala, ukuthi izitimela ezingaki umzila ngamunye ongazithwala nokuthi wonke umuntu uyafika yini. Bheka okuphumayo emephini.",
-      "I-**Isikhathi sohambo A → B** ihlela uhambo oluvela emnyango luye komunye kunethiwekhi yakho: chofoza u-A, bese u-B, bese ukhetha **Suka ngo-** noma **Fika ngaphambi kuka-**.",
-      "I-**Ukulingisa komgwaqo** igijimisa imizila yakho yomgwaqo ekuhambeni kwezimoto, ngezimoto nezibani zomgwaqo, kusukela emadephweni abo futhi libuye, kuseva. I-**Iminyaka** igijimisa usuku olulodwa lomfanekiso lohlobo ngalunye losuku bese ibhekelela ngaphezu kweminyaka noma izinsuku ozikhethile.",
-      "Okuphuma ekugijimeni kugcinwa nephrojekthi, ukuze abanye bakwazi ukukuvula.",
+      "**Hlola uhlelo** iqhuba iphrojekthi kuseva: **Ukulingisa okuphelele** kuyo yonke iminyaka yokulingisa, noma **Isikhathi esisodwa** losuku. Maka okufanele kubalwe: **Thola umthamo omkhulu**, **Ukulinganisa kwabagibeli**, **Lingisa izikhathi eziphezulu zomgwaqo** (imigqa yasemigwaqweni ethrafikini, isuka emadepho futhi ibuyele) kanye no-**Bala ukungqubuzana kwezimoto**.",
+      "Ikhonsoli yemilayezo ibonisa isinyathelo ngasinye njengoba siqhuba; bese ubuka ukudlalwa kabusha ebalazweni. Iminyaka yokulingisa isethwa ku-**Okuthandwayo**, **Ikhalenda neminyaka**.",
+      "**Isikhathi sohambo A → B** ihlela uhambo olusuka emnyango kuya emnyango kunethiwekhi yakho ngemva kokuthi ukulingisa okugcwele sekuqhubile: chofoza u-A, bese u-B, ukhethe **Suka ngo-** noma **Fika ngaphambi kuka-**.",
+      "Ukuqhuba kugcinwa ngaphansi kwe-**Ukulingisa okugciniwe** kanye nesimo esikuqhubile, ukuze abanye bakuvule. AmaThebula athatha inani labagibeli ekulingiseni okugcwele kokugcina okune-**Ukulinganisa kwabagibeli**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideZu: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Imigwaqo**: chofoza umgwaqo ukuwulungiselele ngokwakho, ingxenye ngengxenye (umzila webhasi, ujantshi womahamba-phambili, ovaliwe ezimotweni), lapho i-OpenStreetMap iphutha noma ukuze uhlole ushintsho. Amathuluzi omgwaqo nokulingisa komgwaqo asebenzisa ukulungiselela kwakho. Umbono ofanayo uphinde ukalwe **ibanga lokuhamba** eduze kweziteshi, **ibanga phakathi kweziteshi** ngomzila ngamunye ne-**imephu yomsindo**.",
-      "**Izifunda**: dweba noma ungenise izindawo bese wengeza lokho okwaziyo ngazo (inani labantu, imisebenzi, inani lomhlaba), okuza ngaphambi kwedatha evulekile. **Izindawo zesidingo** yizindawo zemodeli yesidingo sohambo.",
-      "I-**Inani yabantu** ingenisa i-WorldPop noma i-GHSL, noma amafayela akho, bese ikhetha isendlalelo iphrojekthi esisebenzisayo. I-**Idatha yemephu** igcina ikhophi ye-OpenStreetMap nokuphakama komhlaba nephrojekthi, ukuze amathuluzi asheshe futhi wonke umuntu abone idatha efanayo.",
+      "**Imigwaqo**: thepha umgwaqo ukuze uwuhlele ngokwakho, isigaba ngesigaba (imizila yamabhasi, amabhayisikili namathilamu, isivinini, izintambo ezingaphezulu), lapho i-OpenStreetMap inephutha khona noma ukuhlola ushintsho. Amathuluzi emigqa nokulingisa umgwaqo kusebenzisa uhlelo lwakho.",
+      "**Izifunda**: dweba noma ungenise izindawo bese ufaka okwaziyo ngazo (inani labantu, imisebenzi, inani lomhlaba), okuqala ngaphambi kwedatha evulekile. Ngaphansi kwazo, **Inani yabantu** ingenisa i-WorldPop noma i-GHSL, noma amafayela akho, futhi ikhethe isendlalelo esisetshenziswa yiphrojekthi.",
+      "**Izindawo zesidingo** yizindawo zemodeli yesidingo. Ngaphansi kwazo, **Ukuhamba uye esitobhini** ilinganisa ukufinyelela ngokuhamba ngezinyawo nebanga phakathi kwezitobhi, kanti **Ukufinyelela ezindaweni** ilinganisa lapho abantu bangafinyelela khona. Ibalazwe lomsindo liyisendlalelo: livule enkinobheni yezendlalelo.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideZu: Guide = [
     title: "Okuthandwayo",
     body: [
       "Ithebhu ye-**Okuthandwayo** iqukethe okuthinta yonke iphrojekthi: incazelo yayo nesifunda, imali, isikhathi sohambo ezimotweni, imithetho yokuklama yendlela yokuthutha ngayinye, izimoto (izimoto zekhathalogi iphrojekthi esizisebenzisayo, ezakho nenqwaba), ikhalenda neminyaka, amanani emodeli yesidingo sohambo nezengezo iphrojekthi esizisebenzisayo. Izinguquko lapho zithinta noma ikuphi lapho inani lisetshenziswa khona; **Sebenzisa inani lomtapo wolwazi** libuyisela inani elilodwa.",
+      "**Indawo yephrojekthi** kanye ne-**Idatha yemephu** (ukuthi i-OpenStreetMap nokuphakama komhlaba kuyalandwa noma kufundwa ngqo) kuphezulu kwethebhu.",
     ],
   },
   {
     id: "checks",
     title: "Ukuhlolwa nezimvo",
     body: [
-      "**Insimbi** ibala ukuhlolwa kwayo yonke imizila, amaphutha kuqala, kanye nemizila, izitimela namadepho ethinteke. Khetha owodwa ukuze uye kuwo.",
-      "Abaphawuli, abahleli nabanikazi bangashiya izimvo emephini nasemidwebeni; insimbi ikutshela futhi ngezimvo ezintsha emaphrojekthini akho.",
+      "Ithebhu ethi **Ukuhlola** yekhonsoli yemilayezo, ngezansi kwesikrini, ibala ukuhlolwa kwayo yonke imodi, amaphutha kuqala, nemigqa, ojantshi namadepho ahlobene nawo. Khetha okukodwa ukuze uye kukho.",
+      "Abaphawuli, Abahleli Nabanikazi bangashiya amazwana ebalazweni nasemidwebeni. Ithebhu ethi **Ukuphawula** yekhonsoli yemilayezo iyawabala.",
     ],
   },
   {

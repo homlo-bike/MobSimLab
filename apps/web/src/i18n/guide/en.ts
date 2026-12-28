@@ -20,8 +20,8 @@ export const guideEn: Guide = [
     body: [
       "**MSL** takes you back to the projects home (on a phone, the back arrow does). Next to it is the project's name: if you may change the project, click the name to rename it, then press Enter or click elsewhere to keep the new name, or Escape to leave it as it was.",
       "The symbol after the name says whether your work is saved. Everything is saved a moment after each change; there is no Save button. A **green check** means saved, **grey arrows** mean saving, a **yellow warning** means the connection dropped and your changes are kept on this device while MobSimLab keeps trying, and a **red error** means the server refused the change: click it to try again. Point at the symbol to read the details.",
-      "The tabs follow: **Simulator**, **Create**, **Schematic**, **GIS**, **Tables** and **Preferences**, plus a tab for each plugin the project uses. On a phone they are along the bottom of the screen.",
-      "On the right are **Undo** and **Redo** (also ⌘Z or Ctrl+Z, and ⌘⇧Z or Ctrl+Y), the **bell** with the checks of every mode, and your picture, which opens your menu.",
+      "The tabs follow: **Sim Lab**, **Create**, **Schematic**, **GIS**, **Tables** and **Preferences**, plus a tab for each plugin the project uses. On a phone they are along the bottom of the screen.",
+      "On the right are **Undo** and **Redo** (also ⌘Z or Ctrl+Z, and ⌘⇧Z or Ctrl+Y), **Version history**, the people who have the project open, and your picture, which opens your menu.",
     ],
   },
   {
@@ -63,12 +63,12 @@ export const guideEn: Guide = [
   },
   {
     id: "simulator",
-    title: "Simulator",
+    title: "Sim Lab",
     body: [
-      "**Test the system** runs the project's lines for a period you pick (morning peak, midday, evening peak, evening, or other times) and tells you whether the rail lines fit the tracks, whether trains and buses run on time, whether small delays die out, how many trains each line could carry and whether everyone fits. Watch the replay on the map.",
-      "**Journey time A → B** plans door-to-door journeys over your network: click A, then B, and choose **Depart at** or **Arrive by**.",
-      "**Road simulation** runs your street lines in traffic, with cars and traffic lights, from their depots and back, on the server. **Years** runs one typical day of each day type and adds them up over the years or dates you choose.",
-      "Runs are saved with the project so others can open them.",
+      "**Test the system** runs the project on the server: a **Full simulation** over the simulation years, or **One period** of a day. Tick what it should work out: **Find maximum capacity**, **Ridership estimates**, **Simulate street peaks** (street lines in traffic, from their depots and back) and **Count vehicle conflicts**.",
+      "The message console shows each step as it runs; then watch the replay on the map. The simulation years are set in **Preferences**, **Calendar and years**.",
+      "**Journey time A → B** plans door-to-door journeys over your network once a full simulation has run: click A, then B, and choose **Depart at** or **Arrive by**.",
+      "Runs are kept under **Saved simulations** with the scenario they ran, so others can open them. The Tables take their ridership from the latest full simulation with **Ridership estimates**.",
     ],
   },
   {
@@ -82,9 +82,9 @@ export const guideEn: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Streets**: tap a street to lay it out yourself, section by section (bus lanes, tram tracks, closed to cars), where OpenStreetMap is wrong or to test a change. Your layout is used by the line tools and the road simulation. The same view measures **walk coverage** round the stops, **stop spacing** along each line, and the **noise map**.",
-      "**Regions**: draw or import areas and enter what you know about them (population, jobs, land value), which takes priority over open data. **Demand zones** are the zones of the demand model.",
-      "**Population** imports WorldPop or GHSL, or your own files, and chooses the layer the project uses. **Map data** keeps a copy of OpenStreetMap and terrain heights with the project, so the tools are faster and everyone sees the same data.",
+      "**Streets**: tap a street to lay it out yourself, section by section (bus, bike and tram lanes, speeds, overhead wires), where OpenStreetMap is wrong or to test a change. The line tools and the road simulation use your layout.",
+      "**Regions**: draw or import areas and enter what you know about them (population, jobs, land value), which takes priority over open data. Below them, **Population** imports WorldPop or GHSL, or your own files, and chooses the layer the project uses.",
+      "**Demand zones** are the zones of the demand model. Below them, **Walk to a stop** measures walk coverage and stop spacing, and **Access to opportunities** measures what people can reach. The noise map is a layer: switch it on under the layers button.",
     ],
   },
   {
@@ -100,14 +100,15 @@ export const guideEn: Guide = [
     title: "Preferences",
     body: [
       "The **Preferences** tab holds what applies to the whole project: its description and area, the currency, running time in traffic, design rules per mode, vehicles (the catalogue vehicles the project uses, your own vehicles and the fleet), the calendar and years, the demand model's values, and the plugins the project uses. Changes there apply wherever the value is used; **Use the library value** sets one back.",
+      "**Project area** and **Map data** (whether OpenStreetMap and terrain heights are downloaded or read live) are at the top of the tab.",
     ],
   },
   {
     id: "checks",
     title: "Checks and comments",
     body: [
-      "The **bell** lists the checks of every mode, errors first, with the lines, railways and depots they are about. Choose one to go to it.",
-      "Commenters, Editors and Owners can leave comments on the map and on drawings; the bell also tells you about new comments in your projects.",
+      "The **Checks** tab of the message console, at the bottom of the screen, lists the checks of every mode, errors first, with the lines, railways and depots they are about. Choose one to go to it.",
+      "Commenters, Editors and Owners can leave comments on the map and on drawings. The **Comments** tab of the message console lists them.",
     ],
   },
   {

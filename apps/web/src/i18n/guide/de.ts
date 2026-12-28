@@ -17,8 +17,8 @@ export const guideDe: Guide = [
     body: [
       "**MSL** führt Sie zurück zur Projektübersicht (auf dem Handy tut das der Zurück-Pfeil). Daneben steht der Projektname: Wenn Sie das Projekt ändern dürfen, klicken Sie auf den Namen, um ihn zu ändern, und bestätigen mit der Eingabetaste oder einem Klick daneben; mit Escape bleibt er, wie er war.",
       "Das Symbol hinter dem Namen zeigt, ob Ihre Arbeit gespeichert ist. Alles wird kurz nach jeder Änderung gespeichert; es gibt keine Schaltfläche zum Speichern. Ein **grüner Haken** bedeutet gespeichert, **graue Pfeile** bedeuten, dass gespeichert wird, eine **gelbe Warnung** bedeutet, dass die Verbindung abgebrochen ist und Ihre Änderungen auf diesem Gerät bleiben, während MobSimLab es weiter versucht, und ein **roter Fehler** bedeutet, dass der Server die Änderung abgelehnt hat: Klicken Sie darauf, um es erneut zu versuchen. Zeigen Sie auf das Symbol, um die Einzelheiten zu lesen.",
-      "Danach folgen die Tabs: **Simulator**, **Erstellen**, **Schema**, **GIS**, **Tabellen** und **Einstellungen**, dazu ein Tab für jedes Plugin, das das Projekt nutzt. Auf dem Handy liegen sie am unteren Bildschirmrand.",
-      "Rechts sind **Rückgängig** und **Wiederholen** (auch ⌘Z oder Strg+Z sowie ⌘⇧Z oder Strg+Y), die **Glocke** mit den Prüfungen aller Verkehrsmittel und Ihr Bild, das Ihr Menü öffnet.",
+      "Danach folgen die Tabs: **Sim Lab**, **Erstellen**, **Schema**, **GIS**, **Tabellen** und **Einstellungen**, dazu ein Tab für jedes Plugin, das das Projekt nutzt. Auf dem Handy liegen sie am unteren Bildschirmrand.",
+      "Rechts stehen **Rückgängig** und **Wiederholen** (auch ⌘Z oder Strg+Z und ⌘⇧Z oder Strg+Y), der **Versionsverlauf**, die Personen, die das Projekt gerade geöffnet haben, und Ihr Bild, das Ihr Menü öffnet.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideDe: Guide = [
   },
   {
     id: "simulator",
-    title: "Simulator",
+    title: "Sim Lab",
     body: [
-      "**System testen** lässt die Linien des Projekts für einen gewählten Zeitraum laufen (Morgenspitze, Mittag, Abendspitze, Abend oder andere Zeiten) und sagt Ihnen, ob die Bahnlinien auf die Gleise passen, ob Züge und Busse pünktlich fahren, ob kleine Verspätungen abklingen, wie viele Züge jede Linie tragen könnte und ob alle Platz finden. Sehen Sie sich die Wiedergabe auf der Karte an.",
-      "**Reisezeit A → B** plant Reisen von Haustür zu Haustür über Ihr Netz: Klicken Sie auf A, dann auf B, und wählen Sie **Abfahrt um** oder **Ankunft bis**.",
-      "Die **Straßensimulation** lässt Ihre Straßenlinien im Verkehr laufen, mit Autos und Ampeln, von ihren Betriebshöfen aus und zurück, auf dem Server. **Jahre** simuliert einen typischen Tag jedes Tagestyps und addiert sie über die gewählten Jahre oder Daten.",
-      "Läufe werden mit dem Projekt gespeichert, damit andere sie öffnen können.",
+      "**System testen** rechnet das Projekt auf dem Server: eine **Volle Simulation** über die Simulationsjahre oder **Ein Zeitraum** eines Tages. Kreuzen Sie an, was ermittelt werden soll: **Maximale Kapazität ermitteln**, **Fahrgastschätzungen**, **Straßenspitzen simulieren** (Straßenlinien im Verkehr, vom Betriebshof und zurück) und **Fahrzeugkonflikte zählen**.",
+      "Die Meldungskonsole zeigt jeden Schritt, während er läuft; danach sehen Sie die Wiedergabe auf der Karte. Die Simulationsjahre legen Sie unter **Einstellungen**, **Kalender und Jahre** fest.",
+      "**Reisezeit A → B** plant Reisen von Tür zu Tür über Ihr Netz, sobald eine volle Simulation gelaufen ist: Klicken Sie A, dann B, und wählen Sie **Abfahrt um** oder **Ankunft bis**.",
+      "Läufe bleiben unter **Gespeicherte Simulationen** mit dem Szenario, das sie gerechnet haben, sodass andere sie öffnen können. Die Tabellen nehmen die Fahrgastzahlen aus der letzten vollen Simulation mit **Fahrgastschätzungen**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideDe: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Straßen**: Tippen Sie auf eine Straße, um sie selbst abschnittsweise aufzuteilen (Busspuren, Straßenbahngleise, für Autos gesperrt), wo OpenStreetMap falsch ist oder um eine Änderung zu testen. Ihre Aufteilung nutzen die Linienwerkzeuge und die Straßensimulation. Dieselbe Ansicht misst die **Fußwegabdeckung** rund um die Haltestellen, die **Haltestellenabstände** entlang jeder Linie und die **Lärmkarte**.",
-      "**Gebiete**: Zeichnen oder importieren Sie Flächen und tragen Sie ein, was Sie über sie wissen (Bevölkerung, Arbeitsplätze, Bodenwert); das hat Vorrang vor offenen Daten. **Nachfragezonen** sind die Zonen des Nachfragemodells.",
-      "**Bevölkerung** importiert WorldPop oder GHSL oder Ihre eigenen Dateien und wählt die Ebene, die das Projekt nutzt. **Kartendaten** bewahrt eine Kopie von OpenStreetMap und der Geländehöhen mit dem Projekt auf, sodass die Werkzeuge schneller sind und alle dieselben Daten sehen.",
+      "**Straßen**: Tippen Sie auf eine Straße, um sie selbst Abschnitt für Abschnitt anzulegen (Bus-, Rad- und Straßenbahnspuren, Geschwindigkeiten, Oberleitungen), wo OpenStreetMap falsch ist oder um eine Änderung zu testen. Die Linienwerkzeuge und die Straßensimulation nutzen Ihre Aufteilung.",
+      "**Gebiete**: Zeichnen oder importieren Sie Gebiete und geben Sie ein, was Sie über sie wissen (Bevölkerung, Arbeitsplätze, Bodenwert); das hat Vorrang vor offenen Daten. Darunter importiert **Bevölkerung** WorldPop oder GHSL oder eigene Dateien und wählt die Ebene, die das Projekt nutzt.",
+      "**Nachfragezonen** sind die Zonen des Nachfragemodells. Darunter misst **Fußweg zur Haltestelle** die Fußwegabdeckung und die Haltestellenabstände und **Erreichbarkeit von Zielen**, was die Menschen erreichen. Die Lärmkarte ist eine Ebene: Schalten Sie sie über die Schaltfläche Ebenen ein.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideDe: Guide = [
     title: "Einstellungen",
     body: [
       "Der Tab **Einstellungen** enthält, was für das ganze Projekt gilt: seine Beschreibung und sein Gebiet, die Währung, die Fahrzeit im Verkehr, die Entwurfsregeln je Verkehrsmittel, die Fahrzeuge (die Katalogfahrzeuge, die das Projekt nutzt, Ihre eigenen Fahrzeuge und die Flotte), den Kalender und die Jahre, die Werte des Nachfragemodells und die Plugins, die das Projekt nutzt. Änderungen dort gelten überall, wo der Wert verwendet wird; **Wert der Bibliothek verwenden** setzt einen Wert zurück.",
+      "**Projektgebiet** und **Kartendaten** (ob OpenStreetMap und Geländehöhen heruntergeladen oder live gelesen werden) stehen oben im Tab.",
     ],
   },
   {
     id: "checks",
     title: "Prüfungen und Kommentare",
     body: [
-      "Die **Glocke** listet die Prüfungen aller Verkehrsmittel, Fehler zuerst, mit den Linien, Bahnstrecken und Betriebshöfen, um die es geht. Wählen Sie eine aus, um dorthin zu springen.",
-      "Kommentatoren, Bearbeiter und Eigentümer können Kommentare auf der Karte und an Zeichnungen hinterlassen; die Glocke meldet auch neue Kommentare in Ihren Projekten.",
+      "Der Tab **Prüfungen** der Meldungskonsole unten auf dem Bildschirm listet die Prüfungen aller Verkehrsmittel, Fehler zuerst, mit den Linien, Bahnstrecken und Betriebshöfen, um die es geht. Wählen Sie eine aus, um dorthin zu gehen.",
+      "Kommentatoren, Bearbeiter und Eigentümer können Kommentare auf der Karte und an Zeichnungen hinterlassen. Der Tab **Kommentare** der Meldungskonsole listet sie auf.",
     ],
   },
   {
