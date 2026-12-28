@@ -296,6 +296,8 @@ export const roadEn = {
     "Trams: {matched} of {stretches} street-running stretches driven in the traffic ({edges} street edges given tram lanes); trams elsewhere follow the railway alone.",
   "road.note.tramsLeftOut": "Trams are not in this run: {why}.",
   "road.note.tramsStopped": "Trams: the railway could not go on ({why}); the run went on without them.",
+  "road.note.tramsRestarted":
+    "Trams: the railway locked up before this peak ({why}); its trams started afresh with the peak's own service, as a capacity period does.",
   "road.replay.pick.vehicle": "Vehicle",
   "road.replay.pick.station": "Station",
   "road.replay.pick.choose": "Which one?",
