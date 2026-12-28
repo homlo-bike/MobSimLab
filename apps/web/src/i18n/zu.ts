@@ -18,6 +18,7 @@ import { agentAdminZu } from "./agent-admin/zu";
 import { dataLimitsZu } from "./data-limits/zu";
 import { depotsZu } from "./depots/zu";
 import { lineDesignZu } from "./line-design/zu";
+import { fitZu } from "./fit/zu";
 import { geodataZu } from "./geodata/zu";
 import { tablesZu } from "./tables/zu";
 import { economicsZu } from "./economics/zu";
@@ -668,6 +669,7 @@ export const zu: Messages = {
   ...cargoBikeZu,
   ...depotsZu,
   ...lineDesignZu,
+  ...fitZu,
   ...geodataZu,
   ...tablesZu,
   ...economicsZu,

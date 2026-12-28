@@ -18,6 +18,7 @@ import { agentAdminIg } from "./agent-admin/ig";
 import { dataLimitsIg } from "./data-limits/ig";
 import { depotsIg } from "./depots/ig";
 import { lineDesignIg } from "./line-design/ig";
+import { fitIg } from "./fit/ig";
 import { geodataIg } from "./geodata/ig";
 import { tablesIg } from "./tables/ig";
 import { economicsIg } from "./economics/ig";
@@ -657,6 +658,7 @@ export const ig: Messages = {
   ...cargoBikeIg,
   ...depotsIg,
   ...lineDesignIg,
+  ...fitIg,
   ...geodataIg,
   ...tablesIg,
   ...economicsIg,

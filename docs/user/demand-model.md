@@ -48,6 +48,15 @@ Riders avoid full vehicles. When a line's places per vehicle are known (a train'
 
 After a full simulation, **Riders** shows for each line the boardings a weekday, the peak load an hour and the busiest stretch of the day, and the busiest stops. The Ridership step also keeps each section's load factor by period (riders over places) for the system test, and the pairs of zones public transport serves badly for [Suggest lines](street-line-tool.md#suggest-lines) in the street line tool.
 
+## Model fit
+
+**Tables → Demand model → Model fit** checks the model against what was observed. It compares the weekday boardings of the full simulation the Tables tab reads with two kinds of observation:
+
+- **Observed counts**: weekday boardings of lines and stops, uploaded with **Upload counts CSV**. The file has the columns `kind` (`line` or `stop`), `id` (an id or a name) and the boardings; a header row is optional. An upload replaces the counts saved before, and **Remove counts** clears them. Sim Lab's runs also calibrate the demand model to these counts. A line is matched by id, else by name; a stop by id, else every stop of that name together.
+- **Boardings per stop**, typed by stop name for all lines together. The Tables tab uses these in place of its own estimate.
+
+For each set it shows how many observations the run has, the share with a GEH under 5, the %RMSE and R² (the squared correlation of modelled and observed), and below it each count or stop, worst match first. GEH is meant for hourly flows, so the weekday figures are spread over `demand.calibration.geh_hours` hours first. When the project has observed mode shares or a mean car trip (from an AI agent's import), they are compared too. The report follows the scenario shown, as the rest of the Tables tab does.
+
 ## Using the results as the project's ridership
 
 The riders of the full simulation the Tables tab reads (see [In a simulation](#in-a-simulation)) are the scenario's ridership instead of the Tables tab's formula estimate:

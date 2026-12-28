@@ -18,6 +18,7 @@ import { agentAdminIt } from "./agent-admin/it";
 import { dataLimitsIt } from "./data-limits/it";
 import { depotsIt } from "./depots/it";
 import { lineDesignIt } from "./line-design/it";
+import { fitIt } from "./fit/it";
 import { geodataIt } from "./geodata/it";
 import { tablesIt } from "./tables/it";
 import { economicsIt } from "./economics/it";
@@ -660,6 +661,7 @@ export const it: Messages = {
   ...cargoBikeIt,
   ...depotsIt,
   ...lineDesignIt,
+  ...fitIt,
   ...geodataIt,
   ...tablesIt,
   ...economicsIt,
