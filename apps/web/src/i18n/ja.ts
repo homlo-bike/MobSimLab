@@ -18,6 +18,7 @@ import { agentAdminJa } from "./agent-admin/ja";
 import { dataLimitsJa } from "./data-limits/ja";
 import { depotsJa } from "./depots/ja";
 import { lineDesignJa } from "./line-design/ja";
+import { fitJa } from "./fit/ja";
 import { geodataJa } from "./geodata/ja";
 import { tablesJa } from "./tables/ja";
 import { economicsJa } from "./economics/ja";
@@ -651,6 +652,7 @@ export const ja: Messages = {
   ...cargoBikeJa,
   ...depotsJa,
   ...lineDesignJa,
+  ...fitJa,
   ...geodataJa,
   ...tablesJa,
   ...economicsJa,

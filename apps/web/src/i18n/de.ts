@@ -18,6 +18,7 @@ import { agentAdminDe } from "./agent-admin/de";
 import { dataLimitsDe } from "./data-limits/de";
 import { depotsDe } from "./depots/de";
 import { lineDesignDe } from "./line-design/de";
+import { fitDe } from "./fit/de";
 import { geodataDe } from "./geodata/de";
 import { tablesDe } from "./tables/de";
 import { economicsDe } from "./economics/de";
@@ -671,6 +672,7 @@ export const de: Messages = {
   ...cargoBikeDe,
   ...depotsDe,
   ...lineDesignDe,
+  ...fitDe,
   ...geodataDe,
   ...tablesDe,
   ...economicsDe,

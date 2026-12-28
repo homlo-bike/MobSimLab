@@ -18,6 +18,7 @@ import { agentAdminVi } from "./agent-admin/vi";
 import { dataLimitsVi } from "./data-limits/vi";
 import { depotsVi } from "./depots/vi";
 import { lineDesignVi } from "./line-design/vi";
+import { fitVi } from "./fit/vi";
 import { geodataVi } from "./geodata/vi";
 import { tablesVi } from "./tables/vi";
 import { economicsVi } from "./economics/vi";
@@ -652,6 +653,7 @@ export const vi: Messages = {
   ...cargoBikeVi,
   ...depotsVi,
   ...lineDesignVi,
+  ...fitVi,
   ...geodataVi,
   ...tablesVi,
   ...economicsVi,

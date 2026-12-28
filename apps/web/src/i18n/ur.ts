@@ -18,6 +18,7 @@ import { agentAdminUr } from "./agent-admin/ur";
 import { dataLimitsUr } from "./data-limits/ur";
 import { depotsUr } from "./depots/ur";
 import { lineDesignUr } from "./line-design/ur";
+import { fitUr } from "./fit/ur";
 import { geodataUr } from "./geodata/ur";
 import { tablesUr } from "./tables/ur";
 import { economicsUr } from "./economics/ur";
@@ -657,6 +658,7 @@ export const ur: Messages = {
   ...cargoBikeUr,
   ...depotsUr,
   ...lineDesignUr,
+  ...fitUr,
   ...geodataUr,
   ...tablesUr,
   ...economicsUr,

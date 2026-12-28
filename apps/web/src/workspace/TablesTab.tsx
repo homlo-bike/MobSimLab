@@ -31,6 +31,7 @@ import type { Drawings } from "./useDrawings";
 const BenefitTables = lazyNamed(() => import("../features/benefits/BenefitTables"), "BenefitTables");
 const DemandSection = lazyNamed(() => import("../features/demand/DemandSection"), "DemandSection");
 const LineDesign = lazyNamed(() => import("../features/line-design/LineDesign"), "LineDesign");
+const FitSection = lazyNamed(() => import("../features/fit/FitSection"), "FitSection");
 const CostTables = lazyNamed(() => import("../features/costs/CostTables"), "CostTables");
 const NetworkTables = lazyNamed(() => import("../features/tables/NetworkTables"), "NetworkTables");
 const TimetableTables = lazyNamed(() => import("../features/timetables/TimetableTables"), "TimetableTables");
@@ -325,6 +326,23 @@ export function TablesTab({
                       <PluginCalculations
                         data={{ timetable: networkTimetable, streetLines: streetLines?.lines ?? [] }}
                       />
+                    </TablePart>
+                    <TablePart id="demand.fit">
+                      <LoadingScreen>
+                        <FitSection
+                          simulated={simulatedRiders}
+                          demand={drawings.doc<DemandDoc>("demand")}
+                          boardings={benefitsDoc?.boardings}
+                          preferences={calcPreferences}
+                          timetable={networkTimetable}
+                          onDemand={editable ? (d) => drawings.set("demand", d) : undefined}
+                          onBoardings={
+                            editable
+                              ? (b) => drawings.set("benefits", { ...(benefitsDoc ?? {}), boardings: b })
+                              : undefined
+                          }
+                        />
+                      </LoadingScreen>
                     </TablePart>
                     <TablePart id="demand.design">
                       <LoadingScreen>

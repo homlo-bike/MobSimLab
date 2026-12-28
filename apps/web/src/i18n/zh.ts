@@ -18,6 +18,7 @@ import { agentAdminZh } from "./agent-admin/zh";
 import { dataLimitsZh } from "./data-limits/zh";
 import { depotsZh } from "./depots/zh";
 import { lineDesignZh } from "./line-design/zh";
+import { fitZh } from "./fit/zh";
 import { geodataZh } from "./geodata/zh";
 import { tablesZh } from "./tables/zh";
 import { economicsZh } from "./economics/zh";
@@ -629,6 +630,7 @@ export const zh: Messages = {
   ...cargoBikeZh,
   ...depotsZh,
   ...lineDesignZh,
+  ...fitZh,
   ...geodataZh,
   ...tablesZh,
   ...economicsZh,
