@@ -321,8 +321,8 @@ export const editorsBn = {
   "rail.netcheck.failed": "নেটওয়ার্ক পরীক্ষা ব্যর্থ: {error}",
   "rail.netcheck.layer2": "লাইন পরিচালনা",
   "rail.netcheck.layer3": "ক্ষমতা",
-  "rail.line.published": "শেষ রানের সময়সূচি: {lines} · {trips}। সিমুলেটর → যাত্রা পরিকল্পকে চড়ুন।",
-  "rail.run.saved": "সময়সূচি সংরক্ষিত: {trips}। সিমুলেটর → যাত্রা পরিকল্পকে চড়ুন।",
+  "rail.line.published": "শেষ রানের সময়সূচি: {lines} · {trips}। Sim Lab-এ «যাত্রার সময় A → B»-তে চড়ুন।",
+  "rail.run.saved": "সময়সূচি সংরক্ষিত: {trips}। Sim Lab-এ «যাত্রার সময় A → B»-তে চড়ুন।",
   "rail.run.savedLost": "সময়সূচি সংরক্ষিত: {trips}, {lost}টি চলতে পারেনি। রেল টুলে লাইন দেখুন।",
   "rail.run.failed": "সময়সূচি পরিকল্পনা করা যায়নি: {error}.",
   "rail.run.dropped":

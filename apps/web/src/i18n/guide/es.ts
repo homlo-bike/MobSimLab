@@ -54,7 +54,7 @@ export const guideEs: Guide = [
     body: [
       "Elige **Ruta ferroviaria** para diseñar a escala líneas de tranvía, tren ligero, metro, cercanías, regional, interurbano y alta velocidad: estaciones, vías, desvíos y cruces.",
       "Elige primero el modo: el ancho de vía, la separación entre vías, los radios de curva, las pendientes, las velocidades y los andenes salen de él. Dibuja las estaciones, luego las vías entre ellas, y añade desvíos donde se unen las líneas. El editor comprueba el dibujo con las reglas de diseño del modo a medida que avanzas y muestra las alturas y pendientes a lo largo de la vía.",
-      "Las líneas circulan por las vías: dé a cada una sus paradas, su tren y su intervalo, y pulse **Ejecutar simulación** en Sim Lab, que planifica su horario. El Simulador, el Esquema y las Tablas leen las líneas planificadas.",
+      "Las líneas circulan por las vías: dé a cada una sus paradas, su tren y su intervalo, y pulse **Ejecutar simulación** en Sim Lab, que planifica su horario. Sim Lab, el Esquema y las Tablas leen las líneas planificadas.",
       "Otras herramientas de los complementos del proyecto, como teleféricos, transbordadores o bicicletas de carga, aparecen junto a Ruta por calle y Ruta ferroviaria.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideEs: Guide = [
       "**Probar el sistema** ejecuta el proyecto en el servidor: una **Simulación completa** de los años de simulación o **Un periodo** de un día. Marca lo que debe calcular: **Hallar la capacidad máxima**, **Estimaciones de viajeros**, **Simular horas punta de calle** (las líneas de calle en el tráfico, desde sus cocheras y de vuelta) y **Contar conflictos de vehículos**.",
       "La consola de mensajes muestra cada paso mientras se ejecuta; después mira la reproducción en el mapa. Los años de simulación se fijan en **Preferencias**, **Calendario y años**.",
       "**Tiempo de viaje A → B** planifica viajes puerta a puerta por tu red una vez que ha corrido una simulación completa: haz clic en A, luego en B, y elige **Salida a las** o **Llegada antes de**.",
-      "Las ejecuciones se guardan en **Simulaciones guardadas** con el escenario que simularon, para que otros puedan abrirlas. Las Tablas toman la demanda de la última simulación completa con **Estimaciones de viajeros**.",
+      "Las ejecuciones se guardan en **Simulaciones guardadas** con el escenario que simularon, para que otros puedan abrirlas. Las Tablas toman la demanda de la última simulación completa con **Estimaciones de viajeros**. Para usar una anterior, pulse **Mostrar en Tablas** debajo de ella.",
     ],
   },
   {

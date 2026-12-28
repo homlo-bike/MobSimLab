@@ -54,7 +54,7 @@ export const guideNl: Guide = [
     body: [
       "Kies **Spoorroute** om tram-, lightrail-, metro-, voorstads-, regionale, intercity- en hogesnelheidsspoorlijnen op schaal te ontwerpen: stations, sporen, wissels en kruisingen.",
       "Kies eerst de vervoerwijze: spoorwijdte, spoorafstand, boogstralen, hellingen, snelheden en perrons volgen daaruit. Teken stations, dan sporen ertussen, en voeg wissels toe waar lijnen samenkomen. De editor toetst de tekening tijdens het werken aan de ontwerpregels van de vervoerwijze en toont hoogtes en hellingen langs het spoor.",
-      "Lijnen rijden over de sporen: geef elke lijn haltes, trein en interval, en druk dan op **Simulatie starten** in Sim Lab, dat de dienstregeling plant. Simulator, Schema en Tabellen lezen de geplande lijnen.",
+      "Lijnen rijden over de sporen: geef elke lijn haltes, trein en interval, en druk dan op **Simulatie starten** in Sim Lab, dat de dienstregeling plant. Sim Lab, Schema en Tabellen lezen de geplande lijnen.",
       "Andere gereedschappen van de plug-ins van het project, zoals kabelbanen, veerboten of bakfietsen, verschijnen naast Wegroute en Spoorroute.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideNl: Guide = [
       "**Systeem testen** rekent het project door op de server: een **Volledige simulatie** over de simulatiejaren of **Eén periode** van een dag. Vink aan wat het moet uitrekenen: **Maximale capaciteit zoeken**, **Reizigersschattingen**, **Straatpieken simuleren** (straatlijnen in het verkeer, vanaf hun stalling en terug) en **Voertuigconflicten tellen**.",
       "De berichtenconsole toont elke stap terwijl die loopt; bekijk daarna de weergave op de kaart. De simulatiejaren stel je in bij **Voorkeuren**, **Kalender en jaren**.",
       "**Reistijd A → B** plant reizen van deur tot deur over je netwerk zodra een volledige simulatie is gedraaid: klik op A, dan op B, en kies **Vertrek om** of **Aankomst voor**.",
-      "Runs blijven bewaard onder **Opgeslagen simulaties** met het scenario dat ze doorrekenden, zodat anderen ze kunnen openen. De Tabellen nemen de reizigersaantallen uit de laatste volledige simulatie met **Reizigersschattingen**.",
+      "Runs blijven bewaard onder **Opgeslagen simulaties** met het scenario dat ze doorrekenden, zodat anderen ze kunnen openen. De Tabellen nemen de reizigersaantallen uit de laatste volledige simulatie met **Reizigersschattingen**. Wilt u een oudere, druk er dan onder op **Tonen in Tabellen**.",
     ],
   },
   {

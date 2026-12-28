@@ -328,8 +328,8 @@ export const editorsUz = {
   "rail.netcheck.layer2": "Liniya ishi",
   "rail.netcheck.layer3": "O‘tkazuvchanlik",
   "rail.line.published":
-    "Oxirgi ishga tushirish jadvali: {lines} · {trips}. Simulyator → Sayohat rejalovchida yuring.",
-  "rail.run.saved": "Jadval saqlandi: {trips}. Simulyator → Sayohat rejalovchida yuring.",
+    "Oxirgi ishga tushirish jadvali: {lines} · {trips}. Sim Lab'dagi “Safar vaqti A → B” bo'limida yuring.",
+  "rail.run.saved": "Jadval saqlandi: {trips}. Sim Lab'dagi “Safar vaqti A → B” bo'limida yuring.",
   "rail.run.savedLost":
     "Jadval saqlandi: {trips}, {lost} tasi yura olmadi. Temir yo'l vositasidagi Liniyalarni ko'ring.",
   "rail.run.failed": "Jadvalni rejalab bo'lmadi: {error}.",

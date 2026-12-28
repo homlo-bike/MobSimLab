@@ -324,8 +324,8 @@ export const editorsHa = {
   "rail.netcheck.layer2": "Gudanar da layi",
   "rail.netcheck.layer3": "Ƙarfi",
   "rail.line.published":
-    "Jadawalin gudanarwa ta ƙarshe: {lines} · {trips}. Hau su a Mai kwaikwayo → Mai tsara tafiya.",
-  "rail.run.saved": "An adana jadawali: {trips}. Hau su a Mai kwaikwayo → Mai tsara tafiya.",
+    "Jadawalin gudanarwa ta ƙarshe: {lines} · {trips}. Hau su a Sim Lab, a “Lokacin tafiya A → B”.",
+  "rail.run.saved": "An adana jadawali: {trips}. Hau su a Sim Lab, a “Lokacin tafiya A → B”.",
   "rail.run.savedLost":
     "An adana jadawali: {trips}, {lost} ba su iya tafiya ba. Duba Layuka a kayan aikin dogo.",
   "rail.run.failed": "Ba a iya tsara jadawalin ba: {error}.",

@@ -327,8 +327,8 @@ export const editorsNl = {
   "rail.netcheck.layer2": "Lijnexploitatie",
   "rail.netcheck.layer3": "Capaciteit",
   "rail.line.published":
-    "Dienstregeling van de laatste run: {lines} · {trips}. Rijd ermee in Simulator → Reisplanner.",
-  "rail.run.saved": "Dienstregeling opgeslagen: {trips}. Rijd ermee in Simulator → Reisplanner.",
+    "Dienstregeling van de laatste run: {lines} · {trips}. Rijd ermee in Sim Lab, onder ‘Reistijd A → B’.",
+  "rail.run.saved": "Dienstregeling opgeslagen: {trips}. Rijd ermee in Sim Lab, onder ‘Reistijd A → B’.",
   "rail.run.savedLost":
     "Dienstregeling opgeslagen: {trips}, {lost} konden niet rijden. Zie Lijnen in het spoorgereedschap.",
   "rail.run.failed": "De dienstregeling kon niet worden gepland: {error}.",

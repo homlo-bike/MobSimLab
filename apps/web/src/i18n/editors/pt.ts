@@ -328,8 +328,8 @@ export const editorsPt = {
   "rail.netcheck.layer2": "Exploração das linhas",
   "rail.netcheck.layer3": "Capacidade",
   "rail.line.published":
-    "Horário da última execução: {lines} · {trips}. Viaje nelas em Simulador → Planejador de viagens.",
-  "rail.run.saved": "Horário salvo: {trips}. Viaje nelas em Simulador → Planejador de viagens.",
+    "Horário da última execução: {lines} · {trips}. Viaje nelas no Sim Lab, em «Tempo de viagem A → B».",
+  "rail.run.saved": "Horário salvo: {trips}. Viaje nelas no Sim Lab, em «Tempo de viagem A → B».",
   "rail.run.savedLost":
     "Horário salvo: {trips}, {lost} não puderam circular. Veja Linhas na ferramenta ferroviária.",
   "rail.run.failed": "Não foi possível planejar o horário: {error}.",

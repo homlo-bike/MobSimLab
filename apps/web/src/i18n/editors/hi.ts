@@ -323,8 +323,8 @@ export const editorsHi = {
   "rail.netcheck.layer2": "लाइन संचालन",
   "rail.netcheck.layer3": "क्षमता",
   "rail.line.published":
-    "पिछले रन की समय-सारणी: {lines} · {trips}। सिम्युलेटर → यात्रा योजनाकार में सवारी करें।",
-  "rail.run.saved": "समय-सारणी सहेजी गई: {trips}। सिम्युलेटर → यात्रा योजनाकार में सवारी करें।",
+    "पिछले रन की समय-सारणी: {lines} · {trips}। Sim Lab में «यात्रा समय A → B» में सवारी करें।",
+  "rail.run.saved": "समय-सारणी सहेजी गई: {trips}। Sim Lab में «यात्रा समय A → B» में सवारी करें।",
   "rail.run.savedLost": "समय-सारणी सहेजी गई: {trips}, {lost} नहीं चल सकीं। रेल टूल में लाइनें देखें।",
   "rail.run.failed": "समय-सारणी नहीं बन सकी: {error}.",
   "rail.run.dropped":
