@@ -961,7 +961,11 @@ export class ProjectRunsEdits {
     });
     const have = all.railway?.version ?? null;
     if (have !== baseVersion) throw savedSince(all.railway);
-    const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    // The timetable saved now too: the other scenarios' timetables stay in it (`withScenarioTimetable`).
+    const docs = {
+      ...Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null])),
+      "rail-timetable": all["rail-timetable"]?.doc ?? null,
+    };
     const plugins = await this.plugins.forProject(actor, projectId);
     let done: RailwayPublishDone;
     try {

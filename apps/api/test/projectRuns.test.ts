@@ -235,6 +235,9 @@ describe.skipIf(!projectRunsBuilt())(
         designs: {
           id: string | null;
           name: string | null;
+          kind: string;
+          base: boolean;
+          demandRidership: boolean;
           figures: Record<string, number>;
           riders: number[] | null;
           coverage: { people: number; jobs: number } | null;
@@ -243,9 +246,15 @@ describe.skipIf(!projectRunsBuilt())(
         rate: number;
         notes: string[];
       };
-      const r = await buildInThread<Cmp>("scenarioComparison", [docs, [], null], benefitData([]));
+      const r = await buildInThread<Cmp>("scenarioComparison", [docs, [], null, {}], benefitData([]));
       await pin("scenarioComparison", r);
-      expect(r.designs.map((d) => d.name)).toEqual([null, "Buses only"]);
+      // The project's one scenario (it never made more), then the copy saved before scenarios.
+      expect(r.designs.map((d) => [d.id, d.name, d.kind, d.base])).toEqual([
+        ["default", "Default", "scenario", true],
+        ["s1", "Buses only", "copy", false],
+      ]);
+      // Without a run, every design's riders come from the formulas.
+      expect(r.designs.map((d) => d.demandRidership)).toEqual([false, false]);
       const [now, buses] = r.designs.map((d) => d.figures);
       expect(now!.railKm).toBeGreaterThan(0);
       expect(buses!.railKm).toBe(0);
@@ -259,6 +268,72 @@ describe.skipIf(!projectRunsBuilt())(
       // The country's currency at its rate per US$, as the page shows it.
       expect(r.currency).toBe("SYP");
       expect(r.rate).toBeCloseTo(10, 6);
+    }, 480_000);
+
+    it("gives each project scenario its own objects, and its own run's riders where it has one", async () => {
+      const docs = exampleDocs();
+      const rail = docs.railway as Record<string, unknown>;
+      // The railway belongs to the base scenario only; the street lines to both.
+      for (const f of ["stations", "tracks", "switches", "signals", "yards", "lines", "changeovers"])
+        if (Array.isArray(rail[f]))
+          rail[f] = (rail[f] as Record<string, unknown>[]).map((x) => ({ ...x, scenarios: ["now"] }));
+      const street = docs["street-lines"] as { lines: { id: string }[] };
+      street.lines = street.lines.map((l) => ({ ...l, scenarios: ["now", "buses"] }));
+      docs.scenarios = {
+        base: "now",
+        list: [
+          { id: "now", name: "Today" },
+          { id: "buses", name: "Buses only" },
+        ],
+        scenarios: [],
+      };
+      // A full simulation of "buses" whose riders board the first street line (route ids as the timetable has them).
+      const line = "street:0";
+      const run = {
+        id: "run-buses",
+        finishedAt: "2026-12-27T10:00:00.000Z",
+        status: "done",
+        result: {
+          transit: {
+            lines: [{ id: line, patterns: [{ stops: ["a"], boardings: { day: [123_456] }, load: {} }] }],
+            stops: { a: { name: "A", boardings: 123_456 } },
+          },
+          zones: [],
+        },
+      };
+      type Cmp = {
+        designs: {
+          id: string;
+          name: string;
+          kind: string;
+          base: boolean;
+          demandRidership: boolean;
+          figures: Record<string, number>;
+          riders: number[] | null;
+        }[];
+      };
+      const without = await buildInThread<Cmp>(
+        "scenarioComparison",
+        [docs, [], null, { now: null }],
+        benefitData([]),
+      );
+      const r = await buildInThread<Cmp>(
+        "scenarioComparison",
+        [docs, [], null, { now: null, buses: run }],
+        benefitData([]),
+      );
+      expect(r.designs.map((d) => [d.id, d.name, d.base, d.demandRidership])).toEqual([
+        ["now", "Today", true, false],
+        ["buses", "Buses only", false, true],
+      ]);
+      const [now, buses] = r.designs;
+      // Each scenario is worked out from its own objects, as the page's columns.
+      expect(now!.figures.railKm).toBeGreaterThan(0);
+      expect(buses!.figures.railKm).toBe(0);
+      expect(buses!.figures.streetKm).toBeCloseTo(now!.figures.streetKm!, 6);
+      // The run's riders replace the formulas' for its scenario only.
+      expect(now!.riders).toEqual(without.designs[0]!.riders);
+      expect(buses!.riders![1]).not.toBeCloseTo(without.designs[1]!.riders![1]!, 0);
     }, 480_000);
   },
 );

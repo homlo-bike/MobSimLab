@@ -18,6 +18,7 @@ import { agentAdminFr } from "./agent-admin/fr";
 import { dataLimitsFr } from "./data-limits/fr";
 import { depotsFr } from "./depots/fr";
 import { lineDesignFr } from "./line-design/fr";
+import { fitFr } from "./fit/fr";
 import { geodataFr } from "./geodata/fr";
 import { tablesFr } from "./tables/fr";
 import { economicsFr } from "./economics/fr";
@@ -665,6 +666,7 @@ export const fr: Messages = {
   ...cargoBikeFr,
   ...depotsFr,
   ...lineDesignFr,
+  ...fitFr,
   ...geodataFr,
   ...tablesFr,
   ...economicsFr,

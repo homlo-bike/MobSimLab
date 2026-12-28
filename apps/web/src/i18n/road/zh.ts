@@ -276,6 +276,8 @@ export const roadZh = {
     "有轨电车：{stretches} 段街面路段中有 {matched} 段在交通中运行（{edges} 条街道边增加了电车车道）；其他地方的电车仅按铁路模拟运行。",
   "road.note.tramsLeftOut": "本次运行不含有轨电车：{why}。",
   "road.note.tramsStopped": "有轨电车：铁路无法继续运行（{why}）；本次运行在没有电车的情况下继续。",
+  "road.note.tramsRestarted":
+    "有轨电车：铁路在此高峰前锁死（{why}）；如同通行能力时段，其电车仅以该高峰自身的班次重新开始。",
   "road.replay.pick.vehicle": "车辆",
   "road.replay.pick.station": "车站",
   "road.replay.pick.choose": "哪一个？",

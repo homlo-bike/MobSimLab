@@ -18,6 +18,7 @@ import { agentAdminPt } from "./agent-admin/pt";
 import { dataLimitsPt } from "./data-limits/pt";
 import { depotsPt } from "./depots/pt";
 import { lineDesignPt } from "./line-design/pt";
+import { fitPt } from "./fit/pt";
 import { geodataPt } from "./geodata/pt";
 import { tablesPt } from "./tables/pt";
 import { economicsPt } from "./economics/pt";
@@ -661,6 +662,7 @@ export const pt: Messages = {
   ...cargoBikePt,
   ...depotsPt,
   ...lineDesignPt,
+  ...fitPt,
   ...geodataPt,
   ...tablesPt,
   ...economicsPt,

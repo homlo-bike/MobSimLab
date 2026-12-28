@@ -31,32 +31,27 @@ from typing import Any, Literal, Protocol
 import structlog
 
 from mobsim_worker.jobs.road import (
-    corridor,
-    depot_routes,
-    junctions,
-    matrix,
-    osm,
-    priority,
-    service,
-    sim,
-    traffic,
-    trams,
+    crossings as level_crossings,
 )
 from mobsim_worker.jobs.road import (
-    crossings as level_crossings,
+    osm,
+    period_results,
+    period_setup,
+    sim,
+    trams,
 )
 from mobsim_worker.jobs.road.messages import note
 from mobsim_worker.jobs.road.network import (
     RoadNet,
     Stopped,
-    ToolTimeout,
-    _nodes_by_osm,
     add_priority_crossings,
     index_point_edges,
     netconvert,
     set_main_roads,
-    write_crossing_walks,
 )
+from mobsim_worker.jobs.road.period_results import LATE_S as LATE_S
+from mobsim_worker.jobs.road.period_results import dwell_summary as dwell_summary
+from mobsim_worker.jobs.road.period_results import line_results as line_results
 
 log = structlog.get_logger("mobsim_worker")
 
@@ -64,12 +59,6 @@ Outcome = Literal["done", "stopped"]
 
 #: Room around the lines and depots kept in the network (background traffic needs streets to come from), m.
 MARGIN_M = 600.0
-
-#: A stop departure later than this is late, s (the system test's ``recording.late_threshold_s``).
-LATE_S = 120.0
-
-#: Simulated time allowed after the last planned arrival for vehicles to get back to their depot, s.
-RETURN_S = 3600.0
 
 #: People per hour across a priority crossing junction when the scenario gives no number
 #: (``road.crossing_pedestrians_per_hour``).
@@ -110,152 +99,6 @@ def _bbox(scenario: Mapping[str, Any]) -> tuple[float, float, float, float]:
         max(p[0] for p in pts) + dlon,
         max(p[1] for p in pts) + dlat,
     )
-
-
-def _pct(xs: list[float], q: float) -> float:
-    if not xs:
-        return 0.0
-    s = sorted(xs)
-    return s[min(len(s) - 1, int(len(s) * q))]
-
-
-def dwell_summary(plan: service.LinePlan, usual: float, from_s: float, to_s: float) -> dict[str, Any]:
-    """The line's dwells from passengers: its own dwell, the average at its stops and its longest stop.
-
-    Over the stops planned to be left in the period (not the first stop of a trip, where the vehicle waits for
-    its departure anyway).
-    """
-    calls = [
-        s
-        for v in plan.vehicles
-        for s in v.stops
-        if not s.first and s.kind != "last" and from_s <= s.planned_dep < to_s
-    ]
-    if not calls:
-        return {"usual_s": usual, "mean_s": usual, "longest_s": usual, "stop": ""}
-    top = max(calls, key=lambda s: s.dwell)
-    return {
-        "usual_s": usual,
-        "mean_s": sum(s.dwell for s in calls) / len(calls),
-        "longest_s": top.dwell,
-        "stop": top.name,
-    }
-
-
-def line_results(
-    plan: service.LinePlan,
-    line: Mapping[str, Any],
-    stops: list[dict[str, str]],
-    outcome: sim.SimOutcome,
-    from_s: float,
-    to_s: float,
-) -> dict[str, Any]:
-    """Measure one line: from the plan, SUMO's stop output and what the loop watched."""
-    r: dict[str, Any] = {
-        "index": plan.index,
-        "name": plan.name,
-        "mode": plan.mode,
-        "color": plan.color,
-        "energy": plan.energy,
-        "problem": plan.problem,
-        "problem_msg": plan.problem_msg,
-        "notes": plan.notes,
-        "vehicles": len(plan.vehicles),
-        "cycle_s": plan.cycle_s,
-        "circuit_m": plan.circuit_m,
-    }
-    if plan.problem:
-        return r
-    planned: dict[tuple[str, str], service.PlannedStop] = {}
-    for v in plan.vehicles:
-        for s in v.stops:
-            key = f"{v.line}:{s.trip}:{'end' if s.kind == 'last' else s.point}"
-            planned[(v.id, key)] = s
-    deps: dict[int, list[tuple[float, float]]] = {}
-    delays: list[float] = []
-    starts: dict[tuple[str, int], float] = {}
-    backs: dict[tuple[str, int], float] = {}
-    for st in stops:
-        vid = st.get("id", "")
-        p = planned.get((vid, st.get("tripId", "")))
-        if p is None:
-            continue
-        started = float(st.get("started", "nan"))
-        ended = float(st.get("ended", "nan"))
-        if p.kind == "last":
-            backs[(vid, p.trip)] = started
-            continue
-        if p.first:
-            starts[(vid, p.trip)] = ended
-            if p.trip > 0:
-                backs[(vid, p.trip - 1)] = started
-        if from_s <= p.planned_dep < to_s and math.isfinite(ended):
-            delays.append(ended - p.planned_dep)
-            deps.setdefault(p.point, []).append((ended, p.planned_dep))
-    gaps = bunched = 0
-    for xs in deps.values():
-        xs.sort()
-        for (a, pa), (b, pb) in zip(xs, xs[1:], strict=False):
-            gaps += 1
-            if b - a < 0.5 * abs(pb - pa):
-                bunched += 1
-    done = [k for k in starts if k in backs and backs[k] > starts[k]]
-    # The circuit as run: trips of the whole circuit only (a short trip runs less of it).
-    turns_of = {v.id: v.turns for v in plan.vehicles}
-
-    def whole(vid: str, t: int) -> bool:
-        ts = turns_of.get(vid) or []
-        return t >= len(ts) or ts[t] is None
-
-    cycles = [backs[k] - starts[k] for k in done if whole(*k)]
-    dwell = float(line["dwell_s"])
-    run_cycle = sum(cycles) / len(cycles) if cycles else 0.0
-    trips = sum(1 for v in plan.vehicles for d in v.trips if from_s <= d < to_s)
-    # Trips run in the period, as ``trips`` counts the planned ones (not those of the warm-up or after it).
-    deps_of = {v.id: v.trips for v in plan.vehicles}
-    trips_run = sum(1 for vid, t in done if t < len(deps_of[vid]) and from_s <= deps_of[vid][t] < to_s)
-    ws = [outcome.watches[v.id] for v in plan.vehicles]
-    lost_traffic = sum(w.lost_traffic_s for w in ws)
-    lost_signals = sum(w.lost_signals_s for w in ws)
-    all_trips = sum(len(v.trips) for v in plan.vehicles)
-    r.update(
-        {
-            "trips": trips,
-            "trips_run": trips_run,
-            "planned_run_s": plan.cycle_s - dwell,
-            "run_cycle_s": run_cycle,
-            "speed_kmh": (plan.circuit_m / run_cycle * 3.6) if run_cycle > 0 else 0.0,
-            "punctuality": (sum(1 for d in delays if d <= LATE_S) / len(delays)) if delays else 1.0,
-            "mean_delay_s": max(0.0, sum(delays) / len(delays)) if delays else 0.0,
-            "p95_delay_s": max(0.0, _pct(delays, 0.95)),
-            "bunched_share": bunched / gaps if gaps else 0.0,
-            "lost_traffic_s": lost_traffic / all_trips if all_trips else 0.0,
-            "lost_signals_s": lost_signals / all_trips if all_trips else 0.0,
-            "back_in_depot": sum(
-                1 for v, w in zip(plan.vehicles, ws, strict=True) if w.arrived and v.slot_in
-            ),
-        }
-    )
-    if line.get("stop_dwells"):
-        r["dwell"] = dwell_summary(plan, dwell, from_s, to_s)
-    if plan.energy in ("battery", "trolleybus"):
-        used = sum(w.consumed_wh - w.regenerated_wh for w in ws) / 1000.0
-        km = sum(w.distance_m for w in ws) / 1000.0
-        caps = [w.capacity_wh for w in ws if w.capacity_wh > 0]
-        socs = [
-            (w.min_charge_wh or 0.0) / w.capacity_wh
-            for w in ws
-            if w.capacity_wh > 0 and w.min_charge_wh is not None
-        ]
-        r["energy_use"] = {
-            "kwh": used,
-            "km": km,
-            "kwh_per_km": used / km if km > 0 else 0.0,
-            "battery_kwh": (caps[0] / 1000.0) if caps else 0.0,
-            "min_charge_share": min(socs) if socs else None,
-            "ran_out": sum(1 for w in ws if w.energy_out),
-        }
-    return r
 
 
 def run_road(
@@ -501,30 +344,7 @@ class _Built:
     started: float
     level_crossings: list[level_crossings.Crossing] = field(default_factory=list)
     #: A fresh rail kernel with its trams for each run (None: no trams in the run).
-    make_trams: Callable[[float], trams.Trams] | None = None
-
-
-@dataclass
-class _Comparison:
-    """The results of the same run once more without priority or without the corridor plans."""
-
-    lines: list[dict[str, Any]]
-    report: list[dict[str, Any]] | None
-    paths: corridor.Paths
-
-
-def _kept_by_corridor(corridors: list[corridor.Corridor], kept: list[str]) -> list[tuple[str, int]]:
-    """How many lights of each corridor keep their own program, by corridor name (corridors with any)."""
-    out: list[tuple[str, int]] = []
-    for c in corridors:
-        n = sum(1 for t in c.junctions if t.tls in kept)
-        if n:
-            out.append((c.name, n))
-    return out
-
-
-def _no_step(libsumo: Any, t: float, s: float) -> None:
-    """A hook that does nothing (a hook that is off)."""
+    make_trams: Callable[[float, tuple[float, float]], trams.Trams] | None = None
 
 
 def _tram_streets(
@@ -535,7 +355,7 @@ def _tram_streets(
     left_hand: bool,
     result: dict[str, Any],
     should_stop: Callable[[], bool],
-) -> Callable[[float], trams.Trams] | None:
+) -> Callable[[float, tuple[float, float]], trams.Trams] | None:
     """Put the railway's street-running trams on the road network (``trams``); return how to start them.
 
     ``asked`` is the scenario's ``trams``: the railway's ``topology`` (JSON text), its service ``lines`` (JSON
@@ -602,12 +422,35 @@ def _tram_streets(
             edges=changed,
         )
     )
+    return tram_maker(kernels, topology, lines_json, params, streets, first)
+
+
+def tram_maker(
+    kernels: Any,
+    topology: str,
+    lines_json: str,
+    params: str,
+    streets: list[trams.Street],
+    first: Any,
+) -> Callable[[float, tuple[float, float]], trams.Trams]:
+    """How each run of the road run gets its rail kernel and trams: ``make(begin, (from_s, to_s))``.
+
+    The day's kernel (``first`` for the first run, a new one after) runs from the start of the day; should it
+    lock up before ``begin``, the trams start afresh with a kernel planned for that run's own period
+    (``from_s``, ``to_s``) alone, as a capacity period is (``trams.Trams.start``): the evening peak's, for the
+    evening.
+    """
     spare = [first]
 
-    def make(begin: float) -> trams.Trams:
+    def make(begin: float, period: tuple[float, float]) -> trams.Trams:
         kernel = spare.pop() if spare else kernels.StreetCoSim(topology, lines_json, params)
         fresh = [dataclasses.replace(s, trams=0, portal_wait_s=0.0, unmatched=0) for s in streets]
-        t = trams.Trams(kernel=kernel, streets=fresh, begin=begin)
+        t = trams.Trams(
+            kernel=kernel,
+            streets=fresh,
+            begin=begin,
+            afresh=lambda: kernels.StreetCoSim(topology, lines_json, params, period),
+        )
         t.start()
         return t
 
@@ -628,15 +471,7 @@ def _run_period(
     period: int = 1,
 ) -> tuple[Outcome, bytes | None]:
     """Plan, run and report one period on the built network; fill ``result`` (``top`` gets the progress)."""
-    net, net_file, data, depot_ways, wired, crossings, started = (
-        built.net,
-        built.net_file,
-        built.data,
-        built.depot_ways,
-        built.wired,
-        built.crossings,
-        built.started,
-    )
+    net, started = built.net, built.started
     shown = top if top is not None else result
     warmup = float(p.get("warmup_s", 1800.0))
     seed = int(p.get("seed", 1))
@@ -650,241 +485,33 @@ def _run_period(
 
     if step("planning"):
         return "stopped", None
-    depots = service.Depots(net, scenario.get("depots", []), depot_ways)
-    depot_yard = depots.yard
-    plans: list[service.LinePlan] = []
-    for ln in lines:
-        t0 = time.monotonic()
-        plans.append(service.plan_line(net, ln, depots))
-        log.info(
-            "road run line planned",
-            line=plans[-1].name,
-            vehicles=len(plans[-1].vehicles),
-            seconds=round(time.monotonic() - t0, 1),
-        )
-        if reporter.should_stop():
-            return "stopped", None
-    for pl in plans:
-        if pl.problem:
-            result["notes"].append(
-                note(
-                    f"{pl.name} cannot run: {pl.problem}",
-                    "road.note.lineCannotRun",
-                    line=pl.name,
-                    why=pl.problem_msg,
-                )
-            )
-    runnable = [pl for pl in plans if not pl.problem and pl.vehicles]
-    if not runnable:
-        raise ValueError(
-            "no street line can run: " + "; ".join(n["text"] for n in result["notes"])
-            if result["notes"]
-            else "no street lines"
-        )
-    last_planned = max(v.trips[-1] + pl.cycle_s for pl in runnable for v in pl.vehicles)
-    first_depart = min(v.depart for pl in runnable for v in pl.vehicles)
-    begin = min(begin, max(0.0, first_depart - 1.0))
-    end = max(to_s, last_planned) + RETURN_S
-    transit_file = os.path.join(workdir, "transit.rou.xml")
-    service.write_transit(runnable, lines, net, transit_file, begin, end)
-    additional = ""
-    if any(pl.energy == "trolleybus" for pl in runnable) and wired:
-        additional = os.path.join(workdir, "wires.add.xml")
-        service.write_wires(net, wired, float(scenario.get("trolley_charge_kw", 120.0)), additional)
+    planned = period_setup.plan_lines(built, scenario, lines, workdir, reporter, result, begin, to_s)
+    if planned is None:
+        return "stopped", None
+    runnable, begin, end, last_planned = planned.runnable, planned.begin, planned.end, planned.last_planned
 
     if step("traffic"):
         return "stopped", None
-    bg_file = os.path.join(workdir, "background.rou.xml")
-    car_class = str(scenario.get("car_emission_class") or sim.CAR_EMISSION_CLASS)
-    tv = scenario.get("traffic", {})
-    fitted = tv.get("matrix") if isinstance(tv.get("matrix"), Mapping) else None
-    counts = [matrix.Count.of(c) for c in tv.get("counts", [])] if fitted is not None else []
-    try:
-        if fitted is not None:
-            tr: traffic.Traffic = matrix.write_matrix_background(
-                net,
-                net_file,
-                workdir,
-                matrix.Matrix.of(fitted),
-                counts,
-                begin,
-                max(to_s, last_planned),
-                seed,
-                bg_file,
-                connector_m=float(tv.get("connector_m", 300.0)),
-                reroute_period_s=float(tv.get("reroute_period_s", 60.0)),
-                should_stop=reporter.should_stop,
-                emission_class=car_class,
-            )
-        else:
-            tr = traffic.write_background(
-                net,
-                net_file,
-                workdir,
-                data.ways,
-                scenario.get("streets", []),
-                tv,
-                begin,
-                max(to_s, last_planned),
-                seed,
-                bg_file,
-                reporter.should_stop,
-                car_class,
-            )
-    except Stopped:
+    bg = period_setup.plan_traffic(
+        built, scenario, workdir, reporter, result, begin, to_s, last_planned, seed
+    )
+    if bg is None:
         return "stopped", None
-    except ToolTimeout as e:
-        raise RuntimeError(
-            f"Planning the background traffic took longer than {e.timeout_s / 60:.0f} minutes and was "
-            "stopped. Run a shorter period or fewer lines, or lower the traffic peaks of the streets"
-        ) from None
-    if reporter.should_stop():
-        return "stopped", None
-    result["traffic"] = {
-        "cars": tr.cars,
-        "target_car_km": tr.target_car_km,
-        "sampled_car_km": tr.sampled_car_km,
-    }
-    count_measures = ""
-    if isinstance(tr, matrix.MatrixTraffic):
-        result["traffic"].update(source="matrix", matrix_cars=tr.matrix_cars, kept_share=tr.kept_share)
-        if tr.kept_share < 1.0:
-            result["notes"].append(
-                note(
-                    f"The car matrix asks for more than {matrix.MAX_CARS} cars; every trip was cut to "
-                    f"{tr.kept_share:.0%}",
-                    "road.note.matrixCut",
-                    max=matrix.MAX_CARS,
-                    share=round(tr.kept_share * 100),
-                )
-            )
-        if tr.placed.missing:
-            result["notes"].append(
-                note(
-                    f"{len(tr.placed.missing)} traffic counts are not on a street of the run's network",
-                    "road.note.countsNotFound",
-                    n=len(tr.placed.missing),
-                )
-            )
-        count_measures = os.path.join(workdir, "counts.add.xml")
-        if not matrix.write_count_measures(
-            count_measures, os.path.join(workdir, "counted.xml"), counts, tr.placed
-        ):
-            count_measures = ""
+    tr = bg.tr
 
     def progress(t: float, until: float) -> None:
         extra = {"period": period} if period > 1 else {}
         reporter.report({"step": "simulating", **extra, "t": t, "begin": begin, "end": until}, shown)
 
-    # The cars' exhaust per street, added up by SUMO over the run.
-    measures = os.path.join(workdir, "measures.add.xml")
-    emissions_file = os.path.join(workdir, "emissions.xml")
-    sim.write_measures(measures, emissions_file)
-    # Corridor signal plans: each corridor's lights get a program for its plan (#282).
-    by_osm = _nodes_by_osm(net.net)
-    corridors = corridor.corridors_of(net, scenario.get("signal_plan"), by_osm)
-    for c, kept in _kept_by_corridor(corridors, corridor.build(net, corridors)):
-        result["notes"].append(
-            note(
-                f"{kept} traffic lights of the corridor {c} have no separate green for its street and the "
-                "cross streets and keep their own program",
-                "road.note.corridorLightsKept",
-                corridor=c,
-                n=kept,
-            )
-        )
-    plan_file = ""
-    if any(t.phases for c in corridors for t in c.junctions):
-        plan_file = os.path.join(workdir, "corridors.add.xml")
-        corridor.write_programs(corridors, plan_file)
-    # The junction report: the junctions the line vehicles drive through, their traffic counted by SUMO per
-    # lane over the period and their queues and green times watched while it runs. The corridors' junctions
-    # are watched too, for their delays with and without the plan, but only reported with the corridor.
-    routes_of = [v.route for pl in runnable for v in pl.vehicles]
-    on_routes = {j.id for j in junctions.select(net, routes_of)}
-    report_junctions = junctions.select(
-        net, routes_of, also=[t.node for c in corridors for t in c.junctions if t.phases]
-    )
-    approach_edges = {j.id: [a.edge for a in j.approaches] for j in report_junctions}
-    lines_of = {v.id: pl.index for pl in runnable for v in pl.vehicles}
-    paths = corridor.Paths(corridors, lines_of, from_s)
-    lane_data = ""
-    sampler = junctions.Sampler(report_junctions, from_s, to_s)
-    if report_junctions:
-        lane_data = os.path.join(workdir, "junctions.add.xml")
-        junctions.write_lane_data(
-            lane_data,
-            os.path.join(workdir, "junctions_all.xml"),
-            os.path.join(workdir, "junctions_bus.xml"),
-            from_s,
-            to_s,
-            [f"line{pl.index}" for pl in runnable],
-        )
-    # The junctions' own priority settings apply to the lines and the trams alike.
-    rules = {int(ln["index"]): r for ln in lines if (r := priority.line_rule(ln)) is not None}
-    depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
-    street_trams = built.make_trams(begin) if built.make_trams is not None else None
-    if street_trams is not None:
-        # Measured in the reported period; sampled at the replay's frames (as ``sim.run_sumo`` takes them).
-        street_trams.period = (from_s, to_s)
-        street_trams.ssm = isinstance(scenario.get("conflicts"), Mapping)
-        street_trams.frame_s = sim.frame_interval(sum(len(pl.vehicles) for pl in runnable), end - begin)
-        street_trams.frame_begin = begin
-    # Signal priority for the lines that ask for it, and for every tram in the streets.
-    prio = priority.Priority(
-        runnable,
-        rules,
-        priority.overrides_of(net, scenario.get("junctions", []), by_osm),
-        priority.PriorityValues.of(scenario.get("signal_priority")),
-        trams=street_trams is not None,
-    )
-    # With the railway in the run, its trains close the level crossings it knows as they come.
-    barriers = level_crossings.CrossingControl(
-        built.level_crossings,
-        begin,
-        end,
-        (from_s, to_s),
-        live=street_trams.crossing_states if street_trams is not None else None,
-    )
-    hooks = [
-        h
-        for h, on in (
-            (street_trams.step if street_trams else _no_step, street_trams is not None),
-            (depot_runs.step, depot_runs.on),
-            (barriers.step, barriers.on),
-            (sampler.step, bool(report_junctions)),
-            (prio.step, prio.on),
-            (paths.step, bool(plan_file)),
-        )
-        if on
-    ]
+    w = period_setup.watch(net, scenario, runnable, workdir, from_s, to_s, result)
+    hk = period_setup.hooks_for(built, scenario, lines, planned, w, from_s, to_s)
+    street_trams, hooks = hk.street_trams, hk.hooks
 
     def each_step(libsumo: Any, t: float, s: float) -> None:
         for h in hooks:
             h(libsumo, t, s)
 
-    routes = f"{bg_file},{transit_file}"
-    if crossings.walks:
-        walks_file = os.path.join(workdir, "crossings.rou.xml")
-        write_crossing_walks(crossings.walks, begin, end, walks_file)
-        routes += f",{walks_file}"
-    files = {
-        "net": net_file,
-        "routes": routes,
-        "additional": ",".join(f for f in (additional, plan_file, measures, lane_data, count_measures) if f),
-        "stops": os.path.join(workdir, "stops.xml"),
-        "tripinfo": os.path.join(workdir, "tripinfo.xml"),
-    }
-    # Conflicts between vehicles are looked for only when the scenario asks: it slows the run.
-    limits: sim.ConflictLimits | None = None
-    asked = scenario.get("conflicts")
-    if isinstance(asked, Mapping):
-        limits = sim.ConflictLimits(
-            ttc_s=float(asked.get("ttc_s", sim.ConflictLimits.ttc_s)),
-            drac_mps2=float(asked.get("drac_mps2", sim.ConflictLimits.drac_mps2)),
-            pet_s=float(asked.get("pet_s", sim.ConflictLimits.pet_s)),
-        )
-        files["ssm"] = os.path.join(workdir, "ssm.xml")
+    routes, files, limits = period_setup.run_files(built, scenario, workdir, planned, bg, w)
     log.info(
         "road run step",
         step="simulating",
@@ -905,237 +532,45 @@ def _run_period(
         each_step=each_step if hooks else None,
         period=(from_s, to_s),
     )
-    stops = sim.read_stops(files["stops"])
-    by_index = {int(ln["index"]): ln for ln in lines}
-    result["lines"] = [line_results(pl, by_index[pl.index], stops, out, from_s, to_s) for pl in plans]
-    runs_of = depot_runs.results()
-    for ln in result["lines"]:
-        if ln["index"] in runs_of:
-            ln["depot_runs"] = runs_of[ln["index"]]
-    result["events"] = out.events[:500]
-    result["hotspots"] = sim.hotspot_list(out.hotspots)
-    if barriers.on:
-        lost = {
-            h.ref: (h.period_lost_s, sorted(h.period_lines))
-            for h in out.hotspots.values()
-            if h.kind == "level_crossing"
-        }
-        result["level_crossings"] = barriers.results(lost)
-    if street_trams is not None:
-        street_trams.finish()
-        result["trams"] = street_trams.results()
-        if street_trams.error:
-            result["notes"].append(
-                note(
-                    f"Trams: the railway could not go on ({street_trams.error}); "
-                    "the run went on without them",
-                    "road.note.tramsStopped",
-                    why=street_trams.error,
-                )
-            )
-    if isinstance(tr, matrix.MatrixTraffic) and counts:
-        result["counts"] = matrix.count_report(
-            counts,
-            tr.placed,
-            matrix.read_counted(os.path.join(workdir, "counted.xml")),
-            float(tv.get("geh_ok", 5.0)),
-        )
-    full_report: list[dict[str, Any]] | None = None
-    if report_junctions:
-        full_report = junctions.report(
-            report_junctions,
-            junctions.read_lane_data(os.path.join(workdir, "junctions_all.xml")),
-            junctions.read_lane_data(os.path.join(workdir, "junctions_bus.xml")),
-            sampler,
-            junctions.JunctionValues.of(scenario.get("junction_report")),
-        )
-        shown_report = [j for j in full_report if str(j["id"]) in on_routes]
-        if shown_report:
-            result["junctions"] = shown_report
-    emissions = sim.read_emissions(
-        emissions_file,
-        {e.getID(): (str(e.getName() or ""), float(e.getLength())) for e in net.net.getEdges()},
+    stops, by_index, full_report = period_results.fill_results(
+        scenario,
+        lines,
+        workdir,
+        net,
+        planned,
+        bg,
+        w,
+        hk,
+        files,
+        limits,
+        out,
+        from_s,
+        to_s,
+        seed,
+        step_s,
+        result,
     )
-    if emissions is not None:
-        result["emissions"] = {"model": car_class, **emissions}
-    if limits is not None:
-
-        def locate(lon: float, lat: float) -> sim.ConflictPlace | None:
-            junction = net.junction_near((lon, lat))
-            if junction is not None:
-                return sim.ConflictPlace("junction", junction[0], junction[1], junction[2])
-            street = net.street_near((lon, lat))
-            return sim.ConflictPlace("street", street[0], street[1], (lon, lat)) if street else None
-
-        conflicts = sim.read_conflicts(
-            files["ssm"],
-            limits,
-            locate,
-            {v.id: pl.index for pl in runnable for v in pl.vehicles},
-            lambda vid, at_s: vid in out.watches and sim.in_slot(out.watches[vid], at_s),
-            street_trams.line_of if street_trams is not None else None,
-        )
-        if conflicts is not None:
-            result["conflicts"] = conflicts
-    if street_trams is not None:
-        # Each tram line on the streets; with the conflicts its trams were in, when the run looked for them.
-        by_line = result.get("conflicts", {}).get("by_tram_line")
-        result["tram_lines"] = [
-            {**ln, **({"conflicts": by_line.get(ln["line"], 0)} if by_line is not None else {})}
-            for ln in street_trams.line_results()
-        ]
-    result["run"] = {
-        "begin": begin,
-        "end": out.sim_end,
-        "from_s": from_s,
-        "to_s": to_s,
-        "teleports": out.teleports,
-        "collisions": out.collisions,
-        "background_inserted": out.background_inserted,
-        "background_removed": out.background_removed,
-        "vehicles": sum(len(pl.vehicles) for pl in runnable),
-        "back_in_depot": sum(1 for w in out.watches.values() if w.arrived and w.vehicle.slot_in),
-        "gridlocks": sum(1 for e in out.events if e["kind"] == "gridlock"),
-        "wall_s": out.wall_s,
-        "speedup": (out.sim_end - begin) / out.wall_s if out.wall_s > 0 else 0.0,
-        "seed": seed,
-        "step_s": step_s,
-        "complete": not out.stopped,
-    }
-    if out.background_removed:
-        result["notes"].append(
-            note(
-                f"{out.background_removed:,} background cars stood for over {sim.CAR_STUCK_S / 60:.0f} "
-                "minutes and were taken out of the traffic to clear jams; the streets may be busier than "
-                "they can carry",
-                "road.note.carsRemoved",
-                n=out.background_removed,
-                min=round(sim.CAR_STUCK_S / 60),
-            )
-        )
-
-    def compare(tag: str, plan: str, with_prio: bool) -> _Comparison | None:
-        """Run the same period once more in ``workdir/tag``, with the corridor programs ``plan`` (or none).
-
-        With or without signal priority; None when it was stopped.
-        """
-        base_dir = os.path.join(workdir, tag)
-        os.makedirs(base_dir, exist_ok=True)
-        base_sampler = junctions.Sampler(report_junctions, from_s, to_s)
-        base_lane = ""
-        if report_junctions:
-            base_lane = os.path.join(base_dir, "junctions.add.xml")
-            junctions.write_lane_data(
-                base_lane,
-                os.path.join(base_dir, "junctions_all.xml"),
-                os.path.join(base_dir, "junctions_bus.xml"),
-                from_s,
-                to_s,
-                [f"line{pl.index}" for pl in runnable],
-            )
-        base_files = {
-            "net": net_file,
-            "routes": routes,
-            "additional": ",".join(f for f in (additional, plan, base_lane) if f),
-            "stops": os.path.join(base_dir, "stops.xml"),
-            "tripinfo": os.path.join(base_dir, "tripinfo.xml"),
-        }
-        base_trams = built.make_trams(begin) if built.make_trams is not None else None
-        base_prio = priority.Priority(
-            runnable,
-            rules if with_prio else {},
-            priority.overrides_of(net, scenario.get("junctions", []), by_osm),
-            priority.PriorityValues.of(scenario.get("signal_priority")),
-            # The trams keep their priority: the comparison is about the lines' own.
-            trams=base_trams is not None,
-        )
-        base_paths = corridor.Paths(corridors, lines_of, from_s)
-        base_depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
-        base_barriers = level_crossings.CrossingControl(
-            built.level_crossings,
-            begin,
-            end,
-            (from_s, to_s),
-            live=base_trams.crossing_states if base_trams is not None else None,
-        )
-        base_hooks = [
-            h
-            for h, on in (
-                (base_trams.step if base_trams else _no_step, base_trams is not None),
-                (base_depot_runs.step, base_depot_runs.on),
-                (base_barriers.step, base_barriers.on),
-                (base_sampler.step, bool(report_junctions)),
-                (base_prio.step, base_prio.on),
-                (base_paths.step, bool(plan_file)),
-            )
-            if on
-        ]
-
-        def base_step(libsumo: Any, t: float, s: float) -> None:
-            for h in base_hooks:
-                h(libsumo, t, s)
-
-        def progress_without(t: float, until: float) -> None:
-            extra = {"period": period} if period > 1 else {}
-            flag = "without_plan" if tag == "without_plan" else "without_priority"
-            reporter.report(
-                {"step": "simulating", **extra, flag: True, "t": t, "begin": begin, "end": until}, shown
-            )
-
-        base = sim.run_sumo(
-            files=base_files,
-            plans=runnable,
-            begin=begin,
-            end=end,
-            step_s=step_s,
-            seed=seed,
-            report=progress_without,
-            should_stop=reporter.should_stop,
-            each_step=base_step if base_hooks else None,
-        )
-        if base.stopped:
-            return None
-        base_stops = sim.read_stops(base_files["stops"])
-        base_lines = [line_results(pl, by_index[pl.index], base_stops, base, from_s, to_s) for pl in runnable]
-        base_report = (
-            junctions.report(
-                report_junctions,
-                junctions.read_lane_data(os.path.join(base_dir, "junctions_all.xml")),
-                junctions.read_lane_data(os.path.join(base_dir, "junctions_bus.xml")),
-                base_sampler,
-                junctions.JunctionValues.of(scenario.get("junction_report")),
-            )
-            if report_junctions
-            else None
-        )
-        return _Comparison(base_lines, base_report, base_paths)
-
-    if prio.for_lines and not out.stopped:
-        # The same run without priority (with the corridor plans), for the time it saves the lines and costs
-        # the cross traffic.
-        cmp = compare("without", plan_file, False)
-        if cmp is None:
-            return "stopped", None
-        shown_before = (
-            [j for j in cmp.report if str(j["id"]) in on_routes] if cmp.report is not None else None
-        )
-        result["priority"] = priority.summary(
-            rules, result["lines"], cmp.lines, result.get("junctions"), shown_before, prio.stats(), net
-        )
-    if plan_file and not out.stopped:
-        # The same run without the corridor plans (with priority as it is), for what the plans change.
-        cmp = compare("without_plan", "", True)
-        if cmp is None:
-            return "stopped", None
-        result["corridors"] = corridor.summary(
-            corridors,
-            paths,
-            cmp.paths,
-            {pl.index: pl.name for pl in runnable},
-            full_report,
-            cmp.report,
-            approach_edges,
-        )
+    if not period_results.compare_runs(
+        built,
+        scenario,
+        workdir,
+        planned,
+        w,
+        hk,
+        routes,
+        out,
+        by_index,
+        full_report,
+        from_s,
+        to_s,
+        seed,
+        step_s,
+        reporter,
+        shown,
+        period,
+        result,
+    ):
+        return "stopped", None
     replay = sim.pack_replay(
         runnable,
         out,

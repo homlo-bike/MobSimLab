@@ -630,10 +630,11 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
           "work it out after a Run in Sim Lab: each station's zone (people, jobs, students from OpenStreetMap buildings and " +
           "places, WorldPop and the GIS tab's regions), the travel times with and without each line from the journey " +
           "planner, the cost estimate's spending, and the riders of the Ridership step of the base scenario's " +
-          "latest full simulation once one has run. Gives a row per line, per mode and the total with every metric as low, medium and high " +
+          "full simulation once one has run (the one chosen in Sim Lab, else the latest). Gives a row per line, per mode and the total with every metric as low, medium and high " +
           "(10th, 50th, 90th percentile of a seeded Monte Carlo; ridership_daily is weekday riders), each line's " +
           "weekday boardings per station, the currency and country, and notes on what was left out. Takes up to a " +
-          "few minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",
+          "few minutes on a large network. ridership_from and ridership_run say where the riders come from: the full simulation (its id, when it finished, its scenario and whether it was chosen in Sim Lab) or the benefit formulas. " +
+          "Large answers come back as an attached JSON file; read a part with path.",
         inputSchema: { project_id: projectId, path },
         annotations: read,
       },
@@ -642,9 +643,8 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
         const value = {
           currency: b.costs.currency,
           country: b.costs.country,
-          ridership_from: b.demandRidership
-            ? "the latest full simulation's Ridership step"
-            : "the benefit formulas",
+          ridership_from: b.demandRidership ? "a full simulation's Ridership step" : "the benefit formulas",
+          ridership_run: b.ridershipRun ?? null,
           draws: b.estimate?.draws ?? null,
           rows: b.estimate?.rows ?? [],
           riders_per_weekday: b.riders,
@@ -677,7 +677,8 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
           "places, capacity an hour, vehicle-hours and km a year), the infrastructure quantities per rail mode and " +
           "per street line, each line's weekday riders from the benefit tables (low, medium, high), and the energy " +
           "plugin's electricity, diesel and greenhouse gas emissions a year per line, per mode and in total with the " +
-          "country's grid. Takes up to a few minutes on a large network. Large answers come back as an attached JSON " +
+          "country's grid. Takes up to a few minutes on a large network. ridership_from and ridership_run say where the riders come from: the full simulation (its id, when it finished, its scenario and whether it was chosen in Sim Lab) or the benefit formulas. " +
+          "Large answers come back as an attached JSON " +
           "file; read a part with path.",
         inputSchema: { project_id: projectId, path },
         annotations: read,
@@ -690,6 +691,10 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
           riders_per_weekday: n.riders,
           energy: n.energy,
           grid_kg_co2e_per_kwh: n.grid,
+          ridership_from: n.benefits.demandRidership
+            ? "a full simulation's Ridership step"
+            : "the benefit formulas",
+          ridership_run: n.ridershipRun ?? null,
           notes: n.notes,
         };
         return deliver(
@@ -714,7 +719,8 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
           "mode and in total (boardings before and after the fare's effect, average single fare and fare paid, trip " +
           "length and zones, fares paid, cost of collecting them and net revenue in the first year, each low, medium " +
           "and high), and all lines year by year for 30 years, in the cost tables' currency. Takes up to a few " +
-          "minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",
+          "minutes on a large network. ridership_from and ridership_run say where the riders come from: the full simulation (its id, when it finished, its scenario and whether it was chosen in Sim Lab) or the benefit formulas. " +
+          "Large answers come back as an attached JSON file; read a part with path.",
         inputSchema: { project_id: projectId, path },
         annotations: read,
       },
@@ -728,6 +734,8 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
           rows: f.estimate?.rows ?? null,
           years: f.estimate?.years ?? null,
           draws: f.estimate?.draws ?? null,
+          ridership_from: f.demandRidership ? "a full simulation's Ridership step" : "the benefit formulas",
+          ridership_run: f.ridershipRun ?? null,
           notes: f.notes,
         };
         return deliver(
@@ -752,7 +760,8 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
           "flow by year, the tornado chart, switching values and standard tests, the multi-criteria ranking of the " +
           "lines, who gains by income band, fare affordability, confidence, the result in relatable units and the " +
           "trips' previous modes, in the cost tables' currency. Access by income band is left out, as the GIS tab's " +
-          "access result is not saved with the project. Takes up to a few minutes on a large network. Large answers " +
+          "access result is not saved with the project. Takes up to a few minutes on a large network. ridership_from and ridership_run say where the riders come from: the full simulation (its id, when it finished, its scenario and whether it was chosen in Sim Lab) or the benefit formulas. " +
+          "Large answers " +
           "come back as an attached JSON file; read a part with path.",
         inputSchema: { project_id: projectId, path },
         annotations: read,
@@ -775,12 +784,52 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
           previous_modes: r.previousModes,
           base_scenario_not_used_because: r.base,
           lines_without_costs: r.uncosted,
+          ridership_from: r.demandRidership ? "a full simulation's Ridership step" : "the benefit formulas",
+          ridership_run: r.ridershipRun ?? null,
           notes: r.notes,
         };
         return deliver(
           `mobsimlab://projects/${a.project_id}/tables/appraisal.json`,
           {
             holds: "Tables tab, appraisal, worked out from the saved data now",
+            ...(a.path?.length ? { path: a.path } : {}),
+          },
+          pick(value, a.path),
+        );
+      }),
+    );
+    server.registerTool(
+      "get_fit_report",
+      {
+        title: "Get fit report",
+        description:
+          "How well the model matches what was observed: the weekday boardings of the base scenario's full " +
+          "simulation (the run the Tables read: the one chosen in Sim Lab, else the latest with riders) against the " +
+          "boardings counted per line or stop (Tables, Demand, observed data) and the boardings typed per station, " +
+          "and its mode shares and mean car trip against the observed ones. Each count gives observed, modelled and " +
+          "GEH (the weekday figures spread over demand.calibration.geh_hours hours); each set gives how many the run " +
+          "has, the share with GEH under 5, the %RMSE and R² (squared correlation). run names the simulation " +
+          "compared (null before one with riders has run). Large answers come back as an attached JSON file; read a " +
+          "part with path.",
+        inputSchema: { project_id: projectId, path },
+        annotations: read,
+      },
+      run("project:read", async (a: { project_id: string; path?: (string | number)[] }) => {
+        const f = await tables.fitReport(actor, a.project_id);
+        const value = {
+          run: f.ridershipRun ?? null,
+          geh_hours: f.geh_hours,
+          counts: f.counts,
+          stations: f.stations,
+          mode_shares: f.mode_shares,
+          mean_car_km: f.mean_car_km,
+          notes: f.notes,
+        };
+        return deliver(
+          `mobsimlab://projects/${a.project_id}/tables/fit.json`,
+          {
+            holds:
+              "Tables tab, fit report of the model against observed data, worked out from the saved data now",
             ...(a.path?.length ? { path: a.path } : {}),
           },
           pick(value, a.path),

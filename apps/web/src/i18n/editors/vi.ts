@@ -1387,6 +1387,10 @@ export const editorsVi = {
   "jp.engineFailed": "Trình lập kế hoạch thất bại: {error}",
   "jp.streetLine": "Tuyến đường phố “{name}” (mỗi {headway} phút, {peak} phút giờ cao điểm)",
   "jp.railLines": "Đường sắt: {names} · {trips} chuyến",
+  "jp.railFrom": "Kịch bản {scenario} · lần chạy lúc {when}",
+  "jp.railFromEarlier": "Kịch bản {scenario} · từ một lần chạy trước",
+  "jp.railNoRun":
+    "Kịch bản này chưa có lịch tàu: hãy chạy nó trong Sim Lab để đi các tuyến đường sắt của nó.",
   "jp.ferry": "Phà “{name}” (mỗi {headway})",
   "jp.cableCar": "Cáp treo “{name}” (mỗi {headway})",
   "jp.noTimetable":

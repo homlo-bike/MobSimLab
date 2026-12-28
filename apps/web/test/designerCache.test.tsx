@@ -77,6 +77,35 @@ describe("rail engine answers kept for the page", () => {
     expect(two.calls).toEqual(["tile t1", "build doc", 'publish weekday {"max_idle_s":60}']);
   });
 
+  it("plans the same lines once for every day type that has them, each with its own service id", () => {
+    const one = engine();
+    const a = new CachedDesigner(one.d);
+    a.build("doc", 0);
+    const trips = JSON.stringify({ timetable: { trips: [{ service_id: "weekday" }] } });
+    one.d.publish_lines_with = (lines, id, o) => {
+      one.calls.push(`publish ${id} ${o}`);
+      return trips;
+    };
+    a.publishLines("[1]", "weekday", "{}");
+    const sat = JSON.parse(a.publishLines("[1]", "saturday", "{}")) as {
+      timetable: { trips: { service_id: string }[] };
+    };
+    expect(sat.timetable.trips[0]!.service_id).toBe("saturday");
+    // Other lines or other options are planned for themselves.
+    a.publishLines("[2]", "sunday", "{}");
+    a.publishLines("[1]", "sunday", '{"max_idle_s":60}');
+    expect(one.calls).toEqual([
+      "build doc",
+      "publish weekday {}",
+      "publish sunday {}",
+      'publish sunday {"max_idle_s":60}',
+    ]);
+    // Another build of another document plans again.
+    a.build("doc2", 0);
+    a.publishLines("[1]", "saturday", "{}");
+    expect(one.calls.at(-1)).toBe("publish saturday {}");
+  });
+
   it("catches the engine up, in order, before a call it has no answer for", () => {
     const a = new CachedDesigner(engine().d);
     a.build("doc", 0);

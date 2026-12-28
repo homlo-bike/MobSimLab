@@ -1371,6 +1371,10 @@ export const editorsJa = {
   "jp.engineFailed": "プランナーが失敗しました：{error}",
   "jp.streetLine": "道路路線「{name}」（{headway}分ごと、ピーク時{peak}分ごと）",
   "jp.railLines": "鉄道：{names} · {trips} 本",
+  "jp.railFrom": "シナリオ {scenario} · {when} の実行",
+  "jp.railFromEarlier": "シナリオ {scenario} · 以前の実行から",
+  "jp.railNoRun":
+    "このシナリオにはまだ鉄道時刻表がありません。鉄道路線に乗るには Sim Lab で実行してください。",
   "jp.ferry": "フェリー「{name}」（{headway}ごと）",
   "jp.cableCar": "ロープウェイ「{name}」（{headway}ごと）",
   "jp.noTimetable":

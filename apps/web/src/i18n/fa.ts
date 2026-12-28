@@ -18,6 +18,7 @@ import { agentAdminFa } from "./agent-admin/fa";
 import { dataLimitsFa } from "./data-limits/fa";
 import { depotsFa } from "./depots/fa";
 import { lineDesignFa } from "./line-design/fa";
+import { fitFa } from "./fit/fa";
 import { geodataFa } from "./geodata/fa";
 import { tablesFa } from "./tables/fa";
 import { economicsFa } from "./economics/fa";
@@ -653,6 +654,7 @@ export const fa: Messages = {
   ...cargoBikeFa,
   ...depotsFa,
   ...lineDesignFa,
+  ...fitFa,
   ...geodataFa,
   ...tablesFa,
   ...economicsFa,

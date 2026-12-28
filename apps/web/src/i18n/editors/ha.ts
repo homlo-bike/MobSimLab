@@ -1414,6 +1414,10 @@ export const editorsHa = {
   "jp.engineFailed": "Mai tsarawa ya gaza: {error}",
   "jp.streetLine": "Layin titi “{name}” (kowane min {headway}, lokacin cunkoso kowane min {peak})",
   "jp.railLines": "Jirgin ƙasa: {names} · tafiye-tafiye {trips}",
+  "jp.railFrom": "Yanayi {scenario} · gudanarwar {when}",
+  "jp.railFromEarlier": "Yanayi {scenario} · daga gudanarwar da ta gabata",
+  "jp.railNoRun":
+    "Wannan yanayi ba shi da jadawalin jirgin ƙasa tukuna: gudanar da shi a Sim Lab don hawa layukansa na jirgin ƙasa.",
   "jp.ferry": "Jirgin ruwa “{name}” (kowane {headway})",
   "jp.cableCar": "Motar waya “{name}” (kowane {headway})",
   "jp.noTimetable":

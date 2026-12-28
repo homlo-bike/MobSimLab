@@ -10,7 +10,8 @@
 
 use engine_msg::{msg, Msg};
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, BinaryHeap};
+use std::collections::{BTreeMap, BinaryHeap, HashMap};
+use std::hash::{BuildHasherDefault, Hasher};
 
 use rail_model::{Dir, Model, PlatformId, RouteExit, RouteId, Step};
 use serde::Serialize;
@@ -98,6 +99,35 @@ impl Ord for Item {
     }
 }
 
+/// A hasher for the path search's states (a route and how many calls are passed): both are small
+/// numbers, so a multiply-rotate mix (as rustc's FxHash) spreads them well enough and costs far less
+/// than the standard library's SipHash.
+#[derive(Default)]
+struct StateHasher(u64);
+
+impl Hasher for StateHasher {
+    fn finish(&self) -> u64 {
+        self.0
+    }
+    fn write(&mut self, bytes: &[u8]) {
+        for &b in bytes {
+            self.write_u64(u64::from(b));
+        }
+    }
+    fn write_u32(&mut self, i: u32) {
+        self.write_u64(u64::from(i));
+    }
+    fn write_usize(&mut self, i: usize) {
+        self.write_u64(i as u64);
+    }
+    fn write_u64(&mut self, i: u64) {
+        self.0 = (self.0.rotate_left(5) ^ i).wrapping_mul(0x51_7c_c1_b7_27_22_0a_95);
+    }
+}
+
+/// A map keyed by path search states.
+type StateMap<V> = HashMap<(RouteId, usize), V, BuildHasherDefault<StateHasher>>;
+
 /// Purpose: the shortest path from a set of start routes through one place per call.
 /// Inputs: the model, start routes (the train stands at their entry signal),
 /// the candidates of each call in order, and the most routes a path may have.
@@ -124,10 +154,21 @@ pub fn find_path_costed(
     extra: &dyn Fn(RouteId) -> f64,
 ) -> Option<FoundPath> {
     let n = calls.len();
-    let mut best: BTreeMap<(RouteId, usize), f64> = BTreeMap::new();
+    // The maps are only looked up, never walked in order, so a hash map finds the same path: a
+    // B-tree's inserts were a third of the timetable planner's time (tools/sim-benchmark).
+    let mut best: StateMap<f64> = StateMap::default();
     // Parent: state -> (previous state, place chosen when advancing `k`).
     type State = (RouteId, usize);
-    let mut parent: BTreeMap<State, (Option<State>, Option<Place>, usize)> = BTreeMap::new();
+    let mut parent: StateMap<(Option<State>, Option<Place>, usize)> = StateMap::default();
+    // Each route's extra cost, worked out once (NaN: not yet).
+    let mut extras = vec![f64::NAN; m.routes.len()];
+    let mut extra = |r: RouteId| -> f64 {
+        let e = &mut extras[r as usize];
+        if e.is_nan() {
+            *e = extra(r);
+        }
+        *e
+    };
     let mut heap = BinaryHeap::new();
     let mut seq = 0u32;
     let allowed = |r: RouteId, k: usize| match enters_storage(m, r) {

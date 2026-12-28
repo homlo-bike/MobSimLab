@@ -11,6 +11,8 @@ import { type ProjectActor, ProjectsService } from "../../projects/projects.serv
 import { PluginsService } from "../../plugins/plugins.service";
 import { CallerGoneError } from "../../agents/agent-call";
 import { RunsService } from "../runs.service";
+import { type RidershipOfRun } from "../runs/read";
+import { DEFAULT_SCENARIO } from "../runs/types";
 import { ProjectResultsService } from "../../projects/results";
 import { type DataCall, buildInThread } from "./thread";
 
@@ -97,13 +99,77 @@ export interface ScenarioComparisonBuilt {
     id: string | null;
     name: string | null;
     savedAt: string | null;
+    kind: "scenario" | "copy";
+    base: boolean;
     figures: Record<string, number>;
     riders: [number, number, number] | null;
+    demandRidership: boolean;
     coverage: { people: number; jobs: number } | null;
+    /** Added by the API for a scenario: the full simulation it reads; absent for a copy, which has no runs. */
+    source?: ScenarioRunSource;
   }[];
   currency: string;
   rate: number;
   notes: string[];
+}
+
+/** The full simulation a scenario of the comparison reads, and whether it is still up to date. */
+export interface ScenarioRunSource {
+  /**
+   * "up_to_date": no part the comparison reads was saved since the run started; "out_of_date": some were
+   * (`changed_since`); "unknown": the run is from before runs kept their record, so it cannot be told;
+   * "missing": the scenario has no full simulation with riders, so the formulas give its riders.
+   */
+  state: "up_to_date" | "out_of_date" | "unknown" | "missing";
+  /** The run, or null when missing. */
+  run: (RidershipRun & { changed_since: string[] }) | null;
+  /** Whether the design's riders are the run's (false when missing, or when the design has no service). */
+  riders_from_run: boolean;
+}
+
+/**
+ * Saved parts whose change makes a scenario's run out of date for the comparison: what it reads, without the
+ * list of scenarios (choosing a run as the source saves it) and the published timetable (made from the railway,
+ * which is checked itself).
+ */
+const RUN_INPUT_DOCS = [...COST_DOCS, "benefits", "demand"] as const;
+
+/**
+ * Purpose: the parts the comparison reads that were saved since a run started: their version now differs from
+ * the one its run record kept (a part saved first since, or deleted since, counts too). Null when the run kept
+ * no record. Pure.
+ */
+export function changedSinceRun(
+  recorded: { kind: string; version: number }[] | null,
+  now: Partial<Record<string, { version: number } | undefined>>,
+): string[] | null {
+  if (!recorded) return null;
+  const was = new Map(recorded.map((d) => [d.kind, d.version]));
+  return RUN_INPUT_DOCS.filter((k) => (now[k]?.version ?? null) !== (was.get(k) ?? null));
+}
+
+/** Purpose: the source of a scenario of the comparison: its run, or that it has none, and whether it is current. */
+function sourceOf(
+  run: RidershipOfRun | null,
+  used: boolean,
+  now: Partial<Record<string, { version: number } | undefined>>,
+): ScenarioRunSource {
+  if (!run) return { state: "missing", run: null, riders_from_run: false };
+  const changed = changedSinceRun(run.drawings, now);
+  return {
+    state: changed === null ? "unknown" : changed.length ? "out_of_date" : "up_to_date",
+    run: { ...ridershipRunOf(true, run)!, changed_since: changed ?? [] },
+    riders_from_run: used,
+  };
+}
+
+/** Purpose: the ids of the project's scenarios, as the page lists them (one default scenario when none was made). */
+function scenarioIds(doc: unknown): string[] {
+  const list = (doc as { list?: unknown } | null)?.list;
+  const ids = Array.isArray(list)
+    ? (list as ({ id?: unknown } | null)[]).flatMap((s) => (typeof s?.id === "string" ? [s.id] : []))
+    : [];
+  return ids.length ? ids : [DEFAULT_SCENARIO];
 }
 
 /** Drawing kinds the benefit tables read (with the cost tables' own). */
@@ -111,6 +177,23 @@ const BENEFIT_DOCS = [...COST_DOCS, "rail-timetable", "benefits", "demand"] as c
 
 /** Drawing kinds the scenario comparison reads: the benefit tables' own and the saved scenarios. */
 const SCENARIO_DOCS = [...BENEFIT_DOCS, "scenarios"] as const;
+
+/** The full simulation whose riders a table read: where its ridership comes from (batch 5, provenance). */
+export interface RidershipRun {
+  run_id: string;
+  finished_at: string | null;
+  /** The scenario's name as it was when the run ran (the base scenario). */
+  scenario: string | null;
+  /** Whether it is the run chosen in Sim Lab as the scenario's source (else the newest with riders). */
+  chosen_in_sim_lab: boolean;
+}
+
+/** Purpose: the run a table's riders came from, when they came from one (`demandRidership`), else null. */
+function ridershipRunOf(used: boolean, run: RidershipOfRun | null): RidershipRun | null {
+  return used && run
+    ? { run_id: run.id, finished_at: run.finishedAt, scenario: run.scenario, chosen_in_sim_lab: run.chosen }
+    : null;
+}
 
 /** What the benefit tables work out (apps/web/src/server/projectRuns.ts `BenefitTablesBuilt`). */
 export interface BenefitTablesBuilt {
@@ -128,6 +211,8 @@ export interface BenefitTablesBuilt {
   } | null;
   riders: Record<string, [number, number, number]> | null;
   demandRidership: boolean;
+  /** Added by the API: the full simulation whose riders the tables read; null when the formulas gave them. */
+  ridershipRun?: RidershipRun | null;
   costs: CostTablesBuilt;
   notes: string[];
 }
@@ -140,6 +225,8 @@ export interface NetworkTablesBuilt {
   energy: { lines: unknown[]; by_mode: Record<string, unknown>; total: unknown } | null;
   grid: { kgPerKwh: number; year: number } | null;
   benefits: BenefitTablesBuilt;
+  /** Added by the API: the full simulation whose riders the tables read; null when the formulas gave them. */
+  ridershipRun?: RidershipRun | null;
   notes: string[];
 }
 
@@ -153,6 +240,9 @@ export interface FareTablesBuilt {
   perIntl: number;
   zones: number;
   estimate: { rows: Record<string, unknown>[]; years: Record<string, unknown>[]; draws: number } | null;
+  demandRidership: boolean;
+  /** Added by the API: the full simulation whose riders the table read; null when the formulas gave them. */
+  ridershipRun?: RidershipRun | null;
   notes: string[];
 }
 
@@ -179,7 +269,41 @@ export interface AppraisalTablesBuilt {
   previousModes: Record<string, unknown>[] | null;
   base: string | null;
   uncosted: string[];
+  demandRidership: boolean;
+  /** Added by the API: the full simulation whose riders the appraisal read; null when the formulas gave them. */
+  ridershipRun?: RidershipRun | null;
   notes: string[];
+}
+
+/** Drawing kinds the fit report reads (apps/web/src/server/runs/fit.ts `FIT_DOCS`). */
+const FIT_DOCS = ["demand", "benefits", "preferences"] as const;
+
+/** One set of observed counts against the run (apps/web/src/features/fit/report.ts `FitStats`). */
+export interface FitStats {
+  rows: {
+    kind: "line" | "stop";
+    id: string;
+    observed: number;
+    modelled: number | null;
+    geh: number | null;
+  }[];
+  matched: number;
+  geh_under_5_share: number | null;
+  rmse_pct: number | null;
+  r2: number | null;
+}
+
+/** The fit report (apps/web/src/features/fit/report.ts `FitReport`). */
+export interface FitReportBuilt {
+  has_run: boolean;
+  geh_hours: number;
+  counts: FitStats;
+  stations: FitStats;
+  mode_shares: Record<string, { observed: number | null; modelled: number | null }>;
+  mean_car_km: { observed: number | null; modelled: number | null };
+  notes: string[];
+  /** Added by the API: the full simulation compared; null before one with riders has run. */
+  ridershipRun?: RidershipRun | null;
 }
 
 /** What a calendar run asks for (apps/web/src/server/projectRuns.ts `CalendarRunAsk`). */
@@ -276,9 +400,13 @@ export class ProjectRunsTables {
 
   /**
    * Purpose: the Tables tab's Compare scenarios table, worked out as the page works it out from the project's
-   * saved data, with each design's weekday riders and walking coverage from the benefit tables: the current
-   * design and each saved scenario, each railway built with its terrain heights, with the medium costs in the
-   * project's currency (ADR-0035, agent extras). Takes minutes: the benefit tables run once per design.
+   * saved data, with each design's weekday riders and walking coverage from the benefit tables: each of the
+   * project's scenarios and each copy of the design saved before scenarios, each railway built with its terrain
+   * heights, with the medium costs in the project's currency (ADR-0035, agent extras). Each scenario reads its own
+   * full simulation's riders (the one chosen in Sim Lab as its source, else the newest with riders), as the Tables
+   * read them when it is shown, and says which run that is, when it finished, and whether the project changed
+   * since it ran (`ScenarioRunSource`); without one its riders come from the formulas. Takes minutes: the benefit
+   * tables run once per design.
    * Inputs: the caller (must be able to read the project) and the project.
    * Throws: the projects service's refusal; 400 when the comparison failed; 503 when the bundle is missing.
    */
@@ -287,10 +415,22 @@ export class ProjectRunsTables {
     const docs = Object.fromEntries(SCENARIO_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     const areaCountry = await this.areaCountry(projectId);
+    // Each scenario's run is read in turn, and all of them are held for the build: a run's riders are a whole
+    // demand result, so a project with many scenarios that ran holds many at once.
+    const runs = new Map<string, RidershipOfRun | null>();
+    for (const id of scenarioIds(docs.scenarios))
+      if (!runs.has(id)) runs.set(id, await this.runs.latestRidership(actor, projectId, id));
+    const runsIn = Object.fromEntries(
+      [...runs].map(([id, r]) => [
+        id,
+        r ? { id: r.id, finishedAt: r.finishedAt, status: r.status, result: r.result } : null,
+      ]),
+    );
+    let built: ScenarioComparisonBuilt;
     try {
-      return await buildInThread<ScenarioComparisonBuilt>(
+      built = await buildInThread<ScenarioComparisonBuilt>(
         "scenarioComparison",
-        [docs, plugins, areaCountry],
+        [docs, plugins, areaCountry, runsIn],
         this.data(projectId),
       );
     } catch (e) {
@@ -299,6 +439,10 @@ export class ProjectRunsTables {
         `the scenario comparison could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
+    for (const d of built.designs)
+      if (d.kind === "scenario" && d.id !== null)
+        d.source = sourceOf(runs.get(d.id) ?? null, d.demandRidership, all);
+    return built;
   }
 
   /** Purpose: the main country of the project area (ISO alpha-2) as kept for it, or null. */
@@ -318,10 +462,7 @@ export class ProjectRunsTables {
    * Tables read (the one chosen in Sim Lab as its source, else the latest with its Ridership step), or null before
    * one has run. The page takes the scenario shown instead (`useScenarioRiders`).
    */
-  private simulatedRidership(
-    actor: ProjectActor,
-    projectId: string,
-  ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
+  private simulatedRidership(actor: ProjectActor, projectId: string): Promise<RidershipOfRun | null> {
     return this.runs.latestRidership(actor, projectId);
   }
 
@@ -342,11 +483,12 @@ export class ProjectRunsTables {
       this.simulatedRidership(actor, projectId),
     ]);
     try {
-      return await buildInThread<BenefitTablesBuilt>(
+      const b = await buildInThread<BenefitTablesBuilt>(
         "benefitTables",
         [docs, plugins, areaCountry, demand],
         this.data(projectId),
       );
+      return { ...b, ridershipRun: ridershipRunOf(b.demandRidership, demand) };
     } catch (e) {
       if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
@@ -371,11 +513,12 @@ export class ProjectRunsTables {
       this.simulatedRidership(actor, projectId),
     ]);
     try {
-      return await buildInThread<NetworkTablesBuilt>(
+      const b = await buildInThread<NetworkTablesBuilt>(
         "networkTables",
         [docs, plugins, areaCountry, demand],
         this.data(projectId),
       );
+      return { ...b, ridershipRun: ridershipRunOf(b.benefits?.demandRidership ?? false, demand) };
     } catch (e) {
       if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
@@ -400,11 +543,12 @@ export class ProjectRunsTables {
       this.simulatedRidership(actor, projectId),
     ]);
     try {
-      return await buildInThread<FareTablesBuilt>(
+      const b = await buildInThread<FareTablesBuilt>(
         "fareTables",
         [docs, plugins, areaCountry, demand],
         this.data(projectId),
       );
+      return { ...b, ridershipRun: ridershipRunOf(b.demandRidership, demand) };
     } catch (e) {
       if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
@@ -442,15 +586,38 @@ export class ProjectRunsTables {
       this.testArchive(actor, projectId),
     ]);
     try {
-      return await buildInThread<AppraisalTablesBuilt>(
+      const b = await buildInThread<AppraisalTablesBuilt>(
         "appraisalTables",
         [docs, plugins, areaCountry, demand, archive],
         this.data(projectId),
       );
+      return { ...b, ridershipRun: ridershipRunOf(b.demandRidership, demand) };
     } catch (e) {
       if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the appraisal could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the fit report of the project: how the riders of its base scenario's full simulation (the one the
+   * Tables read) match the boardings counted per line or stop, the boardings typed per station, and the observed
+   * mode shares and mean car trip, with GEH, the share under GEH 5, %RMSE and R², and the run it compares.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the report failed; 503 when the bundle is missing.
+   */
+  async fitReport(actor: ProjectActor, projectId: string): Promise<FitReportBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(FIT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const demand = await this.simulatedRidership(actor, projectId);
+    try {
+      const b = await buildInThread<FitReportBuilt>("fitReportBuilt", [docs, demand], this.data(projectId));
+      return { ...b, ridershipRun: ridershipRunOf(b.has_run, demand) };
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
+      throw new BadRequestException(
+        `the fit report could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
   }

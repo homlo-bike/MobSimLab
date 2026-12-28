@@ -201,8 +201,8 @@ export function NotCalculatedNotice({ onOpenSimLab }: { onOpenSimLab: (() => voi
 export const runTime = (finishedAt: string | null) => (finishedAt ? formatDateTime(finishedAt) : "–");
 
 /**
- * Purpose: where the Tables tab's ridership comes from for the scenario shown: the full simulation it was taken
- * from, or, when the scenario has none with riders, that the formula estimates stand in, with a way to Sim Lab's
+ * Purpose: where the Tables tab's ridership comes from for the scenario shown: the scenario and the full simulation
+ * it was taken from ("Scenario: 2030 · Ridership from the full simulation of …"), or, when the scenario has none with riders, that the formula estimates stand in, with a way to Sim Lab's
  * Run. Inputs: the scenario's name; the simulation the riders come from (null: none), with whether it is the
  * older one chosen in Sim Lab as the scenario's source; whether the scenario's
  * simulations are still being read; and the action that opens Sim Lab (absent for people who may not run).
@@ -223,6 +223,9 @@ export function RunSourceNotice({
   if (run)
     return (
       <p className="text-xs text-slate-600" data-run-source="run">
+        {/* Where the numbers come from, as every place that shows a run's results writes it (batch 5). */}
+        <span className="bidi-name">{t("simlab.tag", { name: scenario })}</span>
+        {" · "}
         {t(run.chosen ? "results.fromOlderRun" : "results.fromRun", {
           when: runTime(run.finishedAt),
         })}

@@ -18,6 +18,7 @@ import { agentAdminKk } from "./agent-admin/kk";
 import { dataLimitsKk } from "./data-limits/kk";
 import { depotsKk } from "./depots/kk";
 import { lineDesignKk } from "./line-design/kk";
+import { fitKk } from "./fit/kk";
 import { geodataKk } from "./geodata/kk";
 import { tablesKk } from "./tables/kk";
 import { economicsKk } from "./economics/kk";
@@ -657,6 +658,7 @@ export const kk: Messages = {
   ...cargoBikeKk,
   ...depotsKk,
   ...lineDesignKk,
+  ...fitKk,
   ...geodataKk,
   ...tablesKk,
   ...economicsKk,

@@ -18,6 +18,7 @@ import { agentAdminMr } from "./agent-admin/mr";
 import { dataLimitsMr } from "./data-limits/mr";
 import { depotsMr } from "./depots/mr";
 import { lineDesignMr } from "./line-design/mr";
+import { fitMr } from "./fit/mr";
 import { geodataMr } from "./geodata/mr";
 import { tablesMr } from "./tables/mr";
 import { economicsMr } from "./economics/mr";
@@ -651,6 +652,7 @@ export const mr: Messages = {
   ...cargoBikeMr,
   ...depotsMr,
   ...lineDesignMr,
+  ...fitMr,
   ...geodataMr,
   ...tablesMr,
   ...economicsMr,

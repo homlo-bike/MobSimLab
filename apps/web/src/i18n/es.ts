@@ -18,6 +18,7 @@ import { agentAdminEs } from "./agent-admin/es";
 import { dataLimitsEs } from "./data-limits/es";
 import { depotsEs } from "./depots/es";
 import { lineDesignEs } from "./line-design/es";
+import { fitEs } from "./fit/es";
 import { geodataEs } from "./geodata/es";
 import { tablesEs } from "./tables/es";
 import { economicsEs } from "./economics/es";
@@ -662,6 +663,7 @@ export const es: Messages = {
   ...cargoBikeEs,
   ...depotsEs,
   ...lineDesignEs,
+  ...fitEs,
   ...geodataEs,
   ...tablesEs,
   ...economicsEs,
