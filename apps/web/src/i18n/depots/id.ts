@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsId = {
   "drawing.depots": "depo bus",
   "create.depots": "Depo",
+  "create.next.depot":
+    "Berikutnya: tempatkan depo, tempat kendaraan jalur jalan memulai dan mengakhiri hari.",
+  "create.next.depotGo": "Tempatkan depo",
   "depot.title": "Depo bus",
   "depot.failed": "Pemeriksaan depo gagal: {error}",
   "depot.failed.load": "Modul penataan depo tidak termuat: {error}",

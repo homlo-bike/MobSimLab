@@ -339,7 +339,7 @@ export const yo: Messages = {
   "create.rail": "Ọ̀nà ojú irin",
   "create.noArea":
     "Kò tíì sí agbègbè ìwádìí. Kọ́kọ́ gbé àwọn òpópónà àti iye ènìyàn wọlé láti OpenStreetMap fún ìṣètò ọ̀nà àti ìṣirò èrò.",
-  "create.setArea": "Ṣètò agbègbè nínú GIS",
+  "create.setArea": "Ṣètò agbègbè iṣẹ́ akanṣe",
   "create.chooseFirst": "Yan ohun tí o fẹ́ yà láti bẹ̀rẹ̀.",
   "create.hiddenStreet":
     "Iṣẹ́ náà kò ṣètò ọ̀nà ìrìnnà òpópónà kankan, nítorí náà a fi àwọn irinṣẹ́ òpópónà pamọ́.",

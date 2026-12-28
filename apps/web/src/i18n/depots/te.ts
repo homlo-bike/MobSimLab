@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsTe = {
   "drawing.depots": "బస్ డిపోలు",
   "create.depots": "డిపోలు",
+  "create.next.depot": "తదుపరి: వీధి లైన్ల వాహనాలు రోజు మొదలుపెట్టి ముగించే డిపోను ఉంచండి.",
+  "create.next.depotGo": "డిపోను ఉంచండి",
   "depot.title": "బస్ డిపోలు",
   "depot.failed": "డిపో తనిఖీ విఫలం: {error}",
   "depot.failed.load": "డిపో అమరిక మాడ్యూల్ లోడ్ కాలేదు: {error}",

@@ -34,6 +34,7 @@ import { OtherProjectLayers } from "./OtherProjectLayers";
 import { PinnedLayers } from "./PinnedLayers";
 import { sameNameStationM } from "./preferences";
 import type { SimView } from "./SimulatorPanel";
+import { showPreferencesSection } from "./prefsSection";
 import { SUGGEST_LINES, type useCreateTools } from "./useCreateTools";
 import type { Drawings } from "./useDrawings";
 import type { useStoryMap } from "./useStoryMap";
@@ -455,7 +456,10 @@ export function WorkspaceMap({
             switchChoice={switchChoice}
             existingRailways={existingRailways}
             area={areaView?.polygons}
-            onOpenArea={() => onTab("preferences")}
+            onOpenArea={() => {
+              showPreferencesSection(projectId, "area");
+              onTab("preferences");
+            }}
             railway={railway}
             lineKey={lineKey}
             toolKeys={toolKeys}

@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsBn = {
   "drawing.depots": "বাস ডিপো",
   "create.depots": "ডিপো",
+  "create.next.depot": "পরবর্তী: একটি ডিপো বসান, যেখানে রাস্তার লাইনের যানবাহন দিন শুরু ও শেষ করে।",
+  "create.next.depotGo": "ডিপো বসান",
   "depot.title": "বাস ডিপো",
   "depot.failed": "ডিপো পরীক্ষা ব্যর্থ: {error}",
   "depot.failed.load": "ডিপো বিন্যাস মডিউল লোড হয়নি: {error}",

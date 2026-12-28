@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsNl = {
   "drawing.depots": "busstallingen",
   "create.depots": "Stallingen",
+  "create.next.depot":
+    "Volgende stap: plaats een remise, waar de voertuigen van de straatlijnen de dag beginnen en eindigen.",
+  "create.next.depotGo": "Remise plaatsen",
   "depot.title": "Busstallingen",
   "depot.failed": "Remisecontrole mislukt: {error}",
   "depot.failed.load": "De module voor de remise-indeling is niet geladen: {error}",

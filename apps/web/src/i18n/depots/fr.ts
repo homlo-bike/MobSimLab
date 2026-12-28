@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsFr = {
   "drawing.depots": "dépôts routiers",
   "create.depots": "Dépôts",
+  "create.next.depot":
+    "Étape suivante : placez un dépôt, où les véhicules des lignes routières commencent et finissent la journée.",
+  "create.next.depotGo": "Placer un dépôt",
   "depot.title": "Dépôts routiers",
   "depot.failed": "Échec du contrôle du dépôt : {error}",
   "depot.failed.load": "Le module d’agencement du dépôt ne s’est pas chargé : {error}",

@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsPt = {
   "drawing.depots": "garagens rodoviárias",
   "create.depots": "Garagens",
+  "create.next.depot":
+    "Próximo: coloque uma garagem, onde os veículos das linhas de rua começam e terminam o dia.",
+  "create.next.depotGo": "Colocar uma garagem",
   "depot.title": "Garagens rodoviárias",
   "depot.failed": "Falha na verificação da garagem: {error}",
   "depot.failed.load": "O módulo de disposição da garagem não carregou: {error}",

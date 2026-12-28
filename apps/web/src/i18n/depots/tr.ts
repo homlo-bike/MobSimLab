@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsTr = {
   "drawing.depots": "otobüs garajları",
   "create.depots": "Garajlar",
+  "create.next.depot":
+    "Sıradaki: cadde hatlarının araçlarının güne başladığı ve günü bitirdiği bir garaj yerleştirin.",
+  "create.next.depotGo": "Garaj yerleştir",
   "depot.title": "Otobüs garajları",
   "depot.failed": "Garaj denetimi başarısız: {error}",
   "depot.failed.load": "Garaj yerleşim modülü yüklenmedi: {error}",

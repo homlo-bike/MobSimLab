@@ -343,7 +343,7 @@ export const es: Messages = {
   "create.rail": "Ruta ferroviaria",
   "create.noArea":
     "Todavía no hay zona de estudio. Importa primero calles y población de OpenStreetMap para el trazado y la estimación de viajeros.",
-  "create.setArea": "Definir zona en SIG",
+  "create.setArea": "Definir área del proyecto",
   "create.chooseFirst": "Elige qué dibujar para empezar.",
   "create.hiddenStreet":
     "El proyecto no planea ningún modo de calle, así que las herramientas de calle están ocultas.",
