@@ -89,7 +89,7 @@ export function DepotLaneBox({
         <select
           aria-label={t("depot.ends")}
           title={t("depot.ends")}
-          className="ms-1 min-h-10 rounded border border-slate-300 bg-white px-1 dark:bg-slate-800"
+          className="ms-1 min-h-10 rounded border border-slate-300 bg-white px-1"
           value={lane.dead_end ?? ""}
           onChange={(e) => {
             const v = e.target.value;
