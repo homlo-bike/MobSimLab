@@ -1,0 +1,18 @@
+{
+ "circuit_m": 0.0,
+ "color": "#1e8a4f",
+ "cycle_s": 385.0,
+ "energy": "battery",
+ "index": 0,
+ "mode": "bus",
+ "name": "Line 1",
+ "notes": [],
+ "problem": "stop Middle is not on the matched route",
+ "problem_msg": {
+  "args": {
+   "stop": "Middle"
+  },
+  "key": "road.problem.stopOffRoute"
+ },
+ "vehicles": []
+}
