@@ -1,6 +1,7 @@
 import type { SavedDepot } from "../depots/types";
 import { buildRailView, loadRailEngine } from "../railways/engine";
 import type { LinePaths } from "../railways/linePaths";
+import { baseTimetable } from "../timetables/scenarioTimetables";
 import type { Network, RailEngineLoader, RailView } from "../railways/types";
 import { sidedLegs } from "../street-lines/geojson";
 import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
@@ -92,7 +93,8 @@ export interface SnapshotSource {
 /** Purpose: the parts of another project's drawings that a snapshot is taken from. */
 export function sourceOf(drawings: Partial<Record<DrawingKind, Drawing>>): SnapshotSource {
   const doc = <T>(k: DrawingKind) => (drawings[k]?.doc ?? null) as T | null;
-  const timetable = doc<{ line_paths?: LinePaths }>("rail-timetable");
+  // The other project's base scenario's latest Run, as its server runs read it.
+  const timetable = baseTimetable(doc("rail-timetable"), doc("scenarios"));
   return {
     railway: doc<Network>("railway"),
     railPaths: timetable?.line_paths ?? null,

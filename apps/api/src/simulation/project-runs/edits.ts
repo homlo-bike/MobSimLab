@@ -215,7 +215,15 @@ export interface ProjectScenariosDone {
 const CORRIDOR_DOCS = ["signal-corridors", "street-lines", "street-setups", "preferences"] as const;
 
 /** What a snapshot of another project is taken from (features/other-projects/snapshot.ts sourceOf). */
-const SNAPSHOT_DOCS = ["railway", "rail-timetable", "street-lines", "plugin-lines", "depots"] as const;
+const SNAPSHOT_DOCS = [
+  "railway",
+  "rail-timetable",
+  // The timetable is the base scenario's latest Run (features/timetables/scenarioTimetables.ts).
+  "scenarios",
+  "street-lines",
+  "plugin-lines",
+  "depots",
+] as const;
 
 /** The Tables tab's settings an agent reads and changes. */
 const TABLE_DOCS = ["costs", "fares", "benefits", "appraisal"] as const;
