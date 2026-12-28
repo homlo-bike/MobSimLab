@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { agentToolSlots } from "../agents/tool-slots";
 import { refuseWhenProposing } from "../agents/agent-call";
 import { createWriteStream } from "node:fs";
-import { mkdir, open, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -23,14 +23,8 @@ import { sql } from "kysely";
 import { APP_CONFIG } from "../config/config.module";
 import type { AppConfig } from "../config/env";
 import { DATABASE, type Database } from "../db/database";
-import {
-  CopernicusDemClient,
-  type DemWindow,
-  DemError,
-  TERRAIN_SOURCE,
-  cellName,
-} from "../gateway/copernicus-dem.client";
-import { TERRAIN_TILES_SOURCE, TerrainTilesClient } from "../gateway/terrain-tiles.client";
+import { CopernicusDemClient } from "../gateway/copernicus-dem.client";
+import { TerrainTilesClient } from "../gateway/terrain-tiles.client";
 import {
   CONTINENTS,
   GeofabrikClient,
@@ -40,7 +34,6 @@ import {
 import { OverpassClient } from "../gateway/overpass.client";
 import {
   type AreaPolygon,
-  boxMeetsPolygons,
   largestPolygon,
   polygonsBox,
   polygonsCover,
@@ -50,16 +43,15 @@ import { dataLimits } from "../config/data-limits";
 import { projectArea } from "../projects/project-area";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 
-import { cutTiles, type DemTile, encodeValues, tileBounds } from "./dem-tiles";
-import { DemUploadError, resampleDem } from "./dem-upload";
 import { type ImportLane, ImportLanes } from "./import-lanes";
 import { type Box, OsmTools } from "./osm-tools";
 import { type GeodataSettings, geodataDirs, geodataSettings } from "./settings";
 import { inBackground } from "../logging/activity";
 import { JobQueue, type JobQueueSpec } from "../jobs/job-queue";
 import { LiveHub } from "../collab/live.hub";
-import { OSM_TABLES, type Row, check, fail, finish, get, importPolygons, mark, toRun } from "./import-rows";
+import { OSM_TABLES, type Row, fail, get, importPolygons, mark, toRun } from "./import-rows";
 import { osmJob, pruneDownloads } from "./osm-import";
+import { demJob, demUploadJob } from "./dem-import";
 
 export { OSM_TABLES, importPolygons } from "./import-rows";
 export { OSM_SOURCE, extractVia } from "./osm-import";
@@ -167,7 +159,7 @@ const LOST_IMPORT_SWEEP_MS = 5 * 60_000;
  */
 @Injectable()
 export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
-  /** @internal The service and its parts in this folder (`import-rows.ts`, `osm-import.ts`) read the members so marked. */
+  /** @internal The service and its parts in this folder (`import-rows.ts`, `osm-import.ts`, `dem-import.ts`) read the members so marked. */
   readonly log = new Logger("Geodata");
   readonly settings: GeodataSettings;
   /** @internal */
@@ -199,9 +191,10 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     /** @internal */
     @Inject(DATABASE) readonly db: Database,
     private readonly projects: ProjectsService,
-    private readonly dem: CopernicusDemClient,
-    /** Heights for cells the GLO-30 bucket cannot give; none when MOBSIMLAB_TERRAIN_TILES=off. */
-    @Optional() private readonly terrainTiles?: TerrainTilesClient,
+    /** @internal */
+    readonly dem: CopernicusDemClient,
+    /** @internal Heights for cells the GLO-30 bucket cannot give; none when MOBSIMLAB_TERRAIN_TILES=off. */
+    @Optional() readonly terrainTiles?: TerrainTilesClient,
     @Optional() private readonly jobs?: JobQueue,
     @Optional() live?: LiveHub,
   ) {
@@ -864,10 +857,6 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     for (const r of rows) if (r.status === "running") this.stop(r.id);
   }
 
-  private check(id: string): void {
-    check(this, id);
-  }
-
   /** Purpose: run an OpenStreetMap import (`osm-import.ts`). */
   private async osmJob(run: ImportRun, projectId: string, o: Parameters<typeof osmJob>[3]): Promise<void> {
     return osmJob(this, run, projectId, o);
@@ -878,144 +867,19 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     return pruneDownloads(this);
   }
 
+  /** Purpose: run a Copernicus GLO-30 import (`dem-import.ts`). */
   private async demJob(run: ImportRun, projectId: string): Promise<void> {
-    const [w, s, e, n] = run.bbox;
-    const polygons = importPolygons(run);
-    // Only the 1° cells, and in them the 256 px tiles, that touch the project area's polygons.
-    const cells: { name: string; box: [number, number, number, number] }[] = [];
-    for (let lat = Math.floor(s); lat <= Math.floor(n - 1e-12); lat++)
-      for (let lon = Math.floor(w); lon <= Math.floor(e - 1e-12); lon++)
-        if (!polygons.length || boxMeetsPolygons([lon, lat, lon + 1, lat + 1], polygons))
-          cells.push({
-            name: cellName(lon + 0.5, lat + 0.5),
-            box: [Math.max(w, lon), Math.max(s, lat), Math.min(e, lon + 1), Math.min(n, lat + 1)],
-          });
-    let tiles = 0;
-    let pixels = 0;
-    let missingCells = 0;
-    let fallbackCells = 0;
-    const missing: string[] = [];
-    for (const [i, { name, box }] of cells.entries()) {
-      this.check(run.id);
-      await this.mark(run.id, { progress: { step: "download", done: i, total: cells.length } });
-      let win: DemWindow | null;
-      try {
-        try {
-          win = await this.dem.window(name, run.bbox);
-        } catch (err) {
-          // The GLO-30 bucket cannot give the cell: its heights come from Terrain Tiles instead.
-          if (!(err instanceof DemError) || err.status < 500 || !this.terrainTiles) throw err;
-          this.log.warn(
-            `Run ${run.id}: ${name}: ${err.message}. Reading the cell from Terrain Tiles instead.`,
-          );
-          win = await this.terrainTiles.window(box);
-          fallbackCells++;
-        }
-      } catch (err) {
-        // No source gave the cell: the others are imported and this one is listed as missing.
-        const status = Number((err as { status?: unknown })?.status ?? 0);
-        if (this.cancelled.has(run.id) || status < 500) throw err;
-        this.log.warn(`Run ${run.id}: no heights for ${name}: ${(err as Error).message}`);
-        missing.push(name);
-        continue;
-      }
-      if (!win) {
-        missingCells++;
-        continue;
-      }
-      const cut = inArea(cutTiles(win), polygons);
-      await this.writeTiles(run.id, projectId, 0, cut);
-      tiles += cut.length;
-      pixels += win.width * win.height;
-    }
-    if (missing.length && missing.length === cells.length)
-      throw new DemError(`No source gave heights for ${missing.join(", ")}`, 502);
-    await this.finish(
-      run,
-      projectId,
-      {
-        cells: cells.length,
-        cellsWithoutData: missingCells,
-        cellsFromFallback: fallbackCells,
-        tiles,
-        pixels,
-        pieces: cells.length,
-        ...(missing.length ? { missing: missing.map((c) => ({ piece: "dem_cell", name: c })) } : {}),
-      },
-      // A grid partly from the fallback carries the fallback's (lower) accuracy, as mixed heights do (C-09).
-      { ...(fallbackCells ? TERRAIN_TILES_SOURCE : TERRAIN_SOURCE), retrievedAt: new Date().toISOString() },
-    );
+    return demJob(this, run, projectId);
   }
 
+  /** Purpose: run an import of the planner's own elevation GeoTIFF (`dem-import.ts`). */
   private async demUploadJob(
     run: ImportRun,
     projectId: string,
     file: string,
     o: DemUploadOptions,
   ): Promise<void> {
-    await this.mark(run.id, { progress: { step: "extract" } });
-    const fh = await open(file, "r");
-    let res;
-    try {
-      res = await resampleDem(
-        async (offset, len) => {
-          const buf = Buffer.alloc(len);
-          const { bytesRead } = await fh.read(buf, 0, len, offset);
-          if (bytesRead < len) throw new DemUploadError("The file ends early; it may be damaged");
-          return buf;
-        },
-        run.bbox,
-        { crs: o.crs, maxCells: this.settings.dem.maxUploadCells },
-      );
-    } finally {
-      await fh.close();
-    }
-    this.check(run.id);
-    await this.mark(run.id, { progress: { step: "database" } });
-    const cut = inArea(cutTiles(res.window), importPolygons(run));
-    await this.writeTiles(run.id, projectId, 1, cut);
-    this.check(run.id);
-    await this.finish(
-      run,
-      projectId,
-      {
-        tiles: cut.length,
-        pixels: res.window.width * res.window.height,
-        cellsWithData: res.cellsWithData,
-        notes: res.notes,
-      },
-      {
-        id: "own_geotiff",
-        name: o.sourceName ?? o.upload.name,
-        kind: "own",
-        file: o.upload.name,
-        licence: o.licence,
-        crs: res.crs,
-        resolutionM: Math.round(res.resolutionM * 10) / 10,
-        fileResolutionM: Math.round(res.fileResolutionM * 10) / 10,
-        ...(o.accuracyM !== null ? { verticalAccuracyM: o.accuracyM } : {}),
-        note: "Uploaded by the planner; heights taken as metres.",
-        retrievedAt: new Date().toISOString(),
-      },
-    );
-  }
-
-  /** Purpose: store elevation tiles of an import, 32 rows a statement. Higher `priority` wins when reading. */
-  private async writeTiles(importId: string, projectId: string, priority: number, cut: DemTile[]) {
-    for (let k = 0; k < cut.length; k += 32) {
-      const batch = cut.slice(k, k + 32);
-      await sql`
-        INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat,
-          step_lon, step_lat, data, envelope)
-        VALUES ${sql.join(
-          batch.map((t) => {
-            const [bw, bs, be, bn] = tileBounds(t);
-            return sql`(${projectId}::uuid, ${importId}::uuid, ${priority}, ${t.width}, ${t.height}, ${t.originLon},
-              ${t.originLat}, ${t.stepLon}, ${t.stepLat}, ${encodeValues(t.values)},
-              ST_MakeEnvelope(${bw}, ${bs}, ${be}, ${bn}, 4326))`;
-          }),
-        )}`.execute(this.db);
-    }
+    return demUploadJob(this, run, projectId, file, o);
   }
 
   // ---- rows ------------------------------------------------------------------------------------------------
@@ -1071,16 +935,6 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     return fail(this, id, e);
   }
 
-  /** Purpose: mark a run done and drop the project's earlier finished runs of the same kind with their data. */
-  private async finish(
-    run: ImportRun,
-    projectId: string,
-    stats: Record<string, unknown>,
-    source: Record<string, unknown>,
-  ): Promise<void> {
-    return finish(this, run, projectId, stats, source);
-  }
-
   private async get(id: string): Promise<ImportRun | null> {
     return get(this, id);
   }
@@ -1115,9 +969,4 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     }
     return bytes;
   }
-}
-
-/** Purpose: the elevation tiles touching the polygons; all of them without polygons. */
-function inArea(tiles: DemTile[], polygons: readonly AreaPolygon[]): DemTile[] {
-  return polygons.length ? tiles.filter((t) => boxMeetsPolygons(tileBounds(t), polygons)) : tiles;
 }
