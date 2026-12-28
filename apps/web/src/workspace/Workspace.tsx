@@ -1212,6 +1212,11 @@ export function Workspace({
             results={results}
             fleet={fleet}
             usedRidership={usedRidership}
+            onCalculate={() => {
+              // Run always leaves the tabs worked out from the scenario as drawn: when nothing says they already
+              // are (the kept results not read yet on this tab, never calculated, or out of date).
+              if (!calcBusy && (!calculated.ready || calculated.pending || resultsStale)) startCalculation();
+            }}
             networkTimetable={networkTimetable}
             regions={regions}
             benefitsDoc={benefitsDoc}

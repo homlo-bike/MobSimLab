@@ -56,6 +56,8 @@ export type SimulatorPanelProps = {
   benefitsDoc: (RidershipInput["doc"] & { boardings?: Boardings }) | null;
   sim: SimView;
   editable: boolean;
+  /** Works out the tabs' results from the scenario as drawn when out of date (Run starts it). */
+  onCalculate?: () => void;
   onTab: (t: Tab) => void;
   map: P<typeof SimLabTest>["map"];
   preferences: PreferencesDoc | null;
@@ -113,6 +115,7 @@ export function SimulatorPanel({
   benefitsDoc,
   sim,
   editable,
+  onCalculate,
   onTab,
   map,
   preferences,
@@ -151,6 +154,7 @@ export function SimulatorPanel({
           api={simulations}
           {...(onSimulations ? { onSaved: onSimulations } : {})}
           canRun={editable}
+          {...(onCalculate ? { onCalculate } : {})}
           map={map}
           railway={railway}
           preferences={preferences}

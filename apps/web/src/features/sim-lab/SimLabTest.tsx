@@ -164,6 +164,11 @@ function withoutPassengers(plan: CalendarPlan): CalendarPlan {
 interface Props {
   api: SimulationsApi | null;
   canRun: boolean;
+  /**
+   * Works out what the tabs show (tables, timetables, schematic) from the scenario as drawn, when it is out of
+   * date or was never worked out: Run starts it with the simulation.
+   */
+  onCalculate?: () => void;
   map?: MapLibreMap | null;
   railway: Network | null;
   preferences: PreferencesDoc | null;
@@ -201,6 +206,7 @@ interface Props {
 export function SimLabTest({
   api,
   canRun,
+  onCalculate,
   map = null,
   railway,
   preferences,
@@ -415,6 +421,9 @@ export function SimLabTest({
 
   const start = async () => {
     if (!api || !hasLines) return;
+    // Run first works out what the tabs show from the scenario as drawn (the tables, timetables and schematic),
+    // so the values there are of the scenario the run is of.
+    onCalculate?.();
     setError(null);
     setCannotRun([]);
     setDrawnErrors([]);
