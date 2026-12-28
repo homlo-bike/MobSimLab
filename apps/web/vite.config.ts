@@ -42,7 +42,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     pool: "vmThreads",
-    setupFiles: ["test/setup-streams.ts"],
+    setupFiles: ["test/setup-streams.ts", "test/setup-testing-library.ts"],
     include: ["test/**/*.test.{ts,tsx}"],
     testTimeout: 20_000,
   },

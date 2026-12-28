@@ -4,36 +4,19 @@
  * with Pause and Stop, the project's saved simulations, and the panel of a saved simulation with its results and
  * the replay of any time of any day of the simulation years.
  */
-import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLiveChange } from "../../collab/live";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
-import { type EngineMsg, engineErrorText, useEngineText } from "../../i18n/engine";
-import { ReplayChecks } from "../capacity/ReplayChecks";
-import { useSetSimulationFindings } from "../capacity/simulationFindings";
-import {
-  makeReplayOnServer,
-  NoReplayServer,
-  type ReplayMaker,
-  streetHeights,
-} from "../capacity/replayClient";
-import type { ReplayProblem } from "../capacity/replayFixes";
-import { pickStreetParams } from "../capacity/loadPlans";
-import { projectRunSettings } from "../capacity/projectSettings";
-import { circuit, type StreetRunParams } from "../capacity/streetRun";
+import { engineErrorText, useEngineText } from "../../i18n/engine";
 import { depotParking } from "../capacity/parking";
-import { lineVehicleCount, type Parking } from "../capacity/systemReplay";
+import type { Parking } from "../capacity/systemReplay";
 import type { FleetDoc } from "../fleet/model";
-import { ownVehicles } from "../fleet/registry";
-import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
-import { paramNumber, sameNameStationM } from "../../workspace/preferences";
 import { clock } from "../journey-planner/format";
 import { buildDrawnNetwork } from "../capacity/drawn";
 import { RunResults } from "../capacity/CapacityResults";
 import { isVerdict, verdictText } from "../capacity/capacityText";
 import { PERIODS } from "../capacity/loadPlans";
-import { STREET_RUN_DEFAULTS } from "../capacity/streetRun";
-import type { RailReplay } from "../capacity/types";
 import { RunView as CalendarResults } from "../calendar-run/CalendarResults";
 import type { CalendarPlan, TableFigures } from "../calendar-run/model";
 import { useCalendarPlan } from "../calendar-run/useCalendarPlan";
@@ -42,35 +25,25 @@ import type { DepotEngineLoader, SavedDepot } from "../depots/types";
 import type { Network, RailEngineLoader } from "../railways/types";
 import { ReplayPlayer } from "../road-sim/ReplayPlayer";
 import { ReplayRiders } from "../road-sim/replayRiders";
-import { forDayType, useReplayRidersSource } from "./replayRidersSource";
+import { useReplayRidersSource } from "./replayRidersSource";
 import { ParquetDownload, Results as RoadResults } from "../road-sim/RoadResults";
 import { analysedDepots, buildScenario } from "../road-sim/scenario";
 import type { Replay, RoadScenario } from "../road-sim/types";
 import type { SignalCorridor } from "../signal-plan/types";
-import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
+import type { SavedStreetLine } from "../street-lines/saved";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
-import { RUN_STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
+import { SavedRunItems } from "../../shell/SavedRunItems";
 import { downloadText } from "../timetables/departures";
 import { STATIC_VIEWER } from "../../static/mode";
 import { CloseIcon, StopIcon, SyncIcon, TrashIcon } from "../../shell/icons";
-import { ConsoleLine, ConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
+import { ConsoleLine } from "../../shell/messageConsole";
 import { useReportChecks } from "../../shell/checks";
-import { useDayTypeLabel } from "../../workspace/dayTypeLabel";
-import {
-  calendarFrom,
-  type DayTypeId,
-  dayTypeOf,
-  holidaysFor,
-  serviceDayFor,
-  simulationYearsFrom,
-} from "../../workspace/calendar";
+import { simulationYearsFrom } from "../../workspace/calendar";
 import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/preferences";
 import {
   isGoing,
   riderSimulations,
-  type SimProgress,
   type SimRidership,
-  type SimStep,
   type RunTag,
   type Simulation,
   type SimulationDetail,
@@ -92,6 +65,9 @@ import {
 import { withStopDwells } from "../capacity/dwells";
 import type { LineLoad } from "../capacity/loads";
 import { PeriodAdvice } from "./PeriodAdvice";
+import { MovementReplay } from "./MovementReplay";
+import { SimConsole } from "./SimConsole";
+import { resumes, span, STATUS_TONE, useStepName } from "./simLabSteps";
 import { FerryResults } from "./FerryResults";
 import { ferryRunLines } from "./ferries";
 import type { SavedPluginLine } from "../../kits/saved";
@@ -124,10 +100,6 @@ const ALL_ON: Record<Check, boolean> = {
   street_peaks: true,
   conflicts: true,
 };
-const STATUS_TONE: Record<string, string> = {
-  ...RUN_STATUS_TONE,
-  paused: "bg-amber-50 text-amber-900 border-amber-200",
-};
 const NO_LINES: readonly SavedStreetLine[] = [];
 const NO_DEPOTS: readonly SavedDepot[] = [];
 const NO_SETUPS: readonly StreetSetup[] = [];
@@ -136,6 +108,8 @@ const NO_CORRIDORS: readonly SignalCorridor[] = [];
 const NO_PLUGIN_LINES: Readonly<Record<string, SavedPluginLine>> = {};
 /** The comments a run's page takes up when one is chosen in the console or the bell. */
 const RUN_COMMENTS: readonly CommentObjectType[] = ["simulation-run"];
+
+export { replayLayout } from "./MovementReplay";
 
 /** Purpose: the tag a new simulation keeps: the scenario shown under Map layers; null outside a project. */
 export function scenarioTag(scenarios: ScenariosState | null): RunTag | null {
@@ -151,7 +125,6 @@ export function tagShowable(scenarios: ScenariosState | null, tag: RunTag | null
   return !!tag && !!scenarios?.list.some((x) => x.id === tag.id && !x.archived);
 }
 const message = (e: unknown) => engineErrorText(e);
-const span = (w: { from_s: number; to_s: number }) => `${clock(w.from_s)}–${clock(w.to_s)}`;
 
 /** Purpose: the plan without passengers, for a simulation without the ridership estimates. */
 function withoutPassengers(plan: CalendarPlan): CalendarPlan {
@@ -793,28 +766,6 @@ function TablesSource({
   );
 }
 
-/** Purpose: the name of a step, as the console shows it. */
-function useStepName() {
-  const { t } = useI18n();
-  const dayLabel = useDayTypeLabel();
-  const windowLabel = (id: string | undefined, w: { from_s?: number; to_s?: number }) =>
-    id && id !== "test" && PERIODS.some((p) => p.id === id)
-      ? t(`capacity.period.${id as (typeof PERIODS)[number]["id"]}`)
-      : span({ from_s: w.from_s ?? 0, to_s: w.to_s ?? 0 });
-  return (step: SimStep) =>
-    step.kind === "ridership"
-      ? t("simlab.step.ridership")
-      : step.kind === "calendar"
-        ? t("simlab.step.calendar")
-        : step.kind === "movement"
-          ? t("simlab.step.movement", { day: dayLabel((step.day_type ?? "weekday") as DayTypeId) })
-          : step.kind === "capacity"
-            ? t("simlab.step.capacity", { period: windowLabel(step.period, step) })
-            : step.kind === "ferry"
-              ? t("simlab.step.ferry", { period: windowLabel(step.period, step) })
-              : t("simlab.step.road", { peak: windowLabel(step.peak, step) });
-}
-
 /** Purpose: what the Ridership step found, in one line: the day's trips and how many go by public transport. */
 function RidershipLine({ found }: { found: SimRidership }) {
   const { t, language } = useI18n();
@@ -828,96 +779,6 @@ function RidershipLine({ found }: { found: SimRidership }) {
         zones: n(found.zones_count),
       })}
     </p>
-  );
-}
-
-/**
- * Purpose: whether a simulation can go on with Resume: it is paused, or it failed in a step and kept the steps
- * done before it (the step runs again, for instance once the problem is fixed).
- */
-function resumes(sim: SimulationDetail): boolean {
-  return sim.status === "paused" || (sim.status === "failed" && Boolean(sim.result?.failed_step));
-}
-
-/**
- * Purpose: the steps of the simulation followed in this page, in the console: the step it is on with Pause
- * (Resume while paused) and Stop, then whether it is complete, paused or stopped. Without the console (App
- * settings) the same line and buttons show in the panel.
- */
-function SimConsole({
-  sim,
-  canRun,
-  onPause,
-  onResume,
-  onStop,
-}: {
-  sim: SimulationDetail | null;
-  canRun: boolean;
-  onPause: (r: SimulationDetail) => void;
-  onResume: (r: SimulationDetail) => void;
-  onStop: (r: SimulationDetail) => void;
-}) {
-  const { t } = useI18n();
-  const { on } = useMessageConsole();
-  const stepName = useStepName();
-  if (!sim) return null;
-  const p: SimProgress | null = sim.progress;
-  const step = p ? sim.result?.steps.find((s) => s.key === p.key) : undefined;
-  const going = sim.status === "queued" || sim.status === "running";
-  const resumable = resumes(sim);
-  const text =
-    going && p && step
-      ? t("simlab.step", { n: p.n, total: p.total, step: stepName(step) })
-      : going
-        ? t("road.status.queued")
-        : sim.status === "paused"
-          ? t("simlab.paused")
-          : sim.status === "done"
-            ? t("simlab.done")
-            : sim.status === "cancelled"
-              ? t("simlab.stopped")
-              : sim.error
-                ? t("road.failed", { error: sim.error })
-                : null;
-  if (!text) return null;
-  // A failed simulation is already settled: it can go on, but there is nothing to stop.
-  const actions =
-    canRun && (going || resumable)
-      ? [
-          going
-            ? { label: t("simlab.pause"), run: () => onPause(sim) }
-            : { label: t("simlab.resume"), run: () => onResume(sim), primary: true },
-          ...(sim.status === "failed" ? [] : [{ label: t("road.stop"), run: () => onStop(sim) }]),
-        ]
-      : [];
-  const kind = sim.status === "failed" ? "error" : "system";
-  if (on)
-    return (
-      <ConsoleNotice
-        id={`simlab-${sim.id}`}
-        kind={kind}
-        source={t("tab.simulator")}
-        text={text}
-        actions={actions}
-      />
-    );
-  if (!going && !resumable) return null;
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
-      <span role="status">{text}</span>
-      <span className="flex gap-2">
-        {actions.map((a) => (
-          <button
-            key={a.label}
-            type="button"
-            className={`btn min-h-11 ${a.primary ? "btn-pri" : ""}`}
-            onClick={a.run}
-          >
-            {a.label}
-          </button>
-        ))}
-      </span>
-    </div>
   );
 }
 
@@ -1239,200 +1100,6 @@ function SimulationPanel({
         </section>
       ))}
       <ObjectComments type="simulation-run" id={sim.id} />
-    </section>
-  );
-}
-
-/** Purpose: the depot slot of each street line vehicle the replay needs, as the replay engine takes them. */
-async function slotsOf(
-  streets: readonly { line: SavedStreetLine; index: number }[],
-  p: StreetRunParams,
-  parking: (() => Promise<((line: number, vehicle: number) => Parking | null) | undefined>) | undefined,
-): Promise<[number, number, Parking][]> {
-  const at = await parking?.();
-  const slots: [number, number, Parking][] = [];
-  if (at)
-    for (const { line, index } of streets)
-      for (let v = 0; v < lineVehicleCount(line, p); v++) {
-        const slot = at(index, v);
-        if (slot) slots.push([index, v, slot]);
-      }
-  return slots;
-}
-
-/**
- * Purpose: the replay of the rail movement saved with a simulation, at a time of a day of the simulation years:
- * a day shows the movement of its day type, with the street lines as timetabled.
- */
-/**
- * Purpose: the track layout a simulation's replay draws its trains on. The layout saved with the run is the
- * railway the trains moved on and needs no build; a run without one (or a server that cannot send it) builds the
- * drawing in the page as before. Null when the drawing has no railway to build.
- */
-export async function replayLayout(
-  api: Pick<SimulationsApi, "topology">,
-  id: string,
-  build: () => ReturnType<typeof buildDrawnNetwork>,
-): Promise<string | null> {
-  const saved = await api.topology(id).catch(() => null);
-  if (saved !== null) return saved;
-  const built = await build();
-  return typeof built === "string" ? null : built.topology;
-}
-
-function MovementReplay({
-  sim,
-  api,
-  map,
-  railway,
-  preferences,
-  streetLines,
-  buildDrawn,
-  today,
-  makeReplay = makeReplayOnServer,
-  fetchHeights = fetchTerrainHeights,
-  parking,
-}: {
-  sim: SimulationDetail;
-  api: SimulationsApi;
-  map: MapLibreMap | null;
-  railway: Network | null;
-  preferences: PreferencesDoc | null;
-  streetLines: readonly SavedStreetLine[];
-  buildDrawn: typeof buildDrawnNetwork;
-  today: Date;
-  /** Makes the replay on the server's replay engine; tests inject a stand-in. */
-  makeReplay?: ReplayMaker;
-  fetchHeights?: HeightsFetcher;
-  /** Where each street line vehicle parks in its depot, when the project has laid out depots. */
-  parking?: () => Promise<((line: number, vehicle: number) => Parking | null) | undefined>;
-}) {
-  const { t } = useI18n();
-  const tx = useEngineText();
-  const id = useId();
-  const cal = calendarFrom(preferences);
-  const years = simulationYearsFrom(preferences, today);
-  const test = sim.simulation.scope.kind === "period";
-  const [day, setDay] = useState(`${years.first}-01-15`);
-  const [time, setTime] = useState(() =>
-    clock(sim.simulation.scope.kind === "period" ? sim.simulation.scope.from_s : 8 * H),
-  );
-  const parts = sim.result?.parts ?? [];
-  // The day type of the chosen day, and the movement saved for it (a day type that never runs has none).
-  const dayType = useMemo(() => {
-    if (test) return "test";
-    const year = Number(day.slice(0, 4));
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(year)) return null;
-    return dayTypeOf(day, cal, holidaysFor(cal, year));
-  }, [test, day, cal]);
-  const part = dayType && parts.includes(`movement-${dayType}`) ? `movement-${dayType}` : null;
-  // The replay's riders are the day type's share of a weekday's.
-  const allRiders = useContext(ReplayRiders);
-  const dayRiders = useMemo(
-    () => forDayType(allRiders, dayType, preferences),
-    [allRiders, dayType, preferences],
-  );
-  const [hh, mm] = time.split(":").map(Number);
-  const at = Number.isFinite(hh) && Number.isFinite(mm) ? hh! * H + mm! * 60 : undefined;
-  const visuals = useMemo(
-    () => vehicleVisualsFrom({ values: {}, visuals: preferences?.visuals }),
-    [preferences],
-  );
-  // What the server's checks found in the replay shown (replayFixes.ts), and why the trains stop early, if they do.
-  const [problems, setProblems] = useState<ReplayProblem[]>([]);
-  const [stopped, setStopped] = useState<{ text: string; msg?: EngineMsg | null } | null>(null);
-  // The same findings for the plan: the lines and timetables they come from show them too.
-  const setFindings = useSetSimulationFindings();
-  const loadNow = async (): Promise<Replay | null> => {
-    if (!part) return null;
-    const [rail, topology] = await Promise.all([
-      api.part<RailReplay>(sim.id, part),
-      replayLayout(api, sim.id, () => buildDrawn(railway, undefined, undefined, preferences?.values, cal)),
-    ]);
-    const colors = Object.fromEntries((railway?.lines ?? []).map((l) => [l.id, l.color]));
-    const w =
-      sim.simulation.scope.kind === "period"
-        ? sim.simulation.scope
-        : (() => {
-            const d = serviceDayFor(cal, dayType as Exclude<typeof dayType, "test" | null>);
-            return { from_s: d.firstS, to_s: d.lastS };
-          })();
-    const prefs = preferences?.values;
-    const streets = streetLines
-      .map((line, index) => ({ line, index }))
-      .filter(({ line }) => circuit(line) !== null);
-    const streetParams = { ...STREET_RUN_DEFAULTS, ...pickStreetParams(projectRunSettings(prefs)), ...w };
-    let out;
-    try {
-      out = await makeReplay({
-        rail: topology === null ? null : { topology, colors, replay: rail },
-        streetParams,
-        streets: streets.map(({ line, index }) => ({ line, index, color: streetLineColor(line) })),
-        stopSettings: {
-          loading_areas: paramNumber("street.stop_loading_areas", prefs),
-          same_name_m: sameNameStationM(prefs),
-        },
-        parking: await slotsOf(streets, streetParams, parking),
-        heights: await streetHeights(streets, fetchHeights),
-        planned: true,
-        ownVehicles: ownVehicles(),
-      });
-    } catch (e) {
-      throw e instanceof NoReplayServer ? new Error(t("capacity.replay.noServer")) : e;
-    }
-    setProblems(out.problems);
-    setFindings(out.problems);
-    setStopped(out.stopped);
-    return out.replay;
-  };
-  // One loader per part shown: a new function on every render made the player load the replay again each time
-  // the page drew anew (O30). The player is made again for another part or time (its key).
-  const latest = useRef(loadNow);
-  latest.current = loadNow;
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- a new part loads anew; the rest is read when it loads
-  const load = useCallback(() => latest.current(), [part]);
-  return (
-    <section aria-labelledby={`${id}-replay`} className="space-y-2">
-      <h3 id={`${id}-replay`} className="caps">
-        {t("simlab.replay")}
-      </h3>
-      <div className="grid grid-cols-2 gap-2">
-        {!test && (
-          <div>
-            <label htmlFor={`${id}-day`} className="mb-1 block text-sm font-semibold">
-              {t("simlab.day")}
-            </label>
-            <div className="field">
-              <input
-                id={`${id}-day`}
-                type="date"
-                value={day}
-                min={`${years.first}-01-01`}
-                max={`${years.last}-12-31`}
-                onChange={(e) => setDay(e.target.value)}
-              />
-            </div>
-          </div>
-        )}
-        <div>
-          <label htmlFor={`${id}-time`} className="mb-1 block text-sm font-semibold">
-            {t("simlab.time")}
-          </label>
-          <div className="field">
-            <input id={`${id}-time`} type="time" value={time} onChange={(e) => setTime(e.target.value)} />
-          </div>
-        </div>
-      </div>
-      <ReplayChecks problems={part ? problems : []} map={map} />
-      {part && (
-        <ReplayRiders.Provider value={dayRiders}>
-          <ReplayPlayer key={`${part}-${at ?? ""}`} load={load} map={map} visuals={visuals} startAt={at}>
-            {stopped && (
-              <p className="text-xs text-amber-900">{t("capacity.replay.stopped", { why: tx(stopped) })}</p>
-            )}
-          </ReplayPlayer>
-        </ReplayRiders.Provider>
-      )}
     </section>
   );
 }

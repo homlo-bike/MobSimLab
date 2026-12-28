@@ -10,7 +10,7 @@
 What "before" and "after" mean:
 
 - **Before** is the existing network imported from GTFS (see [the journey planner](journey-planner.md)). Without a GTFS feed, before is walking only.
-- **After** is the project's street lines, published rail lines, cable cars and ferries, plus the existing network.
+- **After** is the project's street lines, the rail lines as the last Run in Sim Lab planned them, cable cars and ferries, plus the existing network.
 
 ## Zones and destinations
 
@@ -39,7 +39,7 @@ When the lines, the zones, the uploaded destinations or the walking settings cha
 
 ## Where the benefits land
 
-Under Access to opportunities, **Where the benefits land** maps the appraisal by demand zone. Unfold it as you would the others. It follows the appraisal: the latest full simulation's riders, and the low, medium and high cases of the appraisal's draws. Open the appraisal in the Tables tab once after a run, and the map keeps what it last showed until it runs again.
+Under Access to opportunities, **Where the benefits land** maps the appraisal by demand zone. Unfold it as you would the others. It follows the appraisal: the riders of the full simulation the Tables tab reads ([Where the ridership comes from](network-tables.md#where-the-ridership-comes-from)), and the low, medium and high cases of the appraisal's draws. Open the appraisal in the Tables tab once after a run, and the map keeps what it last showed until it runs again.
 
 - **Show** picks what the zones are coloured by:
   - **Users' benefit a year**: the run's weekday benefit counted at the zone where the trips start (the home, for trips from home), times the days a year of the lines that carry it.

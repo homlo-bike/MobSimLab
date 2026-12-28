@@ -1,0 +1,1228 @@
+{
+ "given": {
+  "background.rou.xml": "6a423aee8e210945486adf4552138c846117a9c7c96df3ec9eca0ed5a3781b28",
+  "candidates.rou.xml": "deec34b9161d78396ca5f3ff56b9a60f92a29dc9d787976846cdc95f39a40522",
+  "junctions.add.xml": "bf7075c4e65221f2e776a5d35ce9c9a1b53f640d907b3ded611c8112fa6ab896",
+  "measures.add.xml": "b8228fcb9c0aeb1e5b4e6c4959697428249b891ce1d2c1f8fff6627f2f6fcfa0",
+  "net.net.xml": "9ee14763ec481f56d1bfff6b7e14aa19fcacd1cf69e63895883f3860c58b0593",
+  "streets.osm": "5f6fc8cd69814c9ddd5528ad60226eb27f06e24487cacd819e8d498a2012038b",
+  "transit.rou.xml": "3d9ec66baa3a49ca9740a5295875863f443fac262a2d1b9a07604799ed626bbf"
+ },
+ "outcome": "stopped",
+ "replay": "3c775bcbcb4dc403a86fffb49d2a4db0416402bcfa576f323bced649c0d9826a",
+ "reports": [
+  {
+   "step": "network"
+  },
+  {
+   "step": "planning"
+  },
+  {
+   "step": "traffic"
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24600.5
+  }
+ ],
+ "result": {
+  "emissions": {
+   "model": "HBEFA4/PC_petrol_Euro-4",
+   "streets": [],
+   "total": {
+    "car_km": 0.0,
+    "co2_kg": 0.0,
+    "fuel_kg": 0.0,
+    "nox_g": 0.0,
+    "pm_g": 0.0
+   }
+  },
+  "events": [],
+  "hotspots": [],
+  "junctions": [
+   {
+    "approaches": [
+     {
+      "from_deg": 90,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1059.7,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 1"
+     },
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1768.2,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LT",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 0"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1757.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "TR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 0"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1010",
+    "kind": "give_way",
+    "lonlat": [
+     8.54,
+     47.371797
+    ],
+    "los": "A",
+    "name": "Col 0 / Row 1"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 90,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1006.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 1"
+     },
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1717.1,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 1"
+     },
+     {
+      "from_deg": 270,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1006.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 1"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1717.1,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 1"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1011",
+    "kind": "give_way",
+    "lonlat": [
+     8.542653,
+     47.371797
+    ],
+    "los": "A",
+    "name": "Col 1 / Row 1"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 90,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1006.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 1"
+     },
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1717.1,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 3"
+     },
+     {
+      "from_deg": 270,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1006.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 1"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1717.1,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 3"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1013",
+    "kind": "give_way",
+    "lonlat": [
+     8.547958,
+     47.371797
+    ],
+    "los": "A",
+    "name": "Col 3 / Row 1"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1757.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "TR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 4"
+     },
+     {
+      "from_deg": 270,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1059.7,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 1"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1768.2,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LT",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 4"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1014",
+    "kind": "give_way",
+    "lonlat": [
+     8.55061,
+     47.371797
+    ],
+    "los": "A",
+    "name": "Col 4 / Row 1"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 90,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1805.0,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "L",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       },
+       {
+        "bus": false,
+        "capacity_pcph": 1615.0,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "R",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Main Street"
+     },
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 964.3,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LT",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 0"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1257.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "TR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 0"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1020",
+    "kind": "give_way",
+    "lonlat": [
+     8.54,
+     47.373593
+    ],
+    "los": "A",
+    "name": "Col 0 / Main Street"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 90,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1339.8,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       },
+       {
+        "bus": true,
+        "capacity_pcph": 1900.0,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "T",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Main Street"
+     },
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1006.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 1"
+     },
+     {
+      "from_deg": 270,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1768.2,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LT",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       },
+       {
+        "bus": false,
+        "capacity_pcph": 1757.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "TR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Main Street"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1027.6,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 1"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1021",
+    "kind": "give_way",
+    "lonlat": [
+     8.542653,
+     47.373593
+    ],
+    "los": "A",
+    "name": "Col 1 / Main Street"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 90,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 0.0,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LT",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       },
+       {
+        "bus": false,
+        "capacity_pcph": 0.0,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "TR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Main Street"
+     },
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 0.0,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 2"
+     },
+     {
+      "from_deg": 270,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 0.0,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       },
+       {
+        "bus": true,
+        "capacity_pcph": 0.0,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "T",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Main Street"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 0.0,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 2"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1022",
+    "kind": "signal",
+    "lonlat": [
+     8.545305,
+     47.373593
+    ],
+    "los": "A",
+    "name": "Col 2 / Main Street"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 90,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1768.2,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LT",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       },
+       {
+        "bus": false,
+        "capacity_pcph": 1757.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "TR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Main Street"
+     },
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1006.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 3"
+     },
+     {
+      "from_deg": 270,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1768.2,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LT",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       },
+       {
+        "bus": false,
+        "capacity_pcph": 1757.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "TR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Main Street"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1006.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 3"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1023",
+    "kind": "give_way",
+    "lonlat": [
+     8.547958,
+     47.373593
+    ],
+    "los": "A",
+    "name": "Col 3 / Main Street"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1257.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "TR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 4"
+     },
+     {
+      "from_deg": 270,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1805.0,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "L",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       },
+       {
+        "bus": false,
+        "capacity_pcph": 1615.0,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "R",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Main Street"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 964.3,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LT",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 4"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1024",
+    "kind": "give_way",
+    "lonlat": [
+     8.550611,
+     47.373593
+    ],
+    "los": "A",
+    "name": "Col 4 / Main Street"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 90,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1059.7,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 3"
+     },
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1768.2,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LT",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 0"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1757.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "TR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 0"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1030",
+    "kind": "give_way",
+    "lonlat": [
+     8.54,
+     47.37539
+    ],
+    "los": "A",
+    "name": "Col 0 / Row 3"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 90,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1717.1,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 3"
+     },
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1006.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 1"
+     },
+     {
+      "from_deg": 270,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1717.1,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 3"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1006.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 1"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1031",
+    "kind": "give_way",
+    "lonlat": [
+     8.542653,
+     47.37539
+    ],
+    "los": "A",
+    "name": "Col 1 / Row 3"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 90,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1006.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 3"
+     },
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1717.1,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 3"
+     },
+     {
+      "from_deg": 270,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1006.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 3"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1717.1,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LTR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 3"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1033",
+    "kind": "give_way",
+    "lonlat": [
+     8.547958,
+     47.37539
+    ],
+    "los": "A",
+    "name": "Col 3 / Row 3"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 0,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1757.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "TR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 4"
+     },
+     {
+      "from_deg": 270,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1059.7,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 3"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1768.2,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LT",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Col 4"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "1034",
+    "kind": "give_way",
+    "lonlat": [
+     8.55061,
+     47.37539
+    ],
+    "los": "A",
+    "name": "Col 4 / Row 3"
+   },
+   {
+    "approaches": [
+     {
+      "from_deg": 90,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1768.2,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LT",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 0"
+     },
+     {
+      "from_deg": 270,
+      "groups": [
+       {
+        "bus": false,
+        "capacity_pcph": 1757.5,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "TR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "Row 0"
+     },
+     {
+      "from_deg": 180,
+      "groups": [
+       {
+        "bus": true,
+        "capacity_pcph": 1059.7,
+        "delay_s": 0.0,
+        "lanes": 1,
+        "los": "A",
+        "queue_m": 0.0,
+        "turns": "LR",
+        "vc": 0.0,
+        "volume_pcph": 0.0
+       }
+      ],
+      "street": "an unnamed street (OSM way 9000000000000010)"
+     }
+    ],
+    "delay_s": 0.0,
+    "id": "9000000000000009",
+    "kind": "give_way",
+    "lonlat": [
+     8.541326,
+     47.37
+    ],
+    "los": "A",
+    "name": "Row 0"
+   }
+  ],
+  "lines": [
+   {
+    "back_in_depot": 0,
+    "bunched_share": 0.0,
+    "circuit_m": 2400.969272050061,
+    "color": "#1e8a4f",
+    "cycle_s": 385.0,
+    "depot_runs": {
+     "in_drawn_m": 462.9,
+     "in_m": null,
+     "out_drawn_m": 462.9,
+     "out_m": null,
+     "rerouted": 0
+    },
+    "energy": "battery",
+    "energy_use": {
+     "battery_kwh": 0.0,
+     "km": 0.0,
+     "kwh": 0.0,
+     "kwh_per_km": 0.0,
+     "min_charge_share": null,
+     "ran_out": 0
+    },
+    "index": 0,
+    "lost_signals_s": 0.0,
+    "lost_traffic_s": 0.0,
+    "mean_delay_s": 0.0,
+    "mode": "bus",
+    "name": "Line 1",
+    "notes": [],
+    "p95_delay_s": 0.0,
+    "planned_run_s": 365.0,
+    "problem": null,
+    "problem_msg": null,
+    "punctuality": 1.0,
+    "run_cycle_s": 0.0,
+    "speed_kmh": 0.0,
+    "trips": 6,
+    "trips_run": 0,
+    "vehicles": 2
+   }
+  ],
+  "network": {
+   "edges": 89,
+   "km": 15.12776,
+   "osm_signals": 1,
+   "signals": 1,
+   "warnings": 0
+  },
+  "notes": [
+   {
+    "msg": {
+     "key": "road.note.flatGround"
+    },
+    "text": "The ground heights did not load, so the streets are flat in this run: battery use leaves out climbs and descents."
+   }
+  ],
+  "run": {
+   "back_in_depot": 0,
+   "background_inserted": 0,
+   "background_removed": 0,
+   "begin": 24600.0,
+   "collisions": 0,
+   "complete": false,
+   "end": 24600.5,
+   "from_s": 25200.0,
+   "gridlocks": 0,
+   "seed": 1,
+   "step_s": 0.5,
+   "teleports": 0,
+   "to_s": 27000.0,
+   "vehicles": 2
+  },
+  "traffic": {
+   "cars": 1125,
+   "sampled_car_km": 756.1311100000054,
+   "target_car_km": 1109.873313959612
+  }
+ }
+}
