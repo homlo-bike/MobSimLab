@@ -133,7 +133,7 @@ export async function computeNoise(job: NoiseJob, deps: NoiseDeps): Promise<Done
   // The lines one by one, so the buildings and terrain are loaded along them, not over the box round them.
   const paths = [
     ...[...linesA, ...(linesB ?? [])].map((l) => l.points),
-    ...[...mainPoints, ...otherPoints].map((x) => [x.p]),
+    ...[...mainPoints, ...otherPoints].map((x) => (x.path && x.path.length >= 2 ? x.path : [x.p])),
   ];
   const reach = paramNumber("noise.map_reach_m", preferences);
   if (withBuildings) {

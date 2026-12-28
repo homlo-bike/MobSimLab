@@ -4,7 +4,7 @@ import type { SavedStreetLine } from "../street-lines/saved";
 import type { LineView, VehicleProfile } from "../street-lines/types";
 import type { Network, RailView, TrackView } from "../railways/types";
 import type { SavedPluginLine, SpanNoiseShape, WaterNoiseShape } from "../../kits/saved";
-import type { Flows, LonLat, NoiseLine, NoisePointSource, NoiseRange } from "./types";
+import type { Flows, NoiseLine, NoisePointSource, NoiseRange } from "./types";
 
 /**
  * Purpose: the propulsion noise change of a street line's vehicle (catalogue or own), dB, or null when the
@@ -128,11 +128,6 @@ export const RAIL_FLOWS: Record<string, Flows> = {
 /** Plugin modes the noise map has sound powers for (`noise.cable_car_*`, `noise.ferry_*`). */
 const CABLE_MODES = new Set(["cable_car", "aerial_tramway"]);
 const FERRY_MODES = new Set(["ferry"]);
-/** Ferry routes become a point source about every this many metres. */
-const FERRY_STEP_M = 25;
-/** At most this many point sources per ferry line (the step grows on long routes). */
-const FERRY_MAX_POINTS = 2000;
-
 /**
  * Service the cable car and ferry tools assume for noise: the drawn headway in the day (07–19) and the evening
  * (19–23), none at night (23–07). The tools have one headway for the whole day; urban cable cars and most
@@ -145,12 +140,6 @@ const scale = (f: Flows, k: number): Flows => ({
   evening: f.evening * k,
   night: f.night * k,
 });
-
-function metres(a: LonLat, b: LonLat): number {
-  const ky = 111_320;
-  const kx = ky * Math.cos((((a[1] + b[1]) / 2) * Math.PI) / 180);
-  return Math.hypot((b[0] - a[0]) * kx, (b[1] - a[1]) * ky);
-}
 
 /**
  * Purpose: a cable car as point sources, as in the Burnaby Mountain Gondola study (ADR-0038 §2): one at the
@@ -186,40 +175,30 @@ function cableSources(id: string, name: string, x: SpanNoiseShape): NoisePointSo
 }
 
 /**
- * Purpose: a ferry line as point sources (ADR-0038 §2). Along the route, one source about every 25 m, with the
- * vessels' time on that stretch spread over the hour: a vessel each way every headway, at the leg's mean speed.
- * At each pier, the vessels lying there: the berth time of a round trip over the headway.
+ * Purpose: a ferry line as noise sources (ADR-0038 §2). Each leg is one source spread along its path, which the
+ * engine treats as a line, with the vessels' time on the leg spread over the hour: a vessel each way every
+ * headway, at the leg's mean speed. At each pier, the vessels lying there: the berth time of a round trip over
+ * the headway.
  */
 function ferrySources(id: string, name: string, x: WaterNoiseShape): NoisePointSource[] {
   const out: NoisePointSource[] = [];
   const context = [`${x.mode}/${x.vessel}`, x.mode];
-  const total = x.legs.reduce((n, l) => n + l.length_m, 0);
-  const step = Math.max(FERRY_STEP_M, total / FERRY_MAX_POINTS);
   x.legs.forEach((leg, li) => {
-    if (leg.length_m <= 0 || leg.time_s <= 0) return;
-    const sPerM = leg.time_s / leg.length_m;
-    for (let k = 1; k < leg.path.length; k++) {
-      const a = leg.path[k - 1]!;
-      const b = leg.path[k]!;
-      const d = metres(a, b);
-      const n = Math.max(1, Math.round(d / step));
-      for (let j = 0; j < n; j++) {
-        const f = (j + 0.5) / n;
-        // Two passes per headway (one each way), each `d / n` metres long.
-        out.push({
-          id: `${id}-leg-${li + 1}-${k}-${j}`,
-          label: name,
-          p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f],
-          height_m: 0,
-          height_key: "noise.ferry_source_height_m",
-          lw_key: "noise.ferry_cruise_lw_db",
-          context,
-          active: scale(PLUGIN_SERVICE, (2 * (d / n) * sPerM) / x.headway_s),
-          // The leg's mean speed: the sound power under way rises with it (noise.ferry_cruise_speed_slope_db).
-          speed_ms: 1 / sPerM,
-        });
-      }
-    }
+    if (leg.length_m <= 0 || leg.time_s <= 0 || leg.path.length < 2) return;
+    out.push({
+      id: `${id}-leg-${li + 1}`,
+      label: name,
+      p: leg.path[0]!,
+      path: leg.path,
+      height_m: 0,
+      height_key: "noise.ferry_source_height_m",
+      lw_key: "noise.ferry_cruise_lw_db",
+      context,
+      // Two passes per headway (one each way), each the leg's time.
+      active: scale(PLUGIN_SERVICE, (2 * leg.time_s) / x.headway_s),
+      // The leg's mean speed: the sound power under way rises with it (noise.ferry_cruise_speed_slope_db).
+      speed_ms: leg.length_m / leg.time_s,
+    });
   });
   x.berths.forEach((b, i) => {
     if (b.docked_s <= 0) return;

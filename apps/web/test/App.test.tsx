@@ -54,6 +54,7 @@ import type { Project } from "../src/projects/api";
 import { calculatedKey } from "../src/projects/calculatedDoc";
 import { forgetAnswers, rememberAnswer } from "../src/projects/keptAnswers";
 import type { Me } from "../src/session/api";
+import { APP_BUILD, APP_VERSION } from "../src/shell/about";
 import { parseRoute, routePath } from "../src/shell/route";
 import { resetStaleToken, watchStaleToken } from "../src/session/staleToken";
 
@@ -249,7 +250,10 @@ describe("sign-in page", () => {
     fireEvent.click(await screen.findByRole("button", { name: "About" }));
     const dlg = screen.getByRole("dialog", { name: "About MobSimLab" });
     expect(within(dlg).getByText(/GNU AGPL-3.0/)).toBeTruthy();
-    expect(within(dlg).getByText("0.1.0", { exact: false })).toBeTruthy();
+    // The version Vite worked out for this checkout: the package's 0.1.0, or from `git describe` once the
+    // release tags are fetched (apps/api/src/shared/buildVersion.ts), so the test passes in either.
+    expect(APP_VERSION).toMatch(/^\d+\.\d+\.\d+/);
+    expect(within(dlg).getByText(APP_VERSION, { exact: false }).textContent).toContain(`build ${APP_BUILD}`);
     expect(within(dlg).getByRole("link", { name: "Source on GitHub" }).getAttribute("href")).toBe(
       "https://github.com/homlo-bike/MobSimLab",
     );

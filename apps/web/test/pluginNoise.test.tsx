@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { pluginSources } from "../src/features/noise/sources";
-import type { SavedPluginLine } from "../src/kits/saved";
+import type { SavedPluginLine, WaterNoiseShape } from "../src/kits/saved";
 
 const gondola: SavedPluginLine = {
   kit: "straight-spans",
@@ -81,11 +81,13 @@ describe("cable car and ferry noise sources", () => {
     const s = pluginSources({ ferry });
     const route = s.filter((x) => x.lw_key === "noise.ferry_cruise_lw_db");
     const berth = s.filter((x) => x.lw_key === "noise.ferry_berth_lw_db");
-    expect(route.length).toBe(40);
+    // One source along the leg, which the engine spreads as a line (not a row of points: a dotted band).
+    expect(route).toHaveLength(1);
+    expect(route[0]!.path).toEqual((ferry.noise as WaterNoiseShape).legs[0]!.path);
     // Two passes per half hour of 200 s each: 400 s of vessel per 1,800 s on the whole route.
-    const sum = route.reduce((n, x) => n + x.active.day, 0);
-    expect(sum).toBeCloseTo(400 / 1800, 2);
-    expect(route.every((x) => x.active.night === 0)).toBe(true);
+    expect(route[0]!.active.day).toBeCloseTo(400 / 1800, 6);
+    expect(route[0]!.active.night).toBe(0);
+    expect(route[0]!.speed_ms).toBeCloseTo(5);
     // Pier A: 900 s of berth time per round trip, a round trip every 1,800 s: half a vessel there on average.
     expect(berth).toHaveLength(1);
     expect(berth[0]!.active.day).toBeCloseTo(0.5);

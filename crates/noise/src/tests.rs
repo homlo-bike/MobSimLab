@@ -911,6 +911,7 @@ fn point(key: &str, context: &[&str], active: f64) -> PointSourceInput {
             night: 0.0,
         },
         speed_ms: None,
+        path: Vec::new(),
     }
 }
 
@@ -1232,4 +1233,56 @@ fn a_tunnel_portal_is_louder_with_less_absorption_and_a_larger_opening() {
     assert!(portal(&[("noise.tunnel_wall_absorption", 0.02)]) > base);
     assert!(portal(&[("noise.tunnel_opening_width_m", 14.0)]) > base);
     assert!(portal(&[("noise.tunnel_diffusivity_db", -12.0)]) < base);
+}
+
+/// Lowest and highest map level along a straight 1 km route on y = 0, away from its ends.
+fn along_route(e: &Estimate) -> (f32, f32) {
+    (300..=700)
+        .map(|x| grid_level(e, [x as f64, 0.0]))
+        .fold((f32::INFINITY, f32::NEG_INFINITY), |(lo, hi), l| {
+            (lo.min(l), hi.max(l))
+        })
+}
+
+#[test]
+fn a_ferry_route_is_heard_as_a_line_not_a_row_of_points() {
+    // A water bus (source 5 m up, as high as the receivers) on a 1 km route, a vessel on it a
+    // fifth of the time, on a map with 16 m cells whose middle row runs along the route.
+    let ferry = |p: [f64; 2], path: Vec<[f64; 2]>, active: f64| PointSourceInput {
+        p,
+        path,
+        height_key: Some("noise.ferry_source_height_m".into()),
+        ..point(
+            "noise.ferry_cruise_lw_db",
+            &["ferry/monohull", "ferry"],
+            active,
+        )
+    };
+    let kv = [("noise.grid_spacing_m", 16.0)];
+    let line = points_only(
+        vec![ferry([0.0, 0.0], vec![[0.0, 0.0], [1000.0, 0.0]], 0.2)],
+        &kv,
+    );
+    // The same as points every 25 m, as the map drew it before: hot cells over each point.
+    let dotted = points_only(
+        (0..40)
+            .map(|i| ferry([(i as f64 + 0.5) * 25.0, 0.0], Vec::new(), 0.2 / 40.0))
+            .collect(),
+        &kv,
+    );
+    let (lo, hi) = along_route(&line);
+    let (dlo, dhi) = along_route(&dotted);
+    assert!(dhi - dlo > 5.0, "the points varied {dlo}..{dhi} dB");
+    assert!(
+        hi - lo < 1.5,
+        "the route varies {lo}..{hi} dB along its length"
+    );
+    // Same total sound: the levels away from the route agree.
+    let far = |e: &Estimate| grid_level(e, [500.0, 120.0]);
+    assert!(
+        (far(&line) - far(&dotted)).abs() < 0.5,
+        "{} vs {}",
+        far(&line),
+        far(&dotted)
+    );
 }
