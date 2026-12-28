@@ -629,13 +629,7 @@ class Trams:
         error after that stops the trams (``error``).
         """
         try:
-            self.names = [str(x) for x in json.loads(self.kernel.line_names())]
-            driven = [st.index for st in self.streets if st.paths]
-            if driven:
-                self.in_street = {
-                    str(i).split("@", 1)[0] for i in json.loads(self.kernel.street_crossings(driven))
-                }
-            self.kernel.run_until(self.begin)
+            self._ready(self.kernel)
             return
         except RuntimeError as e:
             if self.afresh is None:
@@ -644,13 +638,20 @@ class Trams:
             why = str(e)
         try:
             kernel = self.afresh()
-            self.names = [str(x) for x in json.loads(kernel.line_names())]
-            kernel.run_until(self.begin)
+            self._ready(kernel)
         except (RuntimeError, ValueError) as e:
             self.error = f"{why}; started afresh for the peak, it could not go on either ({e})"
             return
         self.kernel = kernel
         self.restarted = why
+
+    def _ready(self, kernel: Any) -> None:
+        """Read the kernel's lines and street crossings and run it alone until the road run starts."""
+        self.names = [str(x) for x in json.loads(kernel.line_names())]
+        driven = [st.index for st in self.streets if st.paths]
+        if driven:
+            self.in_street = {str(i).split("@", 1)[0] for i in json.loads(kernel.street_crossings(driven))}
+        kernel.run_until(self.begin)
 
     def step(self, libsumo: Any, t: float, step_s: float) -> None:
         """One road run step: report SUMO's trams to the kernel, step it, act on what it hands out."""

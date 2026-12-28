@@ -73,3 +73,34 @@ def test_without_a_second_try_the_trams_stop_as_before() -> None:
     t.start()
     assert t.error == "deadlock at 36000 s: trains 2 wait for routes"
     assert t.restarted is None
+
+
+class Kernels:
+    """``mobsim_kernels`` with a ``StreetCoSim`` whose day locks up at 11:51 and whose periods run."""
+
+    def __init__(self) -> None:
+        self.periods: list[tuple[float, float] | None] = []
+
+    def StreetCoSim(  # noqa: N802 (the kernel's class name)
+        self, topology: str, lines: str, params: str, period: tuple[float, float] | None = None
+    ) -> Kernel:
+        self.periods.append(period)
+        if period is None:
+            return Kernel(["T1", "T2"], locks_up_at=42703.0)
+        # A period's kernel locks up once it runs past its own recovery, like the day's would.
+        return Kernel([f"T1 {period[0] / H:.0f}h"], locks_up_at=period[1] + 1800.0)
+
+
+def test_each_peak_starts_afresh_with_its_own_service() -> None:
+    from mobsim_worker.jobs.road.job import tram_maker  # noqa: PLC0415
+
+    kernels = Kernels()
+    make = tram_maker(kernels, "{}", "[]", "{}", [], kernels.StreetCoSim("{}", "[]", "{}"))
+    morning = make(6 * H, (7 * H, 9 * H))
+    assert (morning.error, morning.restarted) == (None, None)  # the day's railway reaches the morning
+    evening = make(15 * H, (16 * H, 19 * H))
+    assert evening.error is None
+    assert evening.restarted is not None and evening.restarted.startswith("deadlock at 42703 s")
+    # The evening's trams run the evening's service, not the morning's.
+    assert kernels.periods[-1] == (16 * H, 19 * H)
+    assert evening.names == ["T1 16h"]
