@@ -452,17 +452,15 @@ def run_case(name: str, workdir: str) -> Any:
     return _snapshot(*run_road(settings, scenario(), tiles(), rec, workdir), rec, w)
 
 
-@pytest.mark.parametrize("name", [*sorted(RUNS), "nothing_to_run", "street_trams"])
-def test_road_run_matches_its_snapshot(name: str, tmp_path: Path) -> None:
-    # In a process of its own with a fixed hash seed: the run goes through sets of vehicle ids, so with two
-    # vehicles in one step their order (where a hotspot is placed, the order of events) follows the seed.
+def _run_in_process(name: str, tmp_path: Path, hash_seed: str) -> Any:
+    """Run a case in a process of its own with this hash seed, and give its snapshot."""
     pytest.importorskip("libsumo")
     here = Path(__file__).parent
     code = (
         "import json, sys; sys.path.insert(0, sys.argv[1]); from test_road_snapshot import run_case; "
         "print(json.dumps(run_case(sys.argv[2], sys.argv[3])))"
     )
-    env = {**os.environ, "PYTHONHASHSEED": "0"}
+    env = {**os.environ, "PYTHONHASHSEED": hash_seed}
     out = subprocess.run(  # noqa: S603 (this interpreter, fixed arguments)
         [sys.executable, "-c", code, str(here), name, str(tmp_path)],
         capture_output=True,
@@ -472,7 +470,19 @@ def test_road_run_matches_its_snapshot(name: str, tmp_path: Path) -> None:
         timeout=600,
     )
     assert out.returncode == 0, out.stderr[-3000:]
-    _check(f"run_{name}", json.loads(out.stdout.strip().splitlines()[-1]))
+    return json.loads(out.stdout.strip().splitlines()[-1])
+
+
+@pytest.mark.parametrize("name", [*sorted(RUNS), "nothing_to_run", "street_trams"])
+def test_road_run_matches_its_snapshot(name: str, tmp_path: Path) -> None:
+    _check(f"run_{name}", _run_in_process(name, tmp_path, "0"))
+
+
+@pytest.mark.parametrize("hash_seed", ["5", "7"])
+def test_road_run_is_the_same_whatever_the_hash_seed(hash_seed: str, tmp_path: Path) -> None:
+    # Two line vehicles first stand on one edge in the same step in this case. When the run followed the
+    # vehicles in a set, the one seen first (where a hotspot is placed) changed with these seeds.
+    _check("run_two_lines", _run_in_process("two_lines", tmp_path, hash_seed))
 
 
 def _plain(x: Any) -> Any:
