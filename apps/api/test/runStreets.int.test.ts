@@ -271,11 +271,34 @@ describe("simulation street tiles loading", () => {
       result: { totals: { trips: 100 }, transit: { lines: [] }, zones: [] },
       scenario: "default",
       chosen: false,
+      drawings: null,
     });
     // Later simulations of another scenario, or from before runs had tags, leave it as it is.
-    await saved("full", "2026-12-05T10:00:00Z", 200, "s2");
+    const s2 = await saved("full", "2026-12-05T10:00:00Z", 200, "s2");
     await saved("full", "2026-12-06T10:00:00Z", 300, null);
     expect((await runs.latestRidership(actor, project))?.id).toBe(full);
+    // Another scenario's own run, asked for by the scenario (the scenario comparison), with the version of each
+    // saved part its run record kept.
+    expect((await runs.latestRidership(actor, project, "s2"))?.id).toBe(s2);
+    expect(await runs.latestRidership(actor, project, "s3")).toBeNull();
+    await su.query(`UPDATE simulation.run SET input = input || $2 WHERE id = $1`, [
+      s2,
+      JSON.stringify({
+        record: {
+          app_version: "test",
+          drawings: [
+            { kind: "railway", version: 3, saved_at: null },
+            { kind: "odd", version: "x", saved_at: null },
+          ],
+          preferences: null,
+        },
+      }),
+    ]);
+    expect(await runs.latestRidership(actor, project, "s2")).toMatchObject({
+      id: s2,
+      scenario: "s2",
+      drawings: [{ kind: "railway", version: 3 }],
+    });
     // A run chosen in Sim Lab as the base scenario's source is read first, also when a newer one has riders.
     const older = await saved("full", "2026-11-20T10:00:00Z", 50);
     const newer = await saved("full", "2026-12-07T10:00:00Z", 400);
@@ -296,6 +319,7 @@ describe("simulation street tiles loading", () => {
     const other = await saved("full", "2026-12-08T10:00:00Z", 500, "s2");
     await choose(other);
     expect((await runs.latestRidership(actor, project))?.id).toBe(newer);
+    expect((await runs.latestRidership(actor, project, "s2"))?.id).toBe(other);
     // The chosen run does not count among the three newest read after it (code review of PR 1062): with it and
     // the two next newest without riders, the next one with riders is still found, as the page finds it.
     await saved("full", "2026-12-09T10:00:00Z", null);
