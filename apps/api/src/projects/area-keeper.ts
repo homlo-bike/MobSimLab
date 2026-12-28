@@ -99,15 +99,18 @@ export class AreaKeeper implements OnApplicationBootstrap, BeforeApplicationShut
     @Optional() private readonly jobs?: JobQueue,
   ) {}
 
-  /** Purpose: mark a project after each save of a part its automatic area follows (projects.service `onDrawingSaved`). */
+  /**
+   * Purpose: mark a project after each save of a part its automatic area follows (projects.service
+   * `onDrawingSaved`). The save waits for the mark, so the area reads "updating" as soon as the save has answered.
+   */
   listen(projects: ProjectsService): void {
     if (listening.has(projects)) return;
     listening.add(projects);
     projects.onDrawingSaved((id, kind) => {
-      if (FOLLOWED.has(kind))
-        this.mark(id).catch((e: unknown) =>
-          this.log.warn(`Project ${id}: could not mark the area: ${String(e)}`),
-        );
+      if (!FOLLOWED.has(kind)) return;
+      return this.mark(id).catch((e: unknown) =>
+        this.log.warn(`Project ${id}: could not mark the area: ${String(e)}`),
+      );
     });
   }
 

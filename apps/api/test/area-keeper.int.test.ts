@@ -168,6 +168,26 @@ describe("the area keeper", () => {
     expect((await projectArea(sqlDb, id))!.polygons.some((p) => pointInRing(C, p.ring))).toBe(false);
   });
 
+  it("keeps the mark before the save answers, however long the mark takes", async () => {
+    const id = (await as("alice").post("/api/projects", { name: "Slow mark" })).body.project.id as string;
+    await save(id, line(A, B));
+    await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto" });
+    expect(await keeper.update(id)).toEqual({ outcome: "changed" });
+    // A busy database: the mark is written well after the drawing's own transaction.
+    const mark = keeper.mark.bind(keeper);
+    const slow = vi.spyOn(keeper, "mark").mockImplementation(async (...a) => {
+      await new Promise((r) => setTimeout(r, 300));
+      return mark(...a);
+    });
+    try {
+      await save(id, line(A, B, C));
+      expect((await marks(id)).area_changed_at).not.toBeNull();
+      expect((await as("alice").get(`/api/projects/${id}/area`)).body).toMatchObject({ updating: true });
+    } finally {
+      slow.mockRestore();
+    }
+  });
+
   it("sets the distances, refuses ones out of range, and lets Viewers only read", async () => {
     const id = (await as("alice").post("/api/projects", { name: "Distances" })).body.project.id as string;
     await save(id, line(A, B));
