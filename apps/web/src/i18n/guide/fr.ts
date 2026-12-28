@@ -54,7 +54,7 @@ export const guideFr: Guide = [
     body: [
       "Choisissez **Ligne ferroviaire** pour concevoir à l’échelle des lignes de tramway, de tram-train, de métro, de RER, de TER, de grandes lignes et de grande vitesse : gares, voies, aiguillages et croisements.",
       "Choisissez d’abord le mode : l’écartement, l’entraxe, les rayons de courbe, les pentes, les vitesses et les quais en découlent. Dessinez les gares, puis les voies entre elles, et ajoutez des aiguillages là où les lignes se rejoignent. L’éditeur vérifie le dessin au fur et à mesure par rapport aux règles de conception du mode et montre les hauteurs et les pentes le long de la voie.",
-      "Les lignes de service circulent sur les voies : donnez à chacune ses arrêts, son train et sa fréquence, puis **Publier l’horaire**. Les lignes publiées sont ce que lisent le Simulateur, le Schéma et les Tableaux.",
+      "Les lignes circulent sur les voies : donnez à chacune ses arrêts, son train et sa fréquence, puis appuyez sur **Lancer la simulation** dans Sim Lab, qui planifie leur horaire. Le Simulateur, le Schéma et les Tableaux lisent les lignes planifiées.",
       "D’autres outils des modules du projet, comme les téléphériques, les bacs ou les vélos-cargos, apparaissent à côté de Ligne routière et Ligne ferroviaire.",
     ],
   },

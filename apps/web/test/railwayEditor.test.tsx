@@ -88,6 +88,8 @@ import { type CheckGroup, ChecksProvider, useCheckGroups } from "../src/shell/ch
 import { useEffect } from "react";
 import { metres } from "../src/features/railways/mapLayers";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
+import { type RunTimetable, runTimetableOf } from "../src/features/timetables/runTimetable";
+import { dayEngineLines, publishOptionsFrom } from "../src/features/timetables/railPublish";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
 import { RailwayEditor } from "../src/features/railways/RailwayEditor";
 import type { ReplayProblem } from "../src/features/capacity/replayFixes";
@@ -960,7 +962,6 @@ describe("Railway editor", () => {
     fetchTile = () => Promise.reject(new Error("offline")),
     fetchRails = () => Promise.reject(new Error("offline")),
     existingRailways = false,
-    onPublish,
     onDocChange,
   }: {
     onDocChange?: (doc: Network) => void;
@@ -968,7 +969,6 @@ describe("Railway editor", () => {
     fetchTile?: (x: number, y: number) => Promise<string>;
     fetchRails?: (x: number, y: number) => Promise<string>;
     existingRailways?: boolean;
-    onPublish?: (tt: unknown) => void;
   } = {}) {
     let engine: RailEngine | null = null;
     const { map, handlers } = fakeMap();
@@ -980,7 +980,6 @@ describe("Railway editor", () => {
           fetchRails={fetchRails}
           existingRailways={existingRailways}
           initial={mode ? sample(mode) : null}
-          onPublish={onPublish}
           onDocChange={onDocChange}
           loadEngine={async () => (engine = await loadRailEngine())}
         />,
@@ -2293,8 +2292,8 @@ describe("Railway editor", () => {
     expect(onRailway).not.toHaveBeenCalled();
   });
 
-  it("creates a service line by clicking its stations in order, publishes it for the journey planner", async () => {
-    const onPublish = vi.fn();
+  it("creates a service line by clicking its stations in order, and shows the timetable Run saved", async () => {
+    let drawn: Network | null = null;
     // The metro sample, and a station of its own that no track joins to the others.
     const [lone] = addStation(sample("metro"), [3000, 3000], {
       level: "street",
@@ -2304,25 +2303,21 @@ describe("Railway editor", () => {
       name: "Faraway",
     });
     let engine: RailEngine | null = null;
-    // The ground heights are out at first: a publish must not plan as if the line were flat.
-    let heightsDown = true;
-    const fetchHeights = vi.fn(async (points: [number, number][]) => {
-      if (heightsDown) throw new Error("terrain source offline");
-      return points.map(() => 12);
-    });
+    const fetchHeights = vi.fn(async (points: [number, number][]) => points.map(() => 12));
     const { map, handlers } = fakeMap();
-    render(
+    const editor = (saved: RunTimetable | null) =>
       withConsole(
         <RailwayEditor
           map={map}
           fetchTile={() => Promise.reject(new Error("offline"))}
           fetchHeights={fetchHeights}
           initial={lone}
-          onPublish={onPublish}
+          onDocChange={(d) => (drawn = d)}
+          savedTimetable={saved}
           loadEngine={async () => (engine = await loadRailEngine())}
         />,
-      ),
-    );
+      );
+    const page = render(editor(null));
     await waitFor(() => expect(engine).not.toBeNull());
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
     await screen.findByText(/Service lines · 0/);
@@ -2409,31 +2404,27 @@ describe("Railway editor", () => {
     fireEvent.change(screen.getByLabelText("Off-peak headway"), { target: { value: "30" } });
     fireEvent.change(dayType, { target: { value: "weekday" } });
 
-    // Without ground heights, publishing stops and says why instead of planning on flat ground.
-    fireEvent.click(screen.getByRole("button", { name: "Publish timetable" }));
-    await waitFor(() =>
-      expect(consoleText()).toMatch(/Ground heights failed: terrain source offline\. Not published/),
-    );
+    // No Publish button: Sim Lab's Run plans the lines and saves the timetable, which the tool then shows.
+    expect(screen.queryByRole("button", { name: /Publish/ })).toBeNull();
     expect(screen.queryByTestId("lines-published")).toBeNull();
-    expect(onPublish).toHaveBeenCalledWith(null);
-    onPublish.mockClear();
-
-    // Once the heights load, publishing loads every tile the drawing needs before planning on it.
-    heightsDown = false;
-    fireEvent.click(screen.getByRole("button", { name: "Publish timetable" }));
-    // Publishing plans every day type with the real engine, one step after another; on a slow CI runner that
-    // takes longer than the default one second.
-    const done = await screen.findByTestId("lines-published", {}, { timeout: 15_000 });
-    expect(engine!.missingTerrainTiles!()).toEqual([]);
-    expect(done.textContent).toMatch(/Published 1 line · \d+\/\d+ trips run/);
-    // The outcome is announced in one box, and the progress bar is gone.
+    await waitFor(() => expect(drawn?.lines?.[0]?.peak_headway_min).toBe(10));
+    const doc = drawn!;
+    const planner = await loadRailEngine();
+    planner.build(doc, null);
+    const weekday = planner.publishLines(
+      dayEngineLines(doc, "weekday", {}, null),
+      "weekday",
+      publishOptionsFrom(null),
+    );
+    const tt = runTimetableOf(doc, { weekday }, planner.topology())!;
+    planner.dispose();
+    page.rerender(editor(tt));
+    const done = await screen.findByTestId("lines-published");
+    expect(done.textContent).toMatch(/Timetable of the last run: 1 line · \d+\/\d+ trips run/);
     expect(done.getAttribute("role")).toBe("status");
-    await waitFor(() => expect(screen.queryByRole("progressbar", { name: "Publish timetable" })).toBeNull());
     expect(screen.getByTestId("line-report").textContent).toMatch(
       /\d+ trips · \d+ trains? · Riverside → Northgate/,
     );
-    expect(onPublish).toHaveBeenCalledTimes(1);
-    const tt = onPublish.mock.calls[0]![0] as { routes: { route_short_name: string }[]; trips: unknown[] };
     expect(tt.routes.map((r) => r.route_short_name)).toEqual(["M1"]);
     expect(tt.trips.length).toBeGreaterThan(50);
 
@@ -2450,17 +2441,9 @@ describe("Railway editor", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).toBeNull();
 
-    // The report follows the day type shown: fewer trips on a Sunday; the journey planner keeps the weekday.
-    const trips = () => Number(/(\d+) trips/.exec(screen.getByTestId("line-report").textContent!)![1]);
-    const weekday = trips();
-    fireEvent.change(screen.getByLabelText("Timetable for"), { target: { value: "sunday" } });
-    expect(trips()).toBeLessThan(weekday);
-    fireEvent.change(screen.getByLabelText("Timetable for"), { target: { value: "weekday" } });
-    expect(trips()).toBe(weekday);
-
-    // Editing the line marks the publication out of date.
+    // Editing the line marks the timetable out of date, and points to Run.
     fireEvent.change(screen.getByLabelText("Line name"), { target: { value: "U5" } });
-    expect(screen.getByTestId("lines-published").textContent).toMatch(/changed since publishing/);
+    expect(screen.getByTestId("lines-published").textContent).toMatch(/changed since the last run/);
   });
 
   it("drops a new line again when no station was picked", async () => {

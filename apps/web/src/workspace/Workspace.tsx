@@ -7,6 +7,8 @@ import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
 import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResults";
 import { useScenarioRiders } from "./useScenarioRiders";
+import { useRunTimetable } from "./useRunTimetable";
+import type { RunTimetable } from "../features/timetables/runTimetable";
 import { useStoryMap } from "./useStoryMap";
 import { useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
@@ -441,6 +443,14 @@ export function Workspace({
   const benefitsDoc = drawings.doc<BenefitsDoc>("benefits");
   // Project preferences: assumption values the project changes, such as the delays in traffic.
   const preferences = drawings.doc<PreferencesDoc>("preferences");
+  // Run saves the timetable of the scenario shown's service lines (useRunTimetable.ts).
+  const saveRunTimetable = useRunTimetable({
+    railway,
+    preferences,
+    editable,
+    saved: drawings.doc<RunTimetable>("rail-timetable"),
+    save: (tt) => drawings.set("rail-timetable", tt),
+  });
   // The project values the fleet's homes are planned with (a server rail build and a whole day's run), held while
   // the page is in the background as the railway is (backdropRailway).
   const backdropValues = useHeldWhileHidden(preferences?.values);
@@ -1191,6 +1201,7 @@ export function Workspace({
             fleet={fleet}
             usedRidership={usedRidership}
             onCalculate={() => {
+              saveRunTimetable();
               const now = { ready: calculated.ready, pending: calculated.pending, stale: resultsStale };
               if (runNeedsCalculation({ ...now, busy: calcBusy })) startCalculation();
             }}

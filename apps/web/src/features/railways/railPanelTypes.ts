@@ -95,14 +95,13 @@ export interface RailPanelProps {
   drawnIssues?: IssueView[];
   /** A build of a newer drawing is under way: the checks shown are of the drawing as it was a moment ago. */
   checking?: boolean;
-  /** Service lines: the last publication, publishing, and picking stops on the map. */
+  /** Service lines: the timetable of the last Run, and picking stops on the map. */
   service: {
     /** The project's design rules (Project preferences), for the platform access check. */
     designValues?: Readonly<Record<string, number>> | null;
     /** The project's preference values, for the timetable values a line takes unless it sets its own. */
     prefValues?: Readonly<Record<string, number>> | null;
     publication: Publication | null;
-    publish: () => void;
     /** The network check of the lines on the track: run it, and how the last one went. */
     networkCheck?: NetworkCheckState;
     picking: string | null;
