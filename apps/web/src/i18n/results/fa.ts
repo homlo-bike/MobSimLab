@@ -11,6 +11,10 @@ export const resultsFa = {
   "results.saveFailed": "ذخیره همراه پروژه ممکن نشد: {error}",
   "results.notCalculated": "هنوز محاسبه نشده: هنوز چیزی از این راه‌آهن محاسبه نشده است.",
   "results.calculate": "محاسبه",
+  "results.noRun":
+    "هنوز شبیه‌سازی کاملی از {scenario} نیست: تا اجرای یکی، تعداد مسافران از برآوردهای فرمولی می‌آید.",
+  "results.runInSimLab": "اجرا در Sim Lab",
+  "results.fromRun": "تعداد مسافران از شبیه‌سازی کامل {when}.",
   "results.calculating": "در حال محاسبه",
   "results.step.railway": "در حال ساخت راه‌آهن",
   "results.step.service": "در حال برنامه‌ریزی سرویس روزهای کاری",

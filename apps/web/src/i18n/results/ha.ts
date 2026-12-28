@@ -11,6 +11,10 @@ export const resultsHa = {
   "results.saveFailed": "Ba a iya ajiye shi tare da aikin ba: {error}",
   "results.notCalculated": "Ba a ƙididdige ba tukuna: ba a ƙididdige komai daga wannan layin dogo ba tukuna.",
   "results.calculate": "Ƙididdige",
+  "results.noRun":
+    "Har yanzu babu cikakken kwaikwayo na {scenario}: yawan fasinjoji yana fitowa daga ƙiyasin dabara har sai an gudanar da ɗaya.",
+  "results.runInSimLab": "Gudanar a Sim Lab",
+  "results.fromRun": "Yawan fasinjoji daga cikakken kwaikwayo na {when}.",
   "results.calculating": "Ana ƙididdigewa",
   "results.step.railway": "Ana gina layin dogo",
   "results.step.service": "Ana tsara hidimar ranakun aiki",

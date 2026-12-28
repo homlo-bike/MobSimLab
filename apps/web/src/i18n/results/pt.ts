@@ -11,6 +11,10 @@ export const resultsPt = {
   "results.saveFailed": "Não foi possível guardar com o projeto: {error}",
   "results.notCalculated": "Ainda não calculado: nada foi calculado a partir desta ferrovia.",
   "results.calculate": "Calcular",
+  "results.noRun":
+    "Ainda não há simulação completa de {scenario}: a procura vem das estimativas por fórmula até que uma seja executada.",
+  "results.runInSimLab": "Executar no Sim Lab",
+  "results.fromRun": "Procura da simulação completa de {when}.",
   "results.calculating": "A calcular",
   "results.step.railway": "A construir a ferrovia",
   "results.step.service": "A planear o serviço de dia útil",

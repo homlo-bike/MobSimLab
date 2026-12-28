@@ -11,6 +11,10 @@ export const resultsKk = {
   "results.saveFailed": "Жобамен бірге сақтау мүмкін болмады: {error}",
   "results.notCalculated": "Әлі есептелмеген: бұл теміржол бойынша әлі ештеңе есептелген жоқ.",
   "results.calculate": "Есептеу",
+  "results.noRun":
+    "{scenario} үшін әлі толық симуляция жоқ: біреуі іске қосылғанша жолаушылар саны формула бағалауларынан алынады.",
+  "results.runInSimLab": "Sim Lab-та іске қосу",
+  "results.fromRun": "Жолаушылар саны {when} толық симуляциясынан.",
   "results.calculating": "Есептелуде",
   "results.step.railway": "Теміржол құрылуда",
   "results.step.service": "Жұмыс күндерінің қатынасы жоспарлануда",

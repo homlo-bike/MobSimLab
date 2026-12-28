@@ -11,6 +11,10 @@ export const resultsHi = {
   "results.saveFailed": "प्रोजेक्ट के साथ सहेजा नहीं जा सका: {error}",
   "results.notCalculated": "अभी गणना नहीं हुई: इस रेलवे से अभी तक कुछ भी नहीं निकाला गया है।",
   "results.calculate": "गणना करें",
+  "results.noRun":
+    "{scenario} का अभी कोई पूर्ण सिमुलेशन नहीं: जब तक एक न चले, यात्री संख्या सूत्र अनुमानों से आती है।",
+  "results.runInSimLab": "Sim Lab में चलाएँ",
+  "results.fromRun": "यात्री संख्या {when} के पूर्ण सिमुलेशन से।",
   "results.calculating": "गणना हो रही है",
   "results.step.railway": "रेलवे बनाया जा रहा है",
   "results.step.service": "कार्यदिवस की सेवा की योजना बन रही है",

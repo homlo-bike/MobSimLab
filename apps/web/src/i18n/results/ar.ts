@@ -11,6 +11,10 @@ export const resultsAr = {
   "results.saveFailed": "تعذّر الحفظ مع المشروع: {error}",
   "results.notCalculated": "لم يُحسب بعد: لم يُحسب أي شيء من هذه السكة الحديدية حتى الآن.",
   "results.calculate": "احسب",
+  "results.noRun":
+    "لا توجد محاكاة كاملة لـ {scenario} بعد: يأتي عدد الركاب من تقديرات الصيغ حتى تُشغَّل واحدة.",
+  "results.runInSimLab": "شغّل في Sim Lab",
+  "results.fromRun": "عدد الركاب من المحاكاة الكاملة بتاريخ {when}.",
   "results.calculating": "جارٍ الحساب",
   "results.step.railway": "جارٍ بناء السكة الحديدية",
   "results.step.service": "جارٍ تخطيط خدمة أيام العمل",

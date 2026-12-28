@@ -11,6 +11,10 @@ export const resultsUz = {
   "results.saveFailed": "Loyiha bilan saqlab bo‘lmadi: {error}",
   "results.notCalculated": "Hali hisoblanmagan: bu temir yo‘l bo‘yicha hali hech narsa hisoblanmagan.",
   "results.calculate": "Hisoblash",
+  "results.noRun":
+    "{scenario} uchun hali to'liq simulyatsiya yo'q: biri ishga tushirilmaguncha yo'lovchilar soni formula baholaridan olinadi.",
+  "results.runInSimLab": "Sim Lab'da ishga tushirish",
+  "results.fromRun": "Yo'lovchilar soni {when} dagi to'liq simulyatsiyadan.",
   "results.calculating": "Hisoblanmoqda",
   "results.step.railway": "Temir yo‘l qurilmoqda",
   "results.step.service": "Ish kunlari qatnovi rejalashtirilmoqda",

@@ -11,6 +11,10 @@ export const resultsId = {
   "results.saveFailed": "Tidak dapat disimpan bersama proyek: {error}",
   "results.notCalculated": "Belum dihitung: belum ada yang dihitung dari jalur kereta ini.",
   "results.calculate": "Hitung",
+  "results.noRun":
+    "Belum ada simulasi penuh untuk {scenario}: jumlah penumpang berasal dari perkiraan rumus sampai satu dijalankan.",
+  "results.runInSimLab": "Jalankan di Sim Lab",
+  "results.fromRun": "Jumlah penumpang dari simulasi penuh {when}.",
   "results.calculating": "Menghitung",
   "results.step.railway": "Membangun jalur kereta",
   "results.step.service": "Merencanakan layanan hari kerja",

@@ -11,6 +11,10 @@ export const resultsTr = {
   "results.saveFailed": "Projeyle birlikte kaydedilemedi: {error}",
   "results.notCalculated": "Henüz hesaplanmadı: bu demiryolundan henüz hiçbir şey hesaplanmadı.",
   "results.calculate": "Hesapla",
+  "results.noRun":
+    "{scenario} için henüz tam simülasyon yok: biri çalıştırılana kadar yolcu sayıları formül tahminlerinden gelir.",
+  "results.runInSimLab": "Sim Lab'de çalıştır",
+  "results.fromRun": "Yolcu sayıları {when} tarihli tam simülasyondan.",
   "results.calculating": "Hesaplanıyor",
   "results.step.railway": "Demiryolu oluşturuluyor",
   "results.step.service": "Hafta içi seferleri planlanıyor",

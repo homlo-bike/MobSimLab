@@ -25,7 +25,7 @@ import { paramValue as benefitParam } from "../features/benefits/params";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
-import { CalcProgressBar, NotCalculatedNotice, CalcJob } from "../projects/CalcProgress";
+import { CalcProgressBar, NotCalculatedNotice, CalcJob, RunSourceNotice } from "../projects/CalcProgress";
 import { projectTimetable } from "../features/benefits/timetable";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
@@ -539,6 +539,21 @@ export function Workspace({
         )}
       </div>
     ) : null;
+  // The Tables tab says which full simulation of the scenario shown its ridership comes from, or that there is
+  // none yet, with the way to Run.
+  const tablesNotice = (
+    <>
+      {railwayNotice}
+      {drawings.loaded && (
+        <RunSourceNotice
+          scenario={scenarios.list.find((x) => x.id === scenarios.shown)?.name ?? ""}
+          finishedAt={shownSimRiders?.finishedAt ?? null}
+          loading={riderSims.length > 0 && !shownSimRiders}
+          onRun={editable ? () => onTab("simulator") : undefined}
+        />
+      )}
+    </>
+  );
   // Kept by value, so editing another value (a unit cost) does not re-run what reads them.
   const journeySettings = useByValue((p) => journeySettingsFrom(p?.values), preferences);
   const parkValues = useByValue((p) => parkValuesFrom(p?.values), preferences);
@@ -1145,7 +1160,7 @@ export function Workspace({
             setTablesView={setTablesView}
             setTablesParts={setTablesParts}
             streetLines={streetLines}
-            railwayNotice={railwayNotice}
+            railwayNotice={tablesNotice}
             calcStreetLines={calcStreetLines}
             calcPluginSaved={calcPluginSaved}
             calcPreferences={calcPreferences}

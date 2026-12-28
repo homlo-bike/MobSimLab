@@ -12,6 +12,10 @@ export const resultsTa = {
   "results.notCalculated":
     "இன்னும் கணக்கிடப்படவில்லை: இந்த இரயில்பாதையிலிருந்து இதுவரை எதுவும் கணக்கிடப்படவில்லை.",
   "results.calculate": "கணக்கிடு",
+  "results.noRun":
+    "{scenario}க்கு இன்னும் முழு உருவகப்படுத்தல் இல்லை: ஒன்று இயங்கும் வரை பயணிகள் எண்ணிக்கை சூத்திர மதிப்பீடுகளிலிருந்து வருகிறது.",
+  "results.runInSimLab": "Sim Lab இல் இயக்கு",
+  "results.fromRun": "பயணிகள் எண்ணிக்கை {when} முழு உருவகப்படுத்தலில் இருந்து.",
   "results.calculating": "கணக்கிடுகிறது",
   "results.step.railway": "இரயில்பாதை உருவாக்கப்படுகிறது",
   "results.step.service": "வார நாள் சேவை திட்டமிடப்படுகிறது",

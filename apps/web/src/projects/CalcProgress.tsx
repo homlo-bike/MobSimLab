@@ -194,3 +194,42 @@ export function NotCalculatedNotice({ onCalculate }: { onCalculate: () => void }
     </div>
   );
 }
+
+/**
+ * Purpose: where the Tables tab's ridership comes from for the scenario shown: the full simulation it was taken
+ * from, or, when the scenario has none yet, that the formula estimates stand in, with a way to Sim Lab's Run.
+ * Inputs: the scenario's name; when the simulation finished (ISO time; null while none); whether one is being
+ * read; and the action that opens Sim Lab (absent for people who may not run).
+ */
+export function RunSourceNotice({
+  scenario,
+  finishedAt,
+  loading = false,
+  onRun,
+}: {
+  scenario: string;
+  finishedAt: string | null;
+  loading?: boolean;
+  onRun?: (() => void) | undefined;
+}) {
+  const { t } = useI18n();
+  if (loading) return null;
+  if (finishedAt)
+    return (
+      <p className="text-xs text-slate-600" data-run-source="run">
+        {t("results.fromRun", { when: new Date(finishedAt).toLocaleString() })}
+      </p>
+    );
+  return (
+    <div className="flex flex-col gap-1 text-xs" data-run-source="none">
+      <p role="status" className="rounded bg-amber-50 px-2 py-1 text-amber-900">
+        {t("results.noRun", { scenario })}
+      </p>
+      {onRun && (
+        <button type="button" className="btn min-h-9 self-start text-sm" onClick={onRun}>
+          {t("results.runInSimLab")}
+        </button>
+      )}
+    </div>
+  );
+}
