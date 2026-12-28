@@ -218,7 +218,22 @@ export class AreaKeeper implements OnApplicationBootstrap, BeforeApplicationShut
       }
       return { left: r.area_changed_at };
     });
-    if (!saved) return { outcome: "skipped" };
+    if (!saved) {
+      // Another update saved first, or the planner chose again meanwhile (which asks for an update at once): when
+      // the project is still marked, its update is planned again, so it does not wait for the next sweep.
+      const still = await this.db
+        .selectFrom("project.project")
+        .select(["area_changed_at", "auto_area_at"])
+        .where("id", "=", projectId)
+        .where("area_mode", "=", "auto")
+        .executeTakeFirst();
+      return still?.area_changed_at
+        ? {
+            outcome: "skipped",
+            againInMs: Math.max(0, dueAt(still.area_changed_at, still.auto_area_at) - now),
+          }
+        : { outcome: "skipped" };
+    }
     const { left } = saved;
     const outcome = changed ? "changed" : "same";
     return left ? { outcome, againInMs: Math.max(0, dueAt(left, new Date(now)) - now) } : { outcome };

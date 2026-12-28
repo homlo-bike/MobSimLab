@@ -95,4 +95,24 @@ export const areaIt = {
   "aw.outside.cargoBike":
     "Il percorso della cargo bike esce dall'area del progetto, dove non ci sono dati cartografici.",
   "aw.outside.fix": "Amplia l'area in Preferenze del progetto, Area del progetto.",
+  "aw.mode": "Area da",
+  "aw.mode.auto": "Segui il mio disegno",
+  "aw.mode.autoHelp":
+    "L’area viene calcolata attorno a stazioni, fermate, depositi e linee, e li segue mentre disegna.",
+  "aw.mode.drawNow": "Disegna l’area ora",
+  "aw.mode.drawNowHelp": "Disegni i confini del progetto su una mappa prima di iniziare.",
+  "aw.mode.keep": "Mantieni la sua area",
+  "aw.mode.keepHelp": "La copia copre la stessa area del progetto da cui proviene.",
+  "aw.mode.drawn": "Area disegnata",
+  "aw.mode.drawnHelp": "I poligoni che disegna nella finestra dell’area.",
+  "aw.dist.station": "Attorno stazioni (m)",
+  "aw.dist.line": "Lungo linee (m)",
+  "aw.dist.help":
+    "Fermate e depositi contano come stazioni. Con i dati della mappa scaricati, l’area copre anche 2 km attorno a essi.",
+  "aw.dist.apply": "Applica distanze",
+  "aw.auto.none":
+    "Ancora nulla di disegnato. L’area compare attorno alla prima stazione, fermata, deposito o linea che disegna.",
+  "aw.auto.drawHint": "Disegnando l’area da sé, essa smette di seguire il disegno.",
+  "aw.updating": "Aggiornamento area del progetto",
+  "aw.updatingStep": "Segue il disegno",
 } satisfies AreaMessages;

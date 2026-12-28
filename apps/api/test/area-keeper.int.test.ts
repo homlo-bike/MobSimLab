@@ -248,26 +248,19 @@ describe("the area keeper", () => {
     expect(await updates(id)).toHaveLength(1);
   });
 
-  it("keeps a change saved after an update read the project for the next update", async () => {
-    const id = (await as("alice").post("/api/projects", { name: "Meanwhile" })).body.project.id as string;
-    await save(id, line(A, B));
-    await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto" });
-    // The save lands while the update works the area out: its mark is newer than the one the update read.
+  /** Purpose: run `meanwhile` while an update works the area out, after it read the project and before it saves. */
+  async function during(id: string, meanwhile: () => Promise<unknown>, now = Date.now()) {
     const read = sqlDb.selectFrom.bind(sqlDb);
-    let marked = false;
+    let done = false;
     const spy = vi.spyOn(sqlDb, "selectFrom").mockImplementation(((table: string) => {
-      if (table === "project.drawing" && !marked) {
-        marked = true;
+      if (table === "project.drawing" && !done) {
+        done = true;
         return {
           select: (cols: never) => ({
             where: (...a: never[]) => ({
               where: (...b: never[]) => ({
                 execute: async () => {
-                  await sqlDb
-                    .updateTable("project.project")
-                    .set({ area_changed_at: new Date(Date.now() + 1000) })
-                    .where("id", "=", id)
-                    .execute();
+                  await meanwhile();
                   return read("project.drawing" as never)
                     .select(cols)
                     .where(...(a as [never, never, never]))
@@ -282,13 +275,44 @@ describe("the area keeper", () => {
       return read(table as never);
     }) as never);
     try {
-      const r = await keeper.update(id);
-      expect(r.outcome).toBe("changed");
-      expect(r.againInMs).toBeGreaterThan(0);
+      return await keeper.update(id, now);
     } finally {
       spy.mockRestore();
     }
+  }
+
+  it("keeps a change saved after an update read the project for the next update", async () => {
+    const id = (await as("alice").post("/api/projects", { name: "Meanwhile" })).body.project.id as string;
+    await save(id, line(A, B));
+    await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto" });
+    // The save lands while the update works the area out: its mark is newer than the one the update read.
+    const r = await during(id, () =>
+      sqlDb
+        .updateTable("project.project")
+        .set({ area_changed_at: new Date(Date.now() + 1000) })
+        .where("id", "=", id)
+        .execute(),
+    );
+    expect(r.outcome).toBe("changed");
+    expect(r.againInMs).toBeGreaterThan(0);
     expect((await marks(id)).area_changed_at).not.toBeNull();
+  });
+
+  it("plans the update again at once when the planner chooses again while one runs", async () => {
+    const id = (await as("alice").post("/api/projects", { name: "Chosen again" })).body.project.id as string;
+    await save(id, line(A, B));
+    await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto" });
+    await keeper.update(id);
+    await save(id, line(A, B, C));
+    const m = await marks(id);
+    // New distances chosen while the update runs: it does not save, and asks to run again now, not at the sweep.
+    const due = Date.now() + MIN_GAP_MS + QUIET_MS;
+    const r = await during(id, () => keeper.mark(id, { now: true }), due);
+    expect(r.outcome).toBe("skipped");
+    expect(r.againInMs).toBe(0);
+    expect(m.auto_area_at).not.toBeNull();
+    expect((await marks(id)).auto_area_at).toBeNull();
+    expect(await keeper.update(id)).toEqual({ outcome: "changed" });
   });
 
   it("does not work the area out again when the same mode and distances are chosen", async () => {
@@ -316,6 +340,33 @@ describe("the area keeper", () => {
       expect(res.body.imports[0].reason).toContain("a project may hold");
     } finally {
       vi.unstubAllEnvs();
+    }
+  });
+
+  it("announces each change of the area to the pages that have the project open", async () => {
+    const id = (await as("alice").post("/api/projects", { name: "Announced" })).body.project.id as string;
+    await save(id, line(A, B));
+    const listener = await db.superuser();
+    const heard: string[] = [];
+    listener.on("notification", (n) => {
+      const j = JSON.parse(n.payload ?? "{}") as { p?: string; k?: string };
+      if (n.channel === "msl_live" && j.p === id && j.k === "area") heard.push(j.k);
+    });
+    await listener.query("LISTEN msl_live");
+    try {
+      // The mode chosen, the project marked, the area worked out (polygons saved, mark cleared): each is announced.
+      await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto" });
+      await keeper.update(id);
+      // A save that changes nothing of the area (the mark stays as it is) is not.
+      await sqlDb
+        .updateTable("project.project")
+        .set({ name: "Announced again" })
+        .where("id", "=", id)
+        .execute();
+      await new Promise((r) => setTimeout(r, 300));
+      expect(heard).toHaveLength(3);
+    } finally {
+      await listener.end();
     }
   });
 });

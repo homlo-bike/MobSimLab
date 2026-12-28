@@ -1,7 +1,7 @@
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type AreaEstimate, type AreaPolygon, areaEstimator, megabytes } from "../features/area/api";
 import { AreaOutline } from "../features/area/AreaOutline";
-import { PolygonList } from "../features/area/AreaSection";
+import { ChoiceCard, PolygonList } from "../features/area/AreaSection";
 import { formatInt, useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import { Dialog } from "../shell/Dialog";
@@ -79,7 +79,10 @@ export function ModePicker({ value, onChange }: { value: string[]; onChange: (m:
   );
 }
 
-/** New project dialog: name, area, start empty or from a copy, and the modes to plan for. */
+/**
+ * New project dialog: name, start empty or from a copy, the modes to plan for, and the area: one that follows what
+ * is drawn (the default for an empty project), the copied project's own (the default for a copy), or one drawn now.
+ */
 export function NewProjectDialog({
   api,
   projects,
@@ -97,6 +100,13 @@ export function NewProjectDialog({
   const [source, setSource] = useState(projects[0]?.id ?? "");
   const [modes, setModes] = useState<string[]>(["bus", "tram"]);
   const [polygons, setPolygons] = useState<AreaPolygon[]>([]);
+  // Where the area comes from: worked out from what is drawn, the copied project's, or drawn now (Homlo, 24 Dec 2026).
+  const [areaFrom, setAreaFrom] = useState<"auto" | "keep" | "draw">("auto");
+  const pickFrom = (f: "empty" | "copy") => {
+    setFrom(f);
+    // Each start has its own first choice; a drawn area stays chosen.
+    setAreaFrom((a) => (a === "draw" ? a : f === "copy" ? "keep" : "auto"));
+  };
   // Whether to download the area's map data (else the tools read OpenStreetMap live), as chosen in the area window.
   // Off unless the planner ticks it: a new project reads map data live (Homlo, 24 Dec 2026).
   const [download, setDownload] = useState(false);
@@ -109,8 +119,8 @@ export function NewProjectDialog({
   const [error, setError] = useState<string | null>(null);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    // A project needs its area: the project information (country, climate, holidays) comes from it.
-    if (!polygons.length) return;
+    // An area drawn now needs its polygons; the others need nothing here.
+    if (areaFrom === "draw" && !polygons.length) return;
     setBusy(true);
     setError(null);
     // The polygons name the area.
@@ -123,7 +133,7 @@ export function NewProjectDialog({
       if (!p) {
         if (from === "copy" && source) {
           p = await api.duplicate(source, name.trim());
-          if (areaName) p = await api.update(p.id, { areaName });
+          if (areaFrom === "draw" && areaName) p = await api.update(p.id, { areaName });
         } else {
           p = await api.create({ name: name.trim(), areaName: areaName || null, modes });
         }
@@ -134,9 +144,12 @@ export function NewProjectDialog({
       return;
     }
     // The polygons become the project area and its map data is downloaded in the background (unless the planner
-    // chose to read it live). The project exists already, so a refused area is said here and Create tries again.
+    // chose to read it live); or the area follows the drawing from now on; a copy keeps its own. The project exists
+    // already, so a refused area is said here and Create tries again.
     try {
-      await api.area(p.id).set(polygons, download);
+      const area = api.area(p.id);
+      if (areaFrom === "draw") await area.set(polygons, download);
+      else if (areaFrom === "auto") await area.setMode?.("auto");
       onCreated(p);
     } catch (err) {
       setCreated(p);
@@ -163,8 +176,8 @@ export function NewProjectDialog({
             type="submit"
             form="new-project"
             className="btn btn-pri"
-            disabled={busy || !name.trim() || !polygons.length}
-            aria-describedby={polygons.length ? undefined : "np-area-needed"}
+            disabled={busy || !name.trim() || (areaFrom === "draw" && !polygons.length)}
+            aria-describedby={areaFrom === "draw" && !polygons.length ? "np-area-needed" : undefined}
           >
             {t("new.create")}
           </button>
@@ -186,52 +199,6 @@ export function NewProjectDialog({
             onChange={(e) => setName(e.target.value)}
           />
         </div>
-        <div className={label}>{t("area.title")}</div>
-        {polygons.length === 0 ? (
-          <>
-            <button
-              type="button"
-              className="btn min-h-11 w-full justify-center"
-              disabled={busy}
-              onClick={() => setAreaOpen(true)}
-            >
-              <span aria-hidden="true">▱ </span>
-              {t("aw.select")}
-            </button>
-            <p id="np-area-needed" className="mt-1.5 text-xs text-slate-500">
-              {t("aw.selectHint")} {t("new.areaNeeded")}
-            </p>
-          </>
-        ) : (
-          <div className="flex gap-3 rounded-xl border border-slate-200 p-3">
-            <AreaOutline polygons={polygons} label={t("aw.outline")} />
-            <div className="min-w-0 flex-1">
-              <p className="m-0 text-sm">
-                <b>{tn("aw.count", polygons.length)}</b>
-                {areaEst && (
-                  <>
-                    {" "}
-                    · {formatInt(areaEst.areaKm2)} km² ·{" "}
-                    {download
-                      ? t("aw.download", { mb: formatInt(megabytes(areaEst.bytes)) })
-                      : t("aw.liveOnly")}
-                  </>
-                )}
-              </p>
-              <div className="mt-1 max-h-28 overflow-y-auto">
-                <PolygonList polygons={polygons} />
-              </div>
-              <button
-                type="button"
-                className="btn mt-2 min-h-10"
-                disabled={busy}
-                onClick={() => setAreaOpen(true)}
-              >
-                {t("aw.change")}
-              </button>
-            </div>
-          </div>
-        )}
         <div className={label} id="np-from">
           {t("new.startFrom")}
         </div>
@@ -241,12 +208,12 @@ export function NewProjectDialog({
             role="radio"
             aria-checked={from === "empty"}
             className={opt(from === "empty")}
-            onClick={() => setFrom("empty")}
+            onClick={() => pickFrom("empty")}
           >
             <span className={dot(from === "empty")} />
             <span>
               <b className="block">{t("new.empty")}</b>
-              <span className="text-[13px] text-slate-500">{t("new.emptyHint")}</span>
+              <span className="text-[13px] text-slate-600">{t("new.emptyHint")}</span>
             </span>
           </button>
           <button
@@ -255,12 +222,12 @@ export function NewProjectDialog({
             aria-checked={from === "copy"}
             disabled={projects.length === 0}
             className={`${opt(from === "copy")} disabled:opacity-50`}
-            onClick={() => setFrom("copy")}
+            onClick={() => pickFrom("copy")}
           >
             <span className={dot(from === "copy")} />
             <span>
               <b className="block">{t("new.copy")}</b>
-              <span className="text-[13px] text-slate-500">{t("new.copyHint")}</span>
+              <span className="text-[13px] text-slate-600">{t("new.copyHint")}</span>
             </span>
           </button>
         </div>
@@ -285,6 +252,84 @@ export function NewProjectDialog({
             <ModePicker value={modes} onChange={setModes} />
             <p className="mt-1.5 text-xs text-slate-500">{t("new.modesNote")}</p>
           </>
+        )}
+        <div className={label} id="np-area">
+          {t("area.title")}
+        </div>
+        <div role="radiogroup" aria-labelledby="np-area" className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {from === "copy" ? (
+            <ChoiceCard
+              on={areaFrom === "keep"}
+              title={t("aw.mode.keep")}
+              help={t("aw.mode.keepHelp")}
+              disabled={busy || !!created}
+              onPick={() => setAreaFrom("keep")}
+            />
+          ) : (
+            <ChoiceCard
+              on={areaFrom === "auto"}
+              title={t("aw.mode.auto")}
+              help={t("aw.mode.autoHelp")}
+              disabled={busy || !!created}
+              onPick={() => setAreaFrom("auto")}
+            />
+          )}
+          <ChoiceCard
+            on={areaFrom === "draw"}
+            title={t("aw.mode.drawNow")}
+            help={t("aw.mode.drawNowHelp")}
+            disabled={busy || !!created}
+            onPick={() => setAreaFrom("draw")}
+          />
+        </div>
+        {areaFrom === "draw" && (
+          <div className="mt-2.5">
+            {polygons.length === 0 ? (
+              <>
+                <button
+                  type="button"
+                  className="btn min-h-11 w-full justify-center"
+                  disabled={busy}
+                  onClick={() => setAreaOpen(true)}
+                >
+                  <span aria-hidden="true">▱ </span>
+                  {t("aw.select")}
+                </button>
+                <p id="np-area-needed" className="mt-1.5 text-xs text-slate-500">
+                  {t("aw.selectHint")} {t("new.areaNeeded")}
+                </p>
+              </>
+            ) : (
+              <div className="flex gap-3 rounded-xl border border-slate-200 p-3">
+                <AreaOutline polygons={polygons} label={t("aw.outline")} />
+                <div className="min-w-0 flex-1">
+                  <p className="m-0 text-sm">
+                    <b>{tn("aw.count", polygons.length)}</b>
+                    {areaEst && (
+                      <>
+                        {" "}
+                        · {formatInt(areaEst.areaKm2)} km² ·{" "}
+                        {download
+                          ? t("aw.download", { mb: formatInt(megabytes(areaEst.bytes)) })
+                          : t("aw.liveOnly")}
+                      </>
+                    )}
+                  </p>
+                  <div className="mt-1 max-h-28 overflow-y-auto">
+                    <PolygonList polygons={polygons} />
+                  </div>
+                  <button
+                    type="button"
+                    className="btn mt-2 min-h-10"
+                    disabled={busy}
+                    onClick={() => setAreaOpen(true)}
+                  >
+                    {t("aw.change")}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         )}
         <ErrorLine error={error} />
       </form>

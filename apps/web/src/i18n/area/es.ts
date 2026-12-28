@@ -96,4 +96,24 @@ export const areaEs = {
   "aw.outside.cargoBike":
     "La ruta en bicicleta de carga sale del área del proyecto, donde no hay datos de mapa.",
   "aw.outside.fix": "Amplíe el área en Preferencias del proyecto, Área del proyecto.",
+  "aw.mode": "Área desde",
+  "aw.mode.auto": "Seguir mi dibujo",
+  "aw.mode.autoHelp":
+    "El área se calcula alrededor de sus estaciones, paradas, cocheras y líneas, y las sigue mientras dibuja.",
+  "aw.mode.drawNow": "Dibujar el área ahora",
+  "aw.mode.drawNowHelp": "Dibuje los bordes del proyecto en un mapa antes de empezar.",
+  "aw.mode.keep": "Mantener su área",
+  "aw.mode.keepHelp": "La copia cubre la misma área que el proyecto del que procede.",
+  "aw.mode.drawn": "Área dibujada",
+  "aw.mode.drawnHelp": "Los polígonos que dibuja en la ventana del área.",
+  "aw.dist.station": "Alrededor estaciones (m)",
+  "aw.dist.line": "A lo largo (m)",
+  "aw.dist.help":
+    "Las paradas y cocheras cuentan como estaciones. Con los datos de mapa descargados, el área cubre también 2 km a su alrededor.",
+  "aw.dist.apply": "Aplicar distancias",
+  "aw.auto.none":
+    "Aún no hay nada dibujado. El área aparece alrededor de la primera estación, parada, cochera o línea que dibuje.",
+  "aw.auto.drawHint": "Si dibuja el área usted mismo, deja de seguir el dibujo.",
+  "aw.updating": "Actualizando el área del proyecto",
+  "aw.updatingStep": "Siguiendo el dibujo",
 } satisfies AreaMessages;

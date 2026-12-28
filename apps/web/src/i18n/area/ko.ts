@@ -90,4 +90,23 @@ export const areaKo = {
   "aw.outside.depot": "차고지 {name}이(가) 지도 데이터가 없는 프로젝트 영역 밖으로 나갑니다.",
   "aw.outside.cargoBike": "화물 자전거 경로가 지도 데이터가 없는 프로젝트 영역 밖으로 나갑니다.",
   "aw.outside.fix": "프로젝트 환경설정의 프로젝트 영역에서 영역을 넓히세요.",
+  "aw.mode": "영역 기준",
+  "aw.mode.auto": "내 그림 따르기",
+  "aw.mode.autoHelp": "영역은 역, 정류장, 차량기지, 노선 주위에 만들어지고 그릴 때마다 따라 바뀝니다.",
+  "aw.mode.drawNow": "지금 영역 그리기",
+  "aw.mode.drawNowHelp": "시작하기 전에 지도에 프로젝트 경계를 그리세요.",
+  "aw.mode.keep": "영역 유지",
+  "aw.mode.keepHelp": "복사본은 원래 프로젝트와 같은 영역을 다룹니다.",
+  "aw.mode.drawn": "그린 영역",
+  "aw.mode.drawnHelp": "영역 창에서 그리는 다각형입니다.",
+  "aw.dist.station": "역 주위 (m)",
+  "aw.dist.line": "노선 따라 (m)",
+  "aw.dist.help":
+    "정류장과 차량기지는 역으로 봅니다. 지도 데이터를 내려받으면 영역은 그 주위 2 km도 포함합니다.",
+  "aw.dist.apply": "거리 적용",
+  "aw.auto.none":
+    "아직 그린 것이 없습니다. 처음 그린 역, 정류장, 차량기지 또는 노선 주위에 영역이 나타납니다.",
+  "aw.auto.drawHint": "영역을 직접 그리면 더 이상 그림을 따르지 않습니다.",
+  "aw.updating": "프로젝트 영역 업데이트 중",
+  "aw.updatingStep": "그림을 따르는 중",
 } satisfies AreaMessages;

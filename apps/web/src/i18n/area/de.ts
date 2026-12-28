@@ -100,4 +100,24 @@ export const areaDe = {
   "aw.outside.cargoBike":
     "Die Lastenradroute reicht über das Projektgebiet hinaus, wo es keine Kartendaten gibt.",
   "aw.outside.fix": "Erweitern Sie das Gebiet in den Projekteinstellungen unter Projektgebiet.",
+  "aw.mode": "Gebiet aus",
+  "aw.mode.auto": "Meiner Zeichnung folgen",
+  "aw.mode.autoHelp":
+    "Das Gebiet wird um Ihre Stationen, Haltestellen, Betriebshöfe und Linien gelegt und folgt ihnen beim Zeichnen.",
+  "aw.mode.drawNow": "Gebiet jetzt zeichnen",
+  "aw.mode.drawNowHelp": "Zeichnen Sie vor dem Start die Ränder des Projekts auf einer Karte.",
+  "aw.mode.keep": "Gebiet behalten",
+  "aw.mode.keepHelp": "Die Kopie umfasst dasselbe Gebiet wie das Projekt, aus dem sie stammt.",
+  "aw.mode.drawn": "Gezeichnetes Gebiet",
+  "aw.mode.drawnHelp": "Die Polygone, die Sie im Gebietsfenster zeichnen.",
+  "aw.dist.station": "Um Stationen (m)",
+  "aw.dist.line": "Entlang Linien (m)",
+  "aw.dist.help":
+    "Haltestellen und Betriebshöfe zählen als Stationen. Mit heruntergeladenen Kartendaten umfasst das Gebiet auch 2 km um sie.",
+  "aw.dist.apply": "Abstände übernehmen",
+  "aw.auto.none":
+    "Noch nichts gezeichnet. Das Gebiet erscheint um die erste Station, Haltestelle, den ersten Betriebshof oder die erste Linie, die Sie zeichnen.",
+  "aw.auto.drawHint": "Wenn Sie das Gebiet selbst zeichnen, folgt es nicht mehr der Zeichnung.",
+  "aw.updating": "Projektgebiet wird aktualisiert",
+  "aw.updatingStep": "Folgt der Zeichnung",
 } satisfies AreaMessages;

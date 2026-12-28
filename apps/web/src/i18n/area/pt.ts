@@ -93,4 +93,24 @@ export const areaPt = {
   "aw.outside.depot": "A garagem {name} sai da área do projeto, onde não há dados de mapa.",
   "aw.outside.cargoBike": "A rota da bicicleta de carga sai da área do projeto, onde não há dados de mapa.",
   "aw.outside.fix": "Amplie a área em Preferências do projeto, Área do projeto.",
+  "aw.mode": "Área a partir",
+  "aw.mode.auto": "Seguir o meu desenho",
+  "aw.mode.autoHelp":
+    "A área é calculada em torno das suas estações, paragens, depósitos e linhas, e segue-os enquanto desenha.",
+  "aw.mode.drawNow": "Desenhar a área agora",
+  "aw.mode.drawNowHelp": "Desenhe os limites do projeto num mapa antes de começar.",
+  "aw.mode.keep": "Manter a sua área",
+  "aw.mode.keepHelp": "A cópia abrange a mesma área do projeto de onde vem.",
+  "aw.mode.drawn": "Área desenhada",
+  "aw.mode.drawnHelp": "Os polígonos que desenha na janela da área.",
+  "aw.dist.station": "Em volta estações (m)",
+  "aw.dist.line": "Ao longo linhas (m)",
+  "aw.dist.help":
+    "Paragens e depósitos contam como estações. Com os dados do mapa transferidos, a área abrange também 2 km à volta deles.",
+  "aw.dist.apply": "Aplicar distâncias",
+  "aw.auto.none":
+    "Ainda nada desenhado. A área aparece em torno da primeira estação, paragem, depósito ou linha que desenhar.",
+  "aw.auto.drawHint": "Se desenhar a área, ela deixa de seguir o desenho.",
+  "aw.updating": "A atualizar a área do projeto",
+  "aw.updatingStep": "A seguir o desenho",
 } satisfies AreaMessages;

@@ -129,10 +129,16 @@ export function useProjectsFeed(enabled: boolean, onChange: () => void, connect:
 }
 
 /** What the server pings a change of, so pages read it at once (db/migrations/0049_live_changes.sql). */
-export type LiveChangeKind = "runs" | "imports" | "population" | "results";
-const LIVE_CHANGE_KINDS: readonly LiveChangeKind[] = ["runs", "imports", "population", "results"];
+export type LiveChangeKind = "runs" | "imports" | "population" | "results" | "area";
+const LIVE_CHANGE_KINDS: readonly LiveChangeKind[] = ["runs", "imports", "population", "results", "area"];
 const changeListeners = new Set<(kind: LiveChangeKind | null) => void>();
-const changeCounts: Record<LiveChangeKind, number> = { runs: 0, imports: 0, population: 0, results: 0 };
+const changeCounts: Record<LiveChangeKind, number> = {
+  runs: 0,
+  imports: 0,
+  population: 0,
+  results: 0,
+  area: 0,
+};
 let changesUp = false;
 
 /** Purpose: pass a ping (or, with null, the connection coming up or going down) to the pages listening. */
@@ -150,11 +156,12 @@ function setChangesUp(up: boolean) {
 
 /**
  * Purpose: call `fn` on each ping of `kind` for the open project, outside React (a loop that waits, say).
- * Output: a function that stops listening.
+ * Inputs: with `whenUp`, `fn` is also called each time the live connection comes (back) up, as pings sent while it
+ * was down are lost. Output: a function that stops listening.
  */
-export function onLiveChange(kind: LiveChangeKind, fn: () => void): () => void {
+export function onLiveChange(kind: LiveChangeKind, fn: () => void, { whenUp = false } = {}): () => void {
   const l = (k: LiveChangeKind | null) => {
-    if (k === kind) fn();
+    if (k === kind || (whenUp && k === null && changesUp)) fn();
   };
   changeListeners.add(l);
   return () => {

@@ -56,9 +56,32 @@ export interface AreaCountry {
   share: number;
 }
 
+/** Where the project area comes from: the polygons the planner drew, or worked out from what is drawn. */
+export type AreaMode = "drawn" | "auto";
+
+/** The automatic area's distances, m: round stations, stops and depots, and either side of the lines. */
+export interface AreaDistances {
+  stationM: number;
+  lineM: number;
+}
+
+/** How often an automatic area waiting for its update is read again, in case its ping was lost, ms. */
+export const AREA_RECHECK_MS = 30_000;
+/** The automatic area's distances a project starts with (apps/api/src/projects/auto-area.ts). */
+export const AREA_DISTANCES: AreaDistances = { stationM: 1000, lineM: 500 };
+/** The distances a planner may choose, m, as the API takes them. */
+export const STATION_M_RANGE = [100, 10_000] as const;
+export const LINE_M_RANGE = [100, 5000] as const;
+
 /** What `GET /api/projects/:id/area` answers. */
 export interface AreaView {
-  /** The polygons of the area; empty until the planner draws one. */
+  /** Where the area comes from (absent from servers before the automatic area: drawn). */
+  mode?: AreaMode;
+  /** The automatic area's distances. */
+  distances?: AreaDistances;
+  /** In automatic mode, whether the area waits for its update after a change to the drawing. */
+  updating?: boolean;
+  /** The polygons of the area; empty until the planner draws one (automatic: until something is drawn). */
   polygons: AreaPolygon[];
   estimate: AreaEstimate;
   /** The box round the polygons, or null without polygons. */
@@ -80,6 +103,9 @@ export interface ProjectAreaApi {
   set(polygons: AreaPolygon[], importData?: boolean): Promise<AreaView & { imports: AreaImport[] }>;
   /** Download the area's map data again (Refresh map data). */
   refresh(): Promise<{ imports: AreaImport[] }>;
+  /** Choose where the area comes from and, for the automatic area, its distances (left out: as they are). Absent:
+   * the area is drawn only (a server or test without the automatic area). */
+  setMode?(mode: AreaMode, distances?: Partial<AreaDistances>): Promise<AreaView>;
   estimate: EstimateArea;
 }
 
@@ -96,6 +122,7 @@ export function projectAreaApi(projectId: string, csrf: string): ProjectAreaApi 
     get: () => get<AreaView>(base),
     set: (polygons, importData = false) => send("PUT", base, csrf, { polygons, import: importData }),
     refresh: () => send("POST", `${base}/refresh`, csrf),
+    setMode: (mode, distances = {}) => send("PUT", `${base}/mode`, csrf, { mode, ...distances }),
     estimate: areaEstimator(csrf),
   };
 }

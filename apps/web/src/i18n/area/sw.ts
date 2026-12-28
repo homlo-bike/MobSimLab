@@ -94,4 +94,24 @@ export const areaSw = {
   "aw.outside.cargoBike":
     "Njia ya baiskeli ya mizigo inavuka nje ya eneo la mradi, ambako hakuna data ya ramani.",
   "aw.outside.fix": "Panua eneo katika Mapendeleo ya mradi, Eneo la mradi.",
+  "aw.mode": "Eneo kutoka",
+  "aw.mode.auto": "Fuata mchoro wangu",
+  "aw.mode.autoHelp":
+    "Eneo huundwa kuzunguka stesheni, vituo, karakana na njia zako, na huzifuata unapochora.",
+  "aw.mode.drawNow": "Chora eneo sasa",
+  "aw.mode.drawNowHelp": "Chora mipaka ya mradi kwenye ramani kabla ya kuanza.",
+  "aw.mode.keep": "Weka eneo lake",
+  "aw.mode.keepHelp": "Nakala inashughulikia eneo lilelile la mradi ilikotoka.",
+  "aw.mode.drawn": "Eneo lililochorwa",
+  "aw.mode.drawnHelp": "Poligoni unazochora kwenye dirisha la eneo.",
+  "aw.dist.station": "Kuzunguka stesheni (m)",
+  "aw.dist.line": "Kando ya njia (m)",
+  "aw.dist.help":
+    "Vituo na karakana huhesabiwa kama stesheni. Data ya ramani ikipakuliwa, eneo pia hufunika km 2 kuzizunguka.",
+  "aw.dist.apply": "Tumia umbali",
+  "aw.auto.none":
+    "Bado hakuna kilichochorwa. Eneo litaonekana kuzunguka stesheni, kituo, karakana au njia ya kwanza utakayochora.",
+  "aw.auto.drawHint": "Ukichora eneo mwenyewe, halitafuata mchoro tena.",
+  "aw.updating": "Inasasisha eneo la mradi",
+  "aw.updatingStep": "Inafuata mchoro",
 } satisfies AreaMessages;
