@@ -133,9 +133,13 @@ describe("workspace console notices", () => {
         : undefined,
     );
     open("schematic");
-    // The console's Agents tab shows once the chat's reply has been read.
+    // The console's Agents tab shows once the chat's reply has been read. The notices post from effects, so a
+    // later notice (live map data) shows that the page has settled after the reply before checking.
+    const log = await screen.findByRole("log", {}, { timeout: 5000 });
     await screen.findByTestId("console-agents-tab", {}, { timeout: 5000 });
-    expect(screen.getByRole("log").textContent).not.toMatch(/No summary agent chosen/);
+    act(() => noteSource(new Response("{}", { headers: { "X-MSL-Data-Source": "live" } })));
+    await waitFor(() => expect(log.textContent).toMatch(/were read live/));
+    expect(log.textContent).not.toMatch(/No summary agent chosen/);
   });
 });
 
