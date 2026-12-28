@@ -257,16 +257,16 @@ class Paths:
         self._shape = [([t.xy for t in c.junctions], c.at_m()) for c in corridors]
         self.passes: list[list[_Pass]] = [[] for _ in corridors]
         self._open: list[dict[str, tuple[_Pass, float]]] = [{} for _ in corridors]
-        self._active: set[str] = set()
+        self._active: dict[str, None] = {}  # In the order they entered (a set would follow the hash seed).
         self._next = from_s
 
     def step(self, libsumo: Any, t: float, step_s: float) -> None:
         """Every ``PATH_EVERY_S``, place each street line vehicle on the corridors it is on."""
         for vid in libsumo.simulation.getDepartedIDList():
             if vid in self.lines_of:
-                self._active.add(vid)
+                self._active[vid] = None
         for vid in libsumo.simulation.getArrivedIDList():
-            self._active.discard(vid)
+            self._active.pop(vid, None)
         if t < self._next:
             return
         self._next = t + PATH_EVERY_S
