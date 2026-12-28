@@ -675,4 +675,206 @@ describe("track editing, more", () => {
     if ("error" in ro) throw new Error(ro.error);
     expect(pinned([r, ro])).toMatchSnapshot();
   });
+  it("keeps a station off a curve tighter than its innermost track may follow, by its platforms", () => {
+    // The least radius a station takes is the mode's minimum for its innermost track: the radius of the centre line
+    // where that holds grows with the platforms between the centre and the innermost track.
+    const v0 = build(net([track(1)], { mode: "metro" }));
+    const min = v0.params.min_radius_m;
+    const onCurveAt = (radius: number, sides: number, islands: number) => {
+      // A right-angle bend, so even a tight curve is long enough for the station.
+      const base = net(
+        [
+          track(1, {
+            end: { type: "free", x: 1500, y: 1500 },
+            points: [{ x: 1500, y: 0, radius_m: radius }],
+          }),
+        ],
+        { mode: "metro" },
+      );
+      const v = build(base);
+      const bend = v.tracks[0]!.curves[0]!;
+      const [doc, id] = addStation(base, [0, 0], { level: "street", sides, islands, platformLength: 20 });
+      const r = stationOnTrack(doc, editViewOf(v), id, 1, (bend.s0_m! + bend.s1_m!) / 2, local);
+      return !("error" in r) && r.doc.stations[0]!.curve_radius_m !== undefined;
+    };
+    // The smallest radius (to 0.05 m) a station goes onto the curve at, for each layout.
+    const least = (sides: number, islands: number) => {
+      let [lo, hi] = [min - 1, min + 60];
+      expect(onCurveAt(hi, sides, islands)).toBe(true);
+      while (hi - lo > 0.05) {
+        const mid = (lo + hi) / 2;
+        if (onCurveAt(mid, sides, islands)) hi = mid;
+        else lo = mid;
+      }
+      return Math.round(hi * 10) / 10;
+    };
+    const layouts: [number, number][] = [
+      [2, 0],
+      [0, 1],
+      [1, 1],
+      [2, 1],
+      [0, 2],
+    ];
+    const found = layouts.map(([sides, islands]) => [sides, islands, least(sides, islands)]);
+    // More platforms between the centre line and the innermost track ask for a wider curve.
+    expect(found.every(([, , r]) => r! > min)).toBe(true);
+    expect(found[1]![2]!).toBeGreaterThan(found[0]![2]!);
+    expect(found[3]![2]!).toBeGreaterThan(found[1]![2]!);
+    expect(found[4]![2]!).toBeGreaterThan(found[3]![2]!);
+    expect(found).toMatchSnapshot();
+  });
+
+  it("puts a station on a curve to the right, turning right", () => {
+    const base = net(
+      [track(1, { end: { type: "free", x: 2600, y: -900 }, points: [{ x: 1500, y: 0, radius_m: 600 }] })],
+      { mode: "metro" },
+    );
+    const v = build(base);
+    const bend = v.tracks[0]!.curves[0]!;
+    expect(bend.deflection_deg).toBeLessThan(0);
+    const [doc, id] = addStation(base, [0, 0], {
+      level: "street",
+      sides: 0,
+      islands: 1,
+      platformLength: 120,
+    });
+    const r = stationOnTrack(doc, editViewOf(v), id, 1, (bend.s0_m! + bend.s1_m!) / 2, local);
+    if ("error" in r) throw new Error(r.error);
+    const st = r.doc.stations[0]!;
+    expect(st.curve_radius_m).toBe(-Math.round(bend.radius_m));
+    expect(st.rotation_deg).toBeCloseTo(bend.deflection_deg / 2, 1);
+    // On the centre line where the curve was: right of the straight it left.
+    expect(st.y).toBeLessThan(0);
+    expect(pinned(r)).toMatchSnapshot();
+  });
+
+  describe("more of split and join", () => {
+    it("keeps a split 5 m clear of a single-track stretch, and tries the place before the click first", () => {
+      const doc = net([straight(1, 0, 2000, { single: [[300, 400]] })]);
+      // Without the crossovers the engine puts at the stretch's ends, which are kept clear of on their own.
+      const ev = { ...editViewOf(build(doc)), switches: [] };
+      expect(splitTrack(doc, ev, 1, 403, local)).toEqual({ error: "rail.edit.splitInSingle" });
+      expect(splitTrack(doc, ev, 1, 297, local)).toEqual({ error: "rail.edit.splitInSingle" });
+      expect("error" in splitTrack(doc, ev, 1, 406, local)).toBe(false);
+      // In the middle of the stretch, both ways are as far: the place before it wins.
+      const r = splitTrack(doc, ev, 1, 350, local, 100);
+      if ("error" in r) throw new Error(r.error);
+      expect(r.movedM).toBe(55);
+      const end = r.doc.tracks[0]!.end!;
+      expect(end.type === "free" && Math.round(end.x)).toBe(295);
+    });
+
+    it("cuts a profile whose length is 0 but has points", () => {
+      const doc = net([
+        straight(1, 0, 2000, {
+          design_profile: {
+            length_m: 0,
+            pvis: [
+              { s_m: 0, z_m: 1, curve_m: 0 },
+              { s_m: 600, z_m: 5, curve_m: 100 },
+              { s_m: 1400, z_m: 2, curve_m: 0 },
+            ],
+          },
+        }),
+      ]);
+      const r = splitTrack(doc, editViewOf(build(doc)), 1, 1000, local);
+      if ("error" in r) throw new Error(r.error);
+      expect(r.doc.tracks.map((t) => t.design_profile!.pvis.map((q) => q.s_m))).toEqual([
+        [0, 0, 1000],
+        [0, 0, 1000],
+      ]);
+      expect(pinned(r.doc.tracks.map((t) => t.design_profile))).toMatchSnapshot();
+    });
+
+    it("finds the first of two meeting pairs, not a track meeting itself, and no end a merge takes", () => {
+      const doc = net([
+        straight(1, 0, 500),
+        straight(2, 500, 900),
+        straight(3, 0, 503, {}, 1),
+        straight(4, 503, 900, {}, 1),
+        track(5, {
+          start: { type: "free", x: 0, y: 300 },
+          end: { type: "free", x: 0, y: 300 },
+          points: [
+            { x: 300, y: 300 },
+            { x: 300, y: 600 },
+          ],
+        }),
+      ]);
+      expect(meetingAt(doc, [501, 0], 10)).toEqual([1, 2]);
+      expect(meetingAt(doc, [503, 1], 1)).toEqual([3, 4]);
+      expect(meetingAt(doc, [0, 300], 10)).toBeNull();
+      // A double and a single track merged: the double track's end is no free end any more.
+      const merged = joinSelected(
+        net([straight(1, 0, 500), straight(2, 500, 1000, { tracks: 1 })]),
+        editViewOf(build(net([straight(1, 0, 500), straight(2, 500, 1000, { tracks: 1 })]))),
+        [1, 2],
+        local,
+      );
+      if ("error" in merged) throw new Error(merged.error);
+      expect(freeEnds(merged.doc)).toEqual([
+        { track: 1, end: 0, at: [0, 0] },
+        { track: 2, end: 1, at: [1000, 0] },
+      ]);
+      // The same at the double track's start.
+      const before = net([straight(1, 500, 1000), straight(2, 0, 500, { tracks: 1 })]);
+      const atStart = joinSelected(before, editViewOf(build(before)), [1, 2], local);
+      if ("error" in atStart) throw new Error(atStart.error);
+      expect(freeEnds(atStart.doc)).toEqual([
+        { track: 1, end: 1, at: [1000, 0] },
+        { track: 2, end: 0, at: [0, 0] },
+      ]);
+    });
+
+    it("gives the joined track the second track's end lead and radius, and keeps a joint bent by 1°", () => {
+      const doc = net([
+        straight(1, 0, 500, { lead_end_m: 20, radius_end_m: 900 }),
+        straight(2, 500, 1000, { lead_end_m: 45, radius_end_m: 300 }),
+      ]);
+      const r = joinTracks(doc, editViewOf(build(doc)), 1, 2, local);
+      if ("error" in r) throw new Error(r.error);
+      expect(r.doc.tracks[0]).toMatchObject({ lead_end_m: 45, radius_end_m: 300 });
+      const bentBy = (deg: number) => {
+        const y = 500 * Math.tan((deg * Math.PI) / 180);
+        const d = net([
+          straight(1, 0, 500),
+          track(2, { start: { type: "free", x: 500, y: 0 }, end: { type: "free", x: 1000, y }, points: [] }),
+        ]);
+        const j = joinTracks(d, editViewOf(build(d)), 1, 2, local);
+        if ("error" in j) throw new Error(j.error);
+        return j.doc.tracks[0]!.points;
+      };
+      expect(bentBy(1)).toEqual([{ x: 500, y: 0 }]);
+      expect(bentBy(0.05)).toEqual([]);
+    });
+
+    it("joins a chain of three, moving what lies on the third by the length of the first two", () => {
+      const doc = net(
+        [straight(1, 0, 500), straight(2, 500, 1000), straight(3, 1000, 1500, { single: [[100, 200]] })],
+        {
+          signals: [
+            { id: 9, at: { type: "track", track: 3, line: 0, s: 100 }, facing: 1, kind: "main", name: "" },
+          ],
+        },
+      );
+      const v = build(doc);
+      const lengths = [1, 2].map((id) => v.tracks.find((t) => t.id === id)!.length_m);
+      const shift = lengths[0]! + lengths[1]!;
+      const r = joinSelected(doc, editViewOf(v), [1, 2, 3], local);
+      if ("error" in r) throw new Error(r.error);
+      expect(r.doc.tracks).toHaveLength(1);
+      expect(r.doc.tracks[0]!.single![0]![0]).toBeCloseTo(100 + shift, 6);
+      expect((r.doc.signals![0]!.at as { s: number }).s).toBeCloseTo(100 + shift, 6);
+    });
+
+    it("joins one selected track into its neighbour, then merges what that neighbour meets", () => {
+      // Track 2 alone: joined into track 1 first, and the merge with the single track 3 follows the joined track.
+      const doc = net([straight(1, 0, 500), straight(2, 500, 1000), straight(3, 1000, 1400, { tracks: 1 })]);
+      const r = joinSelected(doc, editViewOf(build(doc)), [2], local);
+      if ("error" in r) throw new Error(r.error);
+      expect(r.ids).toEqual([1]);
+      expect(r.doc.tracks.map((t) => t.id)).toEqual([1, 3]);
+      expect(r.doc.switches.filter((w) => w.kind === "merge").map((w) => w.track)).toEqual([1]);
+    });
+  });
 });
