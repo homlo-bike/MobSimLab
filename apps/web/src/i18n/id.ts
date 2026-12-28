@@ -208,8 +208,6 @@ export const id: Messages = {
   "new.name": "Nama proyek",
   "new.area": "Wilayah studi",
   "new.areaPlaceholder": "mis. Tepi danau, batas kota",
-  "new.areaNote":
-    "Jalan dan halte diimpor dari OpenStreetMap. Anda dapat menggambar ulang wilayah nanti di GIS.",
   "new.startFrom": "Mulai dari",
   "new.empty": "Jaringan kosong",
   "new.emptyHint": "Hanya wilayah",
@@ -345,6 +343,9 @@ export const id: Messages = {
     "Belum ada wilayah studi. Impor jalan dan penduduk dari OpenStreetMap terlebih dahulu agar rute dan perkiraan penumpang tersedia.",
   "create.setArea": "Tetapkan wilayah di GIS",
   "create.chooseFirst": "Pilih apa yang akan digambar untuk memulai.",
+  "create.hiddenStreet": "Proyek tidak merencanakan moda jalan, jadi alat jalan disembunyikan.",
+  "create.hiddenRail": "Proyek tidak merencanakan moda rel, jadi alat rel disembunyikan.",
+  "create.changeModes": "Ubah moda",
   "create.readOnlyTitle": "Hanya lihat",
   "create.readOnly":
     "Anda dapat melihat proyek ini tetapi tidak mengubahnya. Minta peran editor kepada pemiliknya.",
@@ -632,11 +633,13 @@ export const id: Messages = {
   "tour.layers.body":
     "Beralih antara peta jalan dan citra udara, serta tampilkan atau sembunyikan lapisan proyek.",
   "tour.simulator.title": "Simulasi",
-  "tour.simulator.body": "Jalankan uji kapasitas rel dan rencanakan perjalanan di jalur yang Anda gambar.",
+  "tour.simulator.body":
+    "Jalankan seluruh sistem atau satu periode di server, dan rencanakan perjalanan di jalur yang Anda gambar.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Atur jalan untuk bus dan trem, dan hitung peta kebisingan di sekitar jalur.",
+  "tour.gis.body":
+    "Tata jalan, gambar wilayah dan zona permintaan, pilih data penduduk, dan ukur cakupan jalan kaki.",
   "tour.tables.title": "Tabel",
-  "tour.tables.body": "Perkiraan biaya pembangunan dan operasi jalur.",
+  "tour.tables.body": "Biaya, manfaat, penumpang, pendapatan tarif, dan penilaian jalur.",
   "tour.save.title": "Tersimpan otomatis",
   "tour.save.body":
     "Perubahan disimpan ke proyek sesaat setelah Anda membuatnya. Di sini terlihat apakah sudah tersimpan.",

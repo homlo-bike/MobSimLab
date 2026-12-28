@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import type { DemandDoc } from "../features/demand/zones";
 import type { ZoneCentre } from "../features/traffic-counts/csv";
-import { type ComponentProps, type ElementType, useEffect, useMemo } from "react";
+import { type ComponentProps, type ElementType, type ReactNode, useEffect, useMemo } from "react";
 import { type PreferencesDoc, sameNameStationM } from "./preferences";
 import type { Tab } from "../shell/route";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
@@ -56,6 +56,10 @@ export type SimulatorPanelProps = {
   benefitsDoc: (RidershipInput["doc"] & { boardings?: Boardings }) | null;
   sim: SimView;
   editable: boolean;
+  /** Works out the tabs' results from the scenario as drawn when out of date (Run starts it). */
+  onCalculate?: () => void;
+  /** While the tabs' results are worked out: its progress bar with Cancel, shown above the Run options. */
+  calcProgress?: ReactNode;
   onTab: (t: Tab) => void;
   map: P<typeof SimLabTest>["map"];
   preferences: PreferencesDoc | null;
@@ -113,6 +117,8 @@ export function SimulatorPanel({
   benefitsDoc,
   sim,
   editable,
+  onCalculate,
+  calcProgress,
   onTab,
   map,
   preferences,
@@ -147,10 +153,12 @@ export function SimulatorPanel({
   return (
     <LoadingScreen>
       <ReplayNetwork.Provider value={network}>
+        {calcProgress && <div className="px-4 pt-3 md:px-5">{calcProgress}</div>}
         <SimLabTest
           api={simulations}
           {...(onSimulations ? { onSaved: onSimulations } : {})}
           canRun={editable}
+          {...(onCalculate ? { onCalculate } : {})}
           map={map}
           railway={railway}
           preferences={preferences}

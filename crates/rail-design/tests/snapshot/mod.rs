@@ -10,6 +10,13 @@
 //! rounded to 1/1000), then lists the findings in order, the switches, crossings, tracks and their
 //! top speeds, so a failure shows the part that differs.
 //!
+//! Each view snapshot (in `tests/snapshots/view/`) starts with a hash of the whole view text the railway
+//! editor gets (`rail_design::view::view_parts`, joined) and of the checks-only view
+//! (`view_parts_checks`), then lists each map layer with its feature count and hash, and each
+//! other member of the view with its hash. The text is hashed with every number rounded to six
+//! decimals (a tenth of a metre in degrees, far finer elsewhere) and nothing else changed, so the
+//! order of every member and feature counts, and the last bits of a float do not.
+//!
 //! When a change is meant to change the export or the build, write the snapshots again with
 //! `UPDATE_SNAPSHOTS=1 cargo test -p rail-design --test topology_snapshot` and check the
 //! difference in the pull request.
@@ -19,6 +26,7 @@ use std::path::PathBuf;
 
 use rail_design::design::Design;
 use rail_design::topology::Topology;
+use rail_design::view::{view_parts, view_parts_checks, ViewCache, ViewParts};
 use serde_json::{json, Value};
 
 /// Purpose: compare a topology with its snapshot (or write the snapshot with
@@ -33,6 +41,70 @@ pub fn check(name: &str, t: &Topology) {
 /// Inputs: the snapshot's name (a file name without extension) and the design.
 pub fn check_design(name: &str, dz: &Design) {
     compare("design", name, "design", &render_design(dz));
+}
+
+/// Purpose: compare the view of a design (the whole one and the checks-only one) with its snapshot in
+/// `tests/snapshots/view/` (or write the snapshot with `UPDATE_SNAPSHOTS=1`).
+/// Inputs: the snapshot's name (a file name without extension) and the design.
+pub fn check_view(name: &str, dz: &Design) {
+    compare("view", name, "view", &render_view(dz));
+}
+
+/// Purpose: the snapshot text of a design's view: the hashes of the whole and the checks-only view
+/// text, then each layer of both with its feature count and hash, and each other member of the
+/// view with its hash. Panics if the view drawn a second time from the first one's cache differs.
+pub fn render_view(dz: &Design) -> String {
+    let mut cache = ViewCache::default();
+    let whole = view_parts(dz, &mut cache);
+    let checks = view_parts_checks(dz, &mut ViewCache::default());
+    let whole_text = whole.json();
+    // A view drawn again with the cache the first one left (each track's text kept) is the same.
+    assert_eq!(
+        view_parts(dz, &mut cache).json(),
+        whole_text,
+        "the view drawn from the cache differs from the view drawn anew"
+    );
+    let mut out = format!(
+        "hash {:016x}\nchecks {:016x}\n",
+        view_hash(&whole_text),
+        view_hash(&checks.json())
+    );
+    for (title, parts) in [("layers", &whole), ("checks layers", &checks)] {
+        out += &layers(title, parts);
+    }
+    let v: Value = serde_json::from_str(&whole_text).unwrap();
+    let members = v.as_object().unwrap();
+    out += &format!("members {}\n", members.len() - 1);
+    for (k, m) in members.iter().filter(|(k, _)| k.as_str() != "layers") {
+        let n = m
+            .as_array()
+            .map_or(String::new(), |a| format!(" ({} items)", a.len()));
+        out += &format!("  {k} {:016x}{n}\n", view_hash(&m.to_string()));
+    }
+    for k in ["counts", "bbox"] {
+        let m = members.get(k).unwrap_or(&Value::Null);
+        out += &format!("{k} {}\n", rounded_to(&m.to_string(), 6));
+    }
+    out
+}
+
+/// Purpose: the snapshot lines of a view's layers: each layer's name, feature count and hash.
+fn layers(title: &str, parts: &ViewParts) -> String {
+    let mut out = format!("{title} {}\n", parts.layers.len());
+    for (k, f) in &parts.layers {
+        let n = if f.is_empty() {
+            0
+        } else {
+            f.split('\n').count()
+        };
+        out += &format!("  {k} {n} features {:016x}\n", view_hash(f));
+    }
+    out
+}
+
+/// Purpose: the hash of a piece of view text, with its numbers rounded to six decimals.
+fn view_hash(text: &str) -> u64 {
+    fnv(rounded_to(text, 6).as_bytes())
 }
 
 /// Purpose: compare a text with the snapshot `name` in `tests/snapshots/<dir>` (or write it with
@@ -206,6 +278,12 @@ pub fn render_design(dz: &Design) -> String {
 /// Purpose: a debug text with every fractional number rounded to 1/1000 (and `-0.000` written
 /// `0.000`), so a hash of it does not depend on the last bits of a float.
 fn rounded(text: &str) -> String {
+    rounded_to(text, 3)
+}
+
+/// Purpose: a text with every fractional number rounded to `places` decimals (and a negative zero
+/// written without its sign), the rest of the text as it is.
+fn rounded_to(text: &str, places: usize) -> String {
     let b = text.as_bytes();
     let mut out = String::with_capacity(text.len());
     let mut i = 0;
@@ -249,8 +327,12 @@ fn rounded(text: &str) -> String {
         let token = &text[i..j];
         if real {
             let x: f64 = token.parse().unwrap();
-            let r = format!("{:.3}", (x * 1000.0).round() / 1000.0);
-            out += if r == "-0.000" { "0.000" } else { &r };
+            let scale = 10f64.powi(places as i32);
+            let r = format!("{:.places$}", (x * scale).round() / scale);
+            match r.strip_prefix('-') {
+                Some(abs) if abs.bytes().all(|c| c == b'0' || c == b'.') => out += abs,
+                _ => out += &r,
+            }
         } else {
             out += token;
         }

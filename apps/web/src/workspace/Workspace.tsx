@@ -5,7 +5,7 @@ import { useLiveDataNote } from "./useLiveDataNote";
 import { useProjectPlugins } from "./useProjectPlugins";
 import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
-import { useCalculatedResults } from "./useCalculatedResults";
+import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResults";
 import { useStoryMap } from "./useStoryMap";
 import { useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
@@ -423,14 +423,14 @@ export function Workspace({
   const railLines = drawings.doc<Timetable>("rail-timetable");
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
   const setups = drawings.doc<StreetSetup[]>("street-setups") ?? NO_SETUPS;
-  // The project's ridership is the riders of the latest full simulation with a Ridership step (the server's tables
-  // take the same, `ProjectRunsService.simulatedRidership`).
+  // The ridership is the riders of the latest full simulation of the scenario shown with a Ridership step, so
+  // switching scenario switches it (the server's tables take the base scenario's, `RunsService.latestRidership`).
   const riderSims = useMemo(
     () =>
-      riderSimulations(simulationList)
+      riderSimulations(simulationList, scenarios.shown)
         .slice(0, 3)
         .map((r) => ({ id: r.id, finishedAt: r.finishedAt })),
-    [simulationList],
+    [simulationList, scenarios.shown],
   );
   const riderSimsKey = riderSims.map((r) => r.id).join(",");
   const [simRiders, setSimRiders] = useState<{
@@ -467,7 +467,10 @@ export function Workspace({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- read again when the simulations to read change
   }, [riderSimsKey, simulations]);
-  const runRidership = simRiders?.ridership ?? null;
+  // Only riders of a simulation of the scenario shown: right after a switch of scenario, the other scenario's
+  // riders are not shown while the new ones download.
+  const shownSimRiders = simRiders && riderSims.some((r) => r.id === simRiders.id) ? simRiders : null;
+  const runRidership = shownSimRiders?.ridership ?? null;
   const changeSetups = (next: StreetSetup[]) => drawings.set("street-setups", next);
   // Junction setups from the GIS tab: traffic lights given to or taken from junctions, for the road run.
   const junctionSetups = drawings.doc<JunctionSetup[]>("junction-setups") ?? NO_JUNCTIONS;
@@ -521,6 +524,8 @@ export function Workspace({
     streetLines,
     pluginSaved,
     preferences,
+    scenario: scenarios.shown,
+    baseScenario: scenarios.base,
   });
   const railwayNotice =
     calculated.pending || resultsStale || calcBusy ? (
@@ -1050,7 +1055,7 @@ export function Workspace({
           delays={delays}
           streetRules={streetRules}
           savedStreet={savedStreet}
-          simRiders={simRiders}
+          simRiders={shownSimRiders}
           demandRuns={demandRuns}
           areaView={areaView}
           addStreetLines={addStreetLines}
@@ -1162,7 +1167,7 @@ export function Workspace({
             accessResult={accessResult}
             demandRuns={demandRuns}
             lineDesigns={lineDesigns}
-            simulatedRiders={simRiders}
+            simulatedRiders={shownSimRiders}
             benefitEst={benefitEst}
             calcPluginLineList={calcPluginLineList}
             farePrices={farePrices}
@@ -1210,6 +1215,13 @@ export function Workspace({
             results={results}
             fleet={fleet}
             usedRidership={usedRidership}
+            onCalculate={() => {
+              const now = { ready: calculated.ready, pending: calculated.pending, stale: resultsStale };
+              if (runNeedsCalculation({ ...now, busy: calcBusy })) startCalculation();
+            }}
+            calcProgress={
+              calcBusy ? <CalcProgressBar projectId={projectId} onCancel={cancelCalculation} /> : null
+            }
             networkTimetable={networkTimetable}
             regions={regions}
             benefitsDoc={benefitsDoc}

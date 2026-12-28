@@ -208,8 +208,6 @@ export const vi: Messages = {
   "new.name": "Tên dự án",
   "new.area": "Khu vực nghiên cứu",
   "new.areaPlaceholder": "ví dụ: Ven hồ, ranh giới thành phố",
-  "new.areaNote":
-    "Đường phố và điểm dừng được nhập từ OpenStreetMap. Bạn có thể vẽ lại khu vực sau trong GIS.",
   "new.startFrom": "Bắt đầu từ",
   "new.empty": "Mạng lưới trống",
   "new.emptyHint": "Chỉ khu vực",
@@ -342,6 +340,9 @@ export const vi: Messages = {
     "Chưa có khu vực nghiên cứu. Hãy nhập đường phố và dân số từ OpenStreetMap trước để có tìm đường và ước tính hành khách.",
   "create.setArea": "Đặt khu vực trong GIS",
   "create.chooseFirst": "Chọn nội dung cần vẽ để bắt đầu.",
+  "create.hiddenStreet": "Dự án không có phương thức đường phố nào, nên các công cụ đường phố bị ẩn.",
+  "create.hiddenRail": "Dự án không có phương thức đường sắt nào, nên các công cụ đường sắt bị ẩn.",
+  "create.changeModes": "Đổi phương thức",
   "create.readOnlyTitle": "Chỉ xem",
   "create.readOnly":
     "Bạn có thể xem dự án này nhưng không thể thay đổi. Hãy xin chủ sở hữu vai trò người chỉnh sửa.",
@@ -624,11 +625,12 @@ export const vi: Messages = {
   "tour.layers.title": "Bản đồ nền và các lớp",
   "tour.layers.body": "Chuyển giữa bản đồ đường phố và ảnh hàng không, hiện hoặc ẩn các lớp của dự án.",
   "tour.simulator.title": "Mô phỏng",
-  "tour.simulator.body": "Chạy kiểm tra năng lực đường sắt và lập hành trình trên các tuyến bạn vẽ.",
+  "tour.simulator.body":
+    "Chạy toàn bộ hệ thống hoặc một khung giờ trên máy chủ, và lập hành trình trên các tuyến bạn vẽ.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Thiết lập đường phố cho xe buýt và tàu điện, và tính bản đồ tiếng ồn quanh các tuyến.",
+  "tour.gis.body": "Bố trí đường phố, vẽ khu vực và vùng nhu cầu, chọn dân số và đo vùng phủ đi bộ.",
   "tour.tables.title": "Bảng",
-  "tour.tables.body": "Ước tính chi phí xây dựng và vận hành các tuyến.",
+  "tour.tables.body": "Chi phí, lợi ích, hành khách, doanh thu vé và đánh giá các tuyến.",
   "tour.save.title": "Tự động lưu",
   "tour.save.body":
     "Thay đổi được lưu vào dự án ngay sau khi bạn thực hiện. Đây cho biết chúng đã được lưu chưa.",

@@ -210,8 +210,6 @@ export const uz: Messages = {
   "new.name": "Loyiha nomi",
   "new.area": "Hudud",
   "new.areaPlaceholder": "Masalan: Koʻl boʻyi, shahar chegarasi",
-  "new.areaNote":
-    "Koʻchalar va bekatlar OpenStreetMap dan import qilinadi. Hududni keyinroq GIS da qayta chizishingiz mumkin.",
   "new.startFrom": "Boshlash",
   "new.empty": "Boʻsh tarmoq",
   "new.emptyHint": "Faqat hudud",
@@ -346,6 +344,11 @@ export const uz: Messages = {
     "Hali oʻrganish hududi yoʻq. Yoʻnalish qurish va yoʻlovchilarni baholash uchun avval OpenStreetMap dan koʻchalar va aholini import qiling.",
   "create.setArea": "GIS da hududni belgilash",
   "create.chooseFirst": "Boshlash uchun nima chizishni tanlang.",
+  "create.hiddenStreet":
+    "Loyihada ko'cha transport turi rejalashtirilmagan, shuning uchun ko'cha vositalari yashirilgan.",
+  "create.hiddenRail":
+    "Loyihada relsli transport turi rejalashtirilmagan, shuning uchun relsli vositalar yashirilgan.",
+  "create.changeModes": "Transport turlarini o'zgartirish",
   "create.readOnlyTitle": "Faqat koʻrish",
   "create.readOnly":
     "Bu loyihani koʻra olasiz, lekin oʻzgartira olmaysiz. Egasidan muharrir huquqini soʻrang.",
@@ -634,12 +637,12 @@ export const uz: Messages = {
     "Ko‘cha xaritalari va aerofotolar orasida almashing, loyiha qatlamlarini ko‘rsating yoki yashiring.",
   "tour.simulator.title": "Simulyatsiya",
   "tour.simulator.body":
-    "Temir yo‘l sig‘imi sinovini ishga tushiring va chizgan liniyalaringiz bo‘yicha sayohatlarni rejalang.",
+    "Butun tizimni yoki bitta davrni serverda ishga tushiring va chizgan yo'nalishlaringiz bo'yicha safarlarni rejalashtiring.",
   "tour.gis.title": "GIS",
   "tour.gis.body":
-    "Avtobus va tramvaylar uchun ko‘chalarni sozlang va liniyalar atrofidagi shovqin xaritasini hisoblang.",
+    "Ko'chalarni tartiblang, hududlar va talab zonalarini chizing, aholini tanlang va piyoda qamrovini o'lchang.",
   "tour.tables.title": "Jadvallar",
-  "tour.tables.body": "Liniyalarning qurilish va ekspluatatsiya xarajatlari baholari.",
+  "tour.tables.body": "Yo'nalishlarning xarajatlari, foydalari, yo'lovchilari, yo'l haqi daromadi va bahosi.",
   "tour.save.title": "Avtomatik saqlanadi",
   "tour.save.body":
     "O‘zgarishlar kiritilgandan so‘ng tez orada loyihaga saqlanadi. Bu yer saqlangan-saqlanmaganini ko‘rsatadi.",

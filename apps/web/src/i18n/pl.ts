@@ -209,8 +209,6 @@ export const pl: Messages = {
   "new.name": "Nazwa projektu",
   "new.area": "Obszar analizy",
   "new.areaPlaceholder": "np. Nabrzeże, granice miasta",
-  "new.areaNote":
-    "Ulice i przystanki są importowane z OpenStreetMap. Obszar możesz później narysować ponownie w GIS.",
   "new.startFrom": "Zacznij od",
   "new.empty": "Pusta sieć",
   "new.emptyHint": "Tylko obszar",
@@ -345,6 +343,9 @@ export const pl: Messages = {
     "Brak obszaru analizy. Najpierw zaimportuj ulice i ludność z OpenStreetMap, aby wyznaczanie tras i szacunki pasażerów były dostępne.",
   "create.setArea": "Ustaw obszar w GIS",
   "create.chooseFirst": "Wybierz, co chcesz narysować, aby zacząć.",
+  "create.hiddenStreet": "Projekt nie przewiduje żadnego środka ulicznego, więc narzędzia uliczne są ukryte.",
+  "create.hiddenRail": "Projekt nie przewiduje żadnego środka szynowego, więc narzędzia kolejowe są ukryte.",
+  "create.changeModes": "Zmień środki transportu",
   "create.readOnlyTitle": "Tylko do odczytu",
   "create.readOnly":
     "Możesz oglądać ten projekt, ale nie możesz go zmieniać. Poproś właściciela o rolę edytora.",
@@ -632,11 +633,12 @@ export const pl: Messages = {
   "tour.layers.body":
     "Przełączaj między mapami ulic a zdjęciami lotniczymi oraz pokazuj lub ukrywaj warstwy projektu.",
   "tour.simulator.title": "Symulacja",
-  "tour.simulator.body": "Uruchom test przepustowości kolei i planuj podróże po narysowanych liniach.",
+  "tour.simulator.body":
+    "Uruchom cały system lub jeden okres na serwerze i planuj podróże po narysowanych liniach.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Przygotuj ulice dla autobusów i tramwajów oraz oblicz mapę hałasu wokół linii.",
+  "tour.gis.body": "Układaj ulice, rysuj obszary i strefy popytu, wybierz ludność i zmierz zasięg pieszy.",
   "tour.tables.title": "Tabele",
-  "tour.tables.body": "Szacunki kosztów budowy i eksploatacji linii.",
+  "tour.tables.body": "Koszty, korzyści, pasażerowie, przychody z biletów i ocena linii.",
   "tour.save.title": "Zapisane za ciebie",
   "tour.save.body": "Zmiany są zapisywane w projekcie chwilę po ich wprowadzeniu. Tu widać, czy już są.",
   "tour.print.title": "Drukuj lub zapisz jako PDF",

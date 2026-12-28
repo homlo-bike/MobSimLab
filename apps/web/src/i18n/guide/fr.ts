@@ -17,8 +17,8 @@ export const guideFr: Guide = [
     body: [
       "**MSL** vous ramène à la page des projets (sur téléphone, c’est la flèche de retour). À côté se trouve le nom du projet : si vous pouvez modifier le projet, cliquez sur le nom pour le changer, puis appuyez sur Entrée ou cliquez ailleurs pour garder le nouveau nom, ou sur Échap pour le laisser tel quel.",
       "Le symbole après le nom indique si votre travail est enregistré. Tout est enregistré peu après chaque modification ; il n’y a pas de bouton Enregistrer. Une **coche verte** signifie enregistré, des **flèches grises** signifient enregistrement en cours, un **avertissement jaune** signifie que la connexion s’est coupée et que vos modifications restent sur cet appareil pendant que MobSimLab continue d’essayer, et une **erreur rouge** signifie que le serveur a refusé la modification : cliquez dessus pour réessayer. Pointez le symbole pour lire le détail.",
-      "Les onglets suivent : **Simulateur**, **Créer**, **Schéma**, **SIG**, **Tableaux** et **Préférences**, plus un onglet pour chaque module que le projet utilise. Sur téléphone, ils se trouvent en bas de l’écran.",
-      "À droite se trouvent **Annuler** et **Rétablir** (aussi ⌘Z ou Ctrl+Z, et ⌘⇧Z ou Ctrl+Y), la **cloche** avec les vérifications de tous les modes, et votre photo, qui ouvre votre menu.",
+      "Les onglets suivent : **Sim Lab**, **Créer**, **Schéma**, **SIG**, **Tableaux** et **Préférences**, plus un onglet pour chaque module que le projet utilise. Sur téléphone, ils se trouvent en bas de l’écran.",
+      "À droite se trouvent **Annuler** et **Rétablir** (aussi ⌘Z ou Ctrl+Z, et ⌘⇧Z ou Ctrl+Y), l'**Historique des versions**, les personnes qui ont le projet ouvert, et votre photo, qui ouvre votre menu.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideFr: Guide = [
   },
   {
     id: "simulator",
-    title: "Simulateur",
+    title: "Sim Lab",
     body: [
-      "**Tester le système** fait tourner les lignes du projet sur une période de votre choix (pointe du matin, midi, pointe du soir, soirée ou d’autres heures) et vous dit si les lignes ferroviaires tiennent sur les voies, si les trains et les bus circulent à l’heure, si les petits retards s’éteignent, combien de trains chaque ligne pourrait transporter et si tout le monde trouve place. Regardez la relecture sur la carte.",
-      "**Temps de trajet A → B** planifie des trajets de porte à porte sur votre réseau : cliquez sur A, puis sur B, et choisissez **Départ à** ou **Arrivée avant**.",
-      "La **Simulation routière** fait circuler vos lignes routières dans le trafic, avec voitures et feux, depuis leurs dépôts et retour, sur le serveur. **Années** simule une journée type de chaque type de jour et les additionne sur les années ou les dates choisies.",
-      "Les simulations sont enregistrées avec le projet pour que d’autres puissent les ouvrir.",
+      "**Tester le système** exécute le projet sur le serveur : une **Simulation complète** sur les années de simulation, ou **Une période** d'une journée. Cochez ce qu'il faut calculer : **Trouver la capacité maximale**, **Estimations de fréquentation**, **Simuler les pointes routières** (les lignes routières dans la circulation, depuis leurs dépôts et retour) et **Compter les conflits de véhicules**.",
+      "La console des messages affiche chaque étape pendant son exécution ; regardez ensuite la relecture sur la carte. Les années de simulation se règlent dans **Préférences**, **Calendrier et années**.",
+      "**Temps de trajet A → B** planifie des trajets de porte à porte sur votre réseau une fois qu'une simulation complète a tourné : cliquez sur A, puis sur B, et choisissez **Départ à** ou **Arrivée avant**.",
+      "Les exécutions sont conservées sous **Simulations enregistrées** avec le scénario qu'elles ont simulé, pour que d'autres puissent les ouvrir. Les Tableaux prennent la fréquentation de la dernière simulation complète avec **Estimations de fréquentation**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideFr: Guide = [
     id: "gis",
     title: "SIG",
     body: [
-      "**Rues** : touchez une rue pour l’aménager vous-même, tronçon par tronçon (couloirs de bus, voies de tramway, fermée aux voitures), là où OpenStreetMap se trompe ou pour tester un changement. Votre aménagement est utilisé par les outils de ligne et la simulation routière. La même vue mesure la **couverture à pied** autour des arrêts, l’**interstation** le long de chaque ligne et la **carte de bruit**.",
-      "**Régions** : dessinez ou importez des zones et saisissez ce que vous savez d’elles (population, emplois, valeur du terrain), ce qui a priorité sur les données ouvertes. Les **Zones de demande** sont les zones du modèle de demande.",
-      "**Population** importe WorldPop ou GHSL, ou vos propres fichiers, et choisit la couche que le projet utilise. **Données cartographiques** conserve avec le projet une copie d’OpenStreetMap et des altitudes du terrain, de sorte que les outils sont plus rapides et que tout le monde voit les mêmes données.",
+      "**Rues** : touchez une rue pour l'aménager vous-même, tronçon par tronçon (voies de bus, de vélo et de tram, vitesses, lignes aériennes), là où OpenStreetMap se trompe ou pour tester un changement. Les outils de ligne et la simulation routière utilisent votre aménagement.",
+      "**Régions** : dessinez ou importez des zones et saisissez ce que vous savez d'elles (population, emplois, valeur foncière), qui prime sur les données ouvertes. En dessous, **Population** importe WorldPop ou GHSL, ou vos propres fichiers, et choisit la couche utilisée par le projet.",
+      "Les **Zones de demande** sont les zones du modèle de demande. En dessous, **À pied jusqu'à un arrêt** mesure la couverture à pied et l'espacement des arrêts, et **Accès aux destinations** ce que les gens peuvent atteindre. La carte du bruit est une couche : activez-la avec le bouton des couches.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideFr: Guide = [
     title: "Préférences",
     body: [
       "L’onglet **Préférences** contient ce qui s’applique à tout le projet : sa description et sa zone, la devise, le temps de parcours dans la circulation, les règles de conception par mode, les véhicules (les véhicules du catalogue que le projet utilise, vos propres véhicules et la flotte), le calendrier et les années, les valeurs du modèle de demande et les modules que le projet utilise. Les modifications faites là s’appliquent partout où la valeur est utilisée ; **Utiliser la valeur de la bibliothèque** en rétablit une.",
+      "**Zone du projet** et **Données cartographiques** (si OpenStreetMap et les altitudes du terrain sont téléchargées ou lues en direct) se trouvent en haut de l'onglet.",
     ],
   },
   {
     id: "checks",
     title: "Vérifications et commentaires",
     body: [
-      "La **cloche** liste les vérifications de tous les modes, erreurs en premier, avec les lignes, voies ferrées et dépôts concernés. Choisissez-en une pour y aller.",
-      "Les commentateurs, les éditeurs et les propriétaires peuvent laisser des commentaires sur la carte et sur les dessins ; la cloche vous signale aussi les nouveaux commentaires dans vos projets.",
+      "L'onglet **Vérifications** de la console des messages, en bas de l'écran, liste les vérifications de chaque mode, erreurs d'abord, avec les lignes, voies ferrées et dépôts concernés. Choisissez-en une pour y aller.",
+      "Les commentateurs, éditeurs et propriétaires peuvent laisser des commentaires sur la carte et sur les dessins. L'onglet **Commentaires** de la console des messages les liste.",
     ],
   },
   {

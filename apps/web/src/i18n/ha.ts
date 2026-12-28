@@ -208,8 +208,6 @@ export const ha: Messages = {
   "new.name": "Sunan aiki",
   "new.area": "Yanki",
   "new.areaPlaceholder": "Misali: Bakin tafki, iyakar birni",
-  "new.areaNote":
-    "Ana shigo da tituna da tashoshi daga OpenStreetMap. Za ka iya sake zana yankin daga baya a GIS.",
   "new.startFrom": "Fara daga",
   "new.empty": "Hanyar sadarwa mara komai",
   "new.emptyHint": "Yankin kawai",
@@ -344,6 +342,9 @@ export const ha: Messages = {
     "Babu yankin nazari tukuna. Shigo da tituna da yawan jama'a daga OpenStreetMap da farko don tsara hanyoyi da ƙididdigar fasinjoji.",
   "create.setArea": "Saita yanki a GIS",
   "create.chooseFirst": "Zaɓi abin da za ka zana don farawa.",
+  "create.hiddenStreet": "Aikin bai tsara wata hanyar sufurin titi ba, don haka an ɓoye kayan aikin titi.",
+  "create.hiddenRail": "Aikin bai tsara wata hanyar sufurin dogo ba, don haka an ɓoye kayan aikin dogo.",
+  "create.changeModes": "Canza hanyoyin sufuri",
   "create.readOnlyTitle": "Kallo kawai",
   "create.readOnly":
     "Za ka iya kallon wannan aikin amma ba za ka iya canza shi ba. Nemi damar Mai gyara daga mamallaki.",
@@ -629,11 +630,12 @@ export const ha: Messages = {
   "tour.layers.body": "Sauya tsakanin taswirorin titi da hotunan sama, kuma nuna ko ɓoye matakan aikin.",
   "tour.simulator.title": "Kwaikwayo",
   "tour.simulator.body":
-    "Gudanar da gwajin ƙarfin layin dogo kuma tsara tafiye-tafiye a kan layukan da kuka zana.",
+    "Gudanar da dukan tsarin ko lokaci ɗaya a kan sabar, ka tsara tafiye-tafiye a kan layukan da ka zana.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Shirya tituna don bas da tram, kuma lissafa taswirar hayaniya a kewayen layuka.",
+  "tour.gis.body":
+    "Tsara tituna, zana yankuna da yankunan buƙata, zaɓi yawan jama'a ka auna isar tafiya da ƙafa.",
   "tour.tables.title": "Teburori",
-  "tour.tables.body": "Ƙididdigar kuɗin gini da gudanar da layuka.",
+  "tour.tables.body": "Kuɗi, fa'idodi, fasinjoji, kuɗin tikiti da kimantawar layuka.",
   "tour.save.title": "Ana adana muku",
   "tour.save.body":
     "Ana adana canje-canje a cikin aikin jim kaɗan bayan kun yi su. Wannan yana nuna ko an adana su.",

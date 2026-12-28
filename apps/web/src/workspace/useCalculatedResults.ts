@@ -7,7 +7,7 @@ import { calculateInBackground } from "../features/timetables/railPublish";
 import { pluginLineOf, type SavedPluginLine } from "../kits/saved";
 import { useCalcBusy } from "../projects/CalcProgress";
 import { cancelCalculations } from "../projects/calcProgress";
-import { useCalculatedDoc } from "../projects/calculatedDoc";
+import { scenarioCalculatedName, useCalculatedDoc } from "../projects/calculatedDoc";
 import type { Tab } from "../shell/route";
 import { calendarFrom } from "./calendar";
 import type { PreferencesDoc } from "./preferences";
@@ -28,6 +28,14 @@ function withoutVisuals(p: PreferencesDoc | null): PreferencesDoc | null {
   delete rest.visuals;
   return rest;
 }
+/**
+ * Purpose: whether Sim Lab's Run should start the calculation: the kept results were read and are out of date or
+ * were never worked out, and no calculation runs already.
+ */
+export function runNeedsCalculation(s: { ready: boolean; pending: boolean; stale: boolean; busy: boolean }) {
+  return !s.busy && s.ready && (s.pending || s.stale);
+}
+
 /** Purpose: whether a railway has no track, so nothing was calculated from it. */
 const noTrack = (r: Network | null) => !r || !r.tracks.length;
 
@@ -36,7 +44,9 @@ const noTrack = (r: Network | null) => !r || !r.tracks.length;
  * and the rest (street lines, cable car and ferry lines, preferences), whether a change made since leaves them out
  * of date, and Calculate, Recalculate and Cancel.
  * Inputs: the project's id, the open tab, whether the person may change the project, its drawings (as the
- * scenario shows them) and the documents read from them.
+ * scenario shows them), the documents read from them, the scenario shown and the project's base scenario. Each
+ * scenario keeps its own results, so switching scenario switches them; the base scenario takes over the results
+ * a project kept before scenarios kept their own.
  * Output: the railway and the rest as calculated (their state too), the inputs the tabs calculate from, whether
  * the results are out of date or being adopted, whether a calculation runs, `startCalculation` and
  * `cancelCalculation`, and `setPreferencesInTab` for a tab that changes the preferences at once (undefined when
@@ -54,6 +64,8 @@ export function useCalculatedResults({
   streetLines,
   pluginSaved,
   preferences,
+  scenario,
+  baseScenario,
 }: {
   projectId: string;
   tab: Tab;
@@ -63,7 +75,10 @@ export function useCalculatedResults({
   streetLines: StreetLinesDoc | null;
   pluginSaved: Record<string, SavedPluginLine>;
   preferences: PreferencesDoc | null;
+  scenario: string;
+  baseScenario: string;
 }) {
+  const former = (name: string) => (scenario === baseScenario ? name : undefined);
   // Something the results are worked out from was changed since the project opened (set further down): they may
   // be out of date now, which the bar at the bottom says on every tab (the project's saved answers are read for
   // that, as when a tab that calculates shows).
@@ -71,8 +86,21 @@ export function useCalculatedResults({
   // Tables, Costs, Timetables and Schematic calculate from the railway as last calculated: after a change they
   // show the last results, marked out of date, until the planner recalculates.
   const wantsResults =
-    tab === "schematic" || tab === "tables" || tab === "preferences" || inputsChanged === projectId;
-  const calculated = useCalculatedDoc(projectId, "railway", railway, drawings.loaded, noTrack, wantsResults);
+    tab === "schematic" ||
+    tab === "tables" ||
+    tab === "preferences" ||
+    // Sim Lab's Run calculates when they are out of date, so it must know whether they are.
+    tab === "simulator" ||
+    inputsChanged === projectId;
+  const calculated = useCalculatedDoc(
+    projectId,
+    scenarioCalculatedName("railway", scenario),
+    railway,
+    drawings.loaded,
+    noTrack,
+    wantsResults,
+    former("railway"),
+  );
   // What the same tabs read besides the railway: the street lines, the cable car and ferry lines and the
   // preferences (not how the map looks). They too stay as last calculated after a change made elsewhere, until
   // the planner recalculates; a project that kept none yet takes them as they are.
@@ -80,7 +108,15 @@ export function useCalculatedResults({
     () => ({ streetLines, pluginLines: pluginSaved, preferences: withoutVisuals(preferences) }),
     [streetLines, pluginSaved, preferences],
   );
-  const others = useCalculatedDoc(projectId, "others", liveOthers, drawings.loaded, noOthers, wantsResults);
+  const others = useCalculatedDoc(
+    projectId,
+    scenarioCalculatedName("others", scenario),
+    liveOthers,
+    drawings.loaded,
+    noOthers,
+    wantsResults,
+    former("others"),
+  );
   useEffect(() => {
     if (others.ready && others.pending) others.adopt(liveOthers);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- adopted once, when the kept answers are ready and none are kept yet

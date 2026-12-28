@@ -45,11 +45,20 @@ export function calculatedKey(projectId: string, name: string): string {
 }
 
 /**
+ * Purpose: the name a scenario's calculated drawing is kept by: each scenario keeps its own, so switching scenario
+ * shows its results as last calculated without working them out again.
+ */
+export function scenarioCalculatedName(name: string, scenario: string): string {
+  return `${name}\u0000${scenario}`;
+}
+
+/**
  * Purpose: the drawing the tabs calculate from. The first time (nothing kept, or nothing drawn when it was kept)
  * there is none until `recalculate`; from then on it stays as it was at the last calculation until `recalculate`.
  * Inputs: the project id; a name for the drawing; the drawing as it is now (null: none); whether the drawings were
- * loaded; whether a drawing holds nothing to calculate from; and whether a tab that calculates from it shows (the
- * project's saved answers are read only then).
+ * loaded; whether a drawing holds nothing to calculate from; whether a tab that calculates from it shows (the
+ * project's saved answers are read only then); and the name it was kept by before (a project calculated before
+ * scenarios kept their own), read while nothing is kept by `name`.
  * Output: see `CalculatedDoc`. Side effects: keeps the calculated drawing with the project's kept answers.
  */
 export function useCalculatedDoc<T>(
@@ -59,8 +68,10 @@ export function useCalculatedDoc<T>(
   loaded: boolean,
   isEmpty: (doc: T | null) => boolean,
   wanted = true,
+  formerName?: string,
 ): CalculatedDoc<T> {
   const key = calculatedKey(projectId, name);
+  const formerKey = formerName === undefined ? null : calculatedKey(projectId, formerName);
   // The project whose saved answers were read (they are read when a tab that calculates first shows).
   const [read, setRead] = useState<string | null>(null);
   useEffect(() => {
@@ -78,7 +89,7 @@ export function useCalculatedDoc<T>(
   const [kept, setKept] = useState<{ key: string; json: string } | undefined>(undefined);
   useEffect(() => {
     if (!ready || kept?.key === key) return;
-    setKept({ key, json: recallAnswer(key) ?? NOTHING });
+    setKept({ key, json: recallAnswer(key) ?? (formerKey ? recallAnswer(formerKey) : undefined) ?? NOTHING });
     // Read once per project, when its drawings and answers are there.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- read once per project; `kept` is what this effect sets
   }, [ready, key]);
@@ -114,9 +125,14 @@ export function useCalculatedDoc<T>(
   const cancel = useCallback(() => {
     const b = before.current;
     before.current = null;
-    if (!b || b.key !== key) {
+    if (!b) {
       // Not started by `recalculate` (results that were no longer kept): back to not calculated, for now.
       setKept({ key, json: NOTHING });
+      return;
+    }
+    if (b.key !== key) {
+      // Started for another scenario, switched from since: that scenario goes back, the one shown stays.
+      rememberAnswer(b.key, b.json);
       return;
     }
     setKept(b);

@@ -102,6 +102,7 @@ describe("Sim Lab Test tab", () => {
 
   it("runs the full simulation with every check on by default", async () => {
     const api = fakeApi();
+    const onCalculate = vi.fn();
     render(
       <SimLabTest
         api={api}
@@ -112,6 +113,7 @@ describe("Sim Lab Test tab", () => {
         currency={null}
         streetLines={[LINE]}
         today={TODAY}
+        onCalculate={onCalculate}
       />,
     );
     expect(screen.getByText("Simulation years 2027 to 2028.")).toBeTruthy();
@@ -137,6 +139,8 @@ describe("Sim Lab Test tab", () => {
     expect(s.simulation.street_peaks.map((p) => p.id)).toEqual(["am", "pm"]);
     expect(s.plan.mode).toBe("years");
     expect(s.scenario).toBeNull();
+    // Run also works out the tabs' results from the scenario as drawn.
+    expect(onCalculate).toHaveBeenCalledTimes(1);
   });
 
   it("runs one period", async () => {
@@ -556,7 +560,17 @@ describe("the project's riders from its simulations", () => {
       full("off", "2026-12-07T00:00:00Z", false),
       sim({ id: "going", status: "running" }),
     ];
-    expect(riderSimulations(list).map((r) => r.id)).toEqual(["new", "old"]);
+    // Only runs of the scenario shown count: switching scenario switches to that scenario's runs, and runs from
+    // before tags count for none.
+    const tag = (id: string) => ({ tag: { id, name: id } });
+    const tagged = [
+      ...list.map((r) => ({ ...r, ...tag("default") })),
+      { ...full("b1", "2026-12-08T00:00:00Z"), ...tag("b") },
+      full("untagged", "2026-12-09T00:00:00Z"),
+    ];
+    expect(riderSimulations(tagged, "default").map((r) => r.id)).toEqual(["new", "old"]);
+    expect(riderSimulations(tagged, "b").map((r) => r.id)).toEqual(["b1"]);
+    expect(riderSimulations(tagged, "c")).toEqual([]);
     expect(RIDERSHIP_PART).toMatch(/^[a-z]+-[a-z0-9_]{1,40}$/);
   });
 });

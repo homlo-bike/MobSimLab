@@ -209,8 +209,6 @@ export const pt: Messages = {
   "new.name": "Nome do projeto",
   "new.area": "Área",
   "new.areaPlaceholder": "Por exemplo: Beira-Lago, limite da cidade",
-  "new.areaNote":
-    "Ruas e paradas são importadas do OpenStreetMap. Você pode redesenhar a área depois na aba SIG.",
   "new.startFrom": "Começar a partir de",
   "new.empty": "Rede vazia",
   "new.emptyHint": "Só a área",
@@ -346,6 +344,11 @@ export const pt: Messages = {
     "Ainda não há área de estudo. Importe primeiro as ruas e a população do OpenStreetMap para o roteamento e as estimativas de passageiros.",
   "create.setArea": "Definir área no SIG",
   "create.chooseFirst": "Escolha o que desenhar para começar.",
+  "create.hiddenStreet":
+    "O projeto não prevê nenhum modo de rua, por isso as ferramentas de rua estão ocultas.",
+  "create.hiddenRail":
+    "O projeto não prevê nenhum modo ferroviário, por isso as ferramentas ferroviárias estão ocultas.",
+  "create.changeModes": "Alterar os modos",
   "create.readOnlyTitle": "Somente leitura",
   "create.readOnly": "Você pode ver este projeto, mas não alterá-lo. Peça ao proprietário acesso de Editor.",
 
@@ -631,12 +634,12 @@ export const pt: Messages = {
     "Alterne entre mapas de ruas e imagens aéreas, e mostre ou oculte as camadas do projeto.",
   "tour.simulator.title": "Simular",
   "tour.simulator.body":
-    "Execute o teste de capacidade ferroviária e planeie viagens nas linhas que desenhou.",
+    "Simule todo o sistema ou um período no servidor e planeie viagens nas linhas que desenhou.",
   "tour.gis.title": "SIG",
   "tour.gis.body":
-    "Configure ruas para autocarros e elétricos, e calcule o mapa de ruído em redor das linhas.",
+    "Organize ruas, desenhe regiões e zonas de procura, escolha a população e meça a cobertura a pé.",
   "tour.tables.title": "Tabelas",
-  "tour.tables.body": "Estimativas dos custos de construção e de operação das linhas.",
+  "tour.tables.body": "Custos, benefícios, procura, receitas tarifárias e avaliação das linhas.",
   "tour.save.title": "Guardado por si",
   "tour.save.body": "As alterações são guardadas no projeto pouco depois de as fazer. Aqui vê se já estão.",
   "tour.print.title": "Imprimir ou guardar como PDF",

@@ -23,6 +23,7 @@ import { type SimView, SimulatorPanel } from "./SimulatorPanel";
 import type { Build, useCreateTools } from "./useCreateTools";
 import type { Drawings } from "./useDrawings";
 import type { useStoryMap } from "./useStoryMap";
+import { showPreferencesSection } from "./prefsSection";
 import { ViewSwitch } from "./WorkspaceTabs";
 import { SheetHandle } from "./PhoneLayout";
 
@@ -74,6 +75,8 @@ export type SidePanelProps = {
   results: SP["results"];
   fleet: SP["fleet"];
   usedRidership: SP["usedRidership"];
+  onCalculate: SP["onCalculate"];
+  calcProgress: SP["calcProgress"];
   networkTimetable: SP["networkTimetable"];
   regions: SP["regions"];
   benefitsDoc: SP["benefitsDoc"];
@@ -141,6 +144,8 @@ export function SidePanel({
   results,
   fleet,
   usedRidership,
+  onCalculate,
+  calcProgress,
   networkTimetable,
   regions,
   benefitsDoc,
@@ -244,6 +249,22 @@ export function SidePanel({
           ]}
         />
       )}
+      {/* A tool hidden because the project plans none of its modes: say why, and where to plan one. */}
+      {tab === "create" && editable && project && (!showStreet || !showRail) && (
+        <p className="m-0 shrink-0 px-4 pb-2 text-xs text-slate-600 md:px-5">
+          {t(showStreet ? "create.hiddenRail" : "create.hiddenStreet")}{" "}
+          <button
+            type="button"
+            className="min-h-6 text-blue-700 underline"
+            onClick={() => {
+              showPreferencesSection(project.id, "project");
+              onTab("preferences");
+            }}
+          >
+            {t("create.changeModes")}
+          </button>
+        </p>
+      )}
       {/* Scrolls on its own, both ways for text wider than the panel, and never scrolls the page or the map. */}
       <div className="min-h-0 flex-1 overflow-auto overscroll-contain">
         {tab === "simulator" && (
@@ -258,6 +279,8 @@ export function SidePanel({
             benefitsDoc={benefitsDoc}
             sim={sim}
             editable={editable}
+            {...(onCalculate ? { onCalculate } : {})}
+            calcProgress={calcProgress}
             onTab={onTab}
             map={map}
             preferences={preferences}
