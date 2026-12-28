@@ -291,6 +291,15 @@ describe("simulation street tiles loading", () => {
     expect((await runs.latestRidership(actor, project))?.id).toBe(newer);
     await choose("not a run");
     expect((await runs.latestRidership(actor, project))?.id).toBe(newer);
+    const other = await saved("full", "2026-12-08T10:00:00Z", 500, "s2");
+    await choose(other);
+    expect((await runs.latestRidership(actor, project))?.id).toBe(newer);
+    // The chosen run does not count among the three newest read after it (code review of PR 1062): with it and
+    // the two next newest without riders, the next one with riders is still found, as the page finds it.
+    await saved("full", "2026-12-09T10:00:00Z", null);
+    await saved("full", "2026-12-10T10:00:00Z", null);
+    await choose(await saved("full", "2026-12-11T10:00:00Z", null));
+    expect((await runs.latestRidership(actor, project))?.id).toBe(newer);
     // Every member reads it as a part of the simulation.
     const part = await request(app.getHttpServer())
       .get(`/api/projects/${project}/simulation-runs/${older}/parts/ridership-result`)

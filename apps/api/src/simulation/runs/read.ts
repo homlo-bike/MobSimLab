@@ -94,7 +94,8 @@ export class RunsRead {
         );
     // The run chosen as the source first, while it is a full simulation of this scenario with riders.
     const chosen = source ? await riders().where("r.id", "=", source).execute() : [];
-    const newest = await riders().orderBy("r.finished_at", "desc").limit(3).execute();
+    const others = source ? riders().where("r.id", "!=", source) : riders();
+    const newest = await others.orderBy("r.finished_at", "desc").limit(3).execute();
     for (const r of [...chosen, ...newest]) {
       if (!r.data) continue;
       try {
