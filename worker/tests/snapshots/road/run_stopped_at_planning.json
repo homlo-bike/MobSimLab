@@ -5,6 +5,14 @@
  },
  "outcome": "stopped",
  "replay": null,
+ "reports": [
+  {
+   "step": "network"
+  },
+  {
+   "step": "planning"
+  }
+ ],
  "result": {
   "events": [],
   "lines": [],
@@ -25,9 +33,5 @@
   ],
   "run": null,
   "traffic": null
- },
- "steps": [
-  "network",
-  "planning"
- ]
+ }
 }

@@ -1,7 +1,7 @@
 """Whole road runs and line plans pinned to snapshots, so moving code in the road job cannot change them.
 
 Each case runs the fixture town through ``run_road`` (or plans its lines with ``service.plan_line``) and
-compares everything it gives with ``tests/snapshots/road/<case>.json``: the outcome, the steps reported, the
+compares everything it gives with ``tests/snapshots/road/<case>.json``: the outcome, every report, the
 whole result, a hash of each file given to SUMO and a hash of the replay. Run with ``UPDATE_SNAPSHOTS=1`` to
 write the snapshots again after a change that is meant to change them.
 """
@@ -73,11 +73,6 @@ def _no_clock(x: Any) -> Any:
     return x
 
 
-def _steps(rec: Recorder) -> list[str]:
-    """The steps reported, each once in a row: progress while simulating is reported by the clock."""
-    return [s for i, s in enumerate(rec.steps) if i == 0 or rec.steps[i - 1] != s]
-
-
 def _given(workdir: Path) -> dict[str, str]:
     """A hash of each file written for SUMO, without the comments SUMO's tools head them with (the time) and
     with the run's folder taken out."""
@@ -90,7 +85,19 @@ def _given(workdir: Path) -> dict[str, str]:
     return out
 
 
-class _StopAt(Recorder):
+class _Reports(Recorder):
+    """Keeps each report the run gives (without the result it reports with)."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.reports: list[dict[str, Any]] = []
+
+    def report(self, step: dict[str, Any], result: dict[str, Any]) -> None:
+        super().report(step, result)
+        self.reports.append(dict(step))
+
+
+class _StopAt(_Reports):
     """Stops the run at a step."""
 
     def __init__(self, at: str) -> None:
@@ -101,11 +108,38 @@ class _StopAt(Recorder):
         return self.at in self.steps
 
 
-class _StopInSecond(Recorder):
+class _StopInSecond(_Reports):
     """Stops the run once the second period is planned."""
 
     def should_stop(self) -> bool:
         return self.steps.count("planning") > 1
+
+
+class _StopAfterCalls(_Reports):
+    """Stops the run at the ``n``-th question whether to stop after a step was reported."""
+
+    def __init__(self, at: str, n: int) -> None:
+        super().__init__()
+        self.at = at
+        self.n = n
+        self.asked = 0
+
+    def should_stop(self) -> bool:
+        if self.at not in self.steps:
+            return False
+        self.asked += 1
+        return self.asked >= self.n
+
+
+class _StopAtTime(_Reports):
+    """Stops the run at the first progress report at or after ``t``, s."""
+
+    def __init__(self, t: float) -> None:
+        super().__init__()
+        self.t = t
+
+    def should_stop(self) -> bool:
+        return any(float(r.get("t", 0.0)) >= self.t for r in self.reports)
 
 
 def _settings(**extra: Any) -> dict[str, Any]:
@@ -263,6 +297,70 @@ def _undrawn_depot_runs() -> dict[str, Any]:
     return {**SCENARIO, "lines": [ln], "depots": [depot()]}
 
 
+def _no_depot_drawn() -> dict[str, Any]:
+    """A line without a depot that starts and ends where its drawn pull-out and pull-in runs do."""
+    ln = line(0, "battery")
+    ln.pop("depot")
+    return {**SCENARIO, "lines": [ln], "depots": []}
+
+
+def _no_depot_drawn_off_streets() -> dict[str, Any]:
+    """A line without a depot whose drawn pull-out run has no bus path (``_NoBusPathOff``)."""
+    ln = line(0, "battery")
+    ln.pop("depot")
+    ln["pull_out"] = {**ln["pull_out"], "coords": [[9.0, 48.0], [9.001, 48.0]]}
+    return {**SCENARIO, "lines": [ln], "depots": []}
+
+
+def _no_depot_pulled_to_middle() -> dict[str, Any]:
+    """A line without a depot whose drawn runs join it at Middle, not at its first stop."""
+    from road_fixture import DLON, lonlat  # noqa: PLC0415
+
+    ln = line(0, "battery")
+    ln.pop("depot")
+    fence = ln["pull_out"]["coords"][0]
+    mid = (lonlat(2, 2)[0] + 0.5 * DLON, lonlat(2, 2)[1])
+    way = [list(lonlat(0, 0)), list(lonlat(0, 1)), list(lonlat(0, 2)), list(lonlat(1, 2)), list(lonlat(2, 2))]
+    ln["pull_out"] = {"coords": [fence, *way, list(mid)], "time_s": 180.0, "at": 1}
+    ln["pull_in"] = {"coords": [list(mid), *reversed(way), fence], "time_s": 180.0, "at": 1}
+    return {**SCENARIO, "lines": [ln], "depots": []}
+
+
+def _depot_drawn_off_streets() -> dict[str, Any]:
+    """A depot line whose drawn pull-out run has no bus path (``_NoBusPathOff``): only measured, no note."""
+    ln = line(0, "battery")
+    ln["pull_out"] = {**ln["pull_out"], "coords": [[9.0, 48.0], [9.001, 48.0]]}
+    return {**SCENARIO, "lines": [ln], "depots": [depot()]}
+
+
+def _priority_and_corridor() -> dict[str, Any]:
+    """Signal priority for the line and the corridor plan with a junction off its route, in one run."""
+    return {**_corridor_off_route(), "lines": _priority()["lines"], "signal_priority": {"detect_m": 120}}
+
+
+def _corridor_off_route() -> dict[str, Any]:
+    """The corridor plan with one more junction, on a cross street the line does not drive."""
+    sc = _corridor()
+    sc["junctions"] = [*sc["junctions"], {"nodes": [node_id(2, 1)], "signals": True, "control": "signals"}]
+    sc["signal_plan"]["corridors"][0]["junctions"].append(
+        {
+            "nodes": [node_id(2, 1)],
+            "main": [129, 130],
+            "main_green_s": 40,
+            "cross_green_s": 20,
+            "offset_s": 30,
+        }
+    )
+    return sc
+
+
+def _flat_battery() -> dict[str, Any]:
+    """A battery bus with too small a battery for its service: it runs out."""
+    ln = line(0, "battery")
+    ln["vehicle"] = {**ln["vehicle"], "battery_kwh": 2.0}
+    return {**SCENARIO, "lines": [ln], "depots": [depot()]}
+
+
 def _short_trips() -> dict[str, Any]:
     return {**SCENARIO, "lines": [short_line()], "depots": [depot()]}
 
@@ -274,23 +372,23 @@ def _detour() -> dict[str, Any]:
 
 
 #: name: (scenario, settings, reporter)
-RUNS: dict[str, tuple[Callable[[], dict[str, Any]], dict[str, Any], Callable[[], Recorder]]] = {
-    "depot_line": (_base, _settings(), Recorder),
-    "trolleybus": (_trolleybus, _settings(), Recorder),
-    "two_lines": (_two_lines, _settings(), Recorder),
-    "not_routed": (_not_routed, _settings(), Recorder),
-    "bays_and_dwells": (_bays_and_dwells, _settings(), Recorder),
-    "conflicts": (_conflicts, _settings(), Recorder),
-    "two_peaks": (_two_peaks, _settings(second={"from_s": 7 * H, "to_s": 7.5 * H}), Recorder),
-    "priority": (_priority, _settings(), Recorder),
-    "corridor": (_corridor, _settings(), Recorder),
-    "priority_crossings": (_priority_crossings, _settings(), Recorder),
-    "level_crossing": (_level_crossing, _settings(), Recorder),
-    "matrix": (_matrix, _settings(), Recorder),
-    "short_trips": (_short_trips, _settings(), Recorder),
-    "depot_detour": (_detour, _settings(), Recorder),
-    "few_slots": (_few_slots, _settings(), Recorder),
-    "undrawn_depot_runs": (_undrawn_depot_runs, _settings(), Recorder),
+RUNS: dict[str, tuple[Callable[[], dict[str, Any]], dict[str, Any], Callable[[], _Reports]]] = {
+    "depot_line": (_base, _settings(), _Reports),
+    "trolleybus": (_trolleybus, _settings(), _Reports),
+    "two_lines": (_two_lines, _settings(), _Reports),
+    "not_routed": (_not_routed, _settings(), _Reports),
+    "bays_and_dwells": (_bays_and_dwells, _settings(), _Reports),
+    "conflicts": (_conflicts, _settings(), _Reports),
+    "two_peaks": (_two_peaks, _settings(second={"from_s": 7 * H, "to_s": 7.5 * H}), _Reports),
+    "priority": (_priority, _settings(), _Reports),
+    "corridor": (_corridor, _settings(), _Reports),
+    "priority_crossings": (_priority_crossings, _settings(), _Reports),
+    "level_crossing": (_level_crossing, _settings(), _Reports),
+    "matrix": (_matrix, _settings(), _Reports),
+    "short_trips": (_short_trips, _settings(), _Reports),
+    "depot_detour": (_detour, _settings(), _Reports),
+    "few_slots": (_few_slots, _settings(), _Reports),
+    "undrawn_depot_runs": (_undrawn_depot_runs, _settings(), _Reports),
     "stopped_at_planning": (_base, _settings(), lambda: _StopAt("planning")),
     "stopped_at_traffic": (_base, _settings(), lambda: _StopAt("traffic")),
     "stopped_while_simulating": (_base, _settings(), lambda: _StopAt("simulating")),
@@ -299,14 +397,21 @@ RUNS: dict[str, tuple[Callable[[], dict[str, Any]], dict[str, Any], Callable[[],
         _settings(second={"from_s": 7 * H, "to_s": 7.5 * H}),
         _StopInSecond,
     ),
+    "no_depot_drawn": (_no_depot_drawn, _settings(), _Reports),
+    "no_depot_pulled_to_middle": (_no_depot_pulled_to_middle, _settings(), _Reports),
+    "priority_and_corridor": (_priority_and_corridor, _settings(), _Reports),
+    "corridor_off_route": (_corridor_off_route, _settings(), _Reports),
+    "flat_battery": (_flat_battery, _settings(), _Reports),
+    "stopped_after_the_first_line": (_two_lines, _settings(), lambda: _StopAfterCalls("planning", 2)),
+    "stopped_with_vehicles_out": (_base, _settings(), lambda: _StopAtTime(7 * H)),
 }
 
 
-def _snapshot(outcome: str, result: dict[str, Any], replay: bytes | None, rec: Recorder, w: Path) -> Any:
+def _snapshot(outcome: str, result: dict[str, Any], replay: bytes | None, rec: _Reports, w: Path) -> Any:
     text = json.dumps(_no_clock(result), sort_keys=True).replace(str(w), "<workdir>")
     return {
         "outcome": outcome,
-        "steps": _steps(rec),
+        "reports": rec.reports,
         "result": json.loads(text),
         "given": _given(w),
         "replay": hashlib.sha256(gzip.decompress(replay)).hexdigest() if replay else None,
@@ -321,22 +426,26 @@ def _street_trams() -> dict[str, Any]:
 
 def run_case(name: str, workdir: str) -> Any:
     """Run one case and give its snapshot (called in a process of its own by the tests below)."""
+    from mobsim_worker.jobs.road import sim  # noqa: PLC0415 (needs SUMO)
     from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
 
+    # Progress every PROGRESS_EVERY_S of the run, however fast the machine: the reports and where a run
+    # stopped by them stops are then the same on every machine.
+    sim.PROGRESS_MIN_WALL_S = 0.0
     w = Path(workdir)
     if name == "street_trams":
         from test_trams import FakeKernel  # noqa: PLC0415
 
         sys.modules["mobsim_kernels"] = types.SimpleNamespace(StreetCoSim=FakeKernel)  # type: ignore[assignment]
         settings = {"params": {"from_s": 7 * H, "to_s": 7.25 * H, "warmup_s": 0, "seed": 1}}
-        rec = Recorder()
+        rec = _Reports()
         return _snapshot(*run_road(settings, _street_trams(), tiles(), rec, workdir), rec, w)
     if name == "nothing_to_run":
-        rec = Recorder()
+        rec = _Reports()
         try:
             run_road(_settings(), _nothing_to_run(), tiles(), rec, workdir)
         except ValueError as e:
-            return {"error": str(e), "steps": _steps(rec), "given": _given(w)}
+            return {"error": str(e), "reports": rec.reports, "given": _given(w)}
         return {"error": None}
     scenario, settings, reporter = RUNS[name]
     rec = reporter()
@@ -401,6 +510,10 @@ PLANS: dict[str, Callable[[], dict[str, Any]]] = {
     "depot_line": lambda: line(0, "battery"),
     "trolleybus": lambda: line(0, "trolleybus"),
     "no_depot": _no_depot_line,
+    "no_depot_drawn": lambda: _no_depot_drawn()["lines"][0],
+    "no_depot_drawn_off_streets": lambda: _no_depot_drawn_off_streets()["lines"][0],
+    "no_depot_pulled_to_middle": lambda: _no_depot_pulled_to_middle()["lines"][0],
+    "depot_drawn_off_streets": lambda: _depot_drawn_off_streets()["lines"][0],
     "short_trips": short_line,
     "bays_and_dwells": _bay_line,
     "depot_detour": _detour_line,
@@ -411,6 +524,23 @@ PLANS: dict[str, Callable[[], dict[str, Any]]] = {
     "few_slots": lambda: line(0, "battery"),
     "few_slots_undrawn": lambda: _undrawn_depot_runs()["lines"][0],
 }
+
+
+class _NoBusPathOff:
+    """The town's network, where a route drawn from far off the streets has no bus path."""
+
+    def __init__(self, road: Any) -> None:
+        self.road = road
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.road, name)
+
+    def match(self, coords: Any) -> list[str]:
+        from mobsim_worker.jobs.road.network import NoBusLink  # noqa: PLC0415
+
+        if tuple(coords[0]) == (9.0, 48.0):
+            raise NoBusLink("-109#0", "1020", "Row 2", "Col 0", tuple(coords[0]))
+        return list(self.road.match(coords))
 
 
 @pytest.fixture(scope="module")
@@ -438,4 +568,5 @@ def test_line_plan_matches_its_snapshot(name: str, town: Any) -> None:
     net, ways = town
     d = _few_slots()["depots"][0] if name.startswith("few_slots") else depot()
     depots = service.Depots(net, [d], ways)
-    _check(f"plan_{name}", _plain(service.plan_line(net, PLANS[name](), depots)))
+    plan_net = _NoBusPathOff(net) if name.endswith("off_streets") else net
+    _check(f"plan_{name}", _plain(service.plan_line(plan_net, PLANS[name](), depots)))

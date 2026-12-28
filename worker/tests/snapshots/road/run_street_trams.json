@@ -10,6 +10,143 @@
  },
  "outcome": "done",
  "replay": "4728992174d24a51ac70dc874f51556ddeb3edd33bcba4cd0e761af21c715cbd",
+ "reports": [
+  {
+   "step": "network"
+  },
+  {
+   "step": "planning"
+  },
+  {
+   "step": "traffic"
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24875.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24995.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25115.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25235.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25355.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25475.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25595.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25715.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25835.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25955.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26075.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26195.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26315.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26435.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26555.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26675.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26795.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26915.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 27035.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 27155.5
+  },
+  {
+   "begin": 24875.42375,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 27275.5
+  }
+ ],
  "result": {
   "conflicts": {
    "by_kind": {
@@ -1538,11 +1675,5 @@
     "way": 111
    }
   ]
- },
- "steps": [
-  "network",
-  "planning",
-  "traffic",
-  "simulating"
- ]
+ }
 }

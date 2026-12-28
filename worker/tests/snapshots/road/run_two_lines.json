@@ -10,6 +10,227 @@
  },
  "outcome": "done",
  "replay": "60e3be5c608d37691be9ed53fee1f5fde39120bc1fa79707571a55266c2bbae3",
+ "reports": [
+  {
+   "step": "network"
+  },
+  {
+   "step": "planning"
+  },
+  {
+   "step": "traffic"
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 24600.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 24720.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 24840.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 24960.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 25080.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 25200.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 25320.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 25440.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 25560.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 25680.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 25800.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 25920.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 26040.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 26160.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 26280.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 26400.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 26520.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 26640.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 26760.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 26880.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 27000.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 27120.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 27240.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 27360.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 27480.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 27600.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 27720.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 27840.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 27960.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 28080.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 28200.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 28320.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 28440.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 28560.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 32185.0,
+   "step": "simulating",
+   "t": 28680.5
+  }
+ ],
  "result": {
   "emissions": {
    "model": "HBEFA4/PC_petrol_Euro-4",
@@ -1476,11 +1697,5 @@
    "sampled_car_km": 1307.232630000009,
    "target_car_km": 1833.5162958903375
   }
- },
- "steps": [
-  "network",
-  "planning",
-  "traffic",
-  "simulating"
- ]
+ }
 }

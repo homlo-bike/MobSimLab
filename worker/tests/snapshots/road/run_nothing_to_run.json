@@ -4,8 +4,12 @@
   "net.net.xml": "9ee14763ec481f56d1bfff6b7e14aa19fcacd1cf69e63895883f3860c58b0593",
   "streets.osm": "5f6fc8cd69814c9ddd5528ad60226eb27f06e24487cacd819e8d498a2012038b"
  },
- "steps": [
-  "network",
-  "planning"
+ "reports": [
+  {
+   "step": "network"
+  },
+  {
+   "step": "planning"
+  }
  ]
 }

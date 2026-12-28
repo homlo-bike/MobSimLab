@@ -10,6 +10,23 @@
  },
  "outcome": "stopped",
  "replay": "3c775bcbcb4dc403a86fffb49d2a4db0416402bcfa576f323bced649c0d9826a",
+ "reports": [
+  {
+   "step": "network"
+  },
+  {
+   "step": "planning"
+  },
+  {
+   "step": "traffic"
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24600.5
+  }
+ ],
  "result": {
   "emissions": {
    "model": "HBEFA4/PC_petrol_Euro-4",
@@ -1207,11 +1224,5 @@
    "sampled_car_km": 756.1311100000054,
    "target_car_km": 1109.873313959612
   }
- },
- "steps": [
-  "network",
-  "planning",
-  "traffic",
-  "simulating"
- ]
+ }
 }
