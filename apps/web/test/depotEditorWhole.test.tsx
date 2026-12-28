@@ -630,7 +630,7 @@ describe("Depot editor, whole panel", () => {
     fireEvent.click(layout);
     await waitFor(() => expect(seen.map((s) => s.text)).toContain("Laying out…"));
     await waitFor(() =>
-      expect(seen.find((s) => s.kind === "error")?.text).toBe("Depot check failed: layout broke"),
+      expect(seen.find((s) => s.kind === "error")?.text).toBe("Depot layout failed: layout broke"),
     );
     await waitFor(() => expect(layout).toHaveProperty("disabled", false));
   });
@@ -647,10 +647,30 @@ describe("Depot editor, whole panel", () => {
         <Harness engine={fakeEngine()} map={fakeMap().map} docs={[]} start={[depot()]} failLoad />
       </MessageConsoleProvider>,
     );
-    await waitFor(() => expect(seen.some((t) => t.startsWith("Depot check failed:"))).toBe(true));
+    await waitFor(() => expect(seen.some((t) => t.startsWith("Depot tools unavailable:"))).toBe(true));
     fireEvent.click(screen.getByRole("button", { name: /North/ }));
     expect(screen.getByRole("button", { name: /Lay out again/ })).toHaveProperty("disabled", true);
     expect(screen.getByRole("button", { name: "Size the depot" })).toHaveProperty("disabled", true);
+  });
+
+  it("names the check when the depot check fails", async () => {
+    const seen: string[] = [];
+    function Errors() {
+      for (const e of useConsoleEntries()) if (e.kind === "error") seen.push(e.text);
+      return null;
+    }
+    const engine = fakeEngine();
+    vi.mocked(engine.analyse).mockImplementation(() => {
+      throw new Error("check broke");
+    });
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <Errors />
+        <Harness engine={engine} map={fakeMap().map} docs={[]} start={[depot()]} />
+      </MessageConsoleProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /North/ }));
+    await waitFor(() => expect(seen).toContain("Depot check failed: check broke"));
   });
 
   it("sends the depots, the drawing and the swept path to the map layers, and removes them on leaving", async () => {
@@ -794,7 +814,7 @@ describe("Depot editor, what later moves must keep", () => {
       },
       engine,
     );
-    await waitFor(() => expect(seen).toContain("Depot check failed: size broke"));
+    await waitFor(() => expect(seen).toContain("Depot sizing failed: size broke"));
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "Size the depot" })).toHaveProperty("disabled", false),
     );
@@ -828,7 +848,7 @@ describe("Depot editor, what later moves must keep", () => {
     fireEvent.click(size);
     await waitFor(() => expect(seen).toContain("Sizing the depot…"));
     expect(seen).not.toContain("Laying out…");
-    await waitFor(() => expect(now.map((e) => e.text)).toContain("Depot check failed: size broke"));
+    await waitFor(() => expect(now.map((e) => e.text)).toContain("Depot sizing failed: size broke"));
     await waitFor(() => expect(size).toHaveProperty("disabled", false));
     // A sizing that works clears the error, so the same failure after it is said again.
     vi.mocked(engine.size).mockImplementation(works);
@@ -839,7 +859,7 @@ describe("Depot editor, what later moves must keep", () => {
       throw new Error("size broke");
     });
     fireEvent.click(size);
-    const failed = () => now.filter((e) => e.text === "Depot check failed: size broke").length;
+    const failed = () => now.filter((e) => e.text === "Depot sizing failed: size broke").length;
     await waitFor(() => expect(failed()).toBe(2));
   });
 
@@ -867,7 +887,7 @@ describe("Depot editor, what later moves must keep", () => {
       },
       engine,
     );
-    await waitFor(() => expect(seen).toContain("Depot check failed: shrink broke"));
+    await waitFor(() => expect(seen).toContain("Depot shrinking failed: shrink broke"));
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "Shrink to 90° area" })).toHaveProperty("disabled", false),
     );
@@ -917,7 +937,7 @@ describe("Depot editor, what later moves must keep", () => {
     act(() => item()!.fixes![0]!.run());
     // The zone is set to straight lanes at once; the layout that follows fails.
     expect(last(docs).zones[0]!.angle_deg).toBe(90);
-    await waitFor(() => expect(seen).toContain("Depot check failed: straight broke"));
+    await waitFor(() => expect(seen).toContain("Depot layout failed: straight broke"));
     await waitFor(() =>
       expect(screen.getByRole("button", { name: /Lay out again/ })).toHaveProperty("disabled", false),
     );

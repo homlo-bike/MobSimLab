@@ -117,7 +117,8 @@ export function DepotEditor({
   const [tool, setTool] = useState<Tool>({ kind: "idle" });
   const [laneId, setLaneId] = useState<string | null>(null);
   const [engine, setEngine] = useState<DepotEngine | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  // What failed, as the console message naming it, and the engine's words.
+  const [error, setError] = useState<{ key: MessageKey; text: string } | null>(null);
   const [report, setReport] = useState<Report | null>(null);
   const [layoutIssues, setLayoutIssues] = useState<Issue[]>([]);
   const [sizing, setSizing] = useState<Sizing | null>(null);
@@ -139,7 +140,7 @@ export function DepotEditor({
     let alive = true;
     loadEngine()
       .then((e) => alive && setEngine(e))
-      .catch((err) => alive && setError(engineErrorText(err)));
+      .catch((err) => alive && setError({ key: "depot.failed.load", text: engineErrorText(err) }));
     return () => {
       alive = false;
     };
@@ -176,7 +177,7 @@ export function DepotEditor({
             setReport(r);
             setError(null);
           },
-          (err: unknown) => live && setError(engineErrorText(err)),
+          (err: unknown) => live && setError({ key: "depot.failed", text: engineErrorText(err) }),
         );
     }, 250);
     return () => {
@@ -249,9 +250,10 @@ export function DepotEditor({
 
   /**
    * Purpose: run one of the depot layout module's longer jobs with its note in the console: the panel shows the
-   * note first, then the job runs; an error is shown, and the note goes when the job ends either way.
+   * note first, then the job runs; an error is shown under `failed`, which names the job, and the note goes when the
+   * job ends either way.
    */
-  const runBusy = (note: MessageKey, job: () => Promise<void>) => {
+  const runBusy = (note: MessageKey, failed: MessageKey, job: () => Promise<void>) => {
     setBusy(note);
     // Let the panel show the note before the job runs.
     setTimeout(async () => {
@@ -259,7 +261,7 @@ export function DepotEditor({
         await job();
         setError(null);
       } catch (err) {
-        setError(engineErrorText(err));
+        setError({ key: failed, text: engineErrorText(err) });
       }
       setBusy(null);
     }, 20);
@@ -267,7 +269,7 @@ export function DepotEditor({
 
   const autoLayout = () => {
     if (!engine || !input || !selected) return;
-    runBusy("depot.busy.layout", async () => {
+    runBusy("depot.busy.layout", "depot.failed.layout", async () => {
       const g = await engine.generate({ ...input, layout: null });
       save(selected.id, { ...selected, layout: g.layout });
       setLayoutIssues(g.issues);
@@ -277,7 +279,7 @@ export function DepotEditor({
 
   const size = () => {
     if (!engine || !input) return;
-    runBusy("depot.busy.size", async () => {
+    runBusy("depot.busy.size", "depot.failed.size", async () => {
       setSizing(await engine.size(input));
     });
   };
@@ -285,7 +287,7 @@ export function DepotEditor({
   // Shrink the outline to the area the fleet needs at one parking angle, keeping its shape, and lay it out again.
   const shrink = (area_m2: number) => {
     if (!engine || !selected) return;
-    runBusy("depot.busy.layout", async () => {
+    runBusy("depot.busy.layout", "depot.failed.shrink", async () => {
       const next = withOutline(selected, scaledOutline(selected.boundary, area_m2));
       const nextInput = depotInput(next, lines, prefs);
       const g = await engine.generate({ ...nextInput, layout: null });
@@ -304,7 +306,7 @@ export function DepotEditor({
       zones: selected.zones.map((z) => (z.id === zoneId ? { ...z, angle_deg: 90 as LaneAngle } : z)),
     };
     save(selected.id, next);
-    runBusy("depot.busy.layout", async () => {
+    runBusy("depot.busy.layout", "depot.failed.layout", async () => {
       const g = await engine.generate({ ...depotInput(next, lines, prefs), layout: null });
       save(selected.id, { ...next, layout: g.layout });
       setLayoutIssues(g.issues);
@@ -407,7 +409,7 @@ export function DepotEditor({
                 : null;
   useConsoleMessage("tool", source, hint);
   useConsoleMessage("system", source, busy ? t(busy) : null);
-  useConsoleMessage("error", source, error ? t("depot.failed", { error }) : null);
+  useConsoleMessage("error", source, error ? t(error.key, { error: error.text }) : null);
   const laneCheck = lane && report?.lanes.find((c) => c.lane === lane.id);
   const laneReach = lane && report?.reach.find((r) => r.lane === lane.id);
 
