@@ -1,3 +1,4 @@
+import { gzipSync } from "node:zlib";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -85,6 +86,16 @@ describe("runs service", () => {
         ],
       );
       return rows[0]!.id;
+    } finally {
+      await su.end();
+    }
+  }
+
+  /** Purpose: run statements as the database superuser, and close the connection whatever happens. */
+  async function superuser(work: (su: Awaited<ReturnType<TestDatabase["superuser"]>>) => Promise<void>) {
+    const su = await db.superuser();
+    try {
+      await work(su);
     } finally {
       await su.end();
     }
@@ -181,11 +192,11 @@ describe("runs service", () => {
     expect((await as("alice").post(`${runs()}/${failedCapacity}/resume`)).status).toBe(409);
 
     const paused = await insert("simulation", "paused");
-    const su = await db.superuser();
-    await su.query("UPDATE simulation.run SET cancel_requested = true, error = 'stopped' WHERE id = $1", [
-      paused,
-    ]);
-    await su.end();
+    await superuser(async (su) => {
+      await su.query("UPDATE simulation.run SET cancel_requested = true, error = 'stopped' WHERE id = $1", [
+        paused,
+      ]);
+    });
     const resumed = await as("alice").post(`${runs()}/${paused}/resume`);
     expect(resumed.status).toBe(200);
     expect(resumed.body.run).toMatchObject({ status: "queued", error: null, cancelRequested: false });
@@ -210,12 +221,12 @@ describe("runs service", () => {
     expect((await as("bob").post(`${runs()}/${running}/rerun`)).status).toBe(403);
 
     const done = await insert("capacity", "done", { result: JSON.stringify({ verdict: "ok" }) });
-    const su = await db.superuser();
-    await su.query(
-      "INSERT INTO simulation.run_file (run_id, name, media_type, content) VALUES ($1, 'a.csv', 'text/csv', 'x')",
-      [done],
-    );
-    await su.end();
+    await superuser(async (su) => {
+      await su.query(
+        "INSERT INTO simulation.run_file (run_id, name, media_type, content) VALUES ($1, 'a.csv', 'text/csv', 'x')",
+        [done],
+      );
+    });
     const again = await as("alice").post(`${runs()}/${done}/rerun`);
     expect(again.status).toBe(200);
     expect(again.body.run).toMatchObject({ status: "queued", verdict: null, error: null });
@@ -263,21 +274,25 @@ describe("runs service", () => {
     const going = await insert("capacity", "running", { jobId: "00000000-0000-4000-8000-00000000000a" });
     const lost = await insert("capacity", "queued", { jobId: "00000000-0000-4000-8000-00000000000b" });
     const sim = await insert("simulation", "running", { jobId: "00000000-0000-4000-8000-00000000000c" });
+    // A completed job settled its run; one read in the instant between the two writes is left as it is.
+    const settling = await insert("capacity", "running", { jobId: "00000000-0000-4000-8000-00000000000d" });
     // The queue cannot be read: nothing is settled.
     states.mockRejectedValueOnce(new Error("down"));
     expect((await as("alice").get(runs())).body.runs.map((r: { status: string }) => r.status).sort()).toEqual(
-      ["queued", "running", "running"],
+      ["queued", "running", "running", "running"],
     );
     states.mockResolvedValue(
       new Map([
         ["00000000-0000-4000-8000-00000000000a", "active"],
         ["00000000-0000-4000-8000-00000000000b", "failed"],
         ["00000000-0000-4000-8000-00000000000c", "failed"],
+        ["00000000-0000-4000-8000-00000000000d", "completed"],
       ]),
     );
     const list = (await as("bob").get(runs())).body.runs as { id: string; status: string; error: string }[];
     const byId = new Map(list.map((r) => [r.id, r]));
     expect(byId.get(going)).toMatchObject({ status: "running" });
+    expect(byId.get(settling)).toMatchObject({ status: "running", error: null });
     expect(byId.get(lost)).toMatchObject({ status: "failed", error: WORKER_STOPPED });
     expect(byId.get(sim)).toMatchObject({ status: "paused", error: SIMULATION_STOPPED });
     expect(await row(lost)).toMatchObject({ status: "failed", error: WORKER_STOPPED });
@@ -285,21 +300,40 @@ describe("runs service", () => {
   });
 
   it("lets every member read the project's runs, and no one else", async () => {
-    const id = await insert("capacity", "done");
-    expect((await as("bob").get(runs())).body.runs).toHaveLength(1);
+    // A simulation with every part a read route serves, and a road run for its scenario: a member gets each of
+    // them, so the outsider's 404 can only come from the membership check.
+    const id = await insert("simulation", "done", { network: JSON.stringify({ rail: '{"nodes":[]}' }) });
+    const road = await insert("road", "done", { network: "{}", lines: "{}" });
+    await superuser(async (su) => {
+      await su.query(
+        "INSERT INTO simulation.run_file (run_id, name, media_type, content) VALUES ($1, 'a.csv', 'text/csv', 'x')",
+        [id],
+      );
+      await su.query("INSERT INTO simulation.run_replay (run_id, data) VALUES ($1, $2)", [
+        id,
+        gzipSync("{}"),
+      ]);
+      await su.query("INSERT INTO simulation.run_replay_part (run_id, part, data) VALUES ($1, $2, $3)", [
+        id,
+        "movement-weekday",
+        gzipSync("{}"),
+      ]);
+    });
+    expect((await as("bob").get(runs())).body.runs).toHaveLength(2);
     expect((await as("bob").get(`${runs()}/${id}`)).body.run).toMatchObject({ id, status: "done" });
 
-    for (const path of [
+    const paths = [
       runs(),
       `${runs()}/${id}`,
       `${runs()}/${id}/files/a.csv`,
       `${runs()}/${id}/replay`,
       `${runs()}/${id}/parts/movement-weekday`,
       `${runs()}/${id}/topology`,
-      `${runs()}/${id}/scenario`,
+      `${runs()}/${road}/scenario`,
       `${runs()}/line-design/basis`,
-    ])
-      expect((await as("dave").get(path)).status, path).toBe(404);
+    ];
+    for (const path of paths) expect((await as("bob").get(path)).status, path).toBe(200);
+    for (const path of paths) expect((await as("dave").get(path)).status, path).toBe(404);
 
     const service = app.get(RunsService);
     const dave: ProjectActor = { userId: browsers.dave!.id, role: "user", ipHash: null, requestId: null };
