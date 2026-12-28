@@ -174,10 +174,11 @@ describe("the area keeper", () => {
     await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto" });
     expect(await keeper.update(id)).toEqual({ outcome: "changed" });
     // A busy database: the mark is written well after the drawing's own transaction.
-    const mark = keeper.mark.bind(keeper);
-    const slow = vi.spyOn(keeper, "mark").mockImplementation(async (...a) => {
+    type Marks = { markRow: (...a: unknown[]) => Promise<unknown> };
+    const markRow = (keeper as unknown as Marks).markRow.bind(keeper);
+    const slow = vi.spyOn(keeper as unknown as Marks, "markRow").mockImplementation(async (...a) => {
       await new Promise((r) => setTimeout(r, 300));
-      return mark(...a);
+      return markRow(...a);
     });
     try {
       await save(id, line(A, B, C));
