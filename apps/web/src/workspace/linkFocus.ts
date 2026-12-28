@@ -16,14 +16,16 @@ export interface LinkTarget {
 
 /**
  * Purpose: scroll a part of the page into view and focus it once it is there.
- * Inputs: a function that finds it (null until it shows), and one that finds what to use instead when it never
- * shows (such as the panel's box when its content failed to load).
+ * Inputs: a function that finds it (null until it shows), one that finds what to use instead when it never
+ * shows (such as the panel's box when its content failed to load), and what to do once it landed (forget the ask:
+ * not before, as React's StrictMode runs an effect twice and the first run's wait is cancelled).
  * Output: a function that stops waiting (for an effect's cleanup, so focus does not jump once the person has moved
  * on). Side effects: polls for up to five seconds; an element that cannot take focus gets tabIndex -1 first.
  */
 export function focusWhenShown(
   find: () => LinkTarget | null,
   fallback?: () => LinkTarget | null,
+  onLand?: () => void,
 ): () => void {
   let tries = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -31,6 +33,7 @@ export function focusWhenShown(
     if (!focus.hasAttribute("tabindex")) focus.tabIndex = -1;
     scroll.scrollIntoView?.({ block: "start" });
     focus.focus({ preventScroll: true });
+    onLand?.();
   };
   const step = () => {
     const target = find();
@@ -55,10 +58,13 @@ export function wantPopulation(): void {
 
 /**
  * Purpose: whether the Population panel was asked for in the last ten seconds; a later visit to the Regions
- * view is not taken for the link. Side effects: forgets the ask.
+ * view is not taken for the link.
  */
-export function takePopulation(): boolean {
-  const asked = Date.now() - populationAt < 10_000;
+export function populationAsked(): boolean {
+  return Date.now() - populationAt < 10_000;
+}
+
+/** Purpose: forget the ask, once the panel took focus. */
+export function populationShown(): void {
   populationAt = 0;
-  return asked;
 }
