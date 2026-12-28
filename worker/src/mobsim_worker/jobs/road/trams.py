@@ -595,6 +595,11 @@ class Trams:
     out: dict[int, _Out] = field(default_factory=dict)
     #: Kernel errors (a deadlock, a broken safety invariant): the run goes on without trams after one.
     error: str | None = None
+    #: Makes a kernel planned for the run's period alone (its warm-up, the period, its recovery), for when the
+    #: day's kernel locks up before the run starts; None: no second try.
+    afresh: Callable[[], Any] | None = None
+    #: Why the day's kernel could not reach the run's start, when the trams started afresh instead.
+    restarted: str | None = None
     #: The reported period (from, to), s; None: the whole run.
     period: tuple[float, float] | None = None
     #: The replay's frame interval and first second (``sim.frame_interval``); 0: no replay samples.
@@ -616,17 +621,37 @@ class Trams:
     _next_frame: float | None = None
 
     def start(self) -> None:
-        """Run the kernel alone until the road run starts (a kernel error stops the trams: ``error``)."""
+        """Run the kernel alone until the road run starts.
+
+        When the day's railway locks up (or breaks a safety invariant) before then, the trams start afresh
+        with a kernel planned for the run's period alone (``afresh``), as a capacity period is, so a deadlock
+        in the morning does not take the trams out of the evening peak (``restarted`` says why). A kernel
+        error after that stops the trams (``error``).
+        """
         try:
-            self.names = [str(x) for x in json.loads(self.kernel.line_names())]
-            driven = [st.index for st in self.streets if st.paths]
-            if driven:
-                self.in_street = {
-                    str(i).split("@", 1)[0] for i in json.loads(self.kernel.street_crossings(driven))
-                }
-            self.kernel.run_until(self.begin)
+            self._ready(self.kernel)
+            return
         except RuntimeError as e:
-            self.error = str(e)
+            if self.afresh is None:
+                self.error = str(e)
+                return
+            why = str(e)
+        try:
+            kernel = self.afresh()
+            self._ready(kernel)
+        except (RuntimeError, ValueError) as e:
+            self.error = f"{why}; started afresh for the peak, it could not go on either ({e})"
+            return
+        self.kernel = kernel
+        self.restarted = why
+
+    def _ready(self, kernel: Any) -> None:
+        """Read the kernel's lines and street crossings and run it alone until the road run starts."""
+        self.names = [str(x) for x in json.loads(kernel.line_names())]
+        driven = [st.index for st in self.streets if st.paths]
+        if driven:
+            self.in_street = {str(i).split("@", 1)[0] for i in json.loads(kernel.street_crossings(driven))}
+        kernel.run_until(self.begin)
 
     def step(self, libsumo: Any, t: float, step_s: float) -> None:
         """One road run step: report SUMO's trams to the kernel, step it, act on what it hands out."""

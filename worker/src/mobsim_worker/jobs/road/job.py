@@ -501,7 +501,7 @@ class _Built:
     started: float
     level_crossings: list[level_crossings.Crossing] = field(default_factory=list)
     #: A fresh rail kernel with its trams for each run (None: no trams in the run).
-    make_trams: Callable[[float], trams.Trams] | None = None
+    make_trams: Callable[[float, tuple[float, float]], trams.Trams] | None = None
 
 
 @dataclass
@@ -535,7 +535,7 @@ def _tram_streets(
     left_hand: bool,
     result: dict[str, Any],
     should_stop: Callable[[], bool],
-) -> Callable[[float], trams.Trams] | None:
+) -> Callable[[float, tuple[float, float]], trams.Trams] | None:
     """Put the railway's street-running trams on the road network (``trams``); return how to start them.
 
     ``asked`` is the scenario's ``trams``: the railway's ``topology`` (JSON text), its service ``lines`` (JSON
@@ -602,12 +602,35 @@ def _tram_streets(
             edges=changed,
         )
     )
+    return tram_maker(kernels, topology, lines_json, params, streets, first)
+
+
+def tram_maker(
+    kernels: Any,
+    topology: str,
+    lines_json: str,
+    params: str,
+    streets: list[trams.Street],
+    first: Any,
+) -> Callable[[float, tuple[float, float]], trams.Trams]:
+    """How each run of the road run gets its rail kernel and trams: ``make(begin, (from_s, to_s))``.
+
+    The day's kernel (``first`` for the first run, a new one after) runs from the start of the day; should it
+    lock up before ``begin``, the trams start afresh with a kernel planned for that run's own period
+    (``from_s``, ``to_s``) alone, as a capacity period is (``trams.Trams.start``): the evening peak's, for the
+    evening.
+    """
     spare = [first]
 
-    def make(begin: float) -> trams.Trams:
+    def make(begin: float, period: tuple[float, float]) -> trams.Trams:
         kernel = spare.pop() if spare else kernels.StreetCoSim(topology, lines_json, params)
         fresh = [dataclasses.replace(s, trams=0, portal_wait_s=0.0, unmatched=0) for s in streets]
-        t = trams.Trams(kernel=kernel, streets=fresh, begin=begin)
+        t = trams.Trams(
+            kernel=kernel,
+            streets=fresh,
+            begin=begin,
+            afresh=lambda: kernels.StreetCoSim(topology, lines_json, params, period),
+        )
         t.start()
         return t
 
@@ -823,7 +846,7 @@ def _run_period(
     # The junctions' own priority settings apply to the lines and the trams alike.
     rules = {int(ln["index"]): r for ln in lines if (r := priority.line_rule(ln)) is not None}
     depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
-    street_trams = built.make_trams(begin) if built.make_trams is not None else None
+    street_trams = built.make_trams(begin, (from_s, to_s)) if built.make_trams is not None else None
     if street_trams is not None:
         # Measured in the reported period; sampled at the replay's frames (as ``sim.run_sumo`` takes them).
         street_trams.period = (from_s, to_s)
@@ -924,6 +947,15 @@ def _run_period(
     if street_trams is not None:
         street_trams.finish()
         result["trams"] = street_trams.results()
+        if street_trams.restarted:
+            result["notes"].append(
+                note(
+                    f"Trams: the railway locked up before this peak ({street_trams.restarted}); its trams "
+                    "started afresh with the peak's own service, as a capacity period does",
+                    "road.note.tramsRestarted",
+                    why=street_trams.restarted,
+                )
+            )
         if street_trams.error:
             result["notes"].append(
                 note(
@@ -1040,7 +1072,7 @@ def _run_period(
             "stops": os.path.join(base_dir, "stops.xml"),
             "tripinfo": os.path.join(base_dir, "tripinfo.xml"),
         }
-        base_trams = built.make_trams(begin) if built.make_trams is not None else None
+        base_trams = built.make_trams(begin, (from_s, to_s)) if built.make_trams is not None else None
         base_prio = priority.Priority(
             runnable,
             rules if with_prio else {},

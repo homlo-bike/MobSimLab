@@ -22,6 +22,7 @@ from mobsim_worker.jobs.calendar import run_calendar
 from mobsim_worker.jobs.capacity import KernelLoader, load_kernel, run_capacity
 from mobsim_worker.jobs.demand import RunFile, run_demand_job, street_tiles, with_tiles
 from mobsim_worker.jobs.dwells import plan_dwells, with_stop_dwells
+from mobsim_worker.jobs.own_process import run_apart
 from mobsim_worker.jobs.simulation import StepFailed
 from mobsim_worker.jobs.sweep import run_sweep
 from mobsim_worker.queue import Connection, Job, Queue
@@ -216,9 +217,15 @@ def settle(conn: Connection, run_id: str, status: str, result: Any, error: str |
 def _run_road(
     settings: Any, scenario: Any, tiles: list[str], reporter: Any
 ) -> tuple[str, dict[str, Any], bytes | None]:
+    """Run a road run, or one street peak of a simulation, in a process of its own (``own_process``).
+
+    The memory SUMO and the network took is given back when it ends, so a second street peak starts from the
+    worker's own memory, not 2 GB above it.
+    """
     from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (SUMO is only needed for road runs)
 
-    return run_road(settings, scenario, tiles, reporter)
+    out: tuple[str, dict[str, Any], bytes | None] = run_apart(run_road, (settings, scenario, tiles), reporter)
+    return out
 
 
 def _simulation(
