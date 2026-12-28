@@ -311,7 +311,9 @@ describe("the area keeper", () => {
     const m = await marks(id);
     // New distances chosen while the update runs: it does not save, and asks to run again now, not at the sweep.
     const due = Date.now() + MIN_GAP_MS + QUIET_MS;
-    const r = await during(id, () => keeper.mark(id, { now: true }), due);
+    // The update that marking plans is held back, so it cannot clear the mark before this one reads it again.
+    const plan = vi.spyOn(keeper as unknown as { plan: () => Promise<void> }, "plan").mockResolvedValue();
+    const r = await during(id, () => keeper.mark(id, { now: true }), due).finally(() => plan.mockRestore());
     expect(r.outcome).toBe("skipped");
     expect(r.againInMs).toBe(0);
     expect(m.auto_area_at).not.toBeNull();
