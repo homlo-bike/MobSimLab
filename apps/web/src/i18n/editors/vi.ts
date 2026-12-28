@@ -305,10 +305,13 @@ export const editorsVi = {
   "rail.netcheck.layer3": "Năng lực",
   "rail.line.published":
     "Biểu đồ của lần chạy trước: {lines} · {trips}. Đi thử trong Trình mô phỏng → Lập kế hoạch hành trình.",
-  "rail.run.saved": "Đã lưu biểu đồ: {trips} chuyến. Đi thử trong Trình mô phỏng → Lập kế hoạch hành trình.",
+  "rail.run.saved": "Đã lưu biểu đồ: {trips}. Đi thử trong Trình mô phỏng → Lập kế hoạch hành trình.",
   "rail.run.savedLost":
-    "Đã lưu biểu đồ: {trips} chuyến, {lost} chuyến không chạy được. Xem Tuyến trong công cụ đường sắt.",
+    "Đã lưu biểu đồ: {trips}, {lost} chuyến không chạy được. Xem Tuyến trong công cụ đường sắt.",
   "rail.run.failed": "Không lập được biểu đồ: {error}.",
+  "rail.run.dropped":
+    "Bản vẽ đã thay đổi khi đang lập kế hoạch tàu, nên không có gì được lưu. Chạy lại để lập kế hoạch.",
+  "rail.run.noTrack": "Không lưu biểu đồ nào: các tuyến không có đường ray để chạy.",
   "rail.line.notes": "Ghi chú",
   "rail.tdg.open": "Biểu đồ chạy tàu",
   "rail.tdg.title": "Biểu đồ chạy tàu · {line}",

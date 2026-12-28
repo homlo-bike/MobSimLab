@@ -333,10 +333,13 @@ export const editorsZu = {
   "rail.netcheck.layer3": "Umthamo",
   "rail.line.published":
     "Isimiso sokuqhuba kokugcina: {lines} · {trips}. Gibela kubo ku-Isilingisi → Umhleli wohambo.",
-  "rail.run.saved": "Isimiso silondoloziwe: uhambo olu-{trips}. Gibela kubo ku-Isilingisi → Umhleli wohambo.",
+  "rail.run.saved": "Isimiso silondoloziwe: {trips}. Gibela kubo ku-Isilingisi → Umhleli wohambo.",
   "rail.run.savedLost":
-    "Isimiso silondoloziwe: uhambo olu-{trips}, olu-{lost} aluzange luhambe. Bheka Imizila ethuluzini lesitimela.",
+    "Isimiso silondoloziwe: {trips}, olu-{lost} aluzange luhambe. Bheka Imizila ethuluzini lesitimela.",
   "rail.run.failed": "Isimiso asikwazanga ukuhlelwa: {error}.",
+  "rail.run.dropped":
+    "Umdwebo washintsha ngesikhathi kuhlelwa izitimela, ngakho akukho okulondoloziwe. Phinda usebenzise ukuze uwuhlele.",
+  "rail.run.noTrack": "Asikho isimiso esilondoloziwe: imizila ayinawo umzila wesitimela wokuhamba kuwo.",
   "rail.line.notes": "Amanothi",
   "rail.tdg.open": "Igrafu yesikhathi nebanga",
   "rail.tdg.title": "Igrafu yesikhathi nebanga · {line}",

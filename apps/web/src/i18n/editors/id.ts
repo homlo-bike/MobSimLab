@@ -326,10 +326,12 @@ export const editorsId = {
   "rail.netcheck.layer2": "Operasi jalur",
   "rail.netcheck.layer3": "Kapasitas",
   "rail.line.published": "Jadwal run terakhir: {lines} · {trips}. Naiki di Simulator → Perencana perjalanan.",
-  "rail.run.saved": "Jadwal disimpan: {trips} perjalanan. Naiki di Simulator → Perencana perjalanan.",
-  "rail.run.savedLost":
-    "Jadwal disimpan: {trips} perjalanan, {lost} tidak dapat berjalan. Lihat Jalur di alat rel.",
+  "rail.run.saved": "Jadwal disimpan: {trips}. Naiki di Simulator → Perencana perjalanan.",
+  "rail.run.savedLost": "Jadwal disimpan: {trips}, {lost} tidak dapat berjalan. Lihat Jalur di alat rel.",
   "rail.run.failed": "Jadwal tidak dapat direncanakan: {error}.",
+  "rail.run.dropped":
+    "Gambar berubah saat kereta direncanakan, jadi tidak ada yang disimpan. Jalankan lagi untuk merencanakannya.",
+  "rail.run.noTrack": "Tidak ada jadwal yang disimpan: jalur layanan tidak punya rel untuk dilalui.",
   "rail.line.notes": "Catatan",
   "rail.tdg.open": "Grafik waktu-jarak",
   "rail.tdg.title": "Grafik waktu-jarak · {line}",

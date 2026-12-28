@@ -307,10 +307,13 @@ export const editorsJa = {
   "rail.netcheck.layer2": "系統の運行",
   "rail.netcheck.layer3": "容量",
   "rail.line.published": "前回の実行のダイヤ：{lines} · {trips}。シミュレーター → 経路検索で乗車できます。",
-  "rail.run.saved": "ダイヤを保存しました：{trips} 本。シミュレーター → 経路検索で乗車できます。",
+  "rail.run.saved": "ダイヤを保存しました：{trips}。シミュレーター → 経路検索で乗車できます。",
   "rail.run.savedLost":
-    "ダイヤを保存しました：{trips} 本、{lost} 本は運行できませんでした。鉄道ツールの系統を確認してください。",
+    "ダイヤを保存しました：{trips}、{lost} 本は運行できませんでした。鉄道ツールの系統を確認してください。",
   "rail.run.failed": "ダイヤを計画できませんでした：{error}。",
+  "rail.run.dropped":
+    "列車の計画中に図面が変わったため、何も保存されませんでした。もう一度実行して計画してください。",
+  "rail.run.noTrack": "ダイヤは保存されませんでした：系統が走る線路がありません。",
   "rail.line.notes": "注記",
   "rail.tdg.open": "ダイヤグラム",
   "rail.tdg.title": "ダイヤグラム · {line}",

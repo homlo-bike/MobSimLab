@@ -13,10 +13,14 @@ vi.mock("../src/features/timetables/runTimetable", async (load) => ({
   planRunTimetable: (...a: unknown[]) => plan(...a),
 }));
 
-const { runTimetableKey, runTimetableOf } = await import("../src/features/timetables/runTimetable");
+const { runTimetableKey, runTimetableOf, setRunFailure, useRunFailure } =
+  await import("../src/features/timetables/runTimetable");
+const { cancelCalculations, forgetCalcProgress, trackStep } = await import("../src/projects/calcProgress");
 const { useRunTimetable } = await import("../src/workspace/useRunTimetable");
 
 afterEach(() => {
+  setRunFailure(null);
+  forgetCalcProgress();
   post.mockReset();
   plan.mockReset();
 });
@@ -52,7 +56,7 @@ describe("the timetable Run saves", () => {
     plan.mockResolvedValue(made);
     const save = vi.fn();
     const h = renderHook(() =>
-      useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, save }),
+      useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, saved: null, save }),
     );
     h.result.current();
     await waitFor(() => expect(save).toHaveBeenCalledWith(made));
@@ -67,7 +71,7 @@ describe("the timetable Run saves", () => {
     plan.mockRejectedValue(new Error("terrain source offline"));
     const save = vi.fn();
     const h = renderHook(() =>
-      useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, save }),
+      useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, saved: null, save }),
     );
     h.result.current();
     await waitFor(() =>
@@ -80,9 +84,76 @@ describe("the timetable Run saves", () => {
     expect(save).not.toHaveBeenCalled();
     plan.mockReset();
     const viewer = renderHook(() =>
-      useRunTimetable({ railway: RAILWAY, preferences: null, editable: false, save }),
+      useRunTimetable({ railway: RAILWAY, preferences: null, editable: false, saved: null, save }),
     );
     viewer.result.current();
     expect(plan).not.toHaveBeenCalled();
+  });
+
+  it("keeps why it failed for the railway tool until a Run saves a timetable", async () => {
+    plan.mockRejectedValue(new Error("terrain source offline"));
+    const save = vi.fn();
+    const h = renderHook(() => ({
+      run: useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, saved: null, save }),
+      failure: useRunFailure(),
+    }));
+    h.result.current.run();
+    await waitFor(() => expect(h.result.current.failure?.text).toMatch(/terrain source offline/));
+    expect(h.result.current.failure?.drawing).toBe(runTimetableKey(RAILWAY));
+    plan.mockResolvedValue(runTimetableOf(RAILWAY, { weekday: pub(1) }, null));
+    h.result.current.run();
+    await waitFor(() => expect(h.result.current.failure).toBeNull());
+    // One trip in the singular.
+    expect(post).toHaveBeenLastCalledWith("tool", "Service lines", expect.stringMatching(/saved: 1 trip\./));
+  });
+
+  it("does not save the same timetable again", async () => {
+    const made = runTimetableOf(RAILWAY, { weekday: pub(40) }, null)!;
+    plan.mockResolvedValue(made);
+    const save = vi.fn();
+    const h = renderHook(() =>
+      useRunTimetable({
+        railway: RAILWAY,
+        preferences: null,
+        editable: true,
+        saved: JSON.parse(JSON.stringify(made)),
+        save,
+      }),
+    );
+    h.result.current();
+    await waitFor(() => expect(post).toHaveBeenCalled());
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("saves nothing and says so when the drawing changed while planning", async () => {
+    let done: (v: unknown) => void = () => {};
+    plan.mockReturnValue(new Promise((r) => (done = r)));
+    const save = vi.fn();
+    const h = renderHook(
+      ({ railway }) => useRunTimetable({ railway, preferences: null, editable: true, saved: null, save }),
+      { initialProps: { railway: RAILWAY } },
+    );
+    h.result.current();
+    h.rerender({ railway: { ...RAILWAY } });
+    done(runTimetableOf(RAILWAY, { weekday: pub(40) }, null));
+    await waitFor(() =>
+      expect(post).toHaveBeenCalledWith("warning", "Service lines", expect.stringMatching(/drawing changed/)),
+    );
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("stays quiet when the calculation was cancelled", async () => {
+    let fail: (e: unknown) => void = () => {};
+    plan.mockReturnValue(new Promise((_, r) => (fail = r)));
+    void trackStep("results.step.railway", new Promise(() => {}), undefined, () =>
+      fail(new Error("stopped")),
+    );
+    const h = renderHook(() =>
+      useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, saved: null, save: vi.fn() }),
+    );
+    h.result.current();
+    cancelCalculations();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(post).not.toHaveBeenCalled();
   });
 });

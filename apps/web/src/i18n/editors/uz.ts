@@ -329,10 +329,13 @@ export const editorsUz = {
   "rail.netcheck.layer3": "O‘tkazuvchanlik",
   "rail.line.published":
     "Oxirgi ishga tushirish jadvali: {lines} · {trips}. Simulyator → Sayohat rejalovchida yuring.",
-  "rail.run.saved": "Jadval saqlandi: {trips} qatnov. Simulyator → Sayohat rejalovchida yuring.",
+  "rail.run.saved": "Jadval saqlandi: {trips}. Simulyator → Sayohat rejalovchida yuring.",
   "rail.run.savedLost":
-    "Jadval saqlandi: {trips} qatnov, {lost} tasi yura olmadi. Temir yo'l vositasidagi Liniyalarni ko'ring.",
+    "Jadval saqlandi: {trips}, {lost} tasi yura olmadi. Temir yo'l vositasidagi Liniyalarni ko'ring.",
   "rail.run.failed": "Jadvalni rejalab bo'lmadi: {error}.",
+  "rail.run.dropped":
+    "Chizma poyezdlar rejalashtirilayotganda o'zgardi, shuning uchun hech narsa saqlanmadi. Rejalashtirish uchun qayta ishga tushiring.",
+  "rail.run.noTrack": "Jadval saqlanmadi: liniyalarda yuradigan yo'l yo'q.",
   "rail.line.notes": "Eslatmalar",
   "rail.tdg.open": "Vaqt-masofa grafigi",
   "rail.tdg.title": "Vaqt-masofa grafigi · {line}",

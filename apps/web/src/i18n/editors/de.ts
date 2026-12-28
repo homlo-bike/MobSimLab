@@ -332,10 +332,13 @@ export const editorsDe = {
   "rail.netcheck.layer3": "Kapazität",
   "rail.line.published":
     "Fahrplan des letzten Laufs: {lines} · {trips}. Fahren Sie sie in Simulator → Reiseplaner.",
-  "rail.run.saved": "Fahrplan gespeichert: {trips} Fahrten. Fahren Sie sie in Simulator → Reiseplaner.",
+  "rail.run.saved": "Fahrplan gespeichert: {trips}. Fahren Sie sie in Simulator → Reiseplaner.",
   "rail.run.savedLost":
-    "Fahrplan gespeichert: {trips} Fahrten, {lost} konnten nicht fahren. Siehe Linien im Bahnwerkzeug.",
+    "Fahrplan gespeichert: {trips}, {lost} konnten nicht fahren. Siehe Linien im Bahnwerkzeug.",
   "rail.run.failed": "Der Fahrplan konnte nicht geplant werden: {error}.",
+  "rail.run.dropped":
+    "Die Zeichnung hat sich während der Planung geändert, daher wurde nichts gespeichert. Erneut ausführen, um sie zu planen.",
+  "rail.run.noTrack": "Kein Fahrplan gespeichert: Die Linien haben kein Gleis, auf dem sie fahren können.",
   "rail.line.notes": "Hinweise",
   "rail.tdg.open": "Bildfahrplan",
   "rail.tdg.title": "Bildfahrplan · {line}",

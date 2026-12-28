@@ -365,10 +365,13 @@ export const editorsPl = {
   "rail.netcheck.layer3": "Przepustowość",
   "rail.line.published":
     "Rozkład z ostatniego przebiegu: {lines} · {trips}. Jedź nimi w Symulator → Planer podróży.",
-  "rail.run.saved": "Rozkład zapisany: {trips} kursów. Jedź nimi w Symulator → Planer podróży.",
+  "rail.run.saved": "Rozkład zapisany: {trips}. Jedź nimi w Symulator → Planer podróży.",
   "rail.run.savedLost":
-    "Rozkład zapisany: {trips} kursów, {lost} nie mogło pojechać. Zobacz Linie w narzędziu kolejowym.",
+    "Rozkład zapisany: {trips}, {lost} nie mogło pojechać. Zobacz Linie w narzędziu kolejowym.",
   "rail.run.failed": "Nie udało się zaplanować rozkładu: {error}.",
+  "rail.run.dropped":
+    "Rysunek zmienił się podczas planowania, więc nic nie zapisano. Uruchom ponownie, aby go zaplanować.",
+  "rail.run.noTrack": "Nie zapisano rozkładu: linie nie mają toru, po którym mogłyby jechać.",
   "rail.line.notes": "Uwagi",
   "rail.tdg.open": "Wykres ruchu",
   "rail.tdg.title": "Wykres ruchu · {line}",

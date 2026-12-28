@@ -300,10 +300,12 @@ export const editorsKo = {
   "rail.netcheck.layer2": "노선 운행",
   "rail.netcheck.layer3": "용량",
   "rail.line.published": "마지막 실행의 시간표: {lines} · {trips}. 시뮬레이터 → 여정 플래너에서 타 보세요.",
-  "rail.run.saved": "시간표 저장됨: {trips}회 운행. 시뮬레이터 → 여정 플래너에서 타 보세요.",
-  "rail.run.savedLost":
-    "시간표 저장됨: {trips}회 운행, {lost}회는 운행하지 못했습니다. 철도 도구의 노선을 보세요.",
+  "rail.run.saved": "시간표 저장됨: {trips}. 시뮬레이터 → 여정 플래너에서 타 보세요.",
+  "rail.run.savedLost": "시간표 저장됨: {trips}, {lost}회는 운행하지 못했습니다. 철도 도구의 노선을 보세요.",
   "rail.run.failed": "시간표를 계획하지 못했습니다: {error}.",
+  "rail.run.dropped":
+    "열차를 계획하는 동안 도면이 바뀌어 아무것도 저장되지 않았습니다. 다시 실행해 계획하세요.",
+  "rail.run.noTrack": "시간표가 저장되지 않았습니다: 노선이 달릴 선로가 없습니다.",
   "rail.line.notes": "참고",
   "rail.tdg.open": "열차 운행도",
   "rail.tdg.title": "열차 운행도 · {line}",

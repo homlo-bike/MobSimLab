@@ -328,10 +328,13 @@ export const editorsNl = {
   "rail.netcheck.layer3": "Capaciteit",
   "rail.line.published":
     "Dienstregeling van de laatste run: {lines} · {trips}. Rijd ermee in Simulator → Reisplanner.",
-  "rail.run.saved": "Dienstregeling opgeslagen: {trips} ritten. Rijd ermee in Simulator → Reisplanner.",
+  "rail.run.saved": "Dienstregeling opgeslagen: {trips}. Rijd ermee in Simulator → Reisplanner.",
   "rail.run.savedLost":
-    "Dienstregeling opgeslagen: {trips} ritten, {lost} konden niet rijden. Zie Lijnen in het spoorgereedschap.",
+    "Dienstregeling opgeslagen: {trips}, {lost} konden niet rijden. Zie Lijnen in het spoorgereedschap.",
   "rail.run.failed": "De dienstregeling kon niet worden gepland: {error}.",
+  "rail.run.dropped":
+    "De tekening veranderde tijdens het plannen, dus er is niets opgeslagen. Voer opnieuw uit om haar te plannen.",
+  "rail.run.noTrack": "Geen dienstregeling opgeslagen: de lijnen hebben geen spoor om op te rijden.",
   "rail.line.notes": "Opmerkingen",
   "rail.tdg.open": "Tijd-afstanddiagram",
   "rail.tdg.title": "Tijd-afstanddiagram · {line}",

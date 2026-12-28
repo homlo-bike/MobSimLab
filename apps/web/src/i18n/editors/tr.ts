@@ -309,10 +309,12 @@ export const editorsTr = {
   "rail.netcheck.layer3": "Kapasite",
   "rail.line.published":
     "Son çalıştırmanın tarifesi: {lines} · {trips}. Simülatör → Yolculuk planlayıcı'da binin.",
-  "rail.run.saved": "Tarife kaydedildi: {trips} sefer. Simülatör → Yolculuk planlayıcı'da binin.",
-  "rail.run.savedLost":
-    "Tarife kaydedildi: {trips} sefer, {lost} sefer yapılamadı. Raylı araçta Hatlar'a bakın.",
+  "rail.run.saved": "Tarife kaydedildi: {trips}. Simülatör → Yolculuk planlayıcı'da binin.",
+  "rail.run.savedLost": "Tarife kaydedildi: {trips}, {lost} sefer yapılamadı. Raylı araçta Hatlar'a bakın.",
   "rail.run.failed": "Tarife planlanamadı: {error}.",
+  "rail.run.dropped":
+    "Çizim trenler planlanırken değişti, bu yüzden hiçbir şey kaydedilmedi. Planlamak için yeniden çalıştırın.",
+  "rail.run.noTrack": "Tarife kaydedilmedi: hatların üzerinde gidecekleri bir ray yok.",
   "rail.line.notes": "Notlar",
   "rail.tdg.open": "Zaman-mesafe grafiği",
   "rail.tdg.title": "Zaman-mesafe grafiği · {line}",

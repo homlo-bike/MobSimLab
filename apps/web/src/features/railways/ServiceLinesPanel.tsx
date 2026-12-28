@@ -20,6 +20,7 @@ export interface Publication {
   result: ServicePublication | null;
   /** The publication of every day type with lines (weekday is `result`). */
   byDay?: Partial<Record<DayTypeId, ServicePublication>>;
+  /** Why the last Run of this drawing saved no timetable. */
   error: string | null;
   stale: boolean;
 }
@@ -158,7 +159,6 @@ export function ServiceLinesPanel({
         : t("rail.netcheck.found", { count: checked.findings })
       : null,
   );
-  useConsoleMessage("error", source, publication?.error ?? null);
 
   return (
     <Section title={`${t("rail.line.title")} · ${lines.length}`}>
@@ -247,7 +247,17 @@ export function ServiceLinesPanel({
       )}
       {/* How the last Run's plan went, in one box: with conflicts (amber), or done (green); faded once the drawing
           changed. */}
-      {publication?.result && (
+      {/* Why the last Run of this drawing saved no timetable (Run posts it to the console too, which can be off). */}
+      {publication?.error && (
+        <p
+          role="status"
+          data-testid="run-failed"
+          className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-900"
+        >
+          {publication.error}
+        </p>
+      )}
+      {publication?.result && !publication.error && (
         <div
           role="status"
           data-testid="lines-published"

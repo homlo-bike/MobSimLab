@@ -341,10 +341,13 @@ export const editorsEn = {
   "rail.netcheck.layer3": "Capacity",
   "rail.line.published":
     "Timetable of the last run: {lines} · {trips}. Ride them in Simulator → Journey planner.",
-  "rail.run.saved": "Timetable saved: {trips} trips. Ride them in Simulator → Journey planner.",
+  "rail.run.saved": "Timetable saved: {trips}. Ride them in Simulator → Journey planner.",
   "rail.run.savedLost":
-    "Timetable saved: {trips} trips, {lost} could not run. See Service lines in the railway tool.",
+    "Timetable saved: {trips}, {lost} could not run. See Service lines in the railway tool.",
   "rail.run.failed": "The timetable could not be planned: {error}.",
+  "rail.run.dropped":
+    "The drawing changed while its trains were planned, so nothing was saved. Run again to plan it.",
+  "rail.run.noTrack": "No timetable was saved: the service lines have no track to run on.",
   "rail.line.notes": "Notes",
   "rail.tdg.open": "Time-distance graph",
   "rail.tdg.title": "Time-distance graph · {line}",

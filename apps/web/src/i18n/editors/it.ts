@@ -330,10 +330,13 @@ export const editorsIt = {
   "rail.netcheck.layer3": "Capacità",
   "rail.line.published":
     "Orario dell'ultima esecuzione: {lines} · {trips}. Viaggiaci in Simulatore → Pianificatore di viaggio.",
-  "rail.run.saved": "Orario salvato: {trips} corse. Viaggiaci in Simulatore → Pianificatore di viaggio.",
+  "rail.run.saved": "Orario salvato: {trips}. Viaggiaci in Simulatore → Pianificatore di viaggio.",
   "rail.run.savedLost":
-    "Orario salvato: {trips} corse, {lost} non hanno potuto circolare. Vedi Linee nello strumento ferroviario.",
+    "Orario salvato: {trips}, {lost} non hanno potuto circolare. Vedi Linee nello strumento ferroviario.",
   "rail.run.failed": "Impossibile pianificare l'orario: {error}.",
+  "rail.run.dropped":
+    "Il disegno è cambiato durante la pianificazione, quindi non è stato salvato nulla. Esegui di nuovo per pianificarlo.",
+  "rail.run.noTrack": "Nessun orario salvato: le linee non hanno binari su cui circolare.",
   "rail.line.notes": "Note",
   "rail.tdg.open": "Grafico orario",
   "rail.tdg.title": "Grafico orario · {line}",

@@ -306,10 +306,12 @@ export const editorsYo = {
   "rail.netcheck.layer3": "Agbára",
   "rail.line.published":
     "Àkókò ìgbà tí a ṣe é kẹ́yìn: {lines} · {trips}. Wọ̀ wọ́n nínú Afarawé → Olùṣètò ìrìn-àjò.",
-  "rail.run.saved": "A ti fi àkókò pamọ́: ìrìn {trips}. Wọ̀ wọ́n nínú Afarawé → Olùṣètò ìrìn-àjò.",
-  "rail.run.savedLost":
-    "A ti fi àkókò pamọ́: ìrìn {trips}, {lost} kò lè lọ. Wo Àwọn ìlà nínú irinṣẹ́ ojú irin.",
+  "rail.run.saved": "A ti fi àkókò pamọ́: {trips}. Wọ̀ wọ́n nínú Afarawé → Olùṣètò ìrìn-àjò.",
+  "rail.run.savedLost": "A ti fi àkókò pamọ́: {trips}, {lost} kò lè lọ. Wo Àwọn ìlà nínú irinṣẹ́ ojú irin.",
   "rail.run.failed": "A kò lè ṣètò àkókò náà: {error}.",
+  "rail.run.dropped":
+    "Àwòrán yí padà nígbà tí a ń ṣètò àwọn ọkọ̀ ojú irin, nítorí náà a kò fi nǹkan kan pamọ́. Tún ṣiṣẹ́ láti ṣètò rẹ̀.",
+  "rail.run.noTrack": "A kò fi àkókò kankan pamọ́: àwọn ìlà kò ní ojú irin láti rìn lórí.",
   "rail.line.notes": "Àwọn àkíyèsí",
   "rail.tdg.open": "Àwòrán àkókò àti ìjìnnà",
   "rail.tdg.title": "Àwòrán àkókò àti ìjìnnà · {line}",

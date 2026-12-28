@@ -43,13 +43,13 @@ const result = {
   notes: [],
 } as unknown as ServicePublication;
 
-function panel(errors: number, checksInMenu: boolean) {
+function panel(errors: number, checksInMenu: boolean, error: string | null = null) {
   render(
     <ServiceLinesPanel
       doc={doc}
       view={view(errors)}
       setDoc={vi.fn()}
-      publication={{ result, error: null, stale: false }}
+      publication={{ result, error, stale: !!error }}
       picking={null}
       setPicking={vi.fn()}
       show={vi.fn()}
@@ -106,5 +106,11 @@ describe("publish result of the service lines", () => {
     expect(setDoc).toHaveBeenCalled();
     const saved = setDoc.mock.calls.at(-1)![0] as Network;
     expect(saved.lines?.[0]?.note).toBe("Why T1 runs every 6 min");
+  });
+
+  it("says why the last Run saved no timetable instead of showing the older one as current", () => {
+    panel(0, false, "The timetable could not be planned: terrain source offline.");
+    expect(screen.getByTestId("run-failed").textContent).toMatch(/terrain source offline/);
+    expect(screen.queryByTestId("lines-published")).toBeNull();
   });
 });

@@ -3,10 +3,10 @@
  * tool's Publish timetable did) and saves the weekday's trains as the project's `rail-timetable`, with the tracks
  * the lines' trains use and the planner's report, which the railway tool shows until the drawing changes.
  */
+import { useSyncExternalStore } from "react";
 import { hashText } from "../../projects/inputKey";
 import type { Timetable } from "../journey-planner/types";
 import { type LinePaths, publishedLinePaths } from "../railways/linePaths";
-import { withBuiltAway } from "../railways/railAway";
 import { publishKey } from "../railways/railEditorDefaults";
 import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
 import type { Network, ServicePublication } from "../railways/types";
@@ -45,12 +45,42 @@ export async function planRunTimetable(
 ): Promise<RunTimetable | null> {
   const lines = DAY_TYPES.map((d) => [d, dayEngineLines(railway, d, cal, values)] as const);
   if (!railway.tracks.length || !lines.some(([, l]) => l.length)) return null;
-  const { publications } = await planDaysAway(railway, lines, publishOptionsFrom(values), fetchHeights);
-  if (!Object.keys(publications).length) return null;
-  const topology = await withBuiltAway(railway, fetchHeights, async ({ engine }) =>
-    JSON.parse(await engine.topology()),
+  // The plan's own build gives the topology: the railway is built once (with its heights) for both.
+  const { publications, topology } = await planDaysAway(
+    railway,
+    lines,
+    publishOptionsFrom(values),
+    fetchHeights,
   );
-  return runTimetableOf(railway, publications, topology);
+  if (!Object.keys(publications).length) return null;
+  return runTimetableOf(railway, publications, JSON.parse(topology));
+}
+
+/** Why the last Run saved no timetable, for the drawing it was of (`runTimetableKey`); null once one is saved. */
+export type RunFailure = { drawing: string; text: string } | null;
+
+let failure: RunFailure = null;
+const listeners = new Set<() => void>();
+
+/**
+ * Purpose: keep why the last Run saved no timetable, so the railway tool shows it while the drawing is the same,
+ * also with the message console off. Inputs: the failure, or null once a timetable is saved.
+ */
+export function setRunFailure(next: RunFailure): void {
+  if (next?.drawing === failure?.drawing && next?.text === failure?.text) return;
+  failure = next;
+  listeners.forEach((f) => f());
+}
+
+/** Purpose: why the last Run saved no timetable (see `setRunFailure`). */
+export function useRunFailure(): RunFailure {
+  return useSyncExternalStore(
+    (f) => {
+      listeners.add(f);
+      return () => listeners.delete(f);
+    },
+    () => failure,
+  );
 }
 
 /**

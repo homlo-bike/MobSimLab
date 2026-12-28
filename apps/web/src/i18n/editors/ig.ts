@@ -305,10 +305,13 @@ export const editorsIg = {
   "rail.netcheck.layer3": "Ikike",
   "rail.line.published":
     "Usoro oge nke ọsọ ikpeazụ: {lines} · {trips}. Banye ha na Simulator → Onye nhazi njem.",
-  "rail.run.saved": "Echekwala usoro oge: njem {trips}. Banye ha na Simulator → Onye nhazi njem.",
+  "rail.run.saved": "Echekwala usoro oge: {trips}. Banye ha na Simulator → Onye nhazi njem.",
   "rail.run.savedLost":
-    "Echekwala usoro oge: njem {trips}, {lost} enweghị ike ịga. Lee Ahịrị na ngwá okporo ígwè.",
+    "Echekwala usoro oge: {trips}, {lost} enweghị ike ịga. Lee Ahịrị na ngwá okporo ígwè.",
   "rail.run.failed": "Enweghị ike ịhazi usoro oge: {error}.",
+  "rail.run.dropped":
+    "Eserese gbanwere mgbe a na-ahazi ụgbọ okporo ígwè, ya mere e chekwaghị ihe ọ bụla. Gbaa ọzọ iji hazie ya.",
+  "rail.run.noTrack": "E chekwaghị usoro oge ọ bụla: ahịrị ndị ahụ enweghị okporo ígwè ha ga-agba na ya.",
   "rail.line.notes": "Ndetu",
   "rail.tdg.open": "Eserese oge na anya",
   "rail.tdg.title": "Eserese oge na anya · {line}",

@@ -9,7 +9,7 @@ import type { ConsoleKind } from "../../shell/messageConsole";
 import type { ServiceCalendar } from "../../workspace/calendar";
 import { DAY_TYPES } from "../../workspace/calendar";
 import { dayEngineLines } from "../timetables/railPublish";
-import { type RunTimetable, runTimetableKey } from "../timetables/runTimetable";
+import { type RunTimetable, runTimetableKey, useRunFailure } from "../timetables/runTimetable";
 import type { RailEditorEngine } from "./editorEngine";
 import type { LinePaths } from "./linePaths";
 import { publishKey } from "./railEditorDefaults";
@@ -60,16 +60,15 @@ interface Inputs {
 export function useRailPublish({ engine, doc, calendar, prefValues, saved, post, source }: Inputs) {
   const { t } = useI18n();
   const published = useMemo<Published | null>(() => {
-    const report = saved?.report;
-    if (!saved || !report) return null;
-    const { line_paths, drawing, ...rest } = saved;
-    const timetable: Omit<RunTimetable, "line_paths" | "drawing" | "report"> = { ...rest };
-    delete (timetable as { report?: unknown }).report;
+    if (!saved) return null;
+    const { line_paths, drawing, report, ...timetable } = saved;
+    // A timetable saved before Run planned it (Publish) has no report: it shows as of an older drawing.
+    const shown = report ?? { lines: [], notes: [] };
     return {
-      result: { ...report, timetable } as ServicePublication,
+      result: { ...shown, timetable } as ServicePublication,
       paths: line_paths ?? null,
       error: null,
-      key: drawing ?? "",
+      key: report ? (drawing ?? "") : "",
     };
   }, [saved]);
   const docKey = useMemo(() => (doc ? runTimetableKey(doc) : null), [doc]);
@@ -116,9 +115,13 @@ export function useRailPublish({ engine, doc, calendar, prefValues, saved, post,
       post("error", source, tNow("rail.netcheck.failed", { error }));
     }
   };
-  const publication: Publication | null = published
-    ? { result: published.result, error: published.error, stale: linesStale }
-    : null;
+  // Why the last Run of this drawing saved no timetable: the one shown is then not of this drawing's plan.
+  const runFailure = useRunFailure();
+  const runError = runFailure && runFailure.drawing === docKey ? runFailure.text : null;
+  const publication: Publication | null =
+    published || runError
+      ? { result: published?.result ?? null, error: runError, stale: linesStale || !!runError }
+      : null;
 
   // The network check's findings and those of the last publication, while they are of this drawing.
   const netFresh = !!doc && !!netCheck && netCheck.key === publishKey(doc);

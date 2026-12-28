@@ -327,10 +327,13 @@ export const editorsSw = {
   "rail.netcheck.layer3": "Uwezo",
   "rail.line.published":
     "Ratiba ya uendeshaji wa mwisho: {lines} · {trips}. Zipande katika Kiigaji → Kipanga safari.",
-  "rail.run.saved": "Ratiba imehifadhiwa: safari {trips}. Zipande katika Kiigaji → Kipanga safari.",
+  "rail.run.saved": "Ratiba imehifadhiwa: {trips}. Zipande katika Kiigaji → Kipanga safari.",
   "rail.run.savedLost":
-    "Ratiba imehifadhiwa: safari {trips}, {lost} hazikuweza kwenda. Angalia Njia katika zana ya reli.",
+    "Ratiba imehifadhiwa: {trips}, {lost} hazikuweza kwenda. Angalia Njia katika zana ya reli.",
   "rail.run.failed": "Ratiba haikuweza kupangwa: {error}.",
+  "rail.run.dropped":
+    "Mchoro ulibadilika treni zikipangwa, kwa hiyo hakuna kilichohifadhiwa. Endesha tena kuupanga.",
+  "rail.run.noTrack": "Hakuna ratiba iliyohifadhiwa: njia hazina reli ya kupita.",
   "rail.line.notes": "Madokezo",
   "rail.tdg.open": "Grafu ya muda na umbali",
   "rail.tdg.title": "Grafu ya muda na umbali · {line}",

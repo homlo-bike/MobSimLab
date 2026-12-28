@@ -8,6 +8,7 @@ import { useProjectSettings } from "./useProjectSettings";
 import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResults";
 import { useScenarioRiders } from "./useScenarioRiders";
 import { useRunTimetable } from "./useRunTimetable";
+import type { RunTimetable } from "../features/timetables/runTimetable";
 import { useStoryMap } from "./useStoryMap";
 import { useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
@@ -447,6 +448,7 @@ export function Workspace({
     railway,
     preferences,
     editable,
+    saved: drawings.doc<RunTimetable>("rail-timetable"),
     save: (tt) => drawings.set("rail-timetable", tt),
   });
   // The project values the fleet's homes are planned with (a server rail build and a whole day's run), held while

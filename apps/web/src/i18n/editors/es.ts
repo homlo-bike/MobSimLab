@@ -332,10 +332,13 @@ export const editorsEs = {
   "rail.netcheck.layer3": "Capacidad",
   "rail.line.published":
     "Horario de la última ejecución: {lines} · {trips}. Viaje en ellas en Simulador → Planificador de viajes.",
-  "rail.run.saved": "Horario guardado: {trips} viajes. Viaje en ellos en Simulador → Planificador de viajes.",
+  "rail.run.saved": "Horario guardado: {trips}. Viaje en ellos en Simulador → Planificador de viajes.",
   "rail.run.savedLost":
-    "Horario guardado: {trips} viajes, {lost} no pudieron circular. Vea Líneas en la herramienta ferroviaria.",
+    "Horario guardado: {trips}, {lost} no pudieron circular. Vea Líneas en la herramienta ferroviaria.",
   "rail.run.failed": "No se pudo planificar el horario: {error}.",
+  "rail.run.dropped":
+    "El dibujo cambió mientras se planificaban los trenes, así que no se guardó nada. Ejecute de nuevo para planificarlo.",
+  "rail.run.noTrack": "No se guardó ningún horario: las líneas no tienen vía por la que circular.",
   "rail.line.notes": "Notas",
   "rail.tdg.open": "Gráfico espacio-tiempo",
   "rail.tdg.title": "Gráfico espacio-tiempo · {line}",

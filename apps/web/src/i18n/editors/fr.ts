@@ -331,11 +331,13 @@ export const editorsFr = {
   "rail.netcheck.layer3": "Capacité",
   "rail.line.published":
     "Horaire de la dernière exécution : {lines} · {trips}. Empruntez-les dans Simulateur → Calcul d'itinéraire.",
-  "rail.run.saved":
-    "Horaire enregistré : {trips} trajets. Empruntez-les dans Simulateur → Calcul d'itinéraire.",
+  "rail.run.saved": "Horaire enregistré : {trips}. Empruntez-les dans Simulateur → Calcul d'itinéraire.",
   "rail.run.savedLost":
-    "Horaire enregistré : {trips} trajets, {lost} n'ont pas pu circuler. Voir Lignes dans l'outil ferroviaire.",
+    "Horaire enregistré : {trips}, {lost} n'ont pas pu circuler. Voir Lignes dans l'outil ferroviaire.",
   "rail.run.failed": "L'horaire n'a pas pu être planifié : {error}.",
+  "rail.run.dropped":
+    "Le dessin a changé pendant la planification, rien n'a été enregistré. Relancez pour le planifier.",
+  "rail.run.noTrack": "Aucun horaire enregistré : les lignes n'ont aucune voie où circuler.",
   "rail.line.notes": "Remarques",
   "rail.tdg.open": "Graphique espace-temps",
   "rail.tdg.title": "Graphique espace-temps · {line}",

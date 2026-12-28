@@ -325,10 +325,13 @@ export const editorsHa = {
   "rail.netcheck.layer3": "Ƙarfi",
   "rail.line.published":
     "Jadawalin gudanarwa ta ƙarshe: {lines} · {trips}. Hau su a Mai kwaikwayo → Mai tsara tafiya.",
-  "rail.run.saved": "An adana jadawali: tafiye-tafiye {trips}. Hau su a Mai kwaikwayo → Mai tsara tafiya.",
+  "rail.run.saved": "An adana jadawali: {trips}. Hau su a Mai kwaikwayo → Mai tsara tafiya.",
   "rail.run.savedLost":
-    "An adana jadawali: tafiye-tafiye {trips}, {lost} ba su iya tafiya ba. Duba Layuka a kayan aikin dogo.",
+    "An adana jadawali: {trips}, {lost} ba su iya tafiya ba. Duba Layuka a kayan aikin dogo.",
   "rail.run.failed": "Ba a iya tsara jadawalin ba: {error}.",
+  "rail.run.dropped":
+    "Zanen ya canza yayin da ake tsara jiragen ƙasa, don haka ba a adana komai ba. Sake gudanarwa don tsara shi.",
+  "rail.run.noTrack": "Ba a adana jadawali ba: layukan ba su da dogo da za su bi.",
   "rail.line.notes": "Bayanai",
   "rail.tdg.open": "Jadawalin lokaci da nisa",
   "rail.tdg.title": "Jadawalin lokaci da nisa · {line}",
