@@ -81,10 +81,12 @@ export function importPolygons(r: ImportRun): AreaPolygon[] {
   return storedPolygons(r.options?.area);
 }
 
+/** Purpose: stop a job between steps when its import was cancelled. Throws `Cancelled`. */
 export function check(host: ImportRowsHost, id: string): void {
   if (host.cancelled.has(id)) throw new Cancelled();
 }
 
+/** Purpose: record an import's status, whether it started now, and its progress; what is not given stays. */
 export async function mark(
   host: ImportRowsHost,
   id: string,
@@ -98,6 +100,10 @@ export async function mark(
     WHERE id = ${id}`.execute(host.db);
 }
 
+/**
+ * Purpose: end an import as cancelled (a Cancel) or failed with its error, and drop the rows and elevation tiles it
+ * wrote.
+ */
 export async function fail(host: ImportRowsHost, id: string, e: unknown): Promise<void> {
   // A request aborted by Cancel fails with its client's error; it is still a cancellation.
   const cancelled = e instanceof Cancelled || host.cancelled.has(id);
@@ -112,6 +118,7 @@ export async function fail(host: ImportRowsHost, id: string, e: unknown): Promis
     await sql`DELETE FROM ${sql.table(`geo.${table}`)} WHERE import_id = ${id}`.execute(host.db);
 }
 
+/** Purpose: mark a run done and drop the project's earlier finished runs of the same kind with their data. */
 export async function finish(
   host: ImportRowsHost,
   run: ImportRun,
@@ -131,6 +138,7 @@ export async function finish(
   host.changed(projectId);
 }
 
+/** Purpose: an import by its id, or null. */
 export async function get(host: ImportRowsHost, id: string): Promise<ImportRun | null> {
   const { rows } = await sql<Row>`SELECT * FROM geo.import WHERE id = ${id}`.execute(host.db);
   return rows[0] ? toRun(rows[0]) : null;

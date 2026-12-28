@@ -1059,7 +1059,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     return run;
   }
 
-  /** Purpose: mark a run done and drop the project's earlier finished runs of the same kind with their data. */
+  /** Purpose: record an import's status, start or progress (`import-rows.ts`). */
   private async mark(
     id: string,
     o: { status?: ImportStatus; started?: boolean; progress?: ImportRun["progress"] },
