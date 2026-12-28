@@ -664,6 +664,25 @@ describe("Project preferences, Project area", () => {
     await waitFor(() => expect(api.setMode).toHaveBeenLastCalledWith("auto", { stationM: 2000, lineM: 300 }));
   });
 
+  it("opens the area window when the planner picks a drawn area that was never drawn", async () => {
+    const api = {
+      ...fakeApi(view([damascus], { mode: "auto", distances: { stationM: 1000, lineM: 500 }, drawn: false })),
+      setMode: vi.fn(),
+    };
+    render(withConsole(<AreaSection api={api} editable />));
+    fireEvent.click(await screen.findByRole("radio", { name: /Drawn area/ }));
+    const win = await screen.findByRole("dialog", { name: "Project area" });
+    expect(api.setMode).not.toHaveBeenCalled();
+    // Closed without saving: the area still follows the drawing.
+    fireEvent.click(within(win).getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Project area" })).toBeNull());
+    expect(screen.getByRole("radio", { name: /Follow my drawing/ }).getAttribute("aria-checked")).toBe(
+      "true",
+    );
+    expect(api.setMode).not.toHaveBeenCalled();
+    expect(api.set).not.toHaveBeenCalled();
+  });
+
   it("shows no mode choice to a server without the automatic area", async () => {
     render(<AreaSection api={fakeApi(view([damascus]))} editable />);
     expect(await screen.findByText("Damascus")).toBeTruthy();

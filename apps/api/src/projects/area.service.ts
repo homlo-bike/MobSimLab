@@ -69,6 +69,8 @@ export interface AreaView {
   distances: { stationM: number; lineM: number };
   /** In automatic mode, whether the area waits for an update after a change to the drawing. */
   updating: boolean;
+  /** Whether the planner has drawn an area (kept while the area follows the drawing, and used again in drawn mode). */
+  drawn: boolean;
   /** The polygons of the area; empty until the planner draws one (in automatic mode, until something is drawn). */
   polygons: AreaPolygon[];
   /** What the polygons hold and the instance's limit. */
@@ -143,7 +145,13 @@ export class ProjectAreaService {
     const polygons = area?.polygons ?? [];
     const own = await this.db
       .selectFrom("project.project")
-      .select(["area_mode", "area_station_m", "area_line_m", "area_changed_at"])
+      .select([
+        "area_mode",
+        "area_station_m",
+        "area_line_m",
+        "area_changed_at",
+        sql<number>`jsonb_array_length(area_polygons)`.as("drawn_count"),
+      ])
       .where("id", "=", projectId)
       .executeTakeFirst();
     const last = await sql<{ finished_at: Date | null; started: boolean }>`
@@ -159,6 +167,7 @@ export class ProjectAreaService {
       mode: own?.area_mode ?? "drawn",
       distances: { stationM: own?.area_station_m ?? 1000, lineM: own?.area_line_m ?? 500 },
       updating: own?.area_mode === "auto" && !!own.area_changed_at,
+      drawn: Number(own?.drawn_count ?? 0) > 0,
       polygons,
       estimate: estimateArea(polygons, areaLimitMb()),
       bbox: area?.bbox ?? null,

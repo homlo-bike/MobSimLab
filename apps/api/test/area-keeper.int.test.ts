@@ -208,7 +208,8 @@ describe("the area keeper", () => {
     await keeper.update(id);
     expect(await projectArea(sqlDb, id)).not.toBeNull();
     const back = await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "drawn" });
-    expect(back.body).toMatchObject({ mode: "drawn", polygons: [], updating: false });
+    // Never drawn: the app opens the area window instead of leaving the project with no area.
+    expect(back.body).toMatchObject({ mode: "drawn", polygons: [], updating: false, drawn: false });
     expect(await projectArea(sqlDb, id)).toBeNull();
     await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto" });
     const ring: LonLat[] = [
@@ -221,8 +222,11 @@ describe("the area keeper", () => {
     const drawn = await as("alice").put(`/api/projects/${id}/area`, {
       polygons: [{ id: "a1", name: "Damascus", detail: "full", ring }],
     });
-    expect(drawn.body).toMatchObject({ mode: "drawn", polygons: [{ id: "a1" }] });
+    expect(drawn.body).toMatchObject({ mode: "drawn", polygons: [{ id: "a1" }], drawn: true });
     expect((await marks(id)).area_changed_at).toBeNull();
+    // The drawn area is kept while the area follows the drawing.
+    const auto = await as("alice").put(`/api/projects/${id}/area/mode`, { mode: "auto" });
+    expect(auto.body).toMatchObject({ mode: "auto", drawn: true });
   });
 
   it("copies the automatic area with a project", async () => {
