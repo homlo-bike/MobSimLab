@@ -1,5 +1,3 @@
-import { readdir, rm, stat } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
 import {
   Inject,
   Injectable,
@@ -23,8 +21,7 @@ import { type ProjectActor, ProjectsService } from "../projects/projects.service
 import { type ImportLane, ImportLanes } from "./import-lanes";
 import { type Box, OsmTools } from "./osm-tools";
 import { type GeodataSettings, geodataDirs, geodataSettings } from "./settings";
-import { inBackground } from "../logging/activity";
-import { JobQueue, type JobQueueSpec } from "../jobs/job-queue";
+import { JobQueue } from "../jobs/job-queue";
 import { LiveHub } from "../collab/live.hub";
 import { fail, get, mark } from "./import-rows";
 import { osmJob, pruneDownloads } from "./osm-import";
@@ -43,9 +40,23 @@ import {
   uploadDem,
   uploadPbf,
 } from "./start";
+import {
+  dropUpload,
+  enqueue,
+  failLost,
+  idle,
+  importsMissed,
+  importsMoved,
+  runQueued,
+  runTask,
+  stop,
+  uploaded,
+  workQueue,
+} from "./queue";
 
 export { OSM_TABLES, importPolygons } from "./import-rows";
 export { OSM_SOURCE, extractVia } from "./osm-import";
+export { MAP_DATA_QUEUE, OVERPASS_QUEUE } from "./queue";
 
 /** Kinds of import (db/migrations/0017). */
 export type ImportKind = "osm" | "dem" | "dem_upload";
@@ -118,31 +129,6 @@ export interface MapDataJob {
 }
 
 /**
- * The map data imports' queues (ADR-0054), as the lanes run them in the API (`import-lanes.ts`): imports that read
- * shared downloads or an uploaded file one at a time; Overpass imports one at a time per project, several projects
- * at once. A job whose jobs process stopped is not taken again: the import is marked failed (`failLost`), as an API
- * restart did. A cancelled import stops within `renewSeconds`.
- */
-export const MAP_DATA_QUEUE: JobQueueSpec = {
-  name: "map-data-import",
-  atOnce: 1,
-  expireInSeconds: 12 * 3600,
-  retryLimit: 0,
-  renewSeconds: 5,
-};
-export const OVERPASS_QUEUE: JobQueueSpec = {
-  name: "map-data-overpass",
-  atOnce: 4,
-  expireInSeconds: 12 * 3600,
-  retryLimit: 0,
-  renewSeconds: 5,
-  policy: "singleton",
-};
-
-/** How often the jobs process looks for imports whose job ended without ending the import. */
-const LOST_IMPORT_SWEEP_MS = 5 * 60_000;
-
-/**
  * Imports OpenStreetMap data and elevation into PostGIS per project area (06-gis §2 and §4, ADR-0046).
  * Imports run in the jobs process from the map data queues (`MOBSIMLAB_JOBS=queue`, ADR-0054), or in the
  * process that starts them, in their lanes (`import-lanes.ts`); their state is in `geo.import`, so the panel shows
@@ -150,7 +136,7 @@ const LOST_IMPORT_SWEEP_MS = 5 * 60_000;
  */
 @Injectable()
 export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
-  /** @internal The service and its parts in this folder (`import-rows.ts`, `osm-import.ts`, `dem-import.ts`, `status.ts`, `start.ts`) read the members so marked. */
+  /** @internal The service and its parts in this folder (`import-rows.ts`, `osm-import.ts`, `dem-import.ts`, `status.ts`, `start.ts`, `queue.ts`) read the members so marked. */
   readonly log = new Logger("Geodata");
   readonly settings: GeodataSettings;
   /** @internal */
@@ -161,20 +147,22 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
   readonly geofabrik: GeofabrikClient;
   /** @internal */
   readonly overpass: OverpassClient;
-  private readonly lanes = new ImportLanes();
+  /** @internal */
+  readonly lanes = new ImportLanes();
   /** @internal */
   readonly cancelled = new Set<string>();
   /** @internal One per running import: aborted on Cancel, so a download under way stops at once, not at the next step. */
   readonly aborts = new Map<string, AbortController>();
   /** Called when an import finishes, so readers drop what they cached for the project. */
   private readonly listeners: Array<(projectId: string) => void> = [];
-  /** Imports being put on their queue (tests wait for them, `idle`). */
-  private readonly sending = new Set<Promise<void>>();
-  /** The jobs process's look for lost imports (`workQueue`). */
-  private sweep: NodeJS.Timeout | null = null;
-  /** In the API: projects whose import changes are being looked at, and their finished imports seen last. */
-  private readonly moving = new Map<string, NodeJS.Timeout>();
-  private readonly finished = new Map<string, string>();
+  /** @internal Imports being put on their queue (tests wait for them, `idle`). */
+  readonly sending = new Set<Promise<void>>();
+  /** @internal The jobs process's look for lost imports (`workQueue`). */
+  sweep: NodeJS.Timeout | null = null;
+  /** @internal In the API: projects whose import changes are being looked at, and their finished imports seen last. */
+  readonly moving = new Map<string, NodeJS.Timeout>();
+  /** @internal */
+  readonly finished = new Map<string, string>();
 
   constructor(
     /** @internal */
@@ -187,7 +175,8 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     readonly dem: CopernicusDemClient,
     /** @internal Heights for cells the GLO-30 bucket cannot give; none when MOBSIMLAB_TERRAIN_TILES=off. */
     @Optional() readonly terrainTiles?: TerrainTilesClient,
-    @Optional() private readonly jobs?: JobQueue,
+    /** @internal */
+    @Optional() readonly jobs?: JobQueue,
     @Optional() live?: LiveHub,
   ) {
     // Imports on the queue end in the jobs process, and are removed in the API: each process learns of the other's
@@ -380,72 +369,28 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
    */
   /** @internal */
   enqueue(id: string, projectId: string, lane: ImportLane, task: MapDataTask): void {
-    const jobs = this.jobs;
-    if (jobs?.queued) {
-      const job: MapDataJob = { importId: id, projectId, task };
-      const sent = jobs
-        .send(lane === "own" ? OVERPASS_QUEUE : MAP_DATA_QUEUE, job, {
-          singletonKey: lane === "own" ? projectId : id,
-        })
-        .then(
-          () => undefined,
-          async (e: unknown) => {
-            this.log.warn(`map data import ${id} could not be queued: ${String(e)}`);
-            await this.fail(id, new Error("The import could not be started; start it again")).catch(
-              () => undefined,
-            );
-            await this.dropUpload(task);
-          },
-        );
-      this.sending.add(sent);
-      void sent.finally(() => this.sending.delete(sent));
-      return;
-    }
-    this.lanes.add(projectId, lane, () =>
-      // Outside the request that queued it, noted as under way (activity.ts).
-      inBackground(`map data import ${id}`, () => this.runTask(id, projectId, task)),
-    );
+    return enqueue(this, id, projectId, lane, task);
   }
 
-  /**
+  /** @internal
    * Purpose: run a queued import (unless it was cancelled meanwhile) and do its work. Its uploaded file is removed
    * afterwards, whatever happened, also when it did not run.
    */
-  private async runTask(id: string, projectId: string, task: MapDataTask): Promise<void> {
-    try {
-      await this.runQueued(id, async () => {
-        const run = await this.get(id);
-        if (!run) return;
-        if (task.kind === "osm") await this.osmJob(run, projectId, { ...task, upload: this.uploaded(task) });
-        else if (task.kind === "dem") await this.demJob(run, projectId);
-        else await this.demUploadJob(run, projectId, this.uploaded(task)!, task.options);
-      });
-    } finally {
-      await this.dropUpload(task);
-    }
+  async runTask(id: string, projectId: string, task: MapDataTask): Promise<void> {
+    return runTask(this, id, projectId, task);
   }
 
-  /**
+  /** @internal
    * Purpose: the uploaded file a task names, checked to lie in the uploads folder (a job's data comes from the
    * queue). Throws for a path elsewhere.
    */
-  private uploaded(task: MapDataTask): string | undefined {
-    const file = task.kind === "osm" ? task.upload : task.kind === "dem_upload" ? task.file : undefined;
-    if (file === undefined) return undefined;
-    if (dirname(resolve(file)) !== resolve(this.dirs.uploads))
-      throw new Error("The import's uploaded file is not in the uploads folder");
-    return file;
+  uploaded(task: MapDataTask): string | undefined {
+    return uploaded(this, task);
   }
 
-  /** Purpose: remove a task's uploaded file, if it has one in the uploads folder. */
-  private async dropUpload(task: MapDataTask): Promise<void> {
-    let file: string | undefined;
-    try {
-      file = this.uploaded(task);
-    } catch {
-      return;
-    }
-    if (file) await rm(file, { force: true }).catch(() => undefined);
+  /** @internal Purpose: remove a task's uploaded file, if it has one in the uploads folder. */
+  async dropUpload(task: MapDataTask): Promise<void> {
+    return dropUpload(this, task);
   }
 
   /**
@@ -454,16 +399,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
    */
   /** @internal */
   stop(id: string): void {
-    // Running here: stop it now. On the queue it runs in the jobs process, which is told through the job.
-    if (this.aborts.has(id)) {
-      this.cancelled.add(id);
-      this.aborts.get(id)?.abort();
-    }
-    if (this.jobs?.queued)
-      for (const q of [MAP_DATA_QUEUE, OVERPASS_QUEUE])
-        void this.jobs
-          .cancelWhere(q, { data: { importId: id } })
-          .catch((e: unknown) => this.log.warn(`could not cancel the job of import ${id}: ${String(e)}`));
+    return stop(this, id);
   }
 
   /**
@@ -471,182 +407,85 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
    * Imports left queued or running with no job are marked failed (`failLost`) first and every few minutes after.
    */
   async workQueue(): Promise<void> {
-    const jobs = this.jobs;
-    if (!jobs?.queued) throw new Error("map data imports are not on the queue (MOBSIMLAB_JOBS=queue)");
-    await this.failLost(jobs);
-    // Before the queues are worked: a removal must not overlap a download and its cut.
-    await this.pruneDownloads();
-    this.sweep = setInterval(
-      () =>
-        void this.failLost(jobs).catch((e: unknown) =>
-          this.log.warn(`could not look for lost map data imports: ${String(e)}`),
-        ),
-      LOST_IMPORT_SWEEP_MS,
-    );
-    this.sweep.unref();
-    for (const q of [MAP_DATA_QUEUE, OVERPASS_QUEUE])
-      await jobs.work<MapDataJob>(q, async (d, job) => {
-        // The job's claim is gone: cancelled from the API, then the import stops as a Cancel here would; else
-        // (it expired, its heartbeat was lost, the jobs process stops) it fails.
-        const stop = () =>
-          void jobs
-            .state(q, job.id)
-            .catch(() => null)
-            .then((state) => {
-              if (state === "cancelled") this.cancelled.add(d.importId);
-              this.aborts.get(d.importId)?.abort();
-            });
-        job.signal.addEventListener("abort", stop, { once: true });
-        try {
-          await this.runTask(d.importId, d.projectId, d.task);
-        } finally {
-          job.signal.removeEventListener("abort", stop);
-        }
-      });
+    return workQueue(this);
   }
 
-  /**
+  /** @internal
    * Purpose: mark failed the imports left queued or running with no job waiting or running for them: started by an
    * API that ran them itself and stopped, or whose jobs process stopped during the import. Imports made in the last
    * minute are left alone: the API may not have queued their job yet.
    */
-  private async failLost(jobs: JobQueue): Promise<void> {
-    const { rows } = await sql<{ id: string }>`
-      SELECT id FROM geo.import WHERE status IN ('queued', 'running')
-        AND COALESCE(started_at, created_at) < now() - interval '1 minute'`.execute(this.db);
-    for (const { id } of rows) {
-      const which = { data: { importId: id } };
-      if ((await jobs.pending(MAP_DATA_QUEUE, which)) || (await jobs.pending(OVERPASS_QUEUE, which)))
-        continue;
-      await sql`UPDATE geo.import SET status = 'failed', finished_at = now(),
-                error = 'The import stopped before it ended. Start it again.'
-                WHERE id = ${id} AND status IN ('queued', 'running')`.execute(this.db);
-    }
-    // Uploads whose import ended without removing them (a jobs process that stopped): none waits a day. Not while
-    // imports wait or run: one may wait longer than a day behind a busy queue.
-    const { rows: busy } = await sql<{ n: string }>`
-      SELECT count(*) AS n FROM geo.import WHERE status IN ('queued', 'running')`.execute(this.db);
-    if (Number(busy[0]?.n ?? 0) > 0) return;
-    const old = Date.now() - 24 * 3600_000;
-    for (const f of await readdir(this.dirs.uploads).catch(() => [] as string[])) {
-      const file = join(this.dirs.uploads, f);
-      const st = await stat(file).catch(() => null);
-      if (st && st.mtimeMs < old) await rm(file, { force: true }).catch(() => undefined);
-    }
+  async failLost(jobs: JobQueue): Promise<void> {
+    return failLost(this, jobs);
   }
 
   onModuleDestroy(): void {
     if (this.sweep) clearInterval(this.sweep);
   }
 
-  /**
+  /** @internal
    * Purpose: in the API, after announcements may have been missed (the listening connection was lost): read again
    * the projects whose imports finished since, so readers drop what they kept of them.
    */
-  private async importsMissed(since: Date): Promise<void> {
-    const { rows } = await sql<{ project_id: string }>`
-      SELECT DISTINCT project_id FROM geo.import
-      WHERE finished_at >= ${new Date(since.getTime() - 60_000)}`
-      .execute(this.db)
-      .catch((e: unknown) => {
-        this.log.warn(`could not read the imports finished meanwhile: ${String(e)}`);
-        return { rows: [] as { project_id: string }[] };
-      });
-    for (const { project_id } of rows) {
-      this.finished.delete(project_id);
-      this.changed(project_id);
-    }
+  async importsMissed(since: Date): Promise<void> {
+    return importsMissed(this, since);
   }
 
-  /**
+  /** @internal
    * Purpose: in the API, when the database announces a change to a project's imports, drop what readers kept of its
    * data if an import finished or went away (an import the jobs process ran). Changes of progress pass by.
    */
-  private importsMoved(projectId: string): void {
-    if (this.moving.has(projectId)) return;
-    const t = setTimeout(() => {
-      this.moving.delete(projectId);
-      sql<{ ids: string | null }>`
-        SELECT string_agg(id::text, ',' ORDER BY id) AS ids FROM geo.import
-        WHERE project_id = ${projectId} AND status = 'done'`
-        .execute(this.db)
-        .then(({ rows }) => {
-          const ids = rows[0]?.ids ?? "";
-          if (this.finished.get(projectId) === ids) return;
-          if (this.finished.size > 1000) this.finished.clear();
-          this.finished.set(projectId, ids);
-          this.changed(projectId);
-        })
-        .catch((e: unknown) => this.log.warn(`could not read the imports of ${projectId}: ${String(e)}`));
-    }, 1_000);
-    t.unref();
-    this.moving.set(projectId, t);
+  importsMoved(projectId: string): void {
+    return importsMoved(this, projectId);
   }
 
-  /** Purpose: run a queued import, unless it was cancelled meanwhile; a failure marks it failed. */
-  private async runQueued(id: string, job: () => Promise<void>): Promise<void> {
-    const { rows } = await sql<{ status: ImportStatus }>`
-      SELECT status FROM geo.import WHERE id = ${id}`.execute(this.db);
-    if (rows[0]?.status !== "queued") return;
-    // Set before it is marked running, so a Cancel that sees it running always finds it here.
-    this.aborts.set(id, new AbortController());
-    try {
-      await this.mark(id, { status: "running", started: true });
-      await job();
-    } catch (e) {
-      await this.fail(id, e);
-    } finally {
-      this.cancelled.delete(id);
-      this.aborts.delete(id);
-    }
+  /** @internal Purpose: run a queued import, unless it was cancelled meanwhile; a failure marks it failed. */
+  async runQueued(id: string, job: () => Promise<void>): Promise<void> {
+    return runQueued(this, id, job);
   }
 
   /** Purpose: wait until every queued import has run, or been put on its queue (tests). */
   async idle(): Promise<void> {
-    while (this.sending.size) await Promise.allSettled([...this.sending]);
-    await this.lanes.idle();
+    return idle(this);
   }
 
-  /** Purpose: run an OpenStreetMap import (`osm-import.ts`). */
-  private async osmJob(run: ImportRun, projectId: string, o: Parameters<typeof osmJob>[3]): Promise<void> {
+  /** @internal Purpose: run an OpenStreetMap import (`osm-import.ts`). */
+  async osmJob(run: ImportRun, projectId: string, o: Parameters<typeof osmJob>[3]): Promise<void> {
     return osmJob(this, run, projectId, o);
   }
 
-  /** Purpose: keep the downloaded Geofabrik region files within their limits (`osm-import.ts`). Never throws. */
-  private async pruneDownloads(): Promise<void> {
+  /** @internal Purpose: keep the downloaded Geofabrik region files within their limits (`osm-import.ts`). Never throws. */
+  async pruneDownloads(): Promise<void> {
     return pruneDownloads(this);
   }
 
-  /** Purpose: run a Copernicus GLO-30 import (`dem-import.ts`). */
-  private async demJob(run: ImportRun, projectId: string): Promise<void> {
+  /** @internal Purpose: run a Copernicus GLO-30 import (`dem-import.ts`). */
+  async demJob(run: ImportRun, projectId: string): Promise<void> {
     return demJob(this, run, projectId);
   }
 
-  /** Purpose: run an import of the planner's own elevation GeoTIFF (`dem-import.ts`). */
-  private async demUploadJob(
-    run: ImportRun,
-    projectId: string,
-    file: string,
-    o: DemUploadOptions,
-  ): Promise<void> {
+  /** @internal Purpose: run an import of the planner's own elevation GeoTIFF (`dem-import.ts`). */
+  async demUploadJob(run: ImportRun, projectId: string, file: string, o: DemUploadOptions): Promise<void> {
     return demUploadJob(this, run, projectId, file, o);
   }
 
   // ---- rows ------------------------------------------------------------------------------------------------
 
-  /** Purpose: record an import's status, start or progress (`import-rows.ts`). */
-  private async mark(
+  /** @internal Purpose: record an import's status, start or progress (`import-rows.ts`). */
+  async mark(
     id: string,
     o: { status?: ImportStatus; started?: boolean; progress?: ImportRun["progress"] },
   ): Promise<void> {
     return mark(this, id, o);
   }
 
-  private async fail(id: string, e: unknown): Promise<void> {
+  /** @internal */
+  async fail(id: string, e: unknown): Promise<void> {
     return fail(this, id, e);
   }
 
-  private async get(id: string): Promise<ImportRun | null> {
+  /** @internal */
+  async get(id: string): Promise<ImportRun | null> {
     return get(this, id);
   }
 
