@@ -76,6 +76,7 @@ export type SidePanelProps = {
   fleet: SP["fleet"];
   usedRidership: SP["usedRidership"];
   onCalculate: SP["onCalculate"];
+  calcProgress: SP["calcProgress"];
   networkTimetable: SP["networkTimetable"];
   regions: SP["regions"];
   benefitsDoc: SP["benefitsDoc"];
@@ -144,6 +145,7 @@ export function SidePanel({
   fleet,
   usedRidership,
   onCalculate,
+  calcProgress,
   networkTimetable,
   regions,
   benefitsDoc,
@@ -278,6 +280,7 @@ export function SidePanel({
             sim={sim}
             editable={editable}
             {...(onCalculate ? { onCalculate } : {})}
+            calcProgress={calcProgress}
             onTab={onTab}
             map={map}
             preferences={preferences}

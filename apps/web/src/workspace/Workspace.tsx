@@ -5,7 +5,7 @@ import { useLiveDataNote } from "./useLiveDataNote";
 import { useProjectPlugins } from "./useProjectPlugins";
 import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
-import { useCalculatedResults } from "./useCalculatedResults";
+import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResults";
 import { useStoryMap } from "./useStoryMap";
 import { useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
@@ -1213,10 +1213,12 @@ export function Workspace({
             fleet={fleet}
             usedRidership={usedRidership}
             onCalculate={() => {
-              // Run always leaves the tabs worked out from the scenario as drawn: when nothing says they already
-              // are (the kept results not read yet on this tab, never calculated, or out of date).
-              if (!calcBusy && (!calculated.ready || calculated.pending || resultsStale)) startCalculation();
+              const now = { ready: calculated.ready, pending: calculated.pending, stale: resultsStale };
+              if (runNeedsCalculation({ ...now, busy: calcBusy })) startCalculation();
             }}
+            calcProgress={
+              calcBusy ? <CalcProgressBar projectId={projectId} onCancel={cancelCalculation} /> : null
+            }
             networkTimetable={networkTimetable}
             regions={regions}
             benefitsDoc={benefitsDoc}
