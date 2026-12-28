@@ -1,5 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { cleanup, render, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import type { AreaView } from "../src/features/area/api";
 import { outsideDrawings, railLonLat } from "../src/features/area/outside";
+import { type CheckGroup, ChecksProvider, useCheckGroups } from "../src/shell/checks";
+import { WorkspaceChecks } from "../src/workspace/WorkspaceChecks";
+
+type StreetLinesDoc = Parameters<typeof WorkspaceChecks>[0]["streetLines"];
+
+afterEach(cleanup);
 
 const square = (lon: number, lat: number, d: number) => ({
   ring: [
@@ -99,5 +107,50 @@ describe("outsideDrawings", () => {
     };
     expect(outsideDrawings(docs, two)).toEqual([]);
     expect(outsideDrawings(docs, area)).toEqual([{ kind: "streetLine", name: "Damascus–Aleppo" }]);
+  });
+});
+
+describe("the outside-area warning in the workspace", () => {
+  const outside = {
+    lines: [{ name: "M5", points: [{ lonlat: [37.5, 34.7] as [number, number] }] }],
+  } as unknown as StreetLinesDoc;
+  function Groups({ seen }: { seen: (g: CheckGroup[]) => void }) {
+    seen(useCheckGroups());
+    return null;
+  }
+  const show = (mode: AreaView["mode"]) => {
+    let groups: CheckGroup[] = [];
+    render(
+      <ChecksProvider>
+        <WorkspaceChecks
+          open={false}
+          area={{ polygons: area, mode } as unknown as AreaView}
+          railway={null}
+          streetLines={outside}
+          depots={null}
+          cargoBike={null}
+          pluginLines={null}
+          values={undefined}
+          designValues={undefined as never}
+          customRules={undefined as never}
+          onSetStop={undefined}
+          openLine={null}
+          editing={null}
+        />
+        <Groups seen={(g) => (groups = g)} />
+      </ChecksProvider>,
+    );
+    return () => groups.find((g) => g.source === "project-area")?.items.length ?? 0;
+  };
+
+  it("warns about a line outside a drawn area", async () => {
+    const count = show("drawn");
+    await waitFor(() => expect(count()).toBe(1));
+  });
+
+  it("stays quiet while the area follows the drawing, as it grows round the line on its own", async () => {
+    const count = show("auto");
+    await new Promise((r) => setTimeout(r, 50));
+    expect(count()).toBe(0);
   });
 });

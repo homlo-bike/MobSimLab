@@ -67,6 +67,7 @@ export const areaKo = {
   "aw.data.area": "프로젝트 영역: {names}. 가져오기는 이 다각형만 포함합니다, {area} km².",
   "aw.pop.none": "아직 프로젝트 구역이 없습니다. 프로젝트 환경설정에서 그리세요.",
   "aw.pop.box": "프로젝트 영역의 다각형: {km2} km². 가져오기는 이것들만 포함합니다.",
+  "aw.pop.view": "아직 프로젝트 영역이 없습니다. 가져오기는 보이는 지도 범위를 대상으로 합니다.",
   "aw.tiles.other": "지도 타일 {count}개",
   "aw.count.other": "다각형 {count}개",
   "aw.out.title": "프로젝트 영역 밖의 지도 데이터를 다운로드할까요?",

@@ -53,9 +53,11 @@ export interface PopulationOverview {
   };
 }
 
-export type ImportRequest =
+/** `view`: the map view the import covers in a project without an area yet (one that follows its drawing). */
+export type ImportRequest = (
   | { source: "worldpop"; year?: number; confidence?: Confidence }
-  | { source: "ghsl"; epoch?: number; resolution?: "3ss" | "30ss"; confidence?: Confidence };
+  | { source: "ghsl"; epoch?: number; resolution?: "3ss" | "30ss"; confidence?: Confidence }
+) & { view?: Bbox };
 
 /** What the planner says about an upload. */
 export interface LayerDetails {

@@ -68,6 +68,7 @@ export const areaIg = {
   "aw.data.area": "Mpaghara ọrụ: {names}. Mbubata na-ekpuchi naanị polygon ndị a, {area} km².",
   "aw.pop.none": "Enweghị mpaghara ọrụ ugbu a. See ya na Mmasị ọrụ.",
   "aw.pop.box": "Polygon nke mpaghara ọrụ: {km2} km². Mbubata na-ekpuchi naanị ha.",
+  "aw.pop.view": "Enweghị mpaghara ọrụ ugbu a: mbubata ga-ekpuchi maapụ ị na-ahụ.",
   "aw.tiles.other": "taịl maapụ {count}",
   "aw.count.other": "ọdịdị {count}",
   "aw.out.title": "Ibudata data maapụ na mpụga mpaghara ọrụ ahụ?",

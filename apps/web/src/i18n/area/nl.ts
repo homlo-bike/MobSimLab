@@ -69,6 +69,7 @@ export const areaNl = {
   "aw.data.area": "Projectgebied: {names}. De imports dekken alleen deze polygonen, {area} km².",
   "aw.pop.none": "Nog geen projectgebied. Teken het in Projectvoorkeuren.",
   "aw.pop.box": "De polygonen van het projectgebied: {km2} km². De imports dekken alleen die.",
+  "aw.pop.view": "Nog geen projectgebied: de import beslaat de kaart die u ziet.",
   "aw.tiles.one": "{count} kaarttegel",
   "aw.tiles.other": "{count} kaarttegels",
   "aw.count.one": "{count} polygoon",

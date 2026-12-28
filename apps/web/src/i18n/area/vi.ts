@@ -67,6 +67,7 @@ export const areaVi = {
   "aw.data.area": "Khu vực dự án: {names}. Dữ liệu nhập chỉ bao phủ các đa giác này, {area} km².",
   "aw.pop.none": "Chưa có khu vực dự án. Hãy vẽ trong Tuỳ chọn dự án.",
   "aw.pop.box": "Các đa giác của khu vực dự án: {km2} km². Dữ liệu nhập chỉ bao phủ chúng.",
+  "aw.pop.view": "Chưa có vùng dự án: việc nhập sẽ bao phủ bản đồ bạn đang xem.",
   "aw.tiles.other": "{count} ô bản đồ",
   "aw.count.other": "{count} đa giác",
   "aw.out.title": "Tải dữ liệu bản đồ bên ngoài khu vực dự án?",

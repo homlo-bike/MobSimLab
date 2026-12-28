@@ -67,6 +67,7 @@ export const areaSw = {
   "aw.data.area": "Eneo la mradi: {names}. Uingizaji unahusu poligoni hizi pekee, km² {area}.",
   "aw.pop.none": "Hakuna eneo la mradi bado. Lichore katika Mapendeleo ya mradi.",
   "aw.pop.box": "Poligoni za eneo la mradi: km² {km2}. Uingizaji unazihusu hizo pekee.",
+  "aw.pop.view": "Bado hakuna eneo la mradi: uingizaji utashughulikia ramani unayoona.",
   "aw.tiles.one": "kigae {count} cha ramani",
   "aw.tiles.other": "vigae {count} vya ramani",
   "aw.count.one": "poligoni {count}",

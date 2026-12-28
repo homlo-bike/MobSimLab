@@ -69,7 +69,8 @@ export function WorkspaceChecks({
       {open && <BrtChecks streetLines={streetLines} />}
       {open && <EmptyLineChecks streetLines={streetLines} editing={editing} />}
       {open && <CustomRuleChecks rules={customRules} streetLines={streetLines} railway={railway} />}
-      {area && (
+      {/* An area that follows the drawing grows round what is drawn on its own: nothing is outside it for long. */}
+      {area && area.mode !== "auto" && (
         <AreaChecks
           polygons={area.polygons}
           docs={{ streetLines, railway, depots, cargoBike, pluginLines }}

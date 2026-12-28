@@ -116,6 +116,21 @@ export function boxKm2(b: Bbox): number {
 }
 
 /**
+ * Purpose: the middle of a box, at most `maxKm2` of ground, with the box's shape; the box itself when it is no
+ * larger. Rounded in to 0.01°, so nearby views share what was read and it stays within `maxKm2`.
+ */
+export function middleOf(b: Bbox, maxKm2: number): Bbox {
+  const km2 = boxKm2(b);
+  if (km2 <= maxKm2) return b;
+  const k = Math.sqrt(maxKm2 / km2) / 2;
+  const [cx, cy] = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+  const [hw, hh] = [(b[2] - b[0]) * k, (b[3] - b[1]) * k];
+  const down = (x: number) => Math.floor(x * 100) / 100;
+  const up = (x: number) => Math.ceil(x * 100) / 100;
+  return [up(cx - hw), up(cy - hh), down(cx + hw), down(cy + hh)];
+}
+
+/**
  * Purpose: Overpass QL for every railway inside some boxes with their nodes (switches carry tags), and the
  * stations, halts and platforms there: what `GeodataReader.railAreaXml` reads from an import, for a project
  * without one. Inputs: boxes `[west, south, east, north]`, one per polygon of the project area.
@@ -592,21 +607,29 @@ export class StreetNetworkService {
   }
 
   /** Purpose: `railArea` with the ID of the import it comes from (null when it was read live). */
-  async railAreaWithImport(projectId: string): Promise<{ xml: string; importId: string | null } | null> {
+  async railAreaWithImport(
+    projectId: string,
+    view?: Bbox,
+  ): Promise<{ xml: string; importId: string | null } | null> {
     const got = this.imported ? await this.imported.railArea(projectId) : null;
     if (got) return got;
-    const xml = await this.railAreaLive(projectId);
+    const xml = await this.railAreaLive(projectId, view);
     return xml == null ? null : { xml, importId: null };
   }
 
-  /** Purpose: the railways of the project area read live, as `railArea` without an import. */
-  private async railAreaLive(projectId: string): Promise<string | null> {
+  /**
+   * Purpose: the railways of the project area read live, as `railArea` without an import; for a project without an
+   * area yet (one that follows its drawing, with nothing drawn), those of the map view `view`, cut to its middle.
+   */
+  private async railAreaLive(projectId: string, view?: Bbox): Promise<string | null> {
     const area = this.db ? await projectArea(this.db, projectId) : null;
-    if (!area) return null;
-    const all = area.polygons.flatMap((p) => {
-      const b = polygonsBox([p]);
-      return b ? [b] : [];
-    });
+    if (!area && !view) return null;
+    const all = area
+      ? area.polygons.flatMap((p) => {
+          const b = polygonsBox([p]);
+          return b ? [b] : [];
+        })
+      : [middleOf(view!, LIVE_RAIL_AREA_MAX_KM2)];
     // A box inside another (a Full town in a Main roads polygon) adds no ground: asked for once.
     const inside = (a: Bbox, o: Bbox) => o[0] <= a[0] && o[1] <= a[1] && o[2] >= a[2] && o[3] >= a[3];
     const boxes = all.filter(

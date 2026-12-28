@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { formatInt, useI18n } from "../../i18n/i18n";
 import { ConsoleBusy, JobProgress } from "../../shell/JobProgress";
 import type {
+  Bbox,
   Confidence,
   LatticeView,
   LayerDetails,
@@ -15,6 +16,7 @@ import type {
 import { canRetry, layerFraction, layerJobKey, layerStepIndex, layerStepText } from "./progress";
 import { drawLattice, legend, removeLattice, scaleTop } from "./mapLayer";
 import { engineErrorText } from "../../i18n/engine";
+import { mapViewBox } from "../area/viewBox";
 import { ConsoleLine, ConsoleNotice } from "../../shell/messageConsole";
 
 interface Props {
@@ -151,6 +153,7 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
         {editable && (
           <ImportSection
             overview={overview}
+            view={map ? () => mapViewBox(map) : null}
             busy={busy}
             latest={overview.layers.find((l) => l.id === lastImport) ?? null}
             onImport={(req) =>
@@ -219,11 +222,14 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
 
 function ImportSection({
   overview,
+  view,
   busy,
   latest,
   onImport,
 }: {
   overview: PopulationOverview;
+  /** The map view, imported in a project without an area yet (one that follows its drawing); null without a map. */
+  view: (() => Bbox | null) | null;
   busy: boolean;
   /** The layer this section last started: its progress, then what it brought or why it failed. */
   latest: PopulationLayer | null;
@@ -241,7 +247,8 @@ function ImportSection({
   const [epoch, setEpoch] = useState(nearest);
   const [resolution, setResolution] = useState<"3ss" | "30ss">("3ss");
   const [confidence, setConfidence] = useState<Confidence>("medium");
-  const blocked = !overview.area || (overview.areaKm2 ?? 0) > c.maxAreaKm2;
+  const inView = !overview.area && !!view?.();
+  const blocked = overview.area ? (overview.areaKm2 ?? 0) > c.maxAreaKm2 : !inView;
   return (
     <section
       aria-labelledby="pop-import"
@@ -250,9 +257,14 @@ function ImportSection({
       <h3 id="pop-import" className="font-semibold">
         {t("pop.import.title")}
       </h3>
-      {/* Why the import is off: no project area yet, or one larger than an import covers. */}
+      {/* Without a project area yet the import covers the map view; it is off without a map, or for an area larger
+          than an import covers. */}
       {!overview.area ? (
-        <p className="text-sm text-amber-800">{t("aw.pop.none")}</p>
+        inView ? (
+          <p className="text-sm text-slate-600">{t("aw.pop.view")}</p>
+        ) : (
+          <p className="text-sm text-amber-800">{t("aw.pop.none")}</p>
+        )
       ) : (
         blocked && (
           <p className="text-sm text-amber-800">{t("pop.area.tooLarge", { max: formatInt(c.maxAreaKm2) })}</p>
@@ -315,11 +327,15 @@ function ImportSection({
           blocked ||
           (source === "worldpop" && !(year >= c.worldpopYears.first && year <= c.worldpopYears.last))
         }
-        onClick={() =>
-          onImport(
-            source === "worldpop" ? { source, year, confidence } : { source, epoch, resolution, confidence },
-          )
-        }
+        onClick={() => {
+          const box = overview.area ? null : (view?.() ?? null);
+          onImport({
+            ...(source === "worldpop"
+              ? { source, year, confidence }
+              : { source, epoch, resolution, confidence }),
+            ...(box ? { view: box } : {}),
+          });
+        }}
       >
         {t("pop.import.start")}
       </button>
