@@ -271,6 +271,40 @@ fn level_crossings_on_the_street_close_for_the_trams_the_road_simulation_drives(
 }
 
 #[test]
+fn the_level_crossings_on_a_street_stretch_are_known() {
+    let mut spec = tram_line();
+    for (id, at) in [("mill-lane", 600.0), ("oak-road", 50.0)] {
+        spec.level_crossings.push(LevelCrossingSpec {
+            id: id.into(),
+            track: "e1".into(),
+            position_m: at,
+            rail_zone_m: 5.0,
+            approach_m: 300.0,
+            warning_time_s: 20.0,
+            protection: "traffic_signals".into(),
+            street_way: 1,
+            street_name: id.into(),
+            keep_clear_m: 3.0,
+            bus: true,
+            special_measures: vec![],
+            reopen_s: None,
+        });
+    }
+    let m = Model::compile(&spec).unwrap();
+    let p = plan(&m, &[common::metro_m1()], &PlanParams::default()).unwrap();
+    let s = sim(&m, &p);
+    // Mill Lane is on the street (100 m to 800 m into e1), Oak Road before it, on the railway.
+    let on: Vec<String> = s
+        .street_crossings(&[0])
+        .into_iter()
+        .map(|id| id.split('@').next().unwrap().to_string())
+        .collect();
+    assert_eq!(on, ["mill-lane"]);
+    assert!(s.street_crossings(&[]).is_empty());
+    assert!(s.street_crossings(&[7]).is_empty());
+}
+
+#[test]
 fn trams_queued_behind_one_stuck_in_traffic_wait_for_the_road_not_a_deadlock() {
     let (m, p) = day();
     let mut s = sim(&m, &p);

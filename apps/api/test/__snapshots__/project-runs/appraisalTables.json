@@ -130,6 +130,7 @@
   "previousModes": null,
   "base": "none",
   "uncosted": [],
+  "demandRidership": false,
   "notes": [
     "28 of 88 map tiles round the stations were left out, as on the page",
     "No World Bank employment ratio: 45 % of residents are counted as workers.",

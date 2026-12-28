@@ -4,11 +4,12 @@ import { join } from "node:path";
 import { Test } from "@nestjs/testing";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { OTHER_PROJECT } from "../src/agents/agent-call";
 import { KEEP_ALIVE_MS } from "../src/agents/keep-alive";
 import { mcpKeepAlive } from "../src/agents/mcp.controller";
 import { TILE_SOURCE, type TileSource } from "../src/agents/network.service";
+import { ScenariosService } from "../src/agents/scenarios.service";
 import { AppModule } from "../src/app.module";
 import { configureApp } from "../src/app.setup";
 import type { AppConfig } from "../src/config/env";
@@ -456,6 +457,16 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
   });
 
   it("keeps a slow tool call alive with leading spaces, and the answer still parses", async () => {
+    // Make the call slow on purpose: list_scenarios waits 50 ms before it reads the database. The keep-alive timer
+    // (every 1 ms) is started before the tool runs, so its first tick is due before the tool's wait ends and Node
+    // fires it first, whatever the machine's load. Without the wait, a fast answer could beat the first tick and
+    // no space would be written.
+    const scenarios = app.get(ScenariosService);
+    const list = scenarios.list.bind(scenarios);
+    const slow = vi.spyOn(scenarios, "list").mockImplementation(async (userId) => {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      return list(userId);
+    });
     mcpKeepAlive.everyMs = 1;
     try {
       const r = await request(server())
@@ -478,10 +489,12 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       expect(r.status).toBe(200);
       expect(r.headers["content-type"]).toMatch(/^application\/json/);
       const text = r.body as string;
+      expect(slow).toHaveBeenCalledTimes(1);
       expect(text.startsWith(" ")).toBe(true);
       expect(JSON.parse(text).result.isError).not.toBe(true);
     } finally {
       mcpKeepAlive.everyMs = KEEP_ALIVE_MS;
+      slow.mockRestore();
     }
   });
 

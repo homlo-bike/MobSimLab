@@ -288,12 +288,19 @@ export interface ProjectsCore {
   listsChanged(id: string, also?: readonly string[], everyone?: boolean): Promise<void>;
   get(actor: ProjectActor, id: string): Promise<ProjectSummary>;
   asSeenBy<T extends { kind: string; doc: unknown } | null>(actor: ProjectActor, d: T): Promise<T>;
-  /** Tells the listeners of `onDrawingSaved` that a part of a project changed. */
-  drawingSaved(projectId: string, kind: DrawingKind, doc: unknown): void;
+  /** Tells the listeners of `onDrawingSaved` that a part of a project changed; done when their marks are kept. */
+  drawingSaved(projectId: string, kind: DrawingKind, doc: unknown): Promise<void>;
 }
 
-/** Called after a part of a project was saved with a change (projects.service.ts `onDrawingSaved`). */
-export type DrawingSavedListener = (projectId: string, kind: DrawingKind, doc: unknown) => void;
+/**
+ * Called after a part of a project was saved with a change (projects.service.ts `onDrawingSaved`). A listener that
+ * returns a promise is waited for before the save answers.
+ */
+export type DrawingSavedListener = (
+  projectId: string,
+  kind: DrawingKind,
+  doc: unknown,
+) => void | Promise<void>;
 
 /** Called after the planner set or cleared a project's country (projects.service.ts `onCountryChanged`). */
 export type CountryChangedListener = (projectId: string, code: string | null) => void;
@@ -323,14 +330,21 @@ export class ProjectsService {
       listsChanged: (...a) => this.listsChanged(...a),
       get: (...a) => this.get(...a),
       asSeenBy: (...a) => this.asSeenBy(...a),
-      drawingSaved: (...a) => {
+      drawingSaved: async (...a) => {
+        const waits: Promise<void>[] = [];
         for (const l of this.savedListeners) {
           try {
-            l(...a);
+            const w = l(...a);
+            if (w) waits.push(w);
           } catch (e) {
             this.logger.warn(`A listener of saved drawings failed: ${(e as Error).message}`);
           }
         }
+        for (const r of await Promise.allSettled(waits))
+          if (r.status === "rejected")
+            this.logger.warn(
+              `A listener of saved drawings failed: ${(r.reason as Error)?.message ?? String(r.reason)}`,
+            );
       },
     };
     this.memberService = new ProjectMembersService(core);
@@ -373,8 +387,10 @@ export class ProjectsService {
 
   /**
    * Purpose: be told after each saved part of a project that changed (the person's save, an agent's, an accepted
-   * proposal), outside its transaction. The listener must not throw or wait; it starts its own work in the
-   * background (projects/area-facts.ts: the country of the first thing drawn).
+   * proposal), outside its transaction. The listener must not throw. Work that may take long it starts in the
+   * background and returns nothing (projects/area-facts.ts: the country of the first thing drawn). A short write
+   * that whoever saved must see once the save answers it returns as a promise, and the save waits for it
+   * (projects/area-keeper.ts: the mark that the automatic area must be worked out again).
    */
   onDrawingSaved(listener: DrawingSavedListener): void {
     this.savedListeners.push(listener);

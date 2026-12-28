@@ -14,7 +14,8 @@ them) with the times its trains close the street. Here:
 - **Trains of the railway run.** When the railway runs with the road run (its trams in the streets), the
   rail kernel's own trains close the crossings it knows, as they come (``live``): yellow while its barriers
   are lowering, red while closed. Crossings it does not know keep the timetable's closures, and so do all
-  of them if the kernel stops.
+  of them if the kernel stops. A crossing on a street where its trams drive in the traffic stays open: the
+  tram crosses that street in a junction, as street traffic (``trams.Trams.crossing_states``).
 - **What it cost.** Each crossing reports its closures in the run, how long it was closed and its longest
   queue; the street line vehicles' time lost there shows among the places they lost time.
 
