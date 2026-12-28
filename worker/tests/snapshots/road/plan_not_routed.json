@@ -1,0 +1,15 @@
+{
+ "circuit_m": 0.0,
+ "color": "#1e8a4f",
+ "cycle_s": 0.0,
+ "energy": "battery",
+ "index": 1,
+ "mode": "bus",
+ "name": "Line 1",
+ "notes": [],
+ "problem": "it has fewer than two points or is not routed",
+ "problem_msg": {
+  "key": "road.problem.notRouted"
+ },
+ "vehicles": []
+}
