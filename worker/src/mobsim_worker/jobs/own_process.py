@@ -65,9 +65,14 @@ def _main(
     context: dict[str, Any],
 ) -> None:
     """The step's process: log as the worker does, run ``fn(*args, reporter)`` and send back what it gave."""
-    from mobsim_worker.main import configure_logging  # noqa: PLC0415 (only in the step's process)
+    from mobsim_worker.config import ConfigError, load_config  # noqa: PLC0415 (only in the step's process)
+    from mobsim_worker.main import configure_logging  # noqa: PLC0415
 
-    configure_logging()
+    # With the worker's settings (the environment it was started with), warnings go to the database too.
+    try:
+        configure_logging(load_config())
+    except ConfigError:
+        configure_logging()
     structlog.contextvars.bind_contextvars(**context)
     try:
         out = fn(*args, _PipeReporter(pipe, stop, parent))
