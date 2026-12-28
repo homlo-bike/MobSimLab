@@ -7,6 +7,8 @@ import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
 import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResults";
 import { useScenarioRiders } from "./useScenarioRiders";
+import { useNetworkData } from "./useNetworkData";
+import { useLiveProject } from "./useLiveProject";
 import { useRunTimetable } from "./useRunTimetable";
 import type { RunTimetable } from "../features/timetables/runTimetable";
 import { useStoryMap } from "./useStoryMap";
@@ -15,10 +17,6 @@ import { useCommentNavigation } from "./useCommentNavigation";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs } from "./WorkspaceTabs";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { schematicNetwork } from "../features/schematic/lines";
-import { periodWindows, transitOf } from "../features/demand/bundle";
-import { lineDepartures, withFrequency } from "../features/demand/ridership";
-import { paramValue as benefitParam } from "../features/benefits/params";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
 import {
@@ -28,10 +26,8 @@ import {
   RunSourceNotice,
   runTime,
 } from "../projects/CalcProgress";
-import { projectTimetable } from "../features/benefits/timetable";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
-import type { PluginLineInput } from "../features/journey-planner/network";
 import type { Timetable } from "../features/journey-planner/types";
 import type { Network } from "../features/railways/types";
 import type { LinePaths } from "../features/railways/linePaths";
@@ -47,7 +43,7 @@ import type { JunctionSetup, StreetSetup } from "../features/street-setup/types"
 import { formatDateTime, useI18n } from "../i18n/i18n";
 import { engineErrorText } from "../i18n/engine";
 import type { MessageKey } from "../i18n/messages";
-import { lineToolId, pluginLineOf, type PluginLinesDoc, type SavedPluginLine } from "../kits/saved";
+import type { PluginLinesDoc } from "../kits/saved";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { pluginTabs } from "../plugins/registry";
 import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
@@ -98,19 +94,10 @@ import { SimulationFindingsProvider } from "../features/capacity/simulationFindi
 import type { SimView } from "./SimulatorPanel";
 import type { GisView } from "./GisTools";
 import { STATIC_VIEWER } from "../static/mode";
-import {
-  LiveSelectionContext,
-  type Peer,
-  peerColor,
-  type Selected,
-  useDeviceOnline,
-  useLive,
-  useProjectsFeed,
-} from "../collab/live";
+import { LiveSelectionContext, type Peer, type Selected, useProjectsFeed } from "../collab/live";
 import { peopleOf } from "../collab/PeopleBar";
 import { ShareReport } from "../collab/ShareReport";
 import { useAgentChat } from "../features/agent-chat/chat";
-import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
 import { useCommentNotices } from "../features/comments/notices";
@@ -143,7 +130,6 @@ const NO_JUNCTIONS: JunctionSetup[] = [];
 const NO_STREET_LINES: SavedStreetLine[] = [];
 
 const NO_REGIONS: Region[] = [];
-const NO_PLUGIN_LINES: Record<string, SavedPluginLine> = {};
 const NO_DEPOTS: SavedDepot[] = [];
 
 /**
@@ -340,86 +326,28 @@ export function Workspace({
   // The drawings as the scenario chosen under Map layers shows them: the map, the tools and the tables see only
   // its objects, and their changes are merged back into the whole drawings (features/scenarios).
   const { drawings, scenarios } = useScenarios(allDrawings, projectId, editable, t("scn2.default"));
-  // Who else has the project open and where, and the drawings they save, over one WebSocket (10 §1.2).
-  // Who saved each kind last, for the colour of the check mark's pulse.
-  const savedBy = useRef(new Map<string, string | null>());
-  const live = useLive(projectId, !STATIC_VIEWER && !!project, (x) => {
-    if (!DRAWING_KINDS.has(x.kind as DrawingKind)) return;
-    savedBy.current.set(x.kind, x.by?.id ?? null);
-    // A save an agent made names the agent and the person it works for.
-    const who = x.agent
-      ? t("live.agentFor", { client: x.agent.client, name: x.by?.displayName || t("save.someone") })
-      : (x.by?.displayName ?? null);
-    drawings.remoteSaved(x.kind as DrawingKind, x.version, who);
+  // Who else has the project open and where, the drawings they save, the device's network and the save check
+  // mark's pulse when someone else's drawing loaded here (useLiveProject.ts).
+  const { live, online, changedNote } = useLiveProject({
+    api,
+    projectId,
+    open: !!project,
+    drawings,
+    allDrawings,
   });
-  // The device's network, which the save symbol shows at once; once it and the server are back, saves waiting to
-  // try again go at once.
-  const online = useDeviceOnline();
-  const resume = useRef(allDrawings.resume);
-  resume.current = allDrawings.resume;
-  useEffect(() => {
-    if (online && live.link === "up") resume.current();
-  }, [online, live.link]);
   // New comments and replies on all the person's projects; read again when this project's comments change.
   const notices = useCommentNotices(noticesApi, live.commentsPing);
   // The object selected in the tool in use, which the others see outlined on the map.
   const [selected, setSelected] = useState<Selected | null>(null);
   const people = useMemo(() => peopleOf(live.peers, userId), [live.peers, userId]);
-  // Someone else's drawing loaded here: the save check mark pulses for a few seconds in that person's colour, so a
-  // tool opening again is no surprise. Its tooltip and the screen reader say who saved what.
-  const [changedNote, setChangedNote] = useState<{ text: string; colour: string } | null>(null);
-  useEffect(() => {
-    const c = drawings.changed;
-    if (!c) return;
-    const by = savedBy.current.get(c.kind);
-    setChangedNote({
-      colour: by ? peerColor(by) : "#0284c7",
-      text: t("live.changed", {
-        who: c.by ?? t("save.someone"),
-        // Not every kind has a name of its own.
-        drawing:
-          t(`drawing.${c.kind}` as MessageKey) === `drawing.${c.kind}`
-            ? t("live.otherData")
-            : t(`drawing.${c.kind}` as MessageKey),
-      }),
-    });
-    const timer = window.setTimeout(() => setChangedNote(null), 5000);
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per change loaded
-  }, [drawings.changed]);
   // Map data the tools read live, outside the project's imports, said once (useLiveDataNote.ts).
   const { liveData, liveNote, hideLiveNote } = useLiveDataNote(projectId);
-  // A new session (Try again after a refused save loads it) sends what was refused once more.
-  const firstApi = useRef(api);
-  useEffect(() => {
-    if (api !== firstApi.current && drawings.status === "failed") drawings.retry();
-    firstApi.current = api;
-    // Only a new API client (a new CSRF token) is a reason to try again.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new API client (a new CSRF token) is a reason to try again
-  }, [api]);
   const streetLines = drawings.doc<StreetLinesDoc>("street-lines");
   const railway = drawings.doc<Network>("railway");
   // The railway the map's backdrop layers (network, pinned layers, helpers, fleet homes) are built from: held while
   // this page is in the background, so a tab left open there does not build it on the server again for each save
   // made in another tab, only once for the latest when it is shown again (useHeldWhileHidden).
   const backdropRailway = useHeldWhileHidden(railway);
-  // Cable car and ferry lines of the plugin tools, per tool: the drawing, the line the journey
-  // planner rides and the shape the noise map needs.
-  // Lines drawn with the tools of a plugin that is now off stay in the project but are not shown or counted
-  // until the plugin is on again. A tool's further lines are kept under `<tool id>-2`, `<tool id>-3`…
-  const pluginDoc = drawings.doc<PluginLinesDoc>("plugin-lines")?.tools ?? NO_PLUGIN_LINES;
-  const toolOn = useMemo(() => {
-    const on = PLUGIN_TOOLS.map((x) => x.id);
-    return (key: string) => lineToolId(key, on) !== null;
-  }, [PLUGIN_TOOLS]);
-  const pluginSaved = useMemo(() => {
-    const kept = Object.entries(pluginDoc).filter(([key]) => toolOn(key));
-    return kept.length === Object.keys(pluginDoc).length ? pluginDoc : Object.fromEntries(kept);
-  }, [pluginDoc, toolOn]);
-  const pluginLines: Record<string, PluginLineInput | null> = useMemo(
-    () => Object.fromEntries(Object.entries(pluginSaved).map(([id, x]) => [id, pluginLineOf(x)])),
-    [pluginSaved],
-  );
   // The trains of the rail service lines as last published in the railway tool, for the journey planner.
   const railLines = drawings.doc<Timetable>("rail-timetable");
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
@@ -442,6 +370,19 @@ export function Workspace({
   const benefitsDoc = drawings.doc<BenefitsDoc>("benefits");
   // Project preferences: assumption values the project changes, such as the delays in traffic.
   const preferences = drawings.doc<PreferencesDoc>("preferences");
+  // The plugin tools' lines, the drawn stations, the published network's timetable, the run's ridership as the
+  // timetable moved it and the on-demand zones, as the tabs read them (useNetworkData.ts).
+  const { pluginSaved, pluginLineList, stationNet, networkTimetable, usedRidership, demandZoneList } =
+    useNetworkData({
+      pluginDoc: drawings.doc<PluginLinesDoc>("plugin-lines"),
+      pluginTools: PLUGIN_TOOLS,
+      railway,
+      streetLines,
+      railLines,
+      preferences,
+      runRidership,
+      demandZones,
+    });
   // Run saves the timetable of the scenario shown's service lines (useRunTimetable.ts).
   const saveRunTimetable = useRunTimetable({
     railway,
@@ -456,19 +397,6 @@ export function Workspace({
   // How the project shows each design rule's findings in Checks (Project preferences → Design rules).
   const checkSettings = useMemo(() => checkSettingsFrom(preferences), [preferences]);
 
-  // The drawn stations as the network map has them, for the journey planner's step-free stops, bike and car
-  // parking and tariff zones.
-  const pluginLinesKey = JSON.stringify(Object.values(pluginLines).filter((l) => l !== null));
-  const stationNet = useMemo(
-    () =>
-      schematicNetwork(
-        railway,
-        streetLines,
-        JSON.parse(pluginLinesKey) as PluginLineInput[],
-        preferences?.values,
-      ),
-    [railway, streetLines, pluginLinesKey, preferences?.values],
-  );
   // The results as last calculated, whether they are out of date, the calculation Run starts, and Cancel
   // (useCalculatedResults.ts).
   const {
@@ -837,35 +765,8 @@ export function Workspace({
     <BottomTabs tabs={barTabs} tab={barTab} onTab={onTab} label={tabLabel} icon={tabIconAt} />
   );
 
-  // The whole published network for the benefit tables, with the cost tables' line ids.
-  const pluginKey = JSON.stringify(pluginLines);
-  const networkTimetable = useMemo(
-    () =>
-      projectTimetable(
-        streetLines?.lines ?? [],
-        railLines ?? null,
-        Object.values(pluginLines).filter((l): l is PluginLineInput => l !== null),
-      ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `pluginKey` stands for the plugin lines
-    [streetLines, railLines, pluginKey],
-  );
-  // The run's ridership, moved with the frequency elasticity on lines whose timetable changed since (#336).
   // The last finished access-to-opportunities result of the GIS tab, for who gains in the appraisal (#306).
   const [accessResult, setAccessResult] = useState<AccessResult | null>(null);
-  const usedRidership = useMemo(() => {
-    if (!runRidership?.departures) return runRidership;
-    const w = periodWindows(preferences);
-    const hours = Object.fromEntries(Object.entries(w).map(([k, [a, b]]) => [k, (b - a) / 3600]));
-    const now = lineDepartures(transitOf(networkTimetable, preferences).lines, hours);
-    const e = benefitParam("benefit.ridership.frequency_elasticity", "*", preferences?.values)[1];
-    return withFrequency(runRidership, now, e);
-  }, [runRidership, networkTimetable, preferences]);
-
-  // The same list while the lines do not change: the journey planner redraws its network when it changes.
-  const pluginLineList = useMemo(
-    () => Object.values(pluginLines).filter((l): l is PluginLineInput => l !== null),
-    [pluginLines],
-  );
 
   if (createOnPhone && !missing) return <CreateOnPhone top={top} bottomTabs={bottomTabs} />;
 
@@ -882,12 +783,6 @@ export function Workspace({
         </main>
       </div>
     );
-
-  // On-demand zones of a plugin that is now off are left out of the journey planner too.
-  const demandZoneList = Object.entries(demandZones)
-    .filter(([id]) => toolOn(id))
-    .map(([, z]) => z)
-    .filter((z): z is DemandZone => z !== null);
 
   const body = (
     <div className="flex h-full flex-col overflow-clip">
