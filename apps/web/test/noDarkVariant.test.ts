@@ -23,7 +23,7 @@ describe("dark mode", () => {
     const found = sources(SRC).flatMap((f) =>
       readFileSync(f, "utf8")
         .split("\n")
-        .flatMap((line, i) => (/(^|[\s"'`])dark:[a-z]/.test(line) ? [`${relative(SRC, f)}:${i + 1}`] : [])),
+        .flatMap((line, i) => (/(^|[\s"'`:])dark:[a-z]/.test(line) ? [`${relative(SRC, f)}:${i + 1}`] : [])),
     );
     expect(found).toEqual([]);
   });
