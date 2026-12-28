@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { focusWhenShown, takePopulation, wantPopulation } from "../src/workspace/linkFocus";
+import { focusWhenShown, populationAsked, populationShown, wantPopulation } from "../src/workspace/linkFocus";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -46,13 +46,15 @@ describe("where a link to another tab lands", () => {
     expect(document.activeElement).not.toBe(heading);
   });
 
-  it("takes the Population ask once, and not after ten seconds", () => {
+  it("keeps the Population ask until the panel took focus, and not after ten seconds", () => {
     vi.useFakeTimers();
     wantPopulation();
-    expect(takePopulation()).toBe(true);
-    expect(takePopulation()).toBe(false);
+    expect(populationAsked()).toBe(true);
+    expect(populationAsked()).toBe(true);
+    populationShown();
+    expect(populationAsked()).toBe(false);
     wantPopulation();
     vi.advanceTimersByTime(11_000);
-    expect(takePopulation()).toBe(false);
+    expect(populationAsked()).toBe(false);
   });
 });

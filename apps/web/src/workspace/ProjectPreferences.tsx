@@ -655,13 +655,17 @@ function PreferencesLayout({
   const shownId = useRef(current?.id);
   shownId.current = current?.id;
   useEffect(() => {
-    if (!focusOnShow.delete(projectId)) return;
-    return focusWhenShown(() => {
-      const body = shownId.current ? bodies.current.get(shownId.current) : undefined;
-      if (!body) return null;
-      const scroll = body.parentElement ?? body;
-      return { focus: body.querySelector<HTMLElement>("h2, h3") ?? body, scroll };
-    });
+    if (!focusOnShow.has(projectId)) return;
+    return focusWhenShown(
+      () => {
+        const body = shownId.current ? bodies.current.get(shownId.current) : undefined;
+        if (!body) return null;
+        const scroll = body.parentElement ?? body;
+        return { focus: body.querySelector<HTMLElement>("h2, h3") ?? body, scroll };
+      },
+      undefined,
+      () => focusOnShow.delete(projectId),
+    );
   }, [projectId]);
   useEffect(() => {
     if (!showSection) return;

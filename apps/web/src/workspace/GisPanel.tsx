@@ -14,7 +14,7 @@ import type { RegionsDoc } from "../features/benefits/regions";
 import type { GtfsNetworkDoc } from "../features/gtfs/types";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import type { GisView } from "./GisTools";
-import { focusWhenShown, takePopulation } from "./linkFocus";
+import { focusWhenShown, populationAsked, populationShown } from "./linkFocus";
 import type { PreferencesDoc } from "./preferences";
 import type { Drawings } from "./useDrawings";
 
@@ -91,7 +91,7 @@ export function GisPanel({
   // "Open GIS › Population" in Suggest lines: the Population panel, under the regions, comes into view with focus.
   const populationBox = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (gis !== "regions" || !takePopulation()) return;
+    if (gis !== "regions" || !populationAsked()) return;
     const box = () => populationBox.current;
     // Its heading once the layers load; the panel's box when they never do (a load error).
     return focusWhenShown(
@@ -100,6 +100,7 @@ export function GisPanel({
         return heading ? { focus: heading, scroll: box() ?? heading } : null;
       },
       () => (box() ? { focus: box()! } : null),
+      populationShown,
     );
   }, [gis]);
   return (
