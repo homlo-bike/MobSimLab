@@ -30,5 +30,10 @@ export const resultsIg = {
   "results.waitingMapData": "Na-eche data maapụ si na OpenStreetMap",
   "results.done": "Emechaala",
   "results.staleBar":
+    "Tebụl, ọnụ ahịa, usoro oge na eserese emechaala ochie: ọrụ a agbanweela kemgbe a gbakọrọ ha.",
+  "results.notCalculated": "Agbakọbeghị ya: ọ nweghị ihe a gbakọrọ site n’okporo ụzọ ụgbọ oloko a.",
+  "results.notCalculatedRun":
+    "Agbakọbeghị ya: ọ nweghị ihe a gbakọrọ site n’okporo ụzọ ụgbọ oloko a. Gbaa na Sim Lab iji gbakọọ ya.",
+  "results.staleBarRun":
     "Tebụl, ọnụ ahịa, usoro oge na eserese emechaala ochie: ọrụ a agbanweela kemgbe a gbakọrọ ha. Gbaa na Sim Lab iji melite ha.",
 } satisfies ResultsMessages;

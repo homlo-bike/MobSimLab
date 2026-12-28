@@ -30,5 +30,10 @@ export const resultsIt = {
   "results.waitingMapData": "In attesa dei dati cartografici da OpenStreetMap",
   "results.done": "Fatto",
   "results.staleBar":
+    "Tabelle, costi, orari e schema non sono aggiornati: il progetto è cambiato dopo il calcolo.",
+  "results.notCalculated": "Non ancora calcolato: da questa ferrovia non è stato ancora calcolato nulla.",
+  "results.notCalculatedRun":
+    "Non ancora calcolato: da questa ferrovia non è stato ancora calcolato nulla. Esegui in Sim Lab per calcolarlo.",
+  "results.staleBarRun":
     "Tabelle, costi, orari e schema non sono aggiornati: il progetto è cambiato dopo il calcolo. Esegui in Sim Lab per aggiornarli.",
 } satisfies ResultsMessages;

@@ -31,6 +31,11 @@ export const resultsEn = {
   "results.waitingMapData": "Waiting for map data from OpenStreetMap",
   "results.done": "Done",
   "results.staleBar":
+    "Tables, costs, timetables and schematic are out of date: the project has changed since they were worked out.",
+  "results.notCalculated": "Not calculated yet: nothing has been worked out from this railway.",
+  "results.notCalculatedRun":
+    "Not calculated yet: nothing has been worked out from this railway. Run in Sim Lab to work it out.",
+  "results.staleBarRun":
     "Tables, costs, timetables and schematic are out of date: the project has changed since they were worked out. Run in Sim Lab to update them.",
 };
 

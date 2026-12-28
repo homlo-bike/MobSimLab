@@ -30,5 +30,10 @@ export const resultsSw = {
   "results.waitingMapData": "Inasubiri data ya ramani kutoka OpenStreetMap",
   "results.done": "Imekamilika",
   "results.staleBar":
+    "Majedwali, gharama, ratiba na mchoro vimepitwa na wakati: mradi umebadilika tangu vilipokokotolewa.",
+  "results.notCalculated": "Bado haijakokotolewa: hakuna kilichokokotolewa kutoka kwa reli hii bado.",
+  "results.notCalculatedRun":
+    "Bado haijakokotolewa: hakuna kilichokokotolewa kutoka kwa reli hii bado. Endesha katika Sim Lab kuikokotoa.",
+  "results.staleBarRun":
     "Majedwali, gharama, ratiba na mchoro vimepitwa na wakati: mradi umebadilika tangu vilipokokotolewa. Endesha katika Sim Lab kuzisasisha.",
 } satisfies ResultsMessages;

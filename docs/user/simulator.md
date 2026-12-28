@@ -7,7 +7,7 @@ To run your street lines in traffic, from their depots and back, see [Road simul
 ## Start
 
 1. Open a project and click **Simulator** in the top bar. **Test the system** is the first view of the panel.
-2. The test always runs on what is drawn in the project: the railway drawn in the [railway tool](railway-tool.md) and its service lines, and the project's [street lines](street-line-tool.md), as saved. The test builds the railway with its terrain heights, as the Tables tab does, and plans the lines as **Publish timetable** does: same stops, train, headways, peaks and stabling. Lines without two stops or a train are left out. **Run the test** needs a service line with at least two stops and a train, or a routed street line with at least two stops; until then the panel says what is missing. A drawing with errors is not tested; the panel says to fix it in the railway tool first. You do not need to publish the timetable first.
+2. The test always runs on what is drawn in the project: the railway drawn in the [railway tool](railway-tool.md) and its service lines, and the project's [street lines](street-line-tool.md), as saved. The test builds the railway with its terrain heights, as the Tables tab does, and plans the lines as the railway tool's service lines are planned: same stops, train, headways, peaks and stabling. Lines without two stops or a train are left out. **Run the test** needs a service line with at least two stops and a train, or a routed street line with at least two stops; until then the panel says what is missing. A drawing with errors is not tested; the panel says to fix it in the railway tool first. You do not need to publish the timetable first.
 3. Pick a **period**: morning peak 07:00–09:00, midday 11:00–13:00, evening peak 16:00–18:00, evening 20:00–22:00, or **Other** to type the times.
 4. Leave **Passenger loads** on to see how full the vehicles get (see below).
 5. Leave **Also find the most trains each line can carry** on to try other frequencies (it takes longer: one more test per frequency).
@@ -113,7 +113,7 @@ The replay is worked out when the test has finished; on a large network this tak
 - `return_offset_s`: `null` to let the planner choose;
 - `priority` (optional, 0 when absent): where lines share track, a train of a higher number keeps its time and a lower one waits in a station for it to pass. Service lines take it from their mode: 4 high-speed, 3 long-distance, 2 regional, 1 commuter rail, 0 the rest.
 
-A lines file can also hold the railway tool's service lines, `{"service_lines": [ ... ]}`, in the form **Publish timetable** sends them to the planner (`rail_plan::ServiceLine`). Each may give `dwell_s`, `turnback_s`, `supplement_share`, `accel_ms2` and `decel_ms2`; absent ones take the mode's values.
+A lines file can also hold the railway tool's service lines, `{"service_lines": [ ... ]}`, in the form Run sends them to the planner (`rail_plan::ServiceLine`). Each may give `dwell_s`, `turnback_s`, `supplement_share`, `accel_ms2` and `decel_ms2`; absent ones take the mode's values.
 
 ## Not yet
 

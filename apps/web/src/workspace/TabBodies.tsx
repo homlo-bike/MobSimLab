@@ -120,7 +120,8 @@ export function TabBodies({
               place={climateAt}
               climateLines={climateLines}
               onTab={onTab}
-              onOpenSimLab={resultsStale && editable ? () => onTab("simulator") : null}
+              stale={resultsStale}
+              onOpenSimLab={editable ? () => onTab("simulator") : null}
               chatSharing={agentChat ? <AgentChatSharing chat={agentChat} /> : null}
               mapData={
                 <MapDataPanel

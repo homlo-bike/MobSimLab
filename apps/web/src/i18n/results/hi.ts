@@ -28,6 +28,10 @@ export const resultsHi = {
   "results.min": "{n} मि",
   "results.waitingMapData": "OpenStreetMap से मानचित्र डेटा की प्रतीक्षा है",
   "results.done": "पूरा हुआ",
-  "results.staleBar":
+  "results.staleBar": "तालिकाएँ, लागतें, समय-सारणियाँ और आरेख पुराने हैं: गणना के बाद परियोजना बदल गई है।",
+  "results.notCalculated": "अभी गणना नहीं हुई: इस रेलवे से अभी तक कुछ भी नहीं निकाला गया है।",
+  "results.notCalculatedRun":
+    "अभी गणना नहीं हुई: इस रेलवे से अभी तक कुछ भी नहीं निकाला गया है। गणना के लिए Sim Lab में चलाएँ।",
+  "results.staleBarRun":
     "तालिकाएँ, लागतें, समय-सारणियाँ और आरेख पुराने हैं: गणना के बाद परियोजना बदल गई है। इन्हें अद्यतन करने के लिए Sim Lab में चलाएँ।",
 } satisfies ResultsMessages;

@@ -29,5 +29,10 @@ export const resultsFa = {
   "results.waitingMapData": "در انتظار داده‌های نقشه از OpenStreetMap",
   "results.done": "انجام شد",
   "results.staleBar":
+    "جدول‌ها، هزینه‌ها، برنامه‌های حرکت و شِما قدیمی هستند: پروژه پس از محاسبه تغییر کرده است.",
+  "results.notCalculated": "هنوز محاسبه نشده: هنوز چیزی از این راه‌آهن محاسبه نشده است.",
+  "results.notCalculatedRun":
+    "هنوز محاسبه نشده: هنوز چیزی از این راه‌آهن محاسبه نشده است. برای محاسبه، در Sim Lab اجرا کنید.",
+  "results.staleBarRun":
     "جدول‌ها، هزینه‌ها، برنامه‌های حرکت و شِما قدیمی هستند: پروژه پس از محاسبه تغییر کرده است. برای به‌روزرسانی، در Sim Lab اجرا کنید.",
 } satisfies ResultsMessages;

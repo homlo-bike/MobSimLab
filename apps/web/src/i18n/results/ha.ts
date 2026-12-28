@@ -30,5 +30,10 @@ export const resultsHa = {
   "results.waitingMapData": "Ana jiran bayanan taswira daga OpenStreetMap",
   "results.done": "An gama",
   "results.staleBar":
+    "Jadawali, kuɗaɗe, jadawalin lokaci da zane sun tsufa: aikin ya canza tun bayan lissafi.",
+  "results.notCalculated": "Ba a ƙididdige ba tukuna: ba a ƙididdige komai daga wannan layin dogo ba tukuna.",
+  "results.notCalculatedRun":
+    "Ba a ƙididdige ba tukuna: ba a ƙididdige komai daga wannan layin dogo ba tukuna. Gudanar a Sim Lab don lissafa shi.",
+  "results.staleBarRun":
     "Jadawali, kuɗaɗe, jadawalin lokaci da zane sun tsufa: aikin ya canza tun bayan lissafi. Gudanar a Sim Lab don sabunta su.",
 } satisfies ResultsMessages;

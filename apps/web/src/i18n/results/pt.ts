@@ -30,5 +30,10 @@ export const resultsPt = {
   "results.waitingMapData": "A aguardar dados do mapa do OpenStreetMap",
   "results.done": "Concluído",
   "results.staleBar":
+    "As tabelas, os custos, os horários e o esquema estão desatualizados: o projeto mudou desde o cálculo.",
+  "results.notCalculated": "Ainda não calculado: nada foi calculado a partir desta ferrovia.",
+  "results.notCalculatedRun":
+    "Ainda não calculado: nada foi calculado a partir desta ferrovia. Execute no Sim Lab para calculá-lo.",
+  "results.staleBarRun":
     "As tabelas, os custos, os horários e o esquema estão desatualizados: o projeto mudou desde o cálculo. Execute no Sim Lab para atualizá-los.",
 } satisfies ResultsMessages;

@@ -29,6 +29,10 @@ export const resultsId = {
   "results.min": "{n} mnt",
   "results.waitingMapData": "Menunggu data peta dari OpenStreetMap",
   "results.done": "Selesai",
-  "results.staleBar":
+  "results.staleBar": "Tabel, biaya, jadwal, dan skema sudah usang: proyek telah berubah sejak dihitung.",
+  "results.notCalculated": "Belum dihitung: belum ada yang dihitung dari jalur kereta ini.",
+  "results.notCalculatedRun":
+    "Belum dihitung: belum ada yang dihitung dari jalur kereta ini. Jalankan di Sim Lab untuk menghitungnya.",
+  "results.staleBarRun":
     "Tabel, biaya, jadwal, dan skema sudah usang: proyek telah berubah sejak dihitung. Jalankan di Sim Lab untuk memperbaruinya.",
 } satisfies ResultsMessages;

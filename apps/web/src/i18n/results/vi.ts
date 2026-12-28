@@ -29,6 +29,10 @@ export const resultsVi = {
   "results.min": "{n} phút",
   "results.waitingMapData": "Đang chờ dữ liệu bản đồ từ OpenStreetMap",
   "results.done": "Xong",
-  "results.staleBar":
+  "results.staleBar": "Bảng, chi phí, lịch chạy tàu và sơ đồ đã cũ: dự án đã thay đổi kể từ khi tính.",
+  "results.notCalculated": "Chưa tính: chưa có gì được tính từ tuyến đường sắt này.",
+  "results.notCalculatedRun":
+    "Chưa tính: chưa có gì được tính từ tuyến đường sắt này. Chạy trong Sim Lab để tính.",
+  "results.staleBarRun":
     "Bảng, chi phí, lịch chạy tàu và sơ đồ đã cũ: dự án đã thay đổi kể từ khi tính. Chạy trong Sim Lab để cập nhật.",
 } satisfies ResultsMessages;

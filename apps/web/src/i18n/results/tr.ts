@@ -30,5 +30,10 @@ export const resultsTr = {
   "results.waitingMapData": "OpenStreetMap harita verileri bekleniyor",
   "results.done": "Tamamlandı",
   "results.staleBar":
+    "Tablolar, maliyetler, tarifeler ve şema güncel değil: proje hesaplamadan sonra değişti.",
+  "results.notCalculated": "Henüz hesaplanmadı: bu demiryolundan henüz hiçbir şey hesaplanmadı.",
+  "results.notCalculatedRun":
+    "Henüz hesaplanmadı: bu demiryolundan henüz hiçbir şey hesaplanmadı. Hesaplamak için Sim Lab'de çalıştırın.",
+  "results.staleBarRun":
     "Tablolar, maliyetler, tarifeler ve şema güncel değil: proje hesaplamadan sonra değişti. Güncellemek için Sim Lab'de çalıştırın.",
 } satisfies ResultsMessages;

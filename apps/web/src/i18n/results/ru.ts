@@ -29,6 +29,10 @@ export const resultsRu = {
   "results.min": "{n} мин",
   "results.waitingMapData": "Ожидание картографических данных OpenStreetMap",
   "results.done": "Готово",
-  "results.staleBar":
+  "results.staleBar": "Таблицы, затраты, расписания и схема устарели: проект изменился после расчёта.",
+  "results.notCalculated": "Ещё не рассчитано: по этой железной дороге пока ничего не рассчитано.",
+  "results.notCalculatedRun":
+    "Ещё не рассчитано: по этой железной дороге пока ничего не рассчитано. Запустите в Sim Lab, чтобы рассчитать.",
+  "results.staleBarRun":
     "Таблицы, затраты, расписания и схема устарели: проект изменился после расчёта. Запустите в Sim Lab, чтобы обновить их.",
 } satisfies ResultsMessages;

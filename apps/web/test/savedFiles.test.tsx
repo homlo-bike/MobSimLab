@@ -147,7 +147,8 @@ describe("Project preferences → Saved project files", () => {
         preferences={{ values: {} }}
         editable
         onPreferences={() => {}}
-        onOpenSimLab={stale ? onOpenSimLab : null}
+        stale={stale}
+        onOpenSimLab={onOpenSimLab}
       />
     );
     const shown = render(section(false));
@@ -158,6 +159,19 @@ describe("Project preferences → Saved project files", () => {
     expect(within(item(results)).getByRole("status").textContent).toMatch(/^Out of date/);
     fireEvent.click(within(item(results)).getByRole("button", { name: "Open Sim Lab" }));
     expect(onOpenSimLab).toHaveBeenCalledTimes(1);
+    // Viewers see that it is out of date too, without the way to run.
+    shown.rerender(
+      <SavedFilesSection
+        api={api}
+        projectId="p1"
+        preferences={{ values: {} }}
+        editable={false}
+        onPreferences={() => {}}
+        stale
+      />,
+    );
+    expect(within(item(results)).getByRole("status").textContent).toMatch(/^Out of date/);
+    expect(within(item(results)).queryByRole("button", { name: "Open Sim Lab" })).toBeNull();
   });
 
   it("opens the Climate section from the Update link of the location facts", async () => {

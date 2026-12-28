@@ -28,6 +28,10 @@ export const resultsUr = {
   "results.min": "{n} منٹ",
   "results.waitingMapData": "OpenStreetMap سے نقشے کے ڈیٹا کا انتظار ہے",
   "results.done": "مکمل",
-  "results.staleBar":
+  "results.staleBar": "جدولیں، لاگتیں، ٹائم ٹیبل اور خاکہ پرانے ہیں: حساب کے بعد منصوبہ بدل گیا ہے۔",
+  "results.notCalculated": "ابھی حساب نہیں ہوا: اس ریلوے سے ابھی تک کچھ بھی حساب نہیں کیا گیا۔",
+  "results.notCalculatedRun":
+    "ابھی حساب نہیں ہوا: اس ریلوے سے ابھی تک کچھ بھی حساب نہیں کیا گیا۔ حساب کے لیے Sim Lab میں چلائیں۔",
+  "results.staleBarRun":
     "جدولیں، لاگتیں، ٹائم ٹیبل اور خاکہ پرانے ہیں: حساب کے بعد منصوبہ بدل گیا ہے۔ انہیں تازہ کرنے کے لیے Sim Lab میں چلائیں۔",
 } satisfies ResultsMessages;

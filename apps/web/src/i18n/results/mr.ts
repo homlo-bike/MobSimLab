@@ -29,6 +29,10 @@ export const resultsMr = {
   "results.min": "{n} मि",
   "results.waitingMapData": "OpenStreetMap कडून नकाशा डेटाची प्रतीक्षा",
   "results.done": "पूर्ण",
-  "results.staleBar":
+  "results.staleBar": "तक्ते, खर्च, वेळापत्रके आणि आराखडा जुने आहेत: गणनेनंतर प्रकल्प बदलला आहे.",
+  "results.notCalculated": "अद्याप गणना झालेली नाही: या रेल्वेवरून अद्याप काहीही काढलेले नाही.",
+  "results.notCalculatedRun":
+    "अद्याप गणना झालेली नाही: या रेल्वेवरून अद्याप काहीही काढलेले नाही. गणना करण्यासाठी Sim Lab मध्ये चालवा.",
+  "results.staleBarRun":
     "तक्ते, खर्च, वेळापत्रके आणि आराखडा जुने आहेत: गणनेनंतर प्रकल्प बदलला आहे. ते अद्ययावत करण्यासाठी Sim Lab मध्ये चालवा.",
 } satisfies ResultsMessages;

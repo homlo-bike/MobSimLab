@@ -31,5 +31,10 @@ export const resultsZu = {
   "results.waitingMapData": "Kulindwe idatha yemephu evela ku-OpenStreetMap",
   "results.done": "Kuqediwe",
   "results.staleBar":
+    "Amathebula, izindleko, izinhlelo zezikhathi nomdwebo sekuphelelwe yisikhathi: iphrojekthi ishintshile selokhu kwabalwa.",
+  "results.notCalculated": "Akukabalwa: akukho okubaliwe kulo loliwe okwamanje.",
+  "results.notCalculatedRun":
+    "Akukabalwa: akukho okubaliwe kulo loliwe okwamanje. Qhuba ku-Sim Lab ukuze uyibale.",
+  "results.staleBarRun":
     "Amathebula, izindleko, izinhlelo zezikhathi nomdwebo sekuphelelwe yisikhathi: iphrojekthi ishintshile selokhu kwabalwa. Qhuba ku-Sim Lab ukuze uzibuyekeze.",
 } satisfies ResultsMessages;

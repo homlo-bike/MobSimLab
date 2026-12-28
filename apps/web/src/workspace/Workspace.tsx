@@ -21,7 +21,13 @@ import { lineDepartures, withFrequency } from "../features/demand/ridership";
 import { paramValue as benefitParam } from "../features/benefits/params";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
-import { CalcProgressBar, CalcJob, RunSourceNotice, runTime } from "../projects/CalcProgress";
+import {
+  CalcProgressBar,
+  CalcJob,
+  NotCalculatedNotice,
+  RunSourceNotice,
+  runTime,
+} from "../projects/CalcProgress";
 import { projectTimetable } from "../features/benefits/timetable";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
@@ -463,7 +469,7 @@ export function Workspace({
       ),
     [railway, streetLines, pluginLinesKey, preferences?.values],
   );
-  // The results as last calculated, whether they are out of date, and Calculate, Recalculate and Cancel
+  // The results as last calculated, whether they are out of date, the calculation Run starts, and Cancel
   // (useCalculatedResults.ts).
   const {
     calculated,
@@ -491,16 +497,23 @@ export function Workspace({
     baseScenario: scenarios.base,
   });
   // Run works the results out (Sim Lab); while it does, its progress, with Cancel.
-  const railwayNotice = calcBusy ? (
+  const calcBar = calcBusy ? (
     <div className="flex flex-col gap-2">
       <CalcProgressBar projectId={projectId} onCancel={cancelCalculation} />
     </div>
   ) : null;
+  // The exports (Project preferences) also say when nothing was worked out from the railway yet: they leave the
+  // rail out until a Run.
+  const railwayNotice =
+    calcBar ??
+    (calculated.pending ? (
+      <NotCalculatedNotice onOpenSimLab={editable && tab !== "simulator" ? () => onTab("simulator") : null} />
+    ) : null);
   // The Tables tab says which full simulation of the scenario shown its ridership comes from, or that there is
   // none yet, with the way to Run.
   const tablesNotice = (
     <>
-      {railwayNotice}
+      {calcBar}
       {drawings.loaded && (
         <RunSourceNotice
           scenario={shownScenario?.name || scenarios.shown}
@@ -1235,7 +1248,7 @@ export function Workspace({
           text={
             shownSimRiders
               ? t("results.changedSinceRun", { when: runTime(shownSimRiders.finishedAt) })
-              : t("results.staleBar")
+              : t(editable ? "results.staleBarRun" : "results.staleBar")
           }
           actions={
             editable && tab !== "simulator"

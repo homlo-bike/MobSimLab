@@ -1,7 +1,13 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { limitMapData } from "../src/geodata/mapRequests";
-import { CalcJob, CalcProgressBar, calcTimeKey, secondsLeft } from "../src/projects/CalcProgress";
+import {
+  CalcJob,
+  CalcProgressBar,
+  calcTimeKey,
+  NotCalculatedNotice,
+  secondsLeft,
+} from "../src/projects/CalcProgress";
 import { cancelCalculations, forgetCalcProgress, trackStep } from "../src/projects/calcProgress";
 import { forgetAnswers, recallAnswer, rememberAnswer } from "../src/projects/keptAnswers";
 import { JobLines, JobsProvider } from "../src/shell/jobs";
@@ -145,5 +151,18 @@ describe("the progress of the tabs' calculations", () => {
     tile.end();
     await act(async () => void (await vi.advanceTimersByTimeAsync(0)));
     expect(text()).not.toContain("Waiting for map data");
+  });
+
+  it("says nothing was worked out from the railway yet, with the way to Sim Lab for those who may run", () => {
+    const onOpen = vi.fn();
+    const shown = render(<NotCalculatedNotice onOpenSimLab={onOpen} />);
+    expect(screen.getByRole("status").textContent).toMatch(
+      /^Not calculated yet.*Run in Sim Lab to work it out/,
+    );
+    screen.getByRole("button", { name: "Open Sim Lab" }).click();
+    expect(onOpen).toHaveBeenCalled();
+    shown.rerender(<NotCalculatedNotice onOpenSimLab={null} />);
+    expect(screen.getByRole("status").textContent).not.toMatch(/Run in Sim Lab/);
+    expect(screen.queryByRole("button", { name: "Open Sim Lab" })).toBeNull();
   });
 });

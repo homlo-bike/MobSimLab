@@ -30,5 +30,10 @@ export const resultsUz = {
   "results.waitingMapData": "OpenStreetMap xarita ma’lumotlari kutilmoqda",
   "results.done": "Tayyor",
   "results.staleBar":
+    "Jadvallar, xarajatlar, qatnov jadvallari va sxema eskirgan: hisoblashdan keyin loyiha oʻzgardi.",
+  "results.notCalculated": "Hali hisoblanmagan: bu temir yo‘l bo‘yicha hali hech narsa hisoblanmagan.",
+  "results.notCalculatedRun":
+    "Hali hisoblanmagan: bu temir yo‘l bo‘yicha hali hech narsa hisoblanmagan. Hisoblash uchun Sim Lab'da ishga tushiring.",
+  "results.staleBarRun":
     "Jadvallar, xarajatlar, qatnov jadvallari va sxema eskirgan: hisoblashdan keyin loyiha oʻzgardi. Yangilash uchun Sim Lab'da ishga tushiring.",
 } satisfies ResultsMessages;

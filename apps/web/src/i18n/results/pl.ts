@@ -29,5 +29,10 @@ export const resultsPl = {
   "results.waitingMapData": "Oczekiwanie na dane mapy z OpenStreetMap",
   "results.done": "Gotowe",
   "results.staleBar":
+    "Tabele, koszty, rozkłady jazdy i schemat są nieaktualne: projekt zmienił się od czasu obliczenia.",
+  "results.notCalculated": "Jeszcze nie obliczono: z tej kolei nic jeszcze nie obliczono.",
+  "results.notCalculatedRun":
+    "Jeszcze nie obliczono: z tej kolei nic jeszcze nie obliczono. Uruchom w Sim Lab, aby to obliczyć.",
+  "results.staleBarRun":
     "Tabele, koszty, rozkłady jazdy i schemat są nieaktualne: projekt zmienił się od czasu obliczenia. Uruchom w Sim Lab, aby je zaktualizować.",
 } satisfies ResultsMessages;

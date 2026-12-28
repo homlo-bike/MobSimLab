@@ -26,6 +26,9 @@ export const resultsAm = {
   "results.min": "{n} ደቂቃ",
   "results.waitingMapData": "ከOpenStreetMap የካርታ ውሂብ በመጠበቅ ላይ",
   "results.done": "ተጠናቋል",
-  "results.staleBar":
+  "results.staleBar": "ሰንጠረዦቹ፣ ወጪዎቹ፣ የጊዜ ሰሌዳዎቹ እና ንድፉ ጊዜ ያለፈባቸው ናቸው፦ ከተሰሉ በኋላ ፕሮጀክቱ ተቀይሯል።",
+  "results.notCalculated": "ገና አልተሰላም፦ ከዚህ የባቡር መስመር እስካሁን ምንም አልተሰላም።",
+  "results.notCalculatedRun": "ገና አልተሰላም፦ ከዚህ የባቡር መስመር እስካሁን ምንም አልተሰላም። ለማስላት በSim Lab ያሂዱ።",
+  "results.staleBarRun":
     "ሰንጠረዦቹ፣ ወጪዎቹ፣ የጊዜ ሰሌዳዎቹ እና ንድፉ ጊዜ ያለፈባቸው ናቸው፦ ከተሰሉ በኋላ ፕሮጀክቱ ተቀይሯል። ለማዘመን በSim Lab ያሂዱ።",
 } satisfies ResultsMessages;

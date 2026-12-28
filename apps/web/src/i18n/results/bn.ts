@@ -29,6 +29,10 @@ export const resultsBn = {
   "results.min": "{n} মি",
   "results.waitingMapData": "OpenStreetMap থেকে মানচিত্রের ডেটার অপেক্ষায়",
   "results.done": "সম্পন্ন",
-  "results.staleBar":
+  "results.staleBar": "সারণি, খরচ, সময়সূচি ও নকশা পুরোনো: হিসাবের পর প্রকল্প বদলেছে।",
+  "results.notCalculated": "এখনও গণনা করা হয়নি: এই রেলপথ থেকে এখনও কিছুই গণনা করা হয়নি।",
+  "results.notCalculatedRun":
+    "এখনও গণনা করা হয়নি: এই রেলপথ থেকে এখনও কিছুই গণনা করা হয়নি। হিসাব করতে Sim Lab-এ চালান।",
+  "results.staleBarRun":
     "সারণি, খরচ, সময়সূচি ও নকশা পুরোনো: হিসাবের পর প্রকল্প বদলেছে। এগুলো হালনাগাদ করতে Sim Lab-এ চালান।",
 } satisfies ResultsMessages;

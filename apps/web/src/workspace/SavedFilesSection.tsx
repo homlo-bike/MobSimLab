@@ -64,6 +64,7 @@ export function SavedFilesSection({
   editable,
   onPreferences,
   onGo,
+  stale = false,
   onOpenSimLab,
 }: {
   api: Pick<ProjectsApi, "mslabContents">;
@@ -73,10 +74,9 @@ export function SavedFilesSection({
   onPreferences: (doc: PreferencesDoc) => void;
   /** Open where a kind of data is updated: a tab or another section of Project preferences. */
   onGo?: (target: UpdateTarget) => void;
-  /**
-   * Set while worked-out results are out of date (the railway changed since Tables, Costs, Timetables and
-   * Schematic were worked out): opens Sim Lab, whose Run works them out again.
-   */
+  /** Worked-out results are out of date (the railway changed since Tables, Costs, Timetables and Schematic were). */
+  stale?: boolean;
+  /** Opens Sim Lab, whose Run works them out again; absent for people who may not change the project. */
   onOpenSimLab?: (() => void) | null;
 }) {
   const { t, language } = useI18n();
@@ -168,7 +168,7 @@ export function SavedFilesSection({
                       </button>
                     )}
                   </div>
-                  {id === "processed" && onOpenSimLab && (
+                  {id === "processed" && stale && (
                     <div
                       className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
                       data-result-state="stale"
@@ -176,9 +176,11 @@ export function SavedFilesSection({
                       <span role="status" className="rounded bg-amber-50 px-2 py-1 text-amber-900">
                         {t("results.stale")}
                       </span>
-                      <button type="button" className="text-blue-700 underline" onClick={onOpenSimLab}>
-                        {t("results.openSimLab")}
-                      </button>
+                      {onOpenSimLab && (
+                        <button type="button" className="text-blue-700 underline" onClick={onOpenSimLab}>
+                          {t("results.openSimLab")}
+                        </button>
+                      )}
                     </div>
                   )}
                   {always && <div className="mt-0.5 text-xs text-slate-500">{t("savedFiles.always")}</div>}

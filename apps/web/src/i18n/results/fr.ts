@@ -30,5 +30,10 @@ export const resultsFr = {
   "results.waitingMapData": "En attente des données cartographiques d’OpenStreetMap",
   "results.done": "Terminé",
   "results.staleBar":
+    "Les tableaux, les coûts, les horaires et le schéma ne sont plus à jour : le projet a changé depuis leur calcul.",
+  "results.notCalculated": "Pas encore calculé : rien n’a été calculé à partir de ce réseau ferré.",
+  "results.notCalculatedRun":
+    "Pas encore calculé : rien n’a été calculé à partir de ce réseau ferré. Lancez Sim Lab pour le calculer.",
+  "results.staleBarRun":
     "Les tableaux, les coûts, les horaires et le schéma ne sont plus à jour : le projet a changé depuis leur calcul. Lancez Sim Lab pour les mettre à jour.",
 } satisfies ResultsMessages;

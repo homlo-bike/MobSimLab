@@ -28,6 +28,10 @@ export const resultsAr = {
   "results.min": "{n} د",
   "results.waitingMapData": "بانتظار بيانات الخريطة من OpenStreetMap",
   "results.done": "تم",
-  "results.staleBar":
+  "results.staleBar": "الجداول والتكاليف وجداول المواعيد والمخطط قديمة: تغيّر المشروع منذ حسابها.",
+  "results.notCalculated": "لم يُحسب بعد: لم يُحسب أي شيء من هذه السكة الحديدية حتى الآن.",
+  "results.notCalculatedRun":
+    "لم يُحسب بعد: لم يُحسب أي شيء من هذه السكة الحديدية حتى الآن. شغّل في Sim Lab لحسابه.",
+  "results.staleBarRun":
     "الجداول والتكاليف وجداول المواعيد والمخطط قديمة: تغيّر المشروع منذ حسابها. شغّل في Sim Lab لتحديثها.",
 } satisfies ResultsMessages;

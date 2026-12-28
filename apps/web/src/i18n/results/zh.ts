@@ -26,5 +26,8 @@ export const resultsZh = {
   "results.min": "{n} 分钟",
   "results.waitingMapData": "正在等待 OpenStreetMap 的地图数据",
   "results.done": "已完成",
-  "results.staleBar": "表格、成本、时刻表和示意图已过期：计算之后项目已更改。请在 Sim Lab 中运行以更新。",
+  "results.staleBar": "表格、成本、时刻表和示意图已过期：计算之后项目已更改。",
+  "results.notCalculated": "尚未计算：尚未根据这条铁路计算任何结果。",
+  "results.notCalculatedRun": "尚未计算：尚未根据这条铁路计算任何结果。请在 Sim Lab 中运行以计算。",
+  "results.staleBarRun": "表格、成本、时刻表和示意图已过期：计算之后项目已更改。请在 Sim Lab 中运行以更新。",
 } satisfies ResultsMessages;

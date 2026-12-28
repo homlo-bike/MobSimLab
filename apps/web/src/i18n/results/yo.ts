@@ -30,5 +30,10 @@ export const resultsYo = {
   "results.waitingMapData": "Ó ń dúró de dátà àwòrán ilẹ̀ láti OpenStreetMap",
   "results.done": "Ó ti parí",
   "results.staleBar":
+    "Àwọn tábìlì, iye owó, àwọn ìṣètò àkókò àti àwòrán ti pẹ́: iṣẹ́ àkànṣe ti yí padà lẹ́yìn ìṣirò.",
+  "results.notCalculated": "A kò tíì ṣírò rẹ̀: a kò tíì ṣírò ohunkóhun láti inú ojú irin yìí.",
+  "results.notCalculatedRun":
+    "A kò tíì ṣírò rẹ̀: a kò tíì ṣírò ohunkóhun láti inú ojú irin yìí. Ṣiṣẹ́ nínú Sim Lab láti ṣírò rẹ̀.",
+  "results.staleBarRun":
     "Àwọn tábìlì, iye owó, àwọn ìṣètò àkókò àti àwòrán ti pẹ́: iṣẹ́ àkànṣe ti yí padà lẹ́yìn ìṣirò. Ṣiṣẹ́ nínú Sim Lab láti ṣe àtúnṣe wọn.",
 } satisfies ResultsMessages;

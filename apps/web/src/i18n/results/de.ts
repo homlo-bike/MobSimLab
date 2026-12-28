@@ -30,5 +30,10 @@ export const resultsDe = {
   "results.waitingMapData": "Warten auf Kartendaten von OpenStreetMap",
   "results.done": "Fertig",
   "results.staleBar":
+    "Tabellen, Kosten, Fahrpläne und Schema sind veraltet: Das Projekt wurde seit der Berechnung geändert.",
+  "results.notCalculated": "Noch nicht berechnet: Aus dieser Bahn wurde noch nichts berechnet.",
+  "results.notCalculatedRun":
+    "Noch nicht berechnet: Aus dieser Bahn wurde noch nichts berechnet. Führen Sie es in Sim Lab aus, um es zu berechnen.",
+  "results.staleBarRun":
     "Tabellen, Kosten, Fahrpläne und Schema sind veraltet: Das Projekt wurde seit der Berechnung geändert. Führen Sie sie in Sim Lab aus, um sie zu aktualisieren.",
 } satisfies ResultsMessages;

@@ -30,5 +30,10 @@ export const resultsNl = {
   "results.waitingMapData": "Wachten op kaartgegevens van OpenStreetMap",
   "results.done": "Klaar",
   "results.staleBar":
+    "Tabellen, kosten, dienstregelingen en schema zijn verouderd: het project is gewijzigd sinds de berekening.",
+  "results.notCalculated": "Nog niet berekend: uit deze spoorweg is nog niets berekend.",
+  "results.notCalculatedRun":
+    "Nog niet berekend: uit deze spoorweg is nog niets berekend. Voer uit in Sim Lab om het te berekenen.",
+  "results.staleBarRun":
     "Tabellen, kosten, dienstregelingen en schema zijn verouderd: het project is gewijzigd sinds de berekening. Voer uit in Sim Lab om ze bij te werken.",
 } satisfies ResultsMessages;
