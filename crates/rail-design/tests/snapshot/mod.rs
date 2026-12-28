@@ -52,11 +52,18 @@ pub fn check_view(name: &str, dz: &Design) {
 
 /// Purpose: the snapshot text of a design's view: the hashes of the whole and the checks-only view
 /// text, then each layer of both with its feature count and hash, and each other member of the
-/// view with its hash.
+/// view with its hash. Panics if the view drawn a second time from the first one's cache differs.
 pub fn render_view(dz: &Design) -> String {
-    let whole = view_parts(dz, &mut ViewCache::default());
+    let mut cache = ViewCache::default();
+    let whole = view_parts(dz, &mut cache);
     let checks = view_parts_checks(dz, &mut ViewCache::default());
     let whole_text = whole.json();
+    // A view drawn again with the cache the first one left (each track's text kept) is the same.
+    assert_eq!(
+        view_parts(dz, &mut cache).json(),
+        whole_text,
+        "the view drawn from the cache differs from the view drawn anew"
+    );
     let mut out = format!(
         "hash {:016x}\nchecks {:016x}\n",
         view_hash(&whole_text),
