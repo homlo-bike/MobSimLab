@@ -217,7 +217,6 @@ export const importRequest = z.discriminatedUnion("source", [
     year: z.number().int().min(WORLDPOP_YEARS.first).max(WORLDPOP_YEARS.last).optional(),
     name: z.string().trim().min(1).max(200).optional(),
     confidence: z.enum(["high", "medium", "low"]).default("medium"),
-    view: viewBox,
   }),
   z.strictObject({
     source: z.literal("ghsl"),
@@ -232,10 +231,17 @@ export const importRequest = z.discriminatedUnion("source", [
     resolution: z.enum(["3ss", "30ss"]).default("3ss"),
     name: z.string().trim().min(1).max(200).optional(),
     confidence: z.enum(["high", "medium", "low"]).default("medium"),
-    view: viewBox,
   }),
 ]);
-export type ImportRequest = z.infer<typeof importRequest>;
+/**
+ * What the app's import asks for: `importRequest` and the map view for a project without an area yet. The agents'
+ * tool keeps `importRequest` (phase 3.5 of the optional project area decides what agents give).
+ */
+export const viewImportRequest = z.discriminatedUnion("source", [
+  importRequest.options[0].extend({ view: viewBox }),
+  importRequest.options[1].extend({ view: viewBox }),
+]);
+export type ImportRequest = z.infer<typeof viewImportRequest>;
 
 /** What the difference or layer view asks for. */
 export const viewRequest = z.strictObject({
