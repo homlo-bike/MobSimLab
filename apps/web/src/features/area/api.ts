@@ -81,6 +81,8 @@ export interface AreaView {
   distances?: AreaDistances;
   /** In automatic mode, whether the area waits for its update after a change to the drawing. */
   updating?: boolean;
+  /** Whether the planner has drawn an area, kept while the area follows the drawing (absent from older servers). */
+  drawn?: boolean;
   /** The polygons of the area; empty until the planner draws one (automatic: until something is drawn). */
   polygons: AreaPolygon[];
   estimate: AreaEstimate;

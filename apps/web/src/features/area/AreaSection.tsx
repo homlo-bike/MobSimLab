@@ -210,16 +210,26 @@ export function AreaSection({
   const [imports, setImports] = useState<AreaImport[]>([]);
   const [open, setOpen] = useState(false);
   const readNow = useRef<(() => void) | null>(null);
+  // Only the latest read or change counts, so an older answer that comes last does not bring the old area back.
+  const reads = useRef(0);
+  const shown = useRef(false);
   useEffect(() => {
     let live = true;
-    // Only the latest read counts, so an older answer that comes last does not bring the old area back.
-    let reads = 0;
+    shown.current = false;
     const read = () => {
-      const n = ++reads;
+      const n = ++reads.current;
       api
         .get()
-        .then((a) => live && n === reads && setView(a))
-        .catch((e: unknown) => live && n === reads && setState({ error: engineErrorText(e) }));
+        .then((a) => {
+          if (!live || n !== reads.current) return;
+          shown.current = true;
+          setView(a);
+        })
+        // A failed read again (a network blip) leaves the area shown, which is still right.
+        .catch(
+          (e: unknown) =>
+            live && n === reads.current && !shown.current && setState({ error: engineErrorText(e) }),
+        );
     };
     read();
     readNow.current = read;
@@ -241,6 +251,7 @@ export function AreaSection({
   }, [waiting]);
   const save = async (polygons: AreaPolygon[], download: boolean) => {
     const r = await api.set(polygons, download);
+    reads.current++;
     setView(r);
     notifyAreaChanged();
     setImports(r.imports);
@@ -251,7 +262,9 @@ export function AreaSection({
     if (!api.setMode) return;
     setState("busy");
     try {
-      setView(await api.setMode(mode, distances));
+      const r = await api.setMode(mode, distances);
+      reads.current++;
+      setView(r);
       notifyAreaChanged();
       setState("idle");
     } catch (e) {
@@ -310,7 +323,8 @@ export function AreaSection({
               title={t("aw.mode.drawn")}
               help={t("aw.mode.drawnHelp")}
               disabled={!editable || state === "busy"}
-              onPick={() => auto && void choose("drawn")}
+              // Never drawn: the area window opens to draw it, and the area follows the drawing until it is saved.
+              onPick={() => auto && (view.drawn === false ? setOpen(true) : void choose("drawn"))}
             />
           </div>
           {auto && (
