@@ -255,7 +255,12 @@ function fakeApi(start: SimulationDetail[] = []) {
     get: vi.fn(async (id: string) => of(id)),
     start: vi.fn(async (s: NewSimulation) => {
       sent.push(s);
-      return set(sim({ id: `new${sent.length}`, status: "queued" }, s));
+      // The server lists the newest first.
+      const r = sim({ id: `new${sent.length}`, status: "queued" }, s);
+      const older = [...runs.values()];
+      runs.clear();
+      for (const x of [r, ...older]) runs.set(x.id, x);
+      return r;
     }),
     pause: vi.fn(async (id: string) => set({ ...of(id), status: "paused" })),
     resume: vi.fn(async (id: string) => set({ ...of(id), status: "queued" })),
