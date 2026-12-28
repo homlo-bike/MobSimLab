@@ -12,6 +12,7 @@ import { PluginsService } from "../../plugins/plugins.service";
 import { CallerGoneError } from "../../agents/agent-call";
 import { RunsService } from "../runs.service";
 import { type RidershipOfRun } from "../runs/read";
+import { DEFAULT_SCENARIO } from "../runs/types";
 import { ProjectResultsService } from "../../projects/results";
 import { type DataCall, buildInThread } from "./thread";
 
@@ -98,13 +99,77 @@ export interface ScenarioComparisonBuilt {
     id: string | null;
     name: string | null;
     savedAt: string | null;
+    kind: "scenario" | "copy";
+    base: boolean;
     figures: Record<string, number>;
     riders: [number, number, number] | null;
+    demandRidership: boolean;
     coverage: { people: number; jobs: number } | null;
+    /** Added by the API for a scenario: the full simulation it reads; absent for a copy, which has no runs. */
+    source?: ScenarioRunSource;
   }[];
   currency: string;
   rate: number;
   notes: string[];
+}
+
+/** The full simulation a scenario of the comparison reads, and whether it is still up to date. */
+export interface ScenarioRunSource {
+  /**
+   * "up_to_date": no part the comparison reads was saved since the run started; "out_of_date": some were
+   * (`changed_since`); "unknown": the run is from before runs kept their record, so it cannot be told;
+   * "missing": the scenario has no full simulation with riders, so the formulas give its riders.
+   */
+  state: "up_to_date" | "out_of_date" | "unknown" | "missing";
+  /** The run, or null when missing. */
+  run: (RidershipRun & { changed_since: string[] }) | null;
+  /** Whether the design's riders are the run's (false when missing, or when the design has no service). */
+  riders_from_run: boolean;
+}
+
+/**
+ * Saved parts whose change makes a scenario's run out of date for the comparison: what it reads, without the
+ * list of scenarios (choosing a run as the source saves it) and the published timetable (made from the railway,
+ * which is checked itself).
+ */
+const RUN_INPUT_DOCS = [...COST_DOCS, "benefits", "demand"] as const;
+
+/**
+ * Purpose: the parts the comparison reads that were saved since a run started: their version now differs from
+ * the one its run record kept (a part saved first since, or deleted since, counts too). Null when the run kept
+ * no record. Pure.
+ */
+export function changedSinceRun(
+  recorded: { kind: string; version: number }[] | null,
+  now: Partial<Record<string, { version: number } | undefined>>,
+): string[] | null {
+  if (!recorded) return null;
+  const was = new Map(recorded.map((d) => [d.kind, d.version]));
+  return RUN_INPUT_DOCS.filter((k) => (now[k]?.version ?? null) !== (was.get(k) ?? null));
+}
+
+/** Purpose: the source of a scenario of the comparison: its run, or that it has none, and whether it is current. */
+function sourceOf(
+  run: RidershipOfRun | null,
+  used: boolean,
+  now: Partial<Record<string, { version: number } | undefined>>,
+): ScenarioRunSource {
+  if (!run) return { state: "missing", run: null, riders_from_run: false };
+  const changed = changedSinceRun(run.drawings, now);
+  return {
+    state: changed === null ? "unknown" : changed.length ? "out_of_date" : "up_to_date",
+    run: { ...ridershipRunOf(true, run)!, changed_since: changed ?? [] },
+    riders_from_run: used,
+  };
+}
+
+/** Purpose: the ids of the project's scenarios, as the page lists them (one default scenario when none was made). */
+function scenarioIds(doc: unknown): string[] {
+  const list = (doc as { list?: unknown } | null)?.list;
+  const ids = Array.isArray(list)
+    ? (list as ({ id?: unknown } | null)[]).flatMap((s) => (typeof s?.id === "string" ? [s.id] : []))
+    : [];
+  return ids.length ? ids : [DEFAULT_SCENARIO];
 }
 
 /** Drawing kinds the benefit tables read (with the cost tables' own). */
@@ -304,9 +369,13 @@ export class ProjectRunsTables {
 
   /**
    * Purpose: the Tables tab's Compare scenarios table, worked out as the page works it out from the project's
-   * saved data, with each design's weekday riders and walking coverage from the benefit tables: the current
-   * design and each saved scenario, each railway built with its terrain heights, with the medium costs in the
-   * project's currency (ADR-0035, agent extras). Takes minutes: the benefit tables run once per design.
+   * saved data, with each design's weekday riders and walking coverage from the benefit tables: each of the
+   * project's scenarios and each copy of the design saved before scenarios, each railway built with its terrain
+   * heights, with the medium costs in the project's currency (ADR-0035, agent extras). Each scenario reads its own
+   * full simulation's riders (the one chosen in Sim Lab as its source, else the newest with riders), as the Tables
+   * read them when it is shown, and says which run that is, when it finished, and whether the project changed
+   * since it ran (`ScenarioRunSource`); without one its riders come from the formulas. Takes minutes: the benefit
+   * tables run once per design.
    * Inputs: the caller (must be able to read the project) and the project.
    * Throws: the projects service's refusal; 400 when the comparison failed; 503 when the bundle is missing.
    */
@@ -315,10 +384,21 @@ export class ProjectRunsTables {
     const docs = Object.fromEntries(SCENARIO_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     const areaCountry = await this.areaCountry(projectId);
+    // One scenario at a time: each run's riders are a whole demand result.
+    const runs = new Map<string, RidershipOfRun | null>();
+    for (const id of scenarioIds(docs.scenarios))
+      if (!runs.has(id)) runs.set(id, await this.runs.latestRidership(actor, projectId, id));
+    const runsIn = Object.fromEntries(
+      [...runs].map(([id, r]) => [
+        id,
+        r ? { id: r.id, finishedAt: r.finishedAt, status: r.status, result: r.result } : null,
+      ]),
+    );
+    let built: ScenarioComparisonBuilt;
     try {
-      return await buildInThread<ScenarioComparisonBuilt>(
+      built = await buildInThread<ScenarioComparisonBuilt>(
         "scenarioComparison",
-        [docs, plugins, areaCountry],
+        [docs, plugins, areaCountry, runsIn],
         this.data(projectId),
       );
     } catch (e) {
@@ -327,6 +407,10 @@ export class ProjectRunsTables {
         `the scenario comparison could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
+    for (const d of built.designs)
+      if (d.kind === "scenario" && d.id !== null)
+        d.source = sourceOf(runs.get(d.id) ?? null, d.demandRidership, all);
+    return built;
   }
 
   /** Purpose: the main country of the project area (ISO alpha-2) as kept for it, or null. */
