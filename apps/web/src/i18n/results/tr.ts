@@ -15,6 +15,10 @@ export const resultsTr = {
     "{scenario} için henüz tam simülasyon yok: biri çalıştırılana kadar yolcu sayıları formül tahminlerinden gelir.",
   "results.openSimLab": "Sim Lab'i aç",
   "results.fromRun": "Yolcu sayıları {when} tarihli tam simülasyondan.",
+  "results.fromOlderRun":
+    "Yolcu sayıları {when} tarihli tam simülasyondan, Sim Lab'de seçildi (en yenisi değil).",
+  "results.changedSinceRun":
+    "Proje {when} tarihli tam simülasyondan bu yana değişti: tabloları güncellemek için Sim Lab'de yeniden çalıştırın.",
   "results.calculating": "Hesaplanıyor",
   "results.step.railway": "Demiryolu oluşturuluyor",
   "results.step.service": "Hafta içi seferleri planlanıyor",

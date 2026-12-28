@@ -14,6 +14,8 @@ export const resultsAm = {
   "results.noRun": "ለ{scenario} እስካሁን ሙሉ ማስመሰል የለም፤ አንድ እስኪሄድ ድረስ የተሳፋሪ ብዛት ከቀመር ግምቶች ይመጣል።",
   "results.openSimLab": "Sim Lab ክፈት",
   "results.fromRun": "የተሳፋሪ ብዛት ከ{when} ሙሉ ማስመሰል።",
+  "results.fromOlderRun": "የተሳፋሪ ብዛት ከ{when} ሙሉ ማስመሰል፣ በSim Lab የተመረጠ (አዲሱ አይደለም)።",
+  "results.changedSinceRun": "ፕሮጀክቱ ከ{when} ሙሉ ማስመሰል ወዲህ ተቀይሯል፦ ሰንጠረዦቹን ለማዘመን በSim Lab እንደገና ያሂዱት።",
   "results.calculating": "በማስላት ላይ",
   "results.step.railway": "የባቡር መስመሩ በመገንባት ላይ",
   "results.step.service": "የሥራ ቀን አገልግሎት በማቀድ ላይ",

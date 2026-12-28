@@ -15,6 +15,9 @@ export const resultsFa = {
     "هنوز شبیه‌سازی کاملی از {scenario} نیست: تا اجرای یکی، تعداد مسافران از برآوردهای فرمولی می‌آید.",
   "results.openSimLab": "باز کردن Sim Lab",
   "results.fromRun": "تعداد مسافران از شبیه‌سازی کامل {when}.",
+  "results.fromOlderRun": "تعداد مسافران از شبیه‌سازی کامل {when}، انتخاب‌شده در Sim Lab (نه جدیدترین).",
+  "results.changedSinceRun":
+    "پروژه از زمان شبیه‌سازی کامل {when} تغییر کرده است: برای به‌روزرسانی جدول‌ها آن را دوباره در Sim Lab اجرا کنید.",
   "results.calculating": "در حال محاسبه",
   "results.step.railway": "در حال ساخت راه‌آهن",
   "results.step.service": "در حال برنامه‌ریزی سرویس روزهای کاری",

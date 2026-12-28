@@ -15,6 +15,10 @@ export const resultsUz = {
     "{scenario} uchun hali to'liq simulyatsiya yo'q: biri ishga tushirilmaguncha yo'lovchilar soni formula baholaridan olinadi.",
   "results.openSimLab": "Sim Lab'ni ochish",
   "results.fromRun": "Yo'lovchilar soni {when} dagi to'liq simulyatsiyadan.",
+  "results.fromOlderRun":
+    "Yo'lovchilar soni {when} dagi to'liq simulyatsiyadan, Sim Lab'da tanlangan (eng yangisi emas).",
+  "results.changedSinceRun":
+    "Loyiha {when} dagi to'liq simulyatsiyadan keyin o'zgardi: jadvallarni yangilash uchun uni Sim Lab'da qayta ishga tushiring.",
   "results.calculating": "Hisoblanmoqda",
   "results.step.railway": "Temir yo‘l qurilmoqda",
   "results.step.service": "Ish kunlari qatnovi rejalashtirilmoqda",

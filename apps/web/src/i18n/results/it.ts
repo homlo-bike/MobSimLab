@@ -15,6 +15,10 @@ export const resultsIt = {
     "Nessuna simulazione completa di {scenario} finora: i passeggeri vengono dalle stime per formula finché non ne è stata eseguita una.",
   "results.openSimLab": "Apri Sim Lab",
   "results.fromRun": "Passeggeri dalla simulazione completa del {when}.",
+  "results.fromOlderRun":
+    "Passeggeri dalla simulazione completa del {when}, scelta in Sim Lab (non la più recente).",
+  "results.changedSinceRun":
+    "Il progetto è cambiato dalla simulazione completa del {when}: eseguila di nuovo in Sim Lab per aggiornare le tabelle.",
   "results.calculating": "Calcolo in corso",
   "results.step.railway": "Costruzione della ferrovia",
   "results.step.service": "Pianificazione del servizio feriale",

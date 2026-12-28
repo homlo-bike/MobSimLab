@@ -60,6 +60,8 @@ export type SimulatorPanelProps = {
   onCalculate?: () => void;
   /** While the tabs' results are worked out: its progress, with Cancel, as a job line in the message console. */
   calcProgress?: ReactNode;
+  /** The full simulation of the scenario shown whose riders the Tables tab reads; null: none. */
+  tablesRun?: string | null;
   onTab: (t: Tab) => void;
   map: P<typeof SimLabTest>["map"];
   preferences: PreferencesDoc | null;
@@ -119,6 +121,7 @@ export function SimulatorPanel({
   editable,
   onCalculate,
   calcProgress,
+  tablesRun = null,
   onTab,
   map,
   preferences,
@@ -159,6 +162,7 @@ export function SimulatorPanel({
           {...(onSimulations ? { onSaved: onSimulations } : {})}
           canRun={editable}
           {...(onCalculate ? { onCalculate } : {})}
+          tablesRun={tablesRun}
           map={map}
           railway={railway}
           preferences={preferences}

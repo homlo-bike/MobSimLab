@@ -15,6 +15,10 @@ export const resultsKk = {
     "{scenario} үшін әлі толық симуляция жоқ: біреуі іске қосылғанша жолаушылар саны формула бағалауларынан алынады.",
   "results.openSimLab": "Sim Lab ашу",
   "results.fromRun": "Жолаушылар саны {when} толық симуляциясынан.",
+  "results.fromOlderRun":
+    "Жолаушылар саны {when} толық симуляциясынан, Sim Lab-та таңдалған (ең жаңасы емес).",
+  "results.changedSinceRun":
+    "Жоба {when} толық симуляциясынан кейін өзгерді: кестелерді жаңарту үшін оны Sim Lab-та қайта іске қосыңыз.",
   "results.calculating": "Есептелуде",
   "results.step.railway": "Теміржол құрылуда",
   "results.step.service": "Жұмыс күндерінің қатынасы жоспарлануда",

@@ -15,6 +15,10 @@ export const resultsMr = {
     "{scenario} चे अजून पूर्ण सिम्युलेशन नाही: एक चालेपर्यंत प्रवासी संख्या सूत्र अंदाजांतून येते.",
   "results.openSimLab": "Sim Lab उघडा",
   "results.fromRun": "प्रवासी संख्या {when} च्या पूर्ण सिम्युलेशनमधून.",
+  "results.fromOlderRun":
+    "प्रवासी संख्या {when} च्या पूर्ण सिम्युलेशनमधून, Sim Lab मध्ये निवडलेले (सर्वात नवीन नाही).",
+  "results.changedSinceRun":
+    "{when} च्या पूर्ण सिम्युलेशननंतर प्रकल्प बदलला आहे: तक्ते अद्ययावत करण्यासाठी ते Sim Lab मध्ये पुन्हा चालवा.",
   "results.calculating": "गणना होत आहे",
   "results.step.railway": "रेल्वे तयार होत आहे",
   "results.step.service": "कामकाजाच्या दिवसाच्या सेवेचे नियोजन होत आहे",

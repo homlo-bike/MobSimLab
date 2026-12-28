@@ -15,6 +15,10 @@ export const resultsRu = {
     "Полной симуляции для {scenario} ещё нет: пассажиропоток берётся из оценок по формулам, пока она не будет выполнена.",
   "results.openSimLab": "Открыть Sim Lab",
   "results.fromRun": "Пассажиропоток из полной симуляции от {when}.",
+  "results.fromOlderRun":
+    "Пассажиропоток из полной симуляции от {when}, выбранной в Sim Lab (не самой новой).",
+  "results.changedSinceRun":
+    "Проект изменился после полной симуляции от {when}: запустите её снова в Sim Lab, чтобы обновить таблицы.",
   "results.calculating": "Расчёт",
   "results.step.railway": "Построение железной дороги",
   "results.step.service": "Планирование движения в будни",

@@ -15,6 +15,10 @@ export const resultsTe = {
     "{scenario}కి ఇంకా పూర్తి సిమ్యులేషన్ లేదు: ఒకటి నడిచే వరకు ప్రయాణికుల సంఖ్య సూత్ర అంచనాల నుండి వస్తుంది.",
   "results.openSimLab": "Sim Lab తెరవండి",
   "results.fromRun": "ప్రయాణికుల సంఖ్య {when} నాటి పూర్తి సిమ్యులేషన్ నుండి.",
+  "results.fromOlderRun":
+    "ప్రయాణికుల సంఖ్య {when} పూర్తి సిమ్యులేషన్ నుండి, Sim Labలో ఎంచుకున్నది (సరికొత్తది కాదు).",
+  "results.changedSinceRun":
+    "{when} పూర్తి సిమ్యులేషన్ తర్వాత ప్రాజెక్ట్ మారింది: పట్టికలను నవీకరించడానికి Sim Labలో మళ్లీ నడపండి.",
   "results.calculating": "లెక్కిస్తోంది",
   "results.step.railway": "రైల్వే నిర్మించబడుతోంది",
   "results.step.service": "పని దినాల సేవ ప్రణాళిక చేయబడుతోంది",

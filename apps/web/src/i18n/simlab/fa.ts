@@ -40,6 +40,8 @@ export const simlabFa: Record<keyof typeof simlabEn, string> = {
   "simlab.pause": "مکث",
   "simlab.resume": "ادامه",
   "simlab.saved": "شبیه‌سازی‌های ذخیره‌شده",
+  "simlab.showInTables": "نمایش در جدول‌ها",
+  "simlab.shownInTables": "نمایش‌داده در جدول‌ها",
   "simlab.none": "هنوز شبیه‌سازی ذخیره‌شده‌ای نیست.",
   "simlab.tag": "سناریو: {name}",
   "simlab.tagHidden": "نقشه نمی‌تواند به سناریوی این اجرا، {name}، برود: بایگانی یا حذف شده است.",

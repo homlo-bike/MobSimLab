@@ -20,7 +20,13 @@ import { paramValue as benefitParam } from "../features/benefits/params";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
-import { CalcProgressBar, NotCalculatedNotice, CalcJob, RunSourceNotice } from "../projects/CalcProgress";
+import {
+  CalcProgressBar,
+  NotCalculatedNotice,
+  CalcJob,
+  RunSourceNotice,
+  runTime,
+} from "../projects/CalcProgress";
 import { projectTimetable } from "../features/benefits/timetable";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
@@ -418,11 +424,12 @@ export function Workspace({
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
   const setups = drawings.doc<StreetSetup[]>("street-setups") ?? NO_SETUPS;
   // The riders of the latest full simulation of the scenario shown (useScenarioRiders.ts).
-  const { riders: shownSimRiders, reading: ridersReading } = useScenarioRiders(
-    simulationList,
-    scenarios.shown,
-    simulations,
-  );
+  const shownScenario = scenarios.list.find((x) => x.id === scenarios.shown);
+  const {
+    riders: shownSimRiders,
+    reading: ridersReading,
+    chosen: ridersChosen,
+  } = useScenarioRiders(simulationList, scenarios.shown, simulations, shownScenario?.source);
   const runRidership = shownSimRiders?.ridership ?? null;
   const changeSetups = (next: StreetSetup[]) => drawings.set("street-setups", next);
   // Junction setups from the GIS tab: traffic lights given to or taken from junctions, for the road run.
@@ -487,7 +494,7 @@ export function Workspace({
           <CalcProgressBar projectId={projectId} onCancel={cancelCalculation} />
         ) : calculated.pending ? (
           <NotCalculatedNotice onCalculate={startCalculation} />
-        ) : (
+        ) : shownSimRiders ? null : (
           <SavedResultNotice state="stale" onRecalculate={startCalculation} />
         )}
       </div>
@@ -499,8 +506,8 @@ export function Workspace({
       {railwayNotice}
       {drawings.loaded && (
         <RunSourceNotice
-          scenario={scenarios.list.find((x) => x.id === scenarios.shown)?.name || scenarios.shown}
-          run={shownSimRiders ? { finishedAt: shownSimRiders.finishedAt } : null}
+          scenario={shownScenario?.name || scenarios.shown}
+          run={shownSimRiders ? { finishedAt: shownSimRiders.finishedAt, chosen: ridersChosen } : null}
           loading={ridersReading}
           onRun={editable ? () => onTab("simulator") : undefined}
         />
@@ -1190,6 +1197,7 @@ export function Workspace({
             calcProgress={
               calcBusy ? <CalcProgressBar projectId={projectId} onCancel={cancelCalculation} /> : null
             }
+            tablesRun={shownSimRiders?.id ?? null}
             networkTimetable={networkTimetable}
             regions={regions}
             benefitsDoc={benefitsDoc}
@@ -1227,8 +1235,18 @@ export function Workspace({
           id="project.resultsStale"
           kind="warning"
           source={t("console.source.results")}
-          text={t("results.staleBar")}
-          actions={[{ label: t("results.recalculate"), run: startCalculation, primary: true }]}
+          text={
+            shownSimRiders
+              ? t("results.changedSinceRun", { when: runTime(shownSimRiders.finishedAt) })
+              : t("results.staleBar")
+          }
+          actions={
+            shownSimRiders
+              ? editable && tab !== "simulator"
+                ? [{ label: t("results.openSimLab"), run: () => onTab("simulator"), primary: true }]
+                : []
+              : [{ label: t("results.recalculate"), run: startCalculation, primary: true }]
+          }
         />
       )}
       {/* On the tabs without a map, the message console sits at the bottom of the page. */}

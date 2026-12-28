@@ -15,6 +15,10 @@ export const resultsJa = {
     "{scenario} の完全シミュレーションはまだありません：実行されるまで、利用者数は式による推計です。",
   "results.openSimLab": "Sim Lab を開く",
   "results.fromRun": "利用者数は {when} の完全シミュレーションによるものです。",
+  "results.fromOlderRun":
+    "利用者数は Sim Lab で選んだ {when} の完全シミュレーションによるものです（最新ではありません）。",
+  "results.changedSinceRun":
+    "{when} の完全シミュレーション以降にプロジェクトが変更されました。表を更新するには Sim Lab で再実行してください。",
   "results.calculating": "計算中",
   "results.step.railway": "鉄道を構築中",
   "results.step.service": "平日ダイヤを計画中",

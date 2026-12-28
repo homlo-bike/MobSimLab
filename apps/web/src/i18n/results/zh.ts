@@ -14,6 +14,8 @@ export const resultsZh = {
   "results.noRun": "{scenario} 还没有完整仿真：在运行之前，客流来自公式估算。",
   "results.openSimLab": "打开 Sim Lab",
   "results.fromRun": "客流来自 {when} 的完整仿真。",
+  "results.fromOlderRun": "客流来自 {when} 的完整仿真，在 Sim Lab 中选定（不是最新的）。",
+  "results.changedSinceRun": "自 {when} 的完整仿真以来项目已更改：请在 Sim Lab 中重新运行以更新表格。",
   "results.calculating": "正在计算",
   "results.step.railway": "正在构建铁路",
   "results.step.service": "正在规划工作日运营",

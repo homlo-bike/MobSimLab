@@ -15,6 +15,9 @@ export const resultsUr = {
     "{scenario} کی ابھی کوئی مکمل سمولیشن نہیں: جب تک ایک نہ چلے، مسافروں کی تعداد فارمولا اندازوں سے آتی ہے۔",
   "results.openSimLab": "Sim Lab کھولیں",
   "results.fromRun": "مسافروں کی تعداد {when} کی مکمل سمولیشن سے۔",
+  "results.fromOlderRun": "مسافروں کی تعداد {when} کی مکمل سمولیشن سے، Sim Lab میں منتخب (تازہ ترین نہیں)۔",
+  "results.changedSinceRun":
+    "منصوبہ {when} کی مکمل سمولیشن کے بعد بدل گیا ہے: جدولیں تازہ کرنے کے لیے اسے Sim Lab میں دوبارہ چلائیں۔",
   "results.calculating": "حساب ہو رہا ہے",
   "results.step.railway": "ریلوے بنائی جا رہی ہے",
   "results.step.service": "ہفتے کے دنوں کی سروس کی منصوبہ بندی ہو رہی ہے",

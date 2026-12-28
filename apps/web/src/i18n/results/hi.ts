@@ -15,6 +15,9 @@ export const resultsHi = {
     "{scenario} का अभी कोई पूर्ण सिमुलेशन नहीं: जब तक एक न चले, यात्री संख्या सूत्र अनुमानों से आती है।",
   "results.openSimLab": "Sim Lab खोलें",
   "results.fromRun": "यात्री संख्या {when} के पूर्ण सिमुलेशन से।",
+  "results.fromOlderRun": "यात्री संख्या {when} के पूर्ण सिमुलेशन से, Sim Lab में चुना गया (सबसे नया नहीं)।",
+  "results.changedSinceRun":
+    "{when} के पूर्ण सिमुलेशन के बाद परियोजना बदल गई है: तालिकाएँ अद्यतन करने के लिए इसे Sim Lab में फिर से चलाएँ।",
   "results.calculating": "गणना हो रही है",
   "results.step.railway": "रेलवे बनाया जा रहा है",
   "results.step.service": "कार्यदिवस की सेवा की योजना बन रही है",

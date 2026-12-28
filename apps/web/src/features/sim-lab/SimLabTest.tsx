@@ -65,6 +65,7 @@ import {
 import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/preferences";
 import {
   isGoing,
+  riderSimulations,
   type SimProgress,
   type SimRidership,
   type SimStep,
@@ -200,6 +201,8 @@ interface Props {
   >;
   /** Hears the saved simulations each time the list is read (the Journey view needs a full one). */
   onSaved?: (list: readonly Simulation[]) => void;
+  /** The full simulation of the scenario shown whose riders the Tables tab reads; null: none. */
+  tablesRun?: string | null;
 }
 
 /** Purpose: the Test tab of the Sim Lab. */
@@ -228,6 +231,7 @@ export function SimLabTest({
   loads,
   onSaved,
   fleet = null,
+  tablesRun = null,
 }: Props) {
   const { t, language } = useI18n();
   const id = useId();
@@ -477,6 +481,11 @@ export function SimLabTest({
         tag: scenarioTag(scenarios),
         ...(dwellPlan ? { dwellPlan } : {}),
       });
+      // A new full simulation with riders is what the tables follow once it is done: an older one chosen as the
+      // scenario's source no longer stands.
+      const shownDef = scenarios?.list.find((x) => x.id === scenarios.shown);
+      if (settings.scope.kind === "full" && checks.ridership && shownDef?.source)
+        scenarios?.setSource(shownDef.id, null);
       setFollowed(r);
       took(r);
     } catch (e) {
@@ -519,6 +528,15 @@ export function SimLabTest({
     }
   };
 
+  // The full simulations of the scenario shown the Tables tab can read, newest first: one is chosen as the source.
+  const sources = scenarios ? riderSimulations(saved, scenarios.shown) : [];
+  const chosenSource = scenarios?.list.find((x) => x.id === scenarios.shown)?.source;
+  // Any of them but the one the tables read; the newest only to undo a choice (else it is the one, or it saved
+  // no riders and choosing it would change nothing).
+  const canChoose = (runId: string) =>
+    runId !== tablesRun &&
+    sources.some((x) => x.id === runId) &&
+    (runId !== sources[0]?.id || !!chosenSource);
   const when = (s: string) =>
     new Date(s).toLocaleString(language, { dateStyle: "medium", timeStyle: "short" });
   const label = (r: Simulation) =>
@@ -691,6 +709,18 @@ export function SimLabTest({
                   badge={(r) => <CommentBadge type="simulation-run" id={r.id} />}
                   statusText={statusText}
                   open={(r) => void openRun(r.id)}
+                  after={(r) => (
+                    <TablesSource
+                      run={r}
+                      shown={r.id === tablesRun}
+                      choose={
+                        scenarios?.editable && canChoose(r.id)
+                          ? () => scenarios.setSource(scenarios.shown, r.id === sources[0]?.id ? null : r.id)
+                          : null
+                      }
+                      name={`${label(r)} · ${r.finishedAt ? when(r.finishedAt) : ""}`}
+                    />
+                  )}
                 />
               )}
             </section>
@@ -698,6 +728,42 @@ export function SimLabTest({
         </>
       )}
     </div>
+  );
+}
+
+/**
+ * Purpose: under a saved simulation, whether the Tables tab reads its riders, or a button that makes it the
+ * source of the scenario shown (for a full simulation of that scenario with riders, when the person may change
+ * the project).
+ */
+function TablesSource({
+  run,
+  shown,
+  choose,
+  name,
+}: {
+  run: Simulation;
+  shown: boolean;
+  choose: (() => void) | null;
+  name: string;
+}) {
+  const { t } = useI18n();
+  if (shown)
+    return (
+      <p className="mt-1 text-xs font-medium text-emerald-800" data-tables-source={run.id}>
+        {t("simlab.shownInTables")}
+      </p>
+    );
+  if (!choose) return null;
+  return (
+    <button
+      type="button"
+      className="btn mt-1 min-h-9 text-xs"
+      aria-label={`${t("simlab.showInTables")}: ${name}`}
+      onClick={choose}
+    >
+      {t("simlab.showInTables")}
+    </button>
   );
 }
 
