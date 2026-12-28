@@ -1,5 +1,5 @@
 import { ScenarioField } from "../scenarios/ScenarioField";
-import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
+import type { Map as MapLibreMap } from "maplibre-gl";
 import { useEngineValue } from "../../shell/useEngineValue";
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -12,36 +12,22 @@ import type { MessageKey } from "../../i18n/messages";
 import type { PreferencesDoc } from "../../workspace/preferences";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { MODES } from "../street-lines/modes";
-import type { LonLat, Mode } from "../street-lines/types";
+import type { Mode } from "../street-lines/types";
 import { depotIssueFixes } from "./depotFixes";
 import { loadDepotEngine } from "./engine";
-import {
-  DEPOT_LAYERS,
-  depotsGeoJson,
-  draftGeoJson,
-  ensureDepotLayers,
-  removeDepotLayers,
-  setDepotData,
-  sweptGeoJson,
-} from "./mapLayers";
 import {
   ALL_MODES,
   depotFit,
   MIN_CORNERS,
   depotInput,
-  inRing,
   lineFleet,
   linesOf,
   typicalVehicle,
   lineVehicle,
-  moveLane,
   newDepot,
-  newId,
   resizeLane,
   ringArea,
   scaledOutline,
-  snapToRing,
-  withCornerEdit,
   withOutline,
   ZONE_COLOR,
   ZONE_KINDS,
@@ -62,9 +48,7 @@ import type {
   Zone,
 } from "./types";
 import { withUnit } from "../../i18n/units";
-import { typingKey } from "../../shell/typing";
 import { useConsoleMessage } from "../../shell/messageConsole";
-import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
 import { HintButton } from "../../shell/HintButton";
 import {
   AngleIcon,
@@ -86,31 +70,10 @@ import {
   TrashIcon,
   WholeAreaIcon,
 } from "../../shell/icons";
-import { type CornerEdit, useOutlineCorners } from "./useOutlineCorners";
+import { fitDepot, type Tool, useDepotMap } from "./useDepotMap";
 
 /** No swept path: one value, so the map is not redrawn on each render. */
 const NO_PATH: never[] = [];
-
-type Tool =
-  | { kind: "idle" }
-  | { kind: "outline"; points: LonLat[] }
-  | { kind: "zone"; points: LonLat[] }
-  | { kind: "gate"; gate: GateKind }
-  | { kind: "move" }
-  | { kind: "copy" }
-  /** A corner of the outline is picked: a click on the map moves it there. */
-  | { kind: "corner"; index: number };
-
-/** The map's pointer with each depot tool (none: the map's grab hand). */
-const DEPOT_TOOL_CURSOR: Record<Tool["kind"], string | null> = {
-  idle: null,
-  outline: MAP_CURSOR.draw,
-  zone: MAP_CURSOR.draw,
-  gate: MAP_CURSOR.aim,
-  move: MAP_CURSOR.move,
-  copy: MAP_CURSOR.copy,
-  corner: MAP_CURSOR.aim,
-};
 
 const GATE_LABEL: Record<GateKind, MessageKey> = {
   entrance: "depot.gate.entrance",
@@ -184,15 +147,7 @@ export function DepotEditor({
     if (!d) return;
     setSelectedId(d.id);
     if (!map || d.boundary.length === 0) return;
-    const lon = d.boundary.map((p) => p[0]);
-    const lat = d.boundary.map((p) => p[1]);
-    map.fitBounds(
-      [
-        [Math.min(...lon), Math.min(...lat)],
-        [Math.max(...lon), Math.max(...lat)],
-      ],
-      { padding: 60, maxZoom: 18 },
-    );
+    fitDepot(map, d.boundary, 18);
   }, [focus, done, depots, map]);
 
   useEffect(() => {
@@ -209,8 +164,10 @@ export function DepotEditor({
   const save = (id: string, next: SavedDepot | null) =>
     onDoc({ depots: next ? depots.map((d) => (d.id === id ? next : d)) : depots.filter((d) => d.id !== id) });
   const patch = (f: (d: SavedDepot) => SavedDepot) => selected && save(selected.id, f(selected));
-  const setLanes = (f: (lanes: Lane[]) => Lane[]) =>
-    patch((d) => ({ ...d, layout: { lanes: f(d.layout?.lanes ?? []), aisles: d.layout?.aisles ?? [] } }));
+  /** Purpose: save a depot with its lanes changed. */
+  const setLanesOf = (d: SavedDepot, f: (lanes: Lane[]) => Lane[]) =>
+    save(d.id, { ...d, layout: { lanes: f(d.layout?.lanes ?? []), aisles: d.layout?.aisles ?? [] } });
+  const setLanes = (f: (lanes: Lane[]) => Lane[]) => selected && setLanesOf(selected, f);
 
   const input = useMemo(
     () => (selected ? depotInput(selected, lines, prefs) : null),
@@ -252,148 +209,22 @@ export function DepotEditor({
       () => undefined,
     ) ?? NO_PATH;
 
-  // Map layers.
-  useEffect(() => {
-    if (!map) return;
-    ensureDepotLayers(map);
-    return () => removeDepotLayers(map);
-  }, [map]);
-  useEffect(() => {
-    if (map) setDepotData(map, "depots", depotsGeoJson(depots, selectedId, report, laneId));
-  }, [map, depots, selectedId, report, laneId]);
-  useEffect(() => {
-    if (map)
-      setDepotData(
-        map,
-        "draft",
-        draftGeoJson(tool.kind === "outline" || tool.kind === "zone" ? tool.points : []),
-      );
-  }, [map, tool]);
-  useEffect(() => {
-    if (map) setDepotData(map, "swept", sweptGeoJson(swept));
-  }, [map, swept]);
-
-  // Map clicks for the tool in use.
-  const latest = useRef({ tool, selected, lane, depots });
-  latest.current = { tool, selected, lane, depots };
-  useEffect(() => {
-    if (!map) return;
-    const onClick = (ev: MapMouseEvent) => {
-      const { tool: tl, selected: d, lane: l } = latest.current;
-      const at: LonLat = [ev.lngLat.lng, ev.lngLat.lat];
-      if (tl.kind === "outline" || tl.kind === "zone") {
-        const first = tl.points[0];
-        if (first && tl.points.length >= 3) {
-          const p = map.project(first);
-          if (Math.hypot(p.x - ev.point.x, p.y - ev.point.y) < 10) return finish(tl);
-        }
-        setTool({ ...tl, points: [...tl.points, at] });
-      } else if (tl.kind === "corner" && d) {
-        save(d.id, withCornerEdit(d, { kind: "move", i: tl.index, to: at }));
-        setTool({ kind: "idle" });
-      } else if (tl.kind === "gate" && d) {
-        const lonlat = d.boundary.length >= 3 ? snapToRing(d.boundary, at) : at;
-        save(d.id, { ...d, gates: [...d.gates, { id: newId("g"), kind: tl.gate, lonlat }] });
-        setTool({ kind: "idle" });
-      } else if (tl.kind === "move" && d && l) {
-        setLanesOf(d, (ls) => ls.map((x) => (x.id === l.id ? moveLane(l, at) : x)));
-        setTool({ kind: "idle" });
-      } else if (tl.kind === "copy" && d && l) {
-        const id = newId("ln");
-        setLanesOf(d, (ls) => [...ls, moveLane(l, at, id)]);
-        setLaneId(id);
-        setTool({ kind: "idle" });
-      } else {
-        const { x, y } = ev.point;
-        const box: [[number, number], [number, number]] = [
-          [x - 3, y - 3],
-          [x + 3, y + 3],
-        ];
-        const hit = map.getLayer(DEPOT_LAYERS.slots)
-          ? map.queryRenderedFeatures(box, { layers: [DEPOT_LAYERS.slots] })[0]
-          : undefined;
-        if (hit) {
-          setSelectedId(String(hit.properties?.depot));
-          setLaneId(String(hit.properties?.lane));
-          return;
-        }
-        const other = latest.current.depots.find((o) => o.boundary.length >= 3 && inRing(o.boundary, at));
-        if (other) setSelectedId(other.id);
-        setLaneId(null);
-      }
-    };
-    const setLanesOf = (d: SavedDepot, f: (lanes: Lane[]) => Lane[]) =>
-      save(d.id, { ...d, layout: { lanes: f(d.layout?.lanes ?? []), aisles: d.layout?.aisles ?? [] } });
-    map.on("click", onClick);
-    return () => {
-      map.off("click", onClick);
-    };
-  });
-
-  useMapCursor(map, "tool", DEPOT_TOOL_CURSOR[tool.kind]);
-
-  // The outline's corners: moved, added and removed on the map while no other tool is in use.
-  const editCorner = (e: CornerEdit) => {
-    const d = latest.current.selected;
-    if (!d) return;
-    save(d.id, withCornerEdit(d, e));
-    setTool(e.kind === "add" ? { kind: "corner", index: e.i + 1 } : { kind: "idle" });
-  };
-  useOutlineCorners({
+  const { finish, editCorner, removeLane, latest } = useDepotMap({
     map,
-    ring:
-      selected && selected.boundary.length >= 3 && (tool.kind === "idle" || tool.kind === "corner")
-        ? selected.boundary
-        : null,
-    picked: tool.kind === "corner" ? tool.index : null,
-    onPick: (i) => setTool(i === null ? { kind: "idle" } : { kind: "corner", index: i }),
-    onEdit: editCorner,
+    depots,
+    selected,
+    selectedId,
+    report,
+    lane,
+    laneId,
+    swept,
+    tool,
+    setTool,
+    setSelectedId,
+    setLaneId,
+    save,
+    setLanesOf,
   });
-
-  // Escape stops drawing; Enter finishes an outline or a zone.
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => {
-      if (typingKey(ev)) return;
-      const tl = latest.current.tool;
-      if (ev.key === "Escape") setTool({ kind: "idle" });
-      else if (ev.key === "Enter" && (tl.kind === "outline" || tl.kind === "zone")) finish(tl);
-      else if ((ev.key === "Delete" || ev.key === "Backspace") && tl.kind === "corner")
-        editCorner({ kind: "remove", i: tl.index });
-      else if ((ev.key === "Delete" || ev.key === "Backspace") && latest.current.lane) removeLane();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
-
-  /** Purpose: close the outline or zone being drawn. */
-  function finish(tl: Extract<Tool, { kind: "outline" | "zone" }>) {
-    const d = latest.current.selected;
-    setTool({ kind: "idle" });
-    if (!d || tl.points.length < 3) return;
-    if (tl.kind === "outline") {
-      // Gates stay on the outline; slots that no longer fit go (see withOutline).
-      save(d.id, withOutline(d, tl.points));
-    } else {
-      const zone: Zone = {
-        id: newId("z"),
-        kind: d.zones.some((z) => z.kind === "parking") ? "charging" : "parking",
-        ring: tl.points,
-        angle_deg: 90,
-        vehicles_per_lane: null,
-        vehicle: null,
-        aisle_width_m: null,
-        heading_deg: null,
-      };
-      save(d.id, { ...d, zones: [...d.zones, zone] });
-    }
-  }
-
-  function removeLane() {
-    const l = latest.current.lane;
-    if (!l) return;
-    setLanes((ls) => ls.filter((x) => x.id !== l.id));
-    setLaneId(null);
-  }
 
   // The open depot as it was when opened (null: made new), so Cancel puts it back or removes it.
   const before = useRef<{ id: string; depot: SavedDepot | null } | null>(null);
@@ -404,7 +235,8 @@ export function DepotEditor({
         id: selectedId,
         depot: latest.current.depots.find((d) => d.id === selectedId) ?? null,
       };
-  }, [selectedId]);
+    // `latest` is a ref: the same object on every render.
+  }, [selectedId, latest]);
   /** Purpose: back to the list of depots, keeping the changes made (`keep`) or undoing them. */
   // Saves a name still waiting for its pause, before the depot is put back or deleted.
   const flushName = useRef<(() => boolean) | null>(null);
@@ -1395,18 +1227,5 @@ function SectionHead({
         </p>
       )}
     </div>
-  );
-}
-
-/** Purpose: move the map to a depot's outline. */
-function fitDepot(map: MapLibreMap, b: readonly LonLat[]): void {
-  const xs = b.map((p) => p[0]);
-  const ys = b.map((p) => p[1]);
-  map.fitBounds(
-    [
-      [Math.min(...xs), Math.min(...ys)],
-      [Math.max(...xs), Math.max(...ys)],
-    ],
-    { padding: 60, maxZoom: 19 },
   );
 }
