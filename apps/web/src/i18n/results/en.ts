@@ -11,8 +11,6 @@ export const resultsEn = {
   "results.recalculate": "Recalculate",
   "results.recalculating": "Recalculating…",
   "results.saveFailed": "Could not be saved with the project: {error}",
-  "results.notCalculated": "Not calculated yet: nothing has been worked out from this railway.",
-  "results.calculate": "Calculate",
   "results.noRun":
     "No full simulation of {scenario} yet: ridership comes from the formula estimates until one has run.",
   "results.openSimLab": "Open Sim Lab",
@@ -34,6 +32,11 @@ export const resultsEn = {
   "results.done": "Done",
   "results.staleBar":
     "Tables, costs, timetables and schematic are out of date: the project has changed since they were worked out.",
+  "results.notCalculated": "Not calculated yet: nothing has been worked out from this railway.",
+  "results.notCalculatedRun":
+    "Not calculated yet: nothing has been worked out from this railway. Run in Sim Lab to work it out.",
+  "results.staleBarRun":
+    "Tables, costs, timetables and schematic are out of date: the project has changed since they were worked out. Run in Sim Lab to update them.",
 };
 
 export type ResultsMessages = Record<keyof typeof resultsEn, string>;

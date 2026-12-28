@@ -4645,7 +4645,7 @@
     {
       "name": "publish_rail_timetable",
       "title": "Publish rail timetable",
-      "description": "Publish the timetable of a project's railway, as the railway tool's Publish does: the railway is built with every ground height, the network is checked, every day type with lines is planned with the project's calendar and running values, and the weekday's trains are saved as the project's rail timetable, which the Timetables tab, the runs and the exports use. Takes a while on large networks. The answer gives each line's trips, trains and running times with what could not run, and the network check's findings. Owners and Editors.",
+      "description": "Publish the timetable of a project's railway, as Sim Lab's Run does in the page: the railway is built with every ground height, the network is checked, every day type with lines is planned with the project's calendar and running values, and the weekday's trains are saved as the project's rail timetable, which the Timetables tab, the runs and the exports use. Takes a while on large networks. The answer gives each line's trips, trains and running times with what could not run, and the network check's findings. Owners and Editors.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4660,7 +4660,7 @@
             "description": "the version of the railway you checked (get_project or a railway tool gave it); the timetable is of that railway"
           },
           "scenario": {
-            "description": "publish the timetable of what this project scenario (stage) shows, as the railway tool publishes the scenario chosen under Map layers; default every scenario's objects together",
+            "description": "publish the timetable of what this project scenario (stage) shows, as Run in Sim Lab plans the scenario chosen under Map layers; default every scenario's objects together",
             "type": "string",
             "minLength": 1,
             "maxLength": 64
@@ -7500,7 +7500,7 @@
     {
       "name": "get_cost_tables",
       "title": "Get cost tables",
-      "description": "The Tables tab's cost estimate of the project, worked out now from its saved drawing as the cost tables work it out after Recalculate: the railway built with its terrain heights and its service lines published, the street lines, the cable car and ferry lines, priced at the country's prices in the project's currency. Gives construction and operating totals a year (low, central, high), the country, currency, income group and price factors (per_intl: currency units per base-year international $; per_usd: per base-year US$), each line's length, fleet and service hours and km a year, each cost item with its quantity, unit cost, amount and the assumption-library key of its rate, and notes on what was left out. Takes seconds to a minute on a large railway. Large answers come back as an attached JSON file; read a part with path.",
+      "description": "The Tables tab's cost estimate of the project, worked out now from its saved drawing as the cost tables work it out after a Run in Sim Lab: the railway built with its terrain heights and its service lines published, the street lines, the cable car and ferry lines, priced at the country's prices in the project's currency. Gives construction and operating totals a year (low, central, high), the country, currency, income group and price factors (per_intl: currency units per base-year international $; per_usd: per base-year US$), each line's length, fleet and service hours and km a year, each cost item with its quantity, unit cost, amount and the assumption-library key of its rate, and notes on what was left out. Takes seconds to a minute on a large railway. Large answers come back as an attached JSON file; read a part with path.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7531,7 +7531,7 @@
     {
       "name": "get_benefit_tables",
       "title": "Get benefit tables",
-      "description": "The Tables tab's benefit estimate of the project, worked out now from its saved data as the benefit tables work it out after Recalculate: each station's zone (people, jobs, students from OpenStreetMap buildings and places, WorldPop and the GIS tab's regions), the travel times with and without each line from the journey planner, the cost estimate's spending, and the riders of the Ridership step of the base scenario's latest full simulation once one has run. Gives a row per line, per mode and the total with every metric as low, medium and high (10th, 50th, 90th percentile of a seeded Monte Carlo; ridership_daily is weekday riders), each line's weekday boardings per station, the currency and country, and notes on what was left out. Takes up to a few minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",
+      "description": "The Tables tab's benefit estimate of the project, worked out now from its saved data as the benefit tables work it out after a Run in Sim Lab: each station's zone (people, jobs, students from OpenStreetMap buildings and places, WorldPop and the GIS tab's regions), the travel times with and without each line from the journey planner, the cost estimate's spending, and the riders of the Ridership step of the base scenario's latest full simulation once one has run. Gives a row per line, per mode and the total with every metric as low, medium and high (10th, 50th, 90th percentile of a seeded Monte Carlo; ridership_daily is weekday riders), each line's weekday boardings per station, the currency and country, and notes on what was left out. Takes up to a few minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7562,7 +7562,7 @@
     {
       "name": "get_network_tables",
       "title": "Get network tables",
-      "description": "The Tables tab's network tables of the project, worked out now from its saved data as the page works them out after Recalculate: each line's facts (length, stops, spacing, trip time, speed, peak and off-peak headways, first and last departure, service hours, trips a day, vehicles in service and fleet, vehicle, places, capacity an hour, vehicle-hours and km a year), the infrastructure quantities per rail mode and per street line, each line's weekday riders from the benefit tables (low, medium, high), and the energy plugin's electricity, diesel and greenhouse gas emissions a year per line, per mode and in total with the country's grid. Takes up to a few minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",
+      "description": "The Tables tab's network tables of the project, worked out now from its saved data as the page works them out after a Run in Sim Lab: each line's facts (length, stops, spacing, trip time, speed, peak and off-peak headways, first and last departure, service hours, trips a day, vehicles in service and fleet, vehicle, places, capacity an hour, vehicle-hours and km a year), the infrastructure quantities per rail mode and per street line, each line's weekday riders from the benefit tables (low, medium, high), and the energy plugin's electricity, diesel and greenhouse gas emissions a year per line, per mode and in total with the country's grid. Takes up to a few minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7593,7 +7593,7 @@
     {
       "name": "get_fare_tables",
       "title": "Get fare revenue tables",
-      "description": "The Tables tab's fare revenue table of the project, worked out now from its saved data as the page works it out after Recalculate: boardings a year from the benefit tables, the fare structure the project chose (flat, zonal with the Schematic tab's tariff zones, or distance-based) and its fare values, per line, per mode and in total (boardings before and after the fare's effect, average single fare and fare paid, trip length and zones, fares paid, cost of collecting them and net revenue in the first year, each low, medium and high), and all lines year by year for 30 years, in the cost tables' currency. Takes up to a few minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",
+      "description": "The Tables tab's fare revenue table of the project, worked out now from its saved data as the page works it out after a Run in Sim Lab: boardings a year from the benefit tables, the fare structure the project chose (flat, zonal with the Schematic tab's tariff zones, or distance-based) and its fare values, per line, per mode and in total (boardings before and after the fare's effect, average single fare and fare paid, trip length and zones, fares paid, cost of collecting them and net revenue in the first year, each low, medium and high), and all lines year by year for 30 years, in the cost tables' currency. Takes up to a few minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7624,7 +7624,7 @@
     {
       "name": "get_appraisal",
       "title": "Get appraisal",
-      "description": "The Tables tab's appraisal of the project, worked out now from its saved data as the page works it out after Recalculate, from the cost, benefit, fare revenue and energy tables, the country's facts, the demand run the project picked and the project's appraisal settings: ENPV, ERR, BCR, FNPV and FIRR per line, per mode and in total (Monte Carlo low, medium, high, with the medium case's benefits and costs), the cash flow by year, the tornado chart, switching values and standard tests, the multi-criteria ranking of the lines, who gains by income band, fare affordability, confidence, the result in relatable units and the trips' previous modes, in the cost tables' currency. Access by income band is left out, as the GIS tab's access result is not saved with the project. Takes up to a few minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",
+      "description": "The Tables tab's appraisal of the project, worked out now from its saved data as the page works it out after a Run in Sim Lab, from the cost, benefit, fare revenue and energy tables, the country's facts, the demand run the project picked and the project's appraisal settings: ENPV, ERR, BCR, FNPV and FIRR per line, per mode and in total (Monte Carlo low, medium, high, with the medium case's benefits and costs), the cash flow by year, the tornado chart, switching values and standard tests, the multi-criteria ranking of the lines, who gains by income band, fare affordability, confidence, the result in relatable units and the trips' previous modes, in the cost tables' currency. Access by income band is left out, as the GIS tab's access result is not saved with the project. Takes up to a few minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",
       "inputSchema": {
         "type": "object",
         "properties": {

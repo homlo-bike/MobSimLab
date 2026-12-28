@@ -250,7 +250,7 @@ export class ProjectRunsTables {
 
   /**
    * Purpose: the Tables tab's cost estimate of the project, worked out as the cost tables work it out from the
-   * project's saved drawing (as after Recalculate): the railway built with its terrain heights, the street and
+   * project's saved drawing (as after a Run in Sim Lab): the railway built with its terrain heights, the street and
    * plugin lines, and the country's prices in the project's currency.
    * Inputs: the caller (must be able to read the project) and the project.
    * Throws: the projects service's refusal; 400 when the estimate failed; 503 when the bundle is missing.
@@ -327,7 +327,7 @@ export class ProjectRunsTables {
 
   /**
    * Purpose: the Tables tab's benefit estimate of the project, worked out as the benefit tables work it out from
-   * the project's saved data (as after Recalculate), with the cost estimate it builds on: each station's zone from
+   * the project's saved data (as after a Run in Sim Lab), with the cost estimate it builds on: each station's zone from
    * the buildings, places, population and regions, the travel times with and without each line from the journey
    * planner, and the riders of the base scenario's latest full simulation.
    * Inputs: the caller (must be able to read the project) and the project.
@@ -386,7 +386,7 @@ export class ProjectRunsTables {
 
   /**
    * Purpose: the Tables tab's fare revenue table of the project, worked out as the page works it out from the
-   * project's saved data (as after Recalculate): the benefit tables' boardings, the fare structure and values the
+   * project's saved data (as after a Run in Sim Lab): the benefit tables' boardings, the fare structure and values the
    * project set, the Schematic tab's tariff zones and the cost tables' currency.
    * Inputs: the caller (must be able to read the project) and the project.
    * Throws: the projects service's refusal; 400 when the table failed; 503 when the bundle is missing.
@@ -427,7 +427,7 @@ export class ProjectRunsTables {
 
   /**
    * Purpose: the Tables tab's appraisal of the project, worked out as the page works it out from the project's
-   * saved data (as after Recalculate): the cost, benefit, fare and energy tables, the country's facts, the latest
+   * saved data (as after a Run in Sim Lab): the cost, benefit, fare and energy tables, the country's facts, the latest
    * full simulation's riders, the appraisal settings, and the saved system tests for the base scenario.
    * Inputs: the caller (must be able to read the project) and the project.
    * Throws: the projects service's refusal; 400 when the appraisal failed; 503 when the bundle is missing.

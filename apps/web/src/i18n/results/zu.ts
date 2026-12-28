@@ -10,8 +10,6 @@ export const resultsZu = {
   "results.recalculate": "Bala kabusha",
   "results.recalculating": "Kubalwa kabusha…",
   "results.saveFailed": "Akukwazanga ukugcinwa nephrojekthi: {error}",
-  "results.notCalculated": "Akukabalwa: akukho okubaliwe kulo loliwe okwamanje.",
-  "results.calculate": "Bala",
   "results.noRun":
     "Akukabikho ukulingisa okuphelele kwe-{scenario}: inani labagibeli livela ezilinganisweni zefomula kuze kuqhutshwe okukodwa.",
   "results.openSimLab": "Vula i-Sim Lab",
@@ -34,4 +32,9 @@ export const resultsZu = {
   "results.done": "Kuqediwe",
   "results.staleBar":
     "Amathebula, izindleko, izinhlelo zezikhathi nomdwebo sekuphelelwe yisikhathi: iphrojekthi ishintshile selokhu kwabalwa.",
+  "results.notCalculated": "Akukabalwa: akukho okubaliwe kulo loliwe okwamanje.",
+  "results.notCalculatedRun":
+    "Akukabalwa: akukho okubaliwe kulo loliwe okwamanje. Qhuba ku-Sim Lab ukuze uyibale.",
+  "results.staleBarRun":
+    "Amathebula, izindleko, izinhlelo zezikhathi nomdwebo sekuphelelwe yisikhathi: iphrojekthi ishintshile selokhu kwabalwa. Qhuba ku-Sim Lab ukuze uzibuyekeze.",
 } satisfies ResultsMessages;

@@ -9,8 +9,6 @@ export const resultsPl = {
   "results.recalculate": "Przelicz ponownie",
   "results.recalculating": "Przeliczanie…",
   "results.saveFailed": "Nie udało się zapisać z projektem: {error}",
-  "results.notCalculated": "Jeszcze nie obliczono: z tej kolei nic jeszcze nie obliczono.",
-  "results.calculate": "Oblicz",
   "results.noRun":
     "Brak jeszcze pełnej symulacji dla {scenario}: liczba pasażerów pochodzi z szacunków formułowych, dopóki jakaś nie zostanie uruchomiona.",
   "results.openSimLab": "Otwórz Sim Lab",
@@ -32,4 +30,9 @@ export const resultsPl = {
   "results.done": "Gotowe",
   "results.staleBar":
     "Tabele, koszty, rozkłady jazdy i schemat są nieaktualne: projekt zmienił się od czasu obliczenia.",
+  "results.notCalculated": "Jeszcze nie obliczono: z tej kolei nic jeszcze nie obliczono.",
+  "results.notCalculatedRun":
+    "Jeszcze nie obliczono: z tej kolei nic jeszcze nie obliczono. Uruchom w Sim Lab, aby to obliczyć.",
+  "results.staleBarRun":
+    "Tabele, koszty, rozkłady jazdy i schemat są nieaktualne: projekt zmienił się od czasu obliczenia. Uruchom w Sim Lab, aby je zaktualizować.",
 } satisfies ResultsMessages;

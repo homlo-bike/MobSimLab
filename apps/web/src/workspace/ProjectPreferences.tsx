@@ -69,7 +69,8 @@ export function ProjectPreferences({
   imports = null,
   mapData = null,
   mapExports = null,
-  onRecalculate = null,
+  stale = false,
+  onOpenSimLab = null,
   onTab,
   chatSharing = null,
 }: {
@@ -100,8 +101,10 @@ export function ProjectPreferences({
   mapData?: ReactNode;
   /** The Export section: the project's schematic maps to download or print. */
   mapExports?: ReactNode;
-  /** Set while worked-out results are out of date: works them out again from the project as it is now. */
-  onRecalculate?: (() => void) | null;
+  /** Worked-out results are out of date. */
+  stale?: boolean;
+  /** Opens Sim Lab, whose Run works them out again; absent for people who may not change the project. */
+  onOpenSimLab?: (() => void) | null;
   /** Open another tab (the Update links of Saved project files). */
   onTab?: (tab: Tab) => void;
   /** The Project chat section, in the Chat group: who the shared tab is open to, and the summary agents. */
@@ -283,7 +286,8 @@ export function ProjectPreferences({
           editable={prefsEditable}
           onPreferences={setPrefs}
           onGo={go}
-          onRecalculate={onRecalculate}
+          stale={stale}
+          onOpenSimLab={onOpenSimLab}
         />
       ),
     },

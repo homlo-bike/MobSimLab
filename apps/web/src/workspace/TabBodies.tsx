@@ -48,7 +48,6 @@ export type TabBodiesProps = {
   climateLines: PP["climateLines"];
   /** The calculated results are out of date. */
   resultsStale: boolean;
-  startCalculation: () => void;
   agentChat: P<typeof AgentChatSharing>["chat"] | null;
   geodata: P<typeof MapDataPanel>["api"];
   railway: Network | null;
@@ -88,7 +87,6 @@ export function TabBodies({
   climateAt,
   climateLines,
   resultsStale,
-  startCalculation,
   agentChat,
   geodata,
   railway,
@@ -122,7 +120,8 @@ export function TabBodies({
               place={climateAt}
               climateLines={climateLines}
               onTab={onTab}
-              onRecalculate={resultsStale ? startCalculation : null}
+              stale={resultsStale}
+              onOpenSimLab={editable ? () => onTab("simulator") : null}
               chatSharing={agentChat ? <AgentChatSharing chat={agentChat} /> : null}
               mapData={
                 <MapDataPanel

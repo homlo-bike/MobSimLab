@@ -22,7 +22,7 @@ Benchmark your network: how long does it take to get from A to B, and how does t
 
 ## Rail timetables
 
-The railway operations planner turns a railway design and its lines into exact, conflict-free trains. Draw the lines in the railway tool under **Service lines** and click **Publish timetable** (see [the railway tool](railway-tool.md#service-lines)); the journey planner then routes on the trains.
+The railway operations planner turns a railway design and its lines into exact, conflict-free trains. Draw the lines in the railway tool under **Service lines** (see [the railway tool](railway-tool.md#service-lines)) and press **Run simulation** in Sim Lab, which plans the trains and saves the timetable; the journey planner then routes on the trains.
 
 Each platform edge is a stop at the middle of the edge, named after its station. Trains and street lines connect at stations:
 

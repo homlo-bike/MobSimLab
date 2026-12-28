@@ -9,5 +9,5 @@ export const demandSimpleKk: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "Жұмыс күнгі сапарлар",
   "dem2.quick": "Жылдам бағалау",
   "dem2.fromRegions": "Аймақтарыңыздың деректерін қолданатын аймақтар: {count}.",
-  "dzone2.none": "Әзірге аймақтар жоқ: желіні жариялаңыз.",
+  "dzone2.none": "Әзірге аймақтар жоқ: желілерді Sim Lab-те іске қосыңыз.",
 };

@@ -122,9 +122,9 @@ test("Tables", async ({ page }) => {
     await page.waitForTimeout(1000);
     quiet = (await calculating.count()) === 0 ? quiet + 1 : 0;
   }
-  // The railway's results come last: on a phone no "Calculating" shows while they load, so the quiet wait alone
-  // can end before them. They are done when their note (the example has none calculated) shows.
-  await expect(page.getByText(/^Not calculated yet/)).toBeVisible({ timeout: 60_000 });
+  // The run notice comes once the project's drawings and runs are read: on a phone no "Calculating" shows while
+  // they load, so the quiet wait alone can end before them. The example has no full simulation.
+  await expect(page.getByText(/^No full simulation of/)).toBeVisible({ timeout: 60_000 });
   await expect(page).toHaveScreenshot("tables.png", { fullPage: true });
 });
 

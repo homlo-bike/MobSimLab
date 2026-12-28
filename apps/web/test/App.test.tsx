@@ -835,7 +835,7 @@ describe("project workspace", () => {
     expect(calls.find((c) => c.method === "PATCH")?.body).toMatchObject({ name: "Lakeside 2030" });
   });
 
-  it("says the results are out of date after a preference changed elsewhere, until recalculated", async () => {
+  it("says the results are out of date after a preference changed elsewhere, with the way to Sim Lab, whose Run works them out again", async () => {
     const prefs = {
       kind: "preferences",
       schemaVersion: 1,
@@ -852,10 +852,11 @@ describe("project workspace", () => {
       window.history.replaceState(null, "", `/projects/${P1}/schematic`);
       render(<App />);
       // The whole workspace loads first, which can take more than a second on a busy CI runner.
-      const recalculate = await screen.findAllByRole("button", { name: "Recalculate" }, { timeout: 5000 });
-      expect(screen.getByRole("log").textContent).toMatch(/are out of date/);
-      fireEvent.click(recalculate[0]!);
-      await waitFor(() => expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull(), {
+      const open = await screen.findAllByRole("button", { name: "Open Sim Lab" }, { timeout: 5000 });
+      expect(screen.getByRole("log").textContent).toMatch(/are out of date.*Run in Sim Lab to update them/);
+      expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull();
+      fireEvent.click(open[0]!);
+      await waitFor(() => expect(window.location.pathname).toBe(`/projects/${P1}/simulator`), {
         timeout: 3000,
       });
     } finally {

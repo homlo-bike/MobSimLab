@@ -9,8 +9,6 @@ export const resultsAm = {
   "results.recalculate": "እንደገና አስላ",
   "results.recalculating": "እንደገና በማስላት ላይ…",
   "results.saveFailed": "ከፕሮጀክቱ ጋር ማስቀመጥ አልተቻለም፡ {error}",
-  "results.notCalculated": "ገና አልተሰላም፦ ከዚህ የባቡር መስመር እስካሁን ምንም አልተሰላም።",
-  "results.calculate": "አስላ",
   "results.noRun": "ለ{scenario} እስካሁን ሙሉ ማስመሰል የለም፤ አንድ እስኪሄድ ድረስ የተሳፋሪ ብዛት ከቀመር ግምቶች ይመጣል።",
   "results.openSimLab": "Sim Lab ክፈት",
   "results.fromRun": "የተሳፋሪ ብዛት ከ{when} ሙሉ ማስመሰል።",
@@ -29,4 +27,8 @@ export const resultsAm = {
   "results.waitingMapData": "ከOpenStreetMap የካርታ ውሂብ በመጠበቅ ላይ",
   "results.done": "ተጠናቋል",
   "results.staleBar": "ሰንጠረዦቹ፣ ወጪዎቹ፣ የጊዜ ሰሌዳዎቹ እና ንድፉ ጊዜ ያለፈባቸው ናቸው፦ ከተሰሉ በኋላ ፕሮጀክቱ ተቀይሯል።",
+  "results.notCalculated": "ገና አልተሰላም፦ ከዚህ የባቡር መስመር እስካሁን ምንም አልተሰላም።",
+  "results.notCalculatedRun": "ገና አልተሰላም፦ ከዚህ የባቡር መስመር እስካሁን ምንም አልተሰላም። ለማስላት በSim Lab ያሂዱ።",
+  "results.staleBarRun":
+    "ሰንጠረዦቹ፣ ወጪዎቹ፣ የጊዜ ሰሌዳዎቹ እና ንድፉ ጊዜ ያለፈባቸው ናቸው፦ ከተሰሉ በኋላ ፕሮጀክቱ ተቀይሯል። ለማዘመን በSim Lab ያሂዱ።",
 } satisfies ResultsMessages;

@@ -9,5 +9,5 @@ export const demandSimpleZh: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "工作日出行",
   "dem2.quick": "快速估算",
   "dem2.fromRegions": "{count} 个分区使用了你的区域数据。",
-  "dzone2.none": "尚无分区：请发布一条线路。",
+  "dzone2.none": "尚无分区：请在 Sim Lab 中运行线路。",
 };

@@ -153,11 +153,16 @@ describe("the progress of the tabs' calculations", () => {
     expect(text()).not.toContain("Waiting for map data");
   });
 
-  it("offers to calculate a railway nothing was worked out from", () => {
-    const onCalculate = vi.fn();
-    render(<NotCalculatedNotice onCalculate={onCalculate} />);
-    expect(screen.getByRole("status").textContent).toMatch(/^Not calculated yet/);
-    screen.getByRole("button", { name: "Calculate" }).click();
-    expect(onCalculate).toHaveBeenCalled();
+  it("says nothing was worked out from the railway yet, with the way to Sim Lab for those who may run", () => {
+    const onOpen = vi.fn();
+    const shown = render(<NotCalculatedNotice onOpenSimLab={onOpen} />);
+    expect(screen.getByRole("status").textContent).toMatch(
+      /^Not calculated yet.*Run in Sim Lab to work it out/,
+    );
+    screen.getByRole("button", { name: "Open Sim Lab" }).click();
+    expect(onOpen).toHaveBeenCalled();
+    shown.rerender(<NotCalculatedNotice onOpenSimLab={null} />);
+    expect(screen.getByRole("status").textContent).not.toMatch(/Run in Sim Lab/);
+    expect(screen.queryByRole("button", { name: "Open Sim Lab" })).toBeNull();
   });
 });

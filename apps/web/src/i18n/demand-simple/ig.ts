@@ -9,5 +9,5 @@ export const demandSimpleIg: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "Njem n'ụbọchị ọrụ",
   "dem2.quick": "Atụmatụ ngwa ngwa",
   "dem2.fromRegions": "Mpaghara {count} na-eji ọnụọgụ mpaghara gị.",
-  "dzone2.none": "Enweghị mpaghara ka: bipụta otu ahịrị.",
+  "dzone2.none": "Enweghị mpaghara ka ọ dị ugbu a: gbaa ahịrị ndị ahụ na Sim Lab.",
 };

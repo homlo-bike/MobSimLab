@@ -42,7 +42,7 @@ const noTrack = (r: Network | null) => !r || !r.tracks.length;
 /**
  * Purpose: what the tabs that calculate (Schematic, Tables, Preferences) read, as last calculated: the railway
  * and the rest (street lines, cable car and ferry lines, preferences), whether a change made since leaves them out
- * of date, and Calculate, Recalculate and Cancel.
+ * of date, the calculation (Run in Sim Lab starts it) and Cancel.
  * Inputs: the project's id, the open tab, whether the person may change the project, its drawings (as the
  * scenario shows them), the documents read from them, the scenario shown and the project's base scenario. Each
  * scenario keeps its own results, so switching scenario switches them; the base scenario takes over the results

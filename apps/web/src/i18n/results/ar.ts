@@ -9,8 +9,6 @@ export const resultsAr = {
   "results.recalculate": "إعادة الحساب",
   "results.recalculating": "جارٍ إعادة الحساب…",
   "results.saveFailed": "تعذّر الحفظ مع المشروع: {error}",
-  "results.notCalculated": "لم يُحسب بعد: لم يُحسب أي شيء من هذه السكة الحديدية حتى الآن.",
-  "results.calculate": "احسب",
   "results.noRun":
     "لا توجد محاكاة كاملة لـ {scenario} بعد: يأتي عدد الركاب من تقديرات الصيغ حتى تُشغَّل واحدة.",
   "results.openSimLab": "افتح Sim Lab",
@@ -31,4 +29,9 @@ export const resultsAr = {
   "results.waitingMapData": "بانتظار بيانات الخريطة من OpenStreetMap",
   "results.done": "تم",
   "results.staleBar": "الجداول والتكاليف وجداول المواعيد والمخطط قديمة: تغيّر المشروع منذ حسابها.",
+  "results.notCalculated": "لم يُحسب بعد: لم يُحسب أي شيء من هذه السكة الحديدية حتى الآن.",
+  "results.notCalculatedRun":
+    "لم يُحسب بعد: لم يُحسب أي شيء من هذه السكة الحديدية حتى الآن. شغّل في Sim Lab لحسابه.",
+  "results.staleBarRun":
+    "الجداول والتكاليف وجداول المواعيد والمخطط قديمة: تغيّر المشروع منذ حسابها. شغّل في Sim Lab لتحديثها.",
 } satisfies ResultsMessages;

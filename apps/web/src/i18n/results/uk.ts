@@ -9,8 +9,6 @@ export const resultsUk = {
   "results.recalculate": "Перерахувати",
   "results.recalculating": "Перерахунок…",
   "results.saveFailed": "Не вдалося зберегти разом із проєктом: {error}",
-  "results.notCalculated": "Ще не розраховано: за цією залізницею ще нічого не розраховано.",
-  "results.calculate": "Розрахувати",
   "results.noRun":
     "Повної симуляції для {scenario} ще немає: пасажиропотік береться з оцінок за формулами, доки її не буде виконано.",
   "results.openSimLab": "Відкрити Sim Lab",
@@ -31,4 +29,9 @@ export const resultsUk = {
   "results.waitingMapData": "Очікування картографічних даних OpenStreetMap",
   "results.done": "Готово",
   "results.staleBar": "Таблиці, витрати, розклади та схема застаріли: проєкт змінено після розрахунку.",
+  "results.notCalculated": "Ще не розраховано: за цією залізницею ще нічого не розраховано.",
+  "results.notCalculatedRun":
+    "Ще не розраховано: за цією залізницею ще нічого не розраховано. Запустіть у Sim Lab, щоб розрахувати.",
+  "results.staleBarRun":
+    "Таблиці, витрати, розклади та схема застаріли: проєкт змінено після розрахунку. Запустіть у Sim Lab, щоб оновити їх.",
 } satisfies ResultsMessages;

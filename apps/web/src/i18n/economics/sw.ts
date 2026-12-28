@@ -68,7 +68,7 @@ export const economicsSw = {
   "ben.title": "Manufaa",
   "ben.intro":
     "Makadirio ya ufikiaji, abiria na faida za kiuchumi. Chini, kati na juu ni asilimia ya 10, 50 na 90.",
-  "ben.noStations": "Bado hakuna vituo. Chora njia ya barabarani au chapisha njia za reli.",
+  "ben.noStations": "Bado hakuna vituo. Chora njia ya barabara au endesha njia za reli katika Sim Lab.",
   "ben.timesFailed": "Nyakati za safari zimeshindwa: {error}",
   "ben.show": "Onyesha",
   "ben.allLines": "Njia zote",
@@ -309,7 +309,7 @@ export const economicsSw = {
   "dem.step.skims": "muda wa safari",
   "dem.step.feedback": "Safari na trafiki",
   "dem.step.assignment": "mizigo ya usafiri wa umma",
-  "dem.block.noLines": "Chapisha njia kwanza.",
+  "dem.block.noLines": "Kwanza endesha njia katika Sim Lab.",
   "dem.block.noZones": "Hakuna kanda.",
   "dem.block.noWorldBank": "Benki ya Dunia haipatikani ({error}): thamani za muda haziwezi kuwekwa.",
   "dem.block.waiting": "Inasubiri takwimu za Benki ya Dunia.",
@@ -369,7 +369,8 @@ export const economicsSw = {
     "Kanda za modeli ya mahitaji. Watu, ajira na maeneo ya kanda huwekwa katika kichupo cha Majedwali (Modeli ya mahitaji).",
   "dzone.own": "Kanda zako {count}.",
   "dzone.auto": "Hexagoni {count} za kiotomatiki ndani ya m {buffer} kutoka njia.",
-  "dzone.none": "Bado hakuna kanda: chapisha njia au pakia kanda katika kichupo cha Majedwali.",
+  "dzone.none":
+    "Bado hakuna kanda: endesha njia katika Sim Lab, au pakia kanda katika kichupo cha Majedwali.",
   "dzone.distanceTitle": "Umbali hadi kituo cha karibu zaidi",
   "dzone.under": "chini ya m {m}",
   "dzone.between": "m {a}–{b}",

@@ -9,5 +9,5 @@ export const demandSimpleTa: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "வேலைநாள் பயணங்கள்",
   "dem2.quick": "விரைவு மதிப்பீடு",
   "dem2.fromRegions": "{count} மண்டலங்கள் உங்கள் பகுதி எண்களைப் பயன்படுத்துகின்றன.",
-  "dzone2.none": "இன்னும் மண்டலங்கள் இல்லை: ஒரு வழித்தடத்தை வெளியிடுங்கள்.",
+  "dzone2.none": "இன்னும் மண்டலங்கள் இல்லை: வழிகளை Sim Lab-இல் இயக்கவும்.",
 };

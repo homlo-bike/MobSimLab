@@ -71,7 +71,7 @@ export const economicsDe = {
   "ben.intro":
     "Schätzungen zu Erreichbarkeit, Fahrgästen und wirtschaftlichen Gewinnen. Niedrig, mittel und hoch sind das 10., 50. und 90. Perzentil.",
   "ben.noStations":
-    "Noch keine Stationen. Zeichnen Sie eine Straßenlinie oder veröffentlichen Sie Bahnlinien.",
+    "Noch keine Stationen. Zeichnen Sie eine Straßenlinie oder führen Sie die Bahnlinien in Sim Lab aus.",
   "ben.timesFailed": "Reisezeiten fehlgeschlagen: {error}",
   "ben.show": "Anzeigen",
   "ben.allLines": "Alle Linien",
@@ -311,7 +311,7 @@ export const economicsDe = {
   "dem.step.skims": "Reisezeiten",
   "dem.step.feedback": "Fahrten und Verkehr",
   "dem.step.assignment": "ÖPNV-Belastungen",
-  "dem.block.noLines": "Zuerst eine Linie veröffentlichen.",
+  "dem.block.noLines": "Führen Sie zuerst die Linien in Sim Lab aus.",
   "dem.block.noZones": "Es gibt keine Zonen.",
   "dem.block.noWorldBank": "Weltbank nicht verfügbar ({error}): Zeitwerte lassen sich nicht setzen.",
   "dem.block.waiting": "Warten auf Weltbank-Zahlen.",
@@ -373,7 +373,7 @@ export const economicsDe = {
   "dzone.own": "{count} eigene Zonen.",
   "dzone.auto": "{count} automatische Sechsecke im Umkreis von {buffer} m um die Linien.",
   "dzone.none":
-    "Noch keine Zonen: Veröffentlichen Sie eine Linie oder laden Sie Zonen im Tab „Tabellen“ hoch.",
+    "Noch keine Zonen: Führen Sie die Linien in Sim Lab aus oder laden Sie Zonen im Tab Tabellen hoch.",
   "dzone.distanceTitle": "Entfernung zur nächsten Haltestelle",
   "dzone.under": "unter {m} m",
   "dzone.between": "{a}–{b} m",
