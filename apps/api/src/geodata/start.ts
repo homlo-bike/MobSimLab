@@ -57,6 +57,10 @@ export async function regions(
   return regionsFor(host, area.polygons);
 }
 
+/**
+ * Purpose: the Geofabrik regions whose extracts cover the polygons, one per polygon and never a continent.
+ * Output: the regions, each once. Throws BadRequestException when a polygon has none.
+ */
 export async function regionsFor(
   host: ImportStartHost,
   polygons: readonly AreaPolygon[],
@@ -335,6 +339,7 @@ export async function supersedeOsm(host: ImportStartHost, projectId: string, by:
   for (const r of rows) if (r.status === "running") host.stop(r.id);
 }
 
+/** Purpose: the project's area, refusing when none is drawn. Output: its box and polygons. */
 export async function requireArea(host: ImportStartHost, projectId: string) {
   const area = await projectArea(host.db, projectId);
   if (!area)
@@ -344,6 +349,10 @@ export async function requireArea(host: ImportStartHost, projectId: string) {
   return area;
 }
 
+/**
+ * Purpose: add a queued import for the project and log it on the project in one transaction.
+ * Output: the new import. Side effects: an INSERT into geo.import and a project log entry.
+ */
 export async function insert(
   host: ImportStartHost,
   actor: ProjectActor,
