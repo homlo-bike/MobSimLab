@@ -18,6 +18,7 @@ import { agentAdminUk } from "./agent-admin/uk";
 import { dataLimitsUk } from "./data-limits/uk";
 import { depotsUk } from "./depots/uk";
 import { lineDesignUk } from "./line-design/uk";
+import { fitUk } from "./fit/uk";
 import { geodataUk } from "./geodata/uk";
 import { tablesUk } from "./tables/uk";
 import { economicsUk } from "./economics/uk";
@@ -662,6 +663,7 @@ export const uk: Messages = {
   ...cargoBikeUk,
   ...depotsUk,
   ...lineDesignUk,
+  ...fitUk,
   ...geodataUk,
   ...tablesUk,
   ...economicsUk,

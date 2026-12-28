@@ -55,6 +55,7 @@ export const TABLE_GROUPS: (TableLabel & { id: string; sections: (TableLabel & {
     sections: [
       { id: "demand.zones", key: "dem2.summary" },
       { id: "demand.results", key: "dem2.riders" },
+      { id: "demand.fit", key: "tnav.demand.fit" },
       { id: "demand.design", key: "tnav.demand.design" },
     ],
   },

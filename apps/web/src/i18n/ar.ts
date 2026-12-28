@@ -18,6 +18,7 @@ import { agentAdminAr } from "./agent-admin/ar";
 import { dataLimitsAr } from "./data-limits/ar";
 import { depotsAr } from "./depots/ar";
 import { lineDesignAr } from "./line-design/ar";
+import { fitAr } from "./fit/ar";
 import { geodataAr } from "./geodata/ar";
 import { tablesAr } from "./tables/ar";
 import { economicsAr } from "./economics/ar";
@@ -642,6 +643,7 @@ export const ar: Messages = {
   ...cargoBikeAr,
   ...depotsAr,
   ...lineDesignAr,
+  ...fitAr,
   ...geodataAr,
   ...tablesAr,
   ...economicsAr,

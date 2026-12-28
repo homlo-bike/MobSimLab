@@ -18,6 +18,7 @@ import { agentAdminId } from "./agent-admin/id";
 import { dataLimitsId } from "./data-limits/id";
 import { depotsId } from "./depots/id";
 import { lineDesignId } from "./line-design/id";
+import { fitId } from "./fit/id";
 import { geodataId } from "./geodata/id";
 import { tablesId } from "./tables/id";
 import { economicsId } from "./economics/id";
@@ -660,6 +661,7 @@ export const id: Messages = {
   ...cargoBikeId,
   ...depotsId,
   ...lineDesignId,
+  ...fitId,
   ...geodataId,
   ...tablesId,
   ...economicsId,

@@ -18,6 +18,7 @@ import { agentAdminSw } from "./agent-admin/sw";
 import { dataLimitsSw } from "./data-limits/sw";
 import { depotsSw } from "./depots/sw";
 import { lineDesignSw } from "./line-design/sw";
+import { fitSw } from "./fit/sw";
 import { geodataSw } from "./geodata/sw";
 import { tablesSw } from "./tables/sw";
 import { economicsSw } from "./economics/sw";
@@ -657,6 +658,7 @@ export const sw: Messages = {
   ...cargoBikeSw,
   ...depotsSw,
   ...lineDesignSw,
+  ...fitSw,
   ...geodataSw,
   ...tablesSw,
   ...economicsSw,

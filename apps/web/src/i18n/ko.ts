@@ -18,6 +18,7 @@ import { agentAdminKo } from "./agent-admin/ko";
 import { dataLimitsKo } from "./data-limits/ko";
 import { depotsKo } from "./depots/ko";
 import { lineDesignKo } from "./line-design/ko";
+import { fitKo } from "./fit/ko";
 import { geodataKo } from "./geodata/ko";
 import { tablesKo } from "./tables/ko";
 import { economicsKo } from "./economics/ko";
@@ -645,6 +646,7 @@ export const ko: Messages = {
   ...cargoBikeKo,
   ...depotsKo,
   ...lineDesignKo,
+  ...fitKo,
   ...geodataKo,
   ...tablesKo,
   ...economicsKo,

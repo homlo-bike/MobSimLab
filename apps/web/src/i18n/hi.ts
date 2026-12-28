@@ -18,6 +18,7 @@ import { agentAdminHi } from "./agent-admin/hi";
 import { dataLimitsHi } from "./data-limits/hi";
 import { depotsHi } from "./depots/hi";
 import { lineDesignHi } from "./line-design/hi";
+import { fitHi } from "./fit/hi";
 import { geodataHi } from "./geodata/hi";
 import { tablesHi } from "./tables/hi";
 import { economicsHi } from "./economics/hi";
@@ -654,6 +655,7 @@ export const hi: Messages = {
   ...cargoBikeHi,
   ...depotsHi,
   ...lineDesignHi,
+  ...fitHi,
   ...geodataHi,
   ...tablesHi,
   ...economicsHi,

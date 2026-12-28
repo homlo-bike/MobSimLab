@@ -18,6 +18,7 @@ import { agentAdminTe } from "./agent-admin/te";
 import { dataLimitsTe } from "./data-limits/te";
 import { depotsTe } from "./depots/te";
 import { lineDesignTe } from "./line-design/te";
+import { fitTe } from "./fit/te";
 import { geodataTe } from "./geodata/te";
 import { tablesTe } from "./tables/te";
 import { economicsTe } from "./economics/te";
@@ -656,6 +657,7 @@ export const te: Messages = {
   ...cargoBikeTe,
   ...depotsTe,
   ...lineDesignTe,
+  ...fitTe,
   ...geodataTe,
   ...tablesTe,
   ...economicsTe,

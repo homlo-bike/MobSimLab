@@ -18,6 +18,7 @@ import { agentAdminTr } from "./agent-admin/tr";
 import { dataLimitsTr } from "./data-limits/tr";
 import { depotsTr } from "./depots/tr";
 import { lineDesignTr } from "./line-design/tr";
+import { fitTr } from "./fit/tr";
 import { geodataTr } from "./geodata/tr";
 import { tablesTr } from "./tables/tr";
 import { economicsTr } from "./economics/tr";
@@ -656,6 +657,7 @@ export const tr: Messages = {
   ...cargoBikeTr,
   ...depotsTr,
   ...lineDesignTr,
+  ...fitTr,
   ...geodataTr,
   ...tablesTr,
   ...economicsTr,

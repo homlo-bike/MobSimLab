@@ -18,6 +18,7 @@ import { agentAdminRu } from "./agent-admin/ru";
 import { dataLimitsRu } from "./data-limits/ru";
 import { depotsRu } from "./depots/ru";
 import { lineDesignRu } from "./line-design/ru";
+import { fitRu } from "./fit/ru";
 import { geodataRu } from "./geodata/ru";
 import { tablesRu } from "./tables/ru";
 import { economicsRu } from "./economics/ru";
@@ -662,6 +663,7 @@ export const ru: Messages = {
   ...cargoBikeRu,
   ...depotsRu,
   ...lineDesignRu,
+  ...fitRu,
   ...geodataRu,
   ...tablesRu,
   ...economicsRu,
