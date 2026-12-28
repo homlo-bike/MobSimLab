@@ -2153,6 +2153,7 @@ export const editorsNl = {
     "De inwonersaantallen voor {countries} worden nog naar de server gedownload. Probeer het over een paar minuten opnieuw.",
   "suggest.popUnavailable":
     "Er zijn geen bevolkingsgegevens voor dit gebied: {reason}. Importeer een bevolkingslaag in GIS › Bevolking.",
+  "suggest.openPopulation": "GIS › Bevolking openen",
   "suggest.problem.noTrips":
     "Er zijn geen verplaatsingen te bedienen: de vraagberekening noemt geen verplaatsingen die het openbaar vervoer slecht bedient, of er woont niemand in het gebied.",
   "suggest.problem.noCandidates":

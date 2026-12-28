@@ -1966,6 +1966,7 @@ export const editorsZh = {
   "suggest.tooLarge": "区域太大，无法估算（宽度超过 {km} 公里）。请放大或绘制更小的项目范围。",
   "suggest.popLoading": "{countries} 的人口数据仍在下载到服务器。请几分钟后再试。",
   "suggest.popUnavailable": "此区域没有人口数据：{reason}。请在 GIS › 人口 中导入人口图层。",
+  "suggest.openPopulation": "打开 GIS › 人口",
   "suggest.problem.noTrips": "没有可服务的出行：需求计算未列出公共交通服务不佳的出行，或区域内无人居住。",
   "suggest.problem.noCandidates": "无法绘制线路：最强的出行短于 {km} 公里，或沿其走向的线路过于绕行。",
   "suggest.problem.fewBuses": "即使最短的草案线路也需要比设定更多的车辆。请允许更多车辆或更长的发车间隔。",

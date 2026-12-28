@@ -2030,6 +2030,7 @@ export const editorsAm = {
   "suggest.tooLarge": "ክልሉ ለግምት በጣም ትልቅ ነው (ስፋቱ ከ{km} ኪ.ሜ በላይ)። ያቅርቡ ወይም ትንሽ የፕሮጀክት ክልል ይሳሉ።",
   "suggest.popLoading": "የ{countries} የሕዝብ ብዛት መረጃ አሁንም ወደ አገልጋዩ እየወረደ ነው። ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ።",
   "suggest.popUnavailable": "ለዚህ ክልል የሕዝብ ብዛት መረጃ የለም፦ {reason}። በGIS › የሕዝብ ብዛት የሕዝብ ብዛት ንብርብር ያስገቡ።",
+  "suggest.openPopulation": "GIS › ሕዝብ ይክፈቱ",
   "suggest.problem.noTrips":
     "የሚገለገሉ ጉዞዎች የሉም፦ የፍላጎት ሩጫው የሕዝብ ትራንስፖርት በደንብ የማያገለግላቸውን ጉዞዎች አይዘረዝርም፣ ወይም በክልሉ የሚኖር የለም።",
   "suggest.problem.noCandidates":

@@ -366,6 +366,20 @@ describe("timetables in the Tables tab", () => {
     expect(screen.getByText(/No lines yet/)).toBeTruthy();
   });
 
+  it("links the day types to Calendar and years, where they are set", () => {
+    const onOpenCalendar = vi.fn();
+    render(
+      <TimetableTables
+        railway={null}
+        streetLines={null}
+        preferences={null}
+        onOpenCalendar={onOpenCalendar}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Change day types" }));
+    expect(onOpenCalendar).toHaveBeenCalledTimes(1);
+  });
+
   it("says in a sentence that the railway drawing has errors, and lists them on request", async () => {
     const station = (id: number, x: number) => ({
       id,

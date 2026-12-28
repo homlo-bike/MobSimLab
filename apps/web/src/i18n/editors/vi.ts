@@ -2088,6 +2088,7 @@ export const editorsVi = {
   "suggest.popLoading": "Số liệu dân số của {countries} vẫn đang tải về máy chủ. Hãy thử lại sau vài phút.",
   "suggest.popUnavailable":
     "Không có dữ liệu dân số cho khu vực này: {reason}. Hãy nhập một lớp dân số trong GIS › Dân số.",
+  "suggest.openPopulation": "Mở GIS › Dân số",
   "suggest.problem.noTrips":
     "Không có chuyến đi để phục vụ: lần chạy nhu cầu không liệt kê chuyến đi nào giao thông công cộng phục vụ kém, hoặc không ai sống trong khu vực.",
   "suggest.problem.noCandidates":

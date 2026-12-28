@@ -708,6 +708,23 @@ const loadRail = async () =>
   }) as unknown as RailEngine;
 
 describe("cost tables", () => {
+  it("links the prices' currency to Preferences, Currency, where it is chosen", async () => {
+    const onOpenCurrency = vi.fn();
+    render(
+      <CostTables
+        railway={railway()}
+        streetLines={STREET}
+        preferences={{ values: {} }}
+        costs={null}
+        loadRail={loadRail}
+        api={fakeApi()}
+        onOpenCurrency={onOpenCurrency}
+      />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Change currency" }));
+    expect(onOpenCurrency).toHaveBeenCalledTimes(1);
+  });
+
   it("shows the totals per mode and per line in the country's currency, and saves edits to the project", async () => {
     const api = fakeApi();
     const onPreferences = vi.fn();

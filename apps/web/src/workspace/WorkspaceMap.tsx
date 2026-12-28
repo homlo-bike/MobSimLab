@@ -87,6 +87,8 @@ export type WorkspaceMapProps = {
   peerName: P<typeof PeerOutlines>["nameOf"];
   sim: SimView;
   gis: GisView;
+  /** Shows a view of the GIS tab (Suggest lines opens Population when it has no population data). */
+  setGis: (view: GisView) => void;
   selected: P<typeof ShareWhere>["selected"];
   line: CreateToolsState["line"];
   depotsDoc: CT["depotsDoc"];
@@ -189,6 +191,7 @@ export function WorkspaceMap({
   peerName,
   sim,
   gis,
+  setGis,
   selected,
   line,
   depotsDoc,
@@ -422,6 +425,10 @@ export function WorkspaceMap({
                     demandRuns,
                     area: areaView?.polygons,
                     onAdd: addStreetLines,
+                    onOpenPopulation: () => {
+                      setGis("regions");
+                      onTab("gis");
+                    },
                   }
                 : undefined
             }

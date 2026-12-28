@@ -2044,6 +2044,7 @@ export const editorsKo = {
   "suggest.popLoading": "{countries} 인구 데이터를 아직 서버로 내려받는 중입니다. 몇 분 뒤 다시 시도하세요.",
   "suggest.popUnavailable":
     "이 영역의 인구 데이터가 없습니다: {reason}. GIS › 인구에서 인구 레이어를 가져오세요.",
+  "suggest.openPopulation": "GIS › 인구 열기",
   "suggest.problem.noTrips":
     "서비스할 통행이 없습니다. 수요 분석에 대중교통 서비스가 나쁜 통행이 없거나 영역에 사는 사람이 없습니다.",
   "suggest.problem.noCandidates":
