@@ -11,6 +11,7 @@ import { type ProjectActor, ProjectsService } from "../../projects/projects.serv
 import { PluginsService } from "../../plugins/plugins.service";
 import { CallerGoneError } from "../../agents/agent-call";
 import { RunsService } from "../runs.service";
+import { type RidershipOfRun } from "../runs/read";
 import { ProjectResultsService } from "../../projects/results";
 import { type DataCall, buildInThread } from "./thread";
 
@@ -112,6 +113,23 @@ const BENEFIT_DOCS = [...COST_DOCS, "rail-timetable", "benefits", "demand"] as c
 /** Drawing kinds the scenario comparison reads: the benefit tables' own and the saved scenarios. */
 const SCENARIO_DOCS = [...BENEFIT_DOCS, "scenarios"] as const;
 
+/** The full simulation whose riders a table read: where its ridership comes from (batch 5, provenance). */
+export interface RidershipRun {
+  run_id: string;
+  finished_at: string | null;
+  /** The scenario's name as it was when the run ran (the base scenario). */
+  scenario: string | null;
+  /** Whether it is the run chosen in Sim Lab as the scenario's source (else the newest with riders). */
+  chosen_in_sim_lab: boolean;
+}
+
+/** Purpose: the run a table's riders came from, when they came from one (`demandRidership`), else null. */
+function ridershipRunOf(used: boolean, run: RidershipOfRun | null): RidershipRun | null {
+  return used && run
+    ? { run_id: run.id, finished_at: run.finishedAt, scenario: run.scenario, chosen_in_sim_lab: run.chosen }
+    : null;
+}
+
 /** What the benefit tables work out (apps/web/src/server/projectRuns.ts `BenefitTablesBuilt`). */
 export interface BenefitTablesBuilt {
   estimate: {
@@ -128,6 +146,8 @@ export interface BenefitTablesBuilt {
   } | null;
   riders: Record<string, [number, number, number]> | null;
   demandRidership: boolean;
+  /** Added by the API: the full simulation whose riders the tables read; null when the formulas gave them. */
+  ridershipRun?: RidershipRun | null;
   costs: CostTablesBuilt;
   notes: string[];
 }
@@ -140,6 +160,8 @@ export interface NetworkTablesBuilt {
   energy: { lines: unknown[]; by_mode: Record<string, unknown>; total: unknown } | null;
   grid: { kgPerKwh: number; year: number } | null;
   benefits: BenefitTablesBuilt;
+  /** Added by the API: the full simulation whose riders the tables read; null when the formulas gave them. */
+  ridershipRun?: RidershipRun | null;
   notes: string[];
 }
 
@@ -153,6 +175,9 @@ export interface FareTablesBuilt {
   perIntl: number;
   zones: number;
   estimate: { rows: Record<string, unknown>[]; years: Record<string, unknown>[]; draws: number } | null;
+  demandRidership: boolean;
+  /** Added by the API: the full simulation whose riders the table read; null when the formulas gave them. */
+  ridershipRun?: RidershipRun | null;
   notes: string[];
 }
 
@@ -179,6 +204,9 @@ export interface AppraisalTablesBuilt {
   previousModes: Record<string, unknown>[] | null;
   base: string | null;
   uncosted: string[];
+  demandRidership: boolean;
+  /** Added by the API: the full simulation whose riders the appraisal read; null when the formulas gave them. */
+  ridershipRun?: RidershipRun | null;
   notes: string[];
 }
 
@@ -318,10 +346,7 @@ export class ProjectRunsTables {
    * Tables read (the one chosen in Sim Lab as its source, else the latest with its Ridership step), or null before
    * one has run. The page takes the scenario shown instead (`useScenarioRiders`).
    */
-  private simulatedRidership(
-    actor: ProjectActor,
-    projectId: string,
-  ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
+  private simulatedRidership(actor: ProjectActor, projectId: string): Promise<RidershipOfRun | null> {
     return this.runs.latestRidership(actor, projectId);
   }
 
@@ -342,11 +367,12 @@ export class ProjectRunsTables {
       this.simulatedRidership(actor, projectId),
     ]);
     try {
-      return await buildInThread<BenefitTablesBuilt>(
+      const b = await buildInThread<BenefitTablesBuilt>(
         "benefitTables",
         [docs, plugins, areaCountry, demand],
         this.data(projectId),
       );
+      return { ...b, ridershipRun: ridershipRunOf(b.demandRidership, demand) };
     } catch (e) {
       if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
@@ -371,11 +397,12 @@ export class ProjectRunsTables {
       this.simulatedRidership(actor, projectId),
     ]);
     try {
-      return await buildInThread<NetworkTablesBuilt>(
+      const b = await buildInThread<NetworkTablesBuilt>(
         "networkTables",
         [docs, plugins, areaCountry, demand],
         this.data(projectId),
       );
+      return { ...b, ridershipRun: ridershipRunOf(b.benefits?.demandRidership ?? false, demand) };
     } catch (e) {
       if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
@@ -400,11 +427,12 @@ export class ProjectRunsTables {
       this.simulatedRidership(actor, projectId),
     ]);
     try {
-      return await buildInThread<FareTablesBuilt>(
+      const b = await buildInThread<FareTablesBuilt>(
         "fareTables",
         [docs, plugins, areaCountry, demand],
         this.data(projectId),
       );
+      return { ...b, ridershipRun: ridershipRunOf(b.demandRidership, demand) };
     } catch (e) {
       if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
@@ -442,11 +470,12 @@ export class ProjectRunsTables {
       this.testArchive(actor, projectId),
     ]);
     try {
-      return await buildInThread<AppraisalTablesBuilt>(
+      const b = await buildInThread<AppraisalTablesBuilt>(
         "appraisalTables",
         [docs, plugins, areaCountry, demand, archive],
         this.data(projectId),
       );
+      return { ...b, ridershipRun: ridershipRunOf(b.demandRidership, demand) };
     } catch (e) {
       if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(

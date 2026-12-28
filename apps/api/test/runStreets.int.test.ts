@@ -269,6 +269,8 @@ describe("simulation street tiles loading", () => {
       finishedAt: "2026-12-01T10:00:00.000Z",
       status: "done",
       result: { totals: { trips: 100 }, transit: { lines: [] }, zones: [] },
+      scenario: "default",
+      chosen: false,
     });
     // Later simulations of another scenario, or from before runs had tags, leave it as it is.
     await saved("full", "2026-12-05T10:00:00Z", 200, "s2");
@@ -285,7 +287,7 @@ describe("simulation street tiles loading", () => {
       );
     expect((await runs.latestRidership(actor, project))?.id).toBe(newer);
     await choose(older);
-    expect((await runs.latestRidership(actor, project))?.id).toBe(older);
+    expect(await runs.latestRidership(actor, project)).toMatchObject({ id: older, chosen: true });
     // A chosen run without riders, of another scenario, or that is not a run id: the newest instead.
     await choose(broken);
     expect((await runs.latestRidership(actor, project))?.id).toBe(newer);

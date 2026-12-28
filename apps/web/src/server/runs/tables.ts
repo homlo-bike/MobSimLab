@@ -531,11 +531,13 @@ export interface FareTablesBuilt {
   zones: number;
   /** Per line, per mode and in total, and all lines year by year; null without lines to price. */
   estimate: FareEstimate | null;
+  /** Whether the boardings come from the latest full simulation's riders (else from the benefit formulas). */
+  demandRidership: boolean;
   notes: string[];
 }
 
 /** The fare revenue table's model input, with what it was worked out from (the appraisal reads it). */
-export interface FaresWorked extends FareTablesBuilt {
+export interface FaresWorked extends Omit<FareTablesBuilt, "demandRidership"> {
   input: FareInput | null;
 }
 
@@ -618,6 +620,7 @@ export async function fareTables(
       perIntl: w.perIntl,
       zones: w.zones,
       estimate: w.estimate,
+      demandRidership: benefits.demandRidership,
       notes: [...benefits.costs.notes, ...benefits.notes, ...w.notes],
     };
   });
@@ -653,6 +656,8 @@ export interface AppraisalTablesBuilt {
   base: AppraisalInput["base"];
   /** Lines with riders but no costs, left out of the totals' costs. */
   uncosted: string[];
+  /** Whether the riders come from the latest full simulation (else from the benefit formulas). */
+  demandRidership: boolean;
   notes: string[];
 }
 
@@ -757,6 +762,7 @@ export async function appraisalTables(
       previousModes: null,
       base: reason,
       uncosted,
+      demandRidership: benefits.demandRidership,
       notes,
     };
     if (!lines.length) {
