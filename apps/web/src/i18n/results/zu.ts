@@ -16,6 +16,10 @@ export const resultsZu = {
     "Akukabikho ukulingisa okuphelele kwe-{scenario}: inani labagibeli livela ezilinganisweni zefomula kuze kuqhutshwe okukodwa.",
   "results.openSimLab": "Vula i-Sim Lab",
   "results.fromRun": "Inani labagibeli livela ekulingiseni okuphelele kwangomhla ka-{when}.",
+  "results.fromOlderRun":
+    "Inani yabagibeli evela ekulingiseni okuphelele kwangomhla ka-{when}, okukhethwe ku-Sim Lab (akusikho okusha kakhulu).",
+  "results.changedSinceRun":
+    "Iphrojekthi ishintshile kusukela ekulingiseni okuphelele kwangomhla ka-{when}: kuqhube futhi ku-Sim Lab ukuze ubuyekeze amathebula.",
   "results.calculating": "Kuyabalwa",
   "results.step.railway": "Kwakhiwa ujantshi",
   "results.step.service": "Kuhlelwa isevisi yezinsuku zomsebenzi",

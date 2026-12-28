@@ -41,6 +41,8 @@ export const simlabVi: Record<keyof typeof simlabEn, string> = {
   "simlab.pause": "Tạm dừng",
   "simlab.resume": "Tiếp tục",
   "simlab.saved": "Mô phỏng đã lưu",
+  "simlab.showInTables": "Hiện trong Bảng",
+  "simlab.shownInTables": "Đang hiện trong Bảng",
   "simlab.none": "Chưa có mô phỏng nào được lưu.",
   "simlab.tag": "Kịch bản: {name}",
   "simlab.tagHidden":

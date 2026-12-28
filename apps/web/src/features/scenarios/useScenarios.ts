@@ -45,6 +45,8 @@ export interface ScenariosState {
   archive: (id: string, archived: boolean) => void;
   /** Delete a scenario and the objects that belong to it alone; the last scenario stays. */
   remove: (id: string) => void;
+  /** Make a full simulation the one the tabs read for a scenario; null: the newest. */
+  setSource: (id: string, run: string | null) => void;
 }
 
 /** The workspace's scenarios, for the panels that show or change them; null outside a project. */
@@ -160,6 +162,10 @@ export function useScenarios(
       const next = [...list];
       [next[i], next[j]] = [next[j]!, next[i]!];
       saveList(next);
+    },
+    setSource: (id, run) => {
+      if (!editable || !list.some((s) => s.id === id)) return;
+      saveList(list.map((s) => (s.id === id ? { ...s, source: run ?? undefined } : s)));
     },
     archive: (id, archived) => {
       if (!editable) return;

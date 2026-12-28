@@ -15,6 +15,10 @@ export const resultsVi = {
     "Chưa có mô phỏng đầy đủ cho {scenario}: lượng hành khách lấy từ ước tính theo công thức cho đến khi chạy một mô phỏng.",
   "results.openSimLab": "Mở Sim Lab",
   "results.fromRun": "Lượng hành khách từ mô phỏng đầy đủ lúc {when}.",
+  "results.fromOlderRun":
+    "Lượng khách từ mô phỏng đầy đủ lúc {when}, chọn trong Sim Lab (không phải mới nhất).",
+  "results.changedSinceRun":
+    "Dự án đã thay đổi kể từ mô phỏng đầy đủ lúc {when}: hãy chạy lại trong Sim Lab để cập nhật các bảng.",
   "results.calculating": "Đang tính",
   "results.step.railway": "Đang dựng đường sắt",
   "results.step.service": "Đang lập kế hoạch chạy tàu ngày thường",

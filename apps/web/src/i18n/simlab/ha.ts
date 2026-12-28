@@ -42,6 +42,8 @@ export const simlabHa: Record<keyof typeof simlabEn, string> = {
   "simlab.pause": "Dakata",
   "simlab.resume": "Ci gaba",
   "simlab.saved": "Kwaikwayon da aka adana",
+  "simlab.showInTables": "Nuna a Teburori",
+  "simlab.shownInTables": "Ana nunawa a Teburori",
   "simlab.none": "Babu kwaikwayon da aka adana tukuna.",
   "simlab.tag": "Yanayi: {name}",
   "simlab.tagHidden":

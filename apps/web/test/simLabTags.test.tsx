@@ -85,7 +85,7 @@ function scenarios(shown: string): ScenariosState & { choose: ReturnType<typeof 
   } as unknown as ScenariosState & { choose: ReturnType<typeof vi.fn> };
 }
 
-function page(api: SimulationsApi, sc: ScenariosState, canRun = true) {
+function page(api: SimulationsApi, sc: ScenariosState, canRun = true, tablesRun: string | null = null) {
   return render(
     <ScenariosContext.Provider value={sc}>
       <SimLabTest
@@ -97,6 +97,7 @@ function page(api: SimulationsApi, sc: ScenariosState, canRun = true) {
         currency={null}
         streetLines={[LINE]}
         today={TODAY}
+        tablesRun={tablesRun}
       />
     </ScenariosContext.Provider>,
   );
@@ -149,6 +150,91 @@ describe("scenario tags of simulation runs", () => {
     expect(await screen.findByRole("button", { name: "Close" })).toBeTruthy();
     expect(sc.choose).not.toHaveBeenCalled();
     expect(screen.queryByText(/^Scenario:/)).toBeNull();
+  });
+
+  it("marks the simulation the Tables tab reads and makes another the scenario's source", async () => {
+    const sc = Object.assign(scenarios("s2"), { editable: true, setSource: vi.fn() });
+    const withRiders = (id: string, finishedAt: string, tag = "s2") =>
+      sim({
+        id,
+        finishedAt,
+        tag: { id: tag, name: tag },
+        simulation: { ...sim().simulation, checks: { ...sim().simulation.checks, ridership: true } },
+      });
+    const api = fakeApi([
+      withRiders("new", "2027-02-20T10:00:00Z"),
+      withRiders("old", "2027-02-10T10:00:00Z"),
+      withRiders("other", "2027-02-15T10:00:00Z", "default"),
+      sim({ id: "plain", tag: { id: "s2", name: "s2" } }),
+    ]);
+    page(api, sc, true, "new");
+    expect(await screen.findByText("Shown in Tables")).toBeTruthy();
+    // Only the scenario's other full simulation with riders can be chosen: not another scenario's, nor one without.
+    const choose = screen.getAllByRole("button", { name: /^Show in Tables/ });
+    expect(choose).toHaveLength(1);
+    fireEvent.click(choose[0]!);
+    expect(sc.setSource).toHaveBeenCalledWith("s2", "old");
+  });
+
+  it("goes back to the newest when the newest is chosen again, and offers no choice to viewers", async () => {
+    const sc = Object.assign(scenarios("s2"), { editable: true, setSource: vi.fn() });
+    sc.list = sc.list.map((x) => (x.id === "s2" ? { ...x, source: "old" } : x));
+    const riders = { ...sim().simulation, checks: { ...sim().simulation.checks, ridership: true } };
+    const list = [
+      sim({
+        id: "new",
+        finishedAt: "2027-02-20T10:00:00Z",
+        tag: { id: "s2", name: "s2" },
+        simulation: riders,
+      }),
+      sim({
+        id: "old",
+        finishedAt: "2027-02-10T10:00:00Z",
+        tag: { id: "s2", name: "s2" },
+        simulation: riders,
+      }),
+    ];
+    page(fakeApi(list), sc, true, "old");
+    fireEvent.click(await screen.findByRole("button", { name: /^Show in Tables/ }));
+    expect(sc.setSource).toHaveBeenCalledWith("s2", null);
+    cleanup();
+    page(fakeApi(list), { ...sc, editable: false }, false, "old");
+    expect(await screen.findByText("Shown in Tables")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Show in Tables/ })).toBeNull();
+  });
+
+  it("lets a new full simulation with riders replace the source chosen, so the tables follow it", async () => {
+    const sc = Object.assign(scenarios("s2"), { editable: true, setSource: vi.fn() });
+    sc.list = sc.list.map((x) => (x.id === "s2" ? { ...x, source: "old" } : x));
+    const api = fakeApi();
+    page(api, sc);
+    fireEvent.click(screen.getByLabelText("Simulate street peaks"));
+    fireEvent.click(screen.getByRole("button", { name: "Run simulation" }));
+    await waitFor(() => expect(api.sent).toHaveLength(1));
+    expect(api.sent[0]!.simulation.checks.ridership).toBe(true);
+    await waitFor(() => expect(sc.setSource).toHaveBeenCalledWith("s2", null));
+  });
+
+  it("offers no choice of the newest when nothing was chosen and the tables read an older one", async () => {
+    const sc = Object.assign(scenarios("s2"), { editable: true, setSource: vi.fn() });
+    const riders = { ...sim().simulation, checks: { ...sim().simulation.checks, ridership: true } };
+    const list = [
+      sim({
+        id: "new",
+        finishedAt: "2027-02-20T10:00:00Z",
+        tag: { id: "s2", name: "s2" },
+        simulation: riders,
+      }),
+      sim({
+        id: "old",
+        finishedAt: "2027-02-10T10:00:00Z",
+        tag: { id: "s2", name: "s2" },
+        simulation: riders,
+      }),
+    ];
+    page(fakeApi(list), sc, true, "old");
+    expect(await screen.findByText("Shown in Tables")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Show in Tables/ })).toBeNull();
   });
 
   it("works out the tag and whether the map can show it", () => {
