@@ -91,8 +91,16 @@ export function GisPanel({
   // "Open GIS › Population" in Suggest lines: the Population panel, under the regions, comes into view with focus.
   const populationBox = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (gis === "regions" && takePopulation())
-      focusWhenShown(() => populationBox.current?.querySelector<HTMLElement>("h3") ?? null);
+    if (gis !== "regions" || !takePopulation()) return;
+    const box = () => populationBox.current;
+    // Its heading once the layers load; the panel's box when they never do (a load error).
+    return focusWhenShown(
+      () => {
+        const heading = box()?.querySelector<HTMLElement>("h3");
+        return heading ? { focus: heading, scroll: box() ?? heading } : null;
+      },
+      () => (box() ? { focus: box()! } : null),
+    );
   }, [gis]);
   return (
     <>
