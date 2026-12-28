@@ -2134,6 +2134,7 @@ export const editorsHa = {
     "Bayanan yawan jama'a na {countries} har yanzu ana saukewa zuwa sabar. Sake gwadawa bayan 'yan mintoci.",
   "suggest.popUnavailable":
     "Babu bayanan yawan jama'a ga wannan yankin: {reason}. Shigo da layin yawan jama'a a GIS › Yawan jama'a.",
+  "suggest.openPopulation": "Buɗe GIS › Yawan jama'a",
   "suggest.problem.noTrips":
     "Babu tafiye-tafiyen da za a yi wa hidima: aikin buƙata bai lissafa tafiye-tafiyen da sufurin jama'a ke yi musu mummunan hidima ba, ko babu wanda ke zaune a yankin.",
   "suggest.problem.noCandidates":

@@ -2178,6 +2178,7 @@ export const editorsDe = {
     "Die Einwohnerzahlen für {countries} werden noch auf den Server geladen. Versuchen Sie es in einigen Minuten erneut.",
   "suggest.popUnavailable":
     "Für dieses Gebiet gibt es keine Bevölkerungsdaten: {reason}. Importieren Sie eine Bevölkerungsebene unter GIS › Bevölkerung.",
+  "suggest.openPopulation": "GIS › Bevölkerung öffnen",
   "suggest.problem.noTrips":
     "Es gibt keine Fahrten zu bedienen: Der Nachfragelauf nennt keine Fahrten, die der öffentliche Verkehr schlecht bedient, oder im Gebiet wohnt niemand.",
   "suggest.problem.noCandidates":

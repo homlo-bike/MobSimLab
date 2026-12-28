@@ -2089,6 +2089,7 @@ export const editorsIg = {
     "A ka na-ebudata data ọnụ ọgụgụ mmadụ maka {countries} na sava. Nwaa ọzọ n'ime nkeji ole na ole.",
   "suggest.popUnavailable":
     "Enweghị data ọnụ ọgụgụ mmadụ maka mpaghara a: {reason}. Bubata akwa ọnụ ọgụgụ mmadụ na GIS › Ọnụ ọgụgụ mmadụ.",
+  "suggest.openPopulation": "Mepee GIS › Ọnụ ọgụgụ mmadụ",
   "suggest.problem.noTrips":
     "Enweghị njem a ga-ejere ozi: ọrụ ọchịchọ edepụtaghị njem ndị njem ọha na-ejere ozi ọjọọ, ma ọ bụ ọ dịghị onye bi na mpaghara ahụ.",
   "suggest.problem.noCandidates":

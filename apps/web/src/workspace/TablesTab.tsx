@@ -95,6 +95,8 @@ export type TablesTabProps = {
   energyEst: P<typeof AppraisalSection>["energy"];
   /** What the appraisal and the energy section fit to the project's country (income, grid). */
   appraisalFacts: P<typeof AppraisalSection>["facts"];
+  /** Opens Project preferences on a section (where a value the tables use is set, such as the currency). */
+  onOpenPreferences?: (section: string) => void;
 };
 
 /**
@@ -147,6 +149,7 @@ export function TablesTab({
   fareInput,
   energyEst,
   appraisalFacts,
+  onOpenPreferences,
 }: TablesTabProps) {
   const { t } = useI18n();
   const scroll = useRef<HTMLDivElement>(null);
@@ -250,6 +253,9 @@ export function TablesTab({
                         pluginLines={calcPluginSaved}
                         preferences={calcPreferences}
                         onPreferences={setPreferencesInTab}
+                        {...(onOpenPreferences
+                          ? { onOpenCalendar: () => onOpenPreferences("calendar") }
+                          : {})}
                       />
                     </LoadingScreen>
                   </div>
@@ -270,6 +276,9 @@ export function TablesTab({
                         costs={drawings.doc<CostsDoc>("costs")}
                         onCosts={editable ? (d) => drawings.set("costs", d) : undefined}
                         currency={currency}
+                        {...(onOpenPreferences
+                          ? { onOpenCurrency: () => onOpenPreferences("currency") }
+                          : {})}
                         onEstimate={onCostEstimate}
                         country={projectCountry}
                         results={results}
