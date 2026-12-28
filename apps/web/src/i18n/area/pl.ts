@@ -96,4 +96,24 @@ export const areaPl = {
   "aw.outside.depot": "Zajezdnia {name} wychodzi poza obszar projektu, gdzie nie ma danych mapy.",
   "aw.outside.cargoBike": "Trasa roweru towarowego wychodzi poza obszar projektu, gdzie nie ma danych mapy.",
   "aw.outside.fix": "Powiększ obszar w Ustawieniach projektu, Obszar projektu.",
+  "aw.mode": "Obszar z",
+  "aw.mode.auto": "Podążaj za rysunkiem",
+  "aw.mode.autoHelp":
+    "Obszar jest wyznaczany wokół stacji, przystanków, zajezdni i linii i podąża za nimi podczas rysowania.",
+  "aw.mode.drawNow": "Narysuj obszar teraz",
+  "aw.mode.drawNowHelp": "Przed rozpoczęciem narysuj granice projektu na mapie.",
+  "aw.mode.keep": "Zachowaj obszar",
+  "aw.mode.keepHelp": "Kopia obejmuje ten sam obszar co projekt, z którego pochodzi.",
+  "aw.mode.drawn": "Narysowany obszar",
+  "aw.mode.drawnHelp": "Wielokąty narysowane w oknie obszaru.",
+  "aw.dist.station": "Wokół stacji (m)",
+  "aw.dist.line": "Wzdłuż linii (m)",
+  "aw.dist.help":
+    "Przystanki i zajezdnie liczą się jak stacje. Po pobraniu danych mapy obszar obejmuje też 2 km wokół nich.",
+  "aw.dist.apply": "Zastosuj odległości",
+  "aw.auto.none":
+    "Nic jeszcze nie narysowano. Obszar pojawi się wokół pierwszej narysowanej stacji, przystanku, zajezdni lub linii.",
+  "aw.auto.drawHint": "Samodzielne narysowanie obszaru sprawia, że przestaje on podążać za rysunkiem.",
+  "aw.updating": "Aktualizacja obszaru projektu",
+  "aw.updatingStep": "Podąża za rysunkiem",
 } satisfies AreaMessages;

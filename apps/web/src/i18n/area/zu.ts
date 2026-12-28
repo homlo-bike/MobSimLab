@@ -99,4 +99,24 @@ export const areaZu = {
   "aw.outside.cargoBike":
     "Umzila webhayisikili lempahla udlulela ngaphandle kwendawo yephrojekthi, lapho kungekho khona idatha yemephu.",
   "aw.outside.fix": "Khulisa indawo kokuncanyelwayo kwephrojekthi, Indawo yephrojekthi.",
+  "aw.mode": "Indawo isuka",
+  "aw.mode.auto": "Landela umdwebo wami",
+  "aw.mode.autoHelp":
+    "Indawo yakhiwa ezungeze iziteshi, izitobhi, amadepho nemizila yakho, futhi iyilandela njengoba udweba.",
+  "aw.mode.drawNow": "Dweba indawo manje",
+  "aw.mode.drawNowHelp": "Dweba imingcele yephrojekthi emephini ngaphambi kokuqala.",
+  "aw.mode.keep": "Gcina indawo yayo",
+  "aw.mode.keepHelp": "Ikhophi imboza indawo efanayo nephrojekthi evela kuyo.",
+  "aw.mode.drawn": "Indawo edwetshiwe",
+  "aw.mode.drawnHelp": "Ama-polygon owadweba efasiteleni lendawo.",
+  "aw.dist.station": "Ezungeze iziteshi (m)",
+  "aw.dist.line": "Eduze nemizila (m)",
+  "aw.dist.help":
+    "Izitobhi namadepho kubalwa njengeziteshi. Uma idatha yemephu ilandiwe, indawo iphinde imboze u-2 km ozungeze zona.",
+  "aw.dist.apply": "Sebenzisa amabanga",
+  "aw.auto.none":
+    "Akukho okudwetshiwe okwamanje. Indawo izovela ezungeze isiteshi, isitobhi, idepho noma umzila wokuqala owudwebayo.",
+  "aw.auto.drawHint": "Uma udweba indawo ngokwakho, ayisayilandeli umdwebo.",
+  "aw.updating": "Kubuyekezwa indawo yephrojekthi",
+  "aw.updatingStep": "Ilandela umdwebo",
 } satisfies AreaMessages;

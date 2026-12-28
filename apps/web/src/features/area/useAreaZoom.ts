@@ -1,6 +1,9 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
-import type { AreaView } from "./api";
+import { onLiveChange } from "../../collab/live";
+import { useI18n } from "../../i18n/i18n";
+import { usePublishJob } from "../../shell/jobs";
+import { AREA_RECHECK_MS, type AreaView } from "./api";
 import { AREA_CHANGED, drawAreaLayer } from "./areaLayer";
 import type { Bbox } from "./drawnBox";
 
@@ -15,8 +18,10 @@ const DRAWN_MAX_ZOOM = 15;
  * Inputs: the map, the project id, how to read its area and how to read the box round its drawing (each `null`
  * when it cannot be read).
  * Output: the area as last read (its countries too), or null before.
- * Side effects: reads the area from the server, and again when it is saved (`notifyAreaChanged`); draws its
- * edges as the Project area layer (areaLayer.ts); moves the map once.
+ * Side effects: reads the area from the server, and again when it is saved (`notifyAreaChanged`) or the server
+ * says it changed (an automatic area worked out again after the drawing changed); draws its edges as the Project
+ * area layer (areaLayer.ts); moves the map once. While an automatic area waits for its update, the bar at the
+ * bottom says so; the area is read again when the live connection comes back, and now and then while it waits.
  */
 export function useAreaZoom(
   map: MapLibreMap | null,
@@ -28,6 +33,7 @@ export function useAreaZoom(
   loadNow.current = load;
   const drawnNow = useRef(drawn);
   drawnNow.current = drawn;
+  const reloadNow = useRef<(() => void) | null>(null);
   const [area, setArea] = useState<{ projectId: string; view: AreaView } | null>(null);
   useEffect(() => {
     const read = loadNow.current;
@@ -64,16 +70,21 @@ export function useAreaZoom(
       if (typeof map.isStyleLoaded !== "function" || map.isStyleLoaded()) go();
       else map.once?.("load", go);
     };
+    // Only the latest read counts, so an older answer that comes last does not bring the old area back.
+    let reads = 0;
     const reload = () => {
+      const n = ++reads;
       read(projectId)
         .then((a) => {
-          if (!live) return;
+          if (!live || n !== reads) return;
           setArea({ projectId, view: a });
           draw(a);
         })
         .catch(() => {});
     };
     window.addEventListener(AREA_CHANGED, reload);
+    const stopLive = onLiveChange("area", reload, { whenUp: true });
+    reloadNow.current = reload;
     const fit = (b: Bbox | null, maxZoom?: number) => {
       if (!live || movedByOthers() || !b) return;
       lastFit = () => {
@@ -116,7 +127,23 @@ export function useAreaZoom(
       map.off?.("resize", onResize);
       map.off?.("moveend", onMoveEnd);
       window.removeEventListener(AREA_CHANGED, reload);
+      stopLive();
+      reloadNow.current = null;
     };
   }, [map, projectId]);
-  return area?.projectId === projectId ? area.view : null;
+  const view = area?.projectId === projectId ? area.view : null;
+  const waiting = view?.mode === "auto" && !!view.updating;
+  // A ping can be lost (the server's listener reconnecting, say): while the area waits for its update, read it
+  // again now and then, so the bar at the bottom and the outline never stay behind.
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = window.setInterval(() => reloadNow.current?.(), AREA_RECHECK_MS);
+    return () => window.clearInterval(timer);
+  }, [waiting]);
+  const { t } = useI18n();
+  usePublishJob(
+    waiting ? { label: t("aw.updating"), step: t("aw.updatingStep"), overall: null } : null,
+    "project-area",
+  );
+  return view;
 }

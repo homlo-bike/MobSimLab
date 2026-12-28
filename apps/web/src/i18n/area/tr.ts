@@ -91,4 +91,24 @@ export const areaTr = {
   "aw.outside.cargoBike":
     "Kargo bisikleti rotası proje alanının dışına, harita verisi olmayan yere uzanıyor.",
   "aw.outside.fix": "Alanı Proje tercihleri, Proje alanı bölümünde genişletin.",
+  "aw.mode": "Alan kaynağı",
+  "aw.mode.auto": "Çizimimi izle",
+  "aw.mode.autoHelp":
+    "Alan istasyonlarınız, duraklarınız, depolarınız ve hatlarınız çevresinde oluşturulur ve siz çizdikçe onları izler.",
+  "aw.mode.drawNow": "Alanı şimdi çiz",
+  "aw.mode.drawNowHelp": "Başlamadan önce projenin sınırlarını haritada çizin.",
+  "aw.mode.keep": "Alanını koru",
+  "aw.mode.keepHelp": "Kopya, geldiği projeyle aynı alanı kapsar.",
+  "aw.mode.drawn": "Çizilen alan",
+  "aw.mode.drawnHelp": "Alan penceresinde çizdiğiniz çokgenler.",
+  "aw.dist.station": "İstasyon çevresi (m)",
+  "aw.dist.line": "Hat boyunca (m)",
+  "aw.dist.help":
+    "Duraklar ve depolar istasyon sayılır. Harita verileri indirildiğinde alan onların 2 km çevresini de kapsar.",
+  "aw.dist.apply": "Mesafeleri uygula",
+  "aw.auto.none":
+    "Henüz bir şey çizilmedi. Alan, çizdiğiniz ilk istasyon, durak, depo veya hat çevresinde görünür.",
+  "aw.auto.drawHint": "Alanı kendiniz çizerseniz, alan çizimi izlemeyi bırakır.",
+  "aw.updating": "Proje alanı güncelleniyor",
+  "aw.updatingStep": "Çizimi izliyor",
 } satisfies AreaMessages;

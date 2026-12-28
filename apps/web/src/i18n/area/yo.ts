@@ -91,4 +91,24 @@ export const areaYo = {
   "aw.outside.depot": "Ibùdó {name} kọjá agbègbè iṣẹ́, níbi tí kò sí dátà máàpù.",
   "aw.outside.cargoBike": "Ọ̀nà kẹ̀kẹ́ ẹrù kọjá agbègbè iṣẹ́, níbi tí kò sí dátà máàpù.",
   "aw.outside.fix": "Fẹ agbègbè náà lójú nínú Àwọn ààyò iṣẹ́, Agbègbè iṣẹ́.",
+  "aw.mode": "Agbègbè láti",
+  "aw.mode.auto": "Tẹ̀lé àwòrán mi",
+  "aw.mode.autoHelp":
+    "A ń ṣe agbègbè náà yí ibùdó, ibi ìdúró, ilé ọkọ̀ àti ọ̀nà rẹ ká, ó sì ń tẹ̀lé wọn bí o ṣe ń yà.",
+  "aw.mode.drawNow": "Ya agbègbè báyìí",
+  "aw.mode.drawNowHelp": "Ya ààlà iṣẹ́ náà sórí máàpù kí o tó bẹ̀rẹ̀.",
+  "aw.mode.keep": "Pa agbègbè rẹ̀ mọ́",
+  "aw.mode.keepHelp": "Ẹ̀dà náà bo agbègbè kan náà pẹ̀lú iṣẹ́ tí ó ti wá.",
+  "aw.mode.drawn": "Agbègbè tí a yà",
+  "aw.mode.drawnHelp": "Àwọn polygon tí o yà nínú fèrèsé agbègbè.",
+  "aw.dist.station": "Yí ibùdó ká (m)",
+  "aw.dist.line": "Lẹ́gbẹ̀ẹ́ ọ̀nà (m)",
+  "aw.dist.help":
+    "Ibi ìdúró àti ilé ọkọ̀ ka sí ibùdó. Tí a bá ti gba dátà máàpù sílẹ̀, agbègbè náà tún bo km 2 yí wọn ká.",
+  "aw.dist.apply": "Lo àwọn ijìnnà",
+  "aw.auto.none":
+    "Kò sí ohun tí a yà síbẹ̀. Agbègbè yóò hàn yí ibùdó, ibi ìdúró, ilé ọkọ̀ tàbí ọ̀nà àkọ́kọ́ tí o yà ká.",
+  "aw.auto.drawHint": "Tí o bá yà agbègbè náà fúnra rẹ, kò ní tẹ̀lé àwòrán mọ́.",
+  "aw.updating": "Ń ṣe àtúnṣe agbègbè iṣẹ́",
+  "aw.updatingStep": "Ń tẹ̀lé àwòrán",
 } satisfies AreaMessages;

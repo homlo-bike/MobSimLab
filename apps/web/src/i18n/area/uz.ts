@@ -95,4 +95,24 @@ export const areaUz = {
   "aw.outside.cargoBike":
     "Yuk velosipedi yo‘nalishi loyiha hududidan tashqariga, xarita maʼlumotlari yo‘q joyga chiqadi.",
   "aw.outside.fix": "Hududni Loyiha sozlamalari, Loyiha hududi bo‘limida kengaytiring.",
+  "aw.mode": "Hudud manbai",
+  "aw.mode.auto": "Chizmamga ergash",
+  "aw.mode.autoHelp":
+    "Hudud bekatlaringiz, to‘xtash joylaringiz, depolaringiz va yo‘nalishlaringiz atrofida tuziladi va chizganingiz sari ularga ergashadi.",
+  "aw.mode.drawNow": "Hududni hozir chizish",
+  "aw.mode.drawNowHelp": "Boshlashdan oldin xaritada loyiha chegaralarini chizing.",
+  "aw.mode.keep": "Hududini saqlash",
+  "aw.mode.keepHelp": "Nusxa asl loyiha bilan bir xil hududni qamraydi.",
+  "aw.mode.drawn": "Chizilgan hudud",
+  "aw.mode.drawnHelp": "Hudud oynasida chizgan ko‘pburchaklaringiz.",
+  "aw.dist.station": "Bekatlar atrofi (m)",
+  "aw.dist.line": "Yo‘nalish bo‘ylab (m)",
+  "aw.dist.help":
+    "To‘xtash joylari va depolar bekat hisoblanadi. Xarita ma’lumotlari yuklangan bo‘lsa, hudud ularning atrofidagi 2 km ni ham qamraydi.",
+  "aw.dist.apply": "Masofalarni qo‘llash",
+  "aw.auto.none":
+    "Hali hech narsa chizilmagan. Hudud siz chizgan birinchi bekat, to‘xtash joyi, depo yoki yo‘nalish atrofida paydo bo‘ladi.",
+  "aw.auto.drawHint": "Hududni o‘zingiz chizsangiz, u chizmaga ergashmay qo‘yadi.",
+  "aw.updating": "Loyiha hududi yangilanmoqda",
+  "aw.updatingStep": "Chizmaga ergashmoqda",
 } satisfies AreaMessages;

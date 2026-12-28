@@ -91,4 +91,24 @@ export const areaHa = {
   "aw.outside.depot": "Tashar ajiya {name} ta fita wajen yankin aiki, inda babu bayanan taswira.",
   "aw.outside.cargoBike": "Hanyar keken kaya ta fita wajen yankin aiki, inda babu bayanan taswira.",
   "aw.outside.fix": "Faɗaɗa yankin a Zaɓuɓɓukan aiki, Yankin aiki.",
+  "aw.mode": "Yanki daga",
+  "aw.mode.auto": "Bi zane na",
+  "aw.mode.autoHelp":
+    "Ana samar da yankin a kewayen tashoshi, tasha, ma'ajiyoyi da layukanka, kuma yana bin su yayin da kake zane.",
+  "aw.mode.drawNow": "Zana yankin yanzu",
+  "aw.mode.drawNowHelp": "Zana iyakokin aikin a taswira kafin ka fara.",
+  "aw.mode.keep": "Riƙe yankinsa",
+  "aw.mode.keepHelp": "Kwafin yana rufe yanki ɗaya da aikin da ya fito.",
+  "aw.mode.drawn": "Yankin da aka zana",
+  "aw.mode.drawnHelp": "Polygons da ka zana a tagar yanki.",
+  "aw.dist.station": "Kewayen tashoshi (m)",
+  "aw.dist.line": "Gefen layuka (m)",
+  "aw.dist.help":
+    "Tasha da ma'ajiyoyi ana ƙidaya su a matsayin tashoshi. Idan an sauke bayanan taswira, yankin yana rufe km 2 a kewayensu.",
+  "aw.dist.apply": "Aiwatar da nisa",
+  "aw.auto.none":
+    "Ba a zana komai ba tukuna. Yankin zai bayyana a kewayen tasha, tashar mota, ma'ajiya ko layi na farko da ka zana.",
+  "aw.auto.drawHint": "Idan ka zana yankin da kanka, ba zai ƙara bin zanen ba.",
+  "aw.updating": "Ana sabunta yankin aikin",
+  "aw.updatingStep": "Yana bin zane",
 } satisfies AreaMessages;
