@@ -162,6 +162,33 @@ describe("runs service", () => {
     await db?.container.stop();
   });
 
+  it("lets only Owners and Editors start a run", async () => {
+    const send = vi.spyOn(app.get(RunQueue), "send").mockResolvedValue(JOB);
+    const body = {
+      kind: "capacity",
+      network: { kind: "example" },
+      params: { from_s: 25200, to_s: 32400 },
+      sweep: false,
+    };
+    // A Viewer and someone outside the project are refused before anything is saved or queued.
+    expect((await as("bob").post(runs(), body)).status).toBe(403);
+    expect((await as("dave").post(runs(), body)).status).toBe(404);
+    expect(send).not.toHaveBeenCalled();
+    const su = await db.superuser();
+    try {
+      expect((await su.query("SELECT 1 FROM simulation.run WHERE project_id = $1", [project])).rowCount).toBe(
+        0,
+      );
+    } finally {
+      await su.end();
+    }
+    // The Owner's same request starts the run.
+    const started = await as("alice").post(runs(), body);
+    expect(started.status).toBe(201);
+    expect(started.body.run).toMatchObject({ kind: "capacity", status: "queued" });
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+
   it("pauses only a simulation that is going, and cancels the job of a queued one", async () => {
     const cancel = vi.spyOn(app.get(RunQueue), "cancel").mockResolvedValue();
     const capacity = await insert("capacity", "queued");
