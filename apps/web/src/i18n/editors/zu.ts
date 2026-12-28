@@ -1454,6 +1454,10 @@ export const editorsZu = {
   "jp.streetLine":
     "Umugqa womgwaqo “{name}” (njalo ngemizuzu engu-{headway}, isikhathi esiphezulu njalo ngemizuzu engu-{peak})",
   "jp.railLines": "Okaloliwe: {names} · uhambo olungu-{trips}",
+  "jp.railFrom": "Isimo {scenario} · ukusebenza kuka-{when}",
+  "jp.railFromEarlier": "Isimo {scenario} · kusukela ekusebenzeni kwangaphambili",
+  "jp.railNoRun":
+    "Lesi simo asikabi nohlelo lwezikhathi lwesitimela: sisebenzise ku-Sim Lab ukuze ugibele imizila yaso yesitimela.",
   "jp.ferry": "Isikebhe “{name}” (njalo ngo-{headway})",
   "jp.cableCar": "Imoto yentambo “{name}” (njalo ngo-{headway})",
   "jp.noTimetable":

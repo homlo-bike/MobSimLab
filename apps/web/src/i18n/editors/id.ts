@@ -1418,6 +1418,10 @@ export const editorsId = {
   "jp.engineFailed": "Perencana gagal: {error}",
   "jp.streetLine": "Jalur jalan “{name}” (setiap {headway} mnt, {peak} mnt jam sibuk)",
   "jp.railLines": "Rel: {names} · {trips} perjalanan",
+  "jp.railFrom": "Skenario {scenario} · jalankan {when}",
+  "jp.railFromEarlier": "Skenario {scenario} · dari jalankan sebelumnya",
+  "jp.railNoRun":
+    "Skenario ini belum punya jadwal kereta: jalankan di Sim Lab untuk menaiki jalur keretanya.",
   "jp.ferry": "Feri “{name}” (setiap {headway})",
   "jp.cableCar": "Kereta gantung “{name}” (setiap {headway})",
   "jp.noTimetable":
