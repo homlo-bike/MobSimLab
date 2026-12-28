@@ -20,7 +20,14 @@
             "demand": null
           },
           ["cable-car"],
-          { "id": "d1", "finishedAt": null, "status": "done", "result": {} },
+          {
+            "id": "d1",
+            "finishedAt": null,
+            "status": "done",
+            "result": {},
+            "scenario": "2030 network",
+            "chosen": true
+          },
           { "from_s": 25200, "to_s": 32400, "warmup_s": 900, "seed": 1, "conflicts": false }
         ]
       }
@@ -105,7 +112,14 @@
           },
           ["cable-car"],
           null,
-          { "id": "d1", "finishedAt": null, "status": "done", "result": {} }
+          {
+            "id": "d1",
+            "finishedAt": null,
+            "status": "done",
+            "result": {},
+            "scenario": "2030 network",
+            "chosen": true
+          }
         ]
       }
     ],
@@ -114,7 +128,7 @@
       ["plugins.forProject", "<actor>", "p1"],
       ["runs.latestRidership", "<actor>", "p1"]
     ],
-    "out": { "built": "benefitTables" }
+    "out": { "built": "benefitTables", "ridershipRun": null }
   },
   "networkTables": {
     "threads": [
@@ -135,7 +149,14 @@
           },
           ["cable-car"],
           null,
-          { "id": "d1", "finishedAt": null, "status": "done", "result": {} }
+          {
+            "id": "d1",
+            "finishedAt": null,
+            "status": "done",
+            "result": {},
+            "scenario": "2030 network",
+            "chosen": true
+          }
         ]
       }
     ],
@@ -144,7 +165,7 @@
       ["plugins.forProject", "<actor>", "p1"],
       ["runs.latestRidership", "<actor>", "p1"]
     ],
-    "out": { "built": "networkTables" }
+    "out": { "built": "networkTables", "ridershipRun": null }
   },
   "fareTables": {
     "threads": [
@@ -167,7 +188,14 @@
           },
           ["cable-car"],
           null,
-          { "id": "d1", "finishedAt": null, "status": "done", "result": {} }
+          {
+            "id": "d1",
+            "finishedAt": null,
+            "status": "done",
+            "result": {},
+            "scenario": "2030 network",
+            "chosen": true
+          }
         ]
       }
     ],
@@ -176,7 +204,7 @@
       ["plugins.forProject", "<actor>", "p1"],
       ["runs.latestRidership", "<actor>", "p1"]
     ],
-    "out": { "built": "fareTables" }
+    "out": { "built": "fareTables", "ridershipRun": null }
   },
   "appraisalTables": {
     "threads": [
@@ -201,7 +229,14 @@
           },
           ["cable-car"],
           null,
-          { "id": "d1", "finishedAt": null, "status": "done", "result": {} },
+          {
+            "id": "d1",
+            "finishedAt": null,
+            "status": "done",
+            "result": {},
+            "scenario": "2030 network",
+            "chosen": true
+          },
           null
         ]
       }
@@ -211,7 +246,7 @@
       ["plugins.forProject", "<actor>", "p1"],
       ["runs.latestRidership", "<actor>", "p1"]
     ],
-    "out": { "built": "appraisalTables" }
+    "out": { "built": "appraisalTables", "ridershipRun": null }
   },
   "gisExport": {
     "threads": [
@@ -900,7 +935,14 @@
           },
           ["cable-car"],
           null,
-          { "id": "d1", "finishedAt": null, "status": "done", "result": {} },
+          {
+            "id": "d1",
+            "finishedAt": null,
+            "status": "done",
+            "result": {},
+            "scenario": "2030 network",
+            "chosen": true
+          },
           { "mode": "date", "date": "2027-03-01" }
         ]
       }

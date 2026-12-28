@@ -11,7 +11,7 @@ use pyo3::prelude::*;
 use rail_model::Model;
 use rail_plan::LineSpec;
 use rail_sim::capacity::{
-    capacity_run_until, replay, sweep_headways, sweep_point_until, CapacityParams,
+    capacity_run_until, lines_in_period, replay, sweep_headways, sweep_point_until, CapacityParams,
 };
 use rail_sim::capacity_input::{
     compile_network, example_lines_json, line_summaries, note_texts, parse_lines,
@@ -279,9 +279,19 @@ impl PyStreetCoSim {
     /// Purpose: compile the network (a topology export, JSON text, or `"example:metro"`), plan the
     /// day of the lines (JSON text) with the run's settings (JSON `CapacityParams`; missing fields
     /// take their defaults) and set the kernel at the start of the day, with the export's street
-    /// stretches. Raises ValueError naming the problem.
+    /// stretches. With `period` (`from_s`, `to_s`), only the service of that period and its
+    /// warm-up and recovery is planned, as a capacity period is (a street peak's trams started
+    /// afresh when the railway locked up earlier in the day). Raises ValueError naming the
+    /// problem, also when no line runs in the period.
     #[new]
-    fn new(py: Python<'_>, network: &str, lines_json: &str, params_json: &str) -> PyResult<Self> {
+    #[pyo3(signature = (network, lines_json, params_json, period=None))]
+    fn new(
+        py: Python<'_>,
+        network: &str,
+        lines_json: &str,
+        params_json: &str,
+        period: Option<(f64, f64)>,
+    ) -> PyResult<Self> {
         let p = params(params_json)?;
         py.detach(|| {
             let (model, notes) =
@@ -290,8 +300,21 @@ impl PyStreetCoSim {
             // SAFETY: the model is boxed, so its address does not change when `Self` moves; it is
             // never changed, and `sim`, which borrows it, is dropped before it (field order).
             let m: &'static Model = unsafe { &*(model.as_ref() as *const Model) };
-            let lines =
+            let mut lines =
                 parse_lines(lines_json, m).map_err(|e| PyValueError::new_err(e.english()))?;
+            if let Some((from_s, to_s)) = period {
+                let pc = CapacityParams {
+                    from_s,
+                    to_s,
+                    ..p.clone()
+                };
+                lines = lines_in_period(&lines, &pc);
+                if lines.is_empty() {
+                    return Err(PyValueError::new_err(
+                        engine_msg::msg!("rail.sim.no_service").english(),
+                    ));
+                }
+            }
             let pp = p.signalling.plan(rail_plan::PlanParams {
                 min_buffer_s: p.min_buffer_s,
                 ..rail_plan::PlanParams::default()
