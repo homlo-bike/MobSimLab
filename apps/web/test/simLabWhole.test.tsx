@@ -9,6 +9,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { NewSimulation, SimulationDetail, SimulationsApi } from "../src/features/sim-lab/api";
 import { SimLabTest } from "../src/features/sim-lab/SimLabTest";
+import { simulationLoads } from "../src/features/sim-lab/archive";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import type { SavedDepot } from "../src/features/depots/types";
 import type { ResultsApi } from "../src/projects/results";
@@ -167,6 +168,7 @@ beforeEach(() => {
   pings.up = false;
   archive.archived = [];
   archive.loads = null;
+  vi.mocked(simulationLoads).mockClear();
   road.asked = [];
   road.lines = 1;
   replay.asked = [];
@@ -426,16 +428,20 @@ describe("reading the runs again", () => {
   });
 
   it("reads an opened run that is going, and the panel follows it", async () => {
+    // Two runs going: the page follows the first in the list, and the second is opened.
     const api = fakeApi([
-      sim({ id: "s1", status: "done", result: result() }),
+      sim({ id: "s1", status: "running", ...ON_ROAD }),
       sim({ id: "s2", status: "running", ...ON_ROAD }),
     ]);
     page(api);
+    await screen.findByText("Step 2 of 4: Street peak, Morning peak");
     const items = await screen.findAllByRole("button", { name: /^Full simulation · 2027/ });
     fireEvent.click(items[1]!);
     expect(await screen.findByRole("button", { name: "Close" })).toBeTruthy();
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith("s2"));
     api.set(sim({ id: "s2", status: "done", verdict: "works", result: result({ verdict: "works" }) }));
-    expect((await screen.findAllByText("Works as intended")).length).toBeGreaterThan(0);
+    const panel = screen.getByRole("heading", { level: 2 }).closest("section")!;
+    expect((await within(panel).findAllByText("Works as intended")).length).toBeGreaterThan(0);
   });
 });
 
@@ -454,6 +460,16 @@ describe("keeping a finished run for the appraisal", () => {
     );
     await new Promise((r) => setTimeout(r, 80));
     expect(archive.archived).toEqual(["s1"]);
+  });
+
+  it("keeps nothing for a run the list says is going but that is done once read", async () => {
+    const api = fakeApi([sim({ status: "running", ...ON_ROAD })]);
+    // Done by the time the page reads it: it was never seen going in this page.
+    api.get.mockImplementation(async (id: string) => sim({ id, status: "done", result: result() }));
+    page(api, { results });
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith("s1"));
+    await waitFor(() => expect(api.list.mock.calls.length).toBeGreaterThan(2));
+    expect(archive.archived).toEqual([]);
   });
 
   it("keeps nothing for a run done before the page opened, one without riders, or for a viewer", async () => {
@@ -758,15 +774,31 @@ describe("the street peaks of a new run", () => {
   });
 
   it("sends the plan without passengers when the ridership estimates are off", async () => {
+    // The Tables tab's riders give each day type its passengers.
+    const tables = { ...TABLES, riders: { l1: [800, 1000, 1200] as [number, number, number] } };
     const api = fakeApi();
-    page(api, { streetLines: [LINE] });
-    fireEvent.click(screen.getByLabelText("Ridership estimates"));
+    page(api, { streetLines: [LINE], tables });
     fireEvent.click(screen.getByRole("button", { name: "Run simulation" }));
     await waitFor(() => expect(api.sent).toHaveLength(1));
-    const days = Object.values(api.sent[0]!.plan.day_types);
-    expect(days.length).toBeGreaterThan(0);
+    const withRiders = Object.values(api.sent[0]!.plan.day_types);
+    expect(withRiders.length).toBeGreaterThan(0);
+    for (const d of withRiders) expect(d.per_day.passengers).toBeGreaterThan(0);
+    await waitFor(() =>
+      expect((screen.getByRole("button", { name: "Run simulation" }) as HTMLButtonElement).disabled).toBe(
+        false,
+      ),
+    );
+    fireEvent.click(screen.getByLabelText("Ridership estimates"));
+    fireEvent.click(screen.getByRole("button", { name: "Run simulation" }));
+    await waitFor(() => expect(api.sent).toHaveLength(2));
+    const days = Object.values(api.sent[1]!.plan.day_types);
+    expect(days.length).toBe(withRiders.length);
     for (const d of days) expect(d.per_day.passengers).toBeNull();
-    expect(api.sent[0]!.simulation.checks.ridership).toBe(false);
+    // Everything else of the plan stays.
+    expect(days.map((d) => ({ ...d.per_day, passengers: null }))).toEqual(
+      withRiders.map((d) => ({ ...d.per_day, passengers: null })),
+    );
+    expect(api.sent[1]!.simulation.checks.ridership).toBe(false);
   });
 
   it("sends no scenario when no street line can run", async () => {
@@ -931,6 +963,8 @@ describe("a capacity period's crowding on the map", () => {
     );
     fireEvent.click(await screen.findByRole("button", { name: /^Full simulation · 2027/ }));
     const box = (await screen.findByLabelText(/^Crowding am/)) as HTMLInputElement;
+    await new Promise((r) => setTimeout(r, 50));
+    expect(vi.mocked(simulationLoads)).not.toHaveBeenCalled();
     expect(box.checked).toBe(false);
     expect(box.parentElement!.textContent).toContain("0");
   });
