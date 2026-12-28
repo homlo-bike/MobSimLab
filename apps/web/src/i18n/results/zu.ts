@@ -12,6 +12,10 @@ export const resultsZu = {
   "results.saveFailed": "Akukwazanga ukugcinwa nephrojekthi: {error}",
   "results.notCalculated": "Akukabalwa: akukho okubaliwe kulo loliwe okwamanje.",
   "results.calculate": "Bala",
+  "results.noRun":
+    "Akukabikho ukulingisa okuphelele kwe-{scenario}: inani labagibeli livela ezilinganisweni zefomula kuze kuqhutshwe okukodwa.",
+  "results.openSimLab": "Vula i-Sim Lab",
+  "results.fromRun": "Inani labagibeli livela ekulingiseni okuphelele kwangomhla ka-{when}.",
   "results.calculating": "Kuyabalwa",
   "results.step.railway": "Kwakhiwa ujantshi",
   "results.step.service": "Kuhlelwa isevisi yezinsuku zomsebenzi",

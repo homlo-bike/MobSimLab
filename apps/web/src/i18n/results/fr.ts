@@ -11,6 +11,10 @@ export const resultsFr = {
   "results.saveFailed": "Impossible de l’enregistrer avec le projet : {error}",
   "results.notCalculated": "Pas encore calculé : rien n’a été calculé à partir de ce réseau ferré.",
   "results.calculate": "Calculer",
+  "results.noRun":
+    "Pas encore de simulation complète de {scenario} : la fréquentation vient des estimations par formule jusqu'à ce qu'une ait tourné.",
+  "results.openSimLab": "Ouvrir Sim Lab",
+  "results.fromRun": "Fréquentation issue de la simulation complète du {when}.",
   "results.calculating": "Calcul en cours",
   "results.step.railway": "Construction du réseau ferré",
   "results.step.service": "Planification du service de semaine",

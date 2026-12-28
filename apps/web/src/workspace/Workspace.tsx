@@ -6,6 +6,7 @@ import { useProjectPlugins } from "./useProjectPlugins";
 import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
 import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResults";
+import { useScenarioRiders } from "./useScenarioRiders";
 import { useStoryMap } from "./useStoryMap";
 import { useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
@@ -13,19 +14,13 @@ import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs } from "./WorkspaceTabs";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { schematicNetwork } from "../features/schematic/lines";
-import type { DemandResult } from "../features/demand/api";
 import { periodWindows, transitOf } from "../features/demand/bundle";
-import {
-  type DemandRidership,
-  demandRidership,
-  lineDepartures,
-  withFrequency,
-} from "../features/demand/ridership";
+import { lineDepartures, withFrequency } from "../features/demand/ridership";
 import { paramValue as benefitParam } from "../features/benefits/params";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
-import { CalcProgressBar, NotCalculatedNotice, CalcJob } from "../projects/CalcProgress";
+import { CalcProgressBar, NotCalculatedNotice, CalcJob, RunSourceNotice } from "../projects/CalcProgress";
 import { projectTimetable } from "../features/benefits/timetable";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
@@ -94,7 +89,6 @@ import { TablesTab } from "./TablesTab";
 import { ScenariosContext, useScenarios } from "../features/scenarios/useScenarios";
 import { SimulationFindingsProvider } from "../features/capacity/simulationFindings";
 import type { SimView } from "./SimulatorPanel";
-import { RIDERSHIP_PART, riderSimulations } from "../features/sim-lab/api";
 import type { GisView } from "./GisTools";
 import { STATIC_VIEWER } from "../static/mode";
 import {
@@ -423,53 +417,12 @@ export function Workspace({
   const railLines = drawings.doc<Timetable>("rail-timetable");
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
   const setups = drawings.doc<StreetSetup[]>("street-setups") ?? NO_SETUPS;
-  // The ridership is the riders of the latest full simulation of the scenario shown with a Ridership step, so
-  // switching scenario switches it (the server's tables take the base scenario's, `RunsService.latestRidership`).
-  const riderSims = useMemo(
-    () =>
-      riderSimulations(simulationList, scenarios.shown)
-        .slice(0, 3)
-        .map((r) => ({ id: r.id, finishedAt: r.finishedAt })),
-    [simulationList, scenarios.shown],
+  // The riders of the latest full simulation of the scenario shown (useScenarioRiders.ts).
+  const { riders: shownSimRiders, reading: ridersReading } = useScenarioRiders(
+    simulationList,
+    scenarios.shown,
+    simulations,
   );
-  const riderSimsKey = riderSims.map((r) => r.id).join(",");
-  const [simRiders, setSimRiders] = useState<{
-    id: string;
-    finishedAt: string | null;
-    result: DemandResult;
-    ridership: DemandRidership;
-  } | null>(null);
-  useEffect(() => {
-    if (!riderSims.length || !simulations) {
-      setSimRiders(null);
-      return;
-    }
-    let alive = true;
-    void (async () => {
-      // The newest that saved its riders: one whose Ridership step could not run has none.
-      for (const r of riderSims) {
-        const found = await simulations.part<DemandResult>(r.id, RIDERSHIP_PART).catch(() => null);
-        if (found?.transit && Array.isArray(found.zones)) {
-          if (alive)
-            setSimRiders({
-              id: r.id,
-              finishedAt: r.finishedAt,
-              result: found,
-              ridership: demandRidership(r.id, r.finishedAt, found),
-            });
-          return;
-        }
-      }
-      if (alive) setSimRiders(null);
-    })();
-    return () => {
-      alive = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- read again when the simulations to read change
-  }, [riderSimsKey, simulations]);
-  // Only riders of a simulation of the scenario shown: right after a switch of scenario, the other scenario's
-  // riders are not shown while the new ones download.
-  const shownSimRiders = simRiders && riderSims.some((r) => r.id === simRiders.id) ? simRiders : null;
   const runRidership = shownSimRiders?.ridership ?? null;
   const changeSetups = (next: StreetSetup[]) => drawings.set("street-setups", next);
   // Junction setups from the GIS tab: traffic lights given to or taken from junctions, for the road run.
@@ -539,6 +492,21 @@ export function Workspace({
         )}
       </div>
     ) : null;
+  // The Tables tab says which full simulation of the scenario shown its ridership comes from, or that there is
+  // none yet, with the way to Run.
+  const tablesNotice = (
+    <>
+      {railwayNotice}
+      {drawings.loaded && (
+        <RunSourceNotice
+          scenario={scenarios.list.find((x) => x.id === scenarios.shown)?.name || scenarios.shown}
+          run={shownSimRiders ? { finishedAt: shownSimRiders.finishedAt } : null}
+          loading={ridersReading}
+          onRun={editable ? () => onTab("simulator") : undefined}
+        />
+      )}
+    </>
+  );
   // Kept by value, so editing another value (a unit cost) does not re-run what reads them.
   const journeySettings = useByValue((p) => journeySettingsFrom(p?.values), preferences);
   const parkValues = useByValue((p) => parkValuesFrom(p?.values), preferences);
@@ -1145,7 +1113,7 @@ export function Workspace({
             setTablesView={setTablesView}
             setTablesParts={setTablesParts}
             streetLines={streetLines}
-            railwayNotice={railwayNotice}
+            railwayNotice={tablesNotice}
             calcStreetLines={calcStreetLines}
             calcPluginSaved={calcPluginSaved}
             calcPreferences={calcPreferences}

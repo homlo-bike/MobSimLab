@@ -11,6 +11,10 @@ export const resultsRu = {
   "results.saveFailed": "Не удалось сохранить в проекте: {error}",
   "results.notCalculated": "Ещё не рассчитано: по этой железной дороге пока ничего не рассчитано.",
   "results.calculate": "Рассчитать",
+  "results.noRun":
+    "Полной симуляции для {scenario} ещё нет: пассажиропоток берётся из оценок по формулам, пока она не будет выполнена.",
+  "results.openSimLab": "Открыть Sim Lab",
+  "results.fromRun": "Пассажиропоток из полной симуляции от {when}.",
   "results.calculating": "Расчёт",
   "results.step.railway": "Построение железной дороги",
   "results.step.service": "Планирование движения в будни",
