@@ -14,7 +14,6 @@ import type { StreetInfo } from "../../features/street-setup/types";
 import { drawMapView, MAX_VIEW_TILES, type MapView, type MapViewAsk, viewTiles } from "../mapView";
 import { localStamp } from "../../features/railways/AlignmentExports";
 import { loadAllTerrain } from "../../features/railways/terrainTiles";
-import type { LinePaths } from "../../features/railways/linePaths";
 import { baseTimetable } from "../../features/timetables/scenarioTimetables";
 import type { DepotsDoc } from "../../features/depots/types";
 import { fileName } from "../../features/schematic/export";
