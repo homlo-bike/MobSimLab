@@ -291,6 +291,8 @@ AGAINST = "~tram"
 def against(net: Any, path: Path) -> Path:
     """Return the way back along a matched path: the street's edges the other way, where it has them.
 
+    The way back along an edge is the shortest run of up to ``BACK_EDGES`` edges from its end to its start
+    that buses or trams may use, about as long as it (a carriageway split at another node, a divided road).
     Where the street is one-way the other way (trams run both ways), the way back takes an edge added for
     trams only (``AGAINST`` after the id of the edge it runs against, ``Path.against``), which
     :func:`patch_network` adds to the network.
@@ -300,15 +302,10 @@ def against(net: Any, path: Path) -> Path:
     added: dict[str, str] = {}
     for eid in reversed(path.edges):
         e = net.getEdge(eid)
-        back = [
-            o
-            for o in e.getToNode().getOutgoing()
-            if o.getToNode() == e.getFromNode() and (o.allows("bus") or o.allows("tram"))
-        ]
+        back = _way_back(e)
         if back:
-            back.sort(key=lambda o: abs(o.getLength() - e.getLength()))
-            edges.append(back[0].getID())
-            lengths.append(float(back[0].getLength()))
+            edges.extend(o.getID() for o in back)
+            lengths.extend(float(o.getLength()) for o in back)
         else:
             edges.append(eid + AGAINST)
             lengths.append(float(e.getLength()))
@@ -320,6 +317,48 @@ def against(net: Any, path: Path) -> Path:
         lengths=lengths,
         against=added,
     )
+
+
+#: Most edges the way back along one edge may take (a carriageway split at other nodes).
+BACK_EDGES = 4
+#: Longest way back along an edge, as a share of the edge's length, plus ``BACK_SLACK_M``.
+BACK_SHARE = 1.3
+BACK_SLACK_M = 10.0
+#: Farthest the way back along an edge may run from it: the other carriageway, not a parallel street.
+BACK_NEAR_M = 20.0
+
+
+def _way_back(e: Any) -> list[Any]:
+    """The shortest run of edges from ``e``'s end to its start for buses or trams, about as long as ``e``.
+
+    Each edge of it keeps within ``BACK_NEAR_M`` of ``e`` (Damascus: a run round the block by side streets
+    was as short, and the trams sent into it stood at their minor junctions for over an hour).
+    """
+    import sumolib  # noqa: PLC0415
+
+    shape = e.getShape()
+
+    def near(o: Any) -> bool:
+        return all(sumolib.geomhelper.distancePointToPolygon(p, shape) <= BACK_NEAR_M for p in o.getShape())
+
+    limit = BACK_SHARE * float(e.getLength()) + BACK_SLACK_M
+    start, goal = e.getToNode(), e.getFromNode()
+    best: list[Any] = []
+    best_m = math.inf
+    todo: list[tuple[Any, list[Any], float]] = [(start, [], 0.0)]
+    while todo:
+        node, run, m = todo.pop()
+        for o in node.getOutgoing():
+            if o is e or not (o.allows("bus") or o.allows("tram")) or any(o is x for x in run) or not near(o):
+                continue
+            total = m + float(o.getLength())
+            if total > limit or total >= best_m:
+                continue
+            if o.getToNode() == goal:
+                best, best_m = [*run, o], total
+            elif len(run) + 1 < BACK_EDGES and o.getToNode() != start:
+                todo.append((o.getToNode(), [*run, o], total))
+    return best
 
 
 def joined(edges: Sequence[Any]) -> bool:
@@ -359,7 +398,7 @@ def patch_network(
     (``planned``: stretch index and end; all when not given) get their lanes first; a way no tram is planned
     to take gets a lane the street has left or is dropped. An edge added against a one-way street
     (``Path.against``) has a lane for each track on it, for trams only. Consecutive edges of a path are joined
-    on those lanes. Sets ``Path.lanes``, and the lengths of the added edges.
+    on those lanes. Sets ``Path.lanes``, and the lengths of the edges as built where edges were added.
 
     Returns:
         How many edges were changed.
@@ -393,7 +432,9 @@ def patch_network(
                 else [x for x in range(n - 1, -1, -1) if x not in mine.values() and _road_lane(e.getLane(x))]
             )
             lane = free[0] if free and st.running != "reserved" else -1
-            if lane < 0 and (st.running == "reserved" or wanted):
+            # An edge added against a one-way street only for a way a tram is planned to take: adding one
+            # rebuilds its junctions' right of way and signals, which changes the cars' traffic too.
+            if lane < 0 and (wanted or (st.running == "reserved" and e is not None)):
                 lane = n + added.get(eid, 0) + extra.get(eid, 0)
                 extra[eid] = extra.get(eid, 0) + 1
             if lane < 0:
@@ -436,6 +477,17 @@ def patch_network(
                 parts.append(f'<lane index="{lane}" allow={quoteattr(" ".join(allowed))}/>')
         size = f' numLanes="{n + more}"' if more else ""
         changed[eid] = f"<edge id={quoteattr(eid)}{size}>{''.join(parts)}</edge>"
+    # A one-way street's lanes lie either side of its centre line (OSM import): beside an edge added
+    # against it, they move to its right, as a two-way street's do, so that the two do not overlap.
+    # Overlapping, a turn across the street from its far lane already stood in the trams' way, and in a
+    # Damascus junction a turning car and a tram each waited on the other for two hours.
+    for eid in sorted({new_edges[x] for x in changed if x in new_edges}):
+        if eid in changed:
+            changed[eid] = changed[eid].replace(
+                f"<edge id={quoteattr(eid)}", f'<edge id={quoteattr(eid)} spreadType="right"', 1
+            )
+        else:
+            changed[eid] = f'<edge id={quoteattr(eid)} spreadType="right"/>'
     if not changed:
         return 0
     edges_file = os.path.join(workdir, "trams.edg.xml")
@@ -475,12 +527,14 @@ def patch_network(
     if should_stop is not None and should_stop():
         return 0
     shutil.move(out, net_file)
-    if new_edges:  # Their lengths as netconvert built them: the way's positions scale with them.
+    if new_edges:
+        # The lengths as netconvert built them (an added edge, and the junctions it reshapes): the way's
+        # positions scale with them.
         built = sumolib.net.readNet(net_file, withInternal=False)
         for st in streets:
             for path in st.paths.values():
                 for k, eid in enumerate(path.edges):
-                    if eid not in path.against:
+                    if not built.hasEdge(eid):
                         continue
                     length = float(built.getEdge(eid).getLength())
                     scale = length / path.lengths[k] if path.lengths[k] > 0 else 1.0
@@ -555,6 +609,8 @@ class Trams:
     line_of: dict[str, str] = field(default_factory=dict)
     #: Whether the run looks for conflicts: the trams then get SUMO's SSM device, as the line vehicles do.
     ssm: bool = False
+    #: The level crossings, by topology id, on the stretches the trams drive in the streets.
+    in_street: set[str] = field(default_factory=set)
     _types: set[str] = field(default_factory=set)
     _n: int = 0
     _next_frame: float | None = None
@@ -563,6 +619,11 @@ class Trams:
         """Run the kernel alone until the road run starts (a kernel error stops the trams: ``error``)."""
         try:
             self.names = [str(x) for x in json.loads(self.kernel.line_names())]
+            driven = [st.index for st in self.streets if st.paths]
+            if driven:
+                self.in_street = {
+                    str(i).split("@", 1)[0] for i in json.loads(self.kernel.street_crossings(driven))
+                }
             self.kernel.run_until(self.begin)
         except RuntimeError as e:
             self.error = str(e)
@@ -857,6 +918,11 @@ class Trams:
 
         The kernel has one crossing per railway section a crossing lies on (``id@section``); a crossing is
         as closed as the most closed of them. None once the kernel has stopped (``error``).
+
+        A crossing on a stretch the trams drive in the streets is open: there the tram crosses the street in
+        a junction of the traffic, which gives way to it as to any vehicle. Closed, it held cars inside the
+        very junction the tram had to cross, and both stood (Damascus: a tram in a junction for the rest of
+        the run; another two hours before a red closed for itself, until the railway deadlocked).
         """
         if self.error is not None:
             return None
@@ -864,7 +930,7 @@ class Trams:
         out: dict[str, str] = {}
         for x in json.loads(self.kernel.crossing_states()):
             key = str(x["id"]).split("@", 1)[0]
-            state = str(x["state"])
+            state = "open" if key in self.in_street else str(x["state"])
             if rank.get(state, 0) > rank.get(out.get(key, "open"), 0) or key not in out:
                 out[key] = state
         return out

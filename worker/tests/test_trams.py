@@ -323,6 +323,9 @@ class FakeKernel:
     def line_names(self) -> str:
         return json.dumps(["T1"])
 
+    def street_crossings(self, stretches: list[int]) -> str:
+        return json.dumps([])
+
     def run_until(self, t: float) -> None:
         self.t = t
 
@@ -497,6 +500,38 @@ def test_a_crossing_is_as_closed_as_the_most_closed_of_its_kernel_crossings() ->
     assert t.crossing_states() is None
 
 
+def test_a_crossing_on_a_street_the_trams_drive_stays_open() -> None:
+    """The tram crosses that street in a junction of the traffic: a barrier there held cars in its way."""
+
+    class Kernel:
+        asked: list[int] | None = None
+
+        def line_names(self) -> str:
+            return json.dumps(["T1"])
+
+        def street_crossings(self, stretches: list[int]) -> str:
+            Kernel.asked = stretches
+            return json.dumps(["lc14-191591566-0@s3"])
+
+        def run_until(self, t: float) -> None:
+            pass
+
+        def crossing_states(self) -> str:
+            return json.dumps(
+                [{"id": "lc14-191591566-0@s3", "state": "closed"}, {"id": "lc2-7-0@s4", "state": "closed"}]
+            )
+
+    driven = trams.Street(
+        index=4, id="sr14-24918430-0", line=0, way=24918430, running="shared", line_lonlat=[]
+    )
+    driven.paths[0] = trams.Path(edges=["e"], from_pos=0.0, to_pos=10.0, lengths=[10.0])
+    left = trams.Street(index=5, id="sr14-1-0", line=0, way=1, running="shared", line_lonlat=[])
+    t = trams.Trams(kernel=Kernel(), streets=[driven, left], begin=7 * H)
+    t.start()
+    assert Kernel.asked == [4]
+    assert t.crossing_states() == {"lc14-191591566-0": "open", "lc2-7-0": "closed"}
+
+
 def test_a_line_counts_only_its_trams_in_the_reported_period_and_their_departures_from_stops() -> None:
     from types import SimpleNamespace  # noqa: PLC0415
 
@@ -534,19 +569,35 @@ def test_a_line_counts_only_its_trams_in_the_reported_period_and_their_departure
     assert r["mean_delay_s"] == pytest.approx(30.0) and r["punctuality"] == 1.0
 
 
-def _net(tmp_path: Path, lanes: int, sidewalk: bool = False, back: bool = False) -> str:
+def _net(
+    tmp_path: Path,
+    lanes: int,
+    sidewalk: bool = False,
+    back: bool = False,
+    split: bool = False,
+    aside: float = 4.0,
+) -> str:
     from mobsim_worker.jobs.road import network  # noqa: PLC0415
 
     nod = tmp_path / "n.nod.xml"
     walk = ' sidewalkWidth="2"' if sidewalk else ""
     edg = tmp_path / "n.edg.xml"
     nod.write_text(
-        '<nodes><node id="a" x="0" y="0"/><node id="b" x="100" y="0"/><node id="c" x="200" y="0"/></nodes>'
+        '<nodes><node id="a" x="0" y="0"/><node id="b" x="100" y="0"/><node id="c" x="200" y="0"/>'
+        + (f'<node id="m" x="150" y="{aside}"/>' if split else "")
+        + "</nodes>"
     )
     edg.write_text(
-        f'<edges><edge id="ab" from="a" to="b" numLanes="{lanes}" speed="13.9" priority="7"{walk}/>'
+        f'<edges><edge id="ab" from="a" to="b" numLanes="{lanes}" speed="13.9" priority="7" '
+        f'spreadType="center"{walk}/>'
         f'<edge id="bc" from="b" to="c" numLanes="{lanes}" speed="13.9"{walk}/>'
         + ('<edge id="-bc" from="c" to="b" numLanes="1" speed="13.9"/>' if back else "")
+        + (
+            '<edge id="cm" from="c" to="m" numLanes="1" speed="13.9"/>'
+            '<edge id="mb" from="m" to="b" numLanes="1" speed="13.9"/>'
+            if split
+            else ""
+        )
         + "</edges>"
     )
     out = str(tmp_path / "n.net.xml")
@@ -659,8 +710,14 @@ def test_the_way_back_against_a_one_way_street_is_on_edges_added_for_trams(tmp_p
     assert [sorted(ln.getPermissions()) for ln in added.getLanes()] == [["tram"]]
     # As much right of way as the street it runs against: not a minor road that yields to every side street.
     assert added.getPriority() == built.getEdge("ab").getPriority() == 7
+    # The one-way street's lanes move to its right beside it: the two do not overlap.
+    ys = [y for _, y in built.getEdge("ab").getLane(0).getShape()]
+    assert max(ys) < -1.0  # Its centre half a lane to the right, not on the centre line.
+    assert min(y for _, y in added.getLane(0).getShape()) > 1.0
     assert street.paths[1].lanes == [0, 0]
     assert street.paths[1].lengths[1] == pytest.approx(added.getLength())
+    # Adding an edge reshapes the junction: the street's own edges take their built lengths too.
+    assert street.paths[1].lengths[0] == pytest.approx(built.getEdge("-bc").getLength())
     lane = built.getEdge("-bc").getLane(0)
     assert any(c.getToLane() == added.getLane(0) for c in lane.getOutgoing())
 
@@ -682,3 +739,39 @@ def test_a_way_the_matcher_cannot_find_goes_back_along_the_other(
     trams.match(road, [street])
     assert street.paths[0].edges == ["ab", "bc"]
     assert street.paths[1].edges == ["bc~tram", "ab~tram"]
+
+
+def test_the_way_back_takes_a_carriageway_split_at_another_node(tmp_path: Path) -> None:
+    # A way back over two edges (split at a node of its own) is the street's, not an edge added beside it.
+    sumolib = pytest.importorskip("sumolib")
+    road = sumolib.net.readNet(_net(tmp_path, 1, split=True))
+    there = StreetPath(edges=["ab", "bc"], from_pos=10.0, to_pos=90.0, lengths=[100.0, 100.0])
+    back = trams.against(road, there)
+    assert back.edges == ["cm", "mb", "ab~tram"]
+    assert back.against == {"ab~tram": "ab"}
+    assert len(back.lengths) == 3
+
+
+def test_no_edge_is_added_against_a_one_way_street_for_a_way_no_tram_takes(tmp_path: Path) -> None:
+    # A reserved stretch gets its lanes either way, but a whole new edge rebuilds junctions for no tram.
+    sumolib = pytest.importorskip("sumolib")
+    net = _net(tmp_path, 1)
+    road = sumolib.net.readNet(net)
+    there = StreetPath(edges=["ab", "bc"], from_pos=10.0, to_pos=90.0, lengths=[100.0, 100.0])
+    back = trams.against(road, there)
+    street = trams.Street(
+        index=0, id="s", line=0, way=0, running="reserved", line_lonlat=[], paths={0: there, 1: back}
+    )
+    trams.patch_network(net, str(tmp_path), [street], planned=[(0, 0)])
+    built = sumolib.net.readNet(net)
+    assert list(street.paths) == [0]
+    assert not built.hasEdge("ab~tram")
+    assert not built.hasEdge("bc~tram")
+
+
+def test_the_way_back_does_not_go_round_the_block(tmp_path: Path) -> None:
+    # Damascus: a way back by side streets was about as short; the trams sent into it stood for an hour.
+    sumolib = pytest.importorskip("sumolib")
+    road = sumolib.net.readNet(_net(tmp_path, 1, split=True, aside=40.0))
+    there = StreetPath(edges=["ab", "bc"], from_pos=10.0, to_pos=90.0, lengths=[100.0, 100.0])
+    assert trams.against(road, there).edges == ["bc~tram", "ab~tram"]
