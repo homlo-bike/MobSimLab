@@ -26,8 +26,6 @@ import { type LineDesignParams, workerSettings } from "./line-design";
 import { type ProjectPrefs, projectValues } from "../agents/values";
 import {
   type AgentVia,
-  DEFAULT_SCENARIO,
-  MAX_DEMAND_TILES,
   type NewDemandRun,
   type NewRun,
   type NewSimulationRun,
@@ -37,7 +35,6 @@ import {
   type RunFile,
   type RunNetwork,
   type RunSummary,
-  type RunTag,
   type StoredInput,
   type StreetsJob,
   agentNote,
@@ -48,6 +45,7 @@ import {
 import { RunsQueue } from "./runs/queue";
 import { RunsRead } from "./runs/read";
 import { RunsNetworks } from "./runs/networks";
+import { RunsSimulations } from "./runs/simulations";
 
 export {
   type AgentVia,
@@ -96,6 +94,8 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly reads: RunsRead;
   /** Street tiles, run networks and the street tiles worker (runs/networks.ts). */
   private readonly networks: RunsNetworks;
+  /** Starting simulations (runs/simulations.ts). */
+  private readonly simulations: RunsSimulations;
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -126,6 +126,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       terrain,
       jobs,
     );
+    this.simulations = new RunsSimulations(db, projects, audit, this.runQueue, this.reads, this.networks);
   }
 
   /**
@@ -720,136 +721,13 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * rail lines and street lines in `lines` (`{ rail, road }`), for worker `runner.py` `_simulation`.
    * Output: the queued run. Side effects as `start`.
    */
-  private async startSimulation(
+  private startSimulation(
     actor: ProjectActor,
     projectId: string,
     input: NewSimulationRun,
     via?: AgentVia,
   ): Promise<RunDetail> {
-    const s = input.simulation;
-    const peaks = s.checks.street_peaks && (s.scope.kind === "period" || s.street_peaks.length > 0);
-    const scenario = peaks ? input.scenario : null;
-    const matrixRun = scenario?.traffic.matrix;
-    if (matrixRun && "demand_run_id" in matrixRun)
-      await this.finishedDemandRun(projectId, matrixRun.demand_run_id);
-    const streets = scenario ? this.roadNetwork(scenario) : null;
-    // The Ridership step's zones need their own street tiles, after the street lines' (worker `runner.py`).
-    let demand = input.demand;
-    let ridershipNote = input.ridershipNote;
-    const zoneTiles = demand ? demandTiles(demand.bundle) : [];
-    if (demand && zoneTiles.length > MAX_DEMAND_TILES) {
-      ridershipNote = `the demand model's zones cover too large an area for one run (${zoneTiles.length} street tiles, at most ${MAX_DEMAND_TILES})`;
-      demand = undefined;
-    }
-    const roadTiles = streets?.tiles ?? [];
-    const tiles = simulationTiles(roadTiles, demand ? zoneTiles : []);
-    const rail = input.network ? await this.resolveNetwork(projectId, input.network) : null;
-    const tag = input.tag ? await this.projectTag(actor, projectId, input.tag) : null;
-    const stored: StoredInput = {
-      network: rail?.stored ?? { kind: "none" },
-      params: input.params,
-      sweep: false,
-      plan: input.plan,
-      simulation: s,
-      ...(demand
-        ? {
-            demand: {
-              values: demand.values,
-              quick: demand.quick,
-              ...(demand.gbfsUrl ? { gbfsUrl: demand.gbfsUrl } : {}),
-              // A full run is calibrated to the project's observed figures, as a run of the Demand section is.
-              ...(demand.observed && !demand.quick ? { observed: demand.observed } : {}),
-            },
-          }
-        : {}),
-      ...(ridershipNote ? { ridershipNote } : {}),
-      ...(tag ? { tag } : {}),
-    };
-    const id = await this.db.transaction().execute(async (tx) => {
-      if (via) await this.holdToLimit(tx, via);
-      else await this.holdUserToLimit(tx, actor.userId);
-      const r = await tx
-        .insertInto("simulation.run")
-        .values({
-          project_id: projectId,
-          kind: "simulation",
-          input: JSON.stringify(stored),
-          network: JSON.stringify({ rail: rail?.network ?? null }),
-          lines: JSON.stringify({
-            rail: rail?.lines ?? null,
-            road: scenario,
-            ...(demand ? { demand: demand.bundle } : {}),
-            // Kept with the lines, not the input: a network's plan can pass the input's size limit.
-            ...(demand && input.dwellPlan ? { dwell_plan: input.dwellPlan } : {}),
-          }),
-          progress: null,
-          result: null,
-          error: null,
-          job_id: null,
-          created_by: actor.userId,
-          started_at: null,
-          finished_at: null,
-          agent_connection_id: via?.connectionId ?? null,
-        })
-        .returning("id")
-        .executeTakeFirstOrThrow();
-      await this.audit.append(
-        {
-          chain: projectChain(projectId),
-          action: "simulation.run_started",
-          objectType: "simulation_run",
-          objectId: r.id,
-          projectId,
-          actorId: actor.userId,
-          actorIpHash: actor.ipHash,
-          requestId: actor.requestId,
-          after: {
-            kind: "simulation",
-            network: stored.network,
-            params: stored.params,
-            simulation: s,
-            streetLines: scenario ? scenario.lines.length : 0,
-            ...(stored.tag ? { tag: stored.tag } : {}),
-            ...(demand ? { ridership: { quick: demand.quick } } : {}),
-            ...(via ? { agent: agentNote(via) } : {}),
-          },
-        },
-        tx,
-      );
-      return r.id;
-    });
-    if (tiles.length)
-      await this.loadStreets({
-        runId: id,
-        projectId,
-        kind: "simulation",
-        tiles,
-        ...(demand?.gbfsUrl ? { gbfsUrl: demand.gbfsUrl } : {}),
-        simulation: { roadTiles: roadTiles.length, ...(demand ? { bikesFor: zoneTiles } : {}) },
-      });
-    else await this.enqueue(id);
-    return this.get(actor, projectId, id);
-  }
-
-  /**
-   * Purpose: the tag of a new simulation: the project scenario (stage) chosen under Map layers, with its name as
-   * the project's list of scenarios has it. A project that never made a scenario has only its first one
-   * (`DEFAULT_SCENARIO`), named by the page in the planner's language.
-   * Errors: 400 when the project has no such scenario.
-   */
-  private async projectTag(actor: ProjectActor, projectId: string, asked: RunTag): Promise<RunTag> {
-    const doc = (await this.projects.drawings(actor, projectId, "scenarios")).scenarios?.doc as
-      { list?: { id?: unknown; name?: unknown }[] } | undefined;
-    const list = Array.isArray(doc?.list) ? doc.list : [];
-    if (!list.length) {
-      if (asked.id !== DEFAULT_SCENARIO) throw new BadRequestException("the project has no such scenario");
-      return { id: asked.id, name: asked.name };
-    }
-    const found = list.find((s) => s?.id === asked.id);
-    if (!found) throw new BadRequestException("the project has no such scenario");
-    const name =
-      typeof found.name === "string" && found.name.trim() ? found.name.trim().slice(0, 200) : asked.name;
-    return { id: asked.id, name };
+    return this.simulations.startSimulation(actor, projectId, input, via);
   }
 
   /**
@@ -1001,16 +879,8 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * Purpose: check that a road run's car matrix comes from a finished demand run of the same project (#286);
    * 404 when there is none, 400 when it has not finished.
    */
-  private async finishedDemandRun(projectId: string, runId: string): Promise<void> {
-    const r = await this.db
-      .selectFrom("simulation.run")
-      .select(["kind", "status"])
-      .where("project_id", "=", projectId)
-      .where("id", "=", runId)
-      .executeTakeFirst();
-    if (!r || r.kind !== "demand") throw new NotFoundException("no such demand run in this project");
-    if (r.status !== "done")
-      throw new BadRequestException("the demand run has not finished; the car matrix comes from its trips");
+  private finishedDemandRun(projectId: string, runId: string): Promise<void> {
+    return this.simulations.finishedDemandRun(projectId, runId);
   }
 
   /** See RunsQueue.holdToLimit (runs/queue.ts). */
