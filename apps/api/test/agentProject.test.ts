@@ -320,6 +320,26 @@ async function connect(
       };
     }),
     costTables: vi.fn(async (_a: unknown, id: string) => costs(id)),
+    fitReport: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      const stats = (geh: number | null) => ({
+        rows: [{ kind: "stop", id: "Central", observed: 240, modelled: geh === null ? null : 250, geh }],
+        matched: geh === null ? 0 : 1,
+        geh_under_5_share: geh === null ? null : 1,
+        rmse_pct: null,
+        r2: null,
+      });
+      return {
+        has_run: true,
+        geh_hours: 10,
+        counts: stats(null),
+        stations: stats(0.2),
+        mode_shares: { transit: { observed: 0.3, modelled: 0.25 } },
+        mean_car_km: { observed: null, modelled: 7.5 },
+        notes: [],
+        ridershipRun: { run_id: "r1", finished_at: null, scenario: "Base", chosen_in_sim_lab: false },
+      };
+    }),
     networkTables: vi.fn(async (_a: unknown, id: string) => {
       known(id);
       return {
@@ -659,6 +679,22 @@ describe("Tables tab tools", () => {
     });
     const part = await call("get_appraisal", { project_id: PROJECT, path: ["rows", 0, "bcr", 1] });
     expect(part.json!.value).toBe(1.2);
+  });
+
+  it("give the fit report against what was observed, with the run it compares", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("get_fit_report", { project_id: PROJECT });
+    expect(r.isError).toBe(false);
+    expect(r.json!.value).toMatchObject({
+      run: { run_id: "r1", scenario: "Base", chosen_in_sim_lab: false },
+      geh_hours: 10,
+      stations: { matched: 1, geh_under_5_share: 1, rows: [{ id: "Central", observed: 240, modelled: 250 }] },
+      counts: { matched: 0 },
+      mean_car_km: { modelled: 7.5 },
+    });
+    const part = await call("get_fit_report", { project_id: PROJECT, path: ["stations", "rows", 0, "geh"] });
+    expect(part.json!.value).toBe(0.2);
+    expect((await call("get_fit_report", { project_id: OTHER })).isError).toBe(true);
   });
 
   it("export the network for GIS as an attached file", async () => {

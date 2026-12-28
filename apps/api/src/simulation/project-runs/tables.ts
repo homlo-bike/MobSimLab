@@ -210,6 +210,37 @@ export interface AppraisalTablesBuilt {
   notes: string[];
 }
 
+/** Drawing kinds the fit report reads (apps/web/src/server/runs/fit.ts `FIT_DOCS`). */
+const FIT_DOCS = ["demand", "benefits", "preferences"] as const;
+
+/** One set of observed counts against the run (apps/web/src/features/fit/report.ts `FitStats`). */
+export interface FitStats {
+  rows: {
+    kind: "line" | "stop";
+    id: string;
+    observed: number;
+    modelled: number | null;
+    geh: number | null;
+  }[];
+  matched: number;
+  geh_under_5_share: number | null;
+  rmse_pct: number | null;
+  r2: number | null;
+}
+
+/** The fit report (apps/web/src/features/fit/report.ts `FitReport`). */
+export interface FitReportBuilt {
+  has_run: boolean;
+  geh_hours: number;
+  counts: FitStats;
+  stations: FitStats;
+  mode_shares: Record<string, { observed: number | null; modelled: number | null }>;
+  mean_car_km: { observed: number | null; modelled: number | null };
+  notes: string[];
+  /** Added by the API: the full simulation compared; null before one with riders has run. */
+  ridershipRun?: RidershipRun | null;
+}
+
 /** What a calendar run asks for (apps/web/src/server/projectRuns.ts `CalendarRunAsk`). */
 export interface CalendarRunAsk {
   mode: "years" | "date" | "days";
@@ -480,6 +511,28 @@ export class ProjectRunsTables {
       if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the appraisal could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the fit report of the project: how the riders of its base scenario's full simulation (the one the
+   * Tables read) match the boardings counted per line or stop, the boardings typed per station, and the observed
+   * mode shares and mean car trip, with GEH, the share under GEH 5, %RMSE and R², and the run it compares.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the report failed; 503 when the bundle is missing.
+   */
+  async fitReport(actor: ProjectActor, projectId: string): Promise<FitReportBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(FIT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const demand = await this.simulatedRidership(actor, projectId);
+    try {
+      const b = await buildInThread<FitReportBuilt>("fitReportBuilt", [docs, demand], this.data(projectId));
+      return { ...b, ridershipRun: ridershipRunOf(b.has_run, demand) };
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
+      throw new BadRequestException(
+        `the fit report could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
   }
