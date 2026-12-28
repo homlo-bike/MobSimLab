@@ -319,8 +319,8 @@ export async function railwayPublish(
   if (!done.timetable) return done;
   // As Run saves it: the scenario's own timetable, the other scenarios' kept (`runTimetable.ts`). Without a
   // scenario the whole railway was planned: that is the base's timetable only when the base shows all of it
-  // (a project without stages); else it is no scenario's (`WHOLE_RAILWAY`), and the runs and exports read it
-  // until the next Run.
+  // (a project without stages); else it is no scenario's (`WHOLE_RAILWAY`): nothing reads it, as the journey
+  // planner reads the scenario shown's and the server's runs and exports the base's.
   const full = (docs.railway ?? null) as Network | null;
   const of = where.stage ?? (railwayIn(full, where.base, where.base) === full ? where.base : WHOLE_RAILWAY);
   const timetable = withScenarioTimetable(
