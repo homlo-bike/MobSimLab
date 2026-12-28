@@ -1,7 +1,8 @@
 name: Review
 
 # A pull request can merge only after someone has reviewed its latest commit and added the
-# code-reviewed label. A new push takes the label off, so the review has to be done again.
+# code-reviewed label. The label counts for a commit only when it was added after that commit was
+# pushed, so a new push needs a new review, and a label left on from before the push never passes.
 # Kept apart from ci.yml: that workflow cancels its runs when a new event comes for the same
 # branch, and adding a label would otherwise cancel the tests.
 
@@ -20,35 +21,55 @@ jobs:
     name: Code review done
     runs-on: ubuntu-24.04
     permissions:
+      actions: read
       pull-requests: write
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number }}
-      ACTION: ${{ github.event.action }}
-      HAS_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'code-reviewed') }}
+      SHA: ${{ github.event.pull_request.head.sha }}
       FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
       ADDED_NOW: ${{ github.event.action == 'labeled' && github.event.label.name == 'code-reviewed' }}
     steps:
-      - name: A new push needs a new review
-        if: github.event.action == 'synchronize'
+      - name: The code-reviewed label was added after the latest commit was pushed
         run: |
-          # Pull requests from forks get a read-only token, so the label stays on there; the next step
-          # then accepts only the event of adding the label itself.
-          if [ "$HAS_LABEL" = true ] && [ "$FROM_FORK" != true ]; then
-            gh api -X DELETE "repos/$REPO/issues/$PR/labels/code-reviewed" >/dev/null
+          # Read now, not from the event: this run may have waited in the queue while the pull
+          # request moved on.
+          head=$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)
+          if [ "$head" != "$SHA" ]; then
+            echo "::error::A newer commit was pushed; the check of that commit decides."
+            exit 1
           fi
-          echo "::error::New commits since the last review. Review the latest commit, then add the code-reviewed label."
-          exit 1
-      - name: The code-reviewed label is on the pull request
-        if: github.event.action != 'synchronize'
-        run: |
-          if [ "$HAS_LABEL" != true ]; then
+          labelled=$(gh api "repos/$REPO/pulls/$PR" --jq '[.labels[].name] | index("code-reviewed") != null')
+          # When the commit was pushed to this pull request: the first run of this workflow for it, which
+          # GitHub creates with the push even when it waits for a runner. Runs of a fork's pull request
+          # name no pull request, so those count too.
+          pushed=$(gh api "repos/$REPO/actions/runs?head_sha=$SHA&event=pull_request&per_page=100" \
+            --jq "[.workflow_runs[] | select(.path == \".github/workflows/review.yml\")
+                   | select((.pull_requests | length) == 0 or any(.pull_requests[]; .number == $PR))
+                   | .created_at] | min // \"\"")
+          # When the label was last added. ISO times in UTC compare as text.
+          added=$(gh api --paginate "repos/$REPO/issues/$PR/events?per_page=100" \
+            --jq '.[] | select(.event == "labeled" and .label.name == "code-reviewed") | .created_at' | sort | tail -n 1)
+          echo "Commit $SHA pushed at ${pushed:-?}; code-reviewed last added at ${added:-never}; on now: $labelled."
+          if [ "$labelled" = true ] && [ -n "$pushed" ] && [ -n "$added" ] && [[ "$added" > "$pushed" ]]; then
+            # Pull requests from forks get a read-only token: accept there only the event of adding the
+            # label itself.
+            if [ "$FROM_FORK" = true ] && [ "$ADDED_NOW" != true ]; then
+              echo "::error::Pull request from a fork: remove and add the code-reviewed label again after reviewing the latest commit."
+              exit 1
+            fi
+            echo "Reviewed."
+            exit 0
+          fi
+          if [ "$labelled" = true ]; then
+            # Added before this commit was pushed: it was for an earlier commit.
+            if [ "$FROM_FORK" != true ]; then
+              # Another run may have taken it off already.
+              gh api -X DELETE "repos/$REPO/issues/$PR/labels/code-reviewed" >/dev/null || true
+            fi
+            echo "::error::New commits since the last review. Review the latest commit, then add the code-reviewed label."
+          else
             echo "::error::Not reviewed yet. Review the latest commit, then add the code-reviewed label."
-            exit 1
           fi
-          if [ "$FROM_FORK" = true ] && [ "$ADDED_NOW" != true ]; then
-            echo "::error::Pull request from a fork: remove and add the code-reviewed label again after reviewing the latest commit."
-            exit 1
-          fi
-          echo "Reviewed."
+          exit 1

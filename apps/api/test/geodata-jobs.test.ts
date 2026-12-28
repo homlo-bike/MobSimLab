@@ -524,6 +524,21 @@ describe("OpenStreetMap import job (osmJob)", () => {
     expect(existsSync(join(dirs.project(PROJECT), "street-tiles.cache"))).toBe(true);
   });
 
+  it("removes an uploaded file before it ends the import as done", async () => {
+    const seen: boolean[] = [];
+    let upload = "";
+    const { x, dirs } = service({
+      answer: (sql, params) => {
+        if (sql.includes("status = 'done'")) seen.push(existsSync(upload));
+        return copies(sql, params);
+      },
+    });
+    upload = join(dirs.uploads, "up.osm.pbf");
+    writeFileSync(upload, "uploaded");
+    await x.osmJob(run({ method: "upload" }), PROJECT, { planned: false, upload });
+    expect(seen).toEqual([false]);
+  });
+
   it("imports a project file's extract and keeps the Source the saved import had", async () => {
     const { x, log, dirs } = service({ answer: copies });
     const upload = join(dirs.uploads, "restored.osm.pbf");
@@ -782,6 +797,28 @@ describe("own elevation GeoTIFF job (demUploadJob)", () => {
       .catch((err: unknown) => err);
     expect([(e as Error).constructor.name, (e as Error).message]).toMatchSnapshot("error");
     expect(log).toMatchSnapshot("log");
+  });
+
+  it("removes the uploaded file before it ends the import as done", async () => {
+    const seen: boolean[] = [];
+    let file = "";
+    const { x, dirs } = service({
+      answer: (sql) => {
+        if (sql.includes("status = 'done'")) seen.push(existsSync(file));
+        return undefined;
+      },
+    });
+    file = join(dirs.uploads, "heights.tif");
+    writeFileSync(file, "0123456789abcdef");
+    mocks.resampleDem.mockImplementation(async () => resampled);
+    await x.demUploadJob(
+      run({ kind: "dem_upload", method: "geotiff", polygons: [square("a1", 7.3, 50.03)] }),
+      PROJECT,
+      file,
+      options(null),
+    );
+    // Read as done by the panel, the import has no upload left on the data volume (jobs.int.test.ts).
+    expect(seen).toEqual([false]);
   });
 
   it("stops when cancelled after reading the file", async () => {
