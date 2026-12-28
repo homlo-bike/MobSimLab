@@ -1,4 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { computeNoise } from "../src/features/noise/compute";
+import type { NoiseInput } from "../src/features/noise/types";
 import { pluginSources } from "../src/features/noise/sources";
 import type { SavedPluginLine, WaterNoiseShape } from "../src/kits/saved";
 
@@ -101,5 +103,37 @@ describe("cable car and ferry noise sources", () => {
       noise: { ...gondola.noise!, mode: "other_mode" } as SavedPluginLine["noise"],
     };
     expect(pluginSources({ other, empty: { ...ferry, noise: null } })).toEqual([]);
+  });
+
+  it("covers a compared ferry's whole route on the shared grid, not only where its legs start", async () => {
+    const points = pluginSources({ ferry });
+    const inputs: NoiseInput[] = [];
+    const runNoise = vi.fn(async (input: NoiseInput) => {
+      inputs.push(input);
+      throw new Error("stop here");
+    });
+    const design = { name: "A", design: { streetLines: null, railway: null }, points };
+    await computeNoise(
+      {
+        main: design,
+        other: { ...design, name: "B" },
+        level: "planned",
+        withBuildings: false,
+        withTerrain: false,
+      },
+      {
+        loadRail: vi.fn(),
+        fetchTile: vi.fn(),
+        fetchTerrain: vi.fn(),
+        runNoise,
+        roadRun: async () => null,
+        people: vi.fn(),
+      },
+    ).catch(() => undefined);
+    const cover = inputs[0]!.grid_cover!;
+    // The 1,000 m leg east from 8.0 E: covered every 10 m to its far end.
+    const east = Math.max(...cover.map((p) => p[0]));
+    expect(east).toBeCloseTo((ferry.noise as WaterNoiseShape).legs[0]!.path[1]![0], 6);
+    expect(cover.length).toBeGreaterThanOrEqual(2 * 100);
   });
 });
