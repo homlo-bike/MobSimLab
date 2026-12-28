@@ -521,6 +521,8 @@ export function Workspace({
     streetLines,
     pluginSaved,
     preferences,
+    scenario: scenarios.shown,
+    baseScenario: scenarios.base,
   });
   const railwayNotice =
     calculated.pending || resultsStale || calcBusy ? (
