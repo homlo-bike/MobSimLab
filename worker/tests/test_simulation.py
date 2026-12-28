@@ -594,3 +594,25 @@ def test_a_period_test_runs_its_ferry_lines_in_that_period() -> None:
 
 def test_without_ferry_lines_there_is_no_ferry_step() -> None:
     assert not [x for x in steps_of(settings() | {"ferries": []}, True, True) if x["kind"] == "ferry"]
+
+
+def test_day_types_with_the_same_service_share_one_movement_run() -> None:
+    s = settings()
+    s["plan"]["periods"][0]["counts"] |= {"sunday": 52, "holiday": 10}
+    s["plan"]["day_types"]["holiday"] = s["plan"]["day_types"]["holiday"] | {"to_s": 22 * 3600}
+    factory, parts = Factory(), {}
+    outcome, result = run_simulation(
+        factory, "{}", s, Reporter(), lambda name, data: parts.__setitem__(name, data)
+    )
+    assert outcome == "done"
+    assert sorted(parts) == ["movement-holiday", "movement-saturday", "movement-sunday", "movement-weekday"]
+    # Sunday runs the weekday's lines over the same service day: its replay is the weekday's, run once.
+    assert parts["movement-sunday"] == parts["movement-weekday"]
+    replays = [c for k in factory.kernels for c in k.calls if c[0] == "replay"]
+    assert sorted((c[1], c[2]) for c in replays) == [
+        (5 * 3600, 22 * 3600),
+        (5 * 3600, 24 * 3600),
+        (5 * 3600, 24 * 3600),
+    ]
+    assert json.loads(gzip.decompress(parts["movement-saturday"]))["own"] == '{"own": "saturday"}'
+    assert all(f"movement:{d}" in result["steps_done"] for d in ("weekday", "saturday", "sunday", "holiday"))
