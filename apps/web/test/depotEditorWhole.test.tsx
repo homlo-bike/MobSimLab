@@ -647,7 +647,9 @@ describe("Depot editor, whole panel", () => {
         <Harness engine={fakeEngine()} map={fakeMap().map} docs={[]} start={[depot()]} failLoad />
       </MessageConsoleProvider>,
     );
-    await waitFor(() => expect(seen.some((t) => t.startsWith("The depot layout module did not load:"))).toBe(true));
+    await waitFor(() =>
+      expect(seen.some((t) => t.startsWith("The depot layout module did not load:"))).toBe(true),
+    );
     fireEvent.click(screen.getByRole("button", { name: /North/ }));
     expect(screen.getByRole("button", { name: /Lay out again/ })).toHaveProperty("disabled", true);
     expect(screen.getByRole("button", { name: "Size the depot" })).toHaveProperty("disabled", true);
