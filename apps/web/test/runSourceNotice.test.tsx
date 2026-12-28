@@ -6,23 +6,25 @@ afterEach(cleanup);
 
 describe("where the Tables tab's ridership comes from", () => {
   it("names the full simulation it comes from", () => {
-    const { container } = render(<RunSourceNotice scenario="2030" finishedAt="2026-12-28T06:00:00Z" />);
+    const { container } = render(
+      <RunSourceNotice scenario="2030" run={{ finishedAt: "2026-12-28T06:00:00Z" }} />,
+    );
     expect(container.querySelector("[data-run-source='run']")?.textContent).toMatch(
       /^Ridership from the full simulation of /,
     );
   });
   it("says when the scenario has none yet, and opens Sim Lab", () => {
     const onRun = vi.fn();
-    render(<RunSourceNotice scenario="2030" finishedAt={null} onRun={onRun} />);
+    render(<RunSourceNotice scenario="2030" run={null} onRun={onRun} />);
     expect(screen.getByRole("status").textContent).toContain("No full simulation of 2030 yet");
     fireEvent.click(screen.getByRole("button", { name: "Run in Sim Lab" }));
     expect(onRun).toHaveBeenCalledTimes(1);
   });
   it("offers no Run to people who may not run, and shows nothing while the run's riders load", () => {
-    render(<RunSourceNotice scenario="2030" finishedAt={null} />);
+    render(<RunSourceNotice scenario="2030" run={null} />);
     expect(screen.queryByRole("button")).toBeNull();
     cleanup();
-    const again = render(<RunSourceNotice scenario="2030" finishedAt={null} loading />);
+    const again = render(<RunSourceNotice scenario="2030" run={null} loading />);
     expect(again.container.textContent).toBe("");
   });
 });

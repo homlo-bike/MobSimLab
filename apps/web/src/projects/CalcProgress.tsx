@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useMapDataWaiting } from "../geodata/mapRequests";
-import { useI18n } from "../i18n/i18n";
+import { formatDateTime, useI18n } from "../i18n/i18n";
 import type { DayTypeId } from "../workspace/calendar";
 import { useDayTypeLabel } from "../workspace/dayTypeLabel";
 import { JobProgress } from "../shell/JobProgress";
@@ -197,27 +197,27 @@ export function NotCalculatedNotice({ onCalculate }: { onCalculate: () => void }
 
 /**
  * Purpose: where the Tables tab's ridership comes from for the scenario shown: the full simulation it was taken
- * from, or, when the scenario has none yet, that the formula estimates stand in, with a way to Sim Lab's Run.
- * Inputs: the scenario's name; when the simulation finished (ISO time; null while none); whether one is being
- * read; and the action that opens Sim Lab (absent for people who may not run).
+ * from, or, when the scenario has none with riders, that the formula estimates stand in, with a way to Sim Lab's
+ * Run. Inputs: the scenario's name; the simulation the riders come from (null: none); whether the scenario's
+ * simulations are still being read; and the action that opens Sim Lab (absent for people who may not run).
  */
 export function RunSourceNotice({
   scenario,
-  finishedAt,
+  run,
   loading = false,
   onRun,
 }: {
   scenario: string;
-  finishedAt: string | null;
+  run: { finishedAt: string | null } | null;
   loading?: boolean;
   onRun?: (() => void) | undefined;
 }) {
   const { t } = useI18n();
   if (loading) return null;
-  if (finishedAt)
+  if (run)
     return (
       <p className="text-xs text-slate-600" data-run-source="run">
-        {t("results.fromRun", { when: new Date(finishedAt).toLocaleString() })}
+        {t("results.fromRun", { when: run.finishedAt ? formatDateTime(run.finishedAt) : "–" })}
       </p>
     );
   return (
