@@ -44,6 +44,7 @@ export const simlabTa: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "சேமித்த உருவகப்படுத்தல்கள்",
   "simlab.showInTables": "அட்டவணைகளில் காட்டு",
   "simlab.shownInTables": "அட்டவணைகளில் காட்டப்பட்டது",
+  "simlab.runRecord": "ஓட்டப் பதிவு",
   "simlab.none": "சேமித்த உருவகப்படுத்தல்கள் இன்னும் இல்லை.",
   "simlab.tag": "சூழ்நிலை: {name}",
   "simlab.tagHidden":

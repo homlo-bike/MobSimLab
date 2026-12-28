@@ -40,6 +40,7 @@ export const simlabAm: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "የተቀመጡ ማስመሰሎች",
   "simlab.showInTables": "በሰንጠረዦች አሳይ",
   "simlab.shownInTables": "በሰንጠረዦች የታየ",
+  "simlab.runRecord": "የሩጫ መዝገብ",
   "simlab.none": "እስካሁን የተቀመጠ ማስመሰል የለም።",
   "simlab.tag": "ሁኔታ፦ {name}",
   "simlab.tagHidden": "ካርታው ወደዚህ ሩጫ ሁኔታ {name} መቀየር አይችልም፦ ተመዝግቦ ተቀምጧል ወይም ተሰርዟል።",

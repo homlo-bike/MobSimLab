@@ -41,6 +41,7 @@ export const simlabMr: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "जतन केलेली सिम्युलेशन",
   "simlab.showInTables": "तक्त्यांमध्ये दाखवा",
   "simlab.shownInTables": "तक्त्यांमध्ये दाखवले",
+  "simlab.runRecord": "रन नोंद",
   "simlab.none": "अजून जतन केलेले सिम्युलेशन नाही.",
   "simlab.tag": "परिस्थिती: {name}",
   "simlab.tagHidden": "नकाशा या रनच्या परिस्थिती {name} वर जाऊ शकत नाही: ती संग्रहित किंवा हटवली गेली आहे.",

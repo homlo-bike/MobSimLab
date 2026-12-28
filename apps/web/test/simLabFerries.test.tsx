@@ -131,6 +131,7 @@ function fakeApi(list: SimulationDetail[] = []): SimulationsApi & { sent: NewSim
     remove: vi.fn(),
     part: vi.fn(),
     topology: vi.fn(async () => null),
+    record: vi.fn(async () => ({})),
   } as unknown as SimulationsApi & { sent: NewSimulation[] };
 }
 
@@ -263,7 +264,7 @@ describe("ferry lines in the simulation", () => {
         today={TODAY}
       />,
     );
-    fireEvent.click(await screen.findByRole("button", { name: /One period/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^One period/ }));
     expect(await screen.findByRole("heading", { name: "Ferries, 07:00–09:00" })).toBeTruthy();
     const card = screen.getByRole("article", { name: "Line F1 Beirut – Byblos" });
     expect(card.textContent).toContain("94 %");

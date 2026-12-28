@@ -41,6 +41,7 @@ export const simlabBn: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "সংরক্ষিত সিমুলেশন",
   "simlab.showInTables": "সারণিতে দেখান",
   "simlab.shownInTables": "সারণিতে দেখানো",
+  "simlab.runRecord": "রান রেকর্ড",
   "simlab.none": "এখনো কোনো সংরক্ষিত সিমুলেশন নেই।",
   "simlab.tag": "পরিস্থিতি: {name}",
   "simlab.tagHidden": "মানচিত্র এই রানের পরিস্থিতি {name}-এ যেতে পারে না: এটি আর্কাইভ বা মুছে ফেলা হয়েছে।",

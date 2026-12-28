@@ -44,6 +44,7 @@ export const simlabRu: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "Сохранённые моделирования",
   "simlab.showInTables": "Показать в Таблицах",
   "simlab.shownInTables": "Показана в Таблицах",
+  "simlab.runRecord": "Запись запуска",
   "simlab.none": "Сохранённых моделирований пока нет.",
   "simlab.tag": "Сценарий: {name}",
   "simlab.tagHidden":

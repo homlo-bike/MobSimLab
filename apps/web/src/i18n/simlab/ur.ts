@@ -41,6 +41,7 @@ export const simlabUr: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "محفوظ سمیولیشنز",
   "simlab.showInTables": "جدولوں میں دکھائیں",
   "simlab.shownInTables": "جدولوں میں دکھائی گئی",
+  "simlab.runRecord": "رن ریکارڈ",
   "simlab.none": "ابھی کوئی محفوظ سمیولیشن نہیں۔",
   "simlab.tag": "منظرنامہ: {name}",
   "simlab.tagHidden": "نقشہ اس رن کے منظرنامے {name} پر نہیں جا سکتا: اسے آرکائیو یا حذف کر دیا گیا ہے۔",

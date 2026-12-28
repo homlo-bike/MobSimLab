@@ -140,6 +140,8 @@ export interface SimulationsApi {
   part<T = unknown>(id: string, part: string): Promise<T>;
   /** The track layout (rail topology JSON) the simulation ran on, as saved with it; null when it has none. */
   topology(id: string): Promise<string | null>;
+  /** The run record: what went into the simulation (app version, drawings, settings, assumptions), as JSON. */
+  record(id: string): Promise<unknown>;
 }
 
 /** Purpose: the simulations of one project, through the session cookie and CSRF token. */
@@ -172,6 +174,7 @@ export function projectSimulations(projectId: string, csrf: string): Simulations
       if (!res.ok) throw new Error(`GET ${one(id)}/topology: ${res.status}`);
       return res.text();
     },
+    record: (id) => get(`${one(id)}/record`),
   };
 }
 
