@@ -38,6 +38,11 @@ export function publicationForDay(out: string, from: string, to: string): string
 const MAX_SHARED_PLANS = 8;
 /** Plans under way or done on this page, by build, options and lines, whatever the day type. */
 const plans = new Map<string, Promise<{ serviceId: string; out: string }>>();
+/**
+ * Plans made on this page's own engine (`CachedDesigner.publishLines`), by build, options and lines whatever the
+ * day type: the day type planned and the kept answer's key. The answer itself stays with the kept answers.
+ */
+const syncPlans = new Map<string, { serviceId: string; key: string }>();
 
 /**
  * Purpose: plan a day's lines once for every day type that has the same ones: a day type asked for while another
@@ -76,6 +81,7 @@ export function terrainToken(x: number, y: number, heights: string) {
 export function forgetDesignerAnswers() {
   forgetAnswers();
   plans.clear();
+  syncPlans.clear();
 }
 
 /**
@@ -147,11 +153,33 @@ export class CachedDesigner<D extends Designer> {
   }
 
   publishLines(lines: string, serviceId: string, options?: string): string {
-    return this.fromBuild(publishToken(lines, serviceId, options), (d) =>
+    // A day type with the same lines and options as one planned on this build gets that plan with its own
+    // service id, as `sharedPlan` does for the page's worker: the server planned the Syria N1 weekday's
+    // service again for Saturday, Sunday and the holiday, 25 s each (tools/sim-benchmark).
+    const same = this.built ? hashText(`${this.built}\u0000${publishToken(lines, "", options)}`) : "";
+    const planned = same ? syncPlans.get(same) : undefined;
+    if (planned && planned.serviceId !== serviceId) {
+      const v = recall(planned.key);
+      if (v !== undefined) {
+        const out = publicationForDay(v, planned.serviceId, serviceId);
+        remember(hashText(`${this.built}\u0000${publishToken(lines, serviceId, options)}`), out);
+        return out;
+      }
+    }
+    const out = this.fromBuild(publishToken(lines, serviceId, options), (d) =>
       options === undefined
         ? d.publish_lines(lines, serviceId)
         : d.publish_lines_with(lines, serviceId, options),
     );
+    if (same) {
+      syncPlans.delete(same);
+      syncPlans.set(same, {
+        serviceId,
+        key: hashText(`${this.built}\u0000${publishToken(lines, serviceId, options)}`),
+      });
+      for (const k of syncPlans.keys()) if (syncPlans.size > MAX_SHARED_PLANS) syncPlans.delete(k);
+    }
+    return out;
   }
 
   /**
