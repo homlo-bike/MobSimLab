@@ -51,6 +51,8 @@ interface Props {
   loadRail?: RailEngineLoader;
   /** Kept for callers. */
   loadGtfs?: GtfsEngineLoader;
+  /** Opens Project preferences on Calendar and years, where the day types are set; absent, no link. */
+  onOpenCalendar?: () => void;
 }
 
 /** One line on one day type: its trips and blocks. */
@@ -206,7 +208,14 @@ export function allDays(
  * preferences.
  * Side effects: publishes the railway's service lines with the rail engine.
  */
-export function TimetableTables({ railway, streetLines, preferences, pluginLines, loadRail }: Props) {
+export function TimetableTables({
+  railway,
+  streetLines,
+  preferences,
+  pluginLines,
+  loadRail,
+  onOpenCalendar,
+}: Props) {
   const { t } = useI18n();
   const dayText = useDayTypeText();
   const prefs = preferences?.values;
@@ -267,6 +276,11 @@ export function TimetableTables({ railway, streetLines, preferences, pluginLines
             ))}
           </select>
         </label>
+        {onOpenCalendar && (
+          <button type="button" className="min-h-10 text-xs text-blue-700 underline" onClick={onOpenCalendar}>
+            {t("tt.tbl.setDayTypes")}
+          </button>
+        )}
       </div>
       <ConsoleLine
         kind="error"

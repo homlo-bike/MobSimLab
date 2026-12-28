@@ -18,6 +18,7 @@ import { agentAdminBn } from "./agent-admin/bn";
 import { dataLimitsBn } from "./data-limits/bn";
 import { depotsBn } from "./depots/bn";
 import { lineDesignBn } from "./line-design/bn";
+import { fitBn } from "./fit/bn";
 import { geodataBn } from "./geodata/bn";
 import { tablesBn } from "./tables/bn";
 import { economicsBn } from "./economics/bn";
@@ -652,6 +653,7 @@ export const bn: Messages = {
   ...cargoBikeBn,
   ...depotsBn,
   ...lineDesignBn,
+  ...fitBn,
   ...geodataBn,
   ...tablesBn,
   ...economicsBn,

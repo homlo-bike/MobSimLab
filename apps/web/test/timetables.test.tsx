@@ -4,6 +4,8 @@ import type { StreetLinesDoc } from "../src/features/street-lines/saved";
 import { allDays, TimetableTables } from "../src/features/timetables/TimetableTables";
 import { dayShares, feedHolidays, projectFeed } from "../src/features/timetables/feed";
 import { JourneyOnDay } from "../src/features/journey-planner/JourneyOnDay";
+import { ScenariosContext, type ScenariosState } from "../src/features/scenarios/useScenarios";
+import { runTime } from "../src/projects/CalcProgress";
 import type { PlannerEngine, PlannerLoader, Timetable } from "../src/features/journey-planner/types";
 import {
   directionGrids,
@@ -364,6 +366,20 @@ describe("timetables in the Tables tab", () => {
   it("says when there is nothing to schedule", () => {
     render(<TimetableTables railway={null} streetLines={null} preferences={null} />);
     expect(screen.getByText(/No lines yet/)).toBeTruthy();
+  });
+
+  it("links the day types to Calendar and years, where they are set", () => {
+    const onOpenCalendar = vi.fn();
+    render(
+      <TimetableTables
+        railway={null}
+        streetLines={null}
+        preferences={null}
+        onOpenCalendar={onOpenCalendar}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Change day types" }));
+    expect(onOpenCalendar).toHaveBeenCalledTimes(1);
   });
 
   it("says in a sentence that the railway drawing has errors, and lists them on request", async () => {
@@ -784,5 +800,52 @@ describe("journeys on a service day", () => {
     fireEvent.change(day, { target: { value: "2027-01-17" } });
     await waitFor(() => expect(first()).toBe(7 * H));
     expect(new Set(calls.at(-1)!.frequency_patterns.map((p) => p.service_id))).toEqual(new Set(["sunday"]));
+  });
+
+  it("says which scenario's Run the weekday trains come from, or that the scenario has not run", async () => {
+    const loader: PlannerLoader = async () =>
+      ({
+        summary: () => ({ stops: 0, routes: 0, trips: 0, warnings: [] }),
+        plan: () => ({ journeys: [] }),
+        profile: () => [],
+        dispose: () => {},
+      }) as unknown as PlannerEngine;
+    const scenarios = {
+      list: [
+        { id: "default", name: "Today" },
+        { id: "s2", name: "2030 network" },
+      ],
+      shown: "s2",
+      base: "default",
+    } as unknown as ScenariosState;
+    const rail = { stops: [], routes: [], trips: [], transfers: [], frequency_patterns: [] } as Timetable;
+    const railway = { origin: [0, 0], stations: [], tracks: [], switches: [], lines: [{ id: "M1" }] };
+    const at = "2026-12-25T08:00:00Z";
+    const day = (weekdayRail: (Timetable & { scenario?: string; at?: string }) | null) => (
+      <ScenariosContext.Provider value={scenarios}>
+        <JourneyOnDay
+          map={null}
+          savedStreet={[]}
+          weekdayRail={weekdayRail}
+          railway={railway as unknown as Network}
+          cal={{}}
+          years={{ first: 2027, last: 2028 }}
+          loadPlanner={loader}
+          loadWalk={null}
+          fetchHeights={async (pts) => pts.map(() => null)}
+        />
+      </ScenariosContext.Provider>
+    );
+    const view = render(day({ ...rail, scenario: "s2", at }));
+    expect((await screen.findByTestId("rail-from")).textContent).toBe(
+      `Scenario 2030 network · Run of ${runTime(at)}`,
+    );
+    // A timetable saved before scenarios kept their own is the base scenario's.
+    view.rerender(day(rail));
+    expect(screen.getByTestId("rail-from").textContent).toBe("Scenario Today · earlier Run");
+    view.rerender(day(null));
+    expect(screen.getByTestId("rail-from").textContent).toMatch(
+      /has no rail timetable yet: Run it in Sim Lab/,
+    );
   });
 });

@@ -10,7 +10,7 @@ describe("where the Tables tab's ridership comes from", () => {
       <RunSourceNotice scenario="2030" run={{ finishedAt: "2026-12-28T06:00:00Z" }} />,
     );
     expect(container.querySelector("[data-run-source='run']")?.textContent).toMatch(
-      /^Ridership from the full simulation of /,
+      /^Scenario: 2030 · Ridership from the full simulation of /,
     );
   });
   it("says when the simulation read is not the scenario's newest", () => {

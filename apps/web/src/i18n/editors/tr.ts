@@ -1395,6 +1395,10 @@ export const editorsTr = {
   "jp.engineFailed": "Planlayıcı başarısız: {error}",
   "jp.streetLine": "Karayolu hattı “{name}” (her {headway} dk, zirvede {peak} dk)",
   "jp.railLines": "Ray: {names} · {trips} sefer",
+  "jp.railFrom": "Senaryo {scenario} · {when} çalıştırması",
+  "jp.railFromEarlier": "Senaryo {scenario} · önceki bir çalıştırmadan",
+  "jp.railNoRun":
+    "Bu senaryonun henüz tren tarifesi yok: raylı hatlarında yolculuk için Sim Lab'de çalıştırın.",
   "jp.ferry": "Vapur “{name}” (her {headway})",
   "jp.cableCar": "Teleferik “{name}” (her {headway})",
   "jp.noTimetable":
@@ -2105,6 +2109,7 @@ export const editorsTr = {
     "{countries} için nüfus verileri hâlâ sunucuya indiriliyor. Birkaç dakika sonra yeniden deneyin.",
   "suggest.popUnavailable":
     "Bu alan için nüfus verisi yok: {reason}. CBS › Nüfus bölümünden bir nüfus katmanı içe aktarın.",
+  "suggest.openPopulation": "CBS › Nüfus'u aç",
   "suggest.problem.noTrips":
     "Hizmet verilecek yolculuk yok: talep çalıştırması toplu taşımanın kötü hizmet verdiği bir yolculuk listelemiyor ya da alanda kimse yaşamıyor.",
   "suggest.problem.noCandidates":

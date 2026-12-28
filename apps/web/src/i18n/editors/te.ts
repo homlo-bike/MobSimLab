@@ -1413,6 +1413,10 @@ export const editorsTe = {
   "jp.engineFailed": "ప్లానర్ విఫలం: {error}",
   "jp.streetLine": "వీధి మార్గం “{name}” (ప్రతి {headway} నిమి, రద్దీ సమయంలో ప్రతి {peak} నిమి)",
   "jp.railLines": "రైలు: {names} · {trips} ప్రయాణాలు",
+  "jp.railFrom": "సన్నివేశం {scenario} · {when} రన్",
+  "jp.railFromEarlier": "సన్నివేశం {scenario} · మునుపటి రన్ నుండి",
+  "jp.railNoRun":
+    "ఈ సన్నివేశానికి ఇంకా రైలు సమయపట్టిక లేదు: దాని రైలు మార్గాల్లో ప్రయాణించడానికి Sim Labలో నడపండి.",
   "jp.ferry": "ఫెర్రీ “{name}” (ప్రతి {headway})",
   "jp.cableCar": "కేబుల్ కార్ “{name}” (ప్రతి {headway})",
   "jp.noTimetable":
@@ -2119,6 +2123,7 @@ export const editorsTe = {
     "{countries} జనాభా డేటా ఇంకా సర్వర్‌కు డౌన్‌లోడ్ అవుతోంది. కొన్ని నిమిషాల్లో మళ్లీ ప్రయత్నించండి.",
   "suggest.popUnavailable":
     "ఈ ప్రాంతానికి జనాభా డేటా లేదు: {reason}. GIS › జనాభాలో జనాభా పొరను దిగుమతి చేయండి.",
+  "suggest.openPopulation": "GIS › జనాభా తెరవండి",
   "suggest.problem.noTrips":
     "సేవ చేయడానికి ప్రయాణాలు లేవు: ప్రజా రవాణా సరిగా సేవ చేయని ప్రయాణాలను డిమాండ్ రన్ చూపలేదు, లేదా ప్రాంతంలో ఎవరూ నివసించరు.",
   "suggest.problem.noCandidates":

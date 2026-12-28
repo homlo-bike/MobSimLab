@@ -1385,6 +1385,10 @@ export const editorsIg = {
   "jp.engineFailed": "Onye nhazi dara: {error}",
   "jp.streetLine": "Ahịrị okporo ụzọ “{name}” (kwa nkeji {headway}, ọgbaghara kwa nkeji {peak})",
   "jp.railLines": "Okporo ígwè: {names} · njem {trips}",
+  "jp.railFrom": "Ọnọdụ {scenario} · ịgba ọsọ nke {when}",
+  "jp.railFromEarlier": "Ọnọdụ {scenario} · site n'ịgba ọsọ gara aga",
+  "jp.railNoRun":
+    "Ọnọdụ a enweghị usoro oge ụgbọ oloko ugbu a: mee ya na Sim Lab iji banye ụzọ ụgbọ oloko ya.",
   "jp.ferry": "Ụgbọ mmiri “{name}” (kwa {headway})",
   "jp.cableCar": "Ụgbọ eriri “{name}” (kwa {headway})",
   "jp.noTimetable":
@@ -2089,6 +2093,7 @@ export const editorsIg = {
     "A ka na-ebudata data ọnụ ọgụgụ mmadụ maka {countries} na sava. Nwaa ọzọ n'ime nkeji ole na ole.",
   "suggest.popUnavailable":
     "Enweghị data ọnụ ọgụgụ mmadụ maka mpaghara a: {reason}. Bubata akwa ọnụ ọgụgụ mmadụ na GIS › Ọnụ ọgụgụ mmadụ.",
+  "suggest.openPopulation": "Mepee GIS › Ọnụ ọgụgụ mmadụ",
   "suggest.problem.noTrips":
     "Enweghị njem a ga-ejere ozi: ọrụ ọchịchọ edepụtaghị njem ndị njem ọha na-ejere ozi ọjọọ, ma ọ bụ ọ dịghị onye bi na mpaghara ahụ.",
   "suggest.problem.noCandidates":

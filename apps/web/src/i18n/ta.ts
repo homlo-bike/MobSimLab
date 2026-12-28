@@ -18,6 +18,7 @@ import { agentAdminTa } from "./agent-admin/ta";
 import { dataLimitsTa } from "./data-limits/ta";
 import { depotsTa } from "./depots/ta";
 import { lineDesignTa } from "./line-design/ta";
+import { fitTa } from "./fit/ta";
 import { geodataTa } from "./geodata/ta";
 import { tablesTa } from "./tables/ta";
 import { economicsTa } from "./economics/ta";
@@ -668,6 +669,7 @@ export const ta: Messages = {
   ...cargoBikeTa,
   ...depotsTa,
   ...lineDesignTa,
+  ...fitTa,
   ...geodataTa,
   ...tablesTa,
   ...economicsTa,

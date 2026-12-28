@@ -1405,6 +1405,10 @@ export const editorsHi = {
   "jp.engineFailed": "प्लानर विफल: {error}",
   "jp.streetLine": "सड़क लाइन “{name}” (हर {headway} मिनट, व्यस्त समय में हर {peak} मिनट)",
   "jp.railLines": "रेल: {names} · {trips} यात्राएँ",
+  "jp.railFrom": "परिदृश्य {scenario} · {when} का रन",
+  "jp.railFromEarlier": "परिदृश्य {scenario} · पिछले रन से",
+  "jp.railNoRun":
+    "इस परिदृश्य की अभी कोई रेल समय-सारणी नहीं है: इसकी रेल लाइनों पर यात्रा के लिए इसे Sim Lab में चलाएँ।",
   "jp.ferry": "फ़ेरी “{name}” (हर {headway})",
   "jp.cableCar": "केबल कार “{name}” (हर {headway})",
   "jp.noTimetable":
@@ -2115,6 +2119,7 @@ export const editorsHi = {
     "{countries} की जनसंख्या के आँकड़े अभी सर्वर पर डाउनलोड हो रहे हैं। कुछ मिनट बाद फिर कोशिश करें।",
   "suggest.popUnavailable":
     "इस क्षेत्र के लिए जनसंख्या आँकड़े नहीं हैं: {reason}। GIS › जनसंख्या में जनसंख्या परत आयात करें।",
+  "suggest.openPopulation": "GIS › जनसंख्या खोलें",
   "suggest.problem.noTrips":
     "सेवा देने को कोई यात्रा नहीं: माँग रन में ऐसी यात्राएँ नहीं जिन्हें सार्वजनिक परिवहन ठीक से सेवा न दे, या क्षेत्र में कोई नहीं रहता।",
   "suggest.problem.noCandidates":

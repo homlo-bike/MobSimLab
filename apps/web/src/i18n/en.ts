@@ -15,6 +15,7 @@ import { agentAdminEn } from "./agent-admin/en";
 import { dataLimitsEn } from "./data-limits/en";
 import { depotsEn } from "./depots/en";
 import { lineDesignEn } from "./line-design/en";
+import { fitEn } from "./fit/en";
 import { geodataEn } from "./geodata/en";
 import { tablesEn } from "./tables/en";
 import { economicsEn } from "./economics/en";
@@ -649,6 +650,7 @@ export const en = {
   ...cargoBikeEn,
   ...depotsEn,
   ...lineDesignEn,
+  ...fitEn,
   ...geodataEn,
   ...tablesEn,
   ...economicsEn,

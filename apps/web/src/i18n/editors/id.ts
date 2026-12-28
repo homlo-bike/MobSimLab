@@ -1418,6 +1418,10 @@ export const editorsId = {
   "jp.engineFailed": "Perencana gagal: {error}",
   "jp.streetLine": "Jalur jalan “{name}” (setiap {headway} mnt, {peak} mnt jam sibuk)",
   "jp.railLines": "Rel: {names} · {trips} perjalanan",
+  "jp.railFrom": "Skenario {scenario} · jalankan {when}",
+  "jp.railFromEarlier": "Skenario {scenario} · dari jalankan sebelumnya",
+  "jp.railNoRun":
+    "Skenario ini belum punya jadwal kereta: jalankan di Sim Lab untuk menaiki jalur keretanya.",
   "jp.ferry": "Feri “{name}” (setiap {headway})",
   "jp.cableCar": "Kereta gantung “{name}” (setiap {headway})",
   "jp.noTimetable":
@@ -2137,6 +2141,7 @@ export const editorsId = {
     "Data penduduk untuk {countries} masih diunduh ke server. Coba lagi dalam beberapa menit.",
   "suggest.popUnavailable":
     "Tidak ada data penduduk untuk area ini: {reason}. Impor lapisan penduduk di GIS › Penduduk.",
+  "suggest.openPopulation": "Buka GIS › Penduduk",
   "suggest.problem.noTrips":
     "Tidak ada perjalanan untuk dilayani: simulasi permintaan tidak mencantumkan perjalanan yang dilayani buruk oleh angkutan umum, atau tidak ada yang tinggal di area ini.",
   "suggest.problem.noCandidates":

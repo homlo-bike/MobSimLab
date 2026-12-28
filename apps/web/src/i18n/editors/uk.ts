@@ -1472,6 +1472,10 @@ export const editorsUk = {
   "jp.engineFailed": "Збій планувальника: {error}",
   "jp.streetLine": "Вулична лінія «{name}» (кожні {headway} хв, у пік {peak} хв)",
   "jp.railLines": "Рейки: {names} · {trips} рейсів",
+  "jp.railFrom": "Сценарій {scenario} · запуск від {when}",
+  "jp.railFromEarlier": "Сценарій {scenario} · з попереднього запуску",
+  "jp.railNoRun":
+    "Цей сценарій ще не має розкладу поїздів: запустіть його в Sim Lab, щоб їздити його залізничними лініями.",
   "jp.ferry": "Пором «{name}» (кожні {headway})",
   "jp.cableCar": "Канатна дорога «{name}» (кожні {headway})",
   "jp.noTimetable":
@@ -2204,6 +2208,7 @@ export const editorsUk = {
     "Дані про населення для {countries} ще завантажуються на сервер. Спробуйте знову за кілька хвилин.",
   "suggest.popUnavailable":
     "Для цього району немає даних про населення: {reason}. Імпортуйте шар населення в ГІС › Населення.",
+  "suggest.openPopulation": "Відкрити ГІС › Населення",
   "suggest.problem.noTrips":
     "Немає поїздок для обслуговування: розрахунок попиту не називає поїздок, погано обслуговуваних громадським транспортом, або в районі ніхто не живе.",
   "suggest.problem.noCandidates":

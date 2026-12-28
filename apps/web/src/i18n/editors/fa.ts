@@ -1390,6 +1390,10 @@ export const editorsFa = {
   "jp.engineFailed": "برنامه‌ریز ناموفق بود: {error}",
   "jp.streetLine": "خط خیابانی «{name}» (هر {headway} دقیقه، {peak} دقیقه در اوج)",
   "jp.railLines": "ریل: {names} · {trips} سفر",
+  "jp.railFrom": "سناریو {scenario} · اجرای {when}",
+  "jp.railFromEarlier": "سناریو {scenario} · از یک اجرای قبلی",
+  "jp.railNoRun":
+    "این سناریو هنوز جدول زمانی ریلی ندارد: برای سفر با خطوط ریلی آن، آن را در Sim Lab اجرا کنید.",
   "jp.ferry": "کشتی مسافربری «{name}» (هر {headway})",
   "jp.cableCar": "تله‌کابین «{name}» (هر {headway})",
   "jp.noTimetable":
@@ -2086,6 +2090,7 @@ export const editorsFa = {
     "آمار جمعیت {countries} هنوز در حال بارگیری روی سرور است. چند دقیقهٔ دیگر دوباره امتحان کنید.",
   "suggest.popUnavailable":
     "برای این محدوده دادهٔ جمعیت نیست: {reason}. یک لایهٔ جمعیت را در GIS › جمعیت وارد کنید.",
+  "suggest.openPopulation": "باز کردن GIS › جمعیت",
   "suggest.problem.noTrips":
     "سفری برای پوشش نیست: اجرای تقاضا هیچ سفری را که حمل‌ونقل عمومی بد پوشش دهد نام نمی‌برد، یا کسی در محدوده زندگی نمی‌کند.",
   "suggest.problem.noCandidates":

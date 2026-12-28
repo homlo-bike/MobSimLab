@@ -31,6 +31,7 @@ import type { Drawings } from "./useDrawings";
 const BenefitTables = lazyNamed(() => import("../features/benefits/BenefitTables"), "BenefitTables");
 const DemandSection = lazyNamed(() => import("../features/demand/DemandSection"), "DemandSection");
 const LineDesign = lazyNamed(() => import("../features/line-design/LineDesign"), "LineDesign");
+const FitSection = lazyNamed(() => import("../features/fit/FitSection"), "FitSection");
 const CostTables = lazyNamed(() => import("../features/costs/CostTables"), "CostTables");
 const NetworkTables = lazyNamed(() => import("../features/tables/NetworkTables"), "NetworkTables");
 const TimetableTables = lazyNamed(() => import("../features/timetables/TimetableTables"), "TimetableTables");
@@ -95,6 +96,8 @@ export type TablesTabProps = {
   energyEst: P<typeof AppraisalSection>["energy"];
   /** What the appraisal and the energy section fit to the project's country (income, grid). */
   appraisalFacts: P<typeof AppraisalSection>["facts"];
+  /** Opens Project preferences on a section (where a value the tables use is set, such as the currency). */
+  onOpenPreferences?: (section: string) => void;
 };
 
 /**
@@ -147,6 +150,7 @@ export function TablesTab({
   fareInput,
   energyEst,
   appraisalFacts,
+  onOpenPreferences,
 }: TablesTabProps) {
   const { t } = useI18n();
   const scroll = useRef<HTMLDivElement>(null);
@@ -250,6 +254,9 @@ export function TablesTab({
                         pluginLines={calcPluginSaved}
                         preferences={calcPreferences}
                         onPreferences={setPreferencesInTab}
+                        {...(onOpenPreferences
+                          ? { onOpenCalendar: () => onOpenPreferences("calendar") }
+                          : {})}
                       />
                     </LoadingScreen>
                   </div>
@@ -270,6 +277,9 @@ export function TablesTab({
                         costs={drawings.doc<CostsDoc>("costs")}
                         onCosts={editable ? (d) => drawings.set("costs", d) : undefined}
                         currency={currency}
+                        {...(onOpenPreferences
+                          ? { onOpenCurrency: () => onOpenPreferences("currency") }
+                          : {})}
                         onEstimate={onCostEstimate}
                         country={projectCountry}
                         results={results}
@@ -325,6 +335,23 @@ export function TablesTab({
                       <PluginCalculations
                         data={{ timetable: networkTimetable, streetLines: streetLines?.lines ?? [] }}
                       />
+                    </TablePart>
+                    <TablePart id="demand.fit">
+                      <LoadingScreen>
+                        <FitSection
+                          simulated={simulatedRiders}
+                          demand={drawings.doc<DemandDoc>("demand")}
+                          boardings={benefitsDoc?.boardings}
+                          preferences={calcPreferences}
+                          timetable={networkTimetable}
+                          onDemand={editable ? (d) => drawings.set("demand", d) : undefined}
+                          onBoardings={
+                            editable
+                              ? (b) => drawings.set("benefits", { ...(benefitsDoc ?? {}), boardings: b })
+                              : undefined
+                          }
+                        />
+                      </LoadingScreen>
                     </TablePart>
                     <TablePart id="demand.design">
                       <LoadingScreen>

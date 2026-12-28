@@ -18,6 +18,7 @@ import { agentAdminNl } from "./agent-admin/nl";
 import { dataLimitsNl } from "./data-limits/nl";
 import { depotsNl } from "./depots/nl";
 import { lineDesignNl } from "./line-design/nl";
+import { fitNl } from "./fit/nl";
 import { geodataNl } from "./geodata/nl";
 import { tablesNl } from "./tables/nl";
 import { economicsNl } from "./economics/nl";
@@ -662,6 +663,7 @@ export const nl: Messages = {
   ...cargoBikeNl,
   ...depotsNl,
   ...lineDesignNl,
+  ...fitNl,
   ...geodataNl,
   ...tablesNl,
   ...economicsNl,

@@ -1428,6 +1428,9 @@ export const editorsAr = {
   "jp.engineFailed": "فشل المخطِّط: {error}",
   "jp.streetLine": "خط الشارع «{name}» (كل {headway} د، وفي الذروة كل {peak} د)",
   "jp.railLines": "السكة: {names} · {trips} رحلة",
+  "jp.railFrom": "السيناريو {scenario} · تشغيل {when}",
+  "jp.railFromEarlier": "السيناريو {scenario} · من تشغيل سابق",
+  "jp.railNoRun": "لا يوجد جدول مواعيد قطارات لهذا السيناريو بعد: شغّله في Sim Lab لركوب خطوطه الحديدية.",
   "jp.ferry": "العبّارة «{name}» (كل {headway})",
   "jp.cableCar": "التلفريك «{name}» (كل {headway})",
   "jp.noTimetable":
@@ -2142,6 +2145,7 @@ export const editorsAr = {
   "suggest.popLoading": "لا تزال بيانات السكان لـ {countries} تُنزَّل إلى الخادم. حاول مجددًا بعد بضع دقائق.",
   "suggest.popUnavailable":
     "لا توجد بيانات سكان لهذه المنطقة: {reason}. استورد طبقة سكان من نظم المعلومات الجغرافية › السكان.",
+  "suggest.openPopulation": "فتح GIS › السكان",
   "suggest.problem.noTrips":
     "لا توجد رحلات لخدمتها: لا يذكر تشغيل الطلب رحلات يخدمها النقل العام بشكل سيئ، أو لا يسكن أحد في المنطقة.",
   "suggest.problem.noCandidates":

@@ -83,15 +83,42 @@
             "scenarios": null
           },
           ["cable-car"],
-          null
+          null,
+          { "default": { "id": "d1", "finishedAt": null, "status": "done", "result": {} } }
         ]
       }
     ],
     "calls": [
       ["projects.drawings", "<actor>", "p1"],
-      ["plugins.forProject", "<actor>", "p1"]
+      ["plugins.forProject", "<actor>", "p1"],
+      ["runs.latestRidership", "<actor>", "p1", "default"]
     ],
-    "out": { "built": "scenarioComparison" }
+    "out": {
+      "designs": [
+        {
+          "id": "default",
+          "name": "Default",
+          "kind": "scenario",
+          "base": true,
+          "demandRidership": true,
+          "source": {
+            "state": "unknown",
+            "run": {
+              "run_id": "d1",
+              "finished_at": null,
+              "scenario": "2030 network",
+              "chosen_in_sim_lab": true,
+              "changed_since": []
+            },
+            "riders_from_run": true
+          }
+        },
+        { "id": "c1", "name": "Old copy", "kind": "copy", "base": false, "demandRidership": false }
+      ],
+      "currency": "SYP",
+      "rate": 1,
+      "notes": []
+    }
   },
   "benefitTables": {
     "threads": [
@@ -247,6 +274,29 @@
       ["runs.latestRidership", "<actor>", "p1"]
     ],
     "out": { "built": "appraisalTables", "ridershipRun": null }
+  },
+  "fitReport": {
+    "threads": [
+      {
+        "fn": "fitReportBuilt",
+        "args": [
+          { "demand": null, "benefits": null, "preferences": "<preferences doc>" },
+          {
+            "id": "d1",
+            "finishedAt": null,
+            "status": "done",
+            "result": {},
+            "scenario": "2030 network",
+            "chosen": true
+          }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["runs.latestRidership", "<actor>", "p1"]
+    ],
+    "out": { "built": "fitReportBuilt", "ridershipRun": null }
   },
   "gisExport": {
     "threads": [
@@ -804,7 +854,8 @@
             "railway": "<railway doc>",
             "preferences": "<preferences doc>",
             "fleet": null,
-            "scenarios": null
+            "scenarios": null,
+            "rail-timetable": "<rail-timetable doc>"
           },
           ["cable-car"],
           { "scenario": "stage-2" }
@@ -814,9 +865,17 @@
     "calls": [
       ["projects.access", "<actor>", "p1", "edit"],
       ["projects.drawings", "<actor>", "p1", null, { "kind": "railway", "version": 14 }],
-      ["plugins.forProject", "<actor>", "p1"]
+      ["plugins.forProject", "<actor>", "p1"],
+      ["projects.saveDrawing", "<actor>", "p1", "rail-timetable", "<doc c6aa4555b87e6e69>", 13]
     ],
-    "out": { "lines": [], "findings": [], "error": null, "version": null, "updatedAt": null, "trips": 0 }
+    "out": {
+      "lines": [],
+      "findings": [],
+      "error": null,
+      "version": 14,
+      "updatedAt": "2026-12-23T09:00:00.000Z",
+      "trips": 146
+    }
   },
   "fileImport": {
     "threads": [

@@ -18,6 +18,7 @@ import { agentAdminHa } from "./agent-admin/ha";
 import { dataLimitsHa } from "./data-limits/ha";
 import { depotsHa } from "./depots/ha";
 import { lineDesignHa } from "./line-design/ha";
+import { fitHa } from "./fit/ha";
 import { geodataHa } from "./geodata/ha";
 import { tablesHa } from "./tables/ha";
 import { economicsHa } from "./economics/ha";
@@ -658,6 +659,7 @@ export const ha: Messages = {
   ...cargoBikeHa,
   ...depotsHa,
   ...lineDesignHa,
+  ...fitHa,
   ...geodataHa,
   ...tablesHa,
   ...economicsHa,

@@ -1451,6 +1451,10 @@ export const editorsDe = {
   "jp.engineFailed": "Planer fehlgeschlagen: {error}",
   "jp.streetLine": "Straßenlinie „{name}“ (alle {headway} min, in der Spitze alle {peak} min)",
   "jp.railLines": "Schiene: {names} · {trips} Fahrten",
+  "jp.railFrom": "Szenario {scenario} · Lauf vom {when}",
+  "jp.railFromEarlier": "Szenario {scenario} · aus einem früheren Lauf",
+  "jp.railNoRun":
+    "Dieses Szenario hat noch keinen Bahnfahrplan: Starten Sie es in Sim Lab, um mit seinen Bahnlinien zu fahren.",
   "jp.ferry": "Fähre „{name}“ (alle {headway})",
   "jp.cableCar": "Seilbahn „{name}“ (alle {headway})",
   "jp.noTimetable":
@@ -2178,6 +2182,7 @@ export const editorsDe = {
     "Die Einwohnerzahlen für {countries} werden noch auf den Server geladen. Versuchen Sie es in einigen Minuten erneut.",
   "suggest.popUnavailable":
     "Für dieses Gebiet gibt es keine Bevölkerungsdaten: {reason}. Importieren Sie eine Bevölkerungsebene unter GIS › Bevölkerung.",
+  "suggest.openPopulation": "GIS › Bevölkerung öffnen",
   "suggest.problem.noTrips":
     "Es gibt keine Fahrten zu bedienen: Der Nachfragelauf nennt keine Fahrten, die der öffentliche Verkehr schlecht bedient, oder im Gebiet wohnt niemand.",
   "suggest.problem.noCandidates":

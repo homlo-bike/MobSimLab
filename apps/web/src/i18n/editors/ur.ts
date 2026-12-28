@@ -1402,6 +1402,10 @@ export const editorsUr = {
   "jp.engineFailed": "پلانر ناکام: {error}",
   "jp.streetLine": "سڑک لائن “{name}” (ہر {headway} منٹ، رش کے اوقات میں ہر {peak} منٹ)",
   "jp.railLines": "ریل: {names} · {trips} سفر",
+  "jp.railFrom": "منظرنامہ {scenario} · {when} کا رن",
+  "jp.railFromEarlier": "منظرنامہ {scenario} · پچھلے رن سے",
+  "jp.railNoRun":
+    "اس منظرنامے کا ابھی کوئی ریل ٹائم ٹیبل نہیں: اس کی ریل لائنوں پر سفر کے لیے اسے Sim Lab میں چلائیں۔",
   "jp.ferry": "فیری “{name}” (ہر {headway})",
   "jp.cableCar": "کیبل کار “{name}” (ہر {headway})",
   "jp.noTimetable":
@@ -2114,6 +2118,7 @@ export const editorsUr = {
   "suggest.popLoading":
     "{countries} کی آبادی کا ڈیٹا ابھی سرور پر ڈاؤن لوڈ ہو رہا ہے۔ چند منٹ بعد دوبارہ کوشش کریں۔",
   "suggest.popUnavailable": "اس علاقے کا آبادی ڈیٹا نہیں: {reason}۔ GIS › آبادی میں آبادی کی تہہ درآمد کریں۔",
+  "suggest.openPopulation": "GIS › آبادی کھولیں",
   "suggest.problem.noTrips":
     "پورا کرنے کو کوئی سفر نہیں: طلب رن میں ایسے سفر نہیں جنہیں پبلک ٹرانسپورٹ بری طرح پورا کرے، یا علاقے میں کوئی نہیں رہتا۔",
   "suggest.problem.noCandidates":

@@ -1353,6 +1353,9 @@ export const editorsAm = {
   "jp.engineFailed": "እቅድ አውጪ አልተሳካም፦ {error}",
   "jp.streetLine": "የመንገድ መስመር “{name}” (በየ {headway} ደቂቃ፣ በከፍተኛ ሰዓት በየ {peak} ደቂቃ)",
   "jp.railLines": "ባቡር፦ {names} · {trips} ጉዞዎች",
+  "jp.railFrom": "ሁኔታ {scenario} · የ{when} ሂደት",
+  "jp.railFromEarlier": "ሁኔታ {scenario} · ከቀደመ ሂደት",
+  "jp.railNoRun": "ይህ ሁኔታ ገና የባቡር የጊዜ ሰሌዳ የለውም፦ የባቡር መስመሮቹን ለመጓዝ በSim Lab ያሂዱት።",
   "jp.ferry": "ጀልባ “{name}” (በየ {headway})",
   "jp.cableCar": "የኬብል መኪና “{name}” (በየ {headway})",
   "jp.noTimetable": "እስካሁን የጊዜ ሰሌዳ የለም፦ የመንገድ መስመር ይሳሉ፣ ወይም የባቡር መስመሮችን በSim Lab ያሂዱ። በተመሳሳይ ስም ጣቢያዎች ይገናኛሉ።",
@@ -2030,6 +2033,7 @@ export const editorsAm = {
   "suggest.tooLarge": "ክልሉ ለግምት በጣም ትልቅ ነው (ስፋቱ ከ{km} ኪ.ሜ በላይ)። ያቅርቡ ወይም ትንሽ የፕሮጀክት ክልል ይሳሉ።",
   "suggest.popLoading": "የ{countries} የሕዝብ ብዛት መረጃ አሁንም ወደ አገልጋዩ እየወረደ ነው። ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ።",
   "suggest.popUnavailable": "ለዚህ ክልል የሕዝብ ብዛት መረጃ የለም፦ {reason}። በGIS › የሕዝብ ብዛት የሕዝብ ብዛት ንብርብር ያስገቡ።",
+  "suggest.openPopulation": "GIS › ሕዝብ ይክፈቱ",
   "suggest.problem.noTrips":
     "የሚገለገሉ ጉዞዎች የሉም፦ የፍላጎት ሩጫው የሕዝብ ትራንስፖርት በደንብ የማያገለግላቸውን ጉዞዎች አይዘረዝርም፣ ወይም በክልሉ የሚኖር የለም።",
   "suggest.problem.noCandidates":

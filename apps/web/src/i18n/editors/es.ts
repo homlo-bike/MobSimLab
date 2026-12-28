@@ -1431,6 +1431,10 @@ export const editorsEs = {
   "jp.engineFailed": "El planificador falló: {error}",
   "jp.streetLine": "Línea por calle «{name}» (cada {headway} min, en punta cada {peak} min)",
   "jp.railLines": "Tren: {names} · {trips} viajes",
+  "jp.railFrom": "Escenario {scenario} · ejecución del {when}",
+  "jp.railFromEarlier": "Escenario {scenario} · de una ejecución anterior",
+  "jp.railNoRun":
+    "Este escenario aún no tiene horario ferroviario: ejecútelo en Sim Lab para viajar en sus líneas de tren.",
   "jp.ferry": "Ferry «{name}» (cada {headway})",
   "jp.cableCar": "Teleférico «{name}» (cada {headway})",
   "jp.noTimetable":
@@ -2158,6 +2162,7 @@ export const editorsEs = {
     "Los datos de población de {countries} aún se están descargando en el servidor. Inténtelo de nuevo en unos minutos.",
   "suggest.popUnavailable":
     "No hay datos de población para esta área: {reason}. Importe una capa de población en SIG › Población.",
+  "suggest.openPopulation": "Abrir SIG › Población",
   "suggest.problem.noTrips":
     "No hay viajes que atender: la ejecución de demanda no lista viajes mal atendidos por el transporte público, o nadie vive en el área.",
   "suggest.problem.noCandidates":

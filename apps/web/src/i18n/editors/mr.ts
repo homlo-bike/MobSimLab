@@ -1401,6 +1401,10 @@ export const editorsMr = {
   "jp.engineFailed": "नियोजक अयशस्वी: {error}",
   "jp.streetLine": "रस्ता मार्ग “{name}” (दर {headway} मिनिटांनी, गर्दीच्या वेळी दर {peak} मिनिटांनी)",
   "jp.railLines": "रेल्वे: {names} · {trips} फेऱ्या",
+  "jp.railFrom": "परिस्थिती {scenario} · {when} चे रन",
+  "jp.railFromEarlier": "परिस्थिती {scenario} · आधीच्या रनमधून",
+  "jp.railNoRun":
+    "या परिस्थितीचे अजून रेल्वे वेळापत्रक नाही: तिच्या रेल्वे मार्गांवर प्रवास करण्यासाठी ती Sim Lab मध्ये चालवा.",
   "jp.ferry": "फेरी “{name}” (दर {headway})",
   "jp.cableCar": "केबल कार “{name}” (दर {headway})",
   "jp.noTimetable":
@@ -2107,6 +2111,7 @@ export const editorsMr = {
     "{countries} ची लोकसंख्या माहिती अजून सर्व्हरवर डाउनलोड होत आहे. काही मिनिटांनी पुन्हा प्रयत्न करा.",
   "suggest.popUnavailable":
     "या क्षेत्राची लोकसंख्या माहिती नाही: {reason}. GIS › लोकसंख्या मध्ये लोकसंख्या स्तर आयात करा.",
+  "suggest.openPopulation": "GIS › लोकसंख्या उघडा",
   "suggest.problem.noTrips":
     "सेवा देण्यासाठी प्रवास नाहीत: मागणी रनमध्ये सार्वजनिक वाहतूक नीट सेवा न देणारे प्रवास नाहीत, किंवा क्षेत्रात कोणी राहत नाही.",
   "suggest.problem.noCandidates":

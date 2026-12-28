@@ -1387,6 +1387,10 @@ export const editorsVi = {
   "jp.engineFailed": "Trình lập kế hoạch thất bại: {error}",
   "jp.streetLine": "Tuyến đường phố “{name}” (mỗi {headway} phút, {peak} phút giờ cao điểm)",
   "jp.railLines": "Đường sắt: {names} · {trips} chuyến",
+  "jp.railFrom": "Kịch bản {scenario} · lần chạy lúc {when}",
+  "jp.railFromEarlier": "Kịch bản {scenario} · từ một lần chạy trước",
+  "jp.railNoRun":
+    "Kịch bản này chưa có lịch tàu: hãy chạy nó trong Sim Lab để đi các tuyến đường sắt của nó.",
   "jp.ferry": "Phà “{name}” (mỗi {headway})",
   "jp.cableCar": "Cáp treo “{name}” (mỗi {headway})",
   "jp.noTimetable":
@@ -2088,6 +2092,7 @@ export const editorsVi = {
   "suggest.popLoading": "Số liệu dân số của {countries} vẫn đang tải về máy chủ. Hãy thử lại sau vài phút.",
   "suggest.popUnavailable":
     "Không có dữ liệu dân số cho khu vực này: {reason}. Hãy nhập một lớp dân số trong GIS › Dân số.",
+  "suggest.openPopulation": "Mở GIS › Dân số",
   "suggest.problem.noTrips":
     "Không có chuyến đi để phục vụ: lần chạy nhu cầu không liệt kê chuyến đi nào giao thông công cộng phục vụ kém, hoặc không ai sống trong khu vực.",
   "suggest.problem.noCandidates":

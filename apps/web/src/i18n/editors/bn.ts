@@ -1392,6 +1392,9 @@ export const editorsBn = {
   "jp.engineFailed": "পরিকল্পনাকারী ব্যর্থ: {error}",
   "jp.streetLine": "রাস্তার লাইন “{name}” (প্রতি {headway} মিনিট, ব্যস্ত সময়ে প্রতি {peak} মিনিট)",
   "jp.railLines": "রেল: {names} · {trips} ট্রিপ",
+  "jp.railFrom": "পরিস্থিতি {scenario} · {when}-এর রান",
+  "jp.railFromEarlier": "পরিস্থিতি {scenario} · আগের একটি রান থেকে",
+  "jp.railNoRun": "এই পরিস্থিতির এখনো রেলের সময়সূচি নেই: এর রেললাইনে চড়তে Sim Lab-এ চালান।",
   "jp.ferry": "ফেরি “{name}” (প্রতি {headway})",
   "jp.cableCar": "কেবল কার “{name}” (প্রতি {headway})",
   "jp.noTimetable":
@@ -2095,6 +2098,7 @@ export const editorsBn = {
     "{countries}-এর জনসংখ্যার তথ্য এখনও সার্ভারে ডাউনলোড হচ্ছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।",
   "suggest.popUnavailable":
     "এই এলাকার জনসংখ্যার তথ্য নেই: {reason}। GIS › জনসংখ্যায় একটি জনসংখ্যা স্তর আমদানি করুন।",
+  "suggest.openPopulation": "GIS › জনসংখ্যা খুলুন",
   "suggest.problem.noTrips":
     "সেবা দেওয়ার মতো যাত্রা নেই: চাহিদা রানে গণপরিবহনের খারাপ সেবা পাওয়া কোনো যাত্রা নেই, বা এলাকায় কেউ থাকে না।",
   "suggest.problem.noCandidates":

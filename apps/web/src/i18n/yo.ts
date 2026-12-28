@@ -18,6 +18,7 @@ import { agentAdminYo } from "./agent-admin/yo";
 import { dataLimitsYo } from "./data-limits/yo";
 import { depotsYo } from "./depots/yo";
 import { lineDesignYo } from "./line-design/yo";
+import { fitYo } from "./fit/yo";
 import { geodataYo } from "./geodata/yo";
 import { tablesYo } from "./tables/yo";
 import { economicsYo } from "./economics/yo";
@@ -658,6 +659,7 @@ export const yo: Messages = {
   ...cargoBikeYo,
   ...depotsYo,
   ...lineDesignYo,
+  ...fitYo,
   ...geodataYo,
   ...tablesYo,
   ...economicsYo,

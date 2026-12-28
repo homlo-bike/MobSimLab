@@ -1417,6 +1417,10 @@ export const editorsKk = {
   "jp.engineFailed": "Жоспарлаушы орындалмады: {error}",
   "jp.streetLine": "Көше желісі «{name}» (әр {headway} мин, қарбалас уақытта әр {peak} мин)",
   "jp.railLines": "Рельс: {names} · {trips} рейс",
+  "jp.railFrom": "Сценарий {scenario} · {when} іске қосу",
+  "jp.railFromEarlier": "Сценарий {scenario} · бұрынғы іске қосудан",
+  "jp.railNoRun":
+    "Бұл сценарийде әлі пойыз кестесі жоқ: оның теміржол желілерімен жүру үшін оны Sim Lab-та іске қосыңыз.",
   "jp.ferry": "Паром «{name}» (әр {headway})",
   "jp.cableCar": "Аспалы жол «{name}» (әр {headway})",
   "jp.noTimetable":
@@ -2135,6 +2139,7 @@ export const editorsKk = {
     "{countries} халық деректері әлі серверге жүктелуде. Бірнеше минуттан кейін қайталап көріңіз.",
   "suggest.popUnavailable":
     "Бұл аумақта халық деректері жоқ: {reason}. ГАЖ › Халық бөлімінде халық қабатын импорттаңыз.",
+  "suggest.openPopulation": "GIS › Халық ашу",
   "suggest.problem.noTrips":
     "Қызмет көрсететін сапар жоқ: сұраныс есебінде қоғамдық көлік нашар қызмет көрсететін сапарлар жоқ немесе аумақта ешкім тұрмайды.",
   "suggest.problem.noCandidates":

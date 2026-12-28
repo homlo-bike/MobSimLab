@@ -52,6 +52,8 @@ interface Props {
   area: readonly { ring: readonly LonLat[] }[] | undefined;
   onAdd: (lines: SavedStreetLine[]) => void;
   onClose: () => void;
+  /** Opens GIS › Population, where a population layer is imported; absent, the way there is not offered. */
+  onOpenPopulation?: () => void;
   fetchPeople?: PopulationFetcher;
   /** The street engine and tiles the added lines are routed with. */
   loadEngine?: EngineLoader;
@@ -62,7 +64,7 @@ type State =
   | { kind: "form" }
   | { kind: "busy"; text: string }
   | { kind: "done"; result: SuggestResult; input: SuggestInput; basis: string; form: SuggestForm }
-  | { kind: "error"; text: string };
+  | { kind: "error"; text: string; noPopulation?: boolean };
 
 /** Purpose: the bounding box of outlines [west, south, east, north], or null without points. */
 function boxOf(rings: readonly (readonly LonLat[])[]): [number, number, number, number] | null {
@@ -135,6 +137,7 @@ export function SuggestLines({
   area,
   onAdd,
   onClose,
+  onOpenPopulation,
   fetchPeople = fetchPopulation,
   loadEngine = loadWasmEngine,
   fetchTile = fetchStreetTile,
@@ -229,7 +232,11 @@ export function SuggestLines({
             text: t("suggest.popLoading", { countries: people.countries.join(", ") }),
           });
         if (people.status === "unavailable")
-          return setState({ kind: "error", text: t("suggest.popUnavailable", { reason: people.reason }) });
+          return setState({
+            kind: "error",
+            text: t("suggest.popUnavailable", { reason: people.reason }),
+            noPopulation: true,
+          });
         input = estimateInput(people.grid, [...box], values);
         basis = t("suggest.fromEstimate", { area: t(own ? "suggest.areaProject" : "suggest.areaView") });
       }
@@ -362,6 +369,11 @@ export function SuggestLines({
         <p role="alert" className="text-xs text-red-700">
           {state.text}
         </p>
+      )}
+      {state.kind === "error" && state.noPopulation && onOpenPopulation && (
+        <button type="button" className="btn min-h-10 self-start" onClick={onOpenPopulation}>
+          {t("suggest.openPopulation")}
+        </button>
       )}
       {done && (
         <div className="flex flex-col gap-2 text-xs">

@@ -1473,6 +1473,10 @@ export const editorsPl = {
   "jp.engineFailed": "Planer nie zadziałał: {error}",
   "jp.streetLine": "Linia drogowa „{name}” (co {headway} min, w szczycie co {peak} min)",
   "jp.railLines": "Kolej: {names} · {trips} kursów",
+  "jp.railFrom": "Scenariusz {scenario} · uruchomienie z {when}",
+  "jp.railFromEarlier": "Scenariusz {scenario} · z wcześniejszego uruchomienia",
+  "jp.railNoRun":
+    "Ten scenariusz nie ma jeszcze rozkładu kolejowego: uruchom go w Sim Lab, aby jeździć jego liniami kolejowymi.",
   "jp.ferry": "Prom „{name}” (co {headway})",
   "jp.cableCar": "Kolej linowa „{name}” (co {headway})",
   "jp.noTimetable":
@@ -2210,6 +2214,7 @@ export const editorsPl = {
     "Dane o ludności dla {countries} wciąż pobierają się na serwer. Spróbuj ponownie za kilka minut.",
   "suggest.popUnavailable":
     "Brak danych o ludności dla tego obszaru: {reason}. Zaimportuj warstwę ludności w GIS › Ludność.",
+  "suggest.openPopulation": "Otwórz GIS › Ludność",
   "suggest.problem.noTrips":
     "Nie ma podróży do obsłużenia: przebieg popytu nie wymienia podróży źle obsługiwanych przez transport publiczny albo nikt nie mieszka na obszarze.",
   "suggest.problem.noCandidates":

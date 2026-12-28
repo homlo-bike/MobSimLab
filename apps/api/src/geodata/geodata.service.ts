@@ -1,23 +1,10 @@
-import { randomUUID } from "node:crypto";
-import { agentToolSlots } from "../agents/tool-slots";
-import { refuseWhenProposing } from "../agents/agent-call";
-import { createWriteStream } from "node:fs";
-import { mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
-import { Transform } from "node:stream";
-import { pipeline } from "node:stream/promises";
 import {
-  BadRequestException,
-  ConflictException,
   Inject,
-  HttpException,
   Injectable,
   Logger,
-  NotFoundException,
   type OnApplicationBootstrap,
   type OnModuleDestroy,
   Optional,
-  PayloadTooLargeException,
 } from "@nestjs/common";
 import { sql } from "kysely";
 import { APP_CONFIG } from "../config/config.module";
@@ -25,36 +12,51 @@ import type { AppConfig } from "../config/env";
 import { DATABASE, type Database } from "../db/database";
 import { CopernicusDemClient } from "../gateway/copernicus-dem.client";
 import { TerrainTilesClient } from "../gateway/terrain-tiles.client";
-import {
-  CONTINENTS,
-  GeofabrikClient,
-  GeofabrikError,
-  type GeofabrikRegion,
-} from "../gateway/geofabrik.client";
+import { GeofabrikClient, type GeofabrikRegion } from "../gateway/geofabrik.client";
 import { OverpassClient } from "../gateway/overpass.client";
-import {
-  type AreaPolygon,
-  largestPolygon,
-  polygonsBox,
-  polygonsCover,
-  polygonsKm2,
-} from "../projects/area-polygons";
+import { type AreaPolygon } from "../projects/area-polygons";
 import { dataLimits } from "../config/data-limits";
-import { projectArea } from "../projects/project-area";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 
 import { type ImportLane, ImportLanes } from "./import-lanes";
 import { type Box, OsmTools } from "./osm-tools";
 import { type GeodataSettings, geodataDirs, geodataSettings } from "./settings";
-import { inBackground } from "../logging/activity";
-import { JobQueue, type JobQueueSpec } from "../jobs/job-queue";
+import { JobQueue } from "../jobs/job-queue";
 import { LiveHub } from "../collab/live.hub";
-import { OSM_TABLES, type Row, fail, get, importPolygons, mark, toRun } from "./import-rows";
+import { fail, get, mark } from "./import-rows";
 import { osmJob, pruneDownloads } from "./osm-import";
 import { demJob, demUploadJob } from "./dem-import";
+import { checkData, current, extractPath, status } from "./status";
+import {
+  cancel,
+  fetchMissing,
+  regions,
+  regionsFor,
+  remove,
+  restoreOsm,
+  saveUpload,
+  startDem,
+  startOsm,
+  uploadDem,
+  uploadPbf,
+} from "./start";
+import {
+  dropUpload,
+  enqueue,
+  failLost,
+  idle,
+  importsMissed,
+  importsMoved,
+  runQueued,
+  runTask,
+  stop,
+  uploaded,
+  workQueue,
+} from "./queue";
 
 export { OSM_TABLES, importPolygons } from "./import-rows";
 export { OSM_SOURCE, extractVia } from "./osm-import";
+export { MAP_DATA_QUEUE, OVERPASS_QUEUE } from "./queue";
 
 /** Kinds of import (db/migrations/0017). */
 export type ImportKind = "osm" | "dem" | "dem_upload";
@@ -127,31 +129,6 @@ export interface MapDataJob {
 }
 
 /**
- * The map data imports' queues (ADR-0054), as the lanes run them in the API (`import-lanes.ts`): imports that read
- * shared downloads or an uploaded file one at a time; Overpass imports one at a time per project, several projects
- * at once. A job whose jobs process stopped is not taken again: the import is marked failed (`failLost`), as an API
- * restart did. A cancelled import stops within `renewSeconds`.
- */
-export const MAP_DATA_QUEUE: JobQueueSpec = {
-  name: "map-data-import",
-  atOnce: 1,
-  expireInSeconds: 12 * 3600,
-  retryLimit: 0,
-  renewSeconds: 5,
-};
-export const OVERPASS_QUEUE: JobQueueSpec = {
-  name: "map-data-overpass",
-  atOnce: 4,
-  expireInSeconds: 12 * 3600,
-  retryLimit: 0,
-  renewSeconds: 5,
-  policy: "singleton",
-};
-
-/** How often the jobs process looks for imports whose job ended without ending the import. */
-const LOST_IMPORT_SWEEP_MS = 5 * 60_000;
-
-/**
  * Imports OpenStreetMap data and elevation into PostGIS per project area (06-gis §2 and §4, ADR-0046).
  * Imports run in the jobs process from the map data queues (`MOBSIMLAB_JOBS=queue`, ADR-0054), or in the
  * process that starts them, in their lanes (`import-lanes.ts`); their state is in `geo.import`, so the panel shows
@@ -159,7 +136,7 @@ const LOST_IMPORT_SWEEP_MS = 5 * 60_000;
  */
 @Injectable()
 export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
-  /** @internal The service and its parts in this folder (`import-rows.ts`, `osm-import.ts`, `dem-import.ts`) read the members so marked. */
+  /** @internal The service and its parts in this folder (`import-rows.ts`, `osm-import.ts`, `dem-import.ts`, `status.ts`, `start.ts`, `queue.ts`) read the members so marked. */
   readonly log = new Logger("Geodata");
   readonly settings: GeodataSettings;
   /** @internal */
@@ -170,32 +147,36 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
   readonly geofabrik: GeofabrikClient;
   /** @internal */
   readonly overpass: OverpassClient;
-  private readonly lanes = new ImportLanes();
+  /** @internal */
+  readonly lanes = new ImportLanes();
   /** @internal */
   readonly cancelled = new Set<string>();
   /** @internal One per running import: aborted on Cancel, so a download under way stops at once, not at the next step. */
   readonly aborts = new Map<string, AbortController>();
   /** Called when an import finishes, so readers drop what they cached for the project. */
   private readonly listeners: Array<(projectId: string) => void> = [];
-  /** Imports being put on their queue (tests wait for them, `idle`). */
-  private readonly sending = new Set<Promise<void>>();
-  /** The jobs process's look for lost imports (`workQueue`). */
-  private sweep: NodeJS.Timeout | null = null;
-  /** In the API: projects whose import changes are being looked at, and their finished imports seen last. */
-  private readonly moving = new Map<string, NodeJS.Timeout>();
-  private readonly finished = new Map<string, string>();
+  /** @internal Imports being put on their queue (tests wait for them, `idle`). */
+  readonly sending = new Set<Promise<void>>();
+  /** @internal The jobs process's look for lost imports (`workQueue`). */
+  sweep: NodeJS.Timeout | null = null;
+  /** @internal In the API: projects whose import changes are being looked at, and their finished imports seen last. */
+  readonly moving = new Map<string, NodeJS.Timeout>();
+  /** @internal */
+  readonly finished = new Map<string, string>();
 
   constructor(
     /** @internal */
     @Inject(APP_CONFIG) readonly config: AppConfig,
     /** @internal */
     @Inject(DATABASE) readonly db: Database,
-    private readonly projects: ProjectsService,
+    /** @internal */
+    readonly projects: ProjectsService,
     /** @internal */
     readonly dem: CopernicusDemClient,
     /** @internal Heights for cells the GLO-30 bucket cannot give; none when MOBSIMLAB_TERRAIN_TILES=off. */
     @Optional() readonly terrainTiles?: TerrainTilesClient,
-    @Optional() private readonly jobs?: JobQueue,
+    /** @internal */
+    @Optional() readonly jobs?: JobQueue,
     @Optional() live?: LiveHub,
   ) {
     // Imports on the queue end in the jobs process, and are removed in the API: each process learns of the other's
@@ -249,48 +230,28 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
 
   /**
    * Purpose: what the import panel shows: the project area, the current and latest import of each kind, whether
-   * the current imports still cover the area, and the limits.
+   * the current imports still cover the area, and the limits (`status.ts`).
    */
   async status(actor: ProjectActor, projectId: string) {
-    const role = await this.projects.access(actor, projectId, "read");
-    const area = await projectArea(this.db, projectId);
-    const { rows } = await sql<Row>`
-      SELECT * FROM geo.import WHERE project_id = ${projectId} ORDER BY created_at DESC LIMIT 30`.execute(
-      this.db,
-    );
-    const runs = rows.map(toRun);
-    const of = (kind: ImportKind) => ({
-      current: runs.find((r) => r.kind === kind && r.status === "done") ?? null,
-      latest: runs.find((r) => r.kind === kind) ?? null,
-    });
-    // An import covers the area when its polygons hold today's (imports before 2026-11-19 recorded a box only).
-    const covers = (r: ImportRun | null) => !!r && !!area && polygonsCover(importPolygons(r), area.polygons);
-    // It matches the area when it covers it and holds nothing more: no polygon the planner has since removed or
-    // made smaller.
-    const matches = (r: ImportRun | null) => covers(r) && polygonsCover(area!.polygons, importPolygons(r!));
-    const osm = of("osm");
-    const dem = of("dem");
-    const demUpload = of("dem_upload");
-    const areaKm2 = area ? Math.round(polygonsKm2(area.polygons) * 10) / 10 : null;
-    const largest = area ? largestPolygon(area.polygons) : null;
-    const largestKm2 = largest ? Math.round(largest.km2 * 10) / 10 : null;
-    return {
-      canImport: role === "owner" || role === "editor",
-      area: area ? { ...area, areaKm2, largestKm2 } : null,
-      osm: { ...osm, coversDrawing: covers(osm.current), matchesDrawing: matches(osm.current) },
-      dem: { ...dem, coversDrawing: covers(dem.current), matchesDrawing: matches(dem.current) },
-      demUpload,
-      // Overpass reads each polygon's tiles: it is the size of the largest polygon that counts, not the total.
-      suggestedMethod:
-        largestKm2 !== null && largestKm2 > this.settings.overpass.maxAreaKm2 ? "geofabrik" : "overpass",
-      limits: {
-        overpassMaxKm2: this.settings.overpass.maxAreaKm2,
-        osmMaxAreaKm2: dataLimits().osmMaxAreaKm2,
-        demMaxAreaKm2: dataLimits().demMaxAreaKm2,
-        maxPbfMb: dataLimits().osmPbfMaxMb,
-        demUploadMaxMb: dataLimits().demUploadMaxMb,
-      },
-    };
+    return status(this, actor, projectId);
+  }
+
+  /** Purpose: the project's current import of a kind, or null. */
+  async current(projectId: string, kind: ImportKind): Promise<ImportRun | null> {
+    return current(this, projectId, kind);
+  }
+
+  /**
+   * Purpose: check that the project's current imports are whole: per kind, the import checked and what is missing
+   * or damaged (`status.ts`).
+   */
+  async checkData(actor: ProjectActor, projectId: string) {
+    return checkData(this, actor, projectId);
+  }
+
+  /** Purpose: the extract a finished OSM import keeps for the street tiles. */
+  extractPath(projectId: string, importId: string): string {
+    return extractPath(this, projectId, importId);
   }
 
   /**
@@ -300,34 +261,11 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
    * its region index cannot be read.
    */
   async regions(actor: ProjectActor, projectId: string): Promise<GeofabrikRegion[]> {
-    await this.projects.access(actor, projectId, "read");
-    const area = await this.requireArea(projectId);
-    return this.regionsFor(area.polygons);
+    return regions(this, actor, projectId);
   }
 
   private async regionsFor(polygons: readonly AreaPolygon[]): Promise<GeofabrikRegion[]> {
-    const out = new Map<string, GeofabrikRegion>();
-    try {
-      for (const p of polygons) {
-        const box = polygonsBox([p])!;
-        // Never a whole continent: a polygon across a border takes the countries it reaches instead.
-        const held = (await this.geofabrik.regions(box)).filter((r) => !CONTINENTS.has(r.id));
-        // A region already chosen for another polygon is reused when it holds this one too.
-        const pick = held.find((r) => out.has(r.id)) ?? held[0];
-        const picks = pick ? [pick] : await this.geofabrik.regionsCovering(p.ring, new Set(out.keys()));
-        if (!picks.length)
-          throw new BadRequestException(
-            `No Geofabrik region holds the polygon ${p.name}. Use Overpass or upload an .osm.pbf file.`,
-          );
-        for (const r of picks) out.set(r.id, r);
-      }
-    } catch (e) {
-      // The index could not be read (Syria test: the server had no route to Geofabrik): its reason, with its
-      // status, for the planner, not a 500.
-      if (e instanceof GeofabrikError) throw new HttpException(e.message, e.status);
-      throw e;
-    }
-    return [...out.values()];
+    return regionsFor(this, polygons);
   }
 
   /**
@@ -340,38 +278,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     projectId: string,
     o: { method: "overpass" | "geofabrik"; region?: string; planned: boolean },
   ): Promise<ImportRun> {
-    await this.projects.access(actor, projectId, "edit");
-    refuseWhenProposing(projectId);
-    const area = await this.requireArea(projectId);
-    const km2 = polygonsKm2(area.polygons);
-    if (km2 > dataLimits().osmMaxAreaKm2)
-      throw new BadRequestException(
-        `The project area is ${Math.round(km2)} km², more than the ${dataLimits().osmMaxAreaKm2} km² an import accepts`,
-      );
-    // Overpass is used for each polygon of up to the limit, however many there are (it reads the tiles each one
-    // touches).
-    const largest = largestPolygon(area.polygons);
-    if (o.method === "overpass" && largest && largest.km2 > this.settings.overpass.maxAreaKm2)
-      throw new BadRequestException(
-        `The polygon ${largest.name} is ${Math.round(largest.km2)} km²; Overpass is used for polygons of up to ${this.settings.overpass.maxAreaKm2} km². Split it into smaller polygons, pick a Geofabrik region or upload an .osm.pbf file.`,
-      );
-    const regions = o.method === "geofabrik" ? await this.regionsFor(area.polygons) : [];
-    const run = await this.insert(actor, projectId, "osm", o.method, area, {
-      planned: o.planned,
-      ...(regions.length
-        ? {
-            region: { id: regions.map((r) => r.id).join("+"), name: regions.map((r) => r.name).join(", ") },
-            regions: regions.map((r) => ({ id: r.id, name: r.name })),
-          }
-        : {}),
-    });
-    await this.supersedeOsm(projectId, run.id);
-    this.enqueue(run.id, projectId, o.method === "overpass" ? "own" : "shared", {
-      kind: "osm",
-      planned: o.planned,
-      regions,
-    });
-    return run;
+    return startOsm(this, actor, projectId, o);
   }
 
   /**
@@ -384,24 +291,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     body: NodeJS.ReadableStream,
     o: { fileName: string; planned: boolean },
   ): Promise<ImportRun> {
-    await this.projects.access(actor, projectId, "edit");
-    refuseWhenProposing(projectId);
-    const area = await this.requireArea(projectId);
-    const km2 = polygonsKm2(area.polygons);
-    if (km2 > dataLimits().osmMaxAreaKm2)
-      throw new BadRequestException(
-        `The project area is ${Math.round(km2)} km², more than the ${dataLimits().osmMaxAreaKm2} km² an import accepts`,
-      );
-    await mkdir(this.dirs.uploads, { recursive: true });
-    const file = join(this.dirs.uploads, `${randomUUID()}.osm.pbf`);
-    const size = await this.saveUpload(body, file, dataLimits().osmPbfMaxMb);
-    const run = await this.insert(actor, projectId, "osm", "upload", area, {
-      planned: o.planned,
-      upload: { name: o.fileName.slice(0, 200), bytes: size },
-    });
-    await this.supersedeOsm(projectId, run.id);
-    this.enqueue(run.id, projectId, "shared", { kind: "osm", planned: o.planned, upload: file });
-    return run;
+    return uploadPbf(this, actor, projectId, body, o);
   }
 
   /**
@@ -416,40 +306,12 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     body: Buffer,
     o: { method: "overpass" | "geofabrik" | "upload"; planned: boolean; source: Record<string, unknown> },
   ): Promise<ImportRun | null> {
-    await this.projects.access(actor, projectId, "edit");
-    refuseWhenProposing(projectId);
-    const area = await projectArea(this.db, projectId);
-    if (!area) return null;
-    await mkdir(this.dirs.uploads, { recursive: true });
-    const file = join(this.dirs.uploads, `${randomUUID()}.osm.pbf`);
-    await writeFile(file, body);
-    const run = await this.insert(actor, projectId, "osm", o.method, area, {
-      planned: o.planned,
-      fromFile: true,
-    });
-    await this.supersedeOsm(projectId, run.id);
-    this.enqueue(run.id, projectId, "shared", {
-      kind: "osm",
-      planned: o.planned,
-      upload: file,
-      restored: o.source,
-    });
-    return run;
+    return restoreOsm(this, actor, projectId, body, o);
   }
 
   /** Purpose: queue a Copernicus GLO-30 import of the project area. */
   async startDem(actor: ProjectActor, projectId: string): Promise<ImportRun> {
-    await this.projects.access(actor, projectId, "edit");
-    refuseWhenProposing(projectId);
-    const area = await this.requireArea(projectId);
-    const km2 = polygonsKm2(area.polygons);
-    if (km2 > dataLimits().demMaxAreaKm2)
-      throw new BadRequestException(
-        `The project area is ${Math.round(km2)} km², more than the ${dataLimits().demMaxAreaKm2} km² an elevation import accepts`,
-      );
-    const run = await this.insert(actor, projectId, "dem", "copernicus", area, {});
-    this.enqueue(run.id, projectId, "shared", { kind: "dem" });
-    return run;
+    return startDem(this, actor, projectId);
   }
 
   /**
@@ -469,41 +331,12 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
       accuracyM?: number | null;
     },
   ): Promise<ImportRun> {
-    await this.projects.access(actor, projectId, "edit");
-    refuseWhenProposing(projectId);
-    const area = await this.requireArea(projectId);
-    const km2 = polygonsKm2(area.polygons);
-    if (km2 > dataLimits().demMaxAreaKm2)
-      throw new BadRequestException(
-        `The project area is ${Math.round(km2)} km², more than the ${dataLimits().demMaxAreaKm2} km² an elevation import accepts`,
-      );
-    await mkdir(this.dirs.uploads, { recursive: true });
-    const file = join(this.dirs.uploads, `${randomUUID()}.tif`);
-    const size = await this.saveUpload(body, file, dataLimits().demUploadMaxMb);
-    const options: DemUploadOptions = {
-      upload: { name: o.fileName.slice(0, 200), bytes: size },
-      crs: o.crs?.trim() || null,
-      sourceName: o.sourceName?.trim() || null,
-      licence: o.licence?.trim() || null,
-      accuracyM: o.accuracyM ?? null,
-    };
-    const run = await this.insert(actor, projectId, "dem_upload", "geotiff", area, options);
-    this.enqueue(run.id, projectId, "shared", { kind: "dem_upload", file, options });
-    return run;
+    return uploadDem(this, actor, projectId, body, o);
   }
 
   /** Purpose: cancel a queued or running import. Already finished imports are left as they are. */
   async cancel(actor: ProjectActor, projectId: string, importId: string): Promise<ImportRun> {
-    await this.projects.access(actor, projectId, "edit");
-    refuseWhenProposing(projectId);
-    const { rows } = await sql<Row>`
-      UPDATE geo.import SET status = CASE WHEN status = 'queued' THEN 'cancelled' ELSE status END,
-        finished_at = CASE WHEN status = 'queued' THEN now() ELSE finished_at END
-      WHERE id = ${importId} AND project_id = ${projectId} RETURNING *`.execute(this.db);
-    const row = rows[0];
-    if (!row) throw new NotFoundException("import not found");
-    if (row.status === "running") this.stop(importId);
-    return toRun(row);
+    return cancel(this, actor, projectId, importId);
   }
 
   /**
@@ -511,73 +344,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
    * data it brought.
    */
   async remove(actor: ProjectActor, projectId: string, importId: string): Promise<void> {
-    await this.projects.access(actor, projectId, "edit");
-    refuseWhenProposing(projectId);
-    const { rows } = await sql<{ status: ImportStatus }>`
-      SELECT status FROM geo.import WHERE id = ${importId} AND project_id = ${projectId}`.execute(this.db);
-    if (!rows[0]) throw new NotFoundException("import not found");
-    if (rows[0].status === "running" || rows[0].status === "queued")
-      throw new ConflictException("Cancel the import first");
-    await sql`DELETE FROM geo.import WHERE id = ${importId}`.execute(this.db);
-    await rm(join(this.dirs.project(projectId), `area-${importId}.osm.pbf`), { force: true });
-    this.changed(projectId);
-  }
-
-  /** Purpose: the project's current import of a kind, or null. */
-  async current(projectId: string, kind: ImportKind): Promise<ImportRun | null> {
-    const { rows } = await sql<Row>`
-      SELECT * FROM geo.import WHERE project_id = ${projectId} AND kind = ${kind} AND status = 'done'
-      ORDER BY finished_at DESC LIMIT 1`.execute(this.db);
-    return rows[0] ? toRun(rows[0]) : null;
-  }
-
-  /**
-   * Purpose: check that the project's current imports are whole: the pieces each one could not get when it ran,
-   * the extract file it keeps (there, and as large as when written) and its rows and elevation tiles in the
-   * database (as many as it wrote). Output: per kind, the import checked and what is missing or damaged.
-   */
-  async checkData(actor: ProjectActor, projectId: string) {
-    await this.projects.access(actor, projectId, "read");
-    const out: { kind: ImportKind; importId: string; pieces: number | null; problems: DataProblem[] }[] = [];
-    for (const kind of ["osm", "dem", "dem_upload"] as const) {
-      const run = await this.current(projectId, kind);
-      if (!run) continue;
-      const st = run.stats ?? {};
-      const problems: DataProblem[] = Array.isArray(st.missing)
-        ? (st.missing as MissingPiece[]).map((m) => ({ problem: "missing" as const, ...m }))
-        : [];
-      if (kind === "osm") {
-        const size = await stat(this.extractPath(projectId, run.id)).then(
-          (f) => f.size,
-          () => null,
-        );
-        if (size === null) problems.push({ problem: "file_missing" });
-        else if (typeof st.extractBytes === "number" && size !== st.extractBytes)
-          problems.push({ problem: "file_damaged" });
-        const rows = (st.rows ?? {}) as Record<string, unknown>;
-        for (const table of Object.keys(OSM_TABLES)) {
-          if (typeof rows[table] !== "number") continue;
-          const { rows: found } = await sql<{ n: string }>`
-            SELECT count(*) AS n FROM ${sql.table(`geo.${table}`)} WHERE import_id = ${run.id}`.execute(
-            this.db,
-          );
-          const n = Number(found[0]?.n ?? 0);
-          if (n !== rows[table]) problems.push({ problem: "rows", table, found: n, expected: rows[table] });
-        }
-      } else if (typeof st.tiles === "number") {
-        const { rows: found } = await sql<{ n: string }>`
-          SELECT count(*) AS n FROM geo.dem_tile WHERE import_id = ${run.id}`.execute(this.db);
-        const n = Number(found[0]?.n ?? 0);
-        if (n !== st.tiles) problems.push({ problem: "tiles", found: n, expected: st.tiles });
-      }
-      out.push({
-        kind,
-        importId: run.id,
-        pieces: typeof st.pieces === "number" ? st.pieces : null,
-        problems,
-      });
-    }
-    return { complete: out.every((c) => !c.problems.length), imports: out };
+    return remove(this, actor, projectId, importId);
   }
 
   /**
@@ -586,23 +353,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
    * missing pieces are downloaded. Throws 404 without an import, 409 for an uploaded file (upload it again).
    */
   async fetchMissing(actor: ProjectActor, projectId: string, kind: "osm" | "dem"): Promise<ImportRun> {
-    // Checked first: someone who may not change the project learns nothing about it or its imports (code review
-    // 2026-12-21, M13).
-    await this.projects.access(actor, projectId, "edit");
-    const run = await this.current(projectId, kind);
-    if (!run) throw new NotFoundException("The project has no such import");
-    if (run.method !== "overpass" && run.method !== "geofabrik" && run.method !== "copernicus")
-      throw new ConflictException("This data came from an uploaded file: upload the file again");
-    if (kind === "dem") return this.startDem(actor, projectId);
-    return this.startOsm(actor, projectId, {
-      method: run.method === "overpass" ? "overpass" : "geofabrik",
-      planned: run.options.planned === true,
-    });
-  }
-
-  /** Purpose: the extract a finished OSM import keeps for the street tiles. */
-  extractPath(projectId: string, importId: string): string {
-    return join(this.dirs.project(projectId), `area-${importId}.osm.pbf`);
+    return fetchMissing(this, actor, projectId, kind);
   }
 
   /** Purpose: the osmium/osm2pgsql runner, shared with the readers. */
@@ -616,90 +367,39 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
    * Purpose: run an import in its lane: on the queues for the jobs process (`MOBSIMLAB_JOBS=queue`, ADR-0054), or
    * here, in this process's lanes. A queue that cannot be reached fails the import.
    */
-  private enqueue(id: string, projectId: string, lane: ImportLane, task: MapDataTask): void {
-    const jobs = this.jobs;
-    if (jobs?.queued) {
-      const job: MapDataJob = { importId: id, projectId, task };
-      const sent = jobs
-        .send(lane === "own" ? OVERPASS_QUEUE : MAP_DATA_QUEUE, job, {
-          singletonKey: lane === "own" ? projectId : id,
-        })
-        .then(
-          () => undefined,
-          async (e: unknown) => {
-            this.log.warn(`map data import ${id} could not be queued: ${String(e)}`);
-            await this.fail(id, new Error("The import could not be started; start it again")).catch(
-              () => undefined,
-            );
-            await this.dropUpload(task);
-          },
-        );
-      this.sending.add(sent);
-      void sent.finally(() => this.sending.delete(sent));
-      return;
-    }
-    this.lanes.add(projectId, lane, () =>
-      // Outside the request that queued it, noted as under way (activity.ts).
-      inBackground(`map data import ${id}`, () => this.runTask(id, projectId, task)),
-    );
+  /** @internal */
+  enqueue(id: string, projectId: string, lane: ImportLane, task: MapDataTask): void {
+    return enqueue(this, id, projectId, lane, task);
   }
 
-  /**
+  /** @internal
    * Purpose: run a queued import (unless it was cancelled meanwhile) and do its work. Its uploaded file is removed
    * afterwards, whatever happened, also when it did not run.
    */
-  private async runTask(id: string, projectId: string, task: MapDataTask): Promise<void> {
-    try {
-      await this.runQueued(id, async () => {
-        const run = await this.get(id);
-        if (!run) return;
-        if (task.kind === "osm") await this.osmJob(run, projectId, { ...task, upload: this.uploaded(task) });
-        else if (task.kind === "dem") await this.demJob(run, projectId);
-        else await this.demUploadJob(run, projectId, this.uploaded(task)!, task.options);
-      });
-    } finally {
-      await this.dropUpload(task);
-    }
+  async runTask(id: string, projectId: string, task: MapDataTask): Promise<void> {
+    return runTask(this, id, projectId, task);
   }
 
-  /**
+  /** @internal
    * Purpose: the uploaded file a task names, checked to lie in the uploads folder (a job's data comes from the
    * queue). Throws for a path elsewhere.
    */
-  private uploaded(task: MapDataTask): string | undefined {
-    const file = task.kind === "osm" ? task.upload : task.kind === "dem_upload" ? task.file : undefined;
-    if (file === undefined) return undefined;
-    if (dirname(resolve(file)) !== resolve(this.dirs.uploads))
-      throw new Error("The import's uploaded file is not in the uploads folder");
-    return file;
+  uploaded(task: MapDataTask): string | undefined {
+    return uploaded(this, task);
   }
 
-  /** Purpose: remove a task's uploaded file, if it has one in the uploads folder. */
-  private async dropUpload(task: MapDataTask): Promise<void> {
-    let file: string | undefined;
-    try {
-      file = this.uploaded(task);
-    } catch {
-      return;
-    }
-    if (file) await rm(file, { force: true }).catch(() => undefined);
+  /** @internal Purpose: remove a task's uploaded file, if it has one in the uploads folder. */
+  async dropUpload(task: MapDataTask): Promise<void> {
+    return dropUpload(this, task);
   }
 
   /**
    * Purpose: stop a running import (Cancel, or a newer import of the project). Its own process stops it at once;
    * on the queue, the jobs process sees its job cancelled within `renewSeconds`.
    */
-  private stop(id: string): void {
-    // Running here: stop it now. On the queue it runs in the jobs process, which is told through the job.
-    if (this.aborts.has(id)) {
-      this.cancelled.add(id);
-      this.aborts.get(id)?.abort();
-    }
-    if (this.jobs?.queued)
-      for (const q of [MAP_DATA_QUEUE, OVERPASS_QUEUE])
-        void this.jobs
-          .cancelWhere(q, { data: { importId: id } })
-          .catch((e: unknown) => this.log.warn(`could not cancel the job of import ${id}: ${String(e)}`));
+  /** @internal */
+  stop(id: string): void {
+    return stop(this, id);
   }
 
   /**
@@ -707,235 +407,85 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
    * Imports left queued or running with no job are marked failed (`failLost`) first and every few minutes after.
    */
   async workQueue(): Promise<void> {
-    const jobs = this.jobs;
-    if (!jobs?.queued) throw new Error("map data imports are not on the queue (MOBSIMLAB_JOBS=queue)");
-    await this.failLost(jobs);
-    // Before the queues are worked: a removal must not overlap a download and its cut.
-    await this.pruneDownloads();
-    this.sweep = setInterval(
-      () =>
-        void this.failLost(jobs).catch((e: unknown) =>
-          this.log.warn(`could not look for lost map data imports: ${String(e)}`),
-        ),
-      LOST_IMPORT_SWEEP_MS,
-    );
-    this.sweep.unref();
-    for (const q of [MAP_DATA_QUEUE, OVERPASS_QUEUE])
-      await jobs.work<MapDataJob>(q, async (d, job) => {
-        // The job's claim is gone: cancelled from the API, then the import stops as a Cancel here would; else
-        // (it expired, its heartbeat was lost, the jobs process stops) it fails.
-        const stop = () =>
-          void jobs
-            .state(q, job.id)
-            .catch(() => null)
-            .then((state) => {
-              if (state === "cancelled") this.cancelled.add(d.importId);
-              this.aborts.get(d.importId)?.abort();
-            });
-        job.signal.addEventListener("abort", stop, { once: true });
-        try {
-          await this.runTask(d.importId, d.projectId, d.task);
-        } finally {
-          job.signal.removeEventListener("abort", stop);
-        }
-      });
+    return workQueue(this);
   }
 
-  /**
+  /** @internal
    * Purpose: mark failed the imports left queued or running with no job waiting or running for them: started by an
    * API that ran them itself and stopped, or whose jobs process stopped during the import. Imports made in the last
    * minute are left alone: the API may not have queued their job yet.
    */
-  private async failLost(jobs: JobQueue): Promise<void> {
-    const { rows } = await sql<{ id: string }>`
-      SELECT id FROM geo.import WHERE status IN ('queued', 'running')
-        AND COALESCE(started_at, created_at) < now() - interval '1 minute'`.execute(this.db);
-    for (const { id } of rows) {
-      const which = { data: { importId: id } };
-      if ((await jobs.pending(MAP_DATA_QUEUE, which)) || (await jobs.pending(OVERPASS_QUEUE, which)))
-        continue;
-      await sql`UPDATE geo.import SET status = 'failed', finished_at = now(),
-                error = 'The import stopped before it ended. Start it again.'
-                WHERE id = ${id} AND status IN ('queued', 'running')`.execute(this.db);
-    }
-    // Uploads whose import ended without removing them (a jobs process that stopped): none waits a day. Not while
-    // imports wait or run: one may wait longer than a day behind a busy queue.
-    const { rows: busy } = await sql<{ n: string }>`
-      SELECT count(*) AS n FROM geo.import WHERE status IN ('queued', 'running')`.execute(this.db);
-    if (Number(busy[0]?.n ?? 0) > 0) return;
-    const old = Date.now() - 24 * 3600_000;
-    for (const f of await readdir(this.dirs.uploads).catch(() => [] as string[])) {
-      const file = join(this.dirs.uploads, f);
-      const st = await stat(file).catch(() => null);
-      if (st && st.mtimeMs < old) await rm(file, { force: true }).catch(() => undefined);
-    }
+  async failLost(jobs: JobQueue): Promise<void> {
+    return failLost(this, jobs);
   }
 
   onModuleDestroy(): void {
     if (this.sweep) clearInterval(this.sweep);
   }
 
-  /**
+  /** @internal
    * Purpose: in the API, after announcements may have been missed (the listening connection was lost): read again
    * the projects whose imports finished since, so readers drop what they kept of them.
    */
-  private async importsMissed(since: Date): Promise<void> {
-    const { rows } = await sql<{ project_id: string }>`
-      SELECT DISTINCT project_id FROM geo.import
-      WHERE finished_at >= ${new Date(since.getTime() - 60_000)}`
-      .execute(this.db)
-      .catch((e: unknown) => {
-        this.log.warn(`could not read the imports finished meanwhile: ${String(e)}`);
-        return { rows: [] as { project_id: string }[] };
-      });
-    for (const { project_id } of rows) {
-      this.finished.delete(project_id);
-      this.changed(project_id);
-    }
+  async importsMissed(since: Date): Promise<void> {
+    return importsMissed(this, since);
   }
 
-  /**
+  /** @internal
    * Purpose: in the API, when the database announces a change to a project's imports, drop what readers kept of its
    * data if an import finished or went away (an import the jobs process ran). Changes of progress pass by.
    */
-  private importsMoved(projectId: string): void {
-    if (this.moving.has(projectId)) return;
-    const t = setTimeout(() => {
-      this.moving.delete(projectId);
-      sql<{ ids: string | null }>`
-        SELECT string_agg(id::text, ',' ORDER BY id) AS ids FROM geo.import
-        WHERE project_id = ${projectId} AND status = 'done'`
-        .execute(this.db)
-        .then(({ rows }) => {
-          const ids = rows[0]?.ids ?? "";
-          if (this.finished.get(projectId) === ids) return;
-          if (this.finished.size > 1000) this.finished.clear();
-          this.finished.set(projectId, ids);
-          this.changed(projectId);
-        })
-        .catch((e: unknown) => this.log.warn(`could not read the imports of ${projectId}: ${String(e)}`));
-    }, 1_000);
-    t.unref();
-    this.moving.set(projectId, t);
+  importsMoved(projectId: string): void {
+    return importsMoved(this, projectId);
   }
 
-  /** Purpose: run a queued import, unless it was cancelled meanwhile; a failure marks it failed. */
-  private async runQueued(id: string, job: () => Promise<void>): Promise<void> {
-    const { rows } = await sql<{ status: ImportStatus }>`
-      SELECT status FROM geo.import WHERE id = ${id}`.execute(this.db);
-    if (rows[0]?.status !== "queued") return;
-    // Set before it is marked running, so a Cancel that sees it running always finds it here.
-    this.aborts.set(id, new AbortController());
-    try {
-      await this.mark(id, { status: "running", started: true });
-      await job();
-    } catch (e) {
-      await this.fail(id, e);
-    } finally {
-      this.cancelled.delete(id);
-      this.aborts.delete(id);
-    }
+  /** @internal Purpose: run a queued import, unless it was cancelled meanwhile; a failure marks it failed. */
+  async runQueued(id: string, job: () => Promise<void>): Promise<void> {
+    return runQueued(this, id, job);
   }
 
   /** Purpose: wait until every queued import has run, or been put on its queue (tests). */
   async idle(): Promise<void> {
-    while (this.sending.size) await Promise.allSettled([...this.sending]);
-    await this.lanes.idle();
+    return idle(this);
   }
 
-  /**
-   * Purpose: cancel the project's OpenStreetMap imports still queued or running when a newer one is asked for:
-   * its data would replace theirs, and the planner who gave up on a slow download and uploaded a file instead
-   * should not wait for that download.
-   */
-  private async supersedeOsm(projectId: string, by: string): Promise<void> {
-    const { rows } = await sql<{ id: string; status: ImportStatus }>`
-      UPDATE geo.import SET status = CASE WHEN status = 'queued' THEN 'cancelled' ELSE status END,
-        finished_at = CASE WHEN status = 'queued' THEN now() ELSE finished_at END
-      WHERE project_id = ${projectId} AND kind = 'osm' AND id <> ${by} AND status IN ('queued', 'running')
-      RETURNING id, status`.execute(this.db);
-    for (const r of rows) if (r.status === "running") this.stop(r.id);
-  }
-
-  /** Purpose: run an OpenStreetMap import (`osm-import.ts`). */
-  private async osmJob(run: ImportRun, projectId: string, o: Parameters<typeof osmJob>[3]): Promise<void> {
+  /** @internal Purpose: run an OpenStreetMap import (`osm-import.ts`). */
+  async osmJob(run: ImportRun, projectId: string, o: Parameters<typeof osmJob>[3]): Promise<void> {
     return osmJob(this, run, projectId, o);
   }
 
-  /** Purpose: keep the downloaded Geofabrik region files within their limits (`osm-import.ts`). Never throws. */
-  private async pruneDownloads(): Promise<void> {
+  /** @internal Purpose: keep the downloaded Geofabrik region files within their limits (`osm-import.ts`). Never throws. */
+  async pruneDownloads(): Promise<void> {
     return pruneDownloads(this);
   }
 
-  /** Purpose: run a Copernicus GLO-30 import (`dem-import.ts`). */
-  private async demJob(run: ImportRun, projectId: string): Promise<void> {
+  /** @internal Purpose: run a Copernicus GLO-30 import (`dem-import.ts`). */
+  async demJob(run: ImportRun, projectId: string): Promise<void> {
     return demJob(this, run, projectId);
   }
 
-  /** Purpose: run an import of the planner's own elevation GeoTIFF (`dem-import.ts`). */
-  private async demUploadJob(
-    run: ImportRun,
-    projectId: string,
-    file: string,
-    o: DemUploadOptions,
-  ): Promise<void> {
+  /** @internal Purpose: run an import of the planner's own elevation GeoTIFF (`dem-import.ts`). */
+  async demUploadJob(run: ImportRun, projectId: string, file: string, o: DemUploadOptions): Promise<void> {
     return demUploadJob(this, run, projectId, file, o);
   }
 
   // ---- rows ------------------------------------------------------------------------------------------------
 
-  private async requireArea(projectId: string) {
-    const area = await projectArea(this.db, projectId);
-    if (!area)
-      throw new BadRequestException(
-        "Draw the project area first (Project preferences, Project area): the import covers it",
-      );
-    return area;
-  }
-
-  private async insert(
-    actor: ProjectActor,
-    projectId: string,
-    kind: ImportKind,
-    method: ImportMethod,
-    area: { bbox: Box; polygons: readonly AreaPolygon[] },
-    options: Record<string, unknown>,
-  ): Promise<ImportRun> {
-    // The polygons the import covers, for its jobs and for whether it still covers the area later.
-    const stored = { ...options, area: area.polygons };
-    const run = await this.db.transaction().execute(async (tx) => {
-      const { rows } = await sql<Row>`
-        INSERT INTO geo.import (project_id, kind, method, bbox, buffer_km, options, requested_by)
-        VALUES (${projectId}, ${kind}, ${method}, ${area.bbox}::double precision[], 0,
-                ${JSON.stringify(stored)}::jsonb, ${actor.userId})
-        RETURNING *`.execute(tx);
-      await this.projects.logProject(
-        actor,
-        projectId,
-        `geodata.import.${kind}`,
-        null,
-        // The polygons' count, not their corners: the audit record says what was asked, the import keeps where.
-        { method, options: { ...options, polygons: area.polygons.length } },
-        tx,
-      );
-      return toRun(rows[0]!);
-    });
-    return run;
-  }
-
-  /** Purpose: record an import's status, start or progress (`import-rows.ts`). */
-  private async mark(
+  /** @internal Purpose: record an import's status, start or progress (`import-rows.ts`). */
+  async mark(
     id: string,
     o: { status?: ImportStatus; started?: boolean; progress?: ImportRun["progress"] },
   ): Promise<void> {
     return mark(this, id, o);
   }
 
-  private async fail(id: string, e: unknown): Promise<void> {
+  /** @internal */
+  async fail(id: string, e: unknown): Promise<void> {
     return fail(this, id, e);
   }
 
-  private async get(id: string): Promise<ImportRun | null> {
+  /** @internal */
+  async get(id: string): Promise<ImportRun | null> {
     return get(this, id);
   }
 
@@ -946,27 +496,6 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
 
   /** Purpose: stream an upload to a file, refusing more than `maxMb`. Output: bytes written. */
   async saveUpload(body: NodeJS.ReadableStream, file: string, maxMb: number): Promise<number> {
-    let bytes = 0;
-    const max = maxMb * 1024 * 1024;
-    const count = new Transform({
-      transform(chunk: Buffer, _enc, cb) {
-        bytes += chunk.length;
-        if (bytes > max) return cb(new PayloadTooLargeException(`The file is larger than ${maxMb} MB`));
-        cb(null, chunk);
-      },
-    });
-    try {
-      // An agent's import of a link waits here on the download: its tool slot goes to other agents meanwhile
-      // (code review 2026-12-21, M8). Outside an agent's call this just runs.
-      await agentToolSlots.outside(() => pipeline(body, count, createWriteStream(file)));
-    } catch (e) {
-      await rm(file, { force: true });
-      throw e;
-    }
-    if (bytes === 0) {
-      await rm(file, { force: true });
-      throw new BadRequestException("The file is empty");
-    }
-    return bytes;
+    return saveUpload(this, body, file, maxMb);
   }
 }
