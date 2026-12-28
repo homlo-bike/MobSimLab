@@ -4,15 +4,13 @@
  * with Pause and Stop, the project's saved simulations, and the panel of a saved simulation with its results and
  * the replay of any time of any day of the simulation years.
  */
-import { useId, useState } from "react";
+import { useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
 import { engineErrorText } from "../../i18n/engine";
 import type { FleetDoc } from "../fleet/model";
-import { clock } from "../journey-planner/format";
 import { buildDrawnNetwork } from "../capacity/drawn";
 import { isVerdict, verdictText } from "../capacity/capacityText";
-import { PERIODS } from "../capacity/loadPlans";
 import type { TableFigures } from "../calendar-run/model";
 import { loadDepotEngine } from "../depots/engine";
 import type { DepotEngineLoader, SavedDepot } from "../depots/types";
@@ -20,33 +18,23 @@ import type { Network, RailEngineLoader } from "../railways/types";
 import type { SignalCorridor } from "../signal-plan/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
-import { SavedRunItems } from "../../shell/SavedRunItems";
-import { downloadText } from "../timetables/departures";
-import { STATIC_VIEWER } from "../../static/mode";
 import { ConsoleLine } from "../../shell/messageConsole";
 import { simulationYearsFrom } from "../../workspace/calendar";
 import { type PreferencesDoc } from "../../workspace/preferences";
-import { isGoing, riderSimulations, type Simulation, type SimulationsApi } from "./api";
-import { CommentBadge } from "../comments/Comments";
+import { type Simulation, type SimulationsApi } from "./api";
 import { useScenariosState } from "../scenarios/useScenarios";
 import { type ArchiveInputs } from "./archive";
 import { SimulationPanel } from "./SimulationPanel";
 import { SimConsole } from "./SimConsole";
+import { type Check, SimLabOptions } from "./SimLabOptions";
+import { SavedSimulations } from "./SavedSimulations";
 import { tagShowable, useSimLabRun } from "./useSimLabRun";
 
 export { scenarioTag, tagShowable } from "./useSimLabRun";
-import { span, STATUS_TONE } from "./simLabSteps";
+import { span } from "./simLabSteps";
 import type { SavedPluginLine } from "../../kits/saved";
 import type { ResultsApi } from "../../projects/results";
 
-const CHECKS = ["max_capacity", "ridership", "street_peaks", "conflicts"] as const;
-type Check = (typeof CHECKS)[number];
-const CHECK_LABEL = {
-  max_capacity: "simlab.check.capacity",
-  ridership: "simlab.check.ridership",
-  street_peaks: "simlab.check.peaks",
-  conflicts: "simlab.check.conflicts",
-} as const satisfies Record<Check, string>;
 const ALL_ON: Record<Check, boolean> = {
   max_capacity: true,
   ridership: true,
@@ -136,7 +124,6 @@ export function SimLabTest({
   tablesRun = null,
 }: Props) {
   const { t, language } = useI18n();
-  const id = useId();
   const scenarios = useScenariosState();
   const years = simulationYearsFrom(preferences, today);
   const [scope, setScope] = useState<"full" | "period">("full");
@@ -190,15 +177,6 @@ export function SimLabTest({
     checks,
   });
 
-  // The full simulations of the scenario shown the Tables tab can read, newest first: one is chosen as the source.
-  const sources = scenarios ? riderSimulations(saved, scenarios.shown) : [];
-  const chosenSource = scenarios?.list.find((x) => x.id === scenarios.shown)?.source;
-  // Any of them but the one the tables read; the newest only to undo a choice (else it is the one, or it saved
-  // no riders and choosing it would change nothing).
-  const canChoose = (runId: string) =>
-    runId !== tablesRun &&
-    sources.some((x) => x.id === runId) &&
-    (runId !== sources[0]?.id || !!chosenSource);
   const when = (s: string) =>
     new Date(s).toLocaleString(language, { dateStyle: "medium", timeStyle: "short" });
   const label = (r: Simulation) =>
@@ -253,202 +231,39 @@ export function SimLabTest({
         />
       ) : (
         <>
-          <p className="text-sm text-slate-600">{t("simlab.intro")}</p>
-          <div className="seg" role="radiogroup" aria-label={t("sim.test")}>
-            {(["full", "period"] as const).map((s) => (
-              <button
-                key={s}
-                type="button"
-                role="radio"
-                aria-checked={scope === s}
-                onClick={() => setScope(s)}
-              >
-                {t(s === "full" ? "simlab.full" : "simlab.period")}
-              </button>
-            ))}
-          </div>
-          {scope === "full" ? (
-            <p className="text-sm">
-              {t("calrun.years", { first: years.first, last: years.last })}{" "}
-              {onOpenPreferences && (
-                <button
-                  type="button"
-                  className="min-h-10 text-blue-700 underline"
-                  onClick={onOpenPreferences}
-                >
-                  {t("calrun.change")}
-                </button>
-              )}
-            </p>
-          ) : (
-            <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t("simlab.period")}>
-              {PERIODS.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  role="radio"
-                  className="chip"
-                  aria-checked={period === p.id}
-                  onClick={() => setPeriod(p.id)}
-                >
-                  {t(`capacity.period.${p.id}`)}
-                  <span className="text-xs font-normal text-slate-500">
-                    {clock(p.from)}–{clock(p.to)}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-          <fieldset className="space-y-1">
-            <legend className="sr-only">{t("simlab.run")}</legend>
-            {CHECKS.map((c) => (
-              <label key={c} className="flex min-h-11 items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={checks[c]}
-                  onChange={(e) => setChecks((x) => ({ ...x, [c]: e.target.checked }))}
-                />
-                {t(CHECK_LABEL[c])}
-              </label>
-            ))}
-          </fieldset>
-          {api && canRun && (
-            <div className="space-y-1">
-              <button
-                type="button"
-                className="btn btn-pri min-h-11 w-full"
-                disabled={!hasLines || status !== null}
-                aria-describedby={hasLines ? undefined : `${id}-why`}
-                onClick={() => void start()}
-              >
-                {t("simlab.run")}
-              </button>
-              {!hasLines && (
-                <p id={`${id}-why`} className="text-xs text-slate-600">
-                  {t("simlab.noLines")}
-                </p>
-              )}
-            </div>
-          )}
-          {api && !canRun && <p className="text-sm text-slate-600">{t("calrun.viewer")}</p>}
-          {drawnErrors.length > 0 && (
-            <ul data-testid="drawn-errors" className="list-disc ps-5 text-sm text-red-800">
-              {drawnErrors.map((n, i) => (
-                <li key={i}>{n}</li>
-              ))}
-            </ul>
-          )}
-          {cannotRun.length > 0 && (
-            <ul data-testid="cannot-run" className="list-disc ps-5 text-sm text-amber-900">
-              {cannotRun.map((n, i) => (
-                <li key={i}>{n}</li>
-              ))}
-            </ul>
-          )}
+          <SimLabOptions
+            api={api}
+            canRun={canRun}
+            scope={scope}
+            setScope={setScope}
+            period={period}
+            setPeriod={setPeriod}
+            checks={checks}
+            setChecks={setChecks}
+            years={years}
+            onOpenPreferences={onOpenPreferences}
+            hasLines={hasLines}
+            status={status}
+            start={start}
+            drawnErrors={drawnErrors}
+            cannotRun={cannotRun}
+          />
           {api && (
-            <section aria-labelledby={`${id}-saved`}>
-              <h3 id={`${id}-saved`} className="caps">
-                {t("simlab.saved")}
-              </h3>
-              {saved.length === 0 ? (
-                <p className="text-xs text-slate-600">{t("simlab.none")}</p>
-              ) : (
-                <SavedRunItems
-                  runs={saved}
-                  viewingId={undefined}
-                  tone={STATUS_TONE}
-                  when={when}
-                  title={(r) => (
-                    <>
-                      {label(r)}
-                      {r.tag && (
-                        <span className="bidi-name block text-xs font-normal text-slate-600">
-                          {t("simlab.tag", { name: r.tag.name })}
-                        </span>
-                      )}
-                    </>
-                  )}
-                  badge={(r) => <CommentBadge type="simulation-run" id={r.id} />}
-                  statusText={statusText}
-                  open={(r) => void openRun(r.id)}
-                  after={(r) => (
-                    <div className="flex flex-wrap gap-x-2">
-                      <TablesSource
-                        run={r}
-                        shown={r.id === tablesRun}
-                        choose={
-                          scenarios?.editable && canChoose(r.id)
-                            ? () =>
-                                scenarios.setSource(scenarios.shown, r.id === sources[0]?.id ? null : r.id)
-                            : null
-                        }
-                        name={`${label(r)} · ${r.finishedAt ? when(r.finishedAt) : ""}`}
-                      />
-                      {!isGoing(r) && api && !STATIC_VIEWER && (
-                        <button
-                          type="button"
-                          className="btn mt-1 min-h-9 text-xs"
-                          data-run-record={r.id}
-                          aria-label={`${t("simlab.runRecord")}: ${label(r)} · ${r.finishedAt ? when(r.finishedAt) : ""}`}
-                          onClick={() =>
-                            void api.record(r.id).then(
-                              (rec) =>
-                                downloadText(
-                                  `run-record-${r.id}.json`,
-                                  JSON.stringify(rec, null, 2),
-                                  "application/json",
-                                ),
-                              (e: unknown) => setError(message(e)),
-                            )
-                          }
-                        >
-                          {t("simlab.runRecord")}
-                        </button>
-                      )}
-                    </div>
-                  )}
-                />
-              )}
-            </section>
+            <SavedSimulations
+              api={api}
+              saved={saved}
+              scenarios={scenarios}
+              tablesRun={tablesRun}
+              label={label}
+              statusText={statusText}
+              when={when}
+              openRun={openRun}
+              message={message}
+              setError={setError}
+            />
           )}
         </>
       )}
     </div>
-  );
-}
-
-/**
- * Purpose: under a saved simulation, whether the Tables tab reads its riders, or a button that makes it the
- * source of the scenario shown (for a full simulation of that scenario with riders, when the person may change
- * the project).
- */
-function TablesSource({
-  run,
-  shown,
-  choose,
-  name,
-}: {
-  run: Simulation;
-  shown: boolean;
-  choose: (() => void) | null;
-  name: string;
-}) {
-  const { t } = useI18n();
-  if (shown)
-    return (
-      <p className="mt-1 text-xs font-medium text-emerald-800" data-tables-source={run.id}>
-        {t("simlab.shownInTables")}
-      </p>
-    );
-  if (!choose) return null;
-  return (
-    <button
-      type="button"
-      className="btn mt-1 min-h-9 text-xs"
-      aria-label={`${t("simlab.showInTables")}: ${name}`}
-      onClick={choose}
-    >
-      {t("simlab.showInTables")}
-    </button>
   );
 }
