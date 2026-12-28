@@ -6,7 +6,6 @@
 //! lowest first, and inside each level all beds and sleepers before all rails, so tracks that
 //! meet or cross on one level merge into one piece of trackwork (ADR-0030, ADR-0033).
 
-use crate::alignment::VertexKind;
 use crate::design::Design;
 use crate::geom::{slice, Sample, P2};
 use crate::issue::Severity;
@@ -17,6 +16,8 @@ use std::collections::{BTreeMap, HashMap};
 use std::fmt::Write;
 
 mod crossings;
+mod handles;
+mod signals;
 mod stations;
 mod tracks;
 
@@ -538,65 +539,11 @@ fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
     // Street running.
     crossings::street_running(dz, &mut ly);
 
-    // Existing railways from OpenStreetMap, under the design, and where new track joins them.
-    for e in &dz.existing {
-        let r = &e.rail;
-        ly.line(
-            "existing",
-            &e.pts,
-            json!({"kind": r.kind, "status": r.status, "name": r.name, "way": r.way,
-                   "z": r.level().order(), "electrified": r.electrified, "service": r.service}),
-        );
-    }
-    for j in &dz.joins {
-        ly.point(
-            "existing",
-            j.p,
-            json!({"kind": "join", "ref": j.track, "way": j.way, "continues": j.continues}),
-        );
-    }
+    // Existing railways from OpenStreetMap.
+    signals::existing(dz, &mut ly);
 
-    // Signals of the effective plan: a post on the right of the track in the direction of travel, and a
-    // short arm pointing that way, so the facing reads on the map.
-    let mut signal_list: Vec<Value> = Vec::new();
-    for ps in &dz.signals {
-        let sg = &ps.signal;
-        let Some((p, h)) = crate::signal::locate(dz, &sg.at) else {
-            continue;
-        };
-        let dir = P2::dir(h).mul(f64::from(sg.facing.signum()));
-        let right = dir.left().mul(-1.0);
-        let z = match sg.at {
-            crate::signal::SignalAt::Track { track, s, .. } => {
-                dz.track(track).map_or(2, |g| g.order_at(s))
-            }
-            crate::signal::SignalAt::Station { station, .. } => {
-                dz.station(station).map_or(2, |st| st.level.order())
-            }
-            crate::signal::SignalAt::Leg { switch, .. } => dz
-                .switch(switch)
-                .and_then(|sw| dz.track(sw.track).map(|g| g.order_at(sw.s0)))
-                .unwrap_or(2),
-        };
-        let lineside = !(sg.kind == crate::signal::SignalKind::Block
-            && dz
-                .signal_params(&sg.at)
-                .is_some_and(|p| crate::signal::system_of(p) == crate::signal::System::Cab));
-        let props = |kind: &str| json!({"kind": kind, "z": z, "ref": sg.id, "signal": sg.kind, "lineside": lineside, "auto": ps.auto});
-        let (foot, head) = (p.add(right.mul(1.6)), p.add(right.mul(3.0)));
-        // Post and arm in one line, and only what draws it: a network of a few hundred kilometres has thousands
-        // of signals, each two lines with every property made the layer megabytes.
-        ly.line(
-            "signals",
-            &[foot, head, head.add(dir.mul(2.0))],
-            json!({"kind": "signal_post"}),
-        );
-        ly.point("signals", head, props("signal"));
-        signal_list.push(json!({
-            "id": sg.id, "kind": sg.kind, "name": sg.name, "facing": sg.facing, "at": sg.at,
-            "lineside": lineside, "lonlat": ly.ll(head), "auto": ps.auto, "speed_kmh": sg.speed_kmh,
-        }));
-    }
+    // Signals of the effective plan.
+    let signal_list = signals::signals(dz, &mut ly);
 
     // Track pieces.
     tracks::track_pieces(dz, &mut ly, drawn(checks_only, &dz.slips), pieces);
@@ -608,62 +555,7 @@ fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
     tracks::abandoned(&mut ly, drawn(checks_only, &dz.abandoned));
 
     // Edit handles.
-    let mut handles = Vec::new();
-    let abandoned = dz.abandoned.iter().map(|(t, g)| (g, Some(t)));
-    for (g, t) in dz
-        .tracks
-        .iter()
-        .map(|g| (g, dz.doc_track(g.id)))
-        .chain(abandoned)
-    {
-        let Some(t) = t else {
-            continue;
-        };
-        for (i, v) in g.verts.iter().enumerate() {
-            let kind = match g.kinds[i] {
-                VertexKind::Pi => "pi",
-                VertexKind::LeadStart => "lead_start",
-                VertexKind::LeadEnd => "lead_end",
-                VertexKind::End if matches!(t.end, Some(Anchor::Free { .. })) => "end",
-                VertexKind::Start if matches!(t.start, Anchor::Free { .. }) => "start",
-                _ => continue,
-            };
-            let mut h = json!({"track": g.id, "kind": kind, "index": g.pi_of[i], "lonlat": ly.ll(*v), "level": g.vert_levels[i]});
-            // Past a curved station the lead's straight starts where the easing out of it ends; the lead's
-            // length still counts from the station, so the easing's length comes with it.
-            let from = match g.kinds[i] {
-                VertexKind::LeadStart => g.verts.first().zip(g.vert_s.first().copied()),
-                VertexKind::LeadEnd => g.verts.last().zip(g.vert_s.last().map(|s| g.length - s)),
-                _ => None,
-            };
-            if let Some((f, eased)) = from {
-                h["lead_from"] = json!(ly.ll(*f));
-                h["lead_from_m"] = json!((eased * 10.0).round() / 10.0);
-            }
-            handles.push(h);
-        }
-    }
-    for (st, doc) in dz.stations.iter().zip(&net.stations) {
-        let rot = st.point(0.0, st.half_w + 14.0);
-        handles.push(json!({"station": doc.id, "kind": "rotate", "lonlat": ly.ll(rot)}));
-        // The bend grip faces the rotation grip across the station; the end grips sit past each end,
-        // only where an end can taper (tracks round an island to bring together).
-        let bend = st.point(0.0, -(st.half_w + 14.0));
-        handles.push(json!({"station": doc.id, "kind": "bend", "lonlat": ly.ll(bend)}));
-        if st.max_delta > 0.0 {
-            for e in [0u8, 1] {
-                let sg = if e == 1 { 1.0 } else { -1.0 };
-                let at = st.point(st.end_a(e) + sg * 10.0, 0.0);
-                let kind = if st.ends[e as usize].taper {
-                    "end_taper"
-                } else {
-                    "end_parallel"
-                };
-                handles
-                    .push(json!({"station": doc.id, "kind": kind, "end": e, "lonlat": ly.ll(at)}));
-            }
-        }
-    }
+    let handles = handles::handles(dz, &ly);
 
     let stations: Vec<Value> = dz
         .stations
