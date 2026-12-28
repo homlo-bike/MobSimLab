@@ -41,6 +41,7 @@ export const simlabJa: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "保存済みシミュレーション",
   "simlab.showInTables": "表に表示",
   "simlab.shownInTables": "表に表示中",
+  "simlab.runRecord": "実行記録",
   "simlab.none": "保存済みのシミュレーションはまだありません。",
   "simlab.tag": "シナリオ: {name}",
   "simlab.tagHidden":

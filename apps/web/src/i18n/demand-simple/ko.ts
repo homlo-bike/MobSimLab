@@ -9,5 +9,5 @@ export const demandSimpleKo: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "평일 통행",
   "dem2.quick": "빠른 추정",
   "dem2.fromRegions": "{count}개 구역이 지역 수치를 사용합니다.",
-  "dzone2.none": "아직 구역이 없습니다. 노선을 게시하세요.",
+  "dzone2.none": "아직 구역이 없습니다: Sim Lab에서 노선을 실행하세요.",
 };

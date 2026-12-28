@@ -2,6 +2,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { type Logger, NotFoundException } from "@nestjs/common";
 import { sql } from "kysely";
 import { type Database, type RunKind, type RunStatus } from "../../db/database";
+import { assumptionsReport } from "../../agents/report";
 import { type ProjectActor, ProjectsService } from "../../projects/projects.service";
 import { type RunsQueue } from "./queue";
 import {
@@ -15,6 +16,9 @@ import {
   savedTopology,
   shownPlan,
 } from "./types";
+
+/** A run id (uuid), as a scenario's chosen source names one. */
+const RUN_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * Reading saved runs (RunsService): the project's runs and their statuses, one run with its result, its files,
@@ -55,13 +59,14 @@ export class RunsRead {
   }
 
   /**
-   * Purpose: the riders of the latest finished full simulation of the project's base scenario asked for them: the
-   * demand model's whole result, saved as the simulation's part `ridership-result`, as the project's ridership.
-   * Of the three newest finished full simulations of that scenario with Ridership checked, the first whose step
-   * saved riders that can be read (one whose step could not run has none); a test of one period (quick estimate)
-   * never counts, nor does a simulation of another scenario or one from before runs had tags. The page takes the
-   * same for the scenario it shows
-   * (`riderSimulations`). Null when none has riders; a part that cannot be read is passed over and logged.
+   * Purpose: the riders of the base scenario's full simulation that the Tables read: the demand model's whole
+   * result, saved as the simulation's part `ridership-result`, as the project's ridership. That is the run chosen
+   * in Sim Lab as the scenario's source (its `source` in the `scenarios` drawing) while it has riders; else, of the
+   * three newest finished full simulations of that scenario with Ridership checked, the first whose step saved
+   * riders that can be read (one whose step could not run has none). A test of one period (quick estimate) never
+   * counts, nor does a simulation of another scenario or one from before runs had tags. The page takes the same
+   * for the scenario it shows (`useScenarioRiders`). Null when none has riders; a part that cannot be read is
+   * passed over and logged.
    * Inputs: the caller (must be able to read the project) and the project.
    */
   async latestRidership(
@@ -69,28 +74,30 @@ export class RunsRead {
     projectId: string,
   ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
     await this.projects.authorize(actor, projectId, "read");
-    const base = await this.baseScenario(actor, projectId);
+    const { base, source } = await this.baseScenarioSource(actor, projectId);
     const tagId = sql<string | null>`r.input -> 'tag' ->> 'id'`;
-    const rows = await this.db
-      .selectFrom("simulation.run as r")
-      .leftJoin("simulation.run_replay_part as p", (j) =>
-        j.onRef("p.run_id", "=", "r.id").on("p.part", "=", "ridership-result"),
-      )
-      .where(tagId, "=", base)
-      .select(["r.id", "r.finished_at", "p.data"])
-      .where("r.project_id", "=", projectId)
-      .where("r.kind", "=", "simulation")
-      .where("r.status", "=", "done")
-      .where(sql<string>`r.input -> 'simulation' -> 'scope' ->> 'kind'`, "=", "full")
-      .where(
-        sql<boolean>`coalesce((r.input -> 'simulation' -> 'checks' ->> 'ridership')::boolean, false)`,
-        "=",
-        true,
-      )
-      .orderBy("r.finished_at", "desc")
-      .limit(3)
-      .execute();
-    for (const r of rows) {
+    const riders = () =>
+      this.db
+        .selectFrom("simulation.run as r")
+        .leftJoin("simulation.run_replay_part as p", (j) =>
+          j.onRef("p.run_id", "=", "r.id").on("p.part", "=", "ridership-result"),
+        )
+        .where(tagId, "=", base)
+        .select(["r.id", "r.finished_at", "p.data"])
+        .where("r.project_id", "=", projectId)
+        .where("r.kind", "=", "simulation")
+        .where("r.status", "=", "done")
+        .where(sql<string>`r.input -> 'simulation' -> 'scope' ->> 'kind'`, "=", "full")
+        .where(
+          sql<boolean>`coalesce((r.input -> 'simulation' -> 'checks' ->> 'ridership')::boolean, false)`,
+          "=",
+          true,
+        );
+    // The run chosen as the source first, while it is a full simulation of this scenario with riders.
+    const chosen = source ? await riders().where("r.id", "=", source).execute() : [];
+    const others = source ? riders().where("r.id", "!=", source) : riders();
+    const newest = await others.orderBy("r.finished_at", "desc").limit(3).execute();
+    for (const r of [...chosen, ...newest]) {
       if (!r.data) continue;
       try {
         const result = JSON.parse(gunzipSync(r.data).toString()) as { transit?: unknown; zones?: unknown };
@@ -101,6 +108,91 @@ export class RunsRead {
       }
     }
     return null;
+  }
+
+  /**
+   * Purpose: the run record of a simulation: what went in and what it did, as one JSON document to keep with a
+   * report, so its results can be explained and repeated. It holds the run (who started it, when, how it ended),
+   * the scenario it ran, the app's version, the version of each saved part of the project, the settings and the
+   * steps asked for and done, and the assumptions the project changed from the library (with the library's value
+   * and sources; a plugin's own values are only in `preferences`). A simulation started before runs kept their
+   * record has the run, the scenario and the steps only, and says so.
+   * Inputs: the caller (must be able to read the project), the project and the simulation. 404 when it is not a
+   * simulation of the project.
+   */
+  async runRecord(actor: ProjectActor, projectId: string, runId: string): Promise<Record<string, unknown>> {
+    const run = await this.get(actor, projectId, runId);
+    if (run.kind !== "simulation") throw new NotFoundException("the project has no such simulation run");
+    const row = await this.db
+      .selectFrom("simulation.run")
+      .select(["input"])
+      .where("id", "=", runId)
+      .where("project_id", "=", projectId)
+      .executeTakeFirstOrThrow();
+    const input = row.input as StoredInput;
+    const project = await this.projects.get(actor, projectId);
+    const record = input.record ?? null;
+    const result = (run.result ?? {}) as { steps_done?: unknown; failed_step?: unknown };
+    const changed = record ? await this.changedAssumptions(record.preferences, project.modes) : null;
+    return {
+      format: "mobsimlab-run-record",
+      format_version: 1,
+      ...(record
+        ? {}
+        : {
+            note: "This simulation started before runs kept their record: only the run, its scenario and its steps are known.",
+          }),
+      project: { id: project.id, name: project.name, modes: project.modes },
+      scenario: run.tag ?? null,
+      run: {
+        id: run.id,
+        status: run.status,
+        verdict: run.verdict,
+        error: run.error,
+        started_by: run.createdBy?.displayName ?? null,
+        agent: run.agent,
+        created_at: run.createdAt,
+        started_at: run.startedAt,
+        finished_at: run.finishedAt,
+      },
+      app_version: record?.app_version ?? null,
+      ...(record?.resumed_on?.length ? { resumed_on_app_versions: record.resumed_on } : {}),
+      drawings: record?.drawings ?? null,
+      settings: { simulation: input.simulation ?? null, params: input.params, network: input.network.kind },
+      steps: {
+        asked: input.simulation?.checks ?? null,
+        done: Array.isArray(result.steps_done) ? result.steps_done : null,
+        failed: typeof result.failed_step === "string" ? result.failed_step : null,
+        ...(input.ridershipNote ? { ridership_note: input.ridershipNote } : {}),
+      },
+      assumptions_changed: changed,
+      preferences: record?.preferences ?? null,
+    };
+  }
+
+  /**
+   * Purpose: the assumptions a run's preference values change from the library, as the assumptions report gives
+   * them (label, unit, value, the library's value and its sources). Null when the report module was not built
+   * (the record still has the values themselves).
+   */
+  private async changedAssumptions(preferences: Record<string, unknown> | null, modes: readonly string[]) {
+    try {
+      const report = await assumptionsReport({ values: preferences ?? {} }, modes, []);
+      return report.lines
+        .filter((l) => l.changed)
+        .map((l) => ({
+          preference_id: l.preference_id,
+          label: l.label,
+          mode: l.mode,
+          unit: l.unit,
+          value: l.value,
+          library: l.library,
+          sources: l.sources,
+        }));
+    } catch (e) {
+      this.log.warn(`run record: the assumptions report could not be made: ${String(e)}`);
+      return null;
+    }
   }
 
   /**
@@ -259,13 +351,23 @@ export class RunsRead {
   }
 
   /**
-   * Purpose: the project's base scenario (web `features/scenarios/model.ts` `baseOf`): the one the project's own
-   * drawings are, `DEFAULT_SCENARIO` when the project never made a scenario.
+   * Purpose: the project's base scenario (web `features/scenarios/model.ts` `baseOf`: the one the project's own
+   * drawings are, `DEFAULT_SCENARIO` when the project never made a scenario) and the run chosen in Sim Lab as its
+   * source (web `ScenarioDef.source`), if any. A source that is not a run id is left out, so the query never gets
+   * one.
    */
-  private async baseScenario(actor: ProjectActor, projectId: string): Promise<string> {
+  private async baseScenarioSource(
+    actor: ProjectActor,
+    projectId: string,
+  ): Promise<{ base: string; source: string | null }> {
     const doc = (await this.projects.drawings(actor, projectId, "scenarios")).scenarios?.doc as
-      { base?: unknown } | undefined;
-    return typeof doc?.base === "string" && doc.base ? doc.base : DEFAULT_SCENARIO;
+      { base?: unknown; list?: unknown } | undefined;
+    const base = typeof doc?.base === "string" && doc.base ? doc.base : DEFAULT_SCENARIO;
+    const def = Array.isArray(doc?.list)
+      ? (doc.list as ({ id?: unknown; source?: unknown } | null)[]).find((s) => s?.id === base)
+      : undefined;
+    const source = typeof def?.source === "string" && RUN_ID.test(def.source) ? def.source : null;
+    return { base, source };
   }
 
   private query() {

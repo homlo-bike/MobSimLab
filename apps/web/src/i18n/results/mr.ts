@@ -9,8 +9,6 @@ export const resultsMr = {
   "results.recalculate": "पुन्हा गणना करा",
   "results.recalculating": "पुन्हा गणना होत आहे…",
   "results.saveFailed": "प्रकल्पासोबत जतन करता आले नाही: {error}",
-  "results.notCalculated": "अद्याप गणना झालेली नाही: या रेल्वेवरून अद्याप काहीही काढलेले नाही.",
-  "results.calculate": "गणना करा",
   "results.noRun":
     "{scenario} चे अजून पूर्ण सिम्युलेशन नाही: एक चालेपर्यंत प्रवासी संख्या सूत्र अंदाजांतून येते.",
   "results.openSimLab": "Sim Lab उघडा",
@@ -32,4 +30,9 @@ export const resultsMr = {
   "results.waitingMapData": "OpenStreetMap कडून नकाशा डेटाची प्रतीक्षा",
   "results.done": "पूर्ण",
   "results.staleBar": "तक्ते, खर्च, वेळापत्रके आणि आराखडा जुने आहेत: गणनेनंतर प्रकल्प बदलला आहे.",
+  "results.notCalculated": "अद्याप गणना झालेली नाही: या रेल्वेवरून अद्याप काहीही काढलेले नाही.",
+  "results.notCalculatedRun":
+    "अद्याप गणना झालेली नाही: या रेल्वेवरून अद्याप काहीही काढलेले नाही. गणना करण्यासाठी Sim Lab मध्ये चालवा.",
+  "results.staleBarRun":
+    "तक्ते, खर्च, वेळापत्रके आणि आराखडा जुने आहेत: गणनेनंतर प्रकल्प बदलला आहे. ते अद्ययावत करण्यासाठी Sim Lab मध्ये चालवा.",
 } satisfies ResultsMessages;

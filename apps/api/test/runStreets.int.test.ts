@@ -274,12 +274,38 @@ describe("simulation street tiles loading", () => {
     await saved("full", "2026-12-05T10:00:00Z", 200, "s2");
     await saved("full", "2026-12-06T10:00:00Z", 300, null);
     expect((await runs.latestRidership(actor, project))?.id).toBe(full);
+    // A run chosen in Sim Lab as the base scenario's source is read first, also when a newer one has riders.
+    const older = await saved("full", "2026-11-20T10:00:00Z", 50);
+    const newer = await saved("full", "2026-12-07T10:00:00Z", 400);
+    const choose = (source: unknown) =>
+      su.query(
+        `INSERT INTO project.drawing (project_id, kind, schema_version, doc, version)
+         VALUES ($1, 'scenarios', 1, $2, 1) ON CONFLICT (project_id, kind) DO UPDATE SET doc = EXCLUDED.doc`,
+        [project, JSON.stringify({ base: "default", list: [{ id: "default", name: "Base", source }] })],
+      );
+    expect((await runs.latestRidership(actor, project))?.id).toBe(newer);
+    await choose(older);
+    expect((await runs.latestRidership(actor, project))?.id).toBe(older);
+    // A chosen run without riders, of another scenario, or that is not a run id: the newest instead.
+    await choose(broken);
+    expect((await runs.latestRidership(actor, project))?.id).toBe(newer);
+    await choose("not a run");
+    expect((await runs.latestRidership(actor, project))?.id).toBe(newer);
+    const other = await saved("full", "2026-12-08T10:00:00Z", 500, "s2");
+    await choose(other);
+    expect((await runs.latestRidership(actor, project))?.id).toBe(newer);
+    // The chosen run does not count among the three newest read after it (code review of PR 1062): with it and
+    // the two next newest without riders, the next one with riders is still found, as the page finds it.
+    await saved("full", "2026-12-09T10:00:00Z", null);
+    await saved("full", "2026-12-10T10:00:00Z", null);
+    await choose(await saved("full", "2026-12-11T10:00:00Z", null));
+    expect((await runs.latestRidership(actor, project))?.id).toBe(newer);
     // Every member reads it as a part of the simulation.
     const part = await request(app.getHttpServer())
-      .get(`/api/projects/${project}/simulation-runs/${full}/parts/ridership-result`)
+      .get(`/api/projects/${project}/simulation-runs/${older}/parts/ridership-result`)
       .set("Cookie", alice.cookie);
     expect(part.status).toBe(200);
-    expect(part.body).toEqual({ totals: { trips: 100 }, transit: { lines: [] }, zones: [] });
+    expect(part.body).toEqual({ totals: { trips: 50 }, transit: { lines: [] }, zones: [] });
     await su.end();
   });
 

@@ -9,8 +9,6 @@ export const resultsFa = {
   "results.recalculate": "محاسبهٔ دوباره",
   "results.recalculating": "در حال محاسبهٔ دوباره…",
   "results.saveFailed": "ذخیره همراه پروژه ممکن نشد: {error}",
-  "results.notCalculated": "هنوز محاسبه نشده: هنوز چیزی از این راه‌آهن محاسبه نشده است.",
-  "results.calculate": "محاسبه",
   "results.noRun":
     "هنوز شبیه‌سازی کاملی از {scenario} نیست: تا اجرای یکی، تعداد مسافران از برآوردهای فرمولی می‌آید.",
   "results.openSimLab": "باز کردن Sim Lab",
@@ -32,4 +30,9 @@ export const resultsFa = {
   "results.done": "انجام شد",
   "results.staleBar":
     "جدول‌ها، هزینه‌ها، برنامه‌های حرکت و شِما قدیمی هستند: پروژه پس از محاسبه تغییر کرده است.",
+  "results.notCalculated": "هنوز محاسبه نشده: هنوز چیزی از این راه‌آهن محاسبه نشده است.",
+  "results.notCalculatedRun":
+    "هنوز محاسبه نشده: هنوز چیزی از این راه‌آهن محاسبه نشده است. برای محاسبه، در Sim Lab اجرا کنید.",
+  "results.staleBarRun":
+    "جدول‌ها، هزینه‌ها، برنامه‌های حرکت و شِما قدیمی هستند: پروژه پس از محاسبه تغییر کرده است. برای به‌روزرسانی، در Sim Lab اجرا کنید.",
 } satisfies ResultsMessages;

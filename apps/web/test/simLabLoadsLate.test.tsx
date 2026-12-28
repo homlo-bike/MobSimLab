@@ -88,7 +88,7 @@ describe("the passenger loads of a saved simulation", () => {
     const { rerender } = render(
       <SimLabTest {...props} loads={{ ridership: null, demandRidership: null, ownBoardings: undefined }} />,
     );
-    fireEvent.click(await screen.findByRole("button", { name: /Full simulation · 2027/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Full simulation · 2027/ }));
     await waitFor(() => expect(seen).toEqual([null]));
     const timetable = { lines: [] };
     const ridership = { timetable, regions: [], prefs: undefined, doc: null, country: null };

@@ -1,0 +1,1530 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`track editing, more > Join tool > joins every selected track that meets another end to end, in one go 1`] = `
+{
+  "doc": {
+    "mode": "regional_rail",
+    "origin": [
+      7,
+      50.9,
+    ],
+    "stations": [],
+    "switches": [],
+    "tracks": [
+      {
+        "bed": "auto",
+        "end": {
+          "type": "free",
+          "x": 1500,
+          "y": 0,
+        },
+        "id": 1,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [],
+        "power": "auto",
+        "radius_end_m": null,
+        "start": {
+          "type": "free",
+          "x": 0,
+          "y": 0,
+        },
+        "tracks": 2,
+        "use": "running",
+      },
+      {
+        "bed": "auto",
+        "end": {
+          "type": "free",
+          "x": 2000,
+          "y": 0,
+        },
+        "id": 4,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [],
+        "power": "auto",
+        "start": {
+          "type": "free",
+          "x": 1500,
+          "y": 0,
+        },
+        "tracks": 2,
+        "use": "running",
+      },
+    ],
+  },
+  "ids": [
+    1,
+  ],
+}
+`;
+
+exports[`track editing, more > Join tool > merges a double and a single track whose ends meet, selected together or the one alone 1`] = `
+{
+  "doc": {
+    "mode": "regional_rail",
+    "origin": [
+      7,
+      50.9,
+    ],
+    "stations": [],
+    "switches": [
+      {
+        "direction": 1,
+        "element": "db-ew-300-1-9",
+        "flip": false,
+        "id": 4,
+        "kind": "merge",
+        "s": 0,
+        "side": 1,
+        "track": 1,
+      },
+    ],
+    "tracks": [
+      {
+        "bed": "auto",
+        "end": {
+          "type": "free",
+          "x": 800,
+          "y": 0,
+        },
+        "id": 1,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [],
+        "power": "auto",
+        "radius_end_m": null,
+        "start": {
+          "type": "free",
+          "x": 0,
+          "y": 0,
+        },
+        "tracks": 2,
+        "use": "running",
+      },
+      {
+        "bed": "auto",
+        "end": {
+          "type": "free",
+          "x": 1200,
+          "y": 0,
+        },
+        "id": 3,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [],
+        "power": "auto",
+        "start": {
+          "leg": 0,
+          "switch": 4,
+          "type": "switch",
+        },
+        "tracks": 1,
+        "use": "running",
+      },
+    ],
+  },
+  "ids": [
+    1,
+  ],
+}
+`;
+
+exports[`track editing, more > double to two single tracks > gives each line a station end of its own and the lead out of the station 1`] = `
+[
+  {
+    "doc": {
+      "mode": "regional_rail",
+      "origin": [
+        7,
+        50.9,
+      ],
+      "stations": [
+        {
+          "id": 2,
+          "island_platforms": 0,
+          "level": "street",
+          "name": "Riverside",
+          "platform_length_m": 120,
+          "rotation_deg": 0.01,
+          "side_platforms": 2,
+          "x": 698.88,
+          "y": 0,
+        },
+      ],
+      "switches": [],
+      "tracks": [
+        {
+          "bed": "auto",
+          "design_profile": undefined,
+          "end": {
+            "end": 0,
+            "station": 2,
+            "tracks": [
+              0,
+              1,
+            ],
+            "type": "station",
+          },
+          "id": 1,
+          "lead_end_m": 30,
+          "lead_start_m": 30,
+          "level": "street",
+          "name": "Main",
+          "points": [],
+          "power": "auto",
+          "radius_end_m": null,
+          "start": {
+            "type": "free",
+            "x": 0,
+            "y": 0,
+          },
+          "tracks": 2,
+          "use": "running",
+        },
+        {
+          "bed": "auto",
+          "design_profile": undefined,
+          "directions": [
+            "back",
+          ],
+          "end": {
+            "type": "free",
+            "x": 2000,
+            "y": 2,
+          },
+          "id": 3,
+          "lead_end_m": 30,
+          "lead_start_m": 30,
+          "level": "street",
+          "name": "Main",
+          "points": [],
+          "power": "auto",
+          "radius_start_m": null,
+          "start": {
+            "end": 1,
+            "station": 2,
+            "tracks": [
+              1,
+            ],
+            "type": "station",
+          },
+          "tracks": 1,
+          "use": "running",
+        },
+        {
+          "bed": "auto",
+          "design_profile": undefined,
+          "directions": [
+            "forward",
+          ],
+          "end": {
+            "type": "free",
+            "x": 2000,
+            "y": -2,
+          },
+          "id": 4,
+          "lead_end_m": 30,
+          "lead_start_m": 30,
+          "level": "street",
+          "name": "Main",
+          "points": [],
+          "power": "auto",
+          "radius_start_m": null,
+          "start": {
+            "end": 1,
+            "station": 2,
+            "tracks": [
+              0,
+            ],
+            "type": "station",
+          },
+          "tracks": 1,
+          "use": "running",
+        },
+      ],
+    },
+    "ids": [
+      3,
+      4,
+    ],
+  },
+  {
+    "doc": {
+      "mode": "regional_rail",
+      "origin": [
+        7,
+        50.9,
+      ],
+      "stations": [
+        {
+          "id": 2,
+          "island_platforms": 0,
+          "level": "street",
+          "name": "Riverside",
+          "platform_length_m": 120,
+          "rotation_deg": 0.01,
+          "side_platforms": 2,
+          "x": 698.88,
+          "y": 0,
+        },
+      ],
+      "switches": [],
+      "tracks": [
+        {
+          "bed": "auto",
+          "design_profile": undefined,
+          "directions": [
+            "back",
+          ],
+          "end": {
+            "end": 0,
+            "station": 2,
+            "tracks": [
+              1,
+            ],
+            "type": "station",
+          },
+          "id": 1,
+          "lead_end_m": 30,
+          "lead_start_m": 30,
+          "level": "street",
+          "name": "Main",
+          "points": [],
+          "power": "auto",
+          "radius_end_m": null,
+          "start": {
+            "type": "free",
+            "x": 0.0001,
+            "y": 2,
+          },
+          "tracks": 1,
+          "use": "running",
+        },
+        {
+          "bed": "auto",
+          "design_profile": undefined,
+          "directions": [
+            "forward",
+          ],
+          "end": {
+            "end": 0,
+            "station": 2,
+            "tracks": [
+              0,
+            ],
+            "type": "station",
+          },
+          "id": 4,
+          "lead_end_m": 30,
+          "lead_start_m": 30,
+          "level": "street",
+          "name": "Main",
+          "points": [],
+          "power": "auto",
+          "radius_end_m": null,
+          "start": {
+            "type": "free",
+            "x": -0.0001,
+            "y": -2,
+          },
+          "tracks": 1,
+          "use": "running",
+        },
+        {
+          "bed": "auto",
+          "design_profile": undefined,
+          "end": {
+            "type": "free",
+            "x": 2000,
+            "y": 0,
+          },
+          "id": 3,
+          "lead_end_m": 30,
+          "lead_start_m": 30,
+          "level": "street",
+          "name": "Main",
+          "points": [],
+          "power": "auto",
+          "radius_start_m": null,
+          "start": {
+            "end": 1,
+            "station": 2,
+            "tracks": [
+              0,
+              1,
+            ],
+            "type": "station",
+          },
+          "tracks": 2,
+          "use": "running",
+        },
+      ],
+    },
+    "ids": [
+      1,
+      4,
+    ],
+  },
+]
+`;
+
+exports[`track editing, more > double to two single tracks > keeps a curve's radius on each line, inside smaller and outside larger 1`] = `
+{
+  "doc": {
+    "mode": "regional_rail",
+    "origin": [
+      7,
+      50.9,
+    ],
+    "stations": [],
+    "switches": [],
+    "tracks": [
+      {
+        "bed": "auto",
+        "directions": [
+          "back",
+        ],
+        "end": {
+          "type": "free",
+          "x": 2598.7335,
+          "y": 901.5479,
+        },
+        "id": 1,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [
+          {
+            "radius_m": 798,
+            "x": 1499.2861,
+            "y": 2,
+          },
+        ],
+        "power": "auto",
+        "start": {
+          "type": "free",
+          "x": 0,
+          "y": 2,
+        },
+        "tracks": 1,
+        "use": "running",
+      },
+      {
+        "bed": "auto",
+        "directions": [
+          "forward",
+        ],
+        "end": {
+          "type": "free",
+          "x": 2601.2665,
+          "y": 898.4521,
+        },
+        "id": 2,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [
+          {
+            "radius_m": 802,
+            "x": 1500.7139,
+            "y": -2,
+          },
+        ],
+        "power": "auto",
+        "start": {
+          "type": "free",
+          "x": 0,
+          "y": -2,
+        },
+        "tracks": 1,
+        "use": "running",
+      },
+    ],
+  },
+  "ids": [
+    1,
+    2,
+  ],
+}
+`;
+
+exports[`track editing, more > double to two single tracks > puts turnouts, signals, accepted findings and yards on the line of their side 1`] = `
+{
+  "doc": {
+    "accepted": [
+      {
+        "kind": "curve",
+        "reason": "left",
+        "track": 1,
+        "x": 500,
+        "y": 30,
+      },
+      {
+        "kind": "curve",
+        "reason": "right",
+        "track": 13,
+        "x": 500,
+        "y": -30,
+      },
+      {
+        "kind": "curve",
+        "reason": "other",
+        "track": 3,
+        "x": 0,
+        "y": 0,
+      },
+    ],
+    "mode": "regional_rail",
+    "origin": [
+      7,
+      50.9,
+    ],
+    "signals": [
+      {
+        "at": {
+          "line": 0,
+          "s": 500,
+          "track": 1,
+          "type": "track",
+        },
+        "facing": 1,
+        "id": 8,
+        "kind": "main",
+        "name": "",
+      },
+      {
+        "at": {
+          "line": 0,
+          "s": 2001.3082,
+          "track": 13,
+          "type": "track",
+        },
+        "facing": -1,
+        "id": 9,
+        "kind": "main",
+        "name": "",
+      },
+      {
+        "at": {
+          "station": 2,
+          "track": 0,
+          "type": "station",
+          "x": 1,
+        },
+        "facing": 1,
+        "id": 10,
+        "kind": "main",
+        "name": "",
+      },
+    ],
+    "signals_removed": [
+      {
+        "at": {
+          "line": 0,
+          "s": 700,
+          "track": 13,
+          "type": "track",
+        },
+        "facing": -1,
+      },
+    ],
+    "stations": [],
+    "switches": [
+      {
+        "direction": 1,
+        "element": "db-ew-300-1-9",
+        "flip": false,
+        "id": 5,
+        "kind": "turnout",
+        "s": 300,
+        "side": 1,
+        "track": 1,
+      },
+      {
+        "direction": 1,
+        "element": "db-ew-300-1-9",
+        "flip": false,
+        "id": 6,
+        "kind": "turnout",
+        "s": 2201.3715,
+        "side": -1,
+        "track": 13,
+      },
+      {
+        "direction": 1,
+        "element": "db-ew-300-1-9",
+        "flip": false,
+        "id": 7,
+        "kind": "turnout",
+        "s": 10,
+        "side": 1,
+        "track": 3,
+      },
+    ],
+    "tracks": [
+      {
+        "bed": "auto",
+        "directions": [
+          "both",
+        ],
+        "end": {
+          "type": "free",
+          "x": 2598.7335,
+          "y": 901.5479,
+        },
+        "id": 1,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [
+          {
+            "radius_m": 1498,
+            "x": 1499.2861,
+            "y": 2,
+          },
+        ],
+        "power": "auto",
+        "start": {
+          "type": "free",
+          "x": 0,
+          "y": 2,
+        },
+        "tracks": 1,
+        "use": "running",
+      },
+      {
+        "bed": "auto",
+        "directions": [
+          "back",
+        ],
+        "end": {
+          "type": "free",
+          "x": 2601.2665,
+          "y": 898.4521,
+        },
+        "id": 13,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [
+          {
+            "radius_m": 1502,
+            "x": 1500.7139,
+            "y": -2,
+          },
+        ],
+        "power": "auto",
+        "start": {
+          "type": "free",
+          "x": 0,
+          "y": -2,
+        },
+        "tracks": 1,
+        "use": "running",
+      },
+    ],
+    "yards": [
+      {
+        "charging": false,
+        "cleaning": false,
+        "id": 11,
+        "name": "",
+        "tracks": [
+          1,
+          13,
+        ],
+      },
+      {
+        "charging": false,
+        "cleaning": false,
+        "id": 12,
+        "name": "",
+        "tracks": [
+          3,
+        ],
+      },
+    ],
+  },
+  "ids": [
+    1,
+    13,
+  ],
+}
+`;
+
+exports[`track editing, more > gives a track's heading at a chainage as a station's rotation 1`] = `
+[
+  0,
+  0,
+  16.6,
+  24.52,
+  17.82,
+]
+`;
+
+exports[`track editing, more > join > carries over what lies on the second track, its single-track stretches and its profile 1`] = `
+{
+  "doc": {
+    "accepted": [
+      {
+        "kind": "gradient",
+        "reason": "b",
+        "track": 1,
+        "x": 800,
+        "y": 0,
+      },
+      {
+        "kind": "gradient",
+        "reason": "a",
+        "track": 1,
+        "x": 100,
+        "y": 0,
+      },
+    ],
+    "mode": "regional_rail",
+    "origin": [
+      7,
+      50.9,
+    ],
+    "signals": [
+      {
+        "at": {
+          "line": 0,
+          "s": 600,
+          "track": 1,
+          "type": "track",
+        },
+        "facing": 1,
+        "id": 7,
+        "kind": "main",
+        "name": "",
+      },
+      {
+        "at": {
+          "line": 0,
+          "s": 100,
+          "track": 1,
+          "type": "track",
+        },
+        "facing": 1,
+        "id": 8,
+        "kind": "main",
+        "name": "",
+      },
+    ],
+    "signals_removed": [
+      {
+        "at": {
+          "line": 1,
+          "s": 900,
+          "track": 1,
+          "type": "track",
+        },
+        "facing": -1,
+      },
+    ],
+    "stations": [],
+    "switches": [
+      {
+        "direction": 1,
+        "element": "db-ew-300-1-9",
+        "flip": false,
+        "id": 5,
+        "kind": "crossover",
+        "s": 300,
+        "side": 1,
+        "track": 1,
+      },
+      {
+        "direction": 1,
+        "element": "db-ew-300-1-9",
+        "flip": false,
+        "id": 6,
+        "kind": "crossover",
+        "s": 800,
+        "side": 1,
+        "track": 1,
+      },
+    ],
+    "tracks": [
+      {
+        "bed": "auto",
+        "design_profile": {
+          "length_m": 1000,
+          "pvis": [
+            {
+              "curve_m": 0,
+              "s_m": 0,
+              "z_m": 1,
+            },
+            {
+              "curve_m": 0,
+              "s_m": 500,
+              "z_m": 2,
+            },
+            {
+              "curve_m": 0,
+              "s_m": 500,
+              "z_m": 2,
+            },
+            {
+              "curve_m": 0,
+              "s_m": 1000,
+              "z_m": 3,
+            },
+          ],
+        },
+        "end": {
+          "type": "free",
+          "x": 1000,
+          "y": 0,
+        },
+        "id": 1,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [],
+        "power": "auto",
+        "radius_end_m": null,
+        "single": [
+          [
+            100,
+            200,
+          ],
+          [
+            550,
+            650,
+          ],
+        ],
+        "start": {
+          "type": "free",
+          "x": 0,
+          "y": 0,
+        },
+        "tracks": 2,
+        "use": "running",
+      },
+    ],
+    "yards": [
+      {
+        "charging": false,
+        "cleaning": false,
+        "id": 9,
+        "name": "",
+        "tracks": [
+          1,
+        ],
+      },
+      {
+        "charging": false,
+        "cleaning": false,
+        "id": 10,
+        "name": "",
+        "tracks": [
+          1,
+        ],
+      },
+      {
+        "charging": false,
+        "cleaning": false,
+        "id": 11,
+        "name": "",
+        "tracks": [
+          3,
+        ],
+      },
+    ],
+  },
+  "ids": [
+    1,
+  ],
+}
+`;
+
+exports[`track editing, more > keeps a station off a curve tighter than its innermost track may follow, by its platforms 1`] = `
+[
+  [
+    2,
+    0,
+    101.8,
+  ],
+  [
+    0,
+    1,
+    105,
+  ],
+  [
+    1,
+    1,
+    108.7,
+  ],
+  [
+    2,
+    1,
+    108.7,
+  ],
+  [
+    0,
+    2,
+    111.9,
+  ],
+]
+`;
+
+exports[`track editing, more > more of split and join > cuts a profile whose length is 0 but has points 1`] = `
+[
+  {
+    "length_m": 1000,
+    "pvis": [
+      {
+        "curve_m": 0,
+        "s_m": 0,
+        "z_m": 1,
+      },
+      {
+        "curve_m": 100,
+        "s_m": 0,
+        "z_m": 5,
+      },
+      {
+        "curve_m": 0,
+        "s_m": 1000,
+        "z_m": 3.5,
+      },
+    ],
+  },
+  {
+    "length_m": 1000,
+    "pvis": [
+      {
+        "curve_m": 0,
+        "s_m": 0,
+        "z_m": 3.5,
+      },
+      {
+        "curve_m": 0,
+        "s_m": 0,
+        "z_m": 2,
+      },
+      {
+        "curve_m": 0,
+        "s_m": 1000,
+        "z_m": 2,
+      },
+    ],
+  },
+]
+`;
+
+exports[`track editing, more > puts a station on a curve to the right, turning right 1`] = `
+{
+  "doc": {
+    "mode": "metro",
+    "origin": [
+      7,
+      50.9,
+    ],
+    "stations": [
+      {
+        "curve_radius_m": -600,
+        "id": 2,
+        "island_platforms": 1,
+        "level": "street",
+        "name": "Riverside",
+        "platform_length_m": 120,
+        "rotation_deg": -19.64,
+        "side_platforms": 0,
+        "x": 1487.51,
+        "y": -35,
+      },
+    ],
+    "switches": [],
+    "tracks": [
+      {
+        "bed": "auto",
+        "design_profile": undefined,
+        "end": {
+          "end": 0,
+          "station": 2,
+          "tracks": [
+            0,
+            1,
+          ],
+          "type": "station",
+        },
+        "id": 1,
+        "lead_end_m": 138.72,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [],
+        "power": "auto",
+        "radius_end_m": null,
+        "start": {
+          "type": "free",
+          "x": 0,
+          "y": 0,
+        },
+        "station_curve_end_m": 103.72,
+        "tracks": 2,
+        "use": "running",
+      },
+      {
+        "bed": "auto",
+        "design_profile": undefined,
+        "end": {
+          "type": "free",
+          "x": 2600,
+          "y": -900,
+        },
+        "id": 3,
+        "lead_end_m": 30,
+        "lead_start_m": 138.72,
+        "level": "street",
+        "name": "Main",
+        "points": [],
+        "power": "auto",
+        "radius_start_m": null,
+        "start": {
+          "end": 1,
+          "station": 2,
+          "tracks": [
+            0,
+            1,
+          ],
+          "type": "station",
+        },
+        "station_curve_start_m": 103.72,
+        "tracks": 2,
+        "use": "running",
+      },
+    ],
+  },
+  "ids": [
+    1,
+    3,
+  ],
+}
+`;
+
+exports[`track editing, more > puts a station with side platforms and an island on a curve, if the curve is wide enough 1`] = `
+[
+  {
+    "doc": {
+      "mode": "metro",
+      "origin": [
+        7,
+        50.9,
+      ],
+      "stations": [
+        {
+          "curve_radius_m": 2000,
+          "id": 2,
+          "island_platforms": 1,
+          "level": "street",
+          "name": "Riverside",
+          "platform_length_m": 100,
+          "rotation_deg": 19.64,
+          "side_platforms": 2,
+          "x": 1458.44,
+          "y": 116.41,
+        },
+      ],
+      "switches": [],
+      "tracks": [
+        {
+          "bed": "auto",
+          "design_profile": undefined,
+          "end": {
+            "end": 0,
+            "station": 2,
+            "tracks": [
+              1,
+              2,
+            ],
+            "type": "station",
+          },
+          "id": 1,
+          "lead_end_m": 619.73,
+          "lead_start_m": 30,
+          "level": "street",
+          "name": "Main",
+          "points": [],
+          "power": "auto",
+          "radius_end_m": null,
+          "start": {
+            "type": "free",
+            "x": 0,
+            "y": 0,
+          },
+          "station_curve_end_m": 602.73,
+          "tracks": 2,
+          "use": "running",
+        },
+        {
+          "bed": "auto",
+          "design_profile": undefined,
+          "end": {
+            "type": "free",
+            "x": 2600,
+            "y": 900,
+          },
+          "id": 3,
+          "lead_end_m": 30,
+          "lead_start_m": 619.73,
+          "level": "street",
+          "name": "Main",
+          "points": [],
+          "power": "auto",
+          "radius_start_m": null,
+          "start": {
+            "end": 1,
+            "station": 2,
+            "tracks": [
+              1,
+              2,
+            ],
+            "type": "station",
+          },
+          "station_curve_start_m": 602.73,
+          "tracks": 2,
+          "use": "running",
+        },
+      ],
+    },
+    "ids": [
+      1,
+      3,
+    ],
+  },
+  {
+    "doc": {
+      "mode": "metro",
+      "origin": [
+        7,
+        50.9,
+      ],
+      "stations": [
+        {
+          "curve_radius_m": 2000,
+          "id": 2,
+          "island_platforms": 1,
+          "level": "street",
+          "name": "Riverside",
+          "platform_length_m": 100,
+          "rotation_deg": 19.64,
+          "side_platforms": 1,
+          "x": 1458.44,
+          "y": 116.41,
+        },
+      ],
+      "switches": [],
+      "tracks": [
+        {
+          "bed": "auto",
+          "design_profile": undefined,
+          "end": {
+            "end": 0,
+            "station": 2,
+            "tracks": [
+              0,
+              1,
+            ],
+            "type": "station",
+          },
+          "id": 1,
+          "lead_end_m": 619.73,
+          "lead_start_m": 30,
+          "level": "street",
+          "name": "Main",
+          "points": [],
+          "power": "auto",
+          "radius_end_m": null,
+          "start": {
+            "type": "free",
+            "x": 0,
+            "y": 0,
+          },
+          "station_curve_end_m": 602.73,
+          "tracks": 2,
+          "use": "running",
+        },
+        {
+          "bed": "auto",
+          "design_profile": undefined,
+          "end": {
+            "type": "free",
+            "x": 2600,
+            "y": 900,
+          },
+          "id": 3,
+          "lead_end_m": 30,
+          "lead_start_m": 619.73,
+          "level": "street",
+          "name": "Main",
+          "points": [],
+          "power": "auto",
+          "radius_start_m": null,
+          "start": {
+            "end": 1,
+            "station": 2,
+            "tracks": [
+              0,
+              1,
+            ],
+            "type": "station",
+          },
+          "station_curve_start_m": 602.73,
+          "tracks": 2,
+          "use": "running",
+        },
+      ],
+    },
+    "ids": [
+      1,
+      3,
+    ],
+  },
+]
+`;
+
+exports[`track editing, more > split > cuts a profile that is flat or has no points, and leaves a track without one as it was 1`] = `
+[
+  {
+    "length_m": 1000,
+    "pvis": [
+      {
+        "curve_m": 0,
+        "s_m": 0,
+        "z_m": 4,
+      },
+      {
+        "curve_m": 0,
+        "s_m": 500,
+        "z_m": 6,
+      },
+      {
+        "curve_m": 0,
+        "s_m": 1000,
+        "z_m": 6,
+      },
+    ],
+  },
+  {
+    "length_m": 1000,
+    "pvis": [
+      {
+        "curve_m": 0,
+        "s_m": 0,
+        "z_m": 6,
+      },
+      {
+        "curve_m": 0,
+        "s_m": 1000,
+        "z_m": 6,
+      },
+    ],
+  },
+]
+`;
+
+exports[`track editing, more > split > cuts the design profile, and moves merges, removed signals and accepted findings past the split 1`] = `
+{
+  "doc": {
+    "accepted": [
+      {
+        "kind": "gradient",
+        "reason": "before",
+        "track": 1,
+        "x": 200,
+        "y": 0,
+      },
+      {
+        "kind": "gradient",
+        "reason": "after",
+        "track": 8,
+        "x": 1800,
+        "y": 0,
+      },
+      {
+        "kind": "curve",
+        "reason": "other track",
+        "track": 2,
+        "x": 1800,
+        "y": 0,
+      },
+    ],
+    "mode": "regional_rail",
+    "origin": [
+      7,
+      50.9,
+    ],
+    "signals_removed": [
+      {
+        "at": {
+          "line": 0,
+          "s": 300,
+          "track": 1,
+          "type": "track",
+        },
+        "facing": 1,
+      },
+      {
+        "at": {
+          "line": 1,
+          "s": 700,
+          "track": 8,
+          "type": "track",
+        },
+        "facing": -1,
+      },
+      {
+        "at": {
+          "station": 3,
+          "track": 0,
+          "type": "station",
+          "x": 0,
+        },
+        "facing": 1,
+      },
+    ],
+    "stations": [],
+    "switches": [
+      {
+        "direction": 1,
+        "element": "db-ew-300-1-9",
+        "flip": false,
+        "id": 5,
+        "kind": "merge",
+        "s": 0,
+        "side": 1,
+        "track": 8,
+      },
+      {
+        "direction": -1,
+        "element": "db-ew-300-1-9",
+        "flip": false,
+        "id": 6,
+        "kind": "merge",
+        "s": 0,
+        "side": 1,
+        "track": 1,
+      },
+      {
+        "direction": 1,
+        "element": "db-ew-300-1-9",
+        "flip": false,
+        "id": 7,
+        "kind": "merge",
+        "s": 0,
+        "side": 1,
+        "track": 4,
+      },
+    ],
+    "tracks": [
+      {
+        "bed": "auto",
+        "design_profile": {
+          "length_m": 1000,
+          "pvis": [
+            {
+              "curve_m": 0,
+              "s_m": 0,
+              "z_m": 10,
+            },
+            {
+              "curve_m": 200,
+              "s_m": 600,
+              "z_m": 16,
+            },
+            {
+              "curve_m": 0,
+              "s_m": 1000,
+              "z_m": 12,
+            },
+          ],
+        },
+        "end": {
+          "level": "street",
+          "type": "free",
+          "x": 998.3999,
+          "y": 0.0003,
+        },
+        "id": 1,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [],
+        "power": "auto",
+        "radius_end_m": null,
+        "single": [
+          [
+            100,
+            200,
+          ],
+        ],
+        "start": {
+          "type": "free",
+          "x": 0,
+          "y": 0,
+        },
+        "tracks": 2,
+        "use": "running",
+      },
+      {
+        "bed": "auto",
+        "design_profile": {
+          "length_m": 1000,
+          "pvis": [
+            {
+              "curve_m": 0,
+              "s_m": 0,
+              "z_m": 12,
+            },
+            {
+              "curve_m": 0,
+              "s_m": 400,
+              "z_m": 8,
+            },
+            {
+              "curve_m": 0,
+              "s_m": 1000,
+              "z_m": 8,
+            },
+          ],
+        },
+        "end": {
+          "type": "free",
+          "x": 2000,
+          "y": 0,
+        },
+        "id": 8,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [],
+        "power": "auto",
+        "radius_start_m": null,
+        "single": [
+          [
+            500,
+            600,
+          ],
+        ],
+        "start": {
+          "level": "street",
+          "type": "free",
+          "x": 998.3999,
+          "y": 0.0003,
+        },
+        "tracks": 2,
+        "use": "running",
+      },
+    ],
+  },
+  "ids": [
+    1,
+    8,
+  ],
+}
+`;
+
+exports[`track editing, more > split > refuses an unknown track, a ramp and a single-track stretch 1`] = `
+{
+  "doc": {
+    "mode": "regional_rail",
+    "origin": [
+      7,
+      50.9,
+    ],
+    "stations": [],
+    "switches": [],
+    "tracks": [
+      {
+        "bed": "auto",
+        "design_profile": undefined,
+        "end": {
+          "level": "street",
+          "type": "free",
+          "x": 968.4479,
+          "y": 0.0002,
+        },
+        "id": 1,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [],
+        "power": "auto",
+        "radius_end_m": null,
+        "single": [
+          [
+            300,
+            400,
+          ],
+        ],
+        "start": {
+          "type": "free",
+          "x": 0,
+          "y": 0,
+        },
+        "tracks": 2,
+        "use": "running",
+      },
+      {
+        "bed": "auto",
+        "design_profile": undefined,
+        "end": {
+          "type": "free",
+          "x": 2000,
+          "y": 0,
+        },
+        "id": 2,
+        "lead_end_m": 30,
+        "lead_start_m": 30,
+        "level": "street",
+        "name": "Main",
+        "points": [
+          {
+            "level": "elevated",
+            "x": 1500,
+            "y": 0,
+          },
+        ],
+        "power": "auto",
+        "radius_start_m": null,
+        "start": {
+          "level": "street",
+          "type": "free",
+          "x": 968.4479,
+          "y": 0.0002,
+        },
+        "tracks": 2,
+        "use": "running",
+      },
+    ],
+  },
+  "ids": [
+    1,
+    2,
+  ],
+  "movedM": 265,
+}
+`;

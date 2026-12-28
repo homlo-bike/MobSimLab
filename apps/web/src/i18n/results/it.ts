@@ -9,8 +9,6 @@ export const resultsIt = {
   "results.recalculate": "Ricalcola",
   "results.recalculating": "Ricalcolo in corso…",
   "results.saveFailed": "Impossibile salvarlo con il progetto: {error}",
-  "results.notCalculated": "Non ancora calcolato: da questa ferrovia non è stato ancora calcolato nulla.",
-  "results.calculate": "Calcola",
   "results.noRun":
     "Nessuna simulazione completa di {scenario} finora: i passeggeri vengono dalle stime per formula finché non ne è stata eseguita una.",
   "results.openSimLab": "Apri Sim Lab",
@@ -33,4 +31,9 @@ export const resultsIt = {
   "results.done": "Fatto",
   "results.staleBar":
     "Tabelle, costi, orari e schema non sono aggiornati: il progetto è cambiato dopo il calcolo.",
+  "results.notCalculated": "Non ancora calcolato: da questa ferrovia non è stato ancora calcolato nulla.",
+  "results.notCalculatedRun":
+    "Non ancora calcolato: da questa ferrovia non è stato ancora calcolato nulla. Esegui in Sim Lab per calcolarlo.",
+  "results.staleBarRun":
+    "Tabelle, costi, orari e schema non sono aggiornati: il progetto è cambiato dopo il calcolo. Esegui in Sim Lab per aggiornarli.",
 } satisfies ResultsMessages;

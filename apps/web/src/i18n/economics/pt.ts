@@ -70,7 +70,8 @@ export const economicsPt = {
   "ben.title": "Benefícios",
   "ben.intro":
     "Estimativas de acesso, passageiros e ganhos económicos. Baixo, médio e alto são os percentis 10, 50 e 90.",
-  "ben.noStations": "Ainda não há estações. Desenhe uma linha de rua ou publique linhas ferroviárias.",
+  "ben.noStations":
+    "Ainda não há estações. Desenhe uma linha viária ou execute as linhas ferroviárias no Sim Lab.",
   "ben.timesFailed": "Os tempos de viagem falharam: {error}",
   "ben.show": "Mostrar",
   "ben.allLines": "Todas as linhas",
@@ -308,7 +309,7 @@ export const economicsPt = {
   "dem.step.skims": "Tempos de viagem",
   "dem.step.feedback": "Viagens e tráfego",
   "dem.step.assignment": "Carregamentos do transporte público",
-  "dem.block.noLines": "Publique primeiro uma linha.",
+  "dem.block.noLines": "Execute primeiro as linhas no Sim Lab.",
   "dem.block.noZones": "Não há zonas.",
   "dem.block.noWorldBank":
     "Banco Mundial indisponível ({error}): os valores do tempo não podem ser definidos.",
@@ -369,7 +370,7 @@ export const economicsPt = {
     "As zonas do modelo de demanda. Informe as pessoas, empregos e lugares de uma zona na aba Tabelas (Modelo de demanda).",
   "dzone.own": "{count} zonas próprias.",
   "dzone.auto": "{count} hexágonos automáticos a menos de {buffer} m das linhas.",
-  "dzone.none": "Ainda não há zonas: publique uma linha ou envie zonas na aba Tabelas.",
+  "dzone.none": "Ainda não há zonas: execute as linhas no Sim Lab ou carregue zonas na aba Tabelas.",
   "dzone.distanceTitle": "Distância até a paragem mais próxima",
   "dzone.under": "menos de {m} m",
   "dzone.between": "{a}–{b} m",

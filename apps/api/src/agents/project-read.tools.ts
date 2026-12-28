@@ -581,7 +581,7 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
         title: "Get cost tables",
         description:
           "The Tables tab's cost estimate of the project, worked out now from its saved drawing as the cost tables " +
-          "work it out after Recalculate: the railway built with its terrain heights and its service lines published, " +
+          "work it out after a Run in Sim Lab: the railway built with its terrain heights and its service lines published, " +
           "the street lines, the cable car and ferry lines, priced at the country's prices in the project's currency. " +
           "Gives construction and operating totals a year (low, central, high), the country, currency, income group " +
           "and price factors (per_intl: currency units per base-year international $; per_usd: per base-year US$), " +
@@ -627,7 +627,7 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
         title: "Get benefit tables",
         description:
           "The Tables tab's benefit estimate of the project, worked out now from its saved data as the benefit tables " +
-          "work it out after Recalculate: each station's zone (people, jobs, students from OpenStreetMap buildings and " +
+          "work it out after a Run in Sim Lab: each station's zone (people, jobs, students from OpenStreetMap buildings and " +
           "places, WorldPop and the GIS tab's regions), the travel times with and without each line from the journey " +
           "planner, the cost estimate's spending, and the riders of the Ridership step of the base scenario's " +
           "latest full simulation once one has run. Gives a row per line, per mode and the total with every metric as low, medium and high " +
@@ -672,7 +672,7 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
         title: "Get network tables",
         description:
           "The Tables tab's network tables of the project, worked out now from its saved data as the page works them " +
-          "out after Recalculate: each line's facts (length, stops, spacing, trip time, speed, peak and off-peak " +
+          "out after a Run in Sim Lab: each line's facts (length, stops, spacing, trip time, speed, peak and off-peak " +
           "headways, first and last departure, service hours, trips a day, vehicles in service and fleet, vehicle, " +
           "places, capacity an hour, vehicle-hours and km a year), the infrastructure quantities per rail mode and " +
           "per street line, each line's weekday riders from the benefit tables (low, medium, high), and the energy " +
@@ -709,7 +709,7 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
         title: "Get fare revenue tables",
         description:
           "The Tables tab's fare revenue table of the project, worked out now from its saved data as the page works " +
-          "it out after Recalculate: boardings a year from the benefit tables, the fare structure the project chose " +
+          "it out after a Run in Sim Lab: boardings a year from the benefit tables, the fare structure the project chose " +
           "(flat, zonal with the Schematic tab's tariff zones, or distance-based) and its fare values, per line, per " +
           "mode and in total (boardings before and after the fare's effect, average single fare and fare paid, trip " +
           "length and zones, fares paid, cost of collecting them and net revenue in the first year, each low, medium " +
@@ -746,7 +746,7 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
         title: "Get appraisal",
         description:
           "The Tables tab's appraisal of the project, worked out now from its saved data as the page works it out " +
-          "after Recalculate, from the cost, benefit, fare revenue and energy tables, the country's facts, the demand " +
+          "after a Run in Sim Lab, from the cost, benefit, fare revenue and energy tables, the country's facts, the demand " +
           "run the project picked and the project's appraisal settings: ENPV, ERR, BCR, FNPV and FIRR per line, per " +
           "mode and in total (Monte Carlo low, medium, high, with the medium case's benefits and costs), the cash " +
           "flow by year, the tornado chart, switching values and standard tests, the multi-criteria ranking of the " +

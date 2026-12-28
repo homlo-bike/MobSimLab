@@ -43,6 +43,7 @@ export const simlabId: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "Simulasi tersimpan",
   "simlab.showInTables": "Tampilkan di Tabel",
   "simlab.shownInTables": "Tampil di Tabel",
+  "simlab.runRecord": "Catatan run",
   "simlab.none": "Belum ada simulasi tersimpan.",
   "simlab.tag": "Skenario: {name}",
   "simlab.tagHidden":

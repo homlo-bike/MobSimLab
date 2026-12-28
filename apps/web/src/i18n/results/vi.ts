@@ -9,8 +9,6 @@ export const resultsVi = {
   "results.recalculate": "Tính lại",
   "results.recalculating": "Đang tính lại…",
   "results.saveFailed": "Không thể lưu cùng dự án: {error}",
-  "results.notCalculated": "Chưa tính: chưa có gì được tính từ tuyến đường sắt này.",
-  "results.calculate": "Tính",
   "results.noRun":
     "Chưa có mô phỏng đầy đủ cho {scenario}: lượng hành khách lấy từ ước tính theo công thức cho đến khi chạy một mô phỏng.",
   "results.openSimLab": "Mở Sim Lab",
@@ -32,4 +30,9 @@ export const resultsVi = {
   "results.waitingMapData": "Đang chờ dữ liệu bản đồ từ OpenStreetMap",
   "results.done": "Xong",
   "results.staleBar": "Bảng, chi phí, lịch chạy tàu và sơ đồ đã cũ: dự án đã thay đổi kể từ khi tính.",
+  "results.notCalculated": "Chưa tính: chưa có gì được tính từ tuyến đường sắt này.",
+  "results.notCalculatedRun":
+    "Chưa tính: chưa có gì được tính từ tuyến đường sắt này. Chạy trong Sim Lab để tính.",
+  "results.staleBarRun":
+    "Bảng, chi phí, lịch chạy tàu và sơ đồ đã cũ: dự án đã thay đổi kể từ khi tính. Chạy trong Sim Lab để cập nhật.",
 } satisfies ResultsMessages;

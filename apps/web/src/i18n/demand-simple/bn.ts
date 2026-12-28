@@ -9,5 +9,5 @@ export const demandSimpleBn: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "কর্মদিবসে যাত্রা",
   "dem2.quick": "দ্রুত অনুমান",
   "dem2.fromRegions": "{count}টি জোন আপনার অঞ্চলের সংখ্যা ব্যবহার করে।",
-  "dzone2.none": "এখনও কোনো জোন নেই: একটি লাইন প্রকাশ করুন।",
+  "dzone2.none": "এখনো কোনো জোন নেই: লাইনগুলো Sim Lab-এ চালান।",
 };

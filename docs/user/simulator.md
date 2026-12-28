@@ -7,7 +7,7 @@ To run your street lines in traffic, from their depots and back, see [Road simul
 ## Start
 
 1. Open a project and click **Simulator** in the top bar. **Test the system** is the first view of the panel.
-2. The test always runs on what is drawn in the project: the railway drawn in the [railway tool](railway-tool.md) and its service lines, and the project's [street lines](street-line-tool.md), as saved. The test builds the railway with its terrain heights, as the Tables tab does, and plans the lines as **Publish timetable** does: same stops, train, headways, peaks and stabling. Lines without two stops or a train are left out. **Run the test** needs a service line with at least two stops and a train, or a routed street line with at least two stops; until then the panel says what is missing. A drawing with errors is not tested; the panel says to fix it in the railway tool first. You do not need to publish the timetable first.
+2. The test always runs on what is drawn in the project: the railway drawn in the [railway tool](railway-tool.md) and its service lines, and the project's [street lines](street-line-tool.md), as saved. The test builds the railway with its terrain heights, as the Tables tab does, and plans the lines as the railway tool's service lines are planned: same stops, train, headways, peaks and stabling. Lines without two stops or a train are left out. **Run the test** needs a service line with at least two stops and a train, or a routed street line with at least two stops; until then the panel says what is missing. A drawing with errors is not tested; the panel says to fix it in the railway tool first. You do not need to publish the timetable first.
 3. Pick a **period**: morning peak 07:00–09:00, midday 11:00–13:00, evening peak 16:00–18:00, evening 20:00–22:00, or **Other** to type the times.
 4. Leave **Passenger loads** on to see how full the vehicles get (see below).
 5. Leave **Also find the most trains each line can carry** on to try other frequencies (it takes longer: one more test per frequency).
@@ -23,6 +23,8 @@ Owners and Editors of the project can also click **Run on the server and save**.
 - If the worker stops in the middle (a restart of the server), the run is marked **Failed** with a note to start it again.
 - **Run again** (Owners and Editors) runs an open saved run again with its own network, period and settings and replaces its result; it moves to the top of the list with your name.
 - **Delete** (Owners and Editors) removes the run and its result for everyone, after you confirm. A run that is still going is stopped.
+- **Run record** under a saved simulation that is no longer going (every member; not in the static viewer) downloads `run-record-<id>.json`: what went into it, so a result can be traced and checked later. It names the app version, the project and its modes, the scenario, who started the run and when it started and ended, the version and save time of each drawing of the project when it started, its settings (scope, periods, checks, network), the steps asked for and the ones done or failed, every preference value, and the assumptions whose value differs from the assumption library, as **Project preferences → Assumptions report** lists them, with the library's value and sources. A simulation started before runs kept their record has only the run's own details, and the file says so.
+  After **Run again** the record names the app version the run ran on that time; a simulation resumed on another app version also lists the versions it went on with.
 
 Runs wait their turn: the server runs as many at the same time as it has background workers (`MOBSIMLAB_SIM_WORKERS` in `.env`, 1 by default), and the others show **Waiting** until a worker is free. A running simulation uses every core of the server: the runs of the rail kernel for one check (the clean run and the runs with random delays) go side by side, each with its own seed, so the result is the same on any number of cores. The worker runs at a lower priority (`MOBSIMLAB_SIM_NICE`, 10 by default), so the app and the database stay responsive; `MOBSIMLAB_SIM_THREADS` caps how many kernel runs go at once.
 
@@ -113,7 +115,7 @@ The replay is worked out when the test has finished; on a large network this tak
 - `return_offset_s`: `null` to let the planner choose;
 - `priority` (optional, 0 when absent): where lines share track, a train of a higher number keeps its time and a lower one waits in a station for it to pass. Service lines take it from their mode: 4 high-speed, 3 long-distance, 2 regional, 1 commuter rail, 0 the rest.
 
-A lines file can also hold the railway tool's service lines, `{"service_lines": [ ... ]}`, in the form **Publish timetable** sends them to the planner (`rail_plan::ServiceLine`). Each may give `dwell_s`, `turnback_s`, `supplement_share`, `accel_ms2` and `decel_ms2`; absent ones take the mode's values.
+A lines file can also hold the railway tool's service lines, `{"service_lines": [ ... ]}`, in the form Run sends them to the planner (`rail_plan::ServiceLine`). Each may give `dwell_s`, `turnback_s`, `supplement_share`, `accel_ms2` and `decel_ms2`; absent ones take the mode's values.
 
 ## Not yet
 

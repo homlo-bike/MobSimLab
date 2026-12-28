@@ -9,8 +9,6 @@ export const resultsSw = {
   "results.recalculate": "Kokotoa upya",
   "results.recalculating": "Inakokotoa upya…",
   "results.saveFailed": "Haikuweza kuhifadhiwa pamoja na mradi: {error}",
-  "results.notCalculated": "Bado haijakokotolewa: hakuna kilichokokotolewa kutoka kwa reli hii bado.",
-  "results.calculate": "Kokotoa",
   "results.noRun":
     "Bado hakuna uigaji kamili wa {scenario}: idadi ya abiria inatoka kwenye makadirio ya fomula hadi mmoja uendeshwe.",
   "results.openSimLab": "Fungua Sim Lab",
@@ -33,4 +31,9 @@ export const resultsSw = {
   "results.done": "Imekamilika",
   "results.staleBar":
     "Majedwali, gharama, ratiba na mchoro vimepitwa na wakati: mradi umebadilika tangu vilipokokotolewa.",
+  "results.notCalculated": "Bado haijakokotolewa: hakuna kilichokokotolewa kutoka kwa reli hii bado.",
+  "results.notCalculatedRun":
+    "Bado haijakokotolewa: hakuna kilichokokotolewa kutoka kwa reli hii bado. Endesha katika Sim Lab kuikokotoa.",
+  "results.staleBarRun":
+    "Majedwali, gharama, ratiba na mchoro vimepitwa na wakati: mradi umebadilika tangu vilipokokotolewa. Endesha katika Sim Lab kuzisasisha.",
 } satisfies ResultsMessages;

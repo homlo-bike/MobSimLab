@@ -382,6 +382,11 @@ impl PyStreetCoSim {
     fn crossing_states(&self) -> PyResult<String> {
         serde_json::to_string(&self.sim.crossing_states()).map_err(json_err)
     }
+
+    /// Purpose: the level crossings on the given street stretches (indices), as JSON (a list of ids).
+    fn street_crossings(&self, stretches: Vec<usize>) -> PyResult<String> {
+        serde_json::to_string(&self.sim.street_crossings(&stretches)).map_err(json_err)
+    }
 }
 
 #[pymodule]

@@ -11,5 +11,5 @@ export const demandSimpleEn = {
   "dem2.trips": "Trips a weekday",
   "dem2.quick": "Quick estimate",
   "dem2.fromRegions": "{count} zones use your region numbers.",
-  "dzone2.none": "No zones yet: publish a line.",
+  "dzone2.none": "No zones yet: run the lines in Sim Lab.",
 };

@@ -43,6 +43,7 @@ export const simlabUk: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "Збережені моделювання",
   "simlab.showInTables": "Показати в Таблицях",
   "simlab.shownInTables": "Показано в Таблицях",
+  "simlab.runRecord": "Запис запуску",
   "simlab.none": "Збережених моделювань ще немає.",
   "simlab.tag": "Сценарій: {name}",
   "simlab.tagHidden": "Мапа не може перейти до сценарію цього запуску, {name}: його архівовано або видалено.",

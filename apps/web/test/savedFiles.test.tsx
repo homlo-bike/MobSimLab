@@ -137,9 +137,9 @@ describe("Project preferences → Saved project files", () => {
     expect(onGo).toHaveBeenCalledWith({ tab: "simulator" });
   });
 
-  it("says that worked-out results are out of date and recalculates them when asked", async () => {
+  it("says that worked-out results are out of date and opens Sim Lab to run them again", async () => {
     const api = { mslabContents: vi.fn(async () => rows) };
-    const onRecalculate = vi.fn();
+    const onOpenSimLab = vi.fn();
     const section = (stale: boolean) => (
       <SavedFilesSection
         api={api}
@@ -147,17 +147,31 @@ describe("Project preferences → Saved project files", () => {
         preferences={{ values: {} }}
         editable
         onPreferences={() => {}}
-        onRecalculate={stale ? onRecalculate : null}
+        stale={stale}
+        onOpenSimLab={onOpenSimLab}
       />
     );
     const shown = render(section(false));
     const results = "Worked-out results (timetables, tables, GIS, schematic)";
     await waitFor(() => item(results));
-    expect(within(item(results)).queryByRole("button", { name: "Recalculate" })).toBeNull();
+    expect(within(item(results)).queryByRole("button", { name: "Open Sim Lab" })).toBeNull();
     shown.rerender(section(true));
     expect(within(item(results)).getByRole("status").textContent).toMatch(/^Out of date/);
-    fireEvent.click(within(item(results)).getByRole("button", { name: "Recalculate" }));
-    expect(onRecalculate).toHaveBeenCalledTimes(1);
+    fireEvent.click(within(item(results)).getByRole("button", { name: "Open Sim Lab" }));
+    expect(onOpenSimLab).toHaveBeenCalledTimes(1);
+    // Viewers see that it is out of date too, without the way to run.
+    shown.rerender(
+      <SavedFilesSection
+        api={api}
+        projectId="p1"
+        preferences={{ values: {} }}
+        editable={false}
+        onPreferences={() => {}}
+        stale
+      />,
+    );
+    expect(within(item(results)).getByRole("status").textContent).toMatch(/^Out of date/);
+    expect(within(item(results)).queryByRole("button", { name: "Open Sim Lab" })).toBeNull();
   });
 
   it("opens the Climate section from the Update link of the location facts", async () => {

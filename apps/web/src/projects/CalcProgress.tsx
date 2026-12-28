@@ -178,19 +178,21 @@ export function CalcProgressBar({ projectId, onCancel }: { projectId: string; on
 }
 
 /**
- * Purpose: the notice of a railway nothing was worked out from yet, with the button that starts the
- * calculations.
+ * Purpose: the notice of a railway nothing was worked out from yet: Run in Sim Lab works it out, with the way there
+ * for those who may run (`onOpenSimLab`).
  */
-export function NotCalculatedNotice({ onCalculate }: { onCalculate: () => void }) {
+export function NotCalculatedNotice({ onOpenSimLab }: { onOpenSimLab: (() => void) | null }) {
   const { t } = useI18n();
   return (
     <div className="flex flex-col gap-1 text-xs" data-result-state="none">
       <p role="status" className="rounded bg-amber-50 px-2 py-1 text-amber-900">
-        {t("results.notCalculated")}
+        {t(onOpenSimLab ? "results.notCalculatedRun" : "results.notCalculated")}
       </p>
-      <button type="button" className="btn min-h-9 self-start text-sm" onClick={onCalculate}>
-        {t("results.calculate")}
-      </button>
+      {onOpenSimLab && (
+        <button type="button" className="btn min-h-9 self-start text-sm" onClick={onOpenSimLab}>
+          {t("results.openSimLab")}
+        </button>
+      )}
     </div>
   );
 }

@@ -610,9 +610,9 @@ describe("Demand model section", () => {
     expect(screen.queryByText(/have nobody living in them/)).toBeNull();
   });
 
-  it("asks for a published line first", () => {
+  it("asks to run the lines first", () => {
     render(<DemandSection {...props({ timetable: null, costs: null })} />);
-    expect(screen.getAllByText(/Publish a line first/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Run the lines in Sim Lab first/).length).toBeGreaterThan(0);
   });
 });
 

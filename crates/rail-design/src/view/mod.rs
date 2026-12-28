@@ -8,15 +8,15 @@
 
 use crate::design::Design;
 use crate::geom::{slice, Sample, P2};
-use crate::issue::Severity;
-use crate::model::{Anchor, Level, Network, TrackUse};
+use crate::model::{Anchor, Level, Network};
 use crate::params::{defaults, Element};
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
 mod cache;
 mod crossings;
 mod handles;
+mod members;
 mod signals;
 mod stations;
 mod tracks;
@@ -404,7 +404,6 @@ pub fn view_parts_checks(dz: &Design, cache: &mut ViewCache) -> ViewParts {
 
 /// Purpose: the view in parts, with every layer or only those of the checks (`checks_only`).
 fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
-    let net = &dz.network;
     cache.begin(dz.proj);
     let mut ly = Layers {
         proj: dz.proj,
@@ -480,245 +479,12 @@ fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
     // Edit handles.
     let handles = handles::handles(dz, &ly);
 
-    let stations: Vec<Value> = dz
-        .stations
-        .iter()
-        .zip(&net.stations)
-        .map(|(st, doc)| {
-            let layout: Vec<&str> = {
-                let mut v = Vec::new();
-                let mut plats = st.platforms.iter().peekable();
-                let mut tracks = st.tracks.iter().peekable();
-                // right to left: platforms and tracks interleave by offset
-                loop {
-                    match (plats.peek(), tracks.peek()) {
-                        (Some(pl), Some(tr)) if pl.n0 < tr.n => {
-                            v.push(if pl.island { "I" } else { "S" });
-                            plats.next();
-                        }
-                        (_, Some(_)) => {
-                            v.push("│");
-                            tracks.next();
-                        }
-                        (Some(pl), None) => {
-                            v.push(if pl.island { "I" } else { "S" });
-                            plats.next();
-                        }
-                        (None, None) => break,
-                    }
-                }
-                v
-            };
-            json!({
-                "id": doc.id, "name": doc.name, "tracks": st.tracks.len(),
-                "platform_edges": st.tracks.iter().filter(|t| t.platform_left || t.platform_right).count(),
-                "layout": layout.join(" "), "box_length_m": st.end_a(1) - st.end_a(0), "box_width_m": st.half_w * 2.0,
-                "platform_height_mm": dz.params_for(dz.station_mode(doc)).platform_height_mm, "lonlat": ly.ll(st.centre),
-                "mode": dz.station_mode(doc),
-                "shape": station_shape(st, dz.params_for(dz.station_mode(doc))),
-                "height": dz.heights.stations.get(&st.id).map(|h| json!({
-                    "rail_m": h.rail_m, "ground_min_m": h.ground_min_m, "ground_max_m": h.ground_max_m})),
-            })
-        })
-        .collect();
-
-    // Each track as JSON text.
-    let tracks = cache::tracks(dz, &mut ly);
-
-    let drawn_switches: std::collections::HashMap<u32, &crate::model::Switch> =
-        dz.network.switches.iter().map(|w| (w.id, w)).collect();
-    let switches: Vec<Value> = dz
-        .switches
-        .iter()
-        .map(|s| {
-            let mut v = json!({"id": s.id, "track": s.track, "label": s.label, "element": s.element, "kind": s.kind, "length_m": s.s1 - s.s0,
-                   "diverging_speed_kmh": s.turnout.diverging_kmh, "crossing_ratio_n": s.turnout.n, "radius_m": s.turnout.radius,
-                   "s0": s.s0, "s1": s.s1});
-            // The pin a save gives the switch: where it was built, local m, with its chainage (`SwitchPin`).
-            let drawn = drawn_switches.get(&s.id).filter(|w| w.kind != crate::model::SwitchKind::Merge);
-            if let (Some(w), Some(g)) = (drawn, dz.track(s.track)) {
-                let p = crate::geom::at_s(&g.centre, w.s).p;
-                v["pin"] = json!({"x": p.x, "y": p.y, "s": w.s});
-            }
-            v
-        })
-        .collect();
-
-    let issues: Vec<Value> = dz
-        .issues
-        .iter()
-        .map(|i| {
-            let mut v = json!({"severity": i.severity, "text": i.text, "msg": i.msg, "at": i.at.map(|a| ly.ll(a)), "ref_id": i.ref_id});
-            // What the editor stores when the planner accepts the finding, and their reason once they did.
-            if let (Some(kind), Some(at), Some(track)) = (i.accept, i.at, i.ref_id) {
-                v["accept"] = json!({"kind": kind, "track": track, "x": at.x, "y": at.y});
-            }
-            if let Some(reason) = &i.accepted {
-                v["accepted"] = json!(reason);
-            }
-            v
-        })
-        .collect();
-
-    let all: Vec<P2> = dz
-        .tracks
-        .iter()
-        .flat_map(|g| g.centre.iter().map(|q| q.p))
-        .chain(
-            dz.stations
-                .iter()
-                .flat_map(|s| [0u8, 1].into_iter().map(move |e| s.point(s.end_a(e), 0.0))),
-        )
-        .collect();
-    let bbox = if all.is_empty() {
-        Value::Null
-    } else {
-        let b = crate::geom::BBox::of(all);
-        let (sw, ne) = (ly.ll(b.min), ly.ll(b.max));
-        json!([sw[0], sw[1], ne[0], ne[1]])
-    };
-
-    let counts = json!({
-        "errors": dz.issues.iter().filter(|i| i.severity == Severity::Error).count(),
-        "warnings": dz.issues.iter().filter(|i| i.severity == Severity::Warning).count(),
-        "track_km": dz.tracks.iter().map(|g| g.length * g.ntracks as f64 - g.dropped.iter().chain(&g.merged).map(|d| d[1] - d[0]).sum::<f64>() - g.merged.iter().map(|d| d[1] - d[0]).sum::<f64>()).sum::<f64>() / 1000.0,
-        "route_km": dz.tracks.iter().filter(|g| dz.doc_track(g.id).is_some_and(|t| t.usage == TrackUse::Running)).map(|g| g.length).sum::<f64>() / 1000.0,
-    });
-
-    let crossings: Vec<Value> = dz.crossings.iter().map(|c| json!({
-        "id": c.id, "kind": format!("{:?}", c.kind).to_lowercase(), "tracks": c.tracks, "modes": c.modes,
-        "angle_deg": c.angle.to_degrees(), "ratio_n": 1.0 / c.angle.tan().max(1e-6), "lonlat": ly.ll(c.p),
-        "single_tracks": c.tracks.iter().all(|t| dz.track(*t).is_some_and(|g| g.ntracks == 1)),
-    })).collect();
-    let slip_elements: Vec<Value> = defaults()
-        .switches
-        .iter()
-        .filter(|s| matches!(s.element, crate::params::Element::SingleSlip | crate::params::Element::DoubleSlip))
-        .filter(|s| dz.switch_choice.uses(&s.id))
-        .map(|s| json!({"id": s.id, "label": s.label, "element": s.element, "crossing_ratio_n": s.crossing_ratio_n,
-                        "typical_modes": s.typical_modes, "diverging_speed_kmh": s.diverging_speed_kmh}))
-        .collect();
-
-    let level_crossings: Vec<Value> = dz
-        .level_crossings
-        .iter()
-        .map(|x| {
-            json!({
-                "id": x.id, "track": x.track, "mode": x.mode, "street": x.street, "class": x.class,
-                "angle_deg": x.angle.to_degrees(), "protection": x.protection, "standard": x.standard, "special_measures": x.special_measures,
-                "bus": x.bus, "trolley_wire": x.trolley_wire, "keep_clear_m": x.keep_clear_m, "path": x.path,
-                "approach_m": x.approach_m, "lonlat": ly.ll(x.p),
-            })
-        })
-        .collect();
-
-    let street_running: Vec<Value> = dz.street_running.iter().map(|r| json!({
-            "id": r.id, "track": r.track, "running": r.running, "speed_limit_kmh": r.speed_limit_kmh,
-            "length_m": r.to_m - r.from_m, "street": r.street.name, "class": r.street.class, "bus": r.street.bus,
-            "stops": r.stops, "way": r.street.way, "separated": r.separated, "source": r.source,
-            "bike_lane": r.street.bike_lane, "traffic_delay_share": r.traffic_delay_share,
-            "lonlat": dz.track(r.track).map(|g| ly.ll(crate::geom::at_s(&g.centre, (r.from_m + r.to_m) / 2.0).p)),
-        })).collect::<Vec<_>>();
-
-    let existing_joins: Vec<Value> = dz
-        .joins
-        .iter()
-        .map(|j| {
-            json!({
-                "track": j.track, "end": j.end, "way": j.way, "name": j.name, "railway": j.kind,
-                "continues": j.continues, "angle_deg": j.angle_deg, "lonlat": ly.ll(j.p),
-            })
-        })
-        .collect();
-    let existing_count = dz.existing.len();
-    let slips: Vec<Value> = dz
-        .slips
-        .iter()
-        .map(|s| {
-            json!({"crossing": s.crossing, "element": s.element, "kind": s.kind, "tracks": s.tracks,
-                   "routes": s.routes.len(), "diverging_speed_kmh": s.diverging_speed_kmh, "ok": s.ok})
-        })
-        .collect();
-
-    let rest = json!({
-        "connections": conn_out,
-        "handles": handles,
-        "stations": stations,
-        // Written as text below.
-        "tracks": Value::Null,
-        "switches": switches,
-        "issues": issues,
-        "params": dz.params,
-        "train_length_m": dz.train_length,
-        "turnouts": turnouts(dz.mode, &dz.switch_choice),
-        "modes": dz.modes.iter().map(|(m, p)| (m.id().to_string(), json!({"params": p, "turnouts": turnouts(*m, &dz.switch_choice)}))).collect::<Map<String, Value>>(),
-        "crossings": crossings,
-        "changeovers": changeovers,
-        "level_crossings": level_crossings,
-        "signals": signal_list,
-        "street_running": street_running,
-        "existing_joins": existing_joins,
-        "slips": slips,
-        "slip_elements": slip_elements,
-        "existing_count": existing_count,
-        "signals_edited": net.signals.as_ref().is_some_and(|l| !l.is_empty()) || !net.signals_removed.is_empty(),
-        "signals_removed": net.signals_removed.len(),
-        "counts": counts,
-        "bbox": bbox,
-    });
-    // The layers are text already: their place is between the other members, in alphabetical
-    // order as `serde_json` writes an object.
-    let (mut head, mut tail) = (String::from("{"), String::new());
-    if let Value::Object(m) = &rest {
-        for (k, v) in m {
-            let out = if k.as_str() < "layers" {
-                &mut head
-            } else {
-                &mut tail
-            };
-            if k.as_str() < "layers" {
-                if out.len() > 1 {
-                    out.push(',');
-                }
-            } else {
-                out.push(',');
-            }
-            out.push_str(&Value::String(k.clone()).to_string());
-            out.push(':');
-            if k == "tracks" {
-                out.push('[');
-                out.push_str(&tracks.join(","));
-                out.push(']');
-            } else {
-                out.push_str(&v.to_string());
-            }
-        }
-    }
-    if head.len() > 1 {
-        head.push(',');
-    }
-    head.push_str("\"layers\":");
-    tail.push('}');
+    let (head, tail) = members::members(dz, &mut ly, conn_out, changeovers, signal_list, handles);
     ViewParts {
         head,
         tail,
         layers: ly.out.into_iter().collect(),
     }
-}
-
-/// Purpose: a mode's catalogue turnouts the project uses, for the panel.
-fn turnouts(m: crate::params::RailMode, choice: &crate::params::SwitchChoice) -> Vec<Value> {
-    defaults()
-        .turnouts_for(m)
-        .iter()
-        .filter(|s| choice.uses(&s.id))
-        .map(|s| {
-            json!({
-                "id": s.id, "label": s.label, "radius_m": s.radius_m, "crossing_ratio_n": s.crossing_ratio_n,
-                "diverging_speed_kmh": s.diverging_speed_kmh, "total_length_m": s.total_length_m, "length_a_m": s.length_a_m,
-            })
-        })
-        .collect()
 }
 
 /// Purpose: the railway system a connection point belongs to.
@@ -761,49 +527,6 @@ pub fn catalogue_for(mode: crate::params::RailMode) -> Value {
 /// Purpose: an empty document for a mode around an origin, as JSON.
 pub fn empty(mode: crate::params::RailMode, lon: f64, lat: f64) -> Network {
     Network::new(mode, [lon, lat])
-}
-
-/// Purpose: what the station panel shows about a station's curve and ends, with the limits its grips
-/// keep to. Output: JSON (radii in m, the door gap in mm; infinite radii as null).
-fn station_shape(st: &crate::station::StationGeo, p: &crate::params::ModeParams) -> Value {
-    let fin = |r: f64| {
-        if r.is_finite() {
-            json!(rd1(r))
-        } else {
-            Value::Null
-        }
-    };
-    let (taper_min, taper_auto) = crate::station::taper_bounds(p, st.max_delta);
-    let ends: Vec<Value> = st
-        .ends
-        .iter()
-        .map(|e| {
-            json!({"taper": e.taper, "past_platform_m": rd1(e.reach - st.platform_half),
-                   "radius_m": fin(e.radius), "into_platform_m": rd1((st.platform_half - e.start).max(0.0))})
-        })
-        .collect();
-    json!({
-        "curve_radius_m": if st.k == 0.0 { Value::Null } else { json!(rd1(1.0 / st.k)) },
-        "platform_radius_m": fin(st.platform_radius_m()),
-        "door_gap_mm": st.curve_gap_mm().round(),
-        "usable_platform_m": rd1(st.usable_platform_m()),
-        "platform_length_m": rd1(2.0 * st.platform_half),
-        "can_taper": st.max_delta > 0.0,
-        "max_delta_m": st.max_delta,
-        "ends": ends,
-        "taper_min_m": rd1(taper_min),
-        "taper_auto_m": rd1(taper_auto),
-        "min_radius_m": p.min_radius_m,
-        "recommended_radius_m": p.recommended_radius_m,
-        "platform_min_radius_m": p.platform_min_radius_m,
-        "half_width_m": rd1(st.half_w),
-        "inner_offset_m": rd1(st.tracks.iter().map(|t| t.n.abs()).fold(0.0, f64::max)),
-    })
-}
-
-/// Purpose: a number rounded to 0.1.
-fn rd1(x: f64) -> f64 {
-    (x * 10.0).round() / 10.0
 }
 
 #[cfg(test)]

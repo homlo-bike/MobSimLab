@@ -397,6 +397,30 @@ export class RunsController {
   }
 
   /**
+   * Purpose: a simulation's run record (`RunsRead.runRecord`): what went in and what it did, as a JSON file to keep
+   * with a report.
+   */
+  @Get(":runId/record")
+  @ApiDoc({
+    summary: "A simulation's run record",
+    description:
+      "What went into a simulation and what it did, as one JSON document: the run, its scenario, the app's version, the version of each saved part of the project, the settings, the steps asked for and done, and the assumptions the project changed from the library. Sent as a file to download.",
+  })
+  @Requires("projects.read")
+  async record(
+    @Param("id") id: string,
+    @Param("runId") runId: string,
+    @Req() req: MslRequest,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const run = parse(uuid, runId);
+    const record = await this.runs.runRecord(this.actor(req), parse(uuid, id), run);
+    res.setHeader("Content-Disposition", `attachment; filename="run-record-${run}.json"`);
+    res.setHeader("Cache-Control", "private, no-cache");
+    return record;
+  }
+
+  /**
    * Purpose: the track layout a simulation ran on, as saved with the run: the rail topology JSON, gzipped and
    * sent with `Content-Encoding: gzip`. Its replay uses it instead of building the railway drawing again.
    */

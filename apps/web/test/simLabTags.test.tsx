@@ -69,6 +69,7 @@ function fakeApi(list: SimulationDetail[] = []): SimulationsApi & { sent: NewSim
     remove: vi.fn(async () => undefined),
     part: vi.fn(async () => ({}) as never),
     topology: vi.fn(async () => null),
+    record: vi.fn(async () => ({})),
   } as unknown as SimulationsApi & { sent: NewSimulation[] };
 }
 
@@ -118,7 +119,7 @@ describe("scenario tags of simulation runs", () => {
     const api = fakeApi([sim({ tag: { id: "s2", name: "Stage 2" } })]);
     page(api, sc, false);
     expect(await screen.findByText("Scenario: Stage 2")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /Full simulation · 2027/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Full simulation · 2027/ }));
     await waitFor(() => expect(sc.choose).toHaveBeenCalledWith("s2"));
     expect(await screen.findByRole("button", { name: "Close" })).toBeTruthy();
     // Viewers read and write comments on the run's page too (the box shows inside a comments provider).
@@ -132,7 +133,7 @@ describe("scenario tags of simulation runs", () => {
       sim({ id: "b", tag: { id: "gone", name: "Old stage" }, createdAt: "2027-02-01T10:00:00Z" }),
     ]);
     page(api, sc);
-    const rows = await screen.findAllByRole("button", { name: /Full simulation · 2027/ });
+    const rows = await screen.findAllByRole("button", { name: /^Full simulation · 2027/ });
     fireEvent.click(rows[1]!);
     expect(
       await screen.findByText(
@@ -146,7 +147,7 @@ describe("scenario tags of simulation runs", () => {
     const sc = scenarios("s2");
     const api = fakeApi([sim()]);
     page(api, sc);
-    fireEvent.click(await screen.findByRole("button", { name: /Full simulation · 2027/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Full simulation · 2027/ }));
     expect(await screen.findByRole("button", { name: "Close" })).toBeTruthy();
     expect(sc.choose).not.toHaveBeenCalled();
     expect(screen.queryByText(/^Scenario:/)).toBeNull();

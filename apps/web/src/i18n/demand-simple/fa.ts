@@ -9,5 +9,5 @@ export const demandSimpleFa: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "سفر در روز کاری",
   "dem2.quick": "برآورد سریع",
   "dem2.fromRegions": "{count} ناحیه از اعداد مناطق شما استفاده می‌کند.",
-  "dzone2.none": "هنوز ناحیه‌ای نیست: یک خط منتشر کنید.",
+  "dzone2.none": "هنوز منطقه‌ای نیست: خطوط را در Sim Lab اجرا کنید.",
 };

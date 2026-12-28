@@ -44,6 +44,7 @@ export const simlabNl: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "Opgeslagen simulaties",
   "simlab.showInTables": "Tonen in Tabellen",
   "simlab.shownInTables": "Getoond in Tabellen",
+  "simlab.runRecord": "Runverslag",
   "simlab.none": "Nog geen opgeslagen simulaties.",
   "simlab.tag": "Scenario: {name}",
   "simlab.tagHidden":
