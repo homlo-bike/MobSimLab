@@ -9,5 +9,5 @@ export const demandSimpleUk: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "Поїздки в будній день",
   "dem2.quick": "Швидка оцінка",
   "dem2.fromRegions": "Зон із вашими даними районів: {count}.",
-  "dzone2.none": "Зон ще немає: опублікуйте лінію.",
+  "dzone2.none": "Зон поки немає: запустіть лінії в Sim Lab.",
 };

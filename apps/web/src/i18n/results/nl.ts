@@ -9,8 +9,6 @@ export const resultsNl = {
   "results.recalculate": "Opnieuw berekenen",
   "results.recalculating": "Wordt opnieuw berekend…",
   "results.saveFailed": "Kon niet bij het project worden opgeslagen: {error}",
-  "results.notCalculated": "Nog niet berekend: uit deze spoorweg is nog niets berekend.",
-  "results.calculate": "Berekenen",
   "results.noRun":
     "Nog geen volledige simulatie van {scenario}: reizigersaantallen komen uit de formuleramingen tot er een gedraaid heeft.",
   "results.openSimLab": "Sim Lab openen",
@@ -32,5 +30,5 @@ export const resultsNl = {
   "results.waitingMapData": "Wachten op kaartgegevens van OpenStreetMap",
   "results.done": "Klaar",
   "results.staleBar":
-    "Tabellen, kosten, dienstregelingen en schema zijn verouderd: het project is gewijzigd sinds de berekening.",
+    "Tabellen, kosten, dienstregelingen en schema zijn verouderd: het project is gewijzigd sinds de berekening. Voer uit in Sim Lab om ze bij te werken.",
 } satisfies ResultsMessages;

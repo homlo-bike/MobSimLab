@@ -9,5 +9,5 @@ export const demandSimpleUz: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "Ish kunidagi safarlar",
   "dem2.quick": "Tezkor baho",
   "dem2.fromRegions": "{count} ta zona hududlaringiz raqamlaridan foydalanadi.",
-  "dzone2.none": "Hali zonalar yoʻq: liniyani eʼlon qiling.",
+  "dzone2.none": "Hali zonalar yo'q: liniyalarni Sim Lab'da ishga tushiring.",
 };

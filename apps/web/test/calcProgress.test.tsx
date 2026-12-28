@@ -1,13 +1,7 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { limitMapData } from "../src/geodata/mapRequests";
-import {
-  CalcJob,
-  CalcProgressBar,
-  calcTimeKey,
-  NotCalculatedNotice,
-  secondsLeft,
-} from "../src/projects/CalcProgress";
+import { CalcJob, CalcProgressBar, calcTimeKey, secondsLeft } from "../src/projects/CalcProgress";
 import { cancelCalculations, forgetCalcProgress, trackStep } from "../src/projects/calcProgress";
 import { forgetAnswers, recallAnswer, rememberAnswer } from "../src/projects/keptAnswers";
 import { JobLines, JobsProvider } from "../src/shell/jobs";
@@ -151,13 +145,5 @@ describe("the progress of the tabs' calculations", () => {
     tile.end();
     await act(async () => void (await vi.advanceTimersByTimeAsync(0)));
     expect(text()).not.toContain("Waiting for map data");
-  });
-
-  it("offers to calculate a railway nothing was worked out from", () => {
-    const onCalculate = vi.fn();
-    render(<NotCalculatedNotice onCalculate={onCalculate} />);
-    expect(screen.getByRole("status").textContent).toMatch(/^Not calculated yet/);
-    screen.getByRole("button", { name: "Calculate" }).click();
-    expect(onCalculate).toHaveBeenCalled();
   });
 });

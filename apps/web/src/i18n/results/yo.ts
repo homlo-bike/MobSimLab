@@ -9,8 +9,6 @@ export const resultsYo = {
   "results.recalculate": "Ṣe iṣiro lẹẹkansi",
   "results.recalculating": "Ń ṣe iṣiro lẹẹkansi…",
   "results.saveFailed": "Ko le fipamọ pẹlu iṣẹ akanṣe: {error}",
-  "results.notCalculated": "A kò tíì ṣírò rẹ̀: a kò tíì ṣírò ohunkóhun láti inú ojú irin yìí.",
-  "results.calculate": "Ṣírò",
   "results.noRun":
     "Kò sí ìṣàpẹẹrẹ kíkún ti {scenario} síbẹ̀: iye èrò ń wá láti inú ìṣirò fọ́múlà títí tí a ó fi ṣe ọ̀kan.",
   "results.openSimLab": "Ṣí Sim Lab",
@@ -32,5 +30,5 @@ export const resultsYo = {
   "results.waitingMapData": "Ó ń dúró de dátà àwòrán ilẹ̀ láti OpenStreetMap",
   "results.done": "Ó ti parí",
   "results.staleBar":
-    "Àwọn tábìlì, iye owó, àwọn ìṣètò àkókò àti àwòrán ti pẹ́: iṣẹ́ àkànṣe ti yí padà lẹ́yìn ìṣirò.",
+    "Àwọn tábìlì, iye owó, àwọn ìṣètò àkókò àti àwòrán ti pẹ́: iṣẹ́ àkànṣe ti yí padà lẹ́yìn ìṣirò. Ṣiṣẹ́ nínú Sim Lab láti ṣe àtúnṣe wọn.",
 } satisfies ResultsMessages;

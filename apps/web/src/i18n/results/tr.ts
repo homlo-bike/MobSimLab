@@ -9,8 +9,6 @@ export const resultsTr = {
   "results.recalculate": "Yeniden hesapla",
   "results.recalculating": "Yeniden hesaplanıyor…",
   "results.saveFailed": "Projeyle birlikte kaydedilemedi: {error}",
-  "results.notCalculated": "Henüz hesaplanmadı: bu demiryolundan henüz hiçbir şey hesaplanmadı.",
-  "results.calculate": "Hesapla",
   "results.noRun":
     "{scenario} için henüz tam simülasyon yok: biri çalıştırılana kadar yolcu sayıları formül tahminlerinden gelir.",
   "results.openSimLab": "Sim Lab'i aç",
@@ -32,5 +30,5 @@ export const resultsTr = {
   "results.waitingMapData": "OpenStreetMap harita verileri bekleniyor",
   "results.done": "Tamamlandı",
   "results.staleBar":
-    "Tablolar, maliyetler, tarifeler ve şema güncel değil: proje hesaplamadan sonra değişti.",
+    "Tablolar, maliyetler, tarifeler ve şema güncel değil: proje hesaplamadan sonra değişti. Güncellemek için Sim Lab'de çalıştırın.",
 } satisfies ResultsMessages;

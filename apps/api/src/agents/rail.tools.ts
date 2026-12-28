@@ -1579,7 +1579,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     {
       title: "Publish rail timetable",
       description:
-        "Publish the timetable of a project's railway, as the railway tool's Publish does: the railway is built " +
+        "Publish the timetable of a project's railway, as Sim Lab's Run does in the page: the railway is built " +
         "with every ground height, the network is checked, every day type with lines is planned with the " +
         "project's calendar and running values, and the weekday's trains are saved as the project's rail " +
         "timetable, which the Timetables tab, the runs and the exports use. Takes a while on large networks. The " +
@@ -1593,7 +1593,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         scenario: scenarioId
           .optional()
           .describe(
-            "publish the timetable of what this project scenario (stage) shows, as the railway tool publishes the scenario chosen under Map layers; default every scenario's objects together",
+            "publish the timetable of what this project scenario (stage) shows, as Run in Sim Lab plans the scenario chosen under Map layers; default every scenario's objects together",
           ),
       },
       annotations: write,

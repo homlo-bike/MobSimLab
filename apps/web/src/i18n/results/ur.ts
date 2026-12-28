@@ -9,8 +9,6 @@ export const resultsUr = {
   "results.recalculate": "دوبارہ حساب کریں",
   "results.recalculating": "دوبارہ حساب ہو رہا ہے…",
   "results.saveFailed": "پروجیکٹ کے ساتھ محفوظ نہیں ہو سکا: {error}",
-  "results.notCalculated": "ابھی حساب نہیں ہوا: اس ریلوے سے ابھی تک کچھ بھی حساب نہیں کیا گیا۔",
-  "results.calculate": "حساب کریں",
   "results.noRun":
     "{scenario} کی ابھی کوئی مکمل سمولیشن نہیں: جب تک ایک نہ چلے، مسافروں کی تعداد فارمولا اندازوں سے آتی ہے۔",
   "results.openSimLab": "Sim Lab کھولیں",
@@ -30,5 +28,6 @@ export const resultsUr = {
   "results.min": "{n} منٹ",
   "results.waitingMapData": "OpenStreetMap سے نقشے کے ڈیٹا کا انتظار ہے",
   "results.done": "مکمل",
-  "results.staleBar": "جدولیں، لاگتیں، ٹائم ٹیبل اور خاکہ پرانے ہیں: حساب کے بعد منصوبہ بدل گیا ہے۔",
+  "results.staleBar":
+    "جدولیں، لاگتیں، ٹائم ٹیبل اور خاکہ پرانے ہیں: حساب کے بعد منصوبہ بدل گیا ہے۔ انہیں تازہ کرنے کے لیے Sim Lab میں چلائیں۔",
 } satisfies ResultsMessages;

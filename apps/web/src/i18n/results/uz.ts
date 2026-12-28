@@ -9,8 +9,6 @@ export const resultsUz = {
   "results.recalculate": "Qayta hisoblash",
   "results.recalculating": "Qayta hisoblanmoqda…",
   "results.saveFailed": "Loyiha bilan saqlab bo‘lmadi: {error}",
-  "results.notCalculated": "Hali hisoblanmagan: bu temir yo‘l bo‘yicha hali hech narsa hisoblanmagan.",
-  "results.calculate": "Hisoblash",
   "results.noRun":
     "{scenario} uchun hali to'liq simulyatsiya yo'q: biri ishga tushirilmaguncha yo'lovchilar soni formula baholaridan olinadi.",
   "results.openSimLab": "Sim Lab'ni ochish",
@@ -32,5 +30,5 @@ export const resultsUz = {
   "results.waitingMapData": "OpenStreetMap xarita ma’lumotlari kutilmoqda",
   "results.done": "Tayyor",
   "results.staleBar":
-    "Jadvallar, xarajatlar, qatnov jadvallari va sxema eskirgan: hisoblashdan keyin loyiha oʻzgardi.",
+    "Jadvallar, xarajatlar, qatnov jadvallari va sxema eskirgan: hisoblashdan keyin loyiha oʻzgardi. Yangilash uchun Sim Lab'da ishga tushiring.",
 } satisfies ResultsMessages;

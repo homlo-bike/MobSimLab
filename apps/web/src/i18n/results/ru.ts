@@ -9,8 +9,6 @@ export const resultsRu = {
   "results.recalculate": "Пересчитать",
   "results.recalculating": "Пересчёт…",
   "results.saveFailed": "Не удалось сохранить в проекте: {error}",
-  "results.notCalculated": "Ещё не рассчитано: по этой железной дороге пока ничего не рассчитано.",
-  "results.calculate": "Рассчитать",
   "results.noRun":
     "Полной симуляции для {scenario} ещё нет: пассажиропоток берётся из оценок по формулам, пока она не будет выполнена.",
   "results.openSimLab": "Открыть Sim Lab",
@@ -31,5 +29,6 @@ export const resultsRu = {
   "results.min": "{n} мин",
   "results.waitingMapData": "Ожидание картографических данных OpenStreetMap",
   "results.done": "Готово",
-  "results.staleBar": "Таблицы, затраты, расписания и схема устарели: проект изменился после расчёта.",
+  "results.staleBar":
+    "Таблицы, затраты, расписания и схема устарели: проект изменился после расчёта. Запустите в Sim Lab, чтобы обновить их.",
 } satisfies ResultsMessages;

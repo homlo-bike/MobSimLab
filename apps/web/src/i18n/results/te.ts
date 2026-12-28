@@ -9,8 +9,6 @@ export const resultsTe = {
   "results.recalculate": "మళ్లీ లెక్కించండి",
   "results.recalculating": "మళ్లీ లెక్కిస్తోంది…",
   "results.saveFailed": "ప్రాజెక్ట్‌తో సేవ్ చేయడం సాధ్యపడలేదు: {error}",
-  "results.notCalculated": "ఇంకా లెక్కించలేదు: ఈ రైల్వే నుండి ఇంకా ఏదీ లెక్కించలేదు.",
-  "results.calculate": "లెక్కించు",
   "results.noRun":
     "{scenario}కి ఇంకా పూర్తి సిమ్యులేషన్ లేదు: ఒకటి నడిచే వరకు ప్రయాణికుల సంఖ్య సూత్ర అంచనాల నుండి వస్తుంది.",
   "results.openSimLab": "Sim Lab తెరవండి",
@@ -32,5 +30,5 @@ export const resultsTe = {
   "results.waitingMapData": "OpenStreetMap నుండి మ్యాప్ డేటా కోసం వేచి ఉంది",
   "results.done": "పూర్తయింది",
   "results.staleBar":
-    "పట్టికలు, ఖర్చులు, టైమ్‌టేబుళ్లు మరియు స్కీమాటిక్ పాతవి: లెక్కించిన తర్వాత ప్రాజెక్ట్ మారింది.",
+    "పట్టికలు, ఖర్చులు, టైమ్‌టేబుళ్లు మరియు స్కీమాటిక్ పాతవి: లెక్కించిన తర్వాత ప్రాజెక్ట్ మారింది. వాటిని నవీకరించడానికి Sim Labలో నడపండి.",
 } satisfies ResultsMessages;

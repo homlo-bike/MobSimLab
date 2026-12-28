@@ -64,7 +64,7 @@ export function SavedFilesSection({
   editable,
   onPreferences,
   onGo,
-  onRecalculate,
+  onOpenSimLab,
 }: {
   api: Pick<ProjectsApi, "mslabContents">;
   projectId: string;
@@ -75,9 +75,9 @@ export function SavedFilesSection({
   onGo?: (target: UpdateTarget) => void;
   /**
    * Set while worked-out results are out of date (the railway changed since Tables, Costs, Timetables and
-   * Schematic were worked out): works them out again from the project as it is now.
+   * Schematic were worked out): opens Sim Lab, whose Run works them out again.
    */
-  onRecalculate?: (() => void) | null;
+  onOpenSimLab?: (() => void) | null;
 }) {
   const { t, language } = useI18n();
   const [rows, setRows] = useState<ReadonlyMap<SavedDataId, SavedDataRow> | null>(null);
@@ -168,7 +168,7 @@ export function SavedFilesSection({
                       </button>
                     )}
                   </div>
-                  {id === "processed" && onRecalculate && (
+                  {id === "processed" && onOpenSimLab && (
                     <div
                       className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
                       data-result-state="stale"
@@ -176,8 +176,8 @@ export function SavedFilesSection({
                       <span role="status" className="rounded bg-amber-50 px-2 py-1 text-amber-900">
                         {t("results.stale")}
                       </span>
-                      <button type="button" className="text-blue-700 underline" onClick={onRecalculate}>
-                        {t("results.recalculate")}
+                      <button type="button" className="text-blue-700 underline" onClick={onOpenSimLab}>
+                        {t("results.openSimLab")}
                       </button>
                     </div>
                   )}

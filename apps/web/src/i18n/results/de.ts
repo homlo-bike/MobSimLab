@@ -9,8 +9,6 @@ export const resultsDe = {
   "results.recalculate": "Neu berechnen",
   "results.recalculating": "Wird neu berechnet…",
   "results.saveFailed": "Konnte nicht mit dem Projekt gespeichert werden: {error}",
-  "results.notCalculated": "Noch nicht berechnet: Aus dieser Bahn wurde noch nichts berechnet.",
-  "results.calculate": "Berechnen",
   "results.noRun":
     "Noch keine vollständige Simulation von {scenario}: Die Fahrgastzahlen kommen aus den Formelschätzungen, bis eine gelaufen ist.",
   "results.openSimLab": "Sim Lab öffnen",
@@ -32,5 +30,5 @@ export const resultsDe = {
   "results.waitingMapData": "Warten auf Kartendaten von OpenStreetMap",
   "results.done": "Fertig",
   "results.staleBar":
-    "Tabellen, Kosten, Fahrpläne und Schema sind veraltet: Das Projekt wurde seit der Berechnung geändert.",
+    "Tabellen, Kosten, Fahrpläne und Schema sind veraltet: Das Projekt wurde seit der Berechnung geändert. Führen Sie sie in Sim Lab aus, um sie zu aktualisieren.",
 } satisfies ResultsMessages;

@@ -9,8 +9,6 @@ export const resultsBn = {
   "results.recalculate": "আবার গণনা করুন",
   "results.recalculating": "আবার গণনা হচ্ছে…",
   "results.saveFailed": "প্রকল্পের সাথে সংরক্ষণ করা যায়নি: {error}",
-  "results.notCalculated": "এখনও গণনা করা হয়নি: এই রেলপথ থেকে এখনও কিছুই গণনা করা হয়নি।",
-  "results.calculate": "গণনা করুন",
   "results.noRun":
     "{scenario}-এর এখনো কোনো পূর্ণ সিমুলেশন নেই: একটি না চলা পর্যন্ত যাত্রী সংখ্যা সূত্রভিত্তিক অনুমান থেকে আসে।",
   "results.openSimLab": "Sim Lab খুলুন",
@@ -31,5 +29,6 @@ export const resultsBn = {
   "results.min": "{n} মি",
   "results.waitingMapData": "OpenStreetMap থেকে মানচিত্রের ডেটার অপেক্ষায়",
   "results.done": "সম্পন্ন",
-  "results.staleBar": "সারণি, খরচ, সময়সূচি ও নকশা পুরোনো: হিসাবের পর প্রকল্প বদলেছে।",
+  "results.staleBar":
+    "সারণি, খরচ, সময়সূচি ও নকশা পুরোনো: হিসাবের পর প্রকল্প বদলেছে। এগুলো হালনাগাদ করতে Sim Lab-এ চালান।",
 } satisfies ResultsMessages;

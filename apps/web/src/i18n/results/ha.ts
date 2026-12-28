@@ -9,8 +9,6 @@ export const resultsHa = {
   "results.recalculate": "Sake lissafawa",
   "results.recalculating": "Ana sake lissafawa…",
   "results.saveFailed": "Ba a iya ajiye shi tare da aikin ba: {error}",
-  "results.notCalculated": "Ba a ƙididdige ba tukuna: ba a ƙididdige komai daga wannan layin dogo ba tukuna.",
-  "results.calculate": "Ƙididdige",
   "results.noRun":
     "Har yanzu babu cikakken kwaikwayo na {scenario}: yawan fasinjoji yana fitowa daga ƙiyasin dabara har sai an gudanar da ɗaya.",
   "results.openSimLab": "Buɗe Sim Lab",
@@ -32,5 +30,5 @@ export const resultsHa = {
   "results.waitingMapData": "Ana jiran bayanan taswira daga OpenStreetMap",
   "results.done": "An gama",
   "results.staleBar":
-    "Jadawali, kuɗaɗe, jadawalin lokaci da zane sun tsufa: aikin ya canza tun bayan lissafi.",
+    "Jadawali, kuɗaɗe, jadawalin lokaci da zane sun tsufa: aikin ya canza tun bayan lissafi. Gudanar a Sim Lab don sabunta su.",
 } satisfies ResultsMessages;

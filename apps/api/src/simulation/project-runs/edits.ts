@@ -938,7 +938,7 @@ export class ProjectRunsEdits {
   }
 
   /**
-   * Purpose: publish the railway's timetable as the railway tool's Publish does (the bundle's `railwayPublish`:
+   * Purpose: publish the railway's timetable as Sim Lab's Run does in the page (the bundle's `railwayPublish`:
    * built with every terrain height, the network check, each day type planned) and save it as the project's
    * `rail-timetable`, which the Timetables tab, the runs and the exports read.
    * Inputs: the caller (Owner or Editor), the project, and the version of the railway the caller read, so that the

@@ -9,8 +9,6 @@ export const resultsZh = {
   "results.recalculate": "重新计算",
   "results.recalculating": "正在重新计算…",
   "results.saveFailed": "无法随项目保存：{error}",
-  "results.notCalculated": "尚未计算：尚未根据这条铁路计算任何结果。",
-  "results.calculate": "计算",
   "results.noRun": "{scenario} 还没有完整仿真：在运行之前，客流来自公式估算。",
   "results.openSimLab": "打开 Sim Lab",
   "results.fromRun": "客流来自 {when} 的完整仿真。",
@@ -28,5 +26,5 @@ export const resultsZh = {
   "results.min": "{n} 分钟",
   "results.waitingMapData": "正在等待 OpenStreetMap 的地图数据",
   "results.done": "已完成",
-  "results.staleBar": "表格、成本、时刻表和示意图已过期：计算之后项目已更改。",
+  "results.staleBar": "表格、成本、时刻表和示意图已过期：计算之后项目已更改。请在 Sim Lab 中运行以更新。",
 } satisfies ResultsMessages;

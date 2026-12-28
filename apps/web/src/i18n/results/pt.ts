@@ -9,8 +9,6 @@ export const resultsPt = {
   "results.recalculate": "Recalcular",
   "results.recalculating": "A recalcular…",
   "results.saveFailed": "Não foi possível guardar com o projeto: {error}",
-  "results.notCalculated": "Ainda não calculado: nada foi calculado a partir desta ferrovia.",
-  "results.calculate": "Calcular",
   "results.noRun":
     "Ainda não há simulação completa de {scenario}: a procura vem das estimativas por fórmula até que uma seja executada.",
   "results.openSimLab": "Abrir o Sim Lab",
@@ -32,5 +30,5 @@ export const resultsPt = {
   "results.waitingMapData": "A aguardar dados do mapa do OpenStreetMap",
   "results.done": "Concluído",
   "results.staleBar":
-    "As tabelas, os custos, os horários e o esquema estão desatualizados: o projeto mudou desde o cálculo.",
+    "As tabelas, os custos, os horários e o esquema estão desatualizados: o projeto mudou desde o cálculo. Execute no Sim Lab para atualizá-los.",
 } satisfies ResultsMessages;

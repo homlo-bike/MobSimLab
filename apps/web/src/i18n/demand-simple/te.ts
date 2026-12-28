@@ -9,5 +9,5 @@ export const demandSimpleTe: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "పనిదిన ప్రయాణాలు",
   "dem2.quick": "త్వరిత అంచనా",
   "dem2.fromRegions": "{count} జోన్లు మీ ప్రాంతాల సంఖ్యలను వాడుతున్నాయి.",
-  "dzone2.none": "ఇంకా జోన్లు లేవు: ఒక లైన్‌ను ప్రచురించండి.",
+  "dzone2.none": "ఇంకా జోన్‌లు లేవు: లైన్లను Sim Labలో నడపండి.",
 };
