@@ -9,6 +9,7 @@ import { format, resolveConfig } from "prettier";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProjectRunsService } from "../src/simulation/project-runs";
 import { changedSinceRun } from "../src/simulation/project-runs/tables";
+import { runSource } from "../src/agents/extras.tools";
 
 /**
  * The API side of the project runs bundle, pinned before it is split into parts (refactor lane A): what each
@@ -627,6 +628,27 @@ describe("the project runs service's contract with the bundle", () => {
     expect(y2040!.source).toEqual({ state: "missing", run: null, riders_from_run: false });
     // A copy saved before scenarios has no runs.
     expect(copy!.source).toBeUndefined();
+  });
+
+  it("says a run from before run records cannot be dated, and when its riders were not read", async () => {
+    const f = fakes();
+    // The fake run kept no record (no `drawings`).
+    script = () => ({
+      designs: [{ id: "default", name: "Default", kind: "scenario", base: true, demandRidership: false }],
+      currency: "SYP",
+      rate: 1,
+      notes: [],
+    });
+    const [d] = (await service(f).scenarioComparison(ACTOR, P)).designs;
+    expect(d!.source).toMatchObject({ state: "unknown", run: { run_id: "d1" }, riders_from_run: false });
+    expect(runSource(d!.source)).toEqual({
+      state: "unknown",
+      run_id: "d1",
+      finished_at: null,
+      chosen_in_sim_lab: true,
+      note: "the run's riders were not read: the design has no service",
+    });
+    expect(runSource(undefined)).toMatchObject({ state: "missing" });
   });
 
   it("tells a run it cannot date from one whose parts changed, part by part", () => {

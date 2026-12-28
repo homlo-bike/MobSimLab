@@ -384,7 +384,8 @@ export class ProjectRunsTables {
     const docs = Object.fromEntries(SCENARIO_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     const areaCountry = await this.areaCountry(projectId);
-    // One scenario at a time: each run's riders are a whole demand result.
+    // Each scenario's run is read in turn, and all of them are held for the build: a run's riders are a whole
+    // demand result, so a project with many scenarios that ran holds many at once.
     const runs = new Map<string, RidershipOfRun | null>();
     for (const id of scenarioIds(docs.scenarios))
       if (!runs.has(id)) runs.set(id, await this.runs.latestRidership(actor, projectId, id));
