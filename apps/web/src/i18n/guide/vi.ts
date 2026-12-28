@@ -54,7 +54,7 @@ export const guideVi: Guide = [
     body: [
       "Chọn **Tuyến đường sắt** để thiết kế theo tỉ lệ các tuyến xe điện, đường sắt nhẹ, tàu điện ngầm, tàu ngoại ô, khu vực, liên tỉnh và cao tốc: nhà ga, đường ray, ghi và điểm giao.",
       "Chọn phương thức trước: khổ ray, khoảng cách giữa các đường, bán kính đường cong, độ dốc, tốc độ và sân ga đều lấy từ đó. Vẽ các nhà ga, rồi đường ray giữa chúng, và thêm ghi ở nơi các tuyến gặp nhau. Trình chỉnh sửa kiểm tra bản vẽ theo quy tắc thiết kế của phương thức khi bạn làm và hiện cao độ và độ dốc dọc đường ray.",
-      "Các tuyến khai thác chạy trên đường ray: gán cho mỗi tuyến các điểm dừng, đoàn tàu và giãn cách, rồi **Xuất bản lịch chạy**. Các tuyến đã xuất bản là thứ mà Mô phỏng, Sơ đồ và Bảng đọc.",
+      "Các tuyến chạy trên đường ray: đặt cho mỗi tuyến điểm dừng, tàu và giãn cách, rồi nhấn **Chạy mô phỏng** trong Sim Lab để lập biểu đồ. Trình mô phỏng, Sơ đồ và Bảng đọc các tuyến đã lập.",
       "Các công cụ khác của plugin trong dự án, như cáp treo, phà hay xe đạp chở hàng, xuất hiện bên cạnh Tuyến đường phố và Tuyến đường sắt.",
     ],
   },

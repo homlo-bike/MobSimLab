@@ -331,7 +331,7 @@ export const editorsPl = {
   "rail.stationN": "Stacja {id}",
   "rail.line.title": "Połączenia",
   "rail.line.intro":
-    "Linie na tym torze. Utwórz jedną narzędziem linii obsługi, a potem opublikuj, aby zaplanować rozkład.",
+    "Linie na tym torze. Utwórz linię narzędziem linii; Uruchom w Sim Lab planuje jej rozkład.",
   "rail.line.noStops": "Brak przystanków",
   "rail.line.every": "co {every}",
   "rail.line.everyPeak": "szczyt {peak}, poza szczytem {offpeak}",
@@ -350,23 +350,25 @@ export const editorsPl = {
   "rail.line.lines.many": "{count} połączeń",
   "rail.line.lines.other": "{count} połączenia",
   "rail.line.new": "Nowe połączenie",
-  "rail.line.publish": "Opublikuj rozkład",
-  "rail.line.publishAgain": "Opublikuj ponownie",
-  "rail.line.fixFirst": "Przed publikacją popraw błędy kontroli.",
-  "rail.line.fixFirstMenu":
-    "Przed publikacją popraw błędy. Są wymienione w Kontrolach, pod przyciskiem dzwonka u góry.",
+  "rail.line.fixFirst": "Popraw błędy w Kontrolach przed uruchomieniem.",
+  "rail.line.fixFirstMenu": "Popraw błędy przed uruchomieniem. Są w Kontrolach, przycisk dzwonka u góry.",
   "rail.line.stale":
-    "Rysunek zmienił się od publikacji. Opublikuj ponownie, aby zaktualizować wyszukiwarkę podróży.",
+    "Rysunek zmienił się od ostatniego przebiegu. Uruchom Sim Lab, aby ponownie zaplanować pociągi.",
   "rail.netcheck.run": "Sprawdź sieć",
   "rail.netcheck.running": "Sprawdzanie sieci…",
   "rail.netcheck.hint":
-    "Sprawdza każdą linię na narysowanych torach: oba kierunki na torze swojego kierunku, zawracanie na stacjach końcowych i miejsca, gdzie szybsza linia może wyprzedzić wolniejszą. Publikacja dodaje postój nocny, oczekiwanie na stacjach końcowych i przepustowość każdego odcinka (UIC 406).",
+    "Sprawdza każdą linię na narysowanym torze: oba kierunki na torze swojego kierunku, zawracanie na stacjach końcowych i miejsca, gdzie szybsza linia może wyprzedzić wolniejszą. Uruchom w Sim Lab dodaje nocny postój, postoje na stacjach końcowych i przepustowość każdego odcinka (UIC 406).",
   "rail.netcheck.clear": "Sprawdzenie sieci: nic nie znaleziono dla linii na torach.",
   "rail.netcheck.found": "Sprawdzenie sieci: zobacz Kontrole ({count}).",
   "rail.netcheck.failed": "Kontrola sieci nie powiodła się: {error}",
   "rail.netcheck.layer2": "Ruch na liniach",
   "rail.netcheck.layer3": "Przepustowość",
-  "rail.line.published": "Opublikowano {lines} · {trips}. Jedź w Symulator → Podróże.",
+  "rail.line.published":
+    "Rozkład z ostatniego przebiegu: {lines} · {trips}. Jedź nimi w Symulator → Planer podróży.",
+  "rail.run.saved": "Rozkład zapisany: {trips} kursów. Jedź nimi w Symulator → Planer podróży.",
+  "rail.run.savedLost":
+    "Rozkład zapisany: {trips} kursów, {lost} nie mogło pojechać. Zobacz Linie w narzędziu kolejowym.",
+  "rail.run.failed": "Nie udało się zaplanować rozkładu: {error}.",
   "rail.line.notes": "Uwagi",
   "rail.tdg.open": "Wykres ruchu",
   "rail.tdg.title": "Wykres ruchu · {line}",
@@ -386,7 +388,7 @@ export const editorsPl = {
   "rail.tdg.unplacedBy": "{trip} nie mógł pojechać: {reason} ({other} blokuje drogę).",
   "rail.tdg.shiftedRow": "{trip} ({time}) przesunięty o {by}, by przepuścić inne pociągi.",
   "rail.tdg.noTrips": "Brak pociągów tej linii w tym czasie.",
-  "rail.tdg.noData": "Opublikuj rozkład ponownie, aby zobaczyć wykres tej linii.",
+  "rail.tdg.noData": "Uruchom ponownie Sim Lab, aby zobaczyć wykres tej linii.",
   "rail.line.name": "Nazwa połączenia",
   "rail.line.colour": "Kolor połączenia",
   "rail.line.stops": "Przystanki",
@@ -1471,7 +1473,7 @@ export const editorsPl = {
   "jp.ferry": "Prom „{name}” (co {headway})",
   "jp.cableCar": "Kolej linowa „{name}” (co {headway})",
   "jp.noTimetable":
-    "Brak jeszcze rozkładu: narysuj linię uliczną lub opublikuj linie kolejowe. Łączą się na stacjach o tej samej nazwie.",
+    "Brak rozkładu: narysuj linię uliczną albo uruchom linie kolejowe w Sim Lab. Łączą się na stacjach o tej samej nazwie.",
   "jp.gtfs.title": "Istniejąca sieć (GTFS)",
   "jp.gtfs.intro":
     "Zaimportuj feed GTFS (zip), aby jeździć dzisiejszymi autobusami i pociągami razem z twoimi liniami. Odczytywany jest jeden dzień kursowania.",
@@ -1971,7 +1973,7 @@ export const editorsPl = {
   "capacity.loads.fits": "Wszyscy się mieszczą.",
   "capacity.loads.missing": "Brak wsiadających na {stops}.",
   "capacity.loads.none":
-    "Brak wsiadających dla tej linii. Opublikuj linie, aby karta Tabele mogła je oszacować, albo wpisz je w Wsiadający na stacji lub przystanku.",
+    "Brak wsiadających na tej linii. Uruchom Sim Lab, aby karta Tabele je oszacowała, lub wpisz je w Wsiadający na stacji lub przystanku.",
   "capacity.loads.editor": "Wejścia na przystanek",
   "capacity.loads.editorHelp":
     "Wsiadający w dzień roboczy, wszystkie linie razem. Puste pole: szacunek z karty Tabele.",
@@ -2276,7 +2278,7 @@ export const editorsPl = {
   "acc.beforeGtfs":
     "Przed: istniejąca sieć zaimportowana z GTFS (liczba źródeł: {count}). Po: linie projektu i istniejąca sieć.",
   "acc.beforeWalk": "Przed: tylko pieszo, bo nie zaimportowano istniejącej sieci z GTFS. Po: linie projektu.",
-  "acc.drawFirst": "Najpierw narysuj linię uliczną albo opublikuj linie kolejowe.",
+  "acc.drawFirst": "Najpierw narysuj linię uliczną albo uruchom linie kolejowe w Sim Lab.",
   "acc.compute": "Oblicz dostępność",
   "acc.computeAgain": "Oblicz ponownie",
   "acc.step.zones": "Wczytywanie mieszkańców, miejsc pracy i obiektów stref…",

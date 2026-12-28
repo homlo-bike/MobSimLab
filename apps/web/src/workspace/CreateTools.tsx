@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { freeLineName } from "../features/street-lines/lineName";
+import type { RunTimetable } from "../features/timetables/runTimetable";
 import type { TrafficSide } from "../features/street-setup/lanes";
 import {
   type ComponentProps,
@@ -333,9 +334,7 @@ export function CreateTools({
             frame={false}
             onDocChange={(d) => drawings.set("railway", d)}
             onTopologyChange={setRailTopology}
-            onPublish={(tt, paths) =>
-              tt && drawings.set("rail-timetable", paths ? { ...tt, line_paths: paths } : tt)
-            }
+            savedTimetable={drawings.doc<RunTimetable>("rail-timetable")}
             onBusy={(b) => drawings.hold("railway", b)}
           />
         </Suspense>

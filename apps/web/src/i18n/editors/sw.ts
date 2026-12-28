@@ -298,7 +298,7 @@ export const editorsSw = {
   "rail.stationN": "Stesheni {id}",
   "rail.line.title": "Njia za huduma",
   "rail.line.intro":
-    "Njia za mstari huu. Unda moja kwa zana ya njia ya huduma, kisha chapisha ili kupanga ratiba.",
+    "Njia kwenye reli hii. Unda moja kwa zana ya njia; Endesha katika Sim Lab hupanga ratiba yake.",
   "rail.line.noStops": "Bado hakuna vituo",
   "rail.line.every": "kila {every}",
   "rail.line.everyPeak": "kilele {peak}, nje ya kilele {offpeak}",
@@ -311,22 +311,26 @@ export const editorsSw = {
   "rail.line.lines.one": "njia {count}",
   "rail.line.lines.other": "njia {count}",
   "rail.line.new": "Njia mpya ya huduma",
-  "rail.line.publish": "Chapisha ratiba",
-  "rail.line.publishAgain": "Chapisha tena",
-  "rail.line.fixFirst": "Rekebisha hitilafu chini ya Ukaguzi kabla ya kuchapisha.",
+  "rail.line.fixFirst": "Rekebisha makosa yaliyo chini ya Ukaguzi kabla ya kuendesha.",
   "rail.line.fixFirstMenu":
-    "Rekebisha hitilafu kabla ya kuchapisha. Zimeorodheshwa chini ya Ukaguzi, kitufe cha kengele juu.",
-  "rail.line.stale": "Mchoro umebadilika tangu kuchapishwa. Chapisha tena ili kusasisha kipanga safari.",
+    "Rekebisha makosa kabla ya kuendesha. Yameorodheshwa chini ya Ukaguzi, kitufe cha kengele juu.",
+  "rail.line.stale":
+    "Mchoro umebadilika tangu uendeshaji wa mwisho. Endesha katika Sim Lab kupanga treni upya.",
   "rail.netcheck.run": "Kagua mtandao",
   "rail.netcheck.running": "Inakagua mtandao…",
   "rail.netcheck.hint":
-    "Inakagua kila laini kwenye njia iliyochorwa: pande zote mbili kwenye njia ya mwelekeo wao, kugeuka vituo vya mwisho, na mahali ambapo laini ya haraka inaweza kuipita ya polepole. Kuchapisha kunaongeza kulaza treni usiku, kusubiri vituo vya mwisho na uwezo wa kila sehemu ya laini (UIC 406).",
+    "Hukagua kila njia kwenye reli iliyochorwa: pande zote mbili kwenye reli ya upande wake, kugeuka kwenye vituo vya mwisho, na mahali ambapo njia ya kasi inaweza kupita ya polepole. Endesha katika Sim Lab huongeza maegesho ya usiku, kusubiri kwenye vituo vya mwisho na uwezo wa kila sehemu (UIC 406).",
   "rail.netcheck.clear": "Ukaguzi wa mtandao: hakuna kilichopatikana kwa laini kwenye njia.",
   "rail.netcheck.found": "Ukaguzi wa mtandao: tazama ukaguzi ({count}).",
   "rail.netcheck.failed": "Ukaguzi wa mtandao umeshindwa: {error}",
   "rail.netcheck.layer2": "Uendeshaji wa laini",
   "rail.netcheck.layer3": "Uwezo",
-  "rail.line.published": "Zimechapishwa {lines} · {trips}. Zipande kwenye Kiigaji → Kipanga safari.",
+  "rail.line.published":
+    "Ratiba ya uendeshaji wa mwisho: {lines} · {trips}. Zipande katika Kiigaji → Kipanga safari.",
+  "rail.run.saved": "Ratiba imehifadhiwa: safari {trips}. Zipande katika Kiigaji → Kipanga safari.",
+  "rail.run.savedLost":
+    "Ratiba imehifadhiwa: safari {trips}, {lost} hazikuweza kwenda. Angalia Njia katika zana ya reli.",
+  "rail.run.failed": "Ratiba haikuweza kupangwa: {error}.",
   "rail.line.notes": "Madokezo",
   "rail.tdg.open": "Grafu ya muda na umbali",
   "rail.tdg.title": "Grafu ya muda na umbali · {line}",
@@ -346,7 +350,7 @@ export const editorsSw = {
   "rail.tdg.unplacedBy": "{trip} haikuweza kuenda: {reason} ({other} iko njiani).",
   "rail.tdg.shiftedRow": "{trip} ({time}) imesogezwa {by} kupisha treni nyingine.",
   "rail.tdg.noTrips": "Hakuna treni za njia hii wakati huu.",
-  "rail.tdg.noData": "Chapisha ratiba tena ili kuona grafu ya njia hii.",
+  "rail.tdg.noData": "Endesha tena katika Sim Lab kuona grafu ya njia hii.",
   "rail.line.name": "Jina la njia",
   "rail.line.colour": "Rangi ya njia",
   "rail.line.stops": "Vituo",
@@ -1422,7 +1426,7 @@ export const editorsSw = {
   "jp.ferry": "Kivuko “{name}” (kila {headway})",
   "jp.cableCar": "Gari la kamba “{name}” (kila {headway})",
   "jp.noTimetable":
-    "Bado hakuna ratiba: chora njia ya barabarani au chapisha njia za reli. Huunganika vituoni penye jina moja.",
+    "Bado hakuna ratiba: chora njia ya barabara, au endesha njia za reli katika Sim Lab. Zinaungana kwenye vituo vyenye jina moja.",
   "jp.gtfs.title": "Mtandao uliopo (GTFS)",
   "jp.gtfs.intro":
     "Leta mlisho wa GTFS (zip) ili kusafiri kwa mabasi na treni za leo pamoja na laini zako. Siku moja ya huduma husomwa.",
@@ -1904,7 +1908,7 @@ export const editorsSw = {
   "capacity.loads.fits": "Wote wanaenea.",
   "capacity.loads.missing": "Hakuna wanaopanda katika {stops}.",
   "capacity.loads.none":
-    "Hakuna wanaopanda kwa laini hii. Chapisha laini ili kichupo cha Majedwali kikadirie, au uziweke chini ya Wanaopanda kwa kila kituo.",
+    "Hakuna wanaopanda kwenye njia hii. Endesha katika Sim Lab ili kichupo cha Majedwali kikadirie, au ziweke chini ya Wanaopanda kwa kituo au kituo kidogo.",
   "capacity.loads.editor": "Upandaji kwa kila kituo",
   "capacity.loads.editorHelp":
     "Wanaopanda siku ya kazi, laini zote pamoja. Acha tupu kutumia makadirio ya kichupo cha Majedwali.",
@@ -2210,7 +2214,7 @@ export const editorsSw = {
     "Kabla: mtandao uliopo ulioingizwa kutoka GTFS (milisho {count}). Baada: laini za mradi na mtandao uliopo.",
   "acc.beforeWalk":
     "Kabla: kutembea tu, kwa sababu hakuna mtandao uliopo ulioingizwa kutoka GTFS. Baada: laini za mradi.",
-  "acc.drawFirst": "Chora kwanza laini ya barabarani au chapisha laini za reli.",
+  "acc.drawFirst": "Kwanza chora njia ya barabara, au endesha njia za reli katika Sim Lab.",
   "acc.compute": "Hesabu ufikiaji",
   "acc.computeAgain": "Hesabu tena",
   "acc.step.zones": "Inapakia watu, kazi na maeneo ya kanda…",

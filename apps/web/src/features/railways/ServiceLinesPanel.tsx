@@ -10,21 +10,18 @@ import { hhmm, lineProblem, removeLine, updateLine } from "./serviceLines";
 import { tripName } from "./timeDistance";
 import { shiftText } from "./TimeDistanceGraph";
 import type { LonLat, Network, RailView, ServiceLine, ServicePublication } from "./types";
-import { JobProgress } from "../../shell/JobProgress";
 import { useConsoleMessage } from "../../shell/messageConsole";
 
 export { TimeInput } from "./serviceLineParts";
 import { headways, LineEditor } from "./ServiceLineDetails";
 
-/** The last publication, and whether the drawing changed since. */
+/** The timetable the last Run saved, and whether the drawing changed since. */
 export interface Publication {
   result: ServicePublication | null;
   /** The publication of every day type with lines (weekday is `result`). */
   byDay?: Partial<Record<DayTypeId, ServicePublication>>;
   error: string | null;
   stale: boolean;
-  /** While publishing: the step under way (building the track, then each day type), for the progress bar. */
-  running?: { step: string; index: number; steps: number } | null;
 }
 
 /** The network check of the service lines for the panel: run it, and how the last one went. */
@@ -42,7 +39,6 @@ interface Props {
   view: RailView;
   setDoc: (d: Network) => void;
   publication: Publication | null;
-  publish: () => void;
   /** The line whose stops map clicks on stations add, if any. */
   picking: string | null;
   setPicking: (id: string | null) => void;
@@ -69,15 +65,14 @@ const LINE_FOCUS = ["service-line"] as const;
 /**
  * Purpose: the service lines section of the railway panel. The planner adds a line, picks its stops
  * (from the list or by clicking stations on the map), its train from the vehicle catalogue and its
- * headways, then publishes: the timetable planner plans the day on the drawn track and the trains are
- * available in the journey planner.
+ * headways; Sim Lab's Run then plans the day on the drawn track, and the trains are available in the journey
+ * planner. The panel shows how the last Run's plan went until the drawing changes.
  */
 export function ServiceLinesPanel({
   doc,
   view,
   setDoc,
   publication,
-  publish,
   picking,
   setPicking,
   show,
@@ -145,14 +140,10 @@ export function ServiceLinesPanel({
     if (picking) setOpen(picking);
   }, [picking]);
 
-  // With the message console on (App settings), how Check network and publishing went are lines there.
+  // With the message console on (App settings), how Check network went is a line there.
   const source = t("rail.line.title");
   const checked = networkCheck && !networkCheck.running ? networkCheck : null;
-  useConsoleMessage(
-    "system",
-    source,
-    networkCheck?.running && !publication?.running ? t("rail.netcheck.running") : null,
-  );
+  useConsoleMessage("system", source, networkCheck?.running ? t("rail.netcheck.running") : null);
   useConsoleMessage(
     "error",
     source,
@@ -167,7 +158,7 @@ export function ServiceLinesPanel({
         : t("rail.netcheck.found", { count: checked.findings })
       : null,
   );
-  useConsoleMessage("error", source, !publication?.running && publication?.error ? publication.error : null);
+  useConsoleMessage("error", source, publication?.error ?? null);
 
   return (
     <Section title={`${t("rail.line.title")} · ${lines.length}`}>
@@ -237,19 +228,11 @@ export function ServiceLinesPanel({
       </ul>
       {/* New lines are made with the "Create service line" tool in the tool palette. */}
       <div className="flex gap-2">
-        <button
-          type="button"
-          onClick={publish}
-          disabled={ready.length === 0 || view.counts.errors > 0 || !!publication?.running}
-          className="flex-1 rounded bg-emerald-800 px-2 py-1 text-white disabled:opacity-40"
-        >
-          {publication?.result && !publication.stale ? t("rail.line.publishAgain") : t("rail.line.publish")}
-        </button>
         {networkCheck && (
           <button
             type="button"
             onClick={networkCheck.run}
-            disabled={ready.length === 0 || networkCheck.running || !!publication?.running}
+            disabled={ready.length === 0 || networkCheck.running}
             title={t("rail.netcheck.hint")}
             className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100 disabled:opacity-40"
           >
@@ -262,18 +245,9 @@ export function ServiceLinesPanel({
           {t(checksInMenu ? "rail.line.fixFirstMenu" : "rail.line.fixFirst")}
         </p>
       )}
-      {publication?.running && (
-        <JobProgress
-          label={t("rail.line.publish")}
-          step={publication.running.step}
-          index={publication.running.index}
-          steps={publication.running.steps}
-          fraction={null}
-        />
-      )}
-      {/* How the last publishing went, in one box: failed (red), published with conflicts (amber), or done
-          (green); faded once the drawing changed. */}
-      {!publication?.running && publication?.result && (
+      {/* How the last Run's plan went, in one box: with conflicts (amber), or done (green); faded once the drawing
+          changed. */}
+      {publication?.result && (
         <div
           role="status"
           data-testid="lines-published"

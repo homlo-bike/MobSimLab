@@ -298,7 +298,7 @@ export const editorsHa = {
   "rail.stationN": "Tasha {id}",
   "rail.line.title": "Layukan sabis",
   "rail.line.intro":
-    "Layuka a kan wannan dogo. Ƙirƙiri ɗaya da kayan layin sabis, sannan buga don tsara jadawalinsa.",
+    "Layukan da ke kan wannan dogo. Ƙirƙiri ɗaya da kayan aikin layi; Gudanarwa a Sim Lab tana tsara jadawalinsa.",
   "rail.line.noStops": "Babu tashoshi tukuna",
   "rail.line.every": "kowane {every}",
   "rail.line.everyPeak": "kololuwa {peak}, ba kololuwa {offpeak}",
@@ -311,22 +311,24 @@ export const editorsHa = {
   "rail.line.lines.one": "layi {count}",
   "rail.line.lines.other": "layuka {count}",
   "rail.line.new": "Sabon layin sabis",
-  "rail.line.publish": "Wallafa jadawali",
-  "rail.line.publishAgain": "Sake wallafawa",
-  "rail.line.fixFirst": "Gyara kurakurai ƙarƙashin Bincike kafin wallafawa.",
-  "rail.line.fixFirstMenu":
-    "Gyara kurakurai kafin wallafawa. Suna ƙarƙashin Bincike, maɓallin ƙararrawa a sama.",
-  "rail.line.stale": "Zanen ya canza tun wallafawa. Sake wallafawa don sabunta mai tsara tafiya.",
+  "rail.line.fixFirst": "Gyara kurakuran da ke ƙarƙashin Bincike kafin gudanarwa.",
+  "rail.line.fixFirstMenu": "Gyara kurakuran kafin gudanarwa. Suna cikin Bincike, maɓallin ƙararrawa a sama.",
+  "rail.line.stale": "Zanen ya canza tun gudanarwa ta ƙarshe. Gudanar a Sim Lab don sake tsara jiragen ƙasa.",
   "rail.netcheck.run": "Duba hanyar sadarwa",
   "rail.netcheck.running": "Ana duba hanyar sadarwa…",
   "rail.netcheck.hint":
-    "Yana duba kowane layi a kan hanyar da aka zana: alkiblun biyu a hanyar alkiblarsu, juyawa a tashoshin ƙarshe, da wuraren da layi mai sauri zai iya wuce mai jinkiri. Wallafawa yana ƙara ajiyar dare, jira a tashoshin ƙarshe da ƙarfin kowane sashen layi (UIC 406).",
+    "Yana duba kowane layi a kan dogon da aka zana: hanyoyi biyu a kan dogon hanyarsu, juyawa a tashoshin ƙarshe, da wuraren da layi mafi sauri zai iya wuce mai jinkiri. Gudanarwa a Sim Lab tana ƙara ajiye dare, jira a tashoshin ƙarshe da ƙarfin kowane sashe (UIC 406).",
   "rail.netcheck.clear": "Duba hanyar sadarwa: ba a sami komai ga layukan da ke kan hanya ba.",
   "rail.netcheck.found": "Duba hanyar sadarwa: duba binciken ({count}).",
   "rail.netcheck.failed": "Binciken hanyar sadarwa ya gaza: {error}",
   "rail.netcheck.layer2": "Gudanar da layi",
   "rail.netcheck.layer3": "Ƙarfi",
-  "rail.line.published": "An wallafa {lines} · {trips}. Hau su a Mai kwaikwayo → Mai tsara tafiya.",
+  "rail.line.published":
+    "Jadawalin gudanarwa ta ƙarshe: {lines} · {trips}. Hau su a Mai kwaikwayo → Mai tsara tafiya.",
+  "rail.run.saved": "An adana jadawali: tafiye-tafiye {trips}. Hau su a Mai kwaikwayo → Mai tsara tafiya.",
+  "rail.run.savedLost":
+    "An adana jadawali: tafiye-tafiye {trips}, {lost} ba su iya tafiya ba. Duba Layuka a kayan aikin dogo.",
+  "rail.run.failed": "Ba a iya tsara jadawalin ba: {error}.",
   "rail.line.notes": "Bayanai",
   "rail.tdg.open": "Jadawalin lokaci da nisa",
   "rail.tdg.title": "Jadawalin lokaci da nisa · {line}",
@@ -346,7 +348,7 @@ export const editorsHa = {
   "rail.tdg.unplacedBy": "{trip} bai iya tafiya ba: {reason} ({other} yana kan hanya).",
   "rail.tdg.shiftedRow": "An matsa {trip} ({time}) da {by} don ba wasu jirage hanya.",
   "rail.tdg.noTrips": "Babu jiragen wannan layi a wannan lokaci.",
-  "rail.tdg.noData": "Sake wallafa jadawalin don ganin jadawalin wannan layi.",
+  "rail.tdg.noData": "Sake gudanarwa a Sim Lab don ganin jadawalin wannan layi.",
   "rail.line.name": "Sunan layi",
   "rail.line.colour": "Launin layi",
   "rail.line.stops": "Tashoshi",
@@ -1412,7 +1414,7 @@ export const editorsHa = {
   "jp.ferry": "Jirgin ruwa “{name}” (kowane {headway})",
   "jp.cableCar": "Motar waya “{name}” (kowane {headway})",
   "jp.noTimetable":
-    "Babu jadawali tukuna: zana layin titi ko wallafa layukan jirgin ƙasa. Suna haɗuwa a tashoshi masu suna ɗaya.",
+    "Babu jadawali tukuna: zana layin titi, ko gudanar da layukan dogo a Sim Lab. Suna haɗuwa a tashoshi masu suna ɗaya.",
   "jp.gtfs.title": "Hanyar sufuri da ke akwai (GTFS)",
   "jp.gtfs.intro":
     "Shigo da ciyarwar GTFS (zip) don hawa motocin bas da jiragen ƙasa na yau tare da layukanka. Ana karanta rana ɗaya ta aiki.",
@@ -1895,7 +1897,7 @@ export const editorsHa = {
   "capacity.loads.fits": "Kowa ya samu wuri.",
   "capacity.loads.missing": "Babu mai shiga a {stops}.",
   "capacity.loads.none":
-    "Babu masu shiga a wannan layi. Wallafa layukan don shafin Tebura ya ƙiyasta su, ko shigar da su a ƙarƙashin Masu shiga a kowace tasha.",
+    "Babu masu hawa a wannan layi. Gudanar a Sim Lab domin shafin Teburori ya ƙiyasta su, ko shigar da su a ƙarƙashin Masu hawa kowace tasha.",
   "capacity.loads.editor": "Hawa a kowace tasha",
   "capacity.loads.editorHelp":
     "Masu shiga a ranar aiki, dukkan layuka tare. Bar shi babu komai don amfani da ƙiyasin shafin Tebura.",
@@ -2200,7 +2202,7 @@ export const editorsHa = {
     "Kafin: hanyar sadarwa da ke akwai da aka shigo da ita daga GTFS (ciyarwa {count}). Bayan: layukan aikin da hanyar sadarwa da ke akwai.",
   "acc.beforeWalk":
     "Kafin: tafiya da ƙafa kawai, domin ba a shigo da hanyar sadarwa daga GTFS ba. Bayan: layukan aikin.",
-  "acc.drawFirst": "Zana layin titi ko wallafa layukan jirgin ƙasa tukuna.",
+  "acc.drawFirst": "Da farko zana layin titi, ko gudanar da layukan dogo a Sim Lab.",
   "acc.compute": "Ƙididdige isa",
   "acc.computeAgain": "Sake ƙididdigewa",
   "acc.step.zones": "Ana loda mutane, ayyuka da wuraren yankuna…",

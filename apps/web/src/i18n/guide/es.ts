@@ -54,7 +54,7 @@ export const guideEs: Guide = [
     body: [
       "Elige **Ruta ferroviaria** para diseñar a escala líneas de tranvía, tren ligero, metro, cercanías, regional, interurbano y alta velocidad: estaciones, vías, desvíos y cruces.",
       "Elige primero el modo: el ancho de vía, la separación entre vías, los radios de curva, las pendientes, las velocidades y los andenes salen de él. Dibuja las estaciones, luego las vías entre ellas, y añade desvíos donde se unen las líneas. El editor comprueba el dibujo con las reglas de diseño del modo a medida que avanzas y muestra las alturas y pendientes a lo largo de la vía.",
-      "Las líneas de servicio circulan sobre las vías: dale a cada una sus paradas, su tren y su frecuencia, y luego **Publicar horario**. Las líneas publicadas son lo que leen el Simulador, el Esquema y las Tablas.",
+      "Las líneas circulan por las vías: dé a cada una sus paradas, su tren y su intervalo, y pulse **Ejecutar simulación** en Sim Lab, que planifica su horario. El Simulador, el Esquema y las Tablas leen las líneas planificadas.",
       "Otras herramientas de los complementos del proyecto, como teleféricos, transbordadores o bicicletas de carga, aparecen junto a Ruta por calle y Ruta ferroviaria.",
     ],
   },

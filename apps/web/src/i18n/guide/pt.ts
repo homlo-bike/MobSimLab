@@ -54,7 +54,7 @@ export const guidePt: Guide = [
     body: [
       "Escolha **Rota ferroviária** para projetar em escala linhas de bonde, VLT, metrô, trem urbano, regional, intermunicipal e de alta velocidade: estações, vias, chaves e cruzamentos.",
       "Escolha primeiro o modo: a bitola, o espaçamento entre vias, os raios de curva, as rampas, as velocidades e as plataformas vêm dele. Desenhe as estações, depois as vias entre elas, e acrescente chaves onde as linhas se encontram. O editor confere o desenho com as regras de projeto do modo enquanto você trabalha e mostra as alturas e rampas ao longo da via.",
-      "As linhas de serviço correm sobre as vias: dê a cada uma as suas paradas, o trem e o intervalo, e depois **Publicar horário**. As linhas publicadas são o que o Simulador, o Esquema e as Tabelas leem.",
+      "As linhas correm sobre as vias: dê a cada uma suas paradas, trem e intervalo, e pressione **Executar simulação** no Sim Lab, que planeja seu horário. O Simulador, o Esquema e as Tabelas leem as linhas planejadas.",
       "Outras ferramentas dos plugins do projeto, como teleféricos, balsas ou bicicletas de carga, aparecem ao lado de Rota de rua e Rota ferroviária.",
     ],
   },

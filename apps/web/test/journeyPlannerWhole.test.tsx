@@ -417,7 +417,7 @@ describe("JourneyPlanner, whole panel", () => {
     fireEvent.click(screen.getByLabelText(/Street line “7”/));
     expect(
       await screen.findByText(
-        "No timetable yet: draw a street line or publish rail lines. They connect at stations with the same name.",
+        "No timetable yet: draw a street line, or run the rail lines in Sim Lab. They connect at stations with the same name.",
       ),
     ).toBeTruthy();
     // On again.

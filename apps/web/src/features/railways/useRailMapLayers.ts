@@ -12,7 +12,7 @@ import { DEFAULT_LEVEL_COLORS } from "../../workspace/preferences";
 import { kindOf } from "./doc";
 import type { RailEditorEngine } from "./editorEngine";
 import { type Dragging, type Selection, sigs } from "./editorState";
-import { drawServiceLines, removeServiceLines, serviceLinePaths, serviceLineStops } from "./linePaths";
+import { drawServiceLines, linePathFeatures, removeServiceLines, serviceLineStops } from "./linePaths";
 import {
   drawNeeds,
   drawRail,
@@ -167,10 +167,7 @@ export function useRailMapLayers({
   // The service lines on the map, like street lines: the tracks each line's trains use (from the last
   // publication, faded once the drawing changed) and its stops numbered in calling order.
   const linePaths = useMemo(
-    () =>
-      doc && view && published?.result
-        ? serviceLinePaths(doc, view, published.result.section_trains ?? [], published.topology ?? null)
-        : null,
+    () => (doc && view && published?.paths ? linePathFeatures(doc, view, published.paths) : null),
     [doc, view, published],
   );
   const marks = useMemo(

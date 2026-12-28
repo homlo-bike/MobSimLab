@@ -302,7 +302,7 @@ export const editorsFr = {
   "rail.stationN": "Station {id}",
   "rail.line.title": "Lignes de service",
   "rail.line.intro":
-    "Lignes sur cette voie. Créez-en une avec l’outil de ligne de service, puis publiez pour planifier son horaire.",
+    "Lignes sur cette voie. Créez-en une avec l'outil de ligne ; Lancer dans Sim Lab planifie son horaire.",
   "rail.line.noStops": "Pas encore d’arrêts",
   "rail.line.every": "toutes les {every}",
   "rail.line.everyPeak": "pointe {peak}, creuse {offpeak}",
@@ -315,24 +315,27 @@ export const editorsFr = {
   "rail.line.lines.one": "{count} ligne",
   "rail.line.lines.other": "{count} lignes",
   "rail.line.new": "Nouvelle ligne",
-  "rail.line.publish": "Publier l’horaire",
-  "rail.line.publishAgain": "Publier à nouveau",
-  "rail.line.fixFirst": "Corrigez les erreurs sous Vérifications avant de publier.",
+  "rail.line.fixFirst": "Corrigez les erreurs sous Contrôles avant de lancer.",
   "rail.line.fixFirstMenu":
-    "Corrigez les erreurs avant de publier. Elles sont listées sous Vérifications, le bouton cloche en haut.",
+    "Corrigez les erreurs avant de lancer. Elles sont listées sous Contrôles, le bouton cloche en haut.",
   "rail.line.stale":
-    "Le dessin a changé depuis la publication. Publiez à nouveau pour mettre à jour le calculateur d’itinéraires.",
+    "Le dessin a changé depuis la dernière exécution. Lancez Sim Lab pour replanifier les trains.",
   "rail.netcheck.run": "Vérifier le réseau",
   "rail.netcheck.running": "Vérification du réseau…",
   "rail.netcheck.hint":
-    "Vérifie chaque ligne sur les voies dessinées : les deux sens sur la voie de leur sens, le demi-tour aux terminus et les endroits où une ligne plus rapide peut dépasser une plus lente. La publication ajoute le garage de nuit, les attentes aux terminus et la capacité de chaque tronçon (UIC 406).",
+    "Vérifie chaque ligne sur la voie dessinée : les deux sens sur la voie de leur sens, le retournement aux terminus, et les endroits où une ligne plus rapide peut dépasser une plus lente. Lancer dans Sim Lab ajoute le garage de nuit, les attentes aux terminus et la capacité de chaque section de ligne (UIC 406).",
   "rail.netcheck.clear": "Vérification du réseau : rien trouvé pour les lignes sur les voies.",
   "rail.netcheck.found": "Vérification du réseau : voir Contrôles ({count}).",
   "rail.netcheck.failed": "Échec du contrôle du réseau : {error}",
   "rail.netcheck.layer2": "Exploitation des lignes",
   "rail.netcheck.layer3": "Capacité",
   "rail.line.published":
-    "{lines} · {trips} publiées. Voyagez à bord dans Simulateur → Calculateur d’itinéraires.",
+    "Horaire de la dernière exécution : {lines} · {trips}. Empruntez-les dans Simulateur → Calcul d'itinéraire.",
+  "rail.run.saved":
+    "Horaire enregistré : {trips} trajets. Empruntez-les dans Simulateur → Calcul d'itinéraire.",
+  "rail.run.savedLost":
+    "Horaire enregistré : {trips} trajets, {lost} n'ont pas pu circuler. Voir Lignes dans l'outil ferroviaire.",
+  "rail.run.failed": "L'horaire n'a pas pu être planifié : {error}.",
   "rail.line.notes": "Remarques",
   "rail.tdg.open": "Graphique espace-temps",
   "rail.tdg.title": "Graphique espace-temps · {line}",
@@ -353,7 +356,7 @@ export const editorsFr = {
   "rail.tdg.unplacedBy": "{trip} n'a pas pu circuler : {reason} ({other} est sur le chemin).",
   "rail.tdg.shiftedRow": "{trip} ({time}) décalé de {by} pour laisser passer d'autres trains.",
   "rail.tdg.noTrips": "Aucun train de cette ligne à ce moment.",
-  "rail.tdg.noData": "Publiez à nouveau l'horaire pour voir le graphique de cette ligne.",
+  "rail.tdg.noData": "Relancez Sim Lab pour voir le graphique de cette ligne.",
   "rail.line.name": "Nom de la ligne",
   "rail.line.colour": "Couleur de la ligne",
   "rail.line.stops": "Arrêts",
@@ -1446,7 +1449,7 @@ export const editorsFr = {
   "jp.ferry": "Ferry « {name} » (toutes les {headway})",
   "jp.cableCar": "Téléphérique « {name} » (toutes les {headway})",
   "jp.noTimetable":
-    "Pas encore d’horaire : tracez une ligne de rue ou publiez des lignes ferroviaires. Elles se relient aux gares de même nom.",
+    "Pas encore d'horaire : dessinez une ligne routière, ou lancez les lignes ferroviaires dans Sim Lab. Elles se rejoignent aux gares de même nom.",
   "jp.gtfs.title": "Réseau existant (GTFS)",
   "jp.gtfs.intro":
     "Importez un flux GTFS (zip) pour emprunter les bus et trains actuels avec vos lignes. Un jour de service est lu.",
@@ -1940,7 +1943,7 @@ export const editorsFr = {
   "capacity.loads.fits": "Tout le monde trouve place.",
   "capacity.loads.missing": "Aucune montée à {stops}.",
   "capacity.loads.none":
-    "Aucune montée pour cette ligne. Publiez les lignes pour que l’onglet Tableaux les estime, ou saisissez-les sous Montées par station ou arrêt.",
+    "Aucune montée pour cette ligne. Lancez Sim Lab pour que l'onglet Tableaux les estime, ou saisissez-les sous Montées par gare ou arrêt.",
   "capacity.loads.editor": "Montées par arrêt",
   "capacity.loads.editorHelp":
     "Montées un jour de semaine, toutes lignes confondues. Laissez vide pour utiliser l’estimation de l’onglet Tableaux.",
@@ -2246,7 +2249,7 @@ export const editorsFr = {
     "Avant : le réseau existant importé de GTFS ({count} flux). Après : les lignes du projet et le réseau existant.",
   "acc.beforeWalk":
     "Avant : à pied seulement, car aucun réseau existant n'est importé de GTFS. Après : les lignes du projet.",
-  "acc.drawFirst": "Tracez d'abord une ligne routière ou publiez des lignes ferroviaires.",
+  "acc.drawFirst": "Dessinez d'abord une ligne routière, ou lancez les lignes ferroviaires dans Sim Lab.",
   "acc.compute": "Calculer l'accès",
   "acc.computeAgain": "Recalculer",
   "acc.step.zones": "Chargement des habitants, emplois et lieux des zones…",

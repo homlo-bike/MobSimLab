@@ -299,7 +299,7 @@ export const editorsNl = {
   "rail.stationN": "Station {id}",
   "rail.line.title": "Dienstlijnen",
   "rail.line.intro":
-    "Lijnen op dit spoor. Maak er een met het dienstlijngereedschap en publiceer om de dienstregeling te plannen.",
+    "Lijnen op dit spoor. Maak er een met het lijngereedschap; Uitvoeren in Sim Lab plant de dienstregeling.",
   "rail.line.noStops": "Nog geen haltes",
   "rail.line.every": "elke {every}",
   "rail.line.everyPeak": "spits {peak}, dal {offpeak}",
@@ -312,23 +312,26 @@ export const editorsNl = {
   "rail.line.lines.one": "{count} lijn",
   "rail.line.lines.other": "{count} lijnen",
   "rail.line.new": "Nieuwe dienstlijn",
-  "rail.line.publish": "Dienstregeling publiceren",
-  "rail.line.publishAgain": "Opnieuw publiceren",
-  "rail.line.fixFirst": "Los de fouten onder Controles op voordat je publiceert.",
+  "rail.line.fixFirst": "Los de fouten onder Controles op voor het uitvoeren.",
   "rail.line.fixFirstMenu":
-    "Los de fouten op voordat je publiceert. Ze staan onder Controles, de belknop bovenaan.",
+    "Los de fouten op voor het uitvoeren. Ze staan onder Controles, de belknop bovenaan.",
   "rail.line.stale":
-    "De tekening is veranderd sinds het publiceren. Publiceer opnieuw om de reisplanner bij te werken.",
+    "De tekening is gewijzigd sinds de laatste run. Voer Sim Lab uit om de treinen opnieuw te plannen.",
   "rail.netcheck.run": "Netwerk controleren",
   "rail.netcheck.running": "Netwerk wordt gecontroleerd…",
   "rail.netcheck.hint":
-    "Controleert elke lijn op het getekende spoor: beide richtingen op het spoor van hun richting, keren aan de eindstations en plekken waar een snellere lijn een langzamere kan inhalen. Publiceren voegt nachtelijk opstellen, wachttijden aan eindstations en de capaciteit van elk baanvakdeel (UIC 406) toe.",
+    "Controleert elke lijn op het getekende spoor: beide richtingen op het spoor van hun richting, keren aan de eindpunten en plaatsen waar een snellere lijn een langzamere kan inhalen. Uitvoeren in Sim Lab voegt nachtopstelling, wachttijden aan eindpunten en de capaciteit van elk baanvak (UIC 406) toe.",
   "rail.netcheck.clear": "Netwerkcontrole: niets gevonden voor de lijnen op het spoor.",
   "rail.netcheck.found": "Netwerkcontrole: zie Controles ({count}).",
   "rail.netcheck.failed": "Netwerkcontrole mislukt: {error}",
   "rail.netcheck.layer2": "Lijnexploitatie",
   "rail.netcheck.layer3": "Capaciteit",
-  "rail.line.published": "{lines} · {trips} gepubliceerd. Reis ermee in Simulator → Reisplanner.",
+  "rail.line.published":
+    "Dienstregeling van de laatste run: {lines} · {trips}. Rijd ermee in Simulator → Reisplanner.",
+  "rail.run.saved": "Dienstregeling opgeslagen: {trips} ritten. Rijd ermee in Simulator → Reisplanner.",
+  "rail.run.savedLost":
+    "Dienstregeling opgeslagen: {trips} ritten, {lost} konden niet rijden. Zie Lijnen in het spoorgereedschap.",
+  "rail.run.failed": "De dienstregeling kon niet worden gepland: {error}.",
   "rail.line.notes": "Opmerkingen",
   "rail.tdg.open": "Tijd-afstanddiagram",
   "rail.tdg.title": "Tijd-afstanddiagram · {line}",
@@ -349,7 +352,7 @@ export const editorsNl = {
   "rail.tdg.unplacedBy": "{trip} kon niet rijden: {reason} ({other} zit in de weg).",
   "rail.tdg.shiftedRow": "{trip} ({time}) {by} verschoven om andere treinen vrij te houden.",
   "rail.tdg.noTrips": "Geen treinen van deze lijn in deze tijd.",
-  "rail.tdg.noData": "Publiceer de dienstregeling opnieuw om het diagram van deze lijn te zien.",
+  "rail.tdg.noData": "Voer Sim Lab opnieuw uit om de grafiek van deze lijn te zien.",
   "rail.line.name": "Naam van de lijn",
   "rail.line.colour": "Kleur van de lijn",
   "rail.line.stops": "Haltes",
@@ -1431,7 +1434,7 @@ export const editorsNl = {
   "jp.ferry": "Veerboot ‘{name}’ (elke {headway})",
   "jp.cableCar": "Kabelbaan ‘{name}’ (elke {headway})",
   "jp.noTimetable":
-    "Nog geen dienstregeling: teken een straatlijn of publiceer spoorlijnen. Ze sluiten aan op stations met dezelfde naam.",
+    "Nog geen dienstregeling: teken een straatlijn, of voer de spoorlijnen uit in Sim Lab. Ze sluiten aan bij stations met dezelfde naam.",
   "jp.gtfs.title": "Bestaand netwerk (GTFS)",
   "jp.gtfs.intro":
     "Importeer een GTFS-feed (zip) om met de huidige bussen en treinen samen met uw lijnen te reizen. Eén dienstdag wordt gelezen.",
@@ -1914,7 +1917,7 @@ export const editorsNl = {
   "capacity.loads.fits": "Iedereen past.",
   "capacity.loads.missing": "Geen instappers bij {stops}.",
   "capacity.loads.none":
-    "Geen instappers voor deze lijn. Publiceer de lijnen zodat het tabblad Tabellen ze kan schatten, of vul ze in onder Instappers per station of halte.",
+    "Geen instappers voor deze lijn. Voer Sim Lab uit zodat het tabblad Tabellen ze kan schatten, of vul ze in onder Instappers per station of halte.",
   "capacity.loads.editor": "Instappers per halte",
   "capacity.loads.editorHelp":
     "Instappers op een werkdag, alle lijnen samen. Leeg laten voor de schatting van het tabblad Tabellen.",
@@ -2219,7 +2222,7 @@ export const editorsNl = {
     "Voor: het bestaande netwerk uit GTFS ({count} feeds). Na: de lijnen van het project en het bestaande netwerk.",
   "acc.beforeWalk":
     "Voor: alleen lopen, omdat er geen bestaand netwerk uit GTFS is geïmporteerd. Na: de lijnen van het project.",
-  "acc.drawFirst": "Teken eerst een straatlijn of publiceer spoorlijnen.",
+  "acc.drawFirst": "Teken eerst een straatlijn, of voer de spoorlijnen uit in Sim Lab.",
   "acc.compute": "Bereikbaarheid berekenen",
   "acc.computeAgain": "Opnieuw berekenen",
   "acc.step.zones": "Inwoners, banen en plaatsen van de zones laden…",

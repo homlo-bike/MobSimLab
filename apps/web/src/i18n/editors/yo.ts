@@ -281,7 +281,7 @@ export const editorsYo = {
   "rail.stationN": "Ibùdókọ̀ {id}",
   "rail.line.title": "Àwọn ìlà iṣẹ́",
   "rail.line.intro":
-    "Àwọn ìlà lórí ọ̀nà yìí. Ṣẹ̀dá ọ̀kan pẹ̀lú irinṣẹ́ ìlà iṣẹ́, lẹ́yìn náà tẹ̀ jáde láti ṣètò àkókò rẹ̀.",
+    "Àwọn ìlà lórí ojú irin yìí. Ṣẹ̀dá ọ̀kan pẹ̀lú irinṣẹ́ ìlà; Ṣíṣe nínú Sim Lab ń ṣètò àkókò rẹ̀.",
   "rail.line.noStops": "Kò tíì sí ibùdókọ̀",
   "rail.line.every": "ní gbogbo {every}",
   "rail.line.everyPeak": "gíga {peak}, kéré {offpeak}",
@@ -291,22 +291,25 @@ export const editorsYo = {
   "rail.line.trains.other": "ọkọ̀ ojú irin {count}",
   "rail.line.lines.other": "ìlà {count}",
   "rail.line.new": "Ìlà iṣẹ́ tuntun",
-  "rail.line.publish": "Tẹ àkókò ìrìn jáde",
-  "rail.line.publishAgain": "Tún tẹ̀ ẹ́ jáde",
-  "rail.line.fixFirst": "Ṣàtúnṣe àwọn àṣìṣe lábẹ́ Àwọn àyẹ̀wò ṣáájú títẹ̀ jáde.",
-  "rail.line.fixFirstMenu": "Ṣàtúnṣe àwọn àṣìṣe ṣáájú títẹ̀ jáde. Wọ́n wà lábẹ́ Àyẹ̀wò, bọ́tìnnì agogo lókè.",
+  "rail.line.fixFirst": "Ṣàtúnṣe àwọn àṣìṣe lábẹ́ Àyẹ̀wò kí o tó ṣe é.",
+  "rail.line.fixFirstMenu": "Ṣàtúnṣe àwọn àṣìṣe kí o tó ṣe é. Wọ́n wà nínú Àyẹ̀wò, bọ́tìnnì agogo lókè.",
   "rail.line.stale":
-    "Àwòrán náà ti yí padà láti ìgbà tí a tẹ̀ ẹ́ jáde. Tún tẹ̀ ẹ́ jáde láti ṣe àtúnṣe olùṣètò ìrìn-àjò.",
+    "Àwòrán ti yípadà láti ìgbà tí a ṣe é kẹ́yìn. Ṣe é nínú Sim Lab láti tún àwọn ọkọ̀ ojú irin ṣètò.",
   "rail.netcheck.run": "Ṣàyẹ̀wò nẹ́tíwọ̀kì",
   "rail.netcheck.running": "Ó ń ṣàyẹ̀wò nẹ́tíwọ̀kì…",
   "rail.netcheck.hint":
-    "Ó ń ṣàyẹ̀wò ìlà kọ̀ọ̀kan lórí ọ̀nà tí a yà: ìtọ́sọ́nà méjèèjì lórí ọ̀nà ìtọ́sọ́nà wọn, yíyípadà ní ibùdó ìparí, àti ibi tí ìlà tó yára ti lè kọjá èyí tó lọ́ra. Títẹ̀jáde ń fi ìpamọ́ alẹ́, ìdúró ní ibùdó ìparí àti agbára apá ìlà kọ̀ọ̀kan (UIC 406) kún un.",
+    "Ń ṣàyẹ̀wò ìlà kọ̀ọ̀kan lórí ojú irin tí a yà: ọ̀nà méjèèjì lórí ojú irin ọ̀nà wọn, yíyí padà ní ibùdó ìparí, àti ibi tí ìlà tó yára lè kọjá èyí tó lọ́ra. Ṣíṣe nínú Sim Lab ń fi ìdúró òru, ìdúró ní ibùdó ìparí àti agbára apá kọ̀ọ̀kan (UIC 406) kún un.",
   "rail.netcheck.clear": "Àyẹ̀wò nẹ́tíwọ̀kì: kò sí nǹkan tí a rí fún àwọn ìlà lórí ọ̀nà.",
   "rail.netcheck.found": "Àyẹ̀wò nẹ́tíwọ̀kì: wo àwọn àyẹ̀wò ({count}).",
   "rail.netcheck.failed": "Àyẹ̀wò nẹ́tíwọ̀ọ̀kì kùnà: {error}",
   "rail.netcheck.layer2": "Iṣẹ́ ìlà",
   "rail.netcheck.layer3": "Agbára",
-  "rail.line.published": "A ti tẹ̀ ẹ́ jáde {lines} · {trips}. Wọ̀ wọ́n nínú Afarawé → Olùṣètò ìrìn-àjò.",
+  "rail.line.published":
+    "Àkókò ìgbà tí a ṣe é kẹ́yìn: {lines} · {trips}. Wọ̀ wọ́n nínú Afarawé → Olùṣètò ìrìn-àjò.",
+  "rail.run.saved": "A ti fi àkókò pamọ́: ìrìn {trips}. Wọ̀ wọ́n nínú Afarawé → Olùṣètò ìrìn-àjò.",
+  "rail.run.savedLost":
+    "A ti fi àkókò pamọ́: ìrìn {trips}, {lost} kò lè lọ. Wo Àwọn ìlà nínú irinṣẹ́ ojú irin.",
+  "rail.run.failed": "A kò lè ṣètò àkókò náà: {error}.",
   "rail.line.notes": "Àwọn àkíyèsí",
   "rail.tdg.open": "Àwòrán àkókò àti ìjìnnà",
   "rail.tdg.title": "Àwòrán àkókò àti ìjìnnà · {line}",
@@ -326,7 +329,7 @@ export const editorsYo = {
   "rail.tdg.unplacedBy": "{trip} kò lè rìn: {reason} ({other} wà lọ́nà).",
   "rail.tdg.shiftedRow": "A sún {trip} ({time}) ní {by} láti fàyè fún àwọn ọkọ̀ mìíràn.",
   "rail.tdg.noTrips": "Kò sí ọkọ̀ ìlà yìí ní àkókò yìí.",
-  "rail.tdg.noData": "Tún àtẹ àkókò tẹ̀ jáde láti rí àwòrán ìlà yìí.",
+  "rail.tdg.noData": "Tún ṣe é nínú Sim Lab láti rí àwòrán ìlà yìí.",
   "rail.line.name": "Orúkọ ìlà",
   "rail.line.colour": "Àwọ̀ ìlà",
   "rail.line.stops": "Ibùdókọ̀",
@@ -1382,7 +1385,7 @@ export const editorsYo = {
   "jp.ferry": "Ọkọ̀ ojú omi “{name}” (ní gbogbo {headway})",
   "jp.cableCar": "Ọkọ̀ okùn “{name}” (ní gbogbo {headway})",
   "jp.noTimetable":
-    "Kò tíì sí tábìlì àkókò: yà ìlà òpópónà tàbí tẹ àwọn ìlà ojú irin jáde. Wọ́n ń so ní àwọn ibùdó tó ní orúkọ kan náà.",
+    "Kò sí àkókò síbẹ̀: ya ìlà òpópónà kan, tàbí ṣe àwọn ìlà ojú irin nínú Sim Lab. Wọ́n so pọ̀ ní àwọn ibùdó tí orúkọ wọn jọra.",
   "jp.gtfs.title": "Nẹtiwọọki tó wà (GTFS)",
   "jp.gtfs.intro":
     "Kó ìfúnni GTFS (zip) wọlé láti wọ bọ́ọ̀sì àti ọkọ̀ ojú irin òde òní pẹ̀lú àwọn ìlà rẹ. Ọjọ́ iṣẹ́ kan ni a ń kà.",
@@ -1851,7 +1854,7 @@ export const editorsYo = {
   "capacity.loads.fits": "Gbogbo ènìyàn rí àyè.",
   "capacity.loads.missing": "Kò sí ẹni tí ń wọ̀ ní {stops}.",
   "capacity.loads.none":
-    "Kò sí èrò tí ń wọ̀ fún ìlà yìí. Ṣe àtẹ̀jáde àwọn ìlà kí táàbù Àwọn tábìlì lè ṣírò wọn, tàbí tẹ̀ wọ́n sí Àwọn tí ń wọ̀ ní ibùdókọ̀ kọ̀ọ̀kan.",
+    "Kò sí ẹni tó wọ ìlà yìí. Ṣe é nínú Sim Lab kí táàbù Tábìlì lè fojú díwọ̀n wọn, tàbí tẹ̀ wọ́n sí abẹ́ Àwọn tó wọ̀ ní ibùdó tàbí ìdúró kọ̀ọ̀kan.",
   "capacity.loads.editor": "Ìgùnkè fún ìdúró kọ̀ọ̀kan",
   "capacity.loads.editorHelp":
     "Àwọn tí ń wọ̀ ní ọjọ́ iṣẹ́, gbogbo ìlà papọ̀. Fi sílẹ̀ ní òfo láti lo ìṣirò táàbù Àwọn tábìlì.",
@@ -2149,7 +2152,7 @@ export const editorsYo = {
     "Ṣáájú: nẹ́tíwọ̀kì tó wà tí a kó wọlé láti GTFS (oúnjẹ dátà {count}). Lẹ́yìn: àwọn ìlà iṣẹ́ akanṣe àti nẹ́tíwọ̀kì tó wà.",
   "acc.beforeWalk":
     "Ṣáájú: rírìn nìkan, nítorí kò sí nẹ́tíwọ̀kì tí a kó wọlé láti GTFS. Lẹ́yìn: àwọn ìlà iṣẹ́ akanṣe.",
-  "acc.drawFirst": "Kọ́kọ́ ya ìlà òpópónà tàbí tẹ àwọn ìlà ọkọ̀ ojú-irin jáde.",
+  "acc.drawFirst": "Kọ́kọ́ ya ìlà òpópónà kan, tàbí ṣe àwọn ìlà ojú irin nínú Sim Lab.",
   "acc.compute": "Ṣírò ìráyè",
   "acc.computeAgain": "Ṣírò lẹ́ẹ̀kansi",
   "acc.step.zones": "Ń gbé àwọn ènìyàn, iṣẹ́ àti ibi ti àwọn agbègbè wọlé…",

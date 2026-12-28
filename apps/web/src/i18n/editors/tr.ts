@@ -283,7 +283,7 @@ export const editorsTr = {
   "rail.stationN": "İstasyon {id}",
   "rail.line.title": "Seferler",
   "rail.line.intro":
-    "Bu hat üzerindeki hatlar. Hizmet hattı aracıyla bir tane oluşturun, ardından tarifesini planlamak için yayımlayın.",
+    "Bu hattaki hatlar. Hat aracıyla bir tane oluşturun; Sim Lab'de Çalıştır tarifesini planlar.",
   "rail.line.noStops": "Henüz durak yok",
   "rail.line.every": "her {every}",
   "rail.line.everyPeak": "yoğun {peak}, sakin {offpeak}",
@@ -293,23 +293,26 @@ export const editorsTr = {
   "rail.line.trains.other": "{count} tren",
   "rail.line.lines.other": "{count} sefer hattı",
   "rail.line.new": "Yeni sefer",
-  "rail.line.publish": "Tarifeyi yayımla",
-  "rail.line.publishAgain": "Yeniden yayımla",
-  "rail.line.fixFirst": "Yayımlamadan önce denetim hatalarını düzeltin.",
+  "rail.line.fixFirst": "Çalıştırmadan önce Denetimler altındaki hataları düzeltin.",
   "rail.line.fixFirstMenu":
-    "Yayımlamadan önce hataları düzeltin. Hatalar üstteki zil düğmesinde, Denetimler altında listelenir.",
+    "Çalıştırmadan önce hataları düzeltin. Üstteki zil düğmesi Denetimler'de listelenirler.",
   "rail.line.stale":
-    "Çizim yayımlandıktan sonra değişti. Yolculuk planlayıcıyı güncellemek için yeniden yayımlayın.",
+    "Çizim son çalıştırmadan beri değişti. Trenleri yeniden planlamak için Sim Lab'de çalıştırın.",
   "rail.netcheck.run": "Ağı denetle",
   "rail.netcheck.running": "Ağ denetleniyor…",
   "rail.netcheck.hint":
-    "Çizilen hattaki her hattı denetler: iki yön kendi yönünün hattında, son istasyonlarda dönüş ve daha hızlı bir hattın yavaş olanı geçebileceği yerler. Yayımlama gece parkını, son istasyon beklemelerini ve her hat kesiminin kapasitesini (UIC 406) ekler.",
+    "Çizilen hattaki her hattı denetler: kendi yönünün hattında iki yön, uç istasyonlarda dönüş ve daha hızlı bir hattın yavaş olanı geçebileceği yerler. Sim Lab'de Çalıştır gece park etmeyi, uçlardaki beklemeleri ve her hat kesiminin kapasitesini (UIC 406) ekler.",
   "rail.netcheck.clear": "Ağ denetimi: hattaki hatlar için bir şey bulunmadı.",
   "rail.netcheck.found": "Ağ denetimi: Denetimlere bakın ({count}).",
   "rail.netcheck.failed": "Ağ denetimi başarısız: {error}",
   "rail.netcheck.layer2": "Hat işletmesi",
   "rail.netcheck.layer3": "Kapasite",
-  "rail.line.published": "{lines} · {trips} yayımlandı. Simülatör → Yolculuklar'da binin.",
+  "rail.line.published":
+    "Son çalıştırmanın tarifesi: {lines} · {trips}. Simülatör → Yolculuk planlayıcı'da binin.",
+  "rail.run.saved": "Tarife kaydedildi: {trips} sefer. Simülatör → Yolculuk planlayıcı'da binin.",
+  "rail.run.savedLost":
+    "Tarife kaydedildi: {trips} sefer, {lost} sefer yapılamadı. Raylı araçta Hatlar'a bakın.",
+  "rail.run.failed": "Tarife planlanamadı: {error}.",
   "rail.line.notes": "Notlar",
   "rail.tdg.open": "Zaman-mesafe grafiği",
   "rail.tdg.title": "Zaman-mesafe grafiği · {line}",
@@ -329,7 +332,7 @@ export const editorsTr = {
   "rail.tdg.unplacedBy": "{trip} çalışamadı: {reason} ({other} yolda).",
   "rail.tdg.shiftedRow": "{trip} ({time}) diğer trenlere yol vermek için {by} kaydırıldı.",
   "rail.tdg.noTrips": "Bu saatte bu hattın treni yok.",
-  "rail.tdg.noData": "Bu hattın grafiğini görmek için tarifeyi yeniden yayımlayın.",
+  "rail.tdg.noData": "Bu hattın grafiğini görmek için Sim Lab'de yeniden çalıştırın.",
   "rail.line.name": "Sefer adı",
   "rail.line.colour": "Sefer rengi",
   "rail.line.stops": "Duraklar",
@@ -1393,7 +1396,7 @@ export const editorsTr = {
   "jp.ferry": "Vapur “{name}” (her {headway})",
   "jp.cableCar": "Teleferik “{name}” (her {headway})",
   "jp.noTimetable":
-    "Henüz tarife yok: bir sokak hattı çizin veya ray hatlarını yayımlayın. Aynı adlı istasyonlarda bağlanırlar.",
+    "Henüz tarife yok: bir sokak hattı çizin ya da raylı hatları Sim Lab'de çalıştırın. Aynı adlı istasyonlarda birleşirler.",
   "jp.gtfs.title": "Mevcut ağ (GTFS)",
   "jp.gtfs.intro":
     "Bugünkü otobüs ve trenlere hatlarınızla birlikte binmek için bir GTFS akışı (zip) içe aktarın. Bir hizmet günü okunur.",
@@ -1869,7 +1872,7 @@ export const editorsTr = {
   "capacity.loads.fits": "Herkes sığıyor.",
   "capacity.loads.missing": "{stops} durağında binen yok.",
   "capacity.loads.none":
-    "Bu hat için binen yolcu yok. Tablolar sekmesinin tahmin edebilmesi için hatları yayımlayın ya da İstasyon veya durak başına binen yolcu bölümüne girin.",
+    "Bu hat için biniş yok. Tablolar sekmesinin tahmin etmesi için Sim Lab'de çalıştırın ya da İstasyon veya durak başına binişler altına girin.",
   "capacity.loads.editor": "Durak başına binişler",
   "capacity.loads.editorHelp":
     "Bir hafta içi günündeki binişler, tüm hatlar birlikte. Boş bırakılırsa Tablolar sekmesinin tahmini kullanılır.",
@@ -2171,7 +2174,7 @@ export const editorsTr = {
     "Önce: GTFS'ten içe aktarılan mevcut ağ ({count} besleme). Sonra: projenin hatları ve mevcut ağ.",
   "acc.beforeWalk":
     "Önce: yalnızca yürüyüş, çünkü GTFS'ten içe aktarılmış mevcut ağ yok. Sonra: projenin hatları.",
-  "acc.drawFirst": "Önce bir cadde hattı çizin veya demiryolu hatlarını yayımlayın.",
+  "acc.drawFirst": "Önce bir sokak hattı çizin ya da raylı hatları Sim Lab'de çalıştırın.",
   "acc.compute": "Erişimi hesapla",
   "acc.computeAgain": "Yeniden hesapla",
   "acc.step.zones": "Bölgelerin nüfusu, işleri ve yerleri yükleniyor…",

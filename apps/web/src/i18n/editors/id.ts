@@ -298,7 +298,7 @@ export const editorsId = {
   "rail.stationN": "Stasiun {id}",
   "rail.line.title": "Layanan",
   "rail.line.intro":
-    "Jalur pada rel ini. Buat satu dengan alat jalur layanan, lalu terbitkan untuk merencanakan jadwalnya.",
+    "Jalur di rel ini. Buat satu dengan alat jalur; Jalankan di Sim Lab merencanakan jadwalnya.",
   "rail.line.noStops": "Belum ada pemberhentian",
   "rail.line.every": "setiap {every}",
   "rail.line.everyPeak": "sibuk {peak}, sepi {offpeak}",
@@ -311,22 +311,25 @@ export const editorsId = {
   "rail.line.lines.one": "{count} layanan",
   "rail.line.lines.other": "{count} layanan",
   "rail.line.new": "Layanan baru",
-  "rail.line.publish": "Terbitkan jadwal",
-  "rail.line.publishAgain": "Terbitkan lagi",
-  "rail.line.fixFirst": "Perbaiki galat pemeriksaan sebelum menerbitkan.",
+  "rail.line.fixFirst": "Perbaiki kesalahan di Pemeriksaan sebelum menjalankan.",
   "rail.line.fixFirstMenu":
-    "Perbaiki galat sebelum menerbitkan. Galat tercantum di Pemeriksaan, tombol lonceng di bagian atas.",
-  "rail.line.stale": "Gambar berubah sejak diterbitkan. Terbitkan lagi untuk memperbarui pencari perjalanan.",
+    "Perbaiki kesalahan sebelum menjalankan. Kesalahan tercantum di Pemeriksaan, tombol lonceng di atas.",
+  "rail.line.stale":
+    "Gambar berubah sejak run terakhir. Jalankan di Sim Lab untuk merencanakan ulang kereta.",
   "rail.netcheck.run": "Periksa jaringan",
   "rail.netcheck.running": "Memeriksa jaringan…",
   "rail.netcheck.hint":
-    "Memeriksa setiap jalur pada rel yang digambar: kedua arah di rel arahnya, berbalik di stasiun ujung, dan tempat jalur yang lebih cepat bisa menyusul yang lebih lambat. Penerbitan menambahkan penyimpanan malam, waktu tunggu di stasiun ujung, dan kapasitas tiap petak jalur (UIC 406).",
+    "Memeriksa setiap jalur pada rel yang digambar: kedua arah pada rel arahnya, putar balik di terminal, dan tempat jalur yang lebih cepat dapat menyusul yang lebih lambat. Jalankan di Sim Lab menambahkan parkir malam, waktu tunggu di terminal, dan kapasitas tiap petak (UIC 406).",
   "rail.netcheck.clear": "Pemeriksaan jaringan: tidak ada temuan untuk jalur di rel.",
   "rail.netcheck.found": "Pemeriksaan jaringan: lihat Pemeriksaan ({count}).",
   "rail.netcheck.failed": "Pemeriksaan jaringan gagal: {error}",
   "rail.netcheck.layer2": "Operasi jalur",
   "rail.netcheck.layer3": "Kapasitas",
-  "rail.line.published": "Diterbitkan {lines} · {trips}. Naiki di Simulator → Perjalanan.",
+  "rail.line.published": "Jadwal run terakhir: {lines} · {trips}. Naiki di Simulator → Perencana perjalanan.",
+  "rail.run.saved": "Jadwal disimpan: {trips} perjalanan. Naiki di Simulator → Perencana perjalanan.",
+  "rail.run.savedLost":
+    "Jadwal disimpan: {trips} perjalanan, {lost} tidak dapat berjalan. Lihat Jalur di alat rel.",
+  "rail.run.failed": "Jadwal tidak dapat direncanakan: {error}.",
   "rail.line.notes": "Catatan",
   "rail.tdg.open": "Grafik waktu-jarak",
   "rail.tdg.title": "Grafik waktu-jarak · {line}",
@@ -346,7 +349,7 @@ export const editorsId = {
   "rail.tdg.unplacedBy": "{trip} tidak dapat berjalan: {reason} ({other} menghalangi).",
   "rail.tdg.shiftedRow": "{trip} ({time}) digeser {by} untuk memberi jalan kereta lain.",
   "rail.tdg.noTrips": "Tidak ada kereta jalur ini pada waktu ini.",
-  "rail.tdg.noData": "Terbitkan ulang jadwal untuk melihat grafik jalur ini.",
+  "rail.tdg.noData": "Jalankan lagi di Sim Lab untuk melihat grafik jalur ini.",
   "rail.line.name": "Nama layanan",
   "rail.line.colour": "Warna layanan",
   "rail.line.stops": "Pemberhentian",
@@ -1416,7 +1419,7 @@ export const editorsId = {
   "jp.ferry": "Feri “{name}” (setiap {headway})",
   "jp.cableCar": "Kereta gantung “{name}” (setiap {headway})",
   "jp.noTimetable":
-    "Belum ada jadwal: gambar lini jalan atau terbitkan lini rel. Terhubung di stasiun bernama sama.",
+    "Belum ada jadwal: gambar jalur jalan, atau jalankan jalur rel di Sim Lab. Jalur terhubung di stasiun dengan nama sama.",
   "jp.gtfs.title": "Jaringan yang ada (GTFS)",
   "jp.gtfs.intro":
     "Impor feed GTFS (zip) untuk naik bus dan kereta saat ini bersama jalur Anda. Satu hari layanan dibaca.",
@@ -1898,7 +1901,7 @@ export const editorsId = {
   "capacity.loads.fits": "Semua kebagian tempat.",
   "capacity.loads.missing": "Tidak ada yang naik di {stops}.",
   "capacity.loads.none":
-    "Tidak ada penumpang naik untuk jalur ini. Terbitkan jalur agar tab Tabel dapat memperkirakannya, atau isi di Penumpang naik per stasiun atau halte.",
+    "Tidak ada penumpang naik di jalur ini. Jalankan di Sim Lab agar tab Tabel memperkirakannya, atau isi di Penumpang naik per stasiun atau halte.",
   "capacity.loads.editor": "Naik per perhentian",
   "capacity.loads.editorHelp":
     "Penumpang naik pada hari kerja, semua jalur bersama. Kosongkan untuk memakai perkiraan tab Tabel.",
@@ -2204,7 +2207,7 @@ export const editorsId = {
     "Sebelum: jaringan yang ada, diimpor dari GTFS ({count} feed). Sesudah: jalur proyek dan jaringan yang ada.",
   "acc.beforeWalk":
     "Sebelum: hanya berjalan kaki, karena tidak ada jaringan yang diimpor dari GTFS. Sesudah: jalur proyek.",
-  "acc.drawFirst": "Gambar jalur jalan atau terbitkan jalur kereta terlebih dahulu.",
+  "acc.drawFirst": "Gambar jalur jalan dulu, atau jalankan jalur rel di Sim Lab.",
   "acc.compute": "Hitung akses",
   "acc.computeAgain": "Hitung lagi",
   "acc.step.zones": "Memuat penduduk, pekerjaan, dan tempat di zona…",

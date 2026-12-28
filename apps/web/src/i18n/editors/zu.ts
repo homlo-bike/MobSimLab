@@ -304,7 +304,7 @@ export const editorsZu = {
   "rail.stationN": "Isiteshi {id}",
   "rail.line.title": "Imigqa yesevisi",
   "rail.line.intro":
-    "Imizila kule threkhi. Yakha owodwa ngethuluzi lomzila wesevisi, bese ushicilela ukuhlela ishejuli.",
+    "Imizila kulo mzila wesitimela. Dala owodwa ngethuluzi lemizila; Ukuqhuba ku-Sim Lab kuhlela isimiso sawo.",
   "rail.line.noStops": "Azikho iziteshi okwamanje",
   "rail.line.every": "njalo ngo-{every}",
   "rail.line.everyPeak": "iphiko {peak}, ngaphandle kwephiko {offpeak}",
@@ -317,23 +317,26 @@ export const editorsZu = {
   "rail.line.lines.one": "umugqa ongu-{count}",
   "rail.line.lines.other": "imigqa engu-{count}",
   "rail.line.new": "Umugqa wesevisi omusha",
-  "rail.line.publish": "Shicilela uhlelo lwezikhathi",
-  "rail.line.publishAgain": "Shicilela futhi",
-  "rail.line.fixFirst": "Lungisa amaphutha angaphansi kokuthi Ukuhlola ngaphambi kokushicilela.",
+  "rail.line.fixFirst": "Lungisa amaphutha angaphansi kokuthi Ukuhlola ngaphambi kokuqhuba.",
   "rail.line.fixFirstMenu":
-    "Lungisa amaphutha ngaphambi kokushicilela. Asohlwini ngaphansi kokuthi Ukuhlola, inkinobho yensimbi phezulu.",
+    "Lungisa amaphutha ngaphambi kokuqhuba. Abhalwe ku-Ukuhlola, inkinobho yensimbi phezulu.",
   "rail.line.stale":
-    "Umdwebo ushintshile kusukela ushicilelwe. Shicilela futhi ukuze ubuyekeze umhleli wohambo.",
+    "Umdwebo ushintshile kusukela ekuqhubeni kokugcina. Qhuba ku-Sim Lab ukuze uhlele izitimela futhi.",
   "rail.netcheck.run": "Hlola inethiwekhi",
   "rail.netcheck.running": "Ihlola inethiwekhi…",
   "rail.netcheck.hint":
-    "Ihlola umugqa ngamunye kujantshi odwetshiwe: izinhlangothi zombili kujantshi wohlangothi lwazo, ukuphenduka eziteshini zokugcina, nezindawo lapho umugqa osheshayo ungadlula ohamba kancane. Ukushicilela kwengeza ukugcinwa kobusuku, ukulinda eziteshini zokugcina nomthamo wengxenye ngayinye yomugqa (UIC 406).",
+    "Ihlola umzila ngamunye kumzila odwetshiwe: izinhlangothi zombili emzileni wohlangothi lwawo, ukujika eziteshini zokugcina, nezindawo lapho umzila osheshayo ungadlula ophuzayo. Ukuqhuba ku-Sim Lab kwengeza ukupaka ebusuku, ukulinda eziteshini zokugcina nomthamo wesigaba ngasinye (UIC 406).",
   "rail.netcheck.clear": "Ukuhlolwa kwenethiwekhi: akutholakalanga lutho emigqeni esejantshini.",
   "rail.netcheck.found": "Ukuhlolwa kwenethiwekhi: bheka ukuhlola ({count}).",
   "rail.netcheck.failed": "Ukuhlola inethiwekhi kuhlulekile: {error}",
   "rail.netcheck.layer2": "Ukusebenza komugqa",
   "rail.netcheck.layer3": "Umthamo",
-  "rail.line.published": "Kushicilelwe {lines} · {trips}. Bagibele ku-Isilingisi → Umhleli wohambo.",
+  "rail.line.published":
+    "Isimiso sokuqhuba kokugcina: {lines} · {trips}. Gibela kubo ku-Isilingisi → Umhleli wohambo.",
+  "rail.run.saved": "Isimiso silondoloziwe: uhambo olu-{trips}. Gibela kubo ku-Isilingisi → Umhleli wohambo.",
+  "rail.run.savedLost":
+    "Isimiso silondoloziwe: uhambo olu-{trips}, olu-{lost} aluzange luhambe. Bheka Imizila ethuluzini lesitimela.",
+  "rail.run.failed": "Isimiso asikwazanga ukuhlelwa: {error}.",
   "rail.line.notes": "Amanothi",
   "rail.tdg.open": "Igrafu yesikhathi nebanga",
   "rail.tdg.title": "Igrafu yesikhathi nebanga · {line}",
@@ -354,7 +357,7 @@ export const editorsZu = {
   "rail.tdg.unplacedBy": "I-{trip} ayikwazanga ukuhamba: {reason} (i-{other} isendleleni).",
   "rail.tdg.shiftedRow": "I-{trip} ({time}) isuswe ngo-{by} ukuze kudlule ezinye izitimela.",
   "rail.tdg.noTrips": "Azikho izitimela zalo mugqa ngalesi sikhathi.",
-  "rail.tdg.noData": "Shicilela kabusha uhlelo lwezikhathi ukuze ubone igrafu yalo mugqa.",
+  "rail.tdg.noData": "Qhuba futhi ku-Sim Lab ukuze ubone igrafu yalo mzila.",
   "rail.line.name": "Igama lomugqa",
   "rail.line.colour": "Umbala womugqa",
   "rail.line.stops": "Iziteshi",
@@ -1451,7 +1454,7 @@ export const editorsZu = {
   "jp.ferry": "Isikebhe “{name}” (njalo ngo-{headway})",
   "jp.cableCar": "Imoto yentambo “{name}” (njalo ngo-{headway})",
   "jp.noTimetable":
-    "Awukabikho uhlelo lwezikhathi: dweba umzila womgwaqo noma shicilela imizila kaloliwe. Ixhumana ezindaweni ezinegama elifanayo.",
+    "Asikho isimiso okwamanje: dweba umzila womgwaqo, noma uqhube imizila yesitimela ku-Sim Lab. Ixhumana eziteshini ezinegama elifanayo.",
   "jp.gtfs.title": "Inethiwekhi ekhona (GTFS)",
   "jp.gtfs.intro":
     "Ngenisa okuphakelayo kwe-GTFS (zip) ukuze ugibele amabhasi nezitimela zanamuhla kanye nemigqa yakho. Kufundwa usuku olulodwa lwesevisi.",
@@ -1938,7 +1941,7 @@ export const editorsZu = {
   "capacity.loads.fits": "Wonke umuntu uyangena.",
   "capacity.loads.missing": "Akekho ogibelayo e-{stops}.",
   "capacity.loads.none":
-    "Abekho abagibelayo kulo mugqa. Shicilela imigqa ukuze ithebhu Amatafula ilinganise, noma uwafake ngaphansi kokuthi Abagibelayo esiteshini ngasinye.",
+    "Abekho abagibelayo kulo mzila. Qhuba ku-Sim Lab ukuze ithebhu yamaThebula ilinganisele, noma ufake ngaphansi kokuthi Abagibelayo ngesiteshi noma isitobhi.",
   "capacity.loads.editor": "Ababhoda esiteshini ngasinye",
   "capacity.loads.editorHelp":
     "Abagibelayo ngosuku lomsebenzi, yonke imigqa ndawonye. Shiya kungenalutho ukuze kusetshenziswe isilinganiso sethebhu Amatafula.",
@@ -2248,7 +2251,7 @@ export const editorsZu = {
     "Ngaphambi: inethiwekhi ekhona elethwe ku-GTFS (okondla abangu-{count}). Ngemva: imizila yephrojekthi nenethiwekhi ekhona.",
   "acc.beforeWalk":
     "Ngaphambi: ukuhamba ngezinyawo kuphela, ngoba ayikho inethiwekhi elethwe ku-GTFS. Ngemva: imizila yephrojekthi.",
-  "acc.drawFirst": "Qala udwebe umzila womgwaqo noma ushicilele imizila yesitimela.",
+  "acc.drawFirst": "Qala ngokudweba umzila womgwaqo, noma uqhube imizila yesitimela ku-Sim Lab.",
   "acc.compute": "Bala ukufinyelela",
   "acc.computeAgain": "Bala futhi",
   "acc.step.zones": "Kulayishwa abantu, imisebenzi nezindawo zezigodi…",

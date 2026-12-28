@@ -54,7 +54,7 @@ export const guideUz: Guide = [
     body: [
       "**Relsli yoʻnalish** ni tanlab, tramvay, yengil temir yoʻl, metro, shahar atrofi, mintaqaviy, shaharlararo va yuqori tezlikli yoʻnalishlarni masshtabda chizing: bekatlar, relslar, strelkalar va kesishmalar.",
       "Avval transport turini tanlang: izning kengligi, yoʻllar oraligʻi, burilish radiusi, qiyalik, tezlik va platformalar undan olinadi. Bekatlarni, soʻng ular orasidagi relslarni chizing va yoʻnalishlar kesishgan joyga strelkalar qoʻshing. Muharrir siz ishlayotganingizda chizmani transport turining loyihalash qoidalari bilan tekshiradi va rels boʻylab balandlik hamda qiyalikni koʻrsatadi.",
-      "Qatnov yoʻnalishlari relslar boʻylab yuradi: har biriga toʻxtash joylari, poyezdlar va qatnov oraligʻini bering, soʻng **Jadvalni eʼlon qilish** ni bosing. Eʼlon qilingan yoʻnalishlarni Simulyator, Sxema va Jadvallar oʻqiydi.",
+      "Liniyalar yo'llar bo'ylab yuradi: har biriga bekatlar, poyezd va oraliqni bering, so'ng jadvalini rejalaydigan Sim Lab'da **Simulyatsiyani ishga tushirish**ni bosing. Simulyator, Sxema va Jadvallar rejalangan liniyalarni o'qiydi.",
       "Loyiha qoʻshimchalarining boshqa vositalari, masalan arqonli yoʻl, parom yoki yuk velosipedi, Koʻcha yoʻnalishi va Relsli yoʻnalish yonida paydo boʻladi.",
     ],
   },

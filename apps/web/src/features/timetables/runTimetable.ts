@@ -1,0 +1,82 @@
+/**
+ * The timetable Run saves: Sim Lab's Run plans the railway's service lines of the scenario shown (as the railway
+ * tool's Publish timetable did) and saves the weekday's trains as the project's `rail-timetable`, with the tracks
+ * the lines' trains use and the planner's report, which the railway tool shows until the drawing changes.
+ */
+import { hashText } from "../../projects/inputKey";
+import type { Timetable } from "../journey-planner/types";
+import { type LinePaths, publishedLinePaths } from "../railways/linePaths";
+import { withBuiltAway } from "../railways/railAway";
+import { publishKey } from "../railways/railEditorDefaults";
+import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
+import type { Network, ServicePublication } from "../railways/types";
+import { DAY_TYPES, type ServiceCalendar } from "../../workspace/calendar";
+import { type DayPublications, dayEngineLines, planDaysAway, publishOptionsFrom } from "./railPublish";
+
+/** The weekday's report of the plan Run saved: each line's trips and trains, its notes and its findings. */
+export type RunReport = Pick<ServicePublication, "lines" | "notes" | "note_msgs" | "checks">;
+
+/** What Run saves as the project's `rail-timetable`. */
+export type RunTimetable = Timetable & {
+  /** The tracks each line's trains use (every day type together). */
+  line_paths: LinePaths;
+  /** The weekday's report, for the railway tool. */
+  report?: RunReport;
+  /** The drawing it was planned on (`runTimetableKey`): the railway tool shows the report while it is the same. */
+  drawing?: string;
+};
+
+/** Purpose: a short fingerprint of a railway drawing, to tell whether a saved timetable was planned on it. */
+export const runTimetableKey = (doc: Network) => hashText(publishKey(doc));
+
+/**
+ * Purpose: plan the railway's service lines for every day type with lines (in workers, with the terrain heights,
+ * as the calculation does: the same plan is made once) and make the timetable Run saves.
+ * Inputs: the railway of the scenario shown, the project calendar, the project's preference values, the height
+ * source (tests inject one).
+ * Output: the timetable to save; null when the railway has no tracks or no service lines. Throws when the heights
+ * did not load or the lines could not be planned.
+ */
+export async function planRunTimetable(
+  railway: Network,
+  cal: ServiceCalendar,
+  values: Readonly<Record<string, number>> | null | undefined,
+  fetchHeights: HeightsFetcher = fetchTerrainHeights,
+): Promise<RunTimetable | null> {
+  const lines = DAY_TYPES.map((d) => [d, dayEngineLines(railway, d, cal, values)] as const);
+  if (!railway.tracks.length || !lines.some(([, l]) => l.length)) return null;
+  const { publications } = await planDaysAway(railway, lines, publishOptionsFrom(values), fetchHeights);
+  if (!Object.keys(publications).length) return null;
+  const topology = await withBuiltAway(railway, fetchHeights, async ({ engine }) =>
+    JSON.parse(await engine.topology()),
+  );
+  return runTimetableOf(railway, publications, topology);
+}
+
+/**
+ * Purpose: the timetable Run saves from the plan of each day type: the weekday's trains (without weekday lines,
+ * the first day type's), the tracks the lines' trains use on any day, the weekday's report and the drawing's key.
+ * Inputs: the railway planned, the plan per day type, the topology of the build it was planned on.
+ * Output: the timetable; null when no day type was planned.
+ */
+export function runTimetableOf(
+  railway: Network,
+  publications: DayPublications,
+  topology: unknown,
+): RunTimetable | null {
+  // The journey planner rides the weekday; without weekday lines, the first day type with lines.
+  const day = publications.weekday ?? DAY_TYPES.map((d) => publications[d]).find(Boolean);
+  if (!day) return null;
+  const sections = Object.values(publications).flatMap((p) => p?.section_trains ?? []);
+  return {
+    ...day.timetable,
+    line_paths: publishedLinePaths(railway, sections, topology),
+    report: {
+      lines: day.lines,
+      notes: day.notes,
+      ...(day.note_msgs ? { note_msgs: day.note_msgs } : {}),
+      ...(day.checks ? { checks: day.checks } : {}),
+    },
+    drawing: runTimetableKey(railway),
+  };
+}

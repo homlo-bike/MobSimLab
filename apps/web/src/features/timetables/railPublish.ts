@@ -88,6 +88,33 @@ export function planDaysAway(
   fetchHeights: HeightsFetcher = fetchTerrainHeights,
   onDay?: (publications: DayPublications, view: RailView) => void,
 ): Promise<{ publications: DayPublications; view: RailView }> {
+  // Run plans the timetable it saves while the calculation plans the Tables' timetables of the same drawing:
+  // the same plan is made once, and both take it.
+  const key = JSON.stringify([railway, lines, options]);
+  if (lastPlan?.key === key && lastPlan.fetchHeights === fetchHeights) return lastPlan.done;
+  const done = planDays(railway, lines, options, fetchHeights, onDay);
+  const plan = { key, fetchHeights, done };
+  lastPlan = plan;
+  done.catch(() => {
+    if (lastPlan === plan) lastPlan = null;
+  });
+  return done;
+}
+
+/** The last plan of `planDaysAway`, while it runs and after: what it was of, and what it gives. */
+let lastPlan: {
+  key: string;
+  fetchHeights: HeightsFetcher;
+  done: Promise<{ publications: DayPublications; view: RailView }>;
+} | null = null;
+
+function planDays(
+  railway: Network,
+  lines: readonly (readonly [DayTypeId, EngineServiceLine[]])[],
+  options: PublishOptions,
+  fetchHeights: HeightsFetcher,
+  onDay?: (publications: DayPublications, view: RailView) => void,
+): Promise<{ publications: DayPublications; view: RailView }> {
   return withBuiltAway(railway, fetchHeights, async ({ engine, view, failed, stop }) => {
     if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
     const days = lines.filter(([, l]) => l.length);

@@ -281,7 +281,7 @@ export const editorsVi = {
   "rail.stationN": "Ga {id}",
   "rail.line.title": "Tuyến chạy tàu",
   "rail.line.intro":
-    "Các tuyến trên đường ray này. Tạo một tuyến bằng công cụ tuyến dịch vụ, rồi công bố để lập lịch chạy.",
+    "Các tuyến trên đường ray này. Tạo một tuyến bằng công cụ tuyến; Chạy trong Sim Lab sẽ lập biểu đồ chạy tàu.",
   "rail.line.noStops": "Chưa có điểm dừng",
   "rail.line.every": "mỗi {every}",
   "rail.line.everyPeak": "cao điểm {peak}, thấp điểm {offpeak}",
@@ -291,22 +291,24 @@ export const editorsVi = {
   "rail.line.trains.other": "{count} đoàn tàu",
   "rail.line.lines.other": "{count} tuyến",
   "rail.line.new": "Tuyến mới",
-  "rail.line.publish": "Xuất bản lịch chạy",
-  "rail.line.publishAgain": "Xuất bản lại",
-  "rail.line.fixFirst": "Hãy sửa các lỗi kiểm tra trước khi xuất bản.",
-  "rail.line.fixFirstMenu":
-    "Hãy sửa các lỗi trước khi xuất bản. Các lỗi được liệt kê trong Kiểm tra, nút chuông ở trên cùng.",
-  "rail.line.stale": "Bản vẽ đã thay đổi kể từ khi xuất bản. Xuất bản lại để cập nhật mục tìm hành trình.",
+  "rail.line.fixFirst": "Sửa các lỗi trong Kiểm tra trước khi chạy.",
+  "rail.line.fixFirstMenu": "Sửa các lỗi trước khi chạy. Chúng nằm trong Kiểm tra, nút chuông ở trên cùng.",
+  "rail.line.stale": "Bản vẽ đã thay đổi kể từ lần chạy trước. Chạy trong Sim Lab để lập lại các chuyến tàu.",
   "rail.netcheck.run": "Kiểm tra mạng",
   "rail.netcheck.running": "Đang kiểm tra mạng…",
   "rail.netcheck.hint":
-    "Kiểm tra từng tuyến trên đường ray đã vẽ: hai chiều trên đường ray của chiều mình, quay đầu ở ga đầu cuối và chỗ tuyến nhanh hơn có thể vượt tuyến chậm hơn. Khi xuất bản sẽ thêm chỗ đỗ đêm, thời gian chờ ở ga đầu cuối và năng lực từng khu gian (UIC 406).",
+    "Kiểm tra từng tuyến trên đường ray đã vẽ: cả hai chiều trên đường ray của chiều đó, quay đầu ở ga cuối và những nơi tuyến nhanh hơn có thể vượt tuyến chậm hơn. Chạy trong Sim Lab thêm việc đỗ qua đêm, chờ ở ga cuối và năng lực từng khu đoạn (UIC 406).",
   "rail.netcheck.clear": "Kiểm tra mạng: không thấy vấn đề gì với các tuyến trên đường ray.",
   "rail.netcheck.found": "Kiểm tra mạng: xem Kiểm tra ({count}).",
   "rail.netcheck.failed": "Kiểm tra mạng lưới thất bại: {error}",
   "rail.netcheck.layer2": "Vận hành tuyến",
   "rail.netcheck.layer3": "Năng lực",
-  "rail.line.published": "Đã xuất bản {lines} · {trips}. Đi thử trong Mô phỏng → Hành trình.",
+  "rail.line.published":
+    "Biểu đồ của lần chạy trước: {lines} · {trips}. Đi thử trong Trình mô phỏng → Lập kế hoạch hành trình.",
+  "rail.run.saved": "Đã lưu biểu đồ: {trips} chuyến. Đi thử trong Trình mô phỏng → Lập kế hoạch hành trình.",
+  "rail.run.savedLost":
+    "Đã lưu biểu đồ: {trips} chuyến, {lost} chuyến không chạy được. Xem Tuyến trong công cụ đường sắt.",
+  "rail.run.failed": "Không lập được biểu đồ: {error}.",
   "rail.line.notes": "Ghi chú",
   "rail.tdg.open": "Biểu đồ chạy tàu",
   "rail.tdg.title": "Biểu đồ chạy tàu · {line}",
@@ -326,7 +328,7 @@ export const editorsVi = {
   "rail.tdg.unplacedBy": "{trip} không thể chạy: {reason} ({other} cản đường).",
   "rail.tdg.shiftedRow": "{trip} ({time}) được dời {by} để nhường các tàu khác.",
   "rail.tdg.noTrips": "Không có tàu của tuyến này trong thời gian này.",
-  "rail.tdg.noData": "Hãy công bố lại lịch chạy để xem biểu đồ của tuyến này.",
+  "rail.tdg.noData": "Chạy lại trong Sim Lab để xem biểu đồ của tuyến này.",
   "rail.line.name": "Tên tuyến",
   "rail.line.colour": "Màu tuyến",
   "rail.line.stops": "Điểm dừng",
@@ -1385,7 +1387,7 @@ export const editorsVi = {
   "jp.ferry": "Phà “{name}” (mỗi {headway})",
   "jp.cableCar": "Cáp treo “{name}” (mỗi {headway})",
   "jp.noTimetable":
-    "Chưa có biểu đồ giờ: hãy vẽ tuyến đường phố hoặc xuất bản tuyến đường sắt. Chúng nối nhau ở các ga cùng tên.",
+    "Chưa có biểu đồ: vẽ một tuyến đường phố, hoặc chạy các tuyến đường sắt trong Sim Lab. Chúng nối với nhau ở các ga cùng tên.",
   "jp.gtfs.title": "Mạng lưới hiện có (GTFS)",
   "jp.gtfs.intro":
     "Nhập nguồn GTFS (zip) để đi xe buýt và tàu hiện nay cùng với tuyến của bạn. Đọc một ngày vận hành.",
@@ -1855,7 +1857,7 @@ export const editorsVi = {
   "capacity.loads.fits": "Ai cũng có chỗ.",
   "capacity.loads.missing": "Không có khách lên tại {stops}.",
   "capacity.loads.none":
-    "Tuyến này không có khách lên. Hãy công bố các tuyến để thẻ Bảng ước tính, hoặc nhập ở mục Lượt lên theo ga hoặc điểm dừng.",
+    "Tuyến này không có lượt lên. Chạy trong Sim Lab để thẻ Bảng ước tính, hoặc nhập trong Lượt lên theo ga hoặc điểm dừng.",
   "capacity.loads.editor": "Lượt lên mỗi điểm dừng",
   "capacity.loads.editorHelp":
     "Lượt lên trong một ngày thường, tất cả các tuyến. Để trống để dùng ước tính của thẻ Bảng.",
@@ -2153,7 +2155,7 @@ export const editorsVi = {
   "acc.beforeGtfs":
     "Trước: mạng hiện có nhập từ GTFS ({count} nguồn). Sau: các tuyến của dự án và mạng hiện có.",
   "acc.beforeWalk": "Trước: chỉ đi bộ, vì chưa nhập mạng hiện có từ GTFS. Sau: các tuyến của dự án.",
-  "acc.drawFirst": "Hãy vẽ một tuyến đường phố hoặc công bố tuyến đường sắt trước.",
+  "acc.drawFirst": "Trước tiên hãy vẽ một tuyến đường phố, hoặc chạy các tuyến đường sắt trong Sim Lab.",
   "acc.compute": "Tính khả năng tiếp cận",
   "acc.computeAgain": "Tính lại",
   "acc.step.zones": "Đang tải dân số, việc làm và địa điểm của các vùng…",
