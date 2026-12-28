@@ -5,7 +5,7 @@ import { useLiveDataNote } from "./useLiveDataNote";
 import { useProjectPlugins } from "./useProjectPlugins";
 import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
-import { useCalculatedResults } from "./useCalculatedResults";
+import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResults";
 import { useStoryMap } from "./useStoryMap";
 import { useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
@@ -1215,6 +1215,13 @@ export function Workspace({
             results={results}
             fleet={fleet}
             usedRidership={usedRidership}
+            onCalculate={() => {
+              const now = { ready: calculated.ready, pending: calculated.pending, stale: resultsStale };
+              if (runNeedsCalculation({ ...now, busy: calcBusy })) startCalculation();
+            }}
+            calcProgress={
+              calcBusy ? <CalcProgressBar projectId={projectId} onCancel={cancelCalculation} /> : null
+            }
             networkTimetable={networkTimetable}
             regions={regions}
             benefitsDoc={benefitsDoc}
