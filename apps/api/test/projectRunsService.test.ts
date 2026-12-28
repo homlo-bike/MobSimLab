@@ -163,6 +163,8 @@ function fakes() {
       finishedAt: null,
       status: "done",
       result: {},
+      scenario: "2030 network",
+      chosen: true,
     })),
   };
   const benefits = {
@@ -526,6 +528,19 @@ describe("the project runs service's contract with the bundle", () => {
       depths: "water depths are turned off on this instance",
       populationGrid: "population data is not available",
     });
+  });
+
+  it("names the run the tables' riders come from, and none when the formulas gave them (provenance)", async () => {
+    const run = { run_id: "d1", finished_at: null, scenario: "2030 network", chosen_in_sim_lab: true };
+    script = (fn) =>
+      fn === "networkTables"
+        ? { benefits: { demandRidership: true } }
+        : { demandRidership: fn !== "fareTables" };
+    const s = service(fakes());
+    expect((await s.benefitTables(ACTOR, P)).ridershipRun).toEqual(run);
+    expect((await s.networkTables(ACTOR, P)).ridershipRun).toEqual(run);
+    expect((await s.appraisalTables(ACTOR, P)).ridershipRun).toEqual(run);
+    expect((await s.fareTables(ACTOR, P)).ridershipRun).toBeNull();
   });
 
   it("turns a failed build into a 400 that says what failed, and a missing bundle into a 503", async () => {

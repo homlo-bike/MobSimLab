@@ -33,6 +33,9 @@ const projectId = z.uuid().describe("project id from list_projects");
 const name = z.string().trim().min(1).max(200);
 const description = z.string().trim().max(2000);
 const areaName = z.string().trim().max(200).nullable();
+const areaMode = z
+  .enum(["auto", "drawn"])
+  .describe("auto: the area follows what is drawn; drawn: the polygons set with set_project_area");
 const modes = z
   .array(z.enum(PROJECT_MODES))
   .max(20)
@@ -102,13 +105,15 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
       title: "Create project",
       description:
         "Create a project, as New project on the projects page does, with you as its Owner: its name, a " +
-        "description, the area's name and the modes it plans. Then draw its area with set_project_area, which " +
-        "starts the map data imports.",
+        "description, the area's name and the modes it plans. Its area follows what is drawn by default (area_mode " +
+        "auto): it forms round the stations, stops, depots and lines as they are drawn, so no area is needed first. " +
+        "With area_mode drawn, draw its area with set_project_area, which starts the map data imports.",
       inputSchema: {
         name,
         description: description.optional(),
         area_name: areaName.optional(),
         modes: modes.optional(),
+        area_mode: areaMode.optional(),
       },
       annotations: write,
     },
@@ -119,6 +124,7 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
         description?: string;
         area_name?: string | null;
         modes?: (typeof PROJECT_MODES)[number][];
+        area_mode?: "auto" | "drawn";
       }) => {
         mayCreate();
         const p = await d.projects.create(as("create_project"), {
@@ -127,7 +133,10 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
           ...(a.area_name !== undefined ? { areaName: a.area_name } : {}),
           ...(a.modes ? { modes: [...new Set(a.modes)] } : {}),
         });
-        return { project: brief(p) };
+        // As New project does: the area follows the drawing unless it is to be drawn.
+        if ((a.area_mode ?? "auto") === "auto" && d.area)
+          await d.area.setMode(as("create_project"), p.id, { mode: "auto" });
+        return { project: brief(p), area_mode: d.area ? (a.area_mode ?? "auto") : "drawn" };
       },
     ),
   );
@@ -241,7 +250,8 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
         description:
           "A project's area as the area window shows it: its polygons (name, ring, Full or Main roads and " +
           "railways only), what they hold against this MobSimLab's limit, the box imports cover, when its map " +
-          "data was downloaded, and its countries.",
+          "data was downloaded, and its countries; whether it is drawn or follows what is drawn (mode, with its " +
+          "distances and whether it waits for its update).",
         inputSchema: { project_id: projectId },
         annotations: { readOnlyHint: true, openWorldHint: false },
       },
@@ -257,18 +267,62 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
           "main (main roads and railways only) and a ring of [longitude, latitude]; find_osm_areas gives the " +
           "outlines of places), and by default queue the " +
           "OpenStreetMap, elevation and population imports for it. Refused when the polygons hold more map data " +
-          "than the limit (get_project_area gives it). Owners and Editors.",
+          "than the limit (get_project_area gives it). The area is then drawn (area_mode drawn). Or, without " +
+          "polygons, let the area follow what is drawn (area_mode auto), as Project preferences does: it forms " +
+          "round the stations, stops and depots (station_m, default 1,000 m) and along the lines (line_m, default " +
+          "500 m) a minute after the drawing changes; area_mode drawn alone goes back to the area last drawn. " +
+          "Owners and Editors.",
         inputSchema: {
           project_id: projectId,
-          polygons: areaPolygons,
+          polygons: areaPolygons.optional().describe("the area's polygons; leave out with area_mode"),
           import: z.boolean().optional().describe("queue the imports for the new area; default true"),
+          area_mode: areaMode.optional(),
+          station_m: z
+            .int()
+            .min(100)
+            .max(10_000)
+            .optional()
+            .describe("automatic area: metres round stations, stops and depots"),
+          line_m: z
+            .int()
+            .min(100)
+            .max(5000)
+            .optional()
+            .describe("automatic area: metres either side of the lines"),
         },
         annotations: { ...write, openWorldHint: true },
       },
       run(
         "project:write",
-        (a: { project_id: string; polygons: z.infer<typeof areaPolygons>; import?: boolean }) =>
-          area.set(as("set_project_area"), a.project_id, { polygons: a.polygons, import: a.import ?? true }),
+        (a: {
+          project_id: string;
+          polygons?: z.infer<typeof areaPolygons>;
+          import?: boolean;
+          area_mode?: "auto" | "drawn";
+          station_m?: number;
+          line_m?: number;
+        }) => {
+          if (a.polygons) {
+            if (a.area_mode === "auto" || a.station_m !== undefined || a.line_m !== undefined)
+              throw new ManageToolError(
+                "Give either polygons (a drawn area) or area_mode auto with its distances, not both",
+              );
+            return area.set(as("set_project_area"), a.project_id, {
+              polygons: a.polygons,
+              import: a.import ?? true,
+            });
+          }
+          if (!a.area_mode) throw new ManageToolError("Give the area's polygons, or area_mode");
+          if (a.area_mode === "drawn" && (a.station_m !== undefined || a.line_m !== undefined))
+            throw new ManageToolError(
+              "station_m and line_m are the automatic area's distances: use them with area_mode auto",
+            );
+          return area.setMode(as("set_project_area"), a.project_id, {
+            mode: a.area_mode,
+            ...(a.station_m !== undefined ? { stationM: a.station_m } : {}),
+            ...(a.line_m !== undefined ? { lineM: a.line_m } : {}),
+          });
+        },
       ),
     );
 
