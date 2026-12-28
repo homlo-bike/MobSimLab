@@ -14,9 +14,10 @@ import {
   areaPolygons,
   estimateArea,
   largestPolygon,
+  polygonsBox,
   polygonsCover,
 } from "./area-polygons";
-import { type Bbox, projectArea } from "./project-area";
+import { areaPolygonsOf, type Bbox, projectArea } from "./project-area";
 import { AreaDetailService } from "../geodata/area-detail";
 import { AreaKeeper } from "./area-keeper";
 import { type ProjectActor, ProjectsService } from "./projects.service";
@@ -69,6 +70,8 @@ export interface AreaView {
   distances: { stationM: number; lineM: number };
   /** In automatic mode, whether the area waits for an update after a change to the drawing. */
   updating: boolean;
+  /** Whether the planner has drawn an area (kept while the area follows the drawing, and used again in drawn mode). */
+  drawn: boolean;
   /** The polygons of the area; empty until the planner draws one (in automatic mode, until something is drawn). */
   polygons: AreaPolygon[];
   /** What the polygons hold and the instance's limit. */
@@ -134,18 +137,29 @@ export class ProjectAreaService {
   /** Purpose: the project's polygons, what they hold and the box imports cover. Every member. */
   async get(actor: ProjectActor, projectId: string): Promise<AreaView> {
     await this.projects.access(actor, projectId, "read");
-    const area = await projectArea(this.db, projectId);
+    // The area and whether it waits for its update in one read, so an update saved in between cannot show the
+    // area from before it as up to date.
+    const own = await this.db
+      .selectFrom("project.project")
+      .select([
+        "area_mode",
+        "area_polygons",
+        "auto_area_polygons",
+        "area_station_m",
+        "area_line_m",
+        "area_changed_at",
+        sql<number>`jsonb_array_length(area_polygons)`.as("drawn_count"),
+      ])
+      .where("id", "=", projectId)
+      .executeTakeFirst();
+    const polygons = own ? areaPolygonsOf(own) : [];
+    const box = polygonsBox(polygons);
+    const area = box ? { bbox: box, polygons } : null;
     const countries = this.facts ? await this.facts.countries(projectId, area?.bbox ?? null) : null;
     // Not looked up yet for this area: look up once, in the background.
     if (this.facts && area && !countries) this.facts.lookUp(projectId);
     // Looked up before the project kept a country: the area's main country becomes it.
     else if (this.facts && countries) this.facts.areaCountryKnown(projectId, countries);
-    const polygons = area?.polygons ?? [];
-    const own = await this.db
-      .selectFrom("project.project")
-      .select(["area_mode", "area_station_m", "area_line_m", "area_changed_at"])
-      .where("id", "=", projectId)
-      .executeTakeFirst();
     const last = await sql<{ finished_at: Date | null; started: boolean }>`
       SELECT
         (SELECT finished_at FROM geo.import
@@ -159,6 +173,7 @@ export class ProjectAreaService {
       mode: own?.area_mode ?? "drawn",
       distances: { stationM: own?.area_station_m ?? 1000, lineM: own?.area_line_m ?? 500 },
       updating: own?.area_mode === "auto" && !!own.area_changed_at,
+      drawn: Number(own?.drawn_count ?? 0) > 0,
       polygons,
       estimate: estimateArea(polygons, areaLimitMb()),
       bbox: area?.bbox ?? null,
