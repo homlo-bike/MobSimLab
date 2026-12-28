@@ -84,7 +84,11 @@ import {
   stageResult,
 } from "../railStages";
 import type { RunTimetable } from "../../features/timetables/runTimetable";
-import { type RunTimetableDoc, withScenarioTimetable } from "../../features/timetables/scenarioTimetables";
+import {
+  type RunTimetableDoc,
+  WHOLE_RAILWAY,
+  withScenarioTimetable,
+} from "../../features/timetables/scenarioTimetables";
 import { loadRailEngine } from "../../features/railways/engine";
 import type { LonLat, Network } from "../../features/railways/types";
 import type { SavedDepot } from "../../features/depots/types";
@@ -313,11 +317,16 @@ export async function railwayPublish(
     ),
   );
   if (!done.timetable) return done;
-  // As Run saves it: the scenario's own timetable, the other scenarios' kept (`runTimetable.ts`).
+  // As Run saves it: the scenario's own timetable, the other scenarios' kept (`runTimetable.ts`). Without a
+  // scenario the whole railway was planned: that is the base's timetable only when the base shows all of it
+  // (a project without stages); else it is no scenario's (`WHOLE_RAILWAY`), and the runs and exports read it
+  // until the next Run.
+  const full = (docs.railway ?? null) as Network | null;
+  const of = where.stage ?? (railwayIn(full, where.base, where.base) === full ? where.base : WHOLE_RAILWAY);
   const timetable = withScenarioTimetable(
     (docs["rail-timetable"] ?? null) as RunTimetableDoc | null,
     done.timetable as RunTimetable,
-    where.stage ?? where.base,
+    of,
     where.base,
     projectScenarios(docs.scenarios).map((s) => s.id),
     new Date().toISOString(),

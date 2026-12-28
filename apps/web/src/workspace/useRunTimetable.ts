@@ -24,7 +24,7 @@ import type { PreferencesDoc } from "./preferences";
  * off. A cancelled calculation stops it too: the console already says so.
  * Inputs: the railway of the scenario shown, the project's preferences, whether the person may change the
  * project, the `rail-timetable` document saved now, what saves one (not called when the scenario's new timetable
- * is the same as its saved one), the scenario shown, the base scenario and the project's scenario ids.
+ * is the same as its saved one at the top level), the scenario shown, the base scenario and the project's scenario ids.
  * Output: the action Run calls. Side effects: plans in workers; saves `rail-timetable`; posts to the console.
  */
 export function useRunTimetable({
@@ -68,9 +68,11 @@ export function useRunTimetable({
         }
         if (!made) return fail(tNow("rail.run.noTrack"));
         setRunFailure(null);
-        // The same timetable as the scenario's saved one keeps it, and when it ran (no new version for nothing).
+        // The same timetable as the scenario's saved one keeps it, and when it ran (no new version for nothing),
+        // while it is the latest Run's at the top level; else it goes there, as the server's runs read that one.
         const had = scenarioTimetable(now.saved, of, now.base);
-        if (!sameTimetable(made, had))
+        const onTop = !!now.saved && (now.saved.scenario ?? now.base) === of;
+        if (!onTop || !sameTimetable(made, had))
           now.save(
             withScenarioTimetable(now.saved, made, of, now.base, now.scenarioIds, new Date().toISOString()),
           );
