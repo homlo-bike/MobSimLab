@@ -12,6 +12,322 @@
  },
  "outcome": "done",
  "replay": "b9a36569067037d7c0f4c938a743124c8041100b2da140b0b38db7ea5ff23f36",
+ "reports": [
+  {
+   "step": "network"
+  },
+  {
+   "step": "planning"
+  },
+  {
+   "step": "traffic"
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24600.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24720.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24840.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24960.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25080.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25200.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25320.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25440.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25560.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25680.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25800.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25920.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26040.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26160.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26280.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26400.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26520.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26640.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26760.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26880.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 27000.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 27120.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 27240.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 27360.5
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24600.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24720.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24840.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 24960.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25080.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25200.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25320.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25440.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25560.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25680.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25800.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 25920.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26040.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26160.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26280.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26400.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26520.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26640.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26760.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 26880.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 27000.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 27120.5,
+   "without_plan": true
+  },
+  {
+   "begin": 24600.0,
+   "end": 30685.0,
+   "step": "simulating",
+   "t": 27240.5,
+   "without_plan": true
+  }
+ ],
  "result": {
   "corridors": [
    {
@@ -3080,11 +3396,5 @@
    "sampled_car_km": 814.4950800000076,
    "target_car_km": 1151.114818904888
   }
- },
- "steps": [
-  "network",
-  "planning",
-  "traffic",
-  "simulating"
- ]
+ }
 }

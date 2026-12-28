@@ -6,6 +6,17 @@
  },
  "outcome": "stopped",
  "replay": null,
+ "reports": [
+  {
+   "step": "network"
+  },
+  {
+   "step": "planning"
+  },
+  {
+   "step": "traffic"
+  }
+ ],
  "result": {
   "events": [],
   "lines": [],
@@ -26,10 +37,5 @@
   ],
   "run": null,
   "traffic": null
- },
- "steps": [
-  "network",
-  "planning",
-  "traffic"
- ]
+ }
 }
