@@ -314,8 +314,9 @@ export class ProjectRunsTables {
   }
 
   /**
-   * Purpose: the project's ridership from the demand model: the riders of the latest full simulation with its
-   * Ridership step, or null before one has run. The page takes the same (Workspace `runRidership`).
+   * Purpose: the project's ridership from the demand model: the riders of the base scenario's latest full
+   * simulation with its Ridership step, or null before one has run. The page takes the scenario shown instead
+   * (Workspace `runRidership`).
    */
   private simulatedRidership(
     actor: ProjectActor,
@@ -328,7 +329,7 @@ export class ProjectRunsTables {
    * Purpose: the Tables tab's benefit estimate of the project, worked out as the benefit tables work it out from
    * the project's saved data (as after Recalculate), with the cost estimate it builds on: each station's zone from
    * the buildings, places, population and regions, the travel times with and without each line from the journey
-   * planner, and the riders of the latest full simulation.
+   * planner, and the riders of the base scenario's latest full simulation.
    * Inputs: the caller (must be able to read the project) and the project.
    * Throws: the projects service's refusal; 400 when the estimate failed; 503 when the bundle is missing.
    */

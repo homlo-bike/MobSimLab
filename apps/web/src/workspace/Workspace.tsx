@@ -467,7 +467,10 @@ export function Workspace({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- read again when the simulations to read change
   }, [riderSimsKey, simulations]);
-  const runRidership = simRiders?.ridership ?? null;
+  // Only riders of a simulation of the scenario shown: right after a switch of scenario, the other scenario's
+  // riders are not shown while the new ones download.
+  const shownSimRiders = simRiders && riderSims.some((r) => r.id === simRiders.id) ? simRiders : null;
+  const runRidership = shownSimRiders?.ridership ?? null;
   const changeSetups = (next: StreetSetup[]) => drawings.set("street-setups", next);
   // Junction setups from the GIS tab: traffic lights given to or taken from junctions, for the road run.
   const junctionSetups = drawings.doc<JunctionSetup[]>("junction-setups") ?? NO_JUNCTIONS;
@@ -1052,7 +1055,7 @@ export function Workspace({
           delays={delays}
           streetRules={streetRules}
           savedStreet={savedStreet}
-          simRiders={simRiders}
+          simRiders={shownSimRiders}
           demandRuns={demandRuns}
           areaView={areaView}
           addStreetLines={addStreetLines}
@@ -1164,7 +1167,7 @@ export function Workspace({
             accessResult={accessResult}
             demandRuns={demandRuns}
             lineDesigns={lineDesigns}
-            simulatedRiders={simRiders}
+            simulatedRiders={shownSimRiders}
             benefitEst={benefitEst}
             calcPluginLineList={calcPluginLineList}
             farePrices={farePrices}
