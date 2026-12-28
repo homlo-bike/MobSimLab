@@ -1583,7 +1583,9 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "Publish the timetable of a project's railway, as Sim Lab's Run does in the page: the railway is built " +
         "with every ground height, the network is checked, every day type with lines is planned with the " +
         "project's calendar and running values, and the weekday's trains are saved as the project's rail " +
-        "timetable, which the Timetables tab, the runs and the exports use. Takes a while on large networks. The " +
+        "timetable of the scenario published: each scenario keeps its own latest one, the journey planner rides " +
+        "the scenario shown's, and the server's runs, Tables and exports the base scenario's (in a project with " +
+        "stages, pass the base's id as scenario to change what they read). Takes a while on large networks. The " +
         "answer gives each line's trips, trains and running times with what could not run, and the network " +
         "check's findings. Owners and Editors.",
       inputSchema: {
@@ -1594,7 +1596,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         scenario: scenarioId
           .optional()
           .describe(
-            "publish the timetable of what this project scenario (stage) shows, as Run in Sim Lab plans the scenario chosen under Map layers; default every scenario's objects together",
+            "publish the timetable of what this project scenario (stage) shows, as Run in Sim Lab plans the scenario chosen under Map layers; default every scenario's objects together, saved as the base's only in a project without stages and else as no scenario's (no journey planner, run or export reads it)",
           ),
       },
       annotations: write,
