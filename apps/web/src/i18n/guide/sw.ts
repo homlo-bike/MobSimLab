@@ -17,8 +17,8 @@ export const guideSw: Guide = [
     body: [
       "**MSL** hukurudisha kwenye ukurasa wa miradi (kwenye simu, mshale wa kurudi hufanya hivyo). Kando yake ni jina la mradi: ikiwa unaruhusiwa kubadilisha mradi, bofya jina ili kulibadilisha, kisha bonyeza Enter au bofya mahali pengine ili kuweka jina jipya, au Escape ili kuliacha kama lilivyokuwa.",
       "Alama baada ya jina inaonyesha kama kazi yako imehifadhiwa. Kila kitu huhifadhiwa muda mfupi baada ya kila badiliko; hakuna kitufe cha Hifadhi. **Alama ya kuteua ya kijani** inamaanisha imehifadhiwa, **mishale ya kijivu** inamaanisha inahifadhiwa, **onyo la njano** linamaanisha muunganisho umekatika na mabadiliko yako yamewekwa kwenye kifaa hiki huku MobSimLab ikiendelea kujaribu, na **hitilafu nyekundu** inamaanisha seva imekataa badiliko: bofya ili ujaribu tena. Elekeza kielekezi kwenye alama ili kusoma maelezo.",
-      "Vichupo vinafuata: **Kiigaji**, **Unda**, **Mchoro**, **GIS**, **Majedwali** na **Mapendeleo**, pamoja na kichupo kwa kila programu-jalizi ambayo mradi unatumia. Kwenye simu viko chini ya skrini.",
-      "Upande wa kulia ni **Tendua** na **Rudia** (pia ⌘Z au Ctrl+Z, na ⌘⇧Z au Ctrl+Y), **kengele** yenye ukaguzi wa kila njia ya usafiri, na picha yako, inayofungua menyu yako.",
+      "Vichupo vinafuata: **Sim Lab**, **Unda**, **Mchoro**, **GIS**, **Majedwali** na **Mapendeleo**, pamoja na kichupo kwa kila programu-jalizi ambayo mradi unatumia. Kwenye simu viko chini ya skrini.",
+      "Upande wa kulia kuna **Tendua** na **Rudia** (pia ⌘Z au Ctrl+Z, na ⌘⇧Z au Ctrl+Y), **Historia ya matoleo**, watu walio na mradi wazi, na picha yako, inayofungua menyu yako.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideSw: Guide = [
   },
   {
     id: "simulator",
-    title: "Kiigaji",
+    title: "Sim Lab",
     body: [
-      "**Jaribu mfumo** huendesha njia za mradi kwa kipindi unachochagua (kilele cha asubuhi, mchana, kilele cha jioni, jioni au nyakati nyingine) na hukuambia kama njia za reli zinatosha kwenye reli, kama treni na mabasi vinaendeshwa kwa wakati, kama ucheleweshaji mdogo hupungua, treni ngapi kila njia inaweza kubeba na kama kila mtu anatosha. Tazama marudio kwenye ramani.",
-      "**Muda wa safari A → B** hupanga safari za mlango hadi mlango kwenye mtandao wako: bofya A, kisha B, na uchague **Ondoka saa** au **Fika kabla ya**.",
-      "**Uigaji wa barabarani** huendesha njia zako za barabarani kwenye msongamano, pamoja na magari na taa za barabarani, kutoka karakana zao na kurudi, kwenye seva. **Miaka** huendesha siku moja ya kawaida ya kila aina ya siku na kuzijumlisha kwa miaka au tarehe unazochagua.",
-      "Matokeo ya uendeshaji huhifadhiwa pamoja na mradi ili wengine wayafungue.",
+      "**Jaribu mfumo** huendesha mradi kwenye seva: **Uigaji kamili** kwa miaka ya uigaji, au **Kipindi kimoja** cha siku moja. Weka alama kwenye kinachopaswa kukokotolewa: **Tafuta uwezo wa juu zaidi**, **Makadirio ya abiria**, **Iga kilele cha barabara** (njia za barabarani katika msongamano, kutoka depo na kurudi) na **Hesabu migongano ya magari**.",
+      "Kiweko cha ujumbe huonyesha kila hatua inapoendeshwa; kisha tazama marudio kwenye ramani. Miaka ya uigaji huwekwa katika **Mapendeleo**, **Kalenda na miaka**.",
+      "**Muda wa safari A → B** hupanga safari za mlango hadi mlango kwenye mtandao wako baada ya uigaji kamili kuendeshwa: bofya A, kisha B, na uchague **Ondoka saa** au **Fika kabla ya**.",
+      "Uendeshaji huhifadhiwa chini ya **Uigaji uliohifadhiwa** pamoja na hali iliyoendeshwa, ili wengine waweze kuufungua. Majedwali huchukua idadi ya abiria kutoka uigaji kamili wa mwisho wenye **Makadirio ya abiria**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideSw: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Barabara**: gusa barabara ili kuipanga mwenyewe, sehemu kwa sehemu (njia za mabasi, reli za tramu, imefungwa kwa magari), mahali OpenStreetMap ina makosa au ili kujaribu badiliko. Mpangilio wako hutumiwa na zana za njia na uigaji wa barabarani. Mwonekano huo huo hupima **ufikiaji wa kutembea** kuzunguka vituo, **umbali kati ya vituo** kando ya kila njia, na **ramani ya kelele**.",
-      "**Maeneo**: chora au leta maeneo na uweke unachojua kuyahusu (idadi ya watu, ajira, thamani ya ardhi), ambacho kinatangulia data huria. **Kanda za mahitaji** ni kanda za muundo wa mahitaji.",
-      "**Idadi ya watu** huleta WorldPop au GHSL, au faili zako mwenyewe, na huchagua tabaka ambalo mradi unatumia. **Data ya ramani** huweka nakala ya OpenStreetMap na miinuko ya ardhi pamoja na mradi, ili zana ziwe za haraka na kila mtu aone data ileile.",
+      "**Barabara**: gusa barabara ili uipange mwenyewe, sehemu kwa sehemu (njia za mabasi, baiskeli na tramu, kasi, nyaya za juu), pale OpenStreetMap ilipokosea au kujaribu mabadiliko. Zana za njia na uigaji wa barabara hutumia mpangilio wako.",
+      "**Maeneo**: chora au leta maeneo na uweke unachojua kuyahusu (idadi ya watu, ajira, thamani ya ardhi), ambayo hutangulia data wazi. Chini yake, **Idadi ya watu** huleta WorldPop au GHSL, au faili zako, na huchagua tabaka ambalo mradi hutumia.",
+      "**Kanda za mahitaji** ni kanda za modeli ya mahitaji. Chini yake, **Kutembea hadi kituo** hupima ufikiaji kwa miguu na umbali wa vituo, na **Kufikia maeneo** hupima mahali watu wanapoweza kufika. Ramani ya kelele ni tabaka: iwashe kwenye kitufe cha tabaka.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideSw: Guide = [
     title: "Mapendeleo",
     body: [
       "Kichupo cha **Mapendeleo** kina yale yanayotumika kwa mradi mzima: maelezo yake na eneo, sarafu, muda wa kuendesha kwenye msongamano, sheria za usanifu kwa kila njia ya usafiri, magari (magari ya orodha ambayo mradi unatumia, magari yako mwenyewe na kundi la magari), kalenda na miaka, thamani za muundo wa mahitaji, na programu-jalizi ambazo mradi unatumia. Mabadiliko huko hutumika popote thamani inapotumiwa; **Tumia thamani ya maktaba** hurudisha thamani moja.",
+      "**Eneo la mradi** na **Data za ramani** (iwapo OpenStreetMap na miinuko ya ardhi hupakuliwa au husomwa moja kwa moja) viko juu ya kichupo.",
     ],
   },
   {
     id: "checks",
     title: "Ukaguzi na maoni",
     body: [
-      "**Kengele** huorodhesha ukaguzi wa kila njia ya usafiri, makosa kwanza, pamoja na njia, reli na karakana zinazohusika. Chagua moja ili kuifikia.",
-      "Watoa maoni, wahariri na wamiliki wanaweza kuacha maoni kwenye ramani na kwenye michoro; kengele pia hukujulisha maoni mapya katika miradi yako.",
+      "Kichupo cha **Ukaguzi** cha kiweko cha ujumbe, chini ya skrini, huorodhesha ukaguzi wa kila njia ya usafiri, makosa kwanza, pamoja na njia, reli na depo zinazohusika. Chagua mmoja ili uende huko.",
+      "Watoa maoni, Wahariri na Wamiliki wanaweza kuacha maoni kwenye ramani na kwenye michoro. Kichupo cha **Maoni** cha kiweko cha ujumbe huyaorodhesha.",
     ],
   },
   {

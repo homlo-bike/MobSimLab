@@ -17,8 +17,8 @@ export const guideUz: Guide = [
     body: [
       "**MSL** sizni loyihalar sahifasiga qaytaradi (telefonda buni orqaga strelkasi bajaradi). Yonida loyiha nomi turadi: loyihani oʻzgartira olsangiz, nomni bosib tahrirlang, soʻng Enter bosing yoki boshqa joyni bosib saqlang, yoki Escape bilan avvalgicha qoldiring.",
       "Nomdan keyingi belgi ishingiz saqlanganini koʻrsatadi. Hammasi har bir oʻzgarishdan biroz keyin avtomatik saqlanadi; «Saqlash» tugmasi yoʻq. **Yashil belgi** — saqlandi, **kulrang strelkalar** — saqlanmoqda, **sariq ogohlantirish** — ulanish uzildi va oʻzgarishlar shu qurilmada saqlanib turibdi, MobSimLab qayta ulanishga urinmoqda, **qizil xato** — server oʻzgarishni rad etdi: qayta urinish uchun bosing. Tafsilotni oʻqish uchun belgi ustiga kursorni olib boring.",
-      "Boʻlimlar: **Simulyator**, **Yaratish**, **Sxema**, **GIS**, **Jadvallar** va **Sozlamalar**, shuningdek loyiha ishlatadigan har bir qoʻshimcha uchun bittadan boʻlim. Telefonda ular ekran pastida joylashgan.",
-      "Oʻng tomonda **Bekor qilish** va **Qaytarish** (⌘Z yoki Ctrl+Z, ⌘⇧Z yoki Ctrl+Y), barcha yoʻnalishlar tekshiruvlari bilan **qoʻngʻiroq** va menyuni ochadigan rasmingiz turadi.",
+      "Boʻlimlar: **Sim Lab**, **Yaratish**, **Sxema**, **GIS**, **Jadvallar** va **Sozlamalar**, shuningdek loyiha ishlatadigan har bir qoʻshimcha uchun bittadan boʻlim. Telefonda ular ekran pastida joylashgan.",
+      "O'ngda **Bekor qilish** va **Qaytarish** (shuningdek ⌘Z yoki Ctrl+Z, ⌘⇧Z yoki Ctrl+Y), **Versiyalar tarixi**, loyihani ochib turgan odamlar va menyungizni ochadigan rasmingiz bor.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideUz: Guide = [
   },
   {
     id: "simulator",
-    title: "Simulyator",
+    title: "Sim Lab",
     body: [
-      "**Tizimni sinash** loyiha yoʻnalishlarini siz tanlagan davr (ertalabki gavjumlik, kunduz, kechki gavjumlik, kech yoki boshqalar) uchun ishga tushiradi va yoʻnalishlar relslarga sigʻishini, poyezd va avtobuslar oʻz vaqtida yurishini, kichik kechikishlar yoʻqolishini, har bir yoʻnalish nechta poyezdni sigʻdira olishini va hamma yetib borishini aytadi. Xaritada natijani koʻring.",
-      "**Safar vaqti A → B** tarmogʻingiz boʻylab eshikdan eshikkacha safarni rejalashtiradi: A, soʻng B ni bosing va **Joʻnash vaqti** yoki **Yetib kelish vaqti** ni tanlang.",
-      "**Yoʻl simulyatsiyasi** koʻcha yoʻnalishlaringizni avtomobillar va svetoforlari bor harakat oqimida depolaridan qaytguncha serverda ishga tushiradi. **Yillar** har bir kun turining bitta namunaviy kunini ishga tushirib, ularni tanlangan yillar yoki kunlar boʻyicha jamlaydi.",
-      "Ishga tushirish natijalari loyiha bilan birga saqlanadi, shuning uchun boshqalar ularni ocha oladi.",
+      "**Tizimni sinash** loyihani serverda ishga tushiradi: simulyatsiya yillari bo'yicha **To‘liq simulyatsiya** yoki bir kunning **Bitta davr**. Nima hisoblanishini belgilang: **Eng katta sig‘imni topish**, **Yo‘lovchilar bahosi**, **Ko‘cha cho‘qqilarini simulyatsiya qilish** (harakat oqimidagi ko'cha yo'nalishlari, depodan chiqib qaytgan holda) va **Transport to‘qnashuvlarini sanash**.",
+      "Xabarlar konsoli har bir qadamni bajarilayotganda ko'rsatadi; so'ng xaritada takroriy ko'rinishni tomosha qiling. Simulyatsiya yillari **Sozlamalar**, **Kalendar va yillar** bo'limida belgilanadi.",
+      "To'liq simulyatsiya bajarilgandan so'ng **Safar vaqti A → B** tarmog'ingizda eshikdan eshikkacha bo'lgan safarlarni rejalashtiradi: A ni, so'ng B ni bosing va **Joʻnash vaqti** yoki **Yetib kelish vaqti** ni tanlang.",
+      "Ishga tushirishlar o'zlari bajargan ssenariy bilan birga **Saqlangan simulyatsiyalar** da saqlanadi, boshqalar ham ochishi mumkin. Jadvallar yo'lovchilar sonini **Yo‘lovchilar bahosi** belgilangan oxirgi to'liq simulyatsiyadan oladi.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideUz: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Koʻchalar**: OpenStreetMap xato qilgan joyda yoki oʻzgarishni sinash uchun koʻchani bosib, uni segmentma-segment oʻzingiz sozlang (avtobus qatori, tramvay izi, avtomobillar uchun yopiq). Yoʻl vositalari va yoʻl simulyatsiyasi sizning sozlamalaringizdan foydalanadi. Shu koʻrinishning oʻzi bekatlar atrofida **piyoda yetib borish masofasi**, har bir yoʻnalish boʻylab **bekatlar orasidagi masofa** va **shovqin xaritasi** ni oʻlchaydi.",
-      "**Hududlar**: hududlarni chizing yoki import qiling va ular haqidagi bilganingizni (aholi, ish oʻrinlari, yer qiymati) kiriting; bu ochiq maʼlumotlardan ustun turadi. **Talab zonalari** — safar talabi modelining hududlari.",
-      "**Aholi** WorldPop yoki GHSL maʼlumotlarini yoki oʻz fayllaringizni import qilib, loyiha ishlatadigan qatlamni tanlaydi. **Xarita maʼlumotlari** OpenStreetMap nusxasi va relef balandligini loyiha bilan birga saqlaydi, shuning uchun vositalar tez ishlaydi va hamma bir xil maʼlumotni koʻradi.",
+      "**Koʻchalar**: ko'chaga bosib, uni o'zingiz qism-qism tartiblang (avtobus, velosiped va tramvay yo'laklari, tezliklar, kontakt tarmog'i), OpenStreetMap xato bo'lgan joyda yoki o'zgarishni sinash uchun. Yo'nalish vositalari va yo'l simulyatsiyasi sizning tartibingizdan foydalanadi.",
+      "**Hududlar**: hududlarni chizing yoki import qiling va ular haqida bilganingizni kiriting (aholi, ish o'rinlari, yer qiymati); bu ochiq ma'lumotlardan ustun turadi. Ularning ostida **Aholi** WorldPop yoki GHSL, yoki o'z fayllaringizni import qiladi va loyiha ishlatadigan qatlamni tanlaydi.",
+      "**Talab zonalari** talab modelining zonalari. Ularning ostida **Bekatgacha piyoda** piyoda qamrovi va bekatlar orasidagi masofani, **Manzillarga yetib borish imkoni** esa odamlar qayerga yeta olishini o'lchaydi. Shovqin xaritasi qatlam: uni qatlamlar tugmasidan yoqing.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideUz: Guide = [
     title: "Sozlamalar",
     body: [
       "**Sozlamalar** boʻlimida butun loyihaga tegishli narsalar bor: taʼrifi va hududi, valyuta, transportdagi yoʻl vaqti, har bir transport turining loyihalash qoidalari, transport vositalari (loyiha ishlatadigan katalog vositalari, oʻz vositalaringiz va park), kalendar va yillar, safar talabi modeli qiymatlari hamda loyiha ishlatadigan qoʻshimchalar. Bu yerdagi oʻzgarishlar qiymat ishlatilgan hamma joyga taʼsir qiladi; **Kutubxona qiymatidan foydalanish** bitta qiymatni asliga qaytaradi.",
+      "**Loyiha hududi** va **Xarita maʼlumotlari** (OpenStreetMap va yer balandliklari yuklab olinadimi yoki to'g'ridan-to'g'ri o'qiladimi) yorliqning yuqorisida.",
     ],
   },
   {
     id: "checks",
     title: "Tekshiruvlar va izohlar",
     body: [
-      "**Qoʻngʻiroq** barcha yoʻnalishlar tekshiruvlarini, avval xatolarni, shuningdek ularga tegishli yoʻnalishlar, relslar va depolarni roʻyxatlaydi. Biriga oʻtish uchun uni tanlang.",
-      "Izohlovchilar, muharrirlar va egalar xarita va sxemalarga izoh qoldira oladi; qoʻngʻiroq loyihalaringizdagi yangi izohlar haqida ham xabar beradi.",
+      "Ekran pastidagi xabarlar konsolining **Tekshiruvlar** yorlig'i har bir transport turi tekshiruvlarini, avval xatolarni, tegishli yo'nalishlar, temir yo'llar va depolar bilan sanab beradi. Unga o'tish uchun birini tanlang.",
+      "Izohlovchilar, muharrirlar va egalar xaritada va chizmalarda izoh qoldirishi mumkin. Xabarlar konsolining **Izohlar** yorlig'i ularni sanab beradi.",
     ],
   },
   {

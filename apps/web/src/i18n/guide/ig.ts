@@ -17,8 +17,8 @@ export const guideIg: Guide = [
     body: [
       "**MSL** na-akpọga gị n'ibe ọrụ (na ekwentị, akụ azụ na-eme nke ahụ). N'akụkụ ya bụ aha ọrụ ahụ: ọ bụrụ na ị nwere ike ịgbanwe ọrụ ahụ, pịa aha ahụ ka ị gbanwee ya, ma pịa Enter ma ọ bụ pịa ebe ọzọ iji debe aha ọhụrụ, ma ọ bụ Escape ka ọ dịrị dị ka o si dị.",
       "Akara dị n'azụ aha na-egosi ma e chekwara ọrụ gị. A na-echekwa ihe niile obere oge mgbe mgbanwe ọ bụla gasịrị; enweghị bọtịnụ Chekwaa. **akara nhọrọ akwụkwọ ndụ** pụtara echekwara, **akụ ntụ** pụtara a na-echekwa, **ịdọ aka na ntị edo edo** pụtara njikọ kwụsịrị na a na-edebe mgbanwe gị na ngwaọrụ a ka MobSimLab na-anwa ọzọ, **njehie uhie** pụtara sava ahụ jụrụ mgbanwe ahụ: pịa ya ka ị nwaa ọzọ. Tụpụ pọyịntọ n'akara ahụ ka ị gụọ nkọwa.",
-      "Taabụ na-esote: **Ihe ịṅomi**, **Mepụta**, **Maapụ eserese**, **GIS**, **Tebụl** na **Mmasị**, na otu taabụ maka ngwa mgbakwunye ọ bụla ọrụ ahụ na-eji. Na ekwentị ha dị n'okpuru ihuenyo.",
-      "N'aka nri bụ **Mebie** na **Mee ọzọ** (yana ⌘Z ma ọ bụ Ctrl+Z, na ⌘⇧Z ma ọ bụ Ctrl+Y), **mgbịrịgba** nwere nyocha ụzọ njem niile, na foto gị, nke na-emepe menu gị.",
+      "Taabụ na-esote: **Sim Lab**, **Mepụta**, **Maapụ eserese**, **GIS**, **Tebụl** na **Mmasị**, na otu taabụ maka ngwa mgbakwunye ọ bụla ọrụ ahụ na-eji. Na ekwentị ha dị n'okpuru ihuenyo.",
+      "N'aka nri bụ **Mebie** na **Mee ọzọ** (nakwa ⌘Z ma ọ bụ Ctrl+Z, na ⌘⇧Z ma ọ bụ Ctrl+Y), **Akụkọ ụdị**, ndị mepere ọrụ ahụ, na foto gị, nke na-emepe menu gị.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideIg: Guide = [
   },
   {
     id: "simulator",
-    title: "Ihe ịṅomi",
+    title: "Sim Lab",
     body: [
-      "**Nwalee sistemụ ahụ** na-agba ụzọ ọrụ ahụ ruo oge ị họọrọ (oke mgbede ụtụtụ, ehihie, oke mgbede ịgbata, mgbede ma ọ bụ oge ndị ọzọ) ma na-agwa gị ma ụzọ ígwè ndị ahụ dabara n'ụzọ ígwè, ma ụgbọ ígwè na bọs na-agba n'oge, ma obere igbu oge na-ebelata, ụgbọ ígwè ole ụzọ ọ bụla nwere ike ibu ma onye ọ bụla ruru ebe. Lelee ịgbaghara na maapụ.",
-      "**Oge njem A → B** na-eme atụmatụ njem site n'ọnụ ụzọ gaa n'ọnụ ụzọ na netwọkụ gị: pịa A, mgbe ahụ B, ma họrọ **Pụọ na** ma ọ bụ **Ruo tupu**.",
-      "**Ịmepụta okporo ụzọ** na-agba ụzọ okporo ụzọ gị n'ime ụgbọ ala na-ejegharị, nwere ụgbọ ala na ọkụ ụzọ, site n'ebe ndọba ụgbọ ha laghachi, na sava. **Afọ** na-agba otu ụbọchị ọkọlọtọ nke ụdị ụbọchị ọ bụla ma na-agbakọta ha n'afọ ma ọ bụ ụbọchị ị họọrọ.",
-      "A na-echekwa nsonaazụ ọgbụgba ya na ọrụ ahụ ka ndị ọzọ nwee ike imepe ha.",
+      "**Nwalee sistemụ ahụ** na-agba ọrụ ahụ na sava: **Ịme ka ọ dị ka zuru ezu** n'ime afọ ịme ihe, ma ọ bụ **Otu oge** n'otu ụbọchị. Kaa akara ihe a ga-agbakọ: **Chọta ike ijide kachasị**, **Atụmatụ ndị njem**, **Mee ka ọ dị ka oge ọnụ ụzọ okporo ụzọ** (ahịrị okporo ụzọ n'ime okporo ụzọ, site na ebe nchekwa ha na ịlaghachi) na **Gụọ esemokwu ụgbọ ala**.",
+      "Ihe ngosi ozi na-egosi nzọụkwụ ọ bụla ka ọ na-agba; mgbe ahụ lee ngosi ọzọ na maapụ. A na-edozi afọ ịme ihe na **Mmasị**, **Kalenda na afọ**.",
+      "**Oge njem A → B** na-eme atụmatụ njem site n'ọnụ ụzọ ruo n'ọnụ ụzọ na netwọk gị mgbe ịme ihe zuru ezu gbachara: pịa A, mgbe ahụ B, ma họrọ **Pụọ na** ma ọ bụ **Ruo tupu**.",
+      "A na-edobe ọgbụgba na **Ịme ka ọ dị ka echekwara** ya na ọnọdụ ha gbara, ka ndị ọzọ wee nwee ike imeghe ha. Tebụl na-ewere ọnụ ọgụgụ ndị njem site n'ịme ihe zuru ezu ikpeazụ nwere **Atụmatụ ndị njem**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideIg: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Okporo ụzọ**: metụ okporo ụzọ aka ka ị hazie ya n'onwe gị, akụkụ ka akụkụ (ụzọ bọs, ụzọ ígwè tram, mechiri maka ụgbọ ala), ebe OpenStreetMap ezighi ezi ma ọ bụ iji nwalee mgbanwe. Ngwa ụzọ na ịmepụta okporo ụzọ na-eji nhazi gị. Otu ọhụhụ ahụ na-atụ **ọnụ ọnụ ije ije** gburugburu ebe nkwụsị, **oghere n'etiti ebe nkwụsị** n'akụkụ ụzọ ọ bụla na **maapụ mkpọtụ**.",
-      "**Mpaghara**: se ma ọ bụ bubata mpaghara ma tinye ihe ị maara gbasara ha (ọnụ ọgụgụ mmadụ, ọrụ, uru ala), nke na-ebute data mepere emepe. **Mpaghara ọchịchọ** bụ mpaghara nke ụdị ọchịchọ njem.",
-      "**Ọnụ ọgụgụ mmadụ** na-ebubata WorldPop ma ọ bụ GHSL, ma ọ bụ faịlụ gị, ma na-ahọrọ ọkwa ọrụ ahụ na-eji. **Data maapụ** na-edebe mkpụrụ OpenStreetMap na ịdị elu ala na ọrụ ahụ, ka ngwa dị ngwa ma onye ọ bụla hụ otu data.",
+      "**Okporo ụzọ**: pịa okporo ụzọ iji hazie ya n'onwe gị, akụkụ n'akụkụ (ụzọ bọs, igwe kwụ otu ebe na tram, ọsọ, waya elu), ebe OpenStreetMap hiere ụzọ ma ọ bụ iji nwalee mgbanwe. Ngwaọrụ ahịrị na ịme ihe okporo ụzọ na-eji nhazi gị.",
+      "**Mpaghara**: see ma ọ bụ bubata mpaghara ma tinye ihe ị maara gbasara ha (ọnụ ọgụgụ mmadụ, ọrụ, uru ala), nke na-ebute ụzọ karịa data mepere emepe. N'okpuru ha, **Ọnụ ọgụgụ mmadụ** na-ebubata WorldPop ma ọ bụ GHSL, ma ọ bụ faịlụ nke gị, ma na-ahọrọ oyi akwa ọrụ ahụ na-eji.",
+      "**Mpaghara ọchịchọ** bụ mpaghara ụdị ọchịchọ. N'okpuru ha, **Ije ụkwụ ruo ebe nkwụsị** na-atụ mkpuchi ije ụkwụ na anya dị n'etiti ebe nkwụsị, **Ịnweta ebe dị iche iche** na-atụkwa ebe ndị mmadụ nwere ike iru. Maapụ mkpọtụ bụ oyi akwa: gbanye ya na bọtịnụ oyi akwa.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideIg: Guide = [
     title: "Mmasị",
     body: [
       "Taabụ **Mmasị** nwere ihe metụtara ọrụ ahụ niile: nkọwa ya na mpaghara, ego, oge ịgba n'ụgbọ ala na-ejegharị, iwu nhazi maka ụzọ njem ọ bụla, ụgbọ (ụgbọ ndepụta ọrụ ahụ na-eji, ụgbọ gị na ìgwè ụgbọ), kalenda na afọ, uru ụdị ọchịchọ njem na ngwa mgbakwunye ọrụ ahụ na-eji. Mgbanwe ebe ahụ na-emetụta ebe ọ bụla a na-eji uru ahụ; **Jiri uru ọbá akwụkwọ** na-eweghachi otu uru.",
+      "**Mpaghara ọrụ** na **Data maapụ** (ma a na-ebudata OpenStreetMap na ịdị elu ala ma ọ bụ na-agụ ha ozugbo) dị n'elu taabụ ahụ.",
     ],
   },
   {
     id: "checks",
     title: "Nyocha na nkọwa",
     body: [
-      "**Mgbịrịgba** na-edepụta nyocha nke ụzọ njem niile, njehie buru ụzọ, yana ụzọ, ụzọ ígwè na ebe ndọba ụgbọ ha metụtara. Họrọ otu ka ị gaa ya.",
-      "Ndị na-enye nkọwa, ndị ndezi na ndị nwe nwere ike ịhapụ nkọwa na maapụ na eserese; mgbịrịgba na-agwakwa gị gbasara nkọwa ọhụrụ n'ọrụ gị.",
+      "Taabụ **Nlele** nke ihe ngosi ozi, n'okpuru ihuenyo, na-edepụta nyocha nke ụdị njem ọ bụla, njehie mbụ, ya na ahịrị, ụzọ ụgbọ oloko na ebe nchekwa ha metụtara. Họrọ otu iji gaa ebe ahụ.",
+      "Ndị na-akọwa, Ndị nchịkọta akụkọ na Ndị nwe nwere ike ịhapụ nkọwa na maapụ na n'eserese. Taabụ **Nkọwa** nke ihe ngosi ozi na-edepụta ha.",
     ],
   },
   {

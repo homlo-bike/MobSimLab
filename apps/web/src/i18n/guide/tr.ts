@@ -17,8 +17,8 @@ export const guideTr: Guide = [
     body: [
       "**MSL** sizi proje ana sayfasına geri götürür (telefonda bunu geri oku yapar). Yanında projenin adı vardır: projeyi değiştirebiliyorsanız adı değiştirmek için üzerine tıklayın, yeni adı korumak için Enter'a basın veya başka bir yere tıklayın, olduğu gibi bırakmak için Escape'e basın.",
       "Addan sonraki simge çalışmanızın kaydedilip kaydedilmediğini söyler. Her değişiklikten kısa süre sonra her şey kaydedilir; Kaydet düğmesi yoktur. **Yeşil onay** kaydedildi, **gri oklar** kaydediliyor anlamına gelir; **sarı uyarı** bağlantının koptuğunu ve MobSimLab denemeye devam ederken değişikliklerinizin bu cihazda tutulduğunu, **kırmızı hata** ise sunucunun değişikliği reddettiğini gösterir: yeniden denemek için üzerine tıklayın. Ayrıntıları okumak için simgenin üzerine gelin.",
-      "Sekmeler gelir: **Simülatör**, **Oluştur**, **Şematik**, **CBS**, **Tablolar** ve **Tercihler**, ayrıca projenin kullandığı her eklenti için bir sekme. Telefonda ekranın altındadırlar.",
-      "Sağda **Geri al** ve **Yinele** (ayrıca ⌘Z veya Ctrl+Z ile ⌘⇧Z veya Ctrl+Y), her modun denetimlerinin bulunduğu **zil** ve menünüzü açan resminiz vardır.",
+      "Sekmeler gelir: **Sim Lab**, **Oluştur**, **Şematik**, **CBS**, **Tablolar** ve **Tercihler**, ayrıca projenin kullandığı her eklenti için bir sekme. Telefonda ekranın altındadırlar.",
+      "Sağda **Geri al** ve **Yinele** (ayrıca ⌘Z veya Ctrl+Z ve ⌘⇧Z veya Ctrl+Y), **Sürüm geçmişi**, projeyi açık tutan kişiler ve menünüzü açan resminiz bulunur.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideTr: Guide = [
   },
   {
     id: "simulator",
-    title: "Simülatör",
+    title: "Sim Lab",
     body: [
-      "**Sistemi test et** projenin hatlarını seçtiğiniz bir dönem için çalıştırır (sabah zirvesi, öğle, akşam zirvesi, akşam veya diğer saatler) ve raylı hatların raylara sığıp sığmadığını, trenlerin ve otobüslerin zamanında çalışıp çalışmadığını, küçük gecikmelerin sönüp sönmediğini, her hattın kaç tren taşıyabileceğini ve herkesin sığıp sığmadığını söyler. Tekrarı haritada izleyin.",
-      "**Yolculuk süresi A → B** ağınız üzerinde kapıdan kapıya yolculuklar planlar: önce A'ya, sonra B'ye tıklayın ve **Kalkış** veya **En geç varış** seçin.",
-      "**Karayolu simülasyonu** karayolu hatlarınızı trafikte, arabalar ve trafik ışıklarıyla, depolarından çıkıp geri dönecek şekilde sunucuda çalıştırır. **Yıllar** her gün türünden tipik bir günü çalıştırır ve seçtiğiniz yıllar veya tarihler boyunca toplar.",
-      "Çalıştırmalar projeyle birlikte kaydedilir, böylece başkaları da açabilir.",
+      "**Sistemi test et** projeyi sunucuda çalıştırır: simülasyon yılları boyunca bir **Tam simülasyon** ya da bir günün **Tek dönem**. Neyin hesaplanacağını işaretleyin: **En yüksek kapasiteyi bul**, **Yolcu tahminleri**, **Sokak yoğunluklarını simüle et** (trafikteki cadde hatları, depolarından çıkış ve dönüş) ve **Araç çatışmalarını say**.",
+      "Mesaj konsolu her adımı çalışırken gösterir; ardından haritadaki tekrarı izleyin. Simülasyon yılları **Tercihler**, **Takvim ve yıllar** altında ayarlanır.",
+      "**Yolculuk süresi A → B**, tam bir simülasyon çalıştıktan sonra ağınız üzerinde kapıdan kapıya yolculuk planlar: A'ya, sonra B'ye tıklayın ve **Kalkış** ya da **En geç varış** seçin.",
+      "Çalıştırmalar, çalıştırdıkları senaryoyla birlikte **Kayıtlı simülasyonlar** altında tutulur; böylece başkaları da açabilir. Tablolar yolcu sayılarını **Yolcu tahminleri** işaretli son tam simülasyondan alır.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideTr: Guide = [
     id: "gis",
     title: "CBS",
     body: [
-      "**Sokaklar**: OpenStreetMap'in yanlış olduğu yerde veya bir değişikliği denemek için bir sokağa dokunarak onu kendiniz, bölüm bölüm düzenleyin (otobüs şeritleri, tramvay rayları, arabalara kapalı). Düzeniniz hat araçları ve karayolu simülasyonu tarafından kullanılır. Aynı görünüm duraklar çevresindeki **yürüme erişimini**, her hat boyunca **durak aralıklarını** ve **gürültü haritasını** ölçer.",
-      "**Bölgeler**: alanlar çizin veya içe aktarın ve onlar hakkında bildiklerinizi (nüfus, işler, arazi değeri) girin; bu, açık verilerden önceliklidir. **Talep bölgeleri** talep modelinin bölgeleridir.",
-      "**Nüfus** WorldPop veya GHSL'yi ya da kendi dosyalarınızı içe aktarır ve projenin kullandığı katmanı seçer. **Harita verisi** OpenStreetMap'in ve arazi yüksekliklerinin bir kopyasını projeyle birlikte tutar; böylece araçlar daha hızlı olur ve herkes aynı veriyi görür.",
+      "**Sokaklar**: Bir caddeye dokunarak onu kesim kesim kendiniz düzenleyin (otobüs, bisiklet ve tramvay şeritleri, hızlar, katener), OpenStreetMap'in yanlış olduğu yerlerde ya da bir değişikliği denemek için. Hat araçları ve yol simülasyonu sizin düzeninizi kullanır.",
+      "**Bölgeler**: Alanlar çizin veya içe aktarın ve onlar hakkında bildiklerinizi girin (nüfus, iş, arazi değeri); bunlar açık verilerden önce gelir. Altında **Nüfus**, WorldPop veya GHSL ya da kendi dosyalarınızı içe aktarır ve projenin kullandığı katmanı seçer.",
+      "**Talep bölgeleri**, talep modelinin bölgeleridir. Altında **Durağa yürüme** yürüme kapsamını ve durak aralıklarını, **Fırsatlara erişim** ise insanların nereye ulaşabildiğini ölçer. Gürültü haritası bir katmandır: katmanlar düğmesinden açın.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideTr: Guide = [
     title: "Tercihler",
     body: [
       "**Tercihler** sekmesi tüm projeye uygulananları içerir: açıklama ve alan, para birimi, trafikte çalışma süresi, mod başına tasarım kuralları, araçlar (projenin kullandığı katalog araçları, kendi araçlarınız ve filo), takvim ve yıllar, talep modelinin değerleri ve projenin kullandığı eklentiler. Oradaki değişiklikler değerin kullanıldığı her yerde geçerlidir; **Kitaplık değerini kullan** bir değeri geri alır.",
+      "**Proje alanı** ve **Harita verileri** (OpenStreetMap ve arazi yüksekliklerinin indirilip indirilmediği ya da canlı okunduğu) sekmenin en üstündedir.",
     ],
   },
   {
     id: "checks",
     title: "Denetimler ve yorumlar",
     body: [
-      "**Zil** her modun denetimlerini, hataları önce olmak üzere, ilgili hatlar, demiryolları ve depolarla birlikte listeler. Birine gitmek için seçin.",
-      "Yorumcular, düzenleyiciler ve sahipler haritaya ve çizimlere yorum bırakabilir; zil ayrıca projelerinizdeki yeni yorumları bildirir.",
+      "Ekranın altındaki mesaj konsolunun **Denetimler** sekmesi her ulaşım türünün kontrollerini, önce hataları, ilgili hatlar, demiryolları ve depolarla listeler. Oraya gitmek için birini seçin.",
+      "Yorumcular, Düzenleyiciler ve Sahipler haritaya ve çizimlere yorum bırakabilir. Mesaj konsolunun **Yorumlar** sekmesi bunları listeler.",
     ],
   },
   {

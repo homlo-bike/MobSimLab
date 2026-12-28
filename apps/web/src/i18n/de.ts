@@ -213,8 +213,6 @@ export const de: Messages = {
   "new.name": "Projektname",
   "new.area": "Gebiet",
   "new.areaPlaceholder": "Zum Beispiel: Seeufer, Stadtgrenze",
-  "new.areaNote":
-    "Straßen und Haltestellen werden aus OpenStreetMap importiert. Sie können das Gebiet später im GIS neu zeichnen.",
   "new.startFrom": "Beginnen mit",
   "new.empty": "Leeres Netz",
   "new.emptyHint": "Nur das Gebiet",
@@ -351,6 +349,11 @@ export const de: Messages = {
     "Noch kein Untersuchungsgebiet. Importieren Sie zuerst Straßen und Bevölkerung aus OpenStreetMap für Routen und Fahrgastschätzungen.",
   "create.setArea": "Gebiet im GIS festlegen",
   "create.chooseFirst": "Wählen Sie, was Sie zeichnen möchten, um zu beginnen.",
+  "create.hiddenStreet":
+    "Das Projekt plant kein Straßenverkehrsmittel, daher sind die Straßenwerkzeuge ausgeblendet.",
+  "create.hiddenRail":
+    "Das Projekt plant kein Schienenverkehrsmittel, daher sind die Schienenwerkzeuge ausgeblendet.",
+  "create.changeModes": "Verkehrsmittel ändern",
   "create.readOnlyTitle": "Nur ansehen",
   "create.readOnly":
     "Sie können dieses Projekt ansehen, aber nicht ändern. Bitten Sie den Eigentümer um Bearbeitungszugriff.",
@@ -641,11 +644,12 @@ export const de: Messages = {
     "Wechsle zwischen Straßenkarten und Luftbildern und blende die Ebenen des Projekts ein oder aus.",
   "tour.simulator.title": "Simulieren",
   "tour.simulator.body":
-    "Führe den Kapazitätstest der Bahn aus und plane Reisen über die gezeichneten Linien.",
+    "Rechne das ganze System oder einen Zeitraum auf dem Server und plane Reisen über die gezeichneten Linien.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Richte Straßen für Busse und Straßenbahnen ein und berechne die Lärmkarte um die Linien.",
+  "tour.gis.body":
+    "Lege Straßen an, zeichne Gebiete und Nachfragezonen, wähle die Bevölkerung und miss die Fußwegabdeckung.",
   "tour.tables.title": "Tabellen",
-  "tour.tables.body": "Schätzungen der Bau- und Betriebskosten der Linien.",
+  "tour.tables.body": "Kosten, Nutzen, Fahrgastzahlen, Fahrpreise und die Bewertung der Linien.",
   "tour.save.title": "Für dich gespeichert",
   "tour.save.body":
     "Änderungen werden kurz nach dem Vornehmen im Projekt gespeichert. Hier siehst du, ob sie es sind.",

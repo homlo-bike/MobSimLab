@@ -209,8 +209,6 @@ export const tr: Messages = {
   "new.name": "Proje adı",
   "new.area": "Çalışma alanı",
   "new.areaPlaceholder": "örn. Göl kıyısı, belediye sınırları",
-  "new.areaNote":
-    "Sokaklar ve duraklar OpenStreetMap'ten içe aktarılır. Alanı daha sonra CBS'de yeniden çizebilirsiniz.",
   "new.startFrom": "Başlangıç",
   "new.empty": "Boş ağ",
   "new.emptyHint": "Yalnızca alan",
@@ -344,6 +342,9 @@ export const tr: Messages = {
     "Henüz çalışma alanı yok. Rota ve yolcu tahminlerinin kullanılabilmesi için önce OpenStreetMap'ten sokakları ve nüfusu içe aktarın.",
   "create.setArea": "Alanı CBS'de belirle",
   "create.chooseFirst": "Başlamak için ne çizeceğinizi seçin.",
+  "create.hiddenStreet": "Projede cadde ulaşım türü planlanmadığı için cadde araçları gizli.",
+  "create.hiddenRail": "Projede raylı ulaşım türü planlanmadığı için raylı araçlar gizli.",
+  "create.changeModes": "Ulaşım türlerini değiştir",
   "create.readOnlyTitle": "Yalnızca görüntüleme",
   "create.readOnly": "Bu projeyi görebilirsiniz ama değiştiremezsiniz. Sahibinden düzenleyici rolü isteyin.",
 
@@ -628,12 +629,12 @@ export const tr: Messages = {
     "Sokak haritaları ile hava görüntüleri arasında geçiş yapın, projenin katmanlarını gösterin veya gizleyin.",
   "tour.simulator.title": "Simülasyon",
   "tour.simulator.body":
-    "Demiryolu kapasite testini çalıştırın ve çizdiğiniz hatlar üzerinde yolculuk planlayın.",
+    "Tüm sistemi veya bir dönemi sunucuda çalıştırın ve çizdiğiniz hatlar üzerinde yolculuk planlayın.",
   "tour.gis.title": "CBS",
   "tour.gis.body":
-    "Caddeleri otobüs ve tramvay için düzenleyin, hatların çevresindeki gürültü haritasını hesaplayın.",
+    "Caddeleri düzenleyin, bölgeleri ve talep bölgelerini çizin, nüfusu seçin ve yürüme kapsamını ölçün.",
   "tour.tables.title": "Tablolar",
-  "tour.tables.body": "Hatların yapım ve işletme maliyeti tahminleri.",
+  "tour.tables.body": "Hatların maliyetleri, faydaları, yolcu sayıları, ücret gelirleri ve değerlendirmesi.",
   "tour.save.title": "Sizin için kaydedilir",
   "tour.save.body":
     "Değişiklikler yaptıktan kısa süre sonra projeye kaydedilir. Kaydedilip kaydedilmediğini burada görürsünüz.",

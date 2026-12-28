@@ -209,8 +209,6 @@ export const nl: Messages = {
   "new.name": "Projectnaam",
   "new.area": "Gebied",
   "new.areaPlaceholder": "Bijvoorbeeld: Meeroever, gemeentegrens",
-  "new.areaNote":
-    "Straten en haltes worden uit OpenStreetMap geïmporteerd. Je kunt het gebied later in GIS opnieuw tekenen.",
   "new.startFrom": "Beginnen met",
   "new.empty": "Leeg netwerk",
   "new.emptyHint": "Alleen het gebied",
@@ -347,6 +345,9 @@ export const nl: Messages = {
     "Nog geen studiegebied. Importeer eerst straten en bevolking uit OpenStreetMap voor routes en reizigersschattingen.",
   "create.setArea": "Gebied instellen in GIS",
   "create.chooseFirst": "Kies wat u wilt tekenen om te beginnen.",
+  "create.hiddenStreet": "Het project plant geen straatmodaliteit, dus de straattools zijn verborgen.",
+  "create.hiddenRail": "Het project plant geen spoormodaliteit, dus de spoortools zijn verborgen.",
+  "create.changeModes": "Modaliteiten wijzigen",
   "create.readOnlyTitle": "Alleen bekijken",
   "create.readOnly": "Je kunt dit project bekijken maar niet wijzigen. Vraag de eigenaar om bewerkrechten.",
 
@@ -635,11 +636,11 @@ export const nl: Messages = {
     "Wissel tussen stratenkaarten en luchtfoto’s, en toon of verberg de lagen van het project.",
   "tour.simulator.title": "Simuleren",
   "tour.simulator.body":
-    "Voer de capaciteitstest voor het spoor uit en plan reizen over de getekende lijnen.",
+    "Reken het hele systeem of één periode door op de server en plan reizen over de lijnen die je tekende.",
   "tour.gis.title": "GIS",
-  "tour.gis.body": "Richt straten in voor bussen en trams, en bereken de geluidskaart rond de lijnen.",
+  "tour.gis.body": "Deel straten in, teken gebieden en vraagzones, kies de bevolking en meet de loopdekking.",
   "tour.tables.title": "Tabellen",
-  "tour.tables.body": "Schattingen van de bouw- en exploitatiekosten van de lijnen.",
+  "tour.tables.body": "Kosten, baten, reizigers, opbrengsten uit tarieven en de beoordeling van de lijnen.",
   "tour.save.title": "Voor je opgeslagen",
   "tour.save.body":
     "Wijzigingen worden kort na het maken in het project opgeslagen. Hier zie je of dat gelukt is.",

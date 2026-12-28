@@ -18,6 +18,7 @@ import { calendarFrom, withCalendar, withCountryMoved } from "./calendar";
 import { DELAY_PREFS, MAX_DELAY_SHARE, type PreferencesDoc, prefValue, withPref } from "./preferences";
 import { can, type Project, type ProjectsApi } from "../projects/api";
 import { ModePicker } from "../projects/ProjectDialogs";
+import { lastSection } from "./prefsSection";
 import { ReasonField } from "./ReasonField";
 import { CustomRulesSection, DesignRulesSection } from "./DesignRules";
 import { ScenariosSection } from "../features/scenarios/ScenariosSection";
@@ -579,9 +580,6 @@ interface PrefSection {
   title: MessageKey;
   node: ReactNode;
 }
-
-/** The section each project showed last, so saving the project (which draws the page anew) keeps it. */
-const lastSection = new Map<string, string>();
 
 /** Purpose: text for searching: lower case, without accents, spaces collapsed. */
 function searchText(text: string, language: string): string {

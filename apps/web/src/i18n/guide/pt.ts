@@ -17,8 +17,8 @@ export const guidePt: Guide = [
     body: [
       "**MSL** leva você de volta à página de projetos (no celular, é a seta de voltar). Ao lado fica o nome do projeto: se você pode alterar o projeto, clique no nome para renomeá-lo e pressione Enter ou clique fora para manter o novo nome, ou Escape para deixá-lo como estava.",
       "O símbolo depois do nome diz se o seu trabalho está salvo. Tudo é salvo um instante depois de cada alteração; não há botão Salvar. Uma **marca verde** significa salvo, **setas cinzas** significam salvando, um **aviso amarelo** significa que a conexão caiu e suas alterações ficam neste dispositivo enquanto o MobSimLab continua tentando, e um **erro vermelho** significa que o servidor recusou a alteração: clique nele para tentar de novo. Aponte para o símbolo para ler os detalhes.",
-      "As abas vêm em seguida: **Simulador**, **Criar**, **Esquema**, **SIG**, **Tabelas** e **Preferências**, mais uma aba para cada plugin que o projeto usa. No celular, ficam na parte inferior da tela.",
-      "À direita estão **Desfazer** e **Refazer** (também ⌘Z ou Ctrl+Z, e ⌘⇧Z ou Ctrl+Y), o **sino** com as verificações de todos os modos e a sua foto, que abre o seu menu.",
+      "As abas vêm em seguida: **Sim Lab**, **Criar**, **Esquema**, **SIG**, **Tabelas** e **Preferências**, mais uma aba para cada plugin que o projeto usa. No celular, ficam na parte inferior da tela.",
+      "À direita estão **Desfazer** e **Refazer** (também ⌘Z ou Ctrl+Z, e ⌘⇧Z ou Ctrl+Y), o **Histórico de versões**, as pessoas que têm o projeto aberto e a sua foto, que abre o seu menu.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guidePt: Guide = [
   },
   {
     id: "simulator",
-    title: "Simulador",
+    title: "Sim Lab",
     body: [
-      "**Testar o sistema** faz as linhas do projeto circularem num período que você escolhe (pico da manhã, meio-dia, pico da tarde, noite ou outros horários) e diz se as linhas ferroviárias cabem nas vias, se trens e ônibus circulam no horário, se pequenos atrasos se dissipam, quantos trens cada linha poderia levar e se todos cabem. Veja a reprodução no mapa.",
-      "**Tempo de viagem A → B** planeja viagens de porta a porta pela sua rede: clique em A, depois em B, e escolha **Partida às** ou **Chegada até**.",
-      "A **Simulação viária** faz as suas linhas de rua circularem no trânsito, com carros e semáforos, a partir das garagens e de volta, no servidor. **Anos** simula um dia típico de cada tipo de dia e soma tudo ao longo dos anos ou datas que você escolher.",
-      "As execuções são salvas com o projeto para que outras pessoas possam abri-las.",
+      "**Testar o sistema** executa o projeto no servidor: uma **Simulação completa** pelos anos de simulação ou **Um período** de um dia. Marque o que deve calcular: **Encontrar a capacidade máxima**, **Estimativas de passageiros**, **Simular picos nas ruas** (as linhas de rua no trânsito, das garagens e de volta) e **Contar conflitos de veículos**.",
+      "A consola de mensagens mostra cada passo enquanto corre; depois veja a reprodução no mapa. Os anos de simulação definem-se em **Preferências**, **Calendário e anos**.",
+      "**Tempo de viagem A → B** planeia viagens porta a porta na sua rede depois de correr uma simulação completa: clique em A, depois em B, e escolha **Partida às** ou **Chegada até**.",
+      "As execuções ficam guardadas em **Simulações guardadas** com o cenário que simularam, para que outros as possam abrir. As Tabelas tiram a procura da última simulação completa com **Estimativas de passageiros**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guidePt: Guide = [
     id: "gis",
     title: "SIG",
     body: [
-      "**Ruas**: toque numa rua para organizá-la você mesmo, trecho a trecho (faixas de ônibus, trilhos de bonde, fechada a carros), onde o OpenStreetMap está errado ou para testar uma mudança. Seu arranjo é usado pelas ferramentas de linha e pela simulação viária. A mesma vista mede a **cobertura a pé** em volta das paradas, o **espaçamento entre paradas** ao longo de cada linha e o **mapa de ruído**.",
-      "**Regiões**: desenhe ou importe áreas e informe o que você sabe sobre elas (população, empregos, valor da terra), o que tem prioridade sobre os dados abertos. **Zonas de procura** são as zonas do modelo de procura.",
-      "**População** importa WorldPop ou GHSL, ou seus próprios arquivos, e escolhe a camada que o projeto usa. **Dados do mapa** guarda com o projeto uma cópia do OpenStreetMap e das alturas do terreno, para que as ferramentas fiquem mais rápidas e todos vejam os mesmos dados.",
+      "**Ruas**: toque numa rua para a organizar você mesmo, troço a troço (faixas de autocarro, bicicleta e elétrico, velocidades, catenárias), onde o OpenStreetMap está errado ou para testar uma alteração. As ferramentas de linhas e a simulação rodoviária usam a sua organização.",
+      "**Regiões**: desenhe ou importe zonas e indique o que sabe sobre elas (população, empregos, valor do solo), que tem prioridade sobre os dados abertos. Abaixo, **População** importa WorldPop ou GHSL, ou os seus próprios ficheiros, e escolhe a camada que o projeto usa.",
+      "As **Zonas de procura** são as zonas do modelo de procura. Abaixo, **A pé até uma paragem** mede a cobertura a pé e o espaçamento das paragens, e **Acesso a oportunidades** o que as pessoas conseguem alcançar. O mapa de ruído é uma camada: ative-o no botão de camadas.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guidePt: Guide = [
     title: "Preferências",
     body: [
       "A aba **Preferências** reúne o que vale para o projeto inteiro: sua descrição e área, a moeda, o tempo de percurso no trânsito, as regras de projeto por modo, os veículos (os veículos do catálogo que o projeto usa, seus próprios veículos e a frota), o calendário e os anos, os valores do modelo de procura e os plugins que o projeto usa. As alterações ali valem onde quer que o valor seja usado; **Usar o valor da biblioteca** restaura um valor.",
+      "**Área do projeto** e **Dados do mapa** (se o OpenStreetMap e as alturas do terreno são descarregados ou lidos em direto) estão no topo do separador.",
     ],
   },
   {
     id: "checks",
     title: "Verificações e comentários",
     body: [
-      "O **sino** lista as verificações de todos os modos, erros primeiro, com as linhas, ferrovias e garagens a que se referem. Escolha uma para ir até ela.",
-      "Comentaristas, editores e proprietários podem deixar comentários no mapa e nos desenhos; o sino também avisa sobre novos comentários nos seus projetos.",
+      "O separador **Verificações** da consola de mensagens, no fundo do ecrã, lista as verificações de cada modo, primeiro os erros, com as linhas, vias e garagens a que dizem respeito. Escolha uma para ir até ela.",
+      "Comentadores, Editores e Proprietários podem deixar comentários no mapa e nos desenhos. O separador **Comentários** da consola de mensagens lista-os.",
     ],
   },
   {

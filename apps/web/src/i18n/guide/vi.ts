@@ -17,8 +17,8 @@ export const guideVi: Guide = [
     body: [
       "**MSL** đưa bạn về trang chủ dự án (trên điện thoại, mũi tên quay lại làm việc này). Bên cạnh là tên dự án: nếu bạn được phép thay đổi dự án, hãy nhấp vào tên để đổi, rồi nhấn Enter hoặc nhấp chỗ khác để giữ tên mới, hoặc nhấn Escape để giữ nguyên như cũ.",
       "Biểu tượng sau tên cho biết công việc của bạn đã được lưu chưa. Mọi thứ được lưu ngay sau mỗi thay đổi; không có nút Lưu. **Dấu tích xanh** nghĩa là đã lưu, **mũi tên xám** nghĩa là đang lưu, **cảnh báo vàng** nghĩa là mất kết nối và thay đổi của bạn được giữ trên thiết bị này trong khi MobSimLab tiếp tục thử, còn **lỗi đỏ** nghĩa là máy chủ từ chối thay đổi: nhấp vào để thử lại. Di con trỏ lên biểu tượng để đọc chi tiết.",
-      "Tiếp theo là các tab: **Mô phỏng**, **Tạo**, **Sơ đồ**, **GIS**, **Bảng** và **Tùy chọn**, cộng với một tab cho mỗi plugin dự án sử dụng. Trên điện thoại, chúng nằm ở dưới cùng màn hình.",
-      "Bên phải là **Hoàn tác** và **Làm lại** (cũng là ⌘Z hoặc Ctrl+Z, và ⌘⇧Z hoặc Ctrl+Y), **chuông** chứa các kiểm tra của mọi phương thức, và ảnh của bạn, mở menu của bạn.",
+      "Tiếp theo là các tab: **Sim Lab**, **Tạo**, **Sơ đồ**, **GIS**, **Bảng** và **Tùy chọn**, cộng với một tab cho mỗi plugin dự án sử dụng. Trên điện thoại, chúng nằm ở dưới cùng màn hình.",
+      "Bên phải là **Hoàn tác** và **Làm lại** (hoặc ⌘Z hay Ctrl+Z, và ⌘⇧Z hay Ctrl+Y), **Lịch sử phiên bản**, những người đang mở dự án, và ảnh của bạn, mở menu của bạn.",
     ],
   },
   {
@@ -60,12 +60,12 @@ export const guideVi: Guide = [
   },
   {
     id: "simulator",
-    title: "Mô phỏng",
+    title: "Sim Lab",
     body: [
-      "**Kiểm tra hệ thống** chạy các tuyến của dự án trong khoảng thời gian bạn chọn (giờ cao điểm sáng, buổi trưa, giờ cao điểm chiều, buổi tối hoặc thời gian khác) và cho bạn biết các tuyến đường sắt có vừa với đường ray không, tàu và xe buýt có chạy đúng giờ không, các chậm trễ nhỏ có tự tan không, mỗi tuyến có thể chở bao nhiêu chuyến tàu và mọi người có đủ chỗ không. Xem phần phát lại trên bản đồ.",
-      "**Thời gian hành trình A → B** lập kế hoạch hành trình từ cửa đến cửa trên mạng của bạn: nhấp A, rồi B, và chọn **Khởi hành lúc** hoặc **Đến trước**.",
-      "**Mô phỏng đường bộ** cho các tuyến đường phố của bạn chạy trong dòng giao thông, có ô tô và đèn tín hiệu, từ depot ra và quay về, trên máy chủ. **Năm** chạy một ngày điển hình cho từng loại ngày và cộng lại theo các năm hoặc ngày bạn chọn.",
-      "Các lần chạy được lưu cùng dự án để người khác có thể mở.",
+      "**Kiểm tra hệ thống** chạy dự án trên máy chủ: một **Mô phỏng đầy đủ** qua các năm mô phỏng, hoặc **Một khoảng thời gian** trong một ngày. Đánh dấu những gì cần tính: **Tìm sức chứa tối đa**, **Ước tính lượng khách**, **Mô phỏng giờ cao điểm đường phố** (các tuyến đường phố trong dòng xe, từ depot ra và quay về) và **Đếm xung đột xe**.",
+      "Bảng tin nhắn hiển thị từng bước khi chạy; sau đó xem phát lại trên bản đồ. Các năm mô phỏng được đặt trong **Tùy chọn**, **Lịch và năm**.",
+      "**Thời gian hành trình A → B** lập hành trình từ cửa đến cửa trên mạng lưới của bạn sau khi đã chạy một mô phỏng đầy đủ: nhấp A, rồi B, và chọn **Khởi hành lúc** hoặc **Đến trước**.",
+      "Các lần chạy được giữ trong **Mô phỏng đã lưu** cùng kịch bản đã chạy, để người khác có thể mở. Các Bảng lấy lượng hành khách từ mô phỏng đầy đủ mới nhất có **Ước tính lượng khách**.",
     ],
   },
   {
@@ -79,9 +79,9 @@ export const guideVi: Guide = [
     id: "gis",
     title: "GIS",
     body: [
-      "**Đường phố**: chạm vào một đường để tự bố trí nó, từng đoạn một (làn xe buýt, đường ray xe điện, cấm ô tô), ở nơi OpenStreetMap sai hoặc để thử một thay đổi. Bố trí của bạn được các công cụ tuyến và mô phỏng đường bộ sử dụng. Cùng chế độ xem này đo **vùng đi bộ tiếp cận** quanh các điểm dừng, **khoảng cách giữa các điểm dừng** dọc mỗi tuyến và **bản đồ tiếng ồn**.",
-      "**Khu vực**: vẽ hoặc nhập các vùng và điền những gì bạn biết về chúng (dân số, việc làm, giá trị đất), được ưu tiên hơn dữ liệu mở. **Vùng nhu cầu** là các vùng của mô hình nhu cầu.",
-      "**Dân số** nhập WorldPop hoặc GHSL, hoặc tệp của bạn, và chọn lớp mà dự án dùng. **Dữ liệu bản đồ** giữ cùng dự án một bản sao của OpenStreetMap và cao độ địa hình, nhờ vậy các công cụ nhanh hơn và mọi người thấy cùng một dữ liệu.",
+      "**Đường phố**: chạm vào một con phố để tự bố trí từng đoạn (làn xe buýt, xe đạp và tàu điện, tốc độ, dây điện trên cao), ở nơi OpenStreetMap sai hoặc để thử một thay đổi. Các công cụ tuyến và mô phỏng đường bộ dùng bố trí của bạn.",
+      "**Khu vực**: vẽ hoặc nhập các khu vực và nhập những gì bạn biết về chúng (dân số, việc làm, giá đất), được ưu tiên hơn dữ liệu mở. Bên dưới, **Dân số** nhập WorldPop hoặc GHSL, hoặc tệp của bạn, và chọn lớp mà dự án dùng.",
+      "**Vùng nhu cầu** là các vùng của mô hình nhu cầu. Bên dưới, **Đi bộ đến trạm dừng** đo vùng phủ đi bộ và khoảng cách điểm dừng, còn **Khả năng tiếp cận điểm đến** đo nơi mọi người có thể đến. Bản đồ tiếng ồn là một lớp: bật nó bằng nút lớp.",
     ],
   },
   {
@@ -97,14 +97,15 @@ export const guideVi: Guide = [
     title: "Tùy chọn",
     body: [
       "Tab **Tùy chọn** chứa những gì áp dụng cho cả dự án: mô tả và khu vực, đơn vị tiền tệ, thời gian chạy trong giao thông, quy tắc thiết kế theo phương thức, phương tiện (các phương tiện trong danh mục mà dự án dùng, phương tiện của riêng bạn và đội xe), lịch và các năm, các giá trị của mô hình nhu cầu, và các plugin dự án sử dụng. Thay đổi ở đó áp dụng ở mọi nơi giá trị được dùng; **Dùng giá trị thư viện** đặt lại một giá trị.",
+      "**Khu vực dự án** và **Dữ liệu bản đồ** (OpenStreetMap và độ cao địa hình được tải về hay đọc trực tiếp) nằm ở đầu thẻ.",
     ],
   },
   {
     id: "checks",
     title: "Kiểm tra và bình luận",
     body: [
-      "**Chuông** liệt kê các kiểm tra của mọi phương thức, lỗi lên trước, cùng các tuyến, đường sắt và depot mà chúng nói tới. Chọn một mục để đi tới đó.",
-      "Người bình luận, người chỉnh sửa và chủ sở hữu có thể để lại bình luận trên bản đồ và trên bản vẽ; chuông cũng báo cho bạn về các bình luận mới trong dự án của bạn.",
+      "Thẻ **Kiểm tra** của bảng tin nhắn, ở cuối màn hình, liệt kê các kiểm tra của mọi phương thức, lỗi trước, kèm các tuyến, đường sắt và depot liên quan. Chọn một mục để đi tới đó.",
+      "Người bình luận, Người chỉnh sửa và Chủ sở hữu có thể để lại bình luận trên bản đồ và bản vẽ. Thẻ **Bình luận** của bảng tin nhắn liệt kê chúng.",
     ],
   },
   {
