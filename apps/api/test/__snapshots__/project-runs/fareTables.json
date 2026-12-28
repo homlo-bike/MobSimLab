@@ -4,6 +4,7 @@
   "perIntl": 4,
   "zones": 0,
   "estimate": { "rows": "<array e0ecdcbe686bbd90>", "years": "<array 248c23d50dcb7ee2>", "draws": 200 },
+  "demandRidership": false,
   "notes": [
     "28 of 88 map tiles round the stations were left out, as on the page",
     "No World Bank employment ratio: 45 % of residents are counted as workers.",

@@ -44,7 +44,7 @@ import {
   simulationTiles,
 } from "./runs/types";
 import { RunsQueue } from "./runs/queue";
-import { RunsRead } from "./runs/read";
+import { type RidershipOfRun, RunsRead } from "./runs/read";
 import { RunsNetworks } from "./runs/networks";
 import { RunsSimulations } from "./runs/simulations";
 
@@ -474,10 +474,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * (`riderSimulations`). Null when none has riders; a part that cannot be read is passed over and logged.
    * Inputs: the caller (must be able to read the project) and the project.
    */
-  latestRidership(
-    actor: ProjectActor,
-    projectId: string,
-  ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
+  latestRidership(actor: ProjectActor, projectId: string): Promise<RidershipOfRun | null> {
     return this.reads.latestRidership(actor, projectId);
   }
 

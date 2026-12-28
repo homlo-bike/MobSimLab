@@ -309,6 +309,13 @@ async function connect(
           years: [{ year: 1, net: [8, 16, 24] }],
           draws: 200,
         },
+        demandRidership: true,
+        ridershipRun: {
+          run_id: "r1",
+          finished_at: "2026-12-25T08:00:00.000Z",
+          scenario: "2030 network",
+          chosen_in_sim_lab: true,
+        },
         notes: ["one note of the fares"],
       };
     }),
@@ -580,6 +587,7 @@ describe("Tables tab tools", () => {
       currency: "SYP",
       country: "SY",
       ridership_from: "the benefit formulas",
+      ridership_run: null,
       draws: 200,
       riders_per_weekday: { "rail:l1": [100, 200, 300] },
       boardings_by_station: { "rail:l1": { Central: 120, Harbour: 80 } },
@@ -602,6 +610,8 @@ describe("Tables tab tools", () => {
       riders_per_weekday: { "rail:l1": [100, 200, 300] },
       energy: { total: { kwh: 5000 } },
       grid_kg_co2e_per_kwh: { kgPerKwh: 0.5, year: 2023 },
+      ridership_from: "the benefit formulas",
+      ridership_run: null,
       notes: ["one note of the network"],
     });
     expect(r.json!.value.benefits).toBeUndefined();
@@ -621,6 +631,14 @@ describe("Tables tab tools", () => {
       rows: [{ id: "total", net: [8, 16, 24] }],
       years: [{ year: 1 }],
       draws: 200,
+      // Where the riders come from: the run of a full simulation, as the Tables show it.
+      ridership_from: "a full simulation's Ridership step",
+      ridership_run: {
+        run_id: "r1",
+        finished_at: "2026-12-25T08:00:00.000Z",
+        scenario: "2030 network",
+        chosen_in_sim_lab: true,
+      },
       notes: ["one note of the fares"],
     });
     const part = await call("get_fare_tables", { project_id: PROJECT, path: ["rows", 0, "gross", 1] });
