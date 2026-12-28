@@ -8,6 +8,8 @@ import { BadRequestException } from "@nestjs/common";
 import { format, resolveConfig } from "prettier";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProjectRunsService } from "../src/simulation/project-runs";
+import { changedSinceRun } from "../src/simulation/project-runs/tables";
+import { runSource } from "../src/agents/extras.tools";
 
 /**
  * The API side of the project runs bundle, pinned before it is split into parts (refactor lane A): what each
@@ -293,6 +295,16 @@ function answer(fn: string, args: unknown[]): unknown {
       };
     case "schematicMap":
       return { name: "map.svg", type: "image/svg+xml", data: "<svg/>", note: null };
+    case "scenarioComparison":
+      return {
+        designs: [
+          { id: "default", name: "Default", kind: "scenario", base: true, demandRidership: true },
+          { id: "c1", name: "Old copy", kind: "copy", base: false, demandRidership: false },
+        ],
+        currency: "SYP",
+        rate: 1,
+        notes: [],
+      };
     case "otherProjectSnapshot":
       return { snapshot: { lines: [] }, counts: { lines: 0 } };
     default:
@@ -542,6 +554,132 @@ describe("the project runs service's contract with the bundle", () => {
     expect((await s.networkTables(ACTOR, P)).ridershipRun).toEqual(run);
     expect((await s.appraisalTables(ACTOR, P)).ridershipRun).toEqual(run);
     expect((await s.fareTables(ACTOR, P)).ridershipRun).toBeNull();
+  });
+
+  it("reads each scenario's own run for the comparison, and says whether it is out of date or missing", async () => {
+    const f = fakes();
+    const scenarios = {
+      doc: { base: "now", list: [{ id: "now" }, { id: "y2030" }, { id: "y2040" }], scenarios: [] },
+      version: 5,
+      updatedAt: "2026-12-20T08:00:00.000Z",
+    };
+    f.projects.drawings = async () => ({ ...EXAMPLE, scenarios });
+    // The run each scenario reads: "now" ran on the parts saved now, "y2030" before the railway was saved
+    // again, and "y2040" never ran.
+    const kept = (railway: number) =>
+      Object.entries(EXAMPLE).map(([kind, d]) => ({
+        kind,
+        version: kind === "railway" ? railway : d.version,
+      }));
+    const asked: unknown[] = [];
+    f.runs.latestRidership = (async (_a: unknown, _p: unknown, scenario?: string) => {
+      asked.push(scenario);
+      if (scenario === "y2040") return null;
+      return {
+        id: `run-${scenario}`,
+        finishedAt: "2026-12-27T10:00:00.000Z",
+        status: "done",
+        result: { transit: {}, zones: [] },
+        scenario: scenario === "now" ? "Today" : "2030 network",
+        chosen: scenario === "y2030",
+        drawings: kept(scenario === "now" ? VERSION("railway") : VERSION("railway") - 1),
+      };
+    }) as never;
+    script = (fn, args) => {
+      expect(fn).toBe("scenarioComparison");
+      // Each scenario's run goes to the bundle by its id, with the riders only.
+      expect(Object.keys(args[3] as object)).toEqual(["now", "y2030", "y2040"]);
+      expect((args[3] as Record<string, unknown>).y2040).toBeNull();
+      expect(Object.keys((args[3] as Record<string, object>).now!).sort()).toEqual([
+        "finishedAt",
+        "id",
+        "result",
+        "status",
+      ]);
+      return {
+        designs: [
+          { id: "now", name: "Today", kind: "scenario", base: true, demandRidership: true },
+          { id: "y2030", name: "2030", kind: "scenario", base: false, demandRidership: true },
+          { id: "y2040", name: "2040", kind: "scenario", base: false, demandRidership: false },
+          { id: "c1", name: "Old copy", kind: "copy", base: false, demandRidership: false },
+        ],
+        currency: "SYP",
+        rate: 1,
+        notes: [],
+      };
+    };
+    const c = await service(f).scenarioComparison(ACTOR, P);
+    expect(asked).toEqual(["now", "y2030", "y2040"]);
+    const [now, y2030, y2040, copy] = c.designs;
+    expect(now!.source).toEqual({
+      state: "up_to_date",
+      run: {
+        run_id: "run-now",
+        finished_at: "2026-12-27T10:00:00.000Z",
+        scenario: "Today",
+        chosen_in_sim_lab: false,
+        changed_since: [],
+      },
+      riders_from_run: true,
+    });
+    expect(y2030!.source).toMatchObject({
+      state: "out_of_date",
+      run: { run_id: "run-y2030", chosen_in_sim_lab: true, changed_since: ["railway"] },
+    });
+    expect(y2040!.source).toEqual({ state: "missing", run: null, riders_from_run: false });
+    // A copy saved before scenarios has no runs.
+    expect(copy!.source).toBeUndefined();
+  });
+
+  it("says a run from before run records cannot be dated, and when its riders were not read", async () => {
+    const f = fakes();
+    // The fake run kept no record (no `drawings`).
+    script = () => ({
+      designs: [{ id: "default", name: "Default", kind: "scenario", base: true, demandRidership: false }],
+      currency: "SYP",
+      rate: 1,
+      notes: [],
+    });
+    const [d] = (await service(f).scenarioComparison(ACTOR, P)).designs;
+    expect(d!.source).toMatchObject({ state: "unknown", run: { run_id: "d1" }, riders_from_run: false });
+    expect(runSource(d!.source)).toEqual({
+      state: "unknown",
+      run_id: "d1",
+      finished_at: null,
+      chosen_in_sim_lab: true,
+      note: "the run's riders were not read: the design has no service",
+    });
+    expect(runSource(undefined)).toMatchObject({ state: "missing" });
+  });
+
+  it("tells a run it cannot date from one whose parts changed, part by part", () => {
+    const now = { railway: { version: 4 }, preferences: { version: 2 }, scenarios: { version: 9 } };
+    // A run from before runs kept their record.
+    expect(changedSinceRun(null, now)).toBeNull();
+    // The list of scenarios and the published timetable do not count; a part saved first since the run does.
+    expect(
+      changedSinceRun(
+        [
+          { kind: "railway", version: 4 },
+          { kind: "preferences", version: 2 },
+          { kind: "scenarios", version: 1 },
+          { kind: "rail-timetable", version: 1 },
+        ],
+        now,
+      ),
+    ).toEqual([]);
+    expect(changedSinceRun([{ kind: "railway", version: 3 }], now)).toEqual(["railway", "preferences"]);
+    // A part deleted since the run counts too.
+    expect(
+      changedSinceRun(
+        [
+          { kind: "railway", version: 4 },
+          { kind: "preferences", version: 2 },
+          { kind: "fleet", version: 7 },
+        ],
+        now,
+      ),
+    ).toEqual(["fleet"]);
   });
 
   it("turns a failed build into a 400 that says what failed, and a missing bundle into a 503", async () => {
