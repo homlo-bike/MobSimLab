@@ -294,6 +294,8 @@ export const roadAr = {
     "الترام: {matched} من {stretches} مقاطع شارعية سارت ضمن حركة المرور ({edges} حافة شارع أُعطيت مسار ترام)؛ في أماكن أخرى يتبع الترام محاكاة السكك الحديدية وحدها.",
   "road.note.tramsLeftOut": "الترام غير مشمول في هذا التشغيل: {why}.",
   "road.note.tramsStopped": "الترام: لم تتمكن السكة الحديدية من المتابعة ({why})؛ استمر التشغيل بدونه.",
+  "road.note.tramsRestarted":
+    "الترام: توقفت السكة الحديدية قبل ذروة هذه ({why})؛ بدأ الترام من جديد بخدمة الذروة وحدها، كما في فترة السعة.",
   "road.replay.pick.vehicle": "مركبة",
   "road.replay.pick.station": "محطة",
   "road.replay.pick.choose": "أيّها؟",

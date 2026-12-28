@@ -300,6 +300,8 @@ export const roadEs = {
   "road.note.tramsLeftOut": "Los tranvías no están en esta simulación: {why}.",
   "road.note.tramsStopped":
     "Tranvías: el ferrocarril no pudo continuar ({why}); la simulación siguió sin ellos.",
+  "road.note.tramsRestarted":
+    "Tranvías: el ferrocarril se bloqueó antes de esta punta ({why}); sus tranvías empezaron de nuevo con el servicio propio de la punta, como un periodo de capacidad.",
   "road.replay.pick.vehicle": "Vehículo",
   "road.replay.pick.station": "Estación",
   "road.replay.pick.choose": "¿Cuál?",

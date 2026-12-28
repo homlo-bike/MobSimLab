@@ -295,6 +295,8 @@ export const roadTr = {
     "Tramvaylar: {stretches} cadde kesiminden {matched} tanesi trafikte sürüldü ({edges} cadde kenarına tramvay şeridi verildi); başka yerlerde tramvaylar yalnızca demiryolu simülasyonunu izler.",
   "road.note.tramsLeftOut": "Tramvaylar bu çalıştırmada yok: {why}.",
   "road.note.tramsStopped": "Tramvaylar: demiryolu devam edemedi ({why}); çalıştırma onlarsız sürdü.",
+  "road.note.tramsRestarted":
+    "Tramvaylar: demiryolu bu zirveden önce kilitlendi ({why}); tramvayları, bir kapasite dönemi gibi yalnızca zirvenin kendi seferleriyle yeniden başladı.",
   "road.replay.pick.vehicle": "Araç",
   "road.replay.pick.station": "İstasyon",
   "road.replay.pick.choose": "Hangisi?",

@@ -604,10 +604,19 @@ def _tram_streets(
     )
     spare = [first]
 
+    # The peak alone, as a capacity period is planned: for trams started afresh when the railway locked up
+    # earlier in the day (``trams.Trams.start``).
+    period = (float(p["from_s"]), float(p["to_s"]))
+
     def make(begin: float) -> trams.Trams:
         kernel = spare.pop() if spare else kernels.StreetCoSim(topology, lines_json, params)
         fresh = [dataclasses.replace(s, trams=0, portal_wait_s=0.0, unmatched=0) for s in streets]
-        t = trams.Trams(kernel=kernel, streets=fresh, begin=begin)
+        t = trams.Trams(
+            kernel=kernel,
+            streets=fresh,
+            begin=begin,
+            afresh=lambda: kernels.StreetCoSim(topology, lines_json, params, period),
+        )
         t.start()
         return t
 
@@ -924,6 +933,15 @@ def _run_period(
     if street_trams is not None:
         street_trams.finish()
         result["trams"] = street_trams.results()
+        if street_trams.restarted:
+            result["notes"].append(
+                note(
+                    f"Trams: the railway locked up before this peak ({street_trams.restarted}); its trams "
+                    "started afresh with the peak's own service, as a capacity period does",
+                    "road.note.tramsRestarted",
+                    why=street_trams.restarted,
+                )
+            )
         if street_trams.error:
             result["notes"].append(
                 note(

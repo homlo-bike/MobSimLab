@@ -302,6 +302,8 @@ export const roadRu = {
   "road.note.tramsLeftOut": "Трамваев нет в этом прогоне: {why}.",
   "road.note.tramsStopped":
     "Трамваи: железная дорога не смогла продолжить ({why}); прогон продолжился без них.",
+  "road.note.tramsRestarted":
+    "Трамваи: железная дорога заблокировалась до этого пика ({why}); его трамваи начали заново только с движением пика, как в периоде пропускной способности.",
   "road.replay.pick.vehicle": "Транспортное средство",
   "road.replay.pick.station": "Станция",
   "road.replay.pick.choose": "Какой?",

@@ -304,6 +304,8 @@ export const roadZu = {
   "road.note.tramsLeftOut": "Amathilamu awekho kulokhu kusebenza: {why}.",
   "road.note.tramsStopped":
     "Amathilamu: isitimela asikwazanga ukuqhubeka ({why}); ukusebenza kuqhubekile ngaphandle kwawo.",
+  "road.note.tramsRestarted":
+    "Amathilamu: isitimela sabhajwa ngaphambi kwalesi sikhathi esiphezulu ({why}); amathilamu aso aqala kabusha ngenkonzo yesikhathi kuphela, njengesikhathi somthamo.",
   "road.replay.pick.vehicle": "Imoto",
   "road.replay.pick.station": "Isiteshi",
   "road.replay.pick.choose": "Yiliphi?",
