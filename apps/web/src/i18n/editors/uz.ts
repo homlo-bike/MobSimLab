@@ -1435,6 +1435,10 @@ export const editorsUz = {
   "jp.engineFailed": "Rejalashtiruvchi bajarilmadi: {error}",
   "jp.streetLine": "Koʻcha liniyasi “{name}” (har {headway} daq, tigʻiz soatlarda har {peak} daq)",
   "jp.railLines": "Temir yo‘l: {names} · {trips} reys",
+  "jp.railFrom": "Ssenariy {scenario} · {when} dagi ishga tushirish",
+  "jp.railFromEarlier": "Ssenariy {scenario} · avvalgi ishga tushirishdan",
+  "jp.railNoRun":
+    "Bu ssenariyda hali poyezdlar jadvali yo'q: temir yo'l liniyalarida yurish uchun uni Sim Lab'da ishga tushiring.",
   "jp.ferry": "Parom “{name}” (har {headway})",
   "jp.cableCar": "Osma yoʻl “{name}” (har {headway})",
   "jp.noTimetable":

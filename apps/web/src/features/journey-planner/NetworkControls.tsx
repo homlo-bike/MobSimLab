@@ -21,6 +21,8 @@ interface Props {
   toggle: (id: string, use: boolean) => void;
   timetable: Timetable | null;
   summary: NetworkSummary | null;
+  /** Where the rail lines come from ("Scenario … · Run of …"), or why there are none; null: nothing to say. */
+  railNote?: string | null;
 }
 
 /** Purpose: the journey planner's network list: each line and zone with a box to leave it out, and the summary. */
@@ -35,6 +37,7 @@ export function NetworkControls({
   toggle,
   timetable,
   summary,
+  railNote = null,
 }: Props) {
   const { t, tn } = useI18n();
   const engineText = useEngineText();
@@ -66,6 +69,11 @@ export function NetworkControls({
             trips: railLines.trips.length,
           })}
         </label>
+      )}
+      {railNote && (
+        <p className="text-xs text-slate-600" data-testid="rail-from">
+          {railNote}
+        </p>
       )}
       {pluginLines.map((l) => (
         <label key={l.id} className="flex items-center gap-2">
