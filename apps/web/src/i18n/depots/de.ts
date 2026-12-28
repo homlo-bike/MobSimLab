@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsDe = {
   "drawing.depots": "Straßenbetriebshöfe",
   "create.depots": "Betriebshöfe",
+  "create.next.depot":
+    "Als Nächstes: Lege einen Betriebshof an, an dem die Fahrzeuge der Straßenlinien den Tag beginnen und beenden.",
+  "create.next.depotGo": "Betriebshof anlegen",
   "depot.title": "Straßenbetriebshöfe",
   "depot.failed": "Depotprüfung fehlgeschlagen: {error}",
   "depot.failed.load": "Das Modul für die Depotanordnung wurde nicht geladen: {error}",

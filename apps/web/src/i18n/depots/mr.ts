@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsMr = {
   "drawing.depots": "बस आगार",
   "create.depots": "आगार",
+  "create.next.depot": "पुढे: एक डेपो ठेवा, जिथे रस्त्यावरील मार्गांची वाहने दिवस सुरू करतात आणि संपवतात.",
+  "create.next.depotGo": "डेपो ठेवा",
   "depot.title": "बस आगार",
   "depot.failed": "डेपो तपासणी अयशस्वी: {error}",
   "depot.failed.load": "डेपो मांडणी मॉड्यूल लोड झाले नाही: {error}",

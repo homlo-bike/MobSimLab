@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsTa = {
   "drawing.depots": "பேருந்து பணிமனைகள்",
   "create.depots": "பணிமனைகள்",
+  "create.next.depot": "அடுத்து: சாலை வழித்தடங்களின் வாகனங்கள் நாளைத் தொடங்கி முடிக்கும் பணிமனையை வையுங்கள்.",
+  "create.next.depotGo": "பணிமனையை வை",
   "depot.title": "பேருந்து பணிமனைகள்",
   "depot.failed": "டிப்போ சோதனை தோல்வி: {error}",
   "depot.failed.load": "டிப்போ அமைப்பு தொகுதி ஏற்றப்படவில்லை: {error}",

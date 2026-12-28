@@ -2,15 +2,16 @@ import { useCallback, useEffect, useState } from "react";
 import { pluginTabs } from "../plugins/registry";
 
 /**
- * The app's own project tabs, in the order the top bar shows them. "story" is not in the bar: the Story button on
+ * The app's own project tabs, in the order the top bar shows them: the order a new project is built in (draw in
+ * Create, add map data in GIS, run in Sim Lab, read the results in Tables and Schematic), then Preferences. "story" is not in the bar: the Story button on
  * the Sim Lab map switches to it and back (story mode).
  */
 export const CORE_TABS = [
-  "simulator",
   "create",
-  "schematic",
   "gis",
+  "simulator",
   "tables",
+  "schematic",
   "preferences",
   "story",
 ] as const;

@@ -348,7 +348,7 @@ export const de: Messages = {
   "create.rail": "Schienenlinie",
   "create.noArea":
     "Noch kein Untersuchungsgebiet. Importieren Sie zuerst Straßen und Bevölkerung aus OpenStreetMap für Routen und Fahrgastschätzungen.",
-  "create.setArea": "Gebiet im GIS festlegen",
+  "create.setArea": "Projektgebiet festlegen",
   "create.chooseFirst": "Wählen Sie, was Sie zeichnen möchten, um zu beginnen.",
   "create.hiddenStreet":
     "Das Projekt plant kein Straßenverkehrsmittel, daher sind die Straßenwerkzeuge ausgeblendet.",

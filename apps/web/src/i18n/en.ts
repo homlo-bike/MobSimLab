@@ -335,7 +335,7 @@ export const en = {
   "create.rail": "Rail route",
   "create.noArea":
     "No study area yet. Import streets and population from OpenStreetMap first for routing and passenger estimates.",
-  "create.setArea": "Set area in GIS",
+  "create.setArea": "Set project area",
   "create.chooseFirst": "Choose what to draw to start.",
   "create.hiddenStreet": "The project plans no street mode, so the street tools are hidden.",
   "create.hiddenRail": "The project plans no rail mode, so the rail tools are hidden.",

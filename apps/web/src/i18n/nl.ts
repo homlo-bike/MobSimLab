@@ -344,7 +344,7 @@ export const nl: Messages = {
   "create.rail": "Spoorroute",
   "create.noArea":
     "Nog geen studiegebied. Importeer eerst straten en bevolking uit OpenStreetMap voor routes en reizigersschattingen.",
-  "create.setArea": "Gebied instellen in GIS",
+  "create.setArea": "Projectgebied instellen",
   "create.chooseFirst": "Kies wat u wilt tekenen om te beginnen.",
   "create.hiddenStreet": "Het project plant geen straatmodaliteit, dus de straattools zijn verborgen.",
   "create.hiddenRail": "Het project plant geen spoormodaliteit, dus de spoortools zijn verborgen.",

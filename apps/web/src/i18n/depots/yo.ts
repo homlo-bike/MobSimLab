@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsYo = {
   "drawing.depots": "ibùdó ọkọ̀ bọ́ọ̀sì",
   "create.depots": "Àwọn ibùdó",
+  "create.next.depot":
+    "Èyí tó kàn: gbé ibùdó ọkọ̀ kalẹ̀, níbi tí ọkọ̀ àwọn ọ̀nà ojú pópó ti ń bẹ̀rẹ̀ tí wọ́n sì ń parí ọjọ́.",
+  "create.next.depotGo": "Gbé ibùdó ọkọ̀ kalẹ̀",
   "depot.title": "Àwọn ibùdó ọkọ̀ bọ́ọ̀sì",
   "depot.failed": "Àyẹ̀wò ibùdó kùnà: {error}",
   "depot.failed.load": "Mọ́dù ìṣètò ibùdó kò gbé wọlé: {error}",

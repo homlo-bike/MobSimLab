@@ -342,7 +342,7 @@ export const pl: Messages = {
   "create.rail": "Linie szynowe",
   "create.noArea":
     "Brak obszaru analizy. Najpierw zaimportuj ulice i ludność z OpenStreetMap, aby wyznaczanie tras i szacunki pasażerów były dostępne.",
-  "create.setArea": "Ustaw obszar w GIS",
+  "create.setArea": "Ustaw obszar projektu",
   "create.chooseFirst": "Wybierz, co chcesz narysować, aby zacząć.",
   "create.hiddenStreet": "Projekt nie przewiduje żadnego środka ulicznego, więc narzędzia uliczne są ukryte.",
   "create.hiddenRail": "Projekt nie przewiduje żadnego środka szynowego, więc narzędzia kolejowe są ukryte.",

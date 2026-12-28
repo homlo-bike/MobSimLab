@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsHi = {
   "drawing.depots": "बस डिपो",
   "create.depots": "डिपो",
+  "create.next.depot": "अगला: एक डिपो रखें, जहाँ सड़क लाइनों के वाहन दिन शुरू और खत्म करते हैं।",
+  "create.next.depotGo": "डिपो रखें",
   "depot.title": "बस डिपो",
   "depot.failed": "डिपो जाँच विफल: {error}",
   "depot.failed.load": "डिपो व्यवस्था मॉड्यूल लोड नहीं हुआ: {error}",

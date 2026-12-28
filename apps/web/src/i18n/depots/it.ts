@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsIt = {
   "drawing.depots": "depositi stradali",
   "create.depots": "Depositi",
+  "create.next.depot":
+    "Prossimo passo: colloca un deposito, dove i veicoli delle linee stradali iniziano e finiscono la giornata.",
+  "create.next.depotGo": "Colloca un deposito",
   "depot.title": "Depositi stradali",
   "depot.failed": "Controllo del deposito non riuscito: {error}",
   "depot.failed.load": "Il modulo di disposizione del deposito non si è caricato: {error}",

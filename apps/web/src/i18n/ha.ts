@@ -341,7 +341,7 @@ export const ha: Messages = {
   "create.rail": "Hanyar dogo",
   "create.noArea":
     "Babu yankin nazari tukuna. Shigo da tituna da yawan jama'a daga OpenStreetMap da farko don tsara hanyoyi da ƙididdigar fasinjoji.",
-  "create.setArea": "Saita yanki a GIS",
+  "create.setArea": "Saita yankin aiki",
   "create.chooseFirst": "Zaɓi abin da za ka zana don farawa.",
   "create.hiddenStreet": "Aikin bai tsara wata hanyar sufurin titi ba, don haka an ɓoye kayan aikin titi.",
   "create.hiddenRail": "Aikin bai tsara wata hanyar sufurin dogo ba, don haka an ɓoye kayan aikin dogo.",

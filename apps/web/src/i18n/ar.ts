@@ -334,7 +334,7 @@ export const ar: Messages = {
   "create.rail": "خط سككي",
   "create.noArea":
     "لا توجد منطقة دراسة بعد. استورد الشوارع والسكان من OpenStreetMap أولًا لحساب المسارات وتقدير أعداد الركاب.",
-  "create.setArea": "تحديد المنطقة في GIS",
+  "create.setArea": "تحديد منطقة المشروع",
   "create.chooseFirst": "اختر ما تريد رسمه للبدء.",
   "create.hiddenStreet": "لا يخطط المشروع لأي وسيلة شوارع، لذا أدوات الشوارع مخفية.",
   "create.hiddenRail": "لا يخطط المشروع لأي وسيلة سككية، لذا أدوات السكك مخفية.",
