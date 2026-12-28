@@ -1,4 +1,4 @@
-import { open } from "node:fs/promises";
+import { open, rm } from "node:fs/promises";
 import { sql } from "kysely";
 import { type DemWindow, DemError, TERRAIN_SOURCE, cellName } from "../gateway/copernicus-dem.client";
 import { TERRAIN_TILES_SOURCE } from "../gateway/terrain-tiles.client";
@@ -116,6 +116,9 @@ export async function demUploadJob(
   } finally {
     await fh.close();
   }
+  // Read: removed before the import ends, so an import shown done has no upload left on the data volume. The
+  // queue removes it again afterwards, also when the job failed before here.
+  await rm(file, { force: true });
   check(host, run.id);
   await mark(host, run.id, { progress: { step: "database" } });
   const cut = inArea(cutTiles(res.window), importPolygons(run));
