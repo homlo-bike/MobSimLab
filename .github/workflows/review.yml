@@ -43,16 +43,22 @@ jobs:
           labelled=$(gh api "repos/$REPO/pulls/$PR" --jq '[.labels[].name] | index("code-reviewed") != null')
           # When the commit was pushed to this pull request: the first run of this workflow for it, which
           # GitHub creates with the push even when it waits for a runner. Runs of a fork's pull request
-          # name no pull request, so those count too.
-          pushed=$(gh api "repos/$REPO/actions/runs?head_sha=$SHA&event=pull_request&per_page=100" \
-            --jq "[.workflow_runs[] | select(.path == \".github/workflows/review.yml\")
-                   | select((.pull_requests | length) == 0 or any(.pull_requests[]; .number == $PR))
-                   | .created_at] | min // \"\"")
-          # When the label was last added. ISO times in UTC compare as text.
-          added=$(gh api --paginate "repos/$REPO/issues/$PR/events?per_page=100" \
-            --jq '.[] | select(.event == "labeled" and .label.name == "code-reviewed") | .created_at' | sort | tail -n 1)
+          # name no pull request, so those count too. ISO times in UTC compare and sort as text.
+          first=$(gh api --paginate "repos/$REPO/actions/runs?head_sha=$SHA&event=pull_request&per_page=100" \
+            --jq ".workflow_runs[] | select(.path == \".github/workflows/review.yml\")
+                  | select((.pull_requests | length) == 0 or any(.pull_requests[]; .number == $PR))
+                  | .created_at" | sort | head -n 1)
+          events=$(gh api --paginate "repos/$REPO/issues/$PR/events?per_page=100" \
+            --jq '.[] | [.event, (.label.name // ""), .created_at] | @tsv')
+          # A force-push or a restored branch can bring back a commit pushed earlier: it counts as pushed then,
+          # so a label added for a later commit does not count for it.
+          moved=$(awk -F'\t' '$1 == "head_ref_force_pushed" || $1 == "head_ref_restored" { print $3 }' <<<"$events" \
+            | sort | tail -n 1)
+          pushed=$(printf '%s\n' "$first" "$moved" | sed '/^$/d' | sort | tail -n 1)
+          # When the label was last added.
+          added=$(awk -F'\t' '$1 == "labeled" && $2 == "code-reviewed" { print $3 }' <<<"$events" | sort | tail -n 1)
           echo "Commit $SHA pushed at ${pushed:-?}; code-reviewed last added at ${added:-never}; on now: $labelled."
-          if [ "$labelled" = true ] && [ -n "$pushed" ] && [ -n "$added" ] && [[ "$added" > "$pushed" ]]; then
+          if [ "$labelled" = true ] && [ -n "$first" ] && [ -n "$added" ] && [[ "$added" > "$pushed" ]]; then
             # Pull requests from forks get a read-only token: accept there only the event of adding the
             # label itself.
             if [ "$FROM_FORK" = true ] && [ "$ADDED_NOW" != true ]; then
