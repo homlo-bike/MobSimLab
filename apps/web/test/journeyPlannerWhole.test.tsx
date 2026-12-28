@@ -320,7 +320,7 @@ describe("JourneyPlanner, whole panel", () => {
     expect(screen.getByRole("list", { name: "Itinerary" }).textContent).toContain(
       "Market → Central · 15 min, 1 stop",
     );
-    expect(vi.mocked(drawJourney).mock.lastCall![1]).toMatchObject({ total_s: 900 });
+    await waitFor(() => expect(vi.mocked(drawJourney).mock.lastCall![1]).toMatchObject({ total_s: 900 }));
 
     fireEvent.click(tabs[1]!);
     expect(screen.getByTestId("total").textContent).toBe("25 min");
@@ -644,5 +644,91 @@ describe("JourneyPlanner, whole panel", () => {
         "The streets to the stations could not be loaded, so the journey starts on foot.",
       ),
     ).toBeTruthy();
+  });
+});
+
+describe("JourneyPlanner, what later moves must keep", () => {
+  it("turns a ferry, a cable car and an on-demand zone back on", async () => {
+    const calls: Timetable[] = [];
+    const loader: PlannerLoader = async (tt) => {
+      calls.push(tt);
+      return engineOf(tt, (q) => ({ query: q, journeys: [] }));
+    };
+    vi.mocked(drawZones).mockClear();
+    const cable: PluginLineInput = {
+      ...FERRY,
+      id: "cable-car",
+      name: "Qasioun",
+      mode: "cable_car",
+      headwayS: 90,
+    };
+    render(
+      <JourneyPlanner
+        map={fakeMap().map}
+        loadPlanner={loader}
+        railLines={exampleCity([10, 50])}
+        pluginLines={[FERRY, cable]}
+        demandZones={[zone("z1", "North")]}
+      />,
+    );
+    // Under two minutes, the headway is in seconds.
+    expect(screen.getByLabelText("Cable car “Qasioun” (every 90 s)")).toBeTruthy();
+    const plugin = () => calls.at(-1)!.stops.filter((s) => s.stop_id.startsWith("plugin:")).length;
+    await waitFor(() => expect(plugin()).toBe(4));
+
+    fireEvent.click(screen.getByLabelText(/Ferry “Bay”/));
+    await waitFor(() => expect(plugin()).toBe(2));
+    fireEvent.click(screen.getByLabelText(/Ferry “Bay”/));
+    await waitFor(() => expect(plugin()).toBe(4));
+    expect((screen.getByLabelText(/Ferry “Bay”/) as HTMLInputElement).checked).toBe(true);
+
+    fireEvent.click(screen.getByLabelText(/On-demand bus “North”/));
+    expect(vi.mocked(drawZones).mock.lastCall![1]).toHaveLength(0);
+    fireEvent.click(screen.getByLabelText(/On-demand bus “North”/));
+    expect(vi.mocked(drawZones).mock.lastCall![1]).toHaveLength(1);
+    expect((screen.getByLabelText(/On-demand bus “North”/) as HTMLInputElement).checked).toBe(true);
+  });
+
+  it("gives the median of an even number of journeys, and no day profile when it fails", async () => {
+    let fail = false;
+    const profile = vi.fn((q: { start_s: number; end_s: number; step_s: number }) => {
+      if (fail) return Promise.reject(new Error("profile broke"));
+      // Four journeys through the day: 10, 12, 14 and 20 min.
+      return [600, 720, 840, 1200].map((total, i) => ({
+        time_s: q.start_s + i * q.step_s,
+        journey: rideJourney(q.start_s + i * q.step_s, "lines:m1", total),
+      }));
+    });
+    const loader: PlannerLoader = async (tt) =>
+      engineOf(tt, (q) => ({ query: q, journeys: [rideJourney(q.time_s)] }), {
+        profile: profile as unknown as PlannerEngine["profile"],
+      });
+    const map = fakeMap();
+    render(<JourneyPlanner map={map.map} loadPlanner={loader} railLines={exampleCity([10, 50])} />);
+    pickAB(map);
+    expect(await screen.findByText("best 10 · median 13 · worst 20")).toBeTruthy();
+    fail = true;
+    fireEvent.change(screen.getByRole("combobox", { name: "Profile step" }), { target: { value: "30" } });
+    await waitFor(() => expect(screen.queryByRole("region", { name: "Through the day" })).toBeNull());
+    expect(screen.getByTestId("total").textContent).toBe("15 min");
+  });
+
+  it("stops drawing rides along the railway's tracks when they cannot be built again", async () => {
+    vi.mocked(drawNetwork).mockClear();
+    const loader: PlannerLoader = async (tt) => engineOf(tt, (q) => ({ query: q, journeys: [] }));
+    const props = {
+      map: fakeMap().map,
+      loadPlanner: loader,
+      railLines: exampleCity([10, 50]),
+      loadRail: vi.fn(),
+    };
+    const { rerender } = render(
+      <JourneyPlanner {...props} railway={{ tracks: [{ id: "t1" }] } as unknown as Network} />,
+    );
+    await waitFor(() => expect(vi.mocked(drawNetwork).mock.lastCall![2]!.tracks).toHaveLength(1));
+    // The railway changes and its tracks fail to build: rides are no longer drawn along the old ones.
+    vi.mocked(buildRailView).mockRejectedValueOnce(new Error("no rail engine"));
+    rerender(<JourneyPlanner {...props} railway={{ tracks: [{ id: "t2" }] } as unknown as Network} />);
+    await waitFor(() => expect(vi.mocked(drawNetwork).mock.lastCall![2]!.tracks).toHaveLength(0));
   });
 });

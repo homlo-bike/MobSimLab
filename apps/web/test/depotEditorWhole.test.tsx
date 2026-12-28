@@ -683,3 +683,226 @@ describe("Depot editor, whole panel", () => {
     expect(removeDepotLayers).toHaveBeenCalledWith(m.map);
   });
 });
+
+describe("Depot editor, what later moves must keep", () => {
+  const AISLE = { id: "a1", zone: "z1", coords: [RING[0]!, RING[1]!], width_m: 6 };
+  const withAisle = () => depot({ layout: { lanes: [lane()], aisles: [AISLE] } });
+
+  it("keeps the depot's aisles when a lane is edited in the lane box or moved or copied on the map", () => {
+    const m = fakeMap();
+    const docs: DepotsDoc[] = [];
+    render(<Harness engine={fakeEngine()} map={m.map} docs={docs} start={[withAisle()]} />);
+    fireEvent.click(screen.getByRole("button", { name: /North/ }));
+    m.state.hits = [{ properties: { depot: "dp1", lane: "ln1" } }];
+    m.click(7.4106, 43.7305);
+    fireEvent.click(screen.getByRole("button", { name: "One slot fewer" }));
+    expect(last(docs).layout!.aisles).toEqual([AISLE]);
+    fireEvent.click(screen.getByRole("button", { name: "Chargers" }));
+    expect(last(docs).layout!.aisles).toEqual([AISLE]);
+    m.state.hits = [];
+    fireEvent.click(screen.getByRole("button", { name: "Move" }));
+    m.click(7.4108, 43.7302);
+    expect(last(docs).layout!.lanes[0]!.entry).toEqual([7.4108, 43.7302]);
+    expect(last(docs).layout!.aisles).toEqual([AISLE]);
+    fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+    m.click(7.4103, 43.7307);
+    expect(last(docs).layout!.lanes).toHaveLength(2);
+    expect(last(docs).layout!.aisles).toEqual([AISLE]);
+    fireEvent.click(screen.getByRole("button", { name: "Remove lane" }));
+    expect(last(docs).layout!.lanes).toHaveLength(1);
+    expect(last(docs).layout!.aisles).toEqual([AISLE]);
+  });
+
+  it("gives chargers to the slots a check names, keeping the aisles", async () => {
+    const engine = fakeEngine(
+      report({
+        issues: [
+          {
+            severity: "warning",
+            subject: "street:0",
+            message: "Line 1: 2 battery vehicles park without a charger.",
+            msg: { key: "depot.no_charger" },
+          },
+        ],
+        capacity: {
+          ...report().capacity,
+          assignments: [
+            { line: "street:0", vehicle: 0, lane: "ln1", slot: "ln1-s1", charger: false },
+            { line: "street:0", vehicle: 1, lane: "ln1", slot: "ln1-s3", charger: false },
+            { line: "street:1", vehicle: 0, lane: "ln1", slot: "ln1-s2", charger: false },
+          ],
+        },
+      }),
+    );
+    const docs: DepotsDoc[] = [];
+    let groups: CheckGroup[] = [];
+    function Probe() {
+      groups = useCheckGroups();
+      return null;
+    }
+    render(
+      <ChecksProvider>
+        <Probe />
+        <Harness engine={engine} map={fakeMap().map} docs={docs} start={[withAisle()]} />
+      </ChecksProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /North/ }));
+    const item = () => groups.find((g) => g.source === "depots")?.items[0];
+    await waitFor(() => expect(item()?.fixes?.map((f) => f.label)).toEqual(["Add 2 chargers"]));
+    act(() => item()!.fixes![0]!.run());
+    expect(last(docs).layout!.lanes[0]!.slots.map((s) => s.charger)).toEqual([true, false, true]);
+    expect(last(docs).layout!.aisles).toEqual([AISLE]);
+  });
+
+  /** Each long action shows its error and leaves the buttons usable again. */
+  async function failing(
+    start: SavedDepot,
+    act_: (engine: DepotEngine) => Promise<void>,
+    engine: DepotEngine,
+  ) {
+    const seen: string[] = [];
+    function Errors() {
+      for (const e of useConsoleEntries())
+        if (e.kind === "error" && !seen.includes(e.text)) seen.push(e.text);
+      return null;
+    }
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <Errors />
+        <ChecksProvider>
+          <Harness engine={engine} map={fakeMap().map} docs={[]} start={[start]} />
+        </ChecksProvider>
+      </MessageConsoleProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /North/ }));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Size the depot" })).toHaveProperty("disabled", false),
+    );
+    await act_(engine);
+    return seen;
+  }
+
+  it("shows a failed sizing and lets the planner try again", async () => {
+    const engine = fakeEngine();
+    vi.mocked(engine.size).mockImplementation(() => {
+      throw new Error("size broke");
+    });
+    const seen = await failing(
+      withAisle(),
+      async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Size the depot" }));
+      },
+      engine,
+    );
+    await waitFor(() => expect(seen).toContain("Depot check failed: size broke"));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Size the depot" })).toHaveProperty("disabled", false),
+    );
+    expect(screen.getByRole("button", { name: /Lay out again/ })).toHaveProperty("disabled", false);
+  });
+
+  it("shows a failed shrink and lets the planner try again", async () => {
+    const engine = fakeEngine();
+    vi.mocked(engine.size).mockImplementation(() => ({
+      vehicle: "mode:bus:12",
+      area_m2: 2400,
+      fleet: 20,
+      footprints: [
+        { angle_deg: 90, area_m2: 2400, width_m: 60, depth_m: 40, bands: 2, lanes_per_band: 10, aisle_m: 12 },
+      ],
+      holds: [{ angle_deg: 90, vehicles: 30 }],
+    }));
+    vi.mocked(engine.generate).mockImplementation(() => {
+      throw new Error("shrink broke");
+    });
+    const seen = await failing(
+      withAisle(),
+      async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Size the depot" }));
+        const shrink = await screen.findByRole("button", { name: "Shrink to 90° area" });
+        await waitFor(() => expect(shrink).toHaveProperty("disabled", false));
+        fireEvent.click(shrink);
+      },
+      engine,
+    );
+    await waitFor(() => expect(seen).toContain("Depot check failed: shrink broke"));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Shrink to 90° area" })).toHaveProperty("disabled", false),
+    );
+    expect(screen.getByRole("button", { name: "Size the depot" })).toHaveProperty("disabled", false);
+  });
+
+  it("shows a failed layout after Use straight lanes and lets the planner try again", async () => {
+    const engine = fakeEngine(
+      report({
+        issues: [
+          {
+            severity: "warning",
+            subject: "z1",
+            message: "The bus cannot turn into the bays.",
+            msg: { key: "depot.cannot_turn" },
+          },
+        ],
+      }),
+    );
+    vi.mocked(engine.generate).mockImplementation(() => {
+      throw new Error("straight broke");
+    });
+    let groups: CheckGroup[] = [];
+    function Probe() {
+      groups = useCheckGroups();
+      return null;
+    }
+    const seen: string[] = [];
+    function Errors() {
+      for (const e of useConsoleEntries())
+        if (e.kind === "error" && !seen.includes(e.text)) seen.push(e.text);
+      return null;
+    }
+    const docs: DepotsDoc[] = [];
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <Errors />
+        <ChecksProvider>
+          <Probe />
+          <Harness engine={engine} map={fakeMap().map} docs={docs} start={[withAisle()]} />
+        </ChecksProvider>
+      </MessageConsoleProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /North/ }));
+    const item = () => groups.find((g) => g.source === "depots")?.items[0];
+    await waitFor(() => expect(item()?.fixes?.map((f) => f.label)).toEqual(["Use straight lanes"]));
+    act(() => item()!.fixes![0]!.run());
+    // The zone is set to straight lanes at once; the layout that follows fails.
+    expect(last(docs).zones[0]!.angle_deg).toBe(90);
+    await waitFor(() => expect(seen).toContain("Depot check failed: straight broke"));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Lay out again/ })).toHaveProperty("disabled", false),
+    );
+    expect(screen.getByRole("button", { name: "Size the depot" })).toHaveProperty("disabled", false);
+  });
+
+  it("cancels an outline being drawn, saves the name on Enter and opens a section's help", () => {
+    const m = fakeMap();
+    const docs: DepotsDoc[] = [];
+    render(<Harness engine={fakeEngine()} map={m.map} docs={docs} start={[depot()]} />);
+    fireEvent.click(screen.getByRole("button", { name: /North/ }));
+    const name = screen.getByRole("textbox", { name: "Name" });
+    fireEvent.change(name, { target: { value: "North yard" } });
+    fireEvent.keyDown(name, { key: "Enter" });
+    expect(last(docs).name).toBe("North yard");
+
+    const help = screen.getByRole("button", { name: "About: Gates" });
+    const note = document.getElementById(help.getAttribute("aria-controls")!)!;
+    expect(note.hidden).toBe(true);
+    fireEvent.click(help);
+    expect(help.getAttribute("aria-expanded")).toBe("true");
+    expect(note.hidden).toBe(false);
+
+    fireEvent.click(screen.getByRole("button", { name: "Draw a zone" }));
+    m.click(7.4101, 43.7301);
+    fireEvent.click(screen.getAllByRole("button", { name: "Cancel" })[0]!);
+    expect(screen.getByRole("button", { name: "Draw a zone" })).toBeTruthy();
+    expect(last(docs).zones).toHaveLength(1);
+  });
+});
