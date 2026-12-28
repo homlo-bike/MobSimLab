@@ -32,13 +32,7 @@ import {
   type GeofabrikRegion,
 } from "../gateway/geofabrik.client";
 import { OverpassClient } from "../gateway/overpass.client";
-import {
-  type AreaPolygon,
-  largestPolygon,
-  polygonsBox,
-  polygonsCover,
-  polygonsKm2,
-} from "../projects/area-polygons";
+import { type AreaPolygon, largestPolygon, polygonsBox, polygonsKm2 } from "../projects/area-polygons";
 import { dataLimits } from "../config/data-limits";
 import { projectArea } from "../projects/project-area";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
@@ -49,9 +43,10 @@ import { type GeodataSettings, geodataDirs, geodataSettings } from "./settings";
 import { inBackground } from "../logging/activity";
 import { JobQueue, type JobQueueSpec } from "../jobs/job-queue";
 import { LiveHub } from "../collab/live.hub";
-import { OSM_TABLES, type Row, fail, get, importPolygons, mark, toRun } from "./import-rows";
+import { type Row, fail, get, mark, toRun } from "./import-rows";
 import { osmJob, pruneDownloads } from "./osm-import";
 import { demJob, demUploadJob } from "./dem-import";
+import { checkData, current, extractPath, status } from "./status";
 
 export { OSM_TABLES, importPolygons } from "./import-rows";
 export { OSM_SOURCE, extractVia } from "./osm-import";
@@ -159,7 +154,7 @@ const LOST_IMPORT_SWEEP_MS = 5 * 60_000;
  */
 @Injectable()
 export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
-  /** @internal The service and its parts in this folder (`import-rows.ts`, `osm-import.ts`, `dem-import.ts`) read the members so marked. */
+  /** @internal The service and its parts in this folder (`import-rows.ts`, `osm-import.ts`, `dem-import.ts`, `status.ts`) read the members so marked. */
   readonly log = new Logger("Geodata");
   readonly settings: GeodataSettings;
   /** @internal */
@@ -190,7 +185,8 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     @Inject(APP_CONFIG) readonly config: AppConfig,
     /** @internal */
     @Inject(DATABASE) readonly db: Database,
-    private readonly projects: ProjectsService,
+    /** @internal */
+    readonly projects: ProjectsService,
     /** @internal */
     readonly dem: CopernicusDemClient,
     /** @internal Heights for cells the GLO-30 bucket cannot give; none when MOBSIMLAB_TERRAIN_TILES=off. */
@@ -249,48 +245,28 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
 
   /**
    * Purpose: what the import panel shows: the project area, the current and latest import of each kind, whether
-   * the current imports still cover the area, and the limits.
+   * the current imports still cover the area, and the limits (`status.ts`).
    */
   async status(actor: ProjectActor, projectId: string) {
-    const role = await this.projects.access(actor, projectId, "read");
-    const area = await projectArea(this.db, projectId);
-    const { rows } = await sql<Row>`
-      SELECT * FROM geo.import WHERE project_id = ${projectId} ORDER BY created_at DESC LIMIT 30`.execute(
-      this.db,
-    );
-    const runs = rows.map(toRun);
-    const of = (kind: ImportKind) => ({
-      current: runs.find((r) => r.kind === kind && r.status === "done") ?? null,
-      latest: runs.find((r) => r.kind === kind) ?? null,
-    });
-    // An import covers the area when its polygons hold today's (imports before 2026-11-19 recorded a box only).
-    const covers = (r: ImportRun | null) => !!r && !!area && polygonsCover(importPolygons(r), area.polygons);
-    // It matches the area when it covers it and holds nothing more: no polygon the planner has since removed or
-    // made smaller.
-    const matches = (r: ImportRun | null) => covers(r) && polygonsCover(area!.polygons, importPolygons(r!));
-    const osm = of("osm");
-    const dem = of("dem");
-    const demUpload = of("dem_upload");
-    const areaKm2 = area ? Math.round(polygonsKm2(area.polygons) * 10) / 10 : null;
-    const largest = area ? largestPolygon(area.polygons) : null;
-    const largestKm2 = largest ? Math.round(largest.km2 * 10) / 10 : null;
-    return {
-      canImport: role === "owner" || role === "editor",
-      area: area ? { ...area, areaKm2, largestKm2 } : null,
-      osm: { ...osm, coversDrawing: covers(osm.current), matchesDrawing: matches(osm.current) },
-      dem: { ...dem, coversDrawing: covers(dem.current), matchesDrawing: matches(dem.current) },
-      demUpload,
-      // Overpass reads each polygon's tiles: it is the size of the largest polygon that counts, not the total.
-      suggestedMethod:
-        largestKm2 !== null && largestKm2 > this.settings.overpass.maxAreaKm2 ? "geofabrik" : "overpass",
-      limits: {
-        overpassMaxKm2: this.settings.overpass.maxAreaKm2,
-        osmMaxAreaKm2: dataLimits().osmMaxAreaKm2,
-        demMaxAreaKm2: dataLimits().demMaxAreaKm2,
-        maxPbfMb: dataLimits().osmPbfMaxMb,
-        demUploadMaxMb: dataLimits().demUploadMaxMb,
-      },
-    };
+    return status(this, actor, projectId);
+  }
+
+  /** Purpose: the project's current import of a kind, or null. */
+  async current(projectId: string, kind: ImportKind): Promise<ImportRun | null> {
+    return current(this, projectId, kind);
+  }
+
+  /**
+   * Purpose: check that the project's current imports are whole: per kind, the import checked and what is missing
+   * or damaged (`status.ts`).
+   */
+  async checkData(actor: ProjectActor, projectId: string) {
+    return checkData(this, actor, projectId);
+  }
+
+  /** Purpose: the extract a finished OSM import keeps for the street tiles. */
+  extractPath(projectId: string, importId: string): string {
+    return extractPath(this, projectId, importId);
   }
 
   /**
@@ -523,63 +499,6 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     this.changed(projectId);
   }
 
-  /** Purpose: the project's current import of a kind, or null. */
-  async current(projectId: string, kind: ImportKind): Promise<ImportRun | null> {
-    const { rows } = await sql<Row>`
-      SELECT * FROM geo.import WHERE project_id = ${projectId} AND kind = ${kind} AND status = 'done'
-      ORDER BY finished_at DESC LIMIT 1`.execute(this.db);
-    return rows[0] ? toRun(rows[0]) : null;
-  }
-
-  /**
-   * Purpose: check that the project's current imports are whole: the pieces each one could not get when it ran,
-   * the extract file it keeps (there, and as large as when written) and its rows and elevation tiles in the
-   * database (as many as it wrote). Output: per kind, the import checked and what is missing or damaged.
-   */
-  async checkData(actor: ProjectActor, projectId: string) {
-    await this.projects.access(actor, projectId, "read");
-    const out: { kind: ImportKind; importId: string; pieces: number | null; problems: DataProblem[] }[] = [];
-    for (const kind of ["osm", "dem", "dem_upload"] as const) {
-      const run = await this.current(projectId, kind);
-      if (!run) continue;
-      const st = run.stats ?? {};
-      const problems: DataProblem[] = Array.isArray(st.missing)
-        ? (st.missing as MissingPiece[]).map((m) => ({ problem: "missing" as const, ...m }))
-        : [];
-      if (kind === "osm") {
-        const size = await stat(this.extractPath(projectId, run.id)).then(
-          (f) => f.size,
-          () => null,
-        );
-        if (size === null) problems.push({ problem: "file_missing" });
-        else if (typeof st.extractBytes === "number" && size !== st.extractBytes)
-          problems.push({ problem: "file_damaged" });
-        const rows = (st.rows ?? {}) as Record<string, unknown>;
-        for (const table of Object.keys(OSM_TABLES)) {
-          if (typeof rows[table] !== "number") continue;
-          const { rows: found } = await sql<{ n: string }>`
-            SELECT count(*) AS n FROM ${sql.table(`geo.${table}`)} WHERE import_id = ${run.id}`.execute(
-            this.db,
-          );
-          const n = Number(found[0]?.n ?? 0);
-          if (n !== rows[table]) problems.push({ problem: "rows", table, found: n, expected: rows[table] });
-        }
-      } else if (typeof st.tiles === "number") {
-        const { rows: found } = await sql<{ n: string }>`
-          SELECT count(*) AS n FROM geo.dem_tile WHERE import_id = ${run.id}`.execute(this.db);
-        const n = Number(found[0]?.n ?? 0);
-        if (n !== st.tiles) problems.push({ problem: "tiles", found: n, expected: st.tiles });
-      }
-      out.push({
-        kind,
-        importId: run.id,
-        pieces: typeof st.pieces === "number" ? st.pieces : null,
-        problems,
-      });
-    }
-    return { complete: out.every((c) => !c.problems.length), imports: out };
-  }
-
   /**
    * Purpose: get again what the project's current import of a kind is missing: the same import is run again, and
    * what it already had comes from the download caches (Overpass tiles, region files, GLO-30 cells), so only the
@@ -598,11 +517,6 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
       method: run.method === "overpass" ? "overpass" : "geofabrik",
       planned: run.options.planned === true,
     });
-  }
-
-  /** Purpose: the extract a finished OSM import keeps for the street tiles. */
-  extractPath(projectId: string, importId: string): string {
-    return join(this.dirs.project(projectId), `area-${importId}.osm.pbf`);
   }
 
   /** Purpose: the osmium/osm2pgsql runner, shared with the readers. */
