@@ -1401,6 +1401,10 @@ export const editorsMr = {
   "jp.engineFailed": "नियोजक अयशस्वी: {error}",
   "jp.streetLine": "रस्ता मार्ग “{name}” (दर {headway} मिनिटांनी, गर्दीच्या वेळी दर {peak} मिनिटांनी)",
   "jp.railLines": "रेल्वे: {names} · {trips} फेऱ्या",
+  "jp.railFrom": "परिस्थिती {scenario} · {when} चे रन",
+  "jp.railFromEarlier": "परिस्थिती {scenario} · आधीच्या रनमधून",
+  "jp.railNoRun":
+    "या परिस्थितीचे अजून रेल्वे वेळापत्रक नाही: तिच्या रेल्वे मार्गांवर प्रवास करण्यासाठी ती Sim Lab मध्ये चालवा.",
   "jp.ferry": "फेरी “{name}” (दर {headway})",
   "jp.cableCar": "केबल कार “{name}” (दर {headway})",
   "jp.noTimetable":

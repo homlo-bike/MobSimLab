@@ -13,8 +13,14 @@ vi.mock("../src/features/timetables/runTimetable", async (load) => ({
   planRunTimetable: (...a: unknown[]) => plan(...a),
 }));
 
-const { runTimetableKey, runTimetableOf, setRunFailure, useRunFailure } =
-  await import("../src/features/timetables/runTimetable");
+const {
+  runTimetableKey,
+  runTimetableOf,
+  scenarioTimetable,
+  setRunFailure,
+  useRunFailure,
+  withScenarioTimetable,
+} = await import("../src/features/timetables/runTimetable");
 const { cancelCalculations, forgetCalcProgress, trackStep } = await import("../src/projects/calcProgress");
 const { useRunTimetable } = await import("../src/workspace/useRunTimetable");
 
@@ -32,6 +38,8 @@ const RAILWAY = {
   switches: [],
   lines: [{ id: "M1" }],
 } as unknown as Network;
+/** The project's one scenario, as a project without scenarios has it. */
+const SCN = { scenario: "default", base: "default", scenarioIds: ["default"] } as const;
 const pub = (trips: number, lost = 0) =>
   ({
     timetable: { stops: [], routes: [], trips: [], transfers: [], frequency_patterns: [] },
@@ -56,10 +64,12 @@ describe("the timetable Run saves", () => {
     plan.mockResolvedValue(made);
     const save = vi.fn();
     const h = renderHook(() =>
-      useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, saved: null, save }),
+      useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, saved: null, save, ...SCN }),
     );
     h.result.current();
-    await waitFor(() => expect(save).toHaveBeenCalledWith(made));
+    await waitFor(() =>
+      expect(save).toHaveBeenCalledWith({ ...made, scenario: "default", at: expect.any(String) }),
+    );
     expect(post).toHaveBeenCalledWith(
       "warning",
       "Service lines",
@@ -71,7 +81,7 @@ describe("the timetable Run saves", () => {
     plan.mockRejectedValue(new Error("terrain source offline"));
     const save = vi.fn();
     const h = renderHook(() =>
-      useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, saved: null, save }),
+      useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, saved: null, save, ...SCN }),
     );
     h.result.current();
     await waitFor(() =>
@@ -84,7 +94,7 @@ describe("the timetable Run saves", () => {
     expect(save).not.toHaveBeenCalled();
     plan.mockReset();
     const viewer = renderHook(() =>
-      useRunTimetable({ railway: RAILWAY, preferences: null, editable: false, saved: null, save }),
+      useRunTimetable({ railway: RAILWAY, preferences: null, editable: false, saved: null, save, ...SCN }),
     );
     viewer.result.current();
     expect(plan).not.toHaveBeenCalled();
@@ -94,7 +104,14 @@ describe("the timetable Run saves", () => {
     plan.mockRejectedValue(new Error("terrain source offline"));
     const save = vi.fn();
     const h = renderHook(() => ({
-      run: useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, saved: null, save }),
+      run: useRunTimetable({
+        railway: RAILWAY,
+        preferences: null,
+        editable: true,
+        saved: null,
+        save,
+        ...SCN,
+      }),
       failure: useRunFailure(),
     }));
     h.result.current.run();
@@ -116,8 +133,9 @@ describe("the timetable Run saves", () => {
         railway: RAILWAY,
         preferences: null,
         editable: true,
-        saved: JSON.parse(JSON.stringify(made)),
+        saved: JSON.parse(JSON.stringify({ ...made, scenario: "default", at: "2026-12-25T08:00:00Z" })),
         save,
+        ...SCN,
       }),
     );
     h.result.current();
@@ -130,7 +148,8 @@ describe("the timetable Run saves", () => {
     plan.mockReturnValue(new Promise((r) => (done = r)));
     const save = vi.fn();
     const h = renderHook(
-      ({ railway }) => useRunTimetable({ railway, preferences: null, editable: true, saved: null, save }),
+      ({ railway }) =>
+        useRunTimetable({ railway, preferences: null, editable: true, saved: null, save, ...SCN }),
       { initialProps: { railway: RAILWAY } },
     );
     h.result.current();
@@ -149,11 +168,143 @@ describe("the timetable Run saves", () => {
       fail(new Error("stopped")),
     );
     const h = renderHook(() =>
-      useRunTimetable({ railway: RAILWAY, preferences: null, editable: true, saved: null, save: vi.fn() }),
+      useRunTimetable({
+        railway: RAILWAY,
+        preferences: null,
+        editable: true,
+        saved: null,
+        save: vi.fn(),
+        ...SCN,
+      }),
     );
     h.result.current();
     cancelCalculations();
     await new Promise((r) => setTimeout(r, 0));
     expect(post).not.toHaveBeenCalled();
+  });
+});
+
+describe("each scenario's timetable", () => {
+  const made = (trips: number) => runTimetableOf(RAILWAY, { weekday: pub(trips) }, null)!;
+  const ids = ["default", "s2", "s3"];
+
+  it("keeps the latest Run of each scenario and reads the one asked for", () => {
+    const one = withScenarioTimetable(null, made(10), "default", "default", ids, "2026-12-25T08:00:00Z");
+    expect(one).toMatchObject({ scenario: "default", at: "2026-12-25T08:00:00Z" });
+    expect(one.others).toBeUndefined();
+    const two = withScenarioTimetable(one, made(20), "s2", "default", ids, "2026-12-26T08:00:00Z");
+    // The latest Run stays at the top level, which the server's runs and exports read.
+    expect(two.scenario).toBe("s2");
+    expect(scenarioTimetable(two, "s2", "default")?.report?.lines[0]?.trips).toBe(20);
+    expect(scenarioTimetable(two, "default", "default")?.report?.lines[0]?.trips).toBe(10);
+    expect(scenarioTimetable(two, "default", "default")?.at).toBe("2026-12-25T08:00:00Z");
+    expect(scenarioTimetable(two, "s3", "default")).toBeNull();
+    // A scenario's own timetable comes back without the others'.
+    expect(scenarioTimetable(two, "s2", "default")).not.toHaveProperty("others");
+    // Running the first scenario again replaces its own and keeps the second's.
+    const three = withScenarioTimetable(two, made(30), "default", "default", ids, "2026-12-27T08:00:00Z");
+    expect(scenarioTimetable(three, "default", "default")?.report?.lines[0]?.trips).toBe(30);
+    expect(scenarioTimetable(three, "s2", "default")?.report?.lines[0]?.trips).toBe(20);
+    expect(Object.keys(three.others ?? {})).toEqual(["s2"]);
+  });
+
+  it("gives the same object while the document is the same", () => {
+    const doc = withScenarioTimetable(
+      withScenarioTimetable(null, made(10), "default", "default", ids, "2026-12-25T08:00:00Z"),
+      made(20),
+      "s2",
+      "default",
+      ids,
+      "2026-12-26T08:00:00Z",
+    );
+    expect(scenarioTimetable(doc, "s2", "default")).toBe(scenarioTimetable(doc, "s2", "default"));
+    expect(scenarioTimetable(null, "s2", "default")).toBeNull();
+  });
+
+  it("counts a timetable saved before scenarios kept their own as the base scenario's", () => {
+    const old = made(10);
+    expect(scenarioTimetable(old, "default", "default")).toBe(old);
+    expect(scenarioTimetable(old, "s2", "default")).toBeNull();
+    const next = withScenarioTimetable(old, made(20), "s2", "default", ids, "2026-12-26T08:00:00Z");
+    expect(next.others?.default?.scenario).toBe("default");
+    expect(next.others?.default?.at).toBeUndefined();
+  });
+
+  it("leaves out deleted scenarios, and the oldest others when too large", () => {
+    let doc = withScenarioTimetable(null, made(10), "default", "default", ids, "2026-12-25T08:00:00Z");
+    doc = withScenarioTimetable(doc, made(20), "s2", "default", ids, "2026-12-26T08:00:00Z");
+    doc = withScenarioTimetable(doc, made(30), "s3", "default", ids, "2026-12-27T08:00:00Z");
+    expect(Object.keys(doc.others ?? {}).sort()).toEqual(["default", "s2"]);
+    const gone = withScenarioTimetable(
+      doc,
+      made(40),
+      "s3",
+      "default",
+      ["default", "s3"],
+      "2026-12-28T08:00:00Z",
+    );
+    expect(Object.keys(gone.others ?? {})).toEqual(["default"]);
+    const one = JSON.stringify(withScenarioTimetable(null, made(40), "s3", "default", ids, "x")).length;
+    const small = withScenarioTimetable(
+      doc,
+      made(40),
+      "s3",
+      "default",
+      ids,
+      "2026-12-28T08:00:00Z",
+      one * 2.5,
+    );
+    // Room for two of them: the oldest other (default, 25 Dec) goes first.
+    expect(Object.keys(small.others ?? {})).toEqual(["s2"]);
+  });
+
+  it("Run saves the scenario shown's and keeps the other scenarios'", async () => {
+    const before = withScenarioTimetable(null, made(10), "default", "default", ids, "2026-12-25T08:00:00Z");
+    plan.mockResolvedValue(made(20));
+    const save = vi.fn();
+    const h = renderHook(() =>
+      useRunTimetable({
+        railway: RAILWAY,
+        preferences: null,
+        editable: true,
+        saved: before,
+        save,
+        scenario: "s2",
+        base: "default",
+        scenarioIds: ids,
+      }),
+    );
+    h.result.current();
+    await waitFor(() => expect(save).toHaveBeenCalled());
+    const doc = save.mock.calls[0]![0];
+    expect(scenarioTimetable(doc, "s2", "default")?.report?.lines[0]?.trips).toBe(20);
+    expect(scenarioTimetable(doc, "default", "default")?.report?.lines[0]?.trips).toBe(10);
+  });
+
+  it("saves nothing when the scenario shown changed while planning", async () => {
+    let done: (v: unknown) => void = () => {};
+    plan.mockReturnValue(new Promise((r) => (done = r)));
+    const save = vi.fn();
+    const h = renderHook(
+      ({ scenario }) =>
+        useRunTimetable({
+          railway: RAILWAY,
+          preferences: null,
+          editable: true,
+          saved: null,
+          save,
+          scenario,
+          base: "default",
+          scenarioIds: ids,
+        }),
+      { initialProps: { scenario: "default" } },
+    );
+    h.result.current();
+    h.rerender({ scenario: "s2" });
+    done(made(40));
+    await waitFor(() =>
+      expect(post).toHaveBeenCalledWith("warning", "Service lines", expect.stringMatching(/drawing changed/)),
+    );
+    expect(save).not.toHaveBeenCalled();
   });
 });

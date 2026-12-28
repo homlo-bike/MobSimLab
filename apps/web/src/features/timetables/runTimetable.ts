@@ -2,6 +2,10 @@
  * The timetable Run saves: Sim Lab's Run plans the railway's service lines of the scenario shown (as the railway
  * tool's Publish timetable did) and saves the weekday's trains as the project's `rail-timetable`, with the tracks
  * the lines' trains use and the planner's report, which the railway tool shows until the drawing changes.
+ *
+ * Each scenario keeps the timetable of its own latest Run: the document's top level is the latest Run's (which
+ * the server's runs and exports read), with the scenario it is of and when it ran, and `others` holds the latest
+ * Run of every other scenario. The journey planner and the railway tool read the scenario shown's.
  */
 import { useSyncExternalStore } from "react";
 import { hashText } from "../../projects/inputKey";
@@ -12,6 +16,13 @@ import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTil
 import type { Network, ServicePublication } from "../railways/types";
 import { DAY_TYPES, type ServiceCalendar } from "../../workspace/calendar";
 import { type DayPublications, dayEngineLines, planDaysAway, publishOptionsFrom } from "./railPublish";
+
+export {
+  MAX_TIMETABLE_DOC_BYTES,
+  type RunTimetableDoc,
+  scenarioTimetable,
+  withScenarioTimetable,
+} from "./scenarioTimetables";
 
 /** The weekday's report of the plan Run saved: each line's trips and trains, its notes and its findings. */
 export type RunReport = Pick<ServicePublication, "lines" | "notes" | "note_msgs" | "checks">;
@@ -24,6 +35,10 @@ export type RunTimetable = Timetable & {
   report?: RunReport;
   /** The drawing it was planned on (`runTimetableKey`): the railway tool shows the report while it is the same. */
   drawing?: string;
+  /** The scenario it was planned for; absent in timetables saved before scenarios kept their own: the base's. */
+  scenario?: string;
+  /** When the Run that saved it planned it (ISO 8601); absent in timetables saved before. */
+  at?: string;
 };
 
 /** Purpose: a short fingerprint of a railway drawing, to tell whether a saved timetable was planned on it. */

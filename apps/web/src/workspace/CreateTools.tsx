@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { freeLineName } from "../features/street-lines/lineName";
-import type { RunTimetable } from "../features/timetables/runTimetable";
+import { type RunTimetableDoc, scenarioTimetable } from "../features/timetables/runTimetable";
+import { DEFAULT_ID } from "../features/scenarios/model";
+import { useScenariosState } from "../features/scenarios/useScenarios";
 import type { TrafficSide } from "../features/street-setup/lanes";
 import {
   type ComponentProps,
@@ -173,6 +175,8 @@ export function CreateTools({
   setDemandZones,
 }: CreateToolsProps) {
   const { t } = useI18n();
+  // The scenario shown: the railway tool shows its latest Run's timetable.
+  const scenarios = useScenariosState();
   // Stops of the street lines and plugin lines: a railway station beside one is an interchange (map/stopRules).
   const otherStops = useMemo(() => {
     const out: [number, number][] = [];
@@ -334,7 +338,11 @@ export function CreateTools({
             frame={false}
             onDocChange={(d) => drawings.set("railway", d)}
             onTopologyChange={setRailTopology}
-            savedTimetable={drawings.doc<RunTimetable>("rail-timetable")}
+            savedTimetable={scenarioTimetable(
+              drawings.doc<RunTimetableDoc>("rail-timetable"),
+              scenarios?.shown ?? DEFAULT_ID,
+              scenarios?.base ?? DEFAULT_ID,
+            )}
             onBusy={(b) => drawings.hold("railway", b)}
           />
         </Suspense>

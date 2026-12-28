@@ -1402,6 +1402,10 @@ export const editorsUr = {
   "jp.engineFailed": "پلانر ناکام: {error}",
   "jp.streetLine": "سڑک لائن “{name}” (ہر {headway} منٹ، رش کے اوقات میں ہر {peak} منٹ)",
   "jp.railLines": "ریل: {names} · {trips} سفر",
+  "jp.railFrom": "منظرنامہ {scenario} · {when} کا رن",
+  "jp.railFromEarlier": "منظرنامہ {scenario} · پچھلے رن سے",
+  "jp.railNoRun":
+    "اس منظرنامے کا ابھی کوئی ریل ٹائم ٹیبل نہیں: اس کی ریل لائنوں پر سفر کے لیے اسے Sim Lab میں چلائیں۔",
   "jp.ferry": "فیری “{name}” (ہر {headway})",
   "jp.cableCar": "کیبل کار “{name}” (ہر {headway})",
   "jp.noTimetable":

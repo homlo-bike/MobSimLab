@@ -1448,6 +1448,10 @@ export const editorsFr = {
   "jp.engineFailed": "Échec du planificateur : {error}",
   "jp.streetLine": "Ligne sur rue « {name} » (toutes les {headway} min, toutes les {peak} min en pointe)",
   "jp.railLines": "Rail : {names} · {trips} trajets",
+  "jp.railFrom": "Scénario {scenario} · exécution du {when}",
+  "jp.railFromEarlier": "Scénario {scenario} · d'une exécution antérieure",
+  "jp.railNoRun":
+    "Ce scénario n'a pas encore d'horaire ferroviaire : lancez-le dans Sim Lab pour emprunter ses lignes ferroviaires.",
   "jp.ferry": "Ferry « {name} » (toutes les {headway})",
   "jp.cableCar": "Téléphérique « {name} » (toutes les {headway})",
   "jp.noTimetable":
