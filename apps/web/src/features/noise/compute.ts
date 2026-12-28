@@ -133,7 +133,7 @@ export async function computeNoise(job: NoiseJob, deps: NoiseDeps): Promise<Done
   // The lines one by one, so the buildings and terrain are loaded along them, not over the box round them.
   const paths = [
     ...[...linesA, ...(linesB ?? [])].map((l) => l.points),
-    ...[...mainPoints, ...otherPoints].map((x) => [x.p]),
+    ...[...mainPoints, ...otherPoints].map((x) => (x.path && x.path.length >= 2 ? x.path : [x.p])),
   ];
   const reach = paramNumber("noise.map_reach_m", preferences);
   if (withBuildings) {
@@ -198,10 +198,14 @@ export async function computeNoise(job: NoiseJob, deps: NoiseDeps): Promise<Done
   };
   // Compared scenarios share one grid: the same cover points and projection origin.
   if (linesB) {
-    const cover = [
-      ...coverPoints([...linesA, ...linesB]),
-      ...[...mainPoints, ...otherPoints].map((x) => x.p),
-    ];
+    // A ferry leg along its whole path: the engine computes only the cells within reach of these points.
+    const cover = coverPoints([
+      ...linesA,
+      ...linesB,
+      ...[...mainPoints, ...otherPoints].map((x) => ({
+        points: x.path && x.path.length >= 2 ? x.path : [x.p],
+      })),
+    ]);
     Object.assign(common, { grid_cover: cover, origin: cover[0] });
   }
   index++;

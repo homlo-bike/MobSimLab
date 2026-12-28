@@ -65,6 +65,7 @@ fn project(mut input: EstimateInput, origin: Option<[f64; 2]>) -> (EstimateInput
     }
     for p in &mut input.point_sources {
         p.p = proj.local(p.p);
+        p.path.iter_mut().for_each(|q| *q = proj.local(*q));
     }
     input
         .grid_cover
