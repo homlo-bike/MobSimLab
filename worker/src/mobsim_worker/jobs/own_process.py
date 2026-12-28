@@ -15,7 +15,9 @@ from __future__ import annotations
 import multiprocessing
 import os
 import pickle
+import signal
 import time
+import traceback
 from collections.abc import Callable
 from multiprocessing.connection import Connection
 from typing import Any, Protocol
@@ -65,6 +67,10 @@ def _main(
     context: dict[str, Any],
 ) -> None:
     """The step's process: log as the worker does, run ``fn(*args, reporter)`` and send back what it gave."""
+    # The worker decides when to stop (``stop``); a signal sent to the whole process group must not stop the
+    # step on its own (as ``main.child``).
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
     from mobsim_worker.config import ConfigError, load_config  # noqa: PLC0415 (only in the step's process)
     from mobsim_worker.main import configure_logging  # noqa: PLC0415
 
@@ -76,12 +82,13 @@ def _main(
     structlog.contextvars.bind_contextvars(**context)
     try:
         out = fn(*args, _PipeReporter(pipe, stop, parent))
-    except BaseException as e:  # noqa: BLE001 (every failure goes back to the worker, which raises it)
+    except Exception as e:  # noqa: BLE001 (every failure goes back to the worker, which raises it)
+        where = traceback.format_exc()
         try:
             pickle.loads(pickle.dumps(e))  # noqa: S301 (its own bytes, just made)
         except Exception:  # noqa: BLE001 (an exception that cannot be pickled goes back as its text)
-            e = RuntimeError(f"{type(e).__name__}: {e}")
-        pipe.send(("raised", e))
+            e = RuntimeError(str(e))
+        pipe.send(("raised", e, where))
         return
     pipe.send(("done", out))
 
@@ -98,7 +105,8 @@ def run_apart(fn: Callable[..., Any], args: tuple[Any, ...], reporter: Reporter)
         What ``fn`` returned.
 
     Raises:
-        Whatever ``fn`` raised (or a ``RuntimeError`` with its text when it cannot be pickled);
+        Whatever ``fn`` raised, with the step's traceback as a note (a ``RuntimeError`` with its text when it
+        cannot be pickled);
         ``StepProcessDied`` when the process ended without an answer.
     """
     ctx = multiprocessing.get_context("spawn")
@@ -139,8 +147,14 @@ def run_apart(fn: Callable[..., Any], args: tuple[Any, ...], reporter: Reporter)
             elif msg[0] == "done":
                 return msg[1]
             elif msg[0] == "raised":
-                raise msg[1]
+                e: BaseException = msg[1]
+                # The worker's log of the failed run shows where in the step it failed.
+                e.add_note(f"Raised in the step's process:\n{msg[2]}")
+                raise e
     finally:
+        # Also when the worker itself failed (a report that could not be saved): the step stops, and with it
+        # the tools it started (netconvert, duarouter), rather than being killed and leaving them running.
+        stop.set()
         mine.close()
         proc.join(timeout=30)
         if proc.is_alive():
