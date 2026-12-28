@@ -4603,11 +4603,30 @@ exports[`own elevation GeoTIFF job (demUploadJob) > reads the file, stores the t
     "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
   },
   {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      1,
+      4,
+      3,
+      7.3001,
+      50.0499,
+      0.0002,
+      0.0002,
+      "<42 bytes fb72873596>",
+      7.3,
+      50.0494,
+      7.3008,
+      50.050000000000004,
+    ],
+    "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+  },
+  {
     "tx": "begin",
   },
   {
     "params": [
-      "{"tiles":0,"pixels":12,"cellsWithData":11,"notes":["Single no-data pixels were filled from their neighbours."]}",
+      "{"tiles":1,"pixels":12,"cellsWithData":11,"notes":["Single no-data pixels were filled from their neighbours."]}",
       "{"id":"own_geotiff","name":"City survey","kind":"own","file":"heights.tif","licence":"CC BY 4.0","crs":"EPSG:32637","resolutionM":12.3,"fileResolutionM":1,"verticalAccuracyM":0.5,"note":"Uploaded by the planner; heights taken as metres.","retrievedAt":"2026-12-28T12:00:00.000Z"}",
       "22222222-2222-4222-8222-222222222222",
     ],
@@ -4666,11 +4685,30 @@ exports[`own elevation GeoTIFF job (demUploadJob) > reads the file, stores the t
     "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
   },
   {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      1,
+      4,
+      3,
+      7.3001,
+      50.0499,
+      0.0002,
+      0.0002,
+      "<42 bytes fb72873596>",
+      7.3,
+      50.0494,
+      7.3008,
+      50.050000000000004,
+    ],
+    "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+  },
+  {
     "tx": "begin",
   },
   {
     "params": [
-      "{"tiles":0,"pixels":12,"cellsWithData":11,"notes":["Single no-data pixels were filled from their neighbours."]}",
+      "{"tiles":1,"pixels":12,"cellsWithData":11,"notes":["Single no-data pixels were filled from their neighbours."]}",
       "{"id":"own_geotiff","name":"heights.tif","kind":"own","file":"heights.tif","licence":"CC BY 4.0","crs":"EPSG:32637","resolutionM":12.3,"fileResolutionM":1,"note":"Uploaded by the planner; heights taken as metres.","retrievedAt":"2026-12-28T12:00:00.000Z"}",
       "22222222-2222-4222-8222-222222222222",
     ],
