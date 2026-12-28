@@ -2141,6 +2141,7 @@ export const editorsId = {
     "Data penduduk untuk {countries} masih diunduh ke server. Coba lagi dalam beberapa menit.",
   "suggest.popUnavailable":
     "Tidak ada data penduduk untuk area ini: {reason}. Impor lapisan penduduk di GIS › Penduduk.",
+  "suggest.openPopulation": "Buka GIS › Penduduk",
   "suggest.problem.noTrips":
     "Tidak ada perjalanan untuk dilayani: simulasi permintaan tidak mencantumkan perjalanan yang dilayani buruk oleh angkutan umum, atau tidak ada yang tinggal di area ini.",
   "suggest.problem.noCandidates":

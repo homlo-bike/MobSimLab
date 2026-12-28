@@ -76,6 +76,8 @@ interface Props {
   country?: string | null;
   /** The project's currency (Project preferences); null keeps the country's own currency. */
   currency?: ProjectCurrency | null;
+  /** Opens Project preferences on Currency, where the currency is chosen; absent, the link is not shown. */
+  onOpenCurrency?: () => void;
   /**
    * Told the estimate, the prices (in the currency shown), the country code and the factor from the country's
    * currency to the one shown whenever they change (the benefit tables use them).
@@ -165,6 +167,7 @@ export function CostTables({
   costs,
   onCosts,
   currency = null,
+  onOpenCurrency,
   country = null,
   onEstimate,
   loadRail = loadRailEngine,
@@ -352,6 +355,15 @@ export function CostTables({
                   currency: prices.currency ?? t("cost.localCurrency"),
                 })}
           </span>
+          {onOpenCurrency && (
+            <button
+              type="button"
+              className="min-h-10 text-xs text-blue-700 underline"
+              onClick={onOpenCurrency}
+            >
+              {t("cost.changeCurrency")}
+            </button>
+          )}
         </div>
         <ConsoleLine
           kind="error"

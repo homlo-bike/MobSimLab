@@ -2118,6 +2118,7 @@ export const editorsUr = {
   "suggest.popLoading":
     "{countries} کی آبادی کا ڈیٹا ابھی سرور پر ڈاؤن لوڈ ہو رہا ہے۔ چند منٹ بعد دوبارہ کوشش کریں۔",
   "suggest.popUnavailable": "اس علاقے کا آبادی ڈیٹا نہیں: {reason}۔ GIS › آبادی میں آبادی کی تہہ درآمد کریں۔",
+  "suggest.openPopulation": "GIS › آبادی کھولیں",
   "suggest.problem.noTrips":
     "پورا کرنے کو کوئی سفر نہیں: طلب رن میں ایسے سفر نہیں جنہیں پبلک ٹرانسپورٹ بری طرح پورا کرے، یا علاقے میں کوئی نہیں رہتا۔",
   "suggest.problem.noCandidates":

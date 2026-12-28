@@ -2149,6 +2149,7 @@ export const editorsSw = {
     "Takwimu za idadi ya watu za {countries} bado zinapakuliwa kwenye seva. Jaribu tena baada ya dakika chache.",
   "suggest.popUnavailable":
     "Hakuna takwimu za idadi ya watu kwa eneo hili: {reason}. Leta tabaka la idadi ya watu katika GIS › Idadi ya watu.",
+  "suggest.openPopulation": "Fungua GIS › Idadi ya watu",
   "suggest.problem.noTrips":
     "Hakuna safari za kuhudumia: uendeshaji wa mahitaji hauorodheshi safari ambazo usafiri wa umma huhudumia vibaya, au hakuna anayeishi katika eneo.",
   "suggest.problem.noCandidates":

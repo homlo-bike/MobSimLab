@@ -2087,6 +2087,7 @@ export const editorsYo = {
     "Dátà iye ènìyàn fún {countries} ṣì ń wọlé sí olupin. Gbìyànjú lẹ́ẹ̀kan sí i lẹ́yìn ìṣẹ́jú díẹ̀.",
   "suggest.popUnavailable":
     "Kò sí dátà iye ènìyàn fún agbègbè yìí: {reason}. Gbé ìpele iye ènìyàn wọlé ní GIS › Iye ènìyàn.",
+  "suggest.openPopulation": "Ṣí GIS › Iye ènìyàn",
   "suggest.problem.noTrips":
     "Kò sí ìrìn-àjò láti sìn: ìṣiṣẹ́ ìbéèrè kò ka ìrìn-àjò tí ìrìnnà gbogbogbò kò sìn dáadáa, tàbí kò sí ẹni tó ń gbé agbègbè náà.",
   "suggest.problem.noCandidates":

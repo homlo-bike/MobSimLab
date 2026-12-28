@@ -73,6 +73,7 @@ import { ScenariosContext, useScenarios } from "../features/scenarios/useScenari
 import { SimulationFindingsProvider } from "../features/capacity/simulationFindings";
 import type { SimView } from "./SimulatorPanel";
 import type { GisView } from "./GisTools";
+import { showPreferencesSection } from "./prefsSection";
 import { STATIC_VIEWER } from "../static/mode";
 import { LiveSelectionContext, type Peer, type Selected, useProjectsFeed } from "../collab/live";
 import { peopleOf } from "../collab/PeopleBar";
@@ -772,6 +773,7 @@ export function Workspace({
           peerName={peerName}
           sim={sim}
           gis={gis}
+          setGis={setGis}
           selected={selected}
           line={line}
           depotsDoc={depotsDoc}
@@ -875,6 +877,15 @@ export function Workspace({
         {!onMap && tab === "tables" && (
           <TablesTab
             project={project}
+            // Only editors change the settings, so only they get the links to them.
+            onOpenPreferences={
+              editable
+                ? (section) => {
+                    showPreferencesSection(projectId, section);
+                    onTab("preferences");
+                  }
+                : undefined
+            }
             drawings={drawings}
             editable={editable}
             calculated={calculated}

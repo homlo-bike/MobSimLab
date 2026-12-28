@@ -2166,6 +2166,7 @@ export const editorsIt = {
     "I dati di popolazione per {countries} si stanno ancora scaricando sul server. Riprova tra qualche minuto.",
   "suggest.popUnavailable":
     "Non ci sono dati di popolazione per quest'area: {reason}. Importa un livello di popolazione in GIS › Popolazione.",
+  "suggest.openPopulation": "Apri GIS › Popolazione",
   "suggest.problem.noTrips":
     "Non ci sono spostamenti da servire: la simulazione della domanda non elenca spostamenti serviti male dal trasporto pubblico, oppure nell'area non vive nessuno.",
   "suggest.problem.noCandidates":

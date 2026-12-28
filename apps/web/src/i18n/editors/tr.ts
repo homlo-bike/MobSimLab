@@ -2109,6 +2109,7 @@ export const editorsTr = {
     "{countries} için nüfus verileri hâlâ sunucuya indiriliyor. Birkaç dakika sonra yeniden deneyin.",
   "suggest.popUnavailable":
     "Bu alan için nüfus verisi yok: {reason}. CBS › Nüfus bölümünden bir nüfus katmanı içe aktarın.",
+  "suggest.openPopulation": "CBS › Nüfus'u aç",
   "suggest.problem.noTrips":
     "Hizmet verilecek yolculuk yok: talep çalıştırması toplu taşımanın kötü hizmet verdiği bir yolculuk listelemiyor ya da alanda kimse yaşamıyor.",
   "suggest.problem.noCandidates":
