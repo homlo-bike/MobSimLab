@@ -54,7 +54,7 @@ export const guideId: Guide = [
     body: [
       "Pilih **Jalur rel** untuk merancang jalur trem, kereta ringan, metro, komuter, regional, antarkota, dan kecepatan tinggi sesuai skala: stasiun, rel, wesel, dan perlintasan.",
       "Pilih moda lebih dulu: lebar sepur, jarak antarrel, jari-jari lengkung, kelandaian, kecepatan, dan peron berasal darinya. Gambar stasiun, lalu rel di antaranya, dan tambahkan wesel di tempat jalur bertemu. Editor memeriksa gambar terhadap aturan desain moda saat Anda bekerja dan menampilkan ketinggian serta kelandaian di sepanjang rel.",
-      "Jalur layanan berjalan di atas rel: beri masing-masing haltenya, kereta, dan selang waktu, lalu **Terbitkan jadwal**. Jalur yang diterbitkan adalah yang dibaca oleh Simulator, Skema, dan Tabel.",
+      "Jalur layanan berjalan di atas rel: beri tiap jalur halte, kereta, dan selang waktunya, lalu tekan **Jalankan simulasi** di Sim Lab, yang merencanakan jadwalnya. Simulator, Skema, dan Tabel membaca jalur yang direncanakan.",
       "Alat lain dari plugin proyek, seperti kereta gantung, kapal feri, atau sepeda kargo, muncul di samping Jalur jalan dan Jalur rel.",
     ],
   },

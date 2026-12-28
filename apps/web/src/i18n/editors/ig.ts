@@ -279,7 +279,8 @@ export const editorsIg = {
   "rail.turnSlip": "Tụgharịa slip",
   "rail.stationN": "Ọdụ {id}",
   "rail.line.title": "Ahịrị ọrụ",
-  "rail.line.intro": "Ahịrị n'ụzọ a. Mepụta otu site n'ọrụ ahịrị ọrụ, mgbe ahụ bipụta iji hazie oge ya.",
+  "rail.line.intro":
+    "Ahịrị dị n'okporo ígwè a. Mepụta otu site na ngwá ahịrị; Ịgba ọsọ na Sim Lab na-ahazi usoro oge ya.",
   "rail.line.noStops": "Enwebeghị ebe nkwụsị",
   "rail.line.every": "kwa {every}",
   "rail.line.everyPeak": "elu {peak}, ala {offpeak}",
@@ -289,21 +290,28 @@ export const editorsIg = {
   "rail.line.trains.other": "ụgbọ oloko {count}",
   "rail.line.lines.other": "ahịrị {count}",
   "rail.line.new": "Ahịrị ọrụ ọhụrụ",
-  "rail.line.publish": "Bipụta usoro oge",
-  "rail.line.publishAgain": "Bipụta ọzọ",
-  "rail.line.fixFirst": "Dozie njehie n'okpuru Nyocha tupu ibipụta.",
-  "rail.line.fixFirstMenu": "Dozie njehie tupu ibipụta. Ha dị n'okpuru Nlele, bọtịnụ mgbịrịgba dị n'elu.",
-  "rail.line.stale": "Eserese ahụ agbanweela kemgbe ebipụtara ya. Bipụta ọzọ iji melite onye nhazi njem.",
+  "rail.line.fixFirst": "Dozie njehie ndị dị n'okpuru Nlele tupu ịgba ọsọ.",
+  "rail.line.fixFirstMenu": "Dozie njehie tupu ịgba ọsọ. Ha dị na Nlele, bọtịnụ mgbịrịgba n'elu.",
+  "rail.line.stale":
+    "Ihe osise agbanweela kemgbe ọsọ ikpeazụ. Gbaa ọsọ na Sim Lab iji hazie ụgbọ okporo ígwè ọzọ.",
   "rail.netcheck.run": "Lelee netwọk",
   "rail.netcheck.running": "Na-elele netwọk…",
   "rail.netcheck.hint":
-    "Na-elele ahịrị ọ bụla n'ụzọ e sere: ntụziaka abụọ n'ụzọ nke ntụziaka ha, ịtụgharị n'ọdụ ikpeazụ, na ebe ahịrị ọsọ nwere ike ịgafe nke nwayọ. Ibipụta na-agbakwunye nchekwa abalị, nchere n'ọdụ ikpeazụ na ikike nke akụkụ ahịrị ọ bụla (UIC 406).",
+    "Na-elele ahịrị ọ bụla n'okporo ígwè e sere: ụzọ abụọ n'okporo ígwè nke ụzọ ha, ntụgharị n'ọdụ ikpeazụ, na ebe ahịrị ka ọsọ nwere ike ịgafe nke dị nwayọ. Ịgba ọsọ na Sim Lab na-agbakwunye nkwụsị abalị, nchere n'ọdụ ikpeazụ na ikike nke akụkụ ọ bụla (UIC 406).",
   "rail.netcheck.clear": "Nlele netwọk: ọ dịghị ihe a chọtara maka ahịrị dị n'ụzọ.",
   "rail.netcheck.found": "Nlele netwọk: lee nlele ndị ahụ ({count}).",
   "rail.netcheck.failed": "Nlele netwọk dara: {error}",
   "rail.netcheck.layer2": "Ọrụ ahịrị",
   "rail.netcheck.layer3": "Ikike",
-  "rail.line.published": "Ebipụtara {lines} · {trips}. Bata ha na Ihe ịṅomi → Onye nhazi njem.",
+  "rail.line.published":
+    "Usoro oge nke ọsọ ikpeazụ: {lines} · {trips}. Banye ha na Simulator → Onye nhazi njem.",
+  "rail.run.saved": "Echekwala usoro oge: {trips}. Banye ha na Simulator → Onye nhazi njem.",
+  "rail.run.savedLost":
+    "Echekwala usoro oge: {trips}, {lost} enweghị ike ịga. Lee Ahịrị na ngwá okporo ígwè.",
+  "rail.run.failed": "Enweghị ike ịhazi usoro oge: {error}.",
+  "rail.run.dropped":
+    "Eserese gbanwere mgbe a na-ahazi ụgbọ okporo ígwè, ya mere e chekwaghị ihe ọ bụla. Gbaa ọzọ iji hazie ya.",
+  "rail.run.noTrack": "E chekwaghị usoro oge ọ bụla: ahịrị ndị ahụ enweghị okporo ígwè ha ga-agba na ya.",
   "rail.line.notes": "Ndetu",
   "rail.tdg.open": "Eserese oge na anya",
   "rail.tdg.title": "Eserese oge na anya · {line}",
@@ -324,7 +332,7 @@ export const editorsIg = {
   "rail.tdg.unplacedBy": "{trip} enweghị ike ịga: {reason} ({other} nọ n'ụzọ).",
   "rail.tdg.shiftedRow": "Ebugharịrị {trip} ({time}) {by} iji hapụ ụzọ maka ụgbọ ndị ọzọ.",
   "rail.tdg.noTrips": "Enweghị ụgbọ nke ahịrị a n'oge a.",
-  "rail.tdg.noData": "Bipụta usoro oge ọzọ iji hụ eserese ahịrị a.",
+  "rail.tdg.noData": "Gbaa ọsọ ọzọ na Sim Lab ka ị hụ eserese ahịrị a.",
   "rail.line.name": "Aha ahịrị",
   "rail.line.colour": "Agba ahịrị",
   "rail.line.stops": "Ebe nkwụsị",
@@ -1380,7 +1388,7 @@ export const editorsIg = {
   "jp.ferry": "Ụgbọ mmiri “{name}” (kwa {headway})",
   "jp.cableCar": "Ụgbọ eriri “{name}” (kwa {headway})",
   "jp.noTimetable":
-    "Enweghị usoro oge: dee ahịrị okporo ụzọ ma ọ bụ bipụta ahịrị okporo ígwè. Ha na-ejikọ n’ọdụ nwere otu aha.",
+    "Enweghị usoro oge ka: see ahịrị okporo ụzọ, ma ọ bụ gbaa ahịrị okporo ígwè na Sim Lab. Ha na-ejikọ n'ọdụ nwere otu aha.",
   "jp.gtfs.title": "Netwọk dị adị (GTFS)",
   "jp.gtfs.intro":
     "Bubata nri GTFS (zip) ka ị banye ụgbọ ala na ụgbọ oloko nke taa ya na ahịrị gị. A na-agụ otu ụbọchị ọrụ.",
@@ -1853,7 +1861,7 @@ export const editorsIg = {
   "capacity.loads.fits": "Onye ọ bụla nwere ohere.",
   "capacity.loads.missing": "Ọ dịghị onye na-abanye na {stops}.",
   "capacity.loads.none":
-    "Ọ dịghị ndị na-abanye n’ahịrị a. Bipụta ahịrị ka taabụ Tebụl mee atụmatụ, ma ọ bụ tinye ha n’okpuru Ndị na-abanye n’ọdụ ọ bụla.",
+    "Ọ dịghị onye banyere ahịrị a. Gbaa ọsọ na Sim Lab ka taabụ Tebụl mee atụmatụ, ma ọ bụ tinye ha n'okpuru Ndị banyere n'ọdụ ma ọ bụ nkwụsị ọ bụla.",
   "capacity.loads.editor": "Ịbanye kwa nkwụsị",
   "capacity.loads.editorHelp":
     "Ndị na-abanye n’ụbọchị ọrụ, ahịrị niile ọnụ. Hapụ ya efu iji atụmatụ taabụ Tebụl.",
@@ -2150,7 +2158,7 @@ export const editorsIg = {
   "acc.beforeGtfs":
     "Tupu: netwọk dị adị ewebatara site na GTFS (nri data {count}). Mgbe: ahịrị ọrụ na netwọk dị adị.",
   "acc.beforeWalk": "Tupu: ije ụkwụ naanị, n'ihi na ewebataghị netwọk dị adị site na GTFS. Mgbe: ahịrị ọrụ.",
-  "acc.drawFirst": "Buru ụzọ see ahịrị okporo ụzọ ma ọ bụ bipụta ahịrị ụgbọ oloko.",
+  "acc.drawFirst": "Buru ụzọ see ahịrị okporo ụzọ, ma ọ bụ gbaa ahịrị okporo ígwè na Sim Lab.",
   "acc.compute": "Gụọ ịnweta",
   "acc.computeAgain": "Gụọ ọzọ",
   "acc.step.zones": "Na-ebugo ndị mmadụ, ọrụ na ebe ógbè ndị ahụ…",

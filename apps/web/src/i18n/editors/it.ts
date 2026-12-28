@@ -301,7 +301,7 @@ export const editorsIt = {
   "rail.stationN": "Stazione {id}",
   "rail.line.title": "Servizi",
   "rail.line.intro":
-    "Linee su questo binario. Creane una con lo strumento linea di servizio, poi pubblica per pianificarne l’orario.",
+    "Linee su questo binario. Creane una con lo strumento linee; Esegui in Sim Lab pianifica il suo orario.",
   "rail.line.noStops": "Ancora nessuna fermata",
   "rail.line.every": "ogni {every}",
   "rail.line.everyPeak": "punta {peak}, morbida {offpeak}",
@@ -314,23 +314,29 @@ export const editorsIt = {
   "rail.line.lines.one": "{count} servizio",
   "rail.line.lines.other": "{count} servizi",
   "rail.line.new": "Nuovo servizio",
-  "rail.line.publish": "Pubblica l'orario",
-  "rail.line.publishAgain": "Pubblica di nuovo",
-  "rail.line.fixFirst": "Correggi gli errori delle verifiche prima di pubblicare.",
+  "rail.line.fixFirst": "Correggi gli errori in Controlli prima di eseguire.",
   "rail.line.fixFirstMenu":
-    "Correggi gli errori prima di pubblicare. Sono elencati in Controlli, il pulsante con la campanella in alto.",
+    "Correggi gli errori prima di eseguire. Sono elencati in Controlli, il pulsante a campana in alto.",
   "rail.line.stale":
-    "Il disegno è cambiato dopo la pubblicazione. Pubblica di nuovo per aggiornare il calcolo dei percorsi.",
+    "Il disegno è cambiato dall'ultima esecuzione. Esegui in Sim Lab per ripianificare i treni.",
   "rail.netcheck.run": "Verifica rete",
   "rail.netcheck.running": "Verifica della rete…",
   "rail.netcheck.hint":
-    "Verifica ogni linea sui binari disegnati: i due sensi sul binario del loro senso, l’inversione ai capolinea e i punti dove una linea più veloce può superare una più lenta. La pubblicazione aggiunge il ricovero notturno, le attese ai capolinea e la capacità di ogni tratta (UIC 406).",
+    "Controlla ogni linea sul binario disegnato: entrambe le direzioni sul binario della loro direzione, l'inversione ai capolinea e i punti in cui una linea più veloce può superarne una più lenta. Esegui in Sim Lab aggiunge il ricovero notturno, le attese ai capolinea e la capacità di ogni tratta (UIC 406).",
   "rail.netcheck.clear": "Verifica della rete: nulla trovato per le linee sui binari.",
   "rail.netcheck.found": "Verifica della rete: vedere Controlli ({count}).",
   "rail.netcheck.failed": "Controllo della rete non riuscito: {error}",
   "rail.netcheck.layer2": "Esercizio delle linee",
   "rail.netcheck.layer3": "Capacità",
-  "rail.line.published": "Pubblicati {lines} · {trips}. Viaggia in Simulatore → Viaggi.",
+  "rail.line.published":
+    "Orario dell'ultima esecuzione: {lines} · {trips}. Viaggiaci in Simulatore → Pianificatore di viaggio.",
+  "rail.run.saved": "Orario salvato: {trips}. Viaggiaci in Simulatore → Pianificatore di viaggio.",
+  "rail.run.savedLost":
+    "Orario salvato: {trips}, {lost} non hanno potuto circolare. Vedi Linee nello strumento ferroviario.",
+  "rail.run.failed": "Impossibile pianificare l'orario: {error}.",
+  "rail.run.dropped":
+    "Il disegno è cambiato durante la pianificazione, quindi non è stato salvato nulla. Esegui di nuovo per pianificarlo.",
+  "rail.run.noTrack": "Nessun orario salvato: le linee non hanno binari su cui circolare.",
   "rail.line.notes": "Note",
   "rail.tdg.open": "Grafico orario",
   "rail.tdg.title": "Grafico orario · {line}",
@@ -351,7 +357,7 @@ export const editorsIt = {
   "rail.tdg.unplacedBy": "{trip} non è potuto partire: {reason} ({other} è d'intralcio).",
   "rail.tdg.shiftedRow": "{trip} ({time}) spostato di {by} per lasciare spazio ad altri treni.",
   "rail.tdg.noTrips": "Nessun treno di questa linea in questa fascia.",
-  "rail.tdg.noData": "Pubblica di nuovo l'orario per vedere il grafico di questa linea.",
+  "rail.tdg.noData": "Esegui di nuovo in Sim Lab per vedere il grafico di questa linea.",
   "rail.line.name": "Nome del servizio",
   "rail.line.colour": "Colore del servizio",
   "rail.line.stops": "Fermate",
@@ -1434,7 +1440,7 @@ export const editorsIt = {
   "jp.ferry": "Traghetto “{name}” (ogni {headway})",
   "jp.cableCar": "Funivia “{name}” (ogni {headway})",
   "jp.noTimetable":
-    "Ancora nessun orario: disegna una linea stradale o pubblica linee ferroviarie. Si collegano nelle stazioni con lo stesso nome.",
+    "Nessun orario: disegna una linea stradale, o esegui le linee ferroviarie in Sim Lab. Si collegano nelle stazioni con lo stesso nome.",
   "jp.gtfs.title": "Rete esistente (GTFS)",
   "jp.gtfs.intro":
     "Importa un feed GTFS (zip) per viaggiare sugli autobus e treni attuali insieme alle tue linee. Si legge un giorno di servizio.",
@@ -1922,7 +1928,7 @@ export const editorsIt = {
   "capacity.loads.fits": "C’è posto per tutti.",
   "capacity.loads.missing": "Nessuna salita a {stops}.",
   "capacity.loads.none":
-    "Nessuna salita per questa linea. Pubblica le linee perché la scheda Tabelle le stimi, oppure inseriscile in Salite per stazione o fermata.",
+    "Nessuna salita per questa linea. Esegui in Sim Lab perché la scheda Tabelle le stimi, o inseriscile in Salite per stazione o fermata.",
   "capacity.loads.editor": "Salite per fermata",
   "capacity.loads.editorHelp":
     "Salite in un giorno feriale, tutte le linee insieme. Lascia vuoto per usare la stima della scheda Tabelle.",
@@ -2228,7 +2234,7 @@ export const editorsIt = {
     "Prima: la rete esistente importata da GTFS ({count} feed). Dopo: le linee del progetto e la rete esistente.",
   "acc.beforeWalk":
     "Prima: solo a piedi, perché nessuna rete esistente è importata da GTFS. Dopo: le linee del progetto.",
-  "acc.drawFirst": "Disegna prima una linea stradale o pubblica linee ferroviarie.",
+  "acc.drawFirst": "Disegna prima una linea stradale, o esegui le linee ferroviarie in Sim Lab.",
   "acc.compute": "Calcola l'accesso",
   "acc.computeAgain": "Calcola di nuovo",
   "acc.step.zones": "Caricamento di abitanti, posti di lavoro e luoghi delle zone…",

@@ -54,7 +54,7 @@ export const guideZu: Guide = [
     body: [
       "Khetha **Umzila kajantshi** ukudweba imizila yomahamba-phambili, ujantshi olula, isitimela sangaphansi komhlaba, sasemakhaya, sezifunda, sasemadolobheni nesisheshayo kakhulu ngesilinganiso: iziteshi, izitimela, izishintshi nezindawo zokuweqa.",
       "Qala ngokukhetha indlela yokuthutha: ububanzi bethrekhi, ibanga phakathi kwamathrekhi, ibanga lokugoba, izimambuka, isivinini namapulatifomu kuphuma lapho. Dweba iziteshi, bese ojantshi phakathi kwazo, uphinde wengeze izishintshi lapho imizila ihlangana khona. Umhleli ucwaninga umdwebo ngemithetho yokuklama yendlela yokuthutha ngenkathi usebenza futhi ukhombisa ubude nomthambeka eduze kwesitimela.",
-      "Imizila yesevisi igijima ngaphezu kwamathrekhi: unike ngayinye iziteshi zayo, izitimela nezikhawu, bese **Shicilela uhlelo lwezikhathi**. Imizila eshicilelwe iyiyona efundwa yisilingisi, imephu yesikimu namatafula.",
+      "Imizila yesevisi ihamba phezu komzila wesitimela: nika ngamunye izitobhi, isitimela nesikhawu, bese ucindezela **Qalisa ukulingisa** ku-Sim Lab, ehlela isimiso sayo. Isilingisi, Uhlelo namaThebula kufunda imizila ehleliwe.",
       "Amanye amathuluzi ezengezo zephrojekthi, njengesikebhe somshini wentambo, isikebhe noma ibhayisikili lempahla, avela eduze kwe-Umzila womgwaqo ne-Umzila kajantshi.",
     ],
   },

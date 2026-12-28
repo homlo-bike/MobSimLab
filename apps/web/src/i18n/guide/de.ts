@@ -54,7 +54,7 @@ export const guideDe: Guide = [
     body: [
       "Wählen Sie **Schienenlinie**, um Straßenbahn-, Stadtbahn-, U-Bahn-, S-Bahn-, Regional-, Fernverkehrs- und Hochgeschwindigkeitsstrecken maßstabsgetreu zu entwerfen: Stationen, Gleise, Weichen und Kreuzungen.",
       "Wählen Sie zuerst das Verkehrsmittel: Spurweite, Gleisabstand, Kurvenradien, Neigungen, Geschwindigkeiten und Bahnsteige ergeben sich daraus. Zeichnen Sie Stationen, dann Gleise dazwischen, und setzen Sie Weichen, wo sich Linien treffen. Der Editor prüft die Zeichnung beim Arbeiten an den Entwurfsregeln des Verkehrsmittels und zeigt Höhen und Neigungen entlang des Gleises.",
-      "Die Linien verkehren über die Gleise: Geben Sie jeder ihre Halte, ihren Zug und ihren Takt, dann **Fahrplan veröffentlichen**. Veröffentlichte Linien sind das, was der Simulator, das Schema und die Tabellen lesen.",
+      "Linien fahren über die Gleise: Geben Sie jeder Halte, Zug und Takt, dann drücken Sie **Simulation starten** in Sim Lab, das ihren Fahrplan plant. Die geplanten Linien lesen Simulator, Schema und Tabellen.",
       "Weitere Werkzeuge der Plugins des Projekts, etwa für Seilbahnen, Fähren oder Lastenräder, erscheinen neben Straßenlinie und Schienenlinie.",
     ],
   },

@@ -54,7 +54,7 @@ export const guideYo: Guide = [
     body: [
       "Yan **Ọ̀nà ojú irin** láti ṣe àwòrán àwọn ọ̀nà tírámù, ọkọ̀ ojú irin kékeré, mẹ́tírò, ìgbèríko, agbègbè, láàárín ìlú àti ọ̀nà tó yára gan-an ní ìwọ̀n: àwọn ibùdókọ̀, àwọn ojú irin, àwọn ayípadà àti àwọn ìkọjá.",
       "Yan ọ̀nà ìrìnnà ná: ìbú ojú irin, àlàfo ojú irin, ìlà ìkọ̀, àwọn ìtẹ̀sí, ìyára àti àwọn pẹpẹ ń wá láti ibẹ̀. Fa àwọn ibùdókọ̀, lẹ́yìn náà àwọn ojú irin láàárín wọn, kí o sì fi àwọn ayípadà kún ibi tí àwọn ọ̀nà bá ti pàdé. Olóòtú náà ń ṣàyẹ̀wò àwòrán náà pẹ̀lú àwọn òfin àwòrán ọ̀nà ìrìnnà náà bí o ṣe ń ṣiṣẹ́, ó sì ń fi gíga àti ìtẹ̀sí hàn lẹ́gbẹ̀ẹ́ ojú irin.",
-      "Àwọn ọ̀nà iṣẹ́ ń ṣiṣẹ́ lórí àwọn ojú irin: fún kọ̀ọ̀kan ní àwọn ibùdúró rẹ̀, ọkọ̀ ojú irin àti àlàfo ìgbéra, lẹ́yìn náà **Tẹ àkókò ìrìn jáde**. Àwọn ọ̀nà tí a tẹ̀ jáde ni Afarawé, Àwòrán àtòjọ àti Àwọn tábìlì ń kà.",
+      "Àwọn ìlà iṣẹ́ ń sáré lórí ojú irin: fún ọ̀kọ̀ọ̀kan ní àwọn ìdúró, ọkọ̀ àti àlàfo àkókò, lẹ́yìn náà tẹ **Ṣiṣẹ́ ìṣàfarawé** nínú Sim Lab, tó ń ṣètò àkókò wọn. Afarawé, Àwòrán ètò àti Tábìlì ń ka àwọn ìlà tí a ṣètò.",
       "Àwọn irinṣẹ́ mìíràn ti àwọn afikún iṣẹ́ àkànṣe, bíi ọkọ̀ okùn, ọkọ̀ ojú omi tàbí kẹ̀kẹ́ ẹrù, ń hàn lẹ́gbẹ̀ẹ́ Ọ̀nà òpópónà àti Ọ̀nà ojú irin.",
     ],
   },

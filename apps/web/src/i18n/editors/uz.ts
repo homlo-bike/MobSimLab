@@ -300,7 +300,7 @@ export const editorsUz = {
   "rail.stationN": "Stansiya {id}",
   "rail.line.title": "Xizmat liniyalari",
   "rail.line.intro":
-    "Ushbu yo‘ldagi liniyalar. Xizmat liniyasi vositasi bilan bittasini yarating, so‘ng jadvalini rejalashtirish uchun e’lon qiling.",
+    "Ushbu yo'ldagi liniyalar. Liniya vositasi bilan bittasini yarating; Sim Lab'da ishga tushirish uning jadvalini rejalaydi.",
   "rail.line.noStops": "Hali bekatlar yoʻq",
   "rail.line.every": "har {every}",
   "rail.line.everyPeak": "tig‘iz {peak}, tig‘iz emas {offpeak}",
@@ -313,24 +313,29 @@ export const editorsUz = {
   "rail.line.lines.one": "{count} ta liniya",
   "rail.line.lines.other": "{count} ta liniya",
   "rail.line.new": "Yangi xizmat liniyasi",
-  "rail.line.publish": "Jadvalni eʼlon qilish",
-  "rail.line.publishAgain": "Qayta eʼlon qilish",
-  "rail.line.fixFirst": "Eʼlon qilishdan oldin tekshiruv xatolarini tuzating.",
+  "rail.line.fixFirst": "Ishga tushirishdan oldin Tekshiruvlardagi xatolarni tuzating.",
   "rail.line.fixFirstMenu":
-    "Eʼlon qilishdan oldin xatolarni tuzating. Ular yuqoridagi qo'ng'iroqcha tugmasi, Tekshiruvlar ostida.",
+    "Ishga tushirishdan oldin xatolarni tuzating. Ular yuqoridagi qo'ng'iroq tugmasi — Tekshiruvlarda.",
   "rail.line.stale":
-    "Eʼlon qilingandan keyin chizma oʻzgardi. Safar rejalashtiruvchisini yangilash uchun qayta eʼlon qiling.",
+    "Chizma oxirgi ishga tushirishdan keyin o'zgardi. Poyezdlarni qayta rejalash uchun Sim Lab'ni ishga tushiring.",
   "rail.netcheck.run": "Tarmoqni tekshirish",
   "rail.netcheck.running": "Tarmoq tekshirilmoqda…",
   "rail.netcheck.hint":
-    "Chizilgan yo‘ldagi har bir liniyani tekshiradi: ikki yo‘nalish o‘z yo‘nalishi yo‘lida, oxirgi stansiyalarda orqaga burilish va tez liniya sekinini quvib o‘tishi mumkin bo‘lgan joylar. Nashr qilish tungi turish, oxirgi stansiyada kutish va har bir liniya qismining o‘tkazuvchanligini (UIC 406) qo‘shadi.",
+    "Chizilgan yo'ldagi har bir liniyani tekshiradi: o'z yo'nalishi yo'lida ikkala yo'nalish, oxirgi bekatlarda burilish va tezroq liniya sekinrog'ini quvib o'ta oladigan joylar. Sim Lab'da ishga tushirish tungi turishni, oxirgi bekatlardagi kutishni va har bir oraliq sig'imini (UIC 406) qo'shadi.",
   "rail.netcheck.clear": "Tarmoqni tekshirish: yo‘ldagi liniyalar uchun hech narsa topilmadi.",
   "rail.netcheck.found": "Tarmoqni tekshirish: tekshiruvlarni ko‘ring ({count}).",
   "rail.netcheck.failed": "Tarmoq tekshiruvi muvaffaqiyatsiz: {error}",
   "rail.netcheck.layer2": "Liniya ishi",
   "rail.netcheck.layer3": "O‘tkazuvchanlik",
   "rail.line.published":
-    "Eʼlon qilindi: {lines} · {trips}. Simulyator → Safar rejalashtiruvchisida ularda yuring.",
+    "Oxirgi ishga tushirish jadvali: {lines} · {trips}. Simulyator → Sayohat rejalovchida yuring.",
+  "rail.run.saved": "Jadval saqlandi: {trips}. Simulyator → Sayohat rejalovchida yuring.",
+  "rail.run.savedLost":
+    "Jadval saqlandi: {trips}, {lost} tasi yura olmadi. Temir yo'l vositasidagi Liniyalarni ko'ring.",
+  "rail.run.failed": "Jadvalni rejalab bo'lmadi: {error}.",
+  "rail.run.dropped":
+    "Chizma poyezdlar rejalashtirilayotganda o'zgardi, shuning uchun hech narsa saqlanmadi. Rejalashtirish uchun qayta ishga tushiring.",
+  "rail.run.noTrack": "Jadval saqlanmadi: liniyalarda yuradigan yo'l yo'q.",
   "rail.line.notes": "Eslatmalar",
   "rail.tdg.open": "Vaqt-masofa grafigi",
   "rail.tdg.title": "Vaqt-masofa grafigi · {line}",
@@ -350,7 +355,7 @@ export const editorsUz = {
   "rail.tdg.unplacedBy": "{trip} yura olmadi: {reason} ({other} yo'lda).",
   "rail.tdg.shiftedRow": "{trip} ({time}) boshqa poyezdlarga yo'l berish uchun {by} surildi.",
   "rail.tdg.noTrips": "Bu vaqtda bu yo'nalish poyezdlari yo'q.",
-  "rail.tdg.noData": "Bu yo'nalish grafigini ko'rish uchun jadvalni qayta e'lon qiling.",
+  "rail.tdg.noData": "Bu liniya grafigini ko'rish uchun Sim Lab'ni qayta ishga tushiring.",
   "rail.line.name": "Liniya nomi",
   "rail.line.colour": "Liniya rangi",
   "rail.line.stops": "Bekatlar",
@@ -1433,7 +1438,7 @@ export const editorsUz = {
   "jp.ferry": "Parom “{name}” (har {headway})",
   "jp.cableCar": "Osma yoʻl “{name}” (har {headway})",
   "jp.noTimetable":
-    "Hali jadval yo‘q: ko‘cha liniyasini chizing yoki temir yo‘l liniyalarini e’lon qiling. Ular bir xil nomli bekatlarda ulanadi.",
+    "Hali jadval yo'q: ko'cha liniyasini chizing yoki temir yo'l liniyalarini Sim Lab'da ishga tushiring. Ular nomi bir xil bekatlarda ulanadi.",
   "jp.gtfs.title": "Mavjud tarmoq (GTFS)",
   "jp.gtfs.intro":
     "Bugungi avtobus va poyezdlarda o‘z liniyalaringiz bilan birga yurish uchun GTFS lentasini (zip) import qiling. Bitta xizmat kuni o‘qiladi.",
@@ -1916,7 +1921,7 @@ export const editorsUz = {
   "capacity.loads.fits": "Hamma sig‘adi.",
   "capacity.loads.missing": "{stops} bekatida chiquvchi yo‘q.",
   "capacity.loads.none":
-    "Bu liniyada chiquvchi yo‘q. Jadvallar yorlig‘i baholashi uchun liniyalarni e’lon qiling yoki Bekat bo‘yicha chiquvchilar bo‘limiga kiriting.",
+    "Bu liniyada chiquvchilar yo'q. Jadvallar yorlig'i baholashi uchun Sim Lab'ni ishga tushiring yoki Bekat yoki bekatcha bo'yicha chiquvchilarga kiriting.",
   "capacity.loads.editor": "Bekat bo‘yicha chiqishlar",
   "capacity.loads.editorHelp":
     "Ish kunidagi chiquvchilar, barcha liniyalar birga. Bo‘sh qoldirilsa, Jadvallar yorlig‘i bahosi olinadi.",
@@ -2222,7 +2227,7 @@ export const editorsUz = {
     "Oldin: GTFS dan import qilingan mavjud tarmoq ({count} manba). Keyin: loyiha yo'nalishlari va mavjud tarmoq.",
   "acc.beforeWalk":
     "Oldin: faqat piyoda, chunki GTFS dan mavjud tarmoq import qilinmagan. Keyin: loyiha yo'nalishlari.",
-  "acc.drawFirst": "Avval ko'cha yo'nalishini chizing yoki temir yo'l yo'nalishlarini e'lon qiling.",
+  "acc.drawFirst": "Avval ko'cha liniyasini chizing yoki temir yo'l liniyalarini Sim Lab'da ishga tushiring.",
   "acc.compute": "Yetib borishni hisoblash",
   "acc.computeAgain": "Qayta hisoblash",
   "acc.step.zones": "Hududlarning aholisi, ish o'rinlari va joylari yuklanmoqda…",

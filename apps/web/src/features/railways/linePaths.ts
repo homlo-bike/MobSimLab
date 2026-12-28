@@ -146,9 +146,14 @@ export function serviceLinePaths(
   sectionTrains: readonly SectionTrains[],
   topology: unknown,
 ): Collection {
+  return linePathFeatures(doc, view, publishedLinePaths(doc, sectionTrains, topology));
+}
+
+/** Purpose: as `serviceLinePaths`, from the tracks each line's trains use as a timetable saved them. */
+export function linePathFeatures(doc: Network, view: RailView, paths: LinePaths): Collection {
   const colors = new Map((doc.lines ?? []).map((l) => [l.id, { color: l.color, name: l.name || l.id }]));
   const parts: SidedInput<Record<string, string>>[] = [];
-  for (const [line, stretches] of Object.entries(publishedLinePaths(doc, sectionTrains, topology).lines)) {
+  for (const [line, stretches] of Object.entries(paths.lines)) {
     const l = colors.get(line);
     if (!l) continue;
     for (const coords of stretchLines(stretches, view))

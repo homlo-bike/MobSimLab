@@ -54,7 +54,7 @@ export const guideIg: Guide = [
     body: [
       "Họrọ **Ụzọ ígwè** ka ị chepụta n'ụdị ihe e ji atụ ụzọ tram, ụgbọ ígwè dị mfe, metro, nke obodo nta, nke mpaghara, nke n'etiti obodo na nke ọsọ dị elu: ọdụ, ụzọ ígwè, ndị na-agbanwe ụzọ na ebe ịgafe.",
       "Buru ụzọ họrọ ụzọ njem: obosara ụzọ ígwè, oghere n'etiti ụzọ, radịọs ngbagọ, mkpọda, ọsọ na ikpo ọdụ si na ya pụta. Se ọdụ, mgbe ahụ ụzọ ígwè n'etiti ha, ma tinye ndị na-agbanwe ụzọ ebe ụzọ na-ezukọ. Onye ndezi na-enyocha eserese ahụ n'iwu nhazi nke ụzọ njem ahụ ka ị na-arụ ọrụ ma na-egosi ịdị elu na mkpọda n'akụkụ ụzọ ígwè.",
-      "Ụzọ ọrụ na-agba n'elu ụzọ ígwè: nye nke ọ bụla ebe nkwụsị ya, ụgbọ ígwè na oghere njem, mgbe ahụ **Bipụta usoro oge**. Ụzọ ndị e bipụtara bụ ihe Ihe ịṅomi, Maapụ eserese na Tebụl na-agụ.",
+      "Ahịrị ọrụ na-agba n'elu okporo ígwè: nye nke ọ bụla nkwụsị, ụgbọ na oge n'etiti ha, wee pịa **Gbaa ịme ka ọ dị ka** na Sim Lab, nke na-ahazi usoro oge ha. Simulator, Eserese na Tebụl na-agụ ahịrị a haziri.",
       "Ngwa ndị ọzọ nke ngwa mgbakwunye ọrụ ahụ, dị ka ụgbọ eriri, ụgbọ mmiri ma ọ bụ igwe kwụ ụtọ ibu, na-apụta n'akụkụ Ụzọ okporo ụzọ na Ụzọ ígwè.",
     ],
   },
