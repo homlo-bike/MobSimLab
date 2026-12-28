@@ -37,9 +37,16 @@ function km(v: number | null): string {
   return v === null || !Number.isFinite(v) ? "–" : `${formatDecimal(v, 1)} km`;
 }
 
-/** Purpose: the stop names the planner can type boardings for: the network's and the run's, sorted. */
-function stopNames(timetable: Timetable | null, result: DemandResult | null): string[] {
-  const names = new Set<string>();
+/**
+ * Purpose: the stop names the planner can type boardings for: the network's, the run's and those already
+ * typed (so boardings of a stop since removed can still be cleared), sorted.
+ */
+function stopNames(
+  timetable: Timetable | null,
+  result: DemandResult | null,
+  typed: Boardings | undefined,
+): string[] {
+  const names = new Set<string>(Object.keys(typed ?? {}));
   for (const s of timetable?.stops ?? []) if (s.stop_name) names.add(s.stop_name);
   for (const s of Object.values(result?.transit.stops ?? {})) if (s.name) names.add(s.name);
   return [...names].sort((a, b) => a.localeCompare(b));
@@ -57,10 +64,12 @@ function FitRows({
   stats,
   label,
   rowsKey,
+  hasRun,
 }: {
   stats: FitStats;
   label: string;
   rowsKey: "fit.rows" | "fit.rowsTyped";
+  hasRun: boolean;
 }) {
   const { t } = useI18n();
   if (!stats.rows.length) return null;
@@ -72,7 +81,7 @@ function FitRows({
         {label} · {t(rowsKey, { n: stats.rows.length })}
       </summary>
       <div className="mt-2 max-h-96 overflow-auto">
-        <table className="min-w-full text-sm">
+        <table className="min-w-full text-sm" aria-label={label}>
           <thead>
             <tr className="border-b border-slate-200">
               <th className={th}>{t("fit.col.item")}</th>
@@ -89,7 +98,9 @@ function FitRows({
                   <span className="block text-xs text-slate-600">{t(`fit.kind.${r.kind}`)}</span>
                 </td>
                 <td className={num}>{figure(r.observed)}</td>
-                <td className={num}>{r.modelled === null ? t("fit.notInRun") : figure(r.modelled)}</td>
+                <td className={num}>
+                  {r.modelled === null && hasRun ? t("fit.notInRun") : figure(r.modelled)}
+                </td>
                 <td
                   className={`${num} ${r.geh !== null && r.geh >= 5 ? "font-semibold text-amber-800" : ""}`}
                 >
@@ -135,7 +146,7 @@ export function FitSection({
     () => fitReport(result, demand?.observed ?? null, boardings ?? null, hours),
     [result, demand?.observed, boardings, hours],
   );
-  const names = useMemo(() => stopNames(timetable, result), [timetable, result]);
+  const names = useMemo(() => stopNames(timetable, result, boardings), [timetable, result, boardings]);
   const estimate = useMemo(() => boardingsByName(result), [result]);
   const counts = demand?.observed?.counts ?? [];
   const sets = [
@@ -149,13 +160,15 @@ export function FitSection({
   const saveCounts = (next: DemandDoc["observed"]) =>
     onDemand?.({ ...(demand ?? { source: "auto" }), observed: next });
   const upload = async (f: File) => {
-    const text = typeof f.text === "function" ? await f.text() : await new Response(f).text();
+    let text = "";
+    try {
+      text = typeof f.text === "function" ? await f.text() : await new Response(f).text();
+    } catch {
+      // An unreadable file reads as an empty one: "0 counts read", and nothing saved.
+    }
     const r = parseCountsCsv(text);
     if (r.counts.length) saveCounts({ ...(demand?.observed ?? {}), counts: r.counts.slice(0, MAX_COUNTS) });
-    setNotes([
-      ...(r.counts.length ? [tNow("dem.countsRead", { count: r.counts.length, file: f.name })] : []),
-      ...r.errors,
-    ]);
+    setNotes([tNow("dem.countsRead", { count: r.counts.length, file: f.name }), ...r.errors]);
   };
 
   return (
@@ -199,7 +212,13 @@ export function FitSection({
         </div>
       )}
       {sets.map((s) => (
-        <FitRows key={s.rowsKey} stats={s.stats} label={s.label} rowsKey={s.rowsKey} />
+        <FitRows
+          key={s.rowsKey}
+          stats={s.stats}
+          label={s.label}
+          rowsKey={s.rowsKey}
+          hasRun={report.has_run}
+        />
       ))}
       {(sharesObserved || carObserved) && (
         <div className="mt-4 overflow-x-auto">
@@ -238,7 +257,7 @@ export function FitSection({
       {onDemand && (
         <div className="mt-4">
           <div className="flex flex-wrap items-center gap-2">
-            <label className="btn min-h-11 cursor-pointer">
+            <label className="btn min-h-11 cursor-pointer outline-offset-2 outline-blue-700 has-[input:focus-visible]:outline-2">
               {t("fit.upload")}
               <input
                 type="file"

@@ -47,6 +47,8 @@ describe("the fit report in the Tables tab", () => {
     expect(typed.textContent).toContain("1 of 2");
     expect(screen.getByText(/Each stop \(2\)/)).toBeTruthy();
     expect(screen.getByText("Not in run")).toBeTruthy();
+    // A stop typed before but no longer in the network or the run can still be cleared.
+    expect((screen.getByLabelText("Nowhere") as HTMLInputElement).value).toBe("50");
   });
 
   it("saves the counts of an uploaded CSV in place of the earlier ones, and can remove them", async () => {
