@@ -1,0 +1,4485 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GLO-30 terrain job (demJob) > fails when no source gives any cell, and on a refusal > errors 1`] = `
+[
+  {
+    "message": "No source gave heights for Copernicus_DSM_COG_10_N50_00_E007_00_DEM",
+    "status": 502,
+  },
+  {
+    "message": "forbidden",
+    "status": 403,
+  },
+]
+`;
+
+exports[`GLO-30 terrain job (demJob) > fails when no source gives any cell, and on a refusal > log 1`] = `
+[
+  [
+    {
+      "params": [
+        null,
+        false,
+        "{"step":"download","done":0,"total":1}",
+        "22222222-2222-4222-8222-222222222222",
+      ],
+      "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+    },
+    {
+      "args": [
+        "Copernicus_DSM_COG_10_N50_00_E007_00_DEM",
+        [
+          6.9,
+          49.9,
+          8.1,
+          50.1,
+        ],
+      ],
+      "call": "glo30.window",
+    },
+    {
+      "warn": "Run 22222222-2222-4222-8222-222222222222: no heights for Copernicus_DSM_COG_10_N50_00_E007_00_DEM: bucket unavailable",
+    },
+  ],
+  [
+    {
+      "params": [
+        null,
+        false,
+        "{"step":"download","done":0,"total":1}",
+        "22222222-2222-4222-8222-222222222222",
+      ],
+      "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+    },
+    {
+      "args": [
+        "Copernicus_DSM_COG_10_N50_00_E007_00_DEM",
+        [
+          6.9,
+          49.9,
+          8.1,
+          50.1,
+        ],
+      ],
+      "call": "glo30.window",
+    },
+  ],
+]
+`;
+
+exports[`GLO-30 terrain job (demJob) > lists a cell no source gives and imports the others > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":0,"total":2}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N50_00_E007_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+  {
+    "warn": "Run 22222222-2222-4222-8222-222222222222: Copernicus_DSM_COG_10_N50_00_E007_00_DEM: bucket unavailable. Reading the cell from Terrain Tiles instead.",
+  },
+  {
+    "args": [
+      [
+        7,
+        50,
+        8,
+        50.1,
+      ],
+    ],
+    "call": "terrainTiles.window",
+  },
+  {
+    "warn": "Run 22222222-2222-4222-8222-222222222222: no heights for Copernicus_DSM_COG_10_N50_00_E007_00_DEM: terrain tiles unavailable",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":1,"total":2}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N50_00_E008_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      0,
+      3,
+      3,
+      7.3001,
+      50.0499,
+      0.0002,
+      0.0002,
+      "<37 bytes 7ec6ecca6a>",
+      7.3,
+      50.0494,
+      7.300599999999999,
+      50.050000000000004,
+    ],
+    "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"cells":2,"cellsWithoutData":0,"cellsFromFallback":0,"tiles":1,"pixels":9,"pieces":2,"missing":[{"piece":"dem_cell","name":"Copernicus_DSM_COG_10_N50_00_E007_00_DEM"}]}",
+      "{"id":"copernicus_glo30","name":"Copernicus DEM GLO-30","kind":"DSM","note":"Surface model: heights include buildings and tree canopy. Heights are metres above the EGM2008 geoid.","resolutionM":30,"verticalAccuracyM":4,"verticalAccuracyNote":"Absolute vertical accuracy better than 4 m (90 % linear error), worse in steep terrain and forest.","url":"https://doi.org/10.5270/ESA-c5d3d65","licence":"© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Free use under the Copernicus DEM licence.","retrievedAt":"2026-12-28T12:00:00.000Z"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "dem",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+]
+`;
+
+exports[`GLO-30 terrain job (demJob) > reads a cell GLO-30 cannot give from Terrain Tiles, and names that source > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":0,"total":1}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N50_00_E007_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+  {
+    "warn": "Run 22222222-2222-4222-8222-222222222222: Copernicus_DSM_COG_10_N50_00_E007_00_DEM: bucket unavailable. Reading the cell from Terrain Tiles instead.",
+  },
+  {
+    "args": [
+      [
+        7,
+        50,
+        8,
+        50.1,
+      ],
+    ],
+    "call": "terrainTiles.window",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      0,
+      2,
+      2,
+      7.3001,
+      50.0499,
+      0.0002,
+      0.0002,
+      "<24 bytes 29dbff806f>",
+      7.3,
+      50.0496,
+      7.3004,
+      50.050000000000004,
+    ],
+    "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"cells":1,"cellsWithoutData":0,"cellsFromFallback":1,"tiles":1,"pixels":4,"pieces":1}",
+      "{"id":"terrain_tiles","name":"Terrain Tiles on AWS","kind":"DEM","note":"Fallback used because the Copernicus DEM could not be read. Terrain Tiles combine SRTM, GMTED, ETOPO1 and national elevation models; most places outside the US and Europe come from SRTM.","resolutionM":30,"verticalAccuracyM":16,"verticalAccuracyNote":"SRTM absolute vertical accuracy is specified as 16 m (90 % linear error).","url":"https://registry.opendata.aws/terrain-tiles/","licence":"Terrain Tiles by Mapzen (Linux Foundation); sources and their attributions: https://github.com/tilezen/joerd/blob/master/docs/attribution.md","retrievedAt":"2026-12-28T12:00:00.000Z"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "dem",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+]
+`;
+
+exports[`GLO-30 terrain job (demJob) > reads every cell of the box for an import from before polygons > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":0,"total":6}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N49_00_E006_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      0,
+      3,
+      3,
+      7.3001,
+      50.0499,
+      0.0002,
+      0.0002,
+      "<37 bytes 7ec6ecca6a>",
+      7.3,
+      50.0494,
+      7.300599999999999,
+      50.050000000000004,
+    ],
+    "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":1,"total":6}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N49_00_E007_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      0,
+      3,
+      3,
+      7.3001,
+      50.0499,
+      0.0002,
+      0.0002,
+      "<37 bytes 7ec6ecca6a>",
+      7.3,
+      50.0494,
+      7.300599999999999,
+      50.050000000000004,
+    ],
+    "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":2,"total":6}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N49_00_E008_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      0,
+      3,
+      3,
+      7.3001,
+      50.0499,
+      0.0002,
+      0.0002,
+      "<37 bytes 7ec6ecca6a>",
+      7.3,
+      50.0494,
+      7.300599999999999,
+      50.050000000000004,
+    ],
+    "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":3,"total":6}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N50_00_E006_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      0,
+      3,
+      3,
+      7.3001,
+      50.0499,
+      0.0002,
+      0.0002,
+      "<37 bytes 7ec6ecca6a>",
+      7.3,
+      50.0494,
+      7.300599999999999,
+      50.050000000000004,
+    ],
+    "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":4,"total":6}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N50_00_E007_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      0,
+      3,
+      3,
+      7.3001,
+      50.0499,
+      0.0002,
+      0.0002,
+      "<37 bytes 7ec6ecca6a>",
+      7.3,
+      50.0494,
+      7.300599999999999,
+      50.050000000000004,
+    ],
+    "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":5,"total":6}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N50_00_E008_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      0,
+      3,
+      3,
+      7.3001,
+      50.0499,
+      0.0002,
+      0.0002,
+      "<37 bytes 7ec6ecca6a>",
+      7.3,
+      50.0494,
+      7.300599999999999,
+      50.050000000000004,
+    ],
+    "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"cells":6,"cellsWithoutData":0,"cellsFromFallback":0,"tiles":6,"pixels":54,"pieces":6}",
+      "{"id":"copernicus_glo30","name":"Copernicus DEM GLO-30","kind":"DSM","note":"Surface model: heights include buildings and tree canopy. Heights are metres above the EGM2008 geoid.","resolutionM":30,"verticalAccuracyM":4,"verticalAccuracyNote":"Absolute vertical accuracy better than 4 m (90 % linear error), worse in steep terrain and forest.","url":"https://doi.org/10.5270/ESA-c5d3d65","licence":"© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Free use under the Copernicus DEM licence.","retrievedAt":"2026-12-28T12:00:00.000Z"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "dem",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+]
+`;
+
+exports[`GLO-30 terrain job (demJob) > reads the cells the polygons touch and stores their tiles > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":0,"total":2}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N50_00_E007_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      0,
+      3,
+      3,
+      7.3001,
+      50.0499,
+      0.0002,
+      0.0002,
+      "<37 bytes 7ec6ecca6a>",
+      7.3,
+      50.0494,
+      7.300599999999999,
+      50.050000000000004,
+    ],
+    "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":1,"total":2}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N50_00_E008_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"cells":2,"cellsWithoutData":1,"cellsFromFallback":0,"tiles":1,"pixels":9,"pieces":2}",
+      "{"id":"copernicus_glo30","name":"Copernicus DEM GLO-30","kind":"DSM","note":"Surface model: heights include buildings and tree canopy. Heights are metres above the EGM2008 geoid.","resolutionM":30,"verticalAccuracyM":4,"verticalAccuracyNote":"Absolute vertical accuracy better than 4 m (90 % linear error), worse in steep terrain and forest.","url":"https://doi.org/10.5270/ESA-c5d3d65","licence":"© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Free use under the Copernicus DEM licence.","retrievedAt":"2026-12-28T12:00:00.000Z"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "dem",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+]
+`;
+
+exports[`GLO-30 terrain job (demJob) > stops when cancelled, also while a cell fails > errors 1`] = `
+[
+  "Cancelled",
+  "bucket unavailable",
+]
+`;
+
+exports[`GLO-30 terrain job (demJob) > stops when cancelled, also while a cell fails > log 1`] = `
+[
+  [
+    {
+      "params": [
+        null,
+        false,
+        "{"step":"download","done":0,"total":2}",
+        "22222222-2222-4222-8222-222222222222",
+      ],
+      "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+    },
+    {
+      "args": [
+        "Copernicus_DSM_COG_10_N50_00_E007_00_DEM",
+        [
+          6.9,
+          49.9,
+          8.1,
+          50.1,
+        ],
+      ],
+      "call": "glo30.window",
+    },
+    {
+      "params": [
+        "11111111-1111-4111-8111-111111111111",
+        "22222222-2222-4222-8222-222222222222",
+        0,
+        3,
+        3,
+        7.3001,
+        50.0499,
+        0.0002,
+        0.0002,
+        "<37 bytes 7ec6ecca6a>",
+        7.3,
+        50.0494,
+        7.300599999999999,
+        50.050000000000004,
+      ],
+      "sql": "INSERT INTO geo.dem_tile (project_id, import_id, priority, width, height, origin_lon, origin_lat, step_lon, step_lat, data, envelope) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, ST_MakeEnvelope($11, $12, $13, $14, 4326))",
+    },
+  ],
+  [
+    {
+      "params": [
+        null,
+        false,
+        "{"step":"download","done":0,"total":1}",
+        "22222222-2222-4222-8222-222222222222",
+      ],
+      "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+    },
+    {
+      "args": [
+        "Copernicus_DSM_COG_10_N50_00_E007_00_DEM",
+        [
+          6.9,
+          49.9,
+          8.1,
+          50.1,
+        ],
+      ],
+      "call": "glo30.window",
+    },
+  ],
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > does not list a region whose download failed otherwise, it fails the import > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      {
+        "id": "cyprus",
+        "name": "Cyprus",
+      },
+      false,
+    ],
+    "call": "geofabrik.download",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":10}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > downloads one Geofabrik region, cuts it to full and main-roads polygons in one read, and loads it > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      {
+        "id": "rheinland-pfalz",
+        "name": "Rheinland-Pfalz",
+      },
+      false,
+    ],
+    "call": "geofabrik.download",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":10}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/rheinland-pfalz.osm.pbf",
+      [
+        {
+          "output": "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main-raw.osm.pbf",
+          "polygons": "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7.1,50.1],[7.119999999999999,50.1],[7.119999999999999,50.120000000000005],[7.1,50.120000000000005],[7.1,50.1]]]]}}]}",
+        },
+        {
+          "output": "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/full.osm.pbf",
+          "polygons": "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
+        },
+      ],
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/cuts.json",
+    ],
+    "call": "osmium.extractPolygonsTogether",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main-raw.osm.pbf",
+      [
+        "w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link",
+        "r/type=restriction",
+        "w/railway=rail,light_rail,tram,subway,narrow_gauge,monorail,funicular,construction,disused,abandoned,preserved",
+        "w/natural=coastline",
+      ],
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main.osm.pbf",
+    ],
+    "call": "osmium.tagsFilter",
+  },
+  {
+    "args": [
+      [
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/full.osm.pbf",
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main.osm.pbf",
+      ],
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/part-0.osm.pbf",
+    ],
+    "call": "osmium.merge",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/rheinland-pfalz.osm.pbf",
+    ],
+    "call": "osmium.dataTimestamp",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_lock($1)",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+      {
+        "db": {
+          "host": "db",
+          "name": "mobsimlab",
+          "password": "<password>",
+          "port": 5432,
+          "user": "mobsimlab_app",
+        },
+        "planned": false,
+        "schema": "geo_stage",
+      },
+    ],
+    "call": "osm2pgsql",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_road" (project_id, import_id, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom" FROM "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_rail" (project_id, import_id, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom" FROM "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_building" (project_id, import_id, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom" FROM "geo_stage"."osm_building"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_landuse" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_water" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_water"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_pt" (project_id, import_id, "osm_type", "osm_id", "tags", "name", "kind", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "name", "kind", "geom" FROM "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_poi" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "name", "geom" FROM "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_barrier" (project_id, import_id, "osm_type", "osm_id", "tags", "barrier", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "barrier", "geom" FROM "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_place" (project_id, import_id, "osm_type", "osm_id", "tags", "place", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "place", "name", "geom" FROM "geo_stage"."osm_place"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_structure" (project_id, import_id, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom" FROM "geo_stage"."osm_structure"",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_building"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_water"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_place"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_structure"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm2pgsql_properties"",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_unlock($1)",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"pieces":1,"extractBytes":8,"rows":{"osm_way_road":3,"osm_way_rail":3,"osm_building":3,"osm_landuse":3,"osm_water":3,"osm_pt":3,"osm_poi":3,"osm_barrier":3,"osm_place":3,"osm_structure":3}}",
+      "{"name":"OpenStreetMap","url":"https://www.openstreetmap.org/copyright","licence":"© OpenStreetMap contributors, ODbL 1.0","retrievedAt":"2026-12-28T12:00:00.000Z","dataTimestamp":"2026-12-21T21:00:00Z","via":"Geofabrik: Rheinland-Pfalz","tagMapping":"tools/osm/tag_mapping.lua v3"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "osm",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/rheinland-pfalz.osm.pbf",
+    ],
+    "call": "geofabrik.release",
+  },
+  {
+    "args": [],
+    "call": "geofabrik.prune",
+  },
+  {
+    "log": "Removed downloaded OpenStreetMap regions old-region; 5 MB kept",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > fails when a tile cannot be sorted, once every sort under way has ended > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"merge"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > fails when no Overpass server gives any tile > error 1`] = `
+{
+  "message": "No Overpass server gave any tile of the area",
+  "name": "Error",
+  "status": 502,
+}
+`;
+
+exports[`OpenStreetMap import job (osmJob) > fails when no Overpass server gives any tile > log 1`] = `[]`;
+
+exports[`OpenStreetMap import job (osmJob) > fails when no server gives any region of an area too large for Overpass > error 1`] = `
+{
+  "message": "No server gave the OpenStreetMap file of Cyprus",
+  "status": 502,
+}
+`;
+
+exports[`OpenStreetMap import job (osmJob) > fails when no server gives any region of an area too large for Overpass > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      {
+        "id": "cyprus",
+        "name": "Cyprus",
+      },
+      false,
+    ],
+    "call": "geofabrik.download",
+  },
+  {
+    "warn": "Run 22222222-2222-4222-8222-222222222222: No server gave cyprus",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":10}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > imports a project file's extract and keeps the Source the saved import had > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/uploads/restored.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/uploads/restored.osm.pbf",
+    ],
+    "call": "osmium.dataTimestamp",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_lock($1)",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+      {
+        "db": {
+          "host": "db",
+          "name": "mobsimlab",
+          "password": "<password>",
+          "port": 5432,
+          "user": "mobsimlab_app",
+        },
+        "planned": true,
+        "schema": "geo_stage",
+      },
+    ],
+    "call": "osm2pgsql",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_road" (project_id, import_id, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom" FROM "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_rail" (project_id, import_id, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom" FROM "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_building" (project_id, import_id, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom" FROM "geo_stage"."osm_building"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_landuse" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_water" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_water"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_pt" (project_id, import_id, "osm_type", "osm_id", "tags", "name", "kind", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "name", "kind", "geom" FROM "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_poi" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "name", "geom" FROM "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_barrier" (project_id, import_id, "osm_type", "osm_id", "tags", "barrier", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "barrier", "geom" FROM "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_place" (project_id, import_id, "osm_type", "osm_id", "tags", "place", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "place", "name", "geom" FROM "geo_stage"."osm_place"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_structure" (project_id, import_id, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom" FROM "geo_stage"."osm_structure"",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_building"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_water"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_place"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_structure"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm2pgsql_properties"",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_unlock($1)",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"extractBytes":73,"rows":{"osm_way_road":3,"osm_way_rail":3,"osm_building":3,"osm_landuse":3,"osm_water":3,"osm_pt":3,"osm_poi":3,"osm_barrier":3,"osm_place":3,"osm_structure":3}}",
+      "{"retrievedAt":"2026-11-01T08:00:00Z","via":"Geofabrik: Syria","dataTimestamp":"2026-10-31T21:00:00Z","name":"OpenStreetMap","url":"https://www.openstreetmap.org/copyright","licence":"© OpenStreetMap contributors, ODbL 1.0","fromProjectFile":true,"tagMapping":"tools/osm/tag_mapping.lua v3"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "osm",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > imports an uploaded file, naming it as the source > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/uploads/up.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/uploads/up.osm.pbf",
+    ],
+    "call": "osmium.dataTimestamp",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_lock($1)",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+      {
+        "db": {
+          "host": "db",
+          "name": "mobsimlab",
+          "password": "<password>",
+          "port": 5432,
+          "user": "mobsimlab_app",
+        },
+        "planned": false,
+        "schema": "geo_stage",
+      },
+    ],
+    "call": "osm2pgsql",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_road" (project_id, import_id, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom" FROM "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_rail" (project_id, import_id, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom" FROM "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_building" (project_id, import_id, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom" FROM "geo_stage"."osm_building"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_landuse" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_water" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_water"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_pt" (project_id, import_id, "osm_type", "osm_id", "tags", "name", "kind", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "name", "kind", "geom" FROM "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_poi" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "name", "geom" FROM "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_barrier" (project_id, import_id, "osm_type", "osm_id", "tags", "barrier", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "barrier", "geom" FROM "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_place" (project_id, import_id, "osm_type", "osm_id", "tags", "place", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "place", "name", "geom" FROM "geo_stage"."osm_place"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_structure" (project_id, import_id, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom" FROM "geo_stage"."osm_structure"",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_building"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_water"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_place"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_structure"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm2pgsql_properties"",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_unlock($1)",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"extractBytes":66,"rows":{"osm_way_road":3,"osm_way_rail":3,"osm_building":3,"osm_landuse":3,"osm_water":3,"osm_pt":3,"osm_poi":3,"osm_barrier":3,"osm_place":3,"osm_structure":3}}",
+      "{"name":"OpenStreetMap","url":"https://www.openstreetmap.org/copyright","licence":"© OpenStreetMap contributors, ODbL 1.0","retrievedAt":"2026-12-28T12:00:00.000Z","dataTimestamp":"2026-12-21T21:00:00Z","via":"Uploaded file town.osm.pbf","tagMapping":"tools/osm/tag_mapping.lua v3"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "osm",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > imports the regions it got and lists a region no server gives, when the area is too large for Overpass > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      {
+        "id": "cyprus",
+        "name": "Cyprus",
+      },
+      false,
+    ],
+    "call": "geofabrik.download",
+  },
+  {
+    "warn": "Run 22222222-2222-4222-8222-222222222222: No server gave cyprus",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":10}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      {
+        "id": "syria",
+        "name": "Syria",
+      },
+      false,
+    ],
+    "call": "geofabrik.download",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":10}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/part-1.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+    ],
+    "call": "osmium.dataTimestamp",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_lock($1)",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+      {
+        "db": {
+          "host": "db",
+          "name": "mobsimlab",
+          "password": "<password>",
+          "port": 5432,
+          "user": "mobsimlab_app",
+        },
+        "planned": false,
+        "schema": "geo_stage",
+      },
+    ],
+    "call": "osm2pgsql",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_road" (project_id, import_id, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom" FROM "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_rail" (project_id, import_id, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom" FROM "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_building" (project_id, import_id, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom" FROM "geo_stage"."osm_building"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_landuse" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_water" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_water"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_pt" (project_id, import_id, "osm_type", "osm_id", "tags", "name", "kind", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "name", "kind", "geom" FROM "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_poi" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "name", "geom" FROM "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_barrier" (project_id, import_id, "osm_type", "osm_id", "tags", "barrier", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "barrier", "geom" FROM "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_place" (project_id, import_id, "osm_type", "osm_id", "tags", "place", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "place", "name", "geom" FROM "geo_stage"."osm_place"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_structure" (project_id, import_id, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom" FROM "geo_stage"."osm_structure"",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_building"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_water"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_place"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_structure"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm2pgsql_properties"",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_unlock($1)",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"pieces":2,"missing":[{"piece":"osm_region","name":"Cyprus"}],"extractBytes":71,"rows":{"osm_way_road":3,"osm_way_rail":3,"osm_building":3,"osm_landuse":3,"osm_water":3,"osm_pt":3,"osm_poi":3,"osm_barrier":3,"osm_place":3,"osm_structure":3}}",
+      "{"name":"OpenStreetMap","url":"https://www.openstreetmap.org/copyright","licence":"© OpenStreetMap contributors, ODbL 1.0","retrievedAt":"2026-12-28T12:00:00.000Z","dataTimestamp":"2026-12-21T21:00:00Z","via":"Geofabrik: Syria","tagMapping":"tools/osm/tag_mapping.lua v3"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "osm",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+    ],
+    "call": "geofabrik.release",
+  },
+  {
+    "args": [],
+    "call": "geofabrik.prune",
+  },
+  {
+    "log": "Removed downloaded OpenStreetMap regions old-region; 5 MB kept",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > imports the whole file of an import from before polygons > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/uploads/old.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/uploads/old.osm.pbf",
+    ],
+    "call": "osmium.dataTimestamp",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_lock($1)",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+      {
+        "db": {
+          "host": "db",
+          "name": "mobsimlab",
+          "password": "<password>",
+          "port": 5432,
+          "user": "mobsimlab_app",
+        },
+        "planned": false,
+        "schema": "geo_stage",
+      },
+    ],
+    "call": "osm2pgsql",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_road" (project_id, import_id, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom" FROM "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_rail" (project_id, import_id, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom" FROM "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_building" (project_id, import_id, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom" FROM "geo_stage"."osm_building"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_landuse" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_water" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_water"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_pt" (project_id, import_id, "osm_type", "osm_id", "tags", "name", "kind", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "name", "kind", "geom" FROM "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_poi" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "name", "geom" FROM "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_barrier" (project_id, import_id, "osm_type", "osm_id", "tags", "barrier", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "barrier", "geom" FROM "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_place" (project_id, import_id, "osm_type", "osm_id", "tags", "place", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "place", "name", "geom" FROM "geo_stage"."osm_place"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_structure" (project_id, import_id, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom" FROM "geo_stage"."osm_structure"",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_building"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_water"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_place"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_structure"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm2pgsql_properties"",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_unlock($1)",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"extractBytes":68,"rows":{"osm_way_road":0,"osm_way_rail":0,"osm_building":0,"osm_landuse":0,"osm_water":0,"osm_pt":0,"osm_poi":0,"osm_barrier":0,"osm_place":0,"osm_structure":0}}",
+      "{"name":"OpenStreetMap","url":"https://www.openstreetmap.org/copyright","licence":"© OpenStreetMap contributors, ODbL 1.0","retrievedAt":"2026-12-28T12:00:00.000Z","dataTimestamp":null,"via":"Uploaded file ","tagMapping":"tools/osm/tag_mapping.lua v3"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "osm",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > marks the import failed with its error when loading fails, and gives back the region files > log 1`] = `
+[
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "SELECT status FROM geo.import WHERE id = $1",
+  },
+  {
+    "params": [
+      "running",
+      true,
+      null,
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      {
+        "id": "syria",
+        "name": "Syria",
+      },
+      true,
+    ],
+    "call": "geofabrik.download",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":10}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/part-0.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+    ],
+    "call": "osmium.dataTimestamp",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_lock($1)",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+      {
+        "db": {
+          "host": "db",
+          "name": "mobsimlab",
+          "password": "<password>",
+          "port": 5432,
+          "user": "mobsimlab_app",
+        },
+        "planned": false,
+        "schema": "geo_stage",
+      },
+    ],
+    "call": "osm2pgsql",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_building"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_water"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_place"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_structure"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm2pgsql_properties"",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_unlock($1)",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+    ],
+    "call": "geofabrik.release",
+  },
+  {
+    "args": [],
+    "call": "geofabrik.prune",
+  },
+  {
+    "log": "Removed downloaded OpenStreetMap regions old-region; 5 MB kept",
+  },
+  {
+    "warn": "Import 22222222-2222-4222-8222-222222222222 failed: osm2pgsql ran out of memory",
+  },
+  {
+    "params": [
+      "failed",
+      "osm2pgsql ran out of memory",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = $1, finished_at = now(), error = $2 WHERE id = $3",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.dem_tile WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_way_road" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_way_rail" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_building" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_landuse" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_water" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_pt" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_poi" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_barrier" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_place" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_structure" WHERE import_id = $1",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > merges two regions, names each server, and keeps main-roads-only polygons with the filters alone > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      {
+        "id": "syria",
+        "name": "Syria",
+      },
+      false,
+    ],
+    "call": "geofabrik.download",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":10}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[35.5,33.8],[35.52,33.8],[35.52,33.82],[35.5,33.82],[35.5,33.8]]],[[[36.2,33.5],[36.220000000000006,33.5],[36.220000000000006,33.52],[36.2,33.52],[36.2,33.5]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main-raw.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main-raw.osm.pbf",
+      [
+        "w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link",
+        "r/type=restriction",
+        "w/railway=rail,light_rail,tram,subway,narrow_gauge,monorail,funicular,construction,disused,abandoned,preserved",
+        "w/natural=coastline",
+      ],
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main.osm.pbf",
+    ],
+    "call": "osmium.tagsFilter",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+    ],
+    "call": "osmium.dataTimestamp",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      {
+        "id": "lebanon",
+        "name": "Lebanon",
+      },
+      false,
+    ],
+    "call": "geofabrik.download",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":10}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/lebanon.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[35.5,33.8],[35.52,33.8],[35.52,33.82],[35.5,33.82],[35.5,33.8]]],[[[36.2,33.5],[36.220000000000006,33.5],[36.220000000000006,33.52],[36.2,33.52],[36.2,33.5]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main-raw.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main-raw.osm.pbf",
+      [
+        "w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link",
+        "r/type=restriction",
+        "w/railway=rail,light_rail,tram,subway,narrow_gauge,monorail,funicular,construction,disused,abandoned,preserved",
+        "w/natural=coastline",
+      ],
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main.osm.pbf",
+    ],
+    "call": "osmium.tagsFilter",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/lebanon.osm.pbf",
+    ],
+    "call": "osmium.dataTimestamp",
+  },
+  {
+    "args": [
+      [
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/part-0.osm.pbf",
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/part-1.osm.pbf",
+      ],
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+    ],
+    "call": "osmium.merge",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_lock($1)",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+      {
+        "db": {
+          "host": "db",
+          "name": "mobsimlab",
+          "password": "<password>",
+          "port": 5432,
+          "user": "mobsimlab_app",
+        },
+        "planned": true,
+        "schema": "geo_stage",
+      },
+    ],
+    "call": "osm2pgsql",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_road" (project_id, import_id, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom" FROM "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_rail" (project_id, import_id, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom" FROM "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_building" (project_id, import_id, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom" FROM "geo_stage"."osm_building"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_landuse" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_water" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_water"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_pt" (project_id, import_id, "osm_type", "osm_id", "tags", "name", "kind", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "name", "kind", "geom" FROM "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_poi" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "name", "geom" FROM "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_barrier" (project_id, import_id, "osm_type", "osm_id", "tags", "barrier", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "barrier", "geom" FROM "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_place" (project_id, import_id, "osm_type", "osm_id", "tags", "place", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "place", "name", "geom" FROM "geo_stage"."osm_place"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_structure" (project_id, import_id, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom" FROM "geo_stage"."osm_structure"",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_building"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_water"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_place"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_structure"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm2pgsql_properties"",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_unlock($1)",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"pieces":2,"extractBytes":8,"rows":{"osm_way_road":3,"osm_way_rail":3,"osm_building":3,"osm_landuse":3,"osm_water":3,"osm_pt":3,"osm_poi":3,"osm_barrier":3,"osm_place":3,"osm_structure":3}}",
+      "{"name":"OpenStreetMap","url":"https://www.openstreetmap.org/copyright","licence":"© OpenStreetMap contributors, ODbL 1.0","retrievedAt":"2026-12-28T12:00:00.000Z","dataTimestamp":"2026-12-20T21:00:00Z","via":"Geofabrik: Syria; download.openstreetmap.fr: Lebanon","tagMapping":"tools/osm/tag_mapping.lua v3"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "osm",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+    ],
+    "call": "geofabrik.release",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/lebanon.osm.pbf",
+    ],
+    "call": "geofabrik.release",
+  },
+  {
+    "args": [],
+    "call": "geofabrik.prune",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > reads the area from Overpass instead when a region's file cannot be had and the area is small enough > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      {
+        "id": "syria",
+        "name": "Syria",
+      },
+      false,
+    ],
+    "call": "geofabrik.download",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":10}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/part-0.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+    ],
+    "call": "osmium.dataTimestamp",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      {
+        "id": "lebanon",
+        "name": "Lebanon",
+      },
+      false,
+    ],
+    "call": "geofabrik.download",
+  },
+  {
+    "warn": "Run 22222222-2222-4222-8222-222222222222: Geofabrik is down Reading the area from Overpass instead.",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":10}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"merge"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/tiles/tile-0.osm",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-0.osm.pbf",
+    ],
+    "call": "osmium.sort",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/tiles/tile-1.osm",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-1.osm.pbf",
+    ],
+    "call": "osmium.sort",
+  },
+  {
+    "args": [
+      [
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-0.osm.pbf",
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-1.osm.pbf",
+      ],
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/merged.osm.pbf",
+    ],
+    "call": "osmium.merge",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/merged.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_lock($1)",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+      {
+        "db": {
+          "host": "db",
+          "name": "mobsimlab",
+          "password": "<password>",
+          "port": 5432,
+          "user": "mobsimlab_app",
+        },
+        "planned": false,
+        "schema": "geo_stage",
+      },
+    ],
+    "call": "osm2pgsql",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_road" (project_id, import_id, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom" FROM "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_rail" (project_id, import_id, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom" FROM "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_building" (project_id, import_id, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom" FROM "geo_stage"."osm_building"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_landuse" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_water" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_water"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_pt" (project_id, import_id, "osm_type", "osm_id", "tags", "name", "kind", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "name", "kind", "geom" FROM "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_poi" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "name", "geom" FROM "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_barrier" (project_id, import_id, "osm_type", "osm_id", "tags", "barrier", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "barrier", "geom" FROM "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_place" (project_id, import_id, "osm_type", "osm_id", "tags", "place", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "place", "name", "geom" FROM "geo_stage"."osm_place"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_structure" (project_id, import_id, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom" FROM "geo_stage"."osm_structure"",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_building"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_water"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_place"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_structure"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm2pgsql_properties"",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_unlock($1)",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"tiles":2,"cachedTiles":1,"downloadBytes":2048,"pieces":2,"extractBytes":104,"rows":{"osm_way_road":3,"osm_way_rail":3,"osm_building":3,"osm_landuse":3,"osm_water":3,"osm_pt":3,"osm_poi":3,"osm_barrier":3,"osm_place":3,"osm_structure":3}}",
+      "{"name":"OpenStreetMap","url":"https://www.openstreetmap.org/copyright","licence":"© OpenStreetMap contributors, ODbL 1.0","retrievedAt":"2026-12-28T12:00:00.000Z","dataTimestamp":"2026-12-27T10:00:00Z","via":"https://overpass-api.de/api/interpreter","tagMapping":"tools/osm/tag_mapping.lua v3"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "osm",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/syria.osm.pbf",
+    ],
+    "call": "geofabrik.release",
+  },
+  {
+    "args": [],
+    "call": "geofabrik.prune",
+  },
+  {
+    "log": "Removed downloaded OpenStreetMap regions old-region; 5 MB kept",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > reads the area from Overpass, sorts and merges the tiles, cuts them to the polygons and loads them > fetchArea 1`] = `
+[
+  {
+    "bbox": [
+      7,
+      50,
+      7.02,
+      50.02,
+    ],
+    "client": {
+      "fake": "overpass",
+    },
+    "dir": "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/tiles",
+    "opts": {
+      "cacheDays": 7,
+      "cacheDir": "<data>/case/geodata/overpass-cache",
+      "checkCancelled": "<function>",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "keep": "<function>",
+      "keepGoing": true,
+      "maxBytes": 268435456,
+      "minTileKm": 0.5,
+      "progress": "<function>",
+      "queryTimeoutS": 180,
+      "signal": "<signal>",
+      "tileKm": 3,
+    },
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > reads the area from Overpass, sorts and merges the tiles, cuts them to the polygons and loads them > log 1`] = `
+[
+  {
+    "keep": [
+      true,
+      false,
+    ],
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":1,"total":3}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"merge"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/tiles/tile-0.osm",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-0.osm.pbf",
+    ],
+    "call": "osmium.sort",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/tiles/tile-1.osm",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-1.osm.pbf",
+    ],
+    "call": "osmium.sort",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/tiles/tile-2.osm",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-2.osm.pbf",
+    ],
+    "call": "osmium.sort",
+  },
+  {
+    "args": [
+      [
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-0.osm.pbf",
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-1.osm.pbf",
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-2.osm.pbf",
+      ],
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/merged.osm.pbf",
+    ],
+    "call": "osmium.merge",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/merged.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_lock($1)",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+      {
+        "db": {
+          "host": "db",
+          "name": "mobsimlab",
+          "password": "<password>",
+          "port": 5432,
+          "user": "mobsimlab_app",
+        },
+        "planned": true,
+        "schema": "geo_stage",
+      },
+    ],
+    "call": "osm2pgsql",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_road" (project_id, import_id, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "highway", "name", "oneway", "maxspeed", "lanes", "bridge", "tunnel", "layer", "is_cycle", "is_foot", "geom" FROM "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_way_rail" (project_id, import_id, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "railway", "name", "bridge", "tunnel", "layer", "geom" FROM "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_building" (project_id, import_id, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "building", "levels", "height", "geom" FROM "geo_stage"."osm_building"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_landuse" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_water" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "value", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "value", "geom" FROM "geo_stage"."osm_water"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_pt" (project_id, import_id, "osm_type", "osm_id", "tags", "name", "kind", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "name", "kind", "geom" FROM "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_poi" (project_id, import_id, "osm_type", "osm_id", "tags", "class", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "class", "name", "geom" FROM "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_barrier" (project_id, import_id, "osm_type", "osm_id", "tags", "barrier", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "barrier", "geom" FROM "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_place" (project_id, import_id, "osm_type", "osm_id", "tags", "place", "name", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "place", "name", "geom" FROM "geo_stage"."osm_place"",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "INSERT INTO "geo"."osm_structure" (project_id, import_id, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom") SELECT $1::uuid, $2::uuid, "osm_type", "osm_id", "tags", "kind", "carries", "layer", "geom" FROM "geo_stage"."osm_structure"",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_building"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_water"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_place"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_structure"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm2pgsql_properties"",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_unlock($1)",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"tiles":3,"cachedTiles":1,"downloadBytes":2048,"pieces":4,"missing":[{"piece":"overpass_tile","name":"7.01,50.01,7.02,50.02"}],"extractBytes":104,"rows":{"osm_way_road":3,"osm_way_rail":3,"osm_building":3,"osm_landuse":3,"osm_water":3,"osm_pt":3,"osm_poi":3,"osm_barrier":3,"osm_place":3,"osm_structure":3},"mainRoadsOnly":["7.0,50.0"]}",
+      "{"name":"OpenStreetMap","url":"https://www.openstreetmap.org/copyright","licence":"© OpenStreetMap contributors, ODbL 1.0","retrievedAt":"2026-12-28T12:00:00.000Z","dataTimestamp":"2026-12-27T10:00:00Z","via":"https://overpass.example/api/interpreter","tagMapping":"tools/osm/tag_mapping.lua v3"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "osm",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > reads the area from Overpass, sorts and merges the tiles, cuts them to the polygons and loads them > main roads 1`] = `
+[
+  [
+    "22222222-2222-4222-8222-222222222222",
+    [
+      {
+        "detail": "full",
+        "id": "a1",
+        "name": "Polygon a1",
+        "ring": [
+          [
+            7,
+            50,
+          ],
+          [
+            7.02,
+            50,
+          ],
+          [
+            7.02,
+            50.02,
+          ],
+          [
+            7,
+            50.02,
+          ],
+          [
+            7,
+            50,
+          ],
+        ],
+      },
+    ],
+  ],
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > stops at the next step when cancelled, marks the import cancelled and drops the rows written > log 1`] = `
+[
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "SELECT status FROM geo.import WHERE id = $1",
+  },
+  {
+    "params": [
+      "running",
+      true,
+      null,
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"merge"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/tiles/tile-0.osm",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-0.osm.pbf",
+    ],
+    "call": "osmium.sort",
+  },
+  {
+    "args": [
+      [
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-0.osm.pbf",
+      ],
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/merged.osm.pbf",
+    ],
+    "call": "osmium.merge",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/merged.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "params": [
+      "cancelled",
+      null,
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = $1, finished_at = now(), error = $2 WHERE id = $3",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.dem_tile WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_way_road" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_way_rail" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_building" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_landuse" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_water" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_pt" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_poi" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_barrier" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_place" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_structure" WHERE import_id = $1",
+  },
+]
+`;
+
+exports[`data check (checkData) > finds an import whole > check 1`] = `
+{
+  "complete": true,
+  "imports": [
+    {
+      "importId": "osm-1",
+      "kind": "osm",
+      "pieces": 4,
+      "problems": [],
+    },
+    {
+      "importId": "dem-1",
+      "kind": "dem",
+      "pieces": null,
+      "problems": [],
+    },
+  ],
+}
+`;
+
+exports[`data check (checkData) > finds an import whole > log 1`] = `
+[
+  {
+    "access": [
+      "11111111-1111-4111-8111-111111111111",
+      "read",
+    ],
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "osm",
+    ],
+    "sql": "SELECT * FROM geo.import WHERE project_id = $1 AND kind = $2 AND status = 'done' ORDER BY finished_at DESC LIMIT 1",
+  },
+  {
+    "params": [
+      "osm-1",
+    ],
+    "sql": "SELECT count(*) AS n FROM "geo"."osm_way_road" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "osm-1",
+    ],
+    "sql": "SELECT count(*) AS n FROM "geo"."osm_building" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "dem",
+    ],
+    "sql": "SELECT * FROM geo.import WHERE project_id = $1 AND kind = $2 AND status = 'done' ORDER BY finished_at DESC LIMIT 1",
+  },
+  {
+    "params": [
+      "dem-1",
+    ],
+    "sql": "SELECT count(*) AS n FROM geo.dem_tile WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "dem_upload",
+    ],
+    "sql": "SELECT * FROM geo.import WHERE project_id = $1 AND kind = $2 AND status = 'done' ORDER BY finished_at DESC LIMIT 1",
+  },
+]
+`;
+
+exports[`data check (checkData) > lists missing pieces, a missing or damaged file, and missing rows and tiles > checks 1`] = `
+[
+  {
+    "complete": false,
+    "imports": [
+      {
+        "importId": "osm-2",
+        "kind": "osm",
+        "pieces": 9,
+        "problems": [
+          {
+            "name": "7,50,7.01,50.01",
+            "piece": "overpass_tile",
+            "problem": "missing",
+          },
+          {
+            "problem": "file_damaged",
+          },
+          {
+            "expected": 5,
+            "found": 3,
+            "problem": "rows",
+            "table": "osm_way_road",
+          },
+        ],
+      },
+      {
+        "importId": "dem-2",
+        "kind": "dem",
+        "pieces": null,
+        "problems": [
+          {
+            "expected": 5,
+            "found": 4,
+            "problem": "tiles",
+          },
+        ],
+      },
+      {
+        "importId": "up-2",
+        "kind": "dem_upload",
+        "pieces": null,
+        "problems": [
+          {
+            "expected": 2,
+            "found": 4,
+            "problem": "tiles",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    "complete": false,
+    "imports": [
+      {
+        "importId": "osm-2",
+        "kind": "osm",
+        "pieces": null,
+        "problems": [
+          {
+            "problem": "file_missing",
+          },
+        ],
+      },
+      {
+        "importId": "dem-2",
+        "kind": "dem",
+        "pieces": null,
+        "problems": [],
+      },
+    ],
+  },
+]
+`;
+
+exports[`data check (checkData) > lists missing pieces, a missing or damaged file, and missing rows and tiles > log 1`] = `
+[
+  {
+    "access": [
+      "11111111-1111-4111-8111-111111111111",
+      "read",
+    ],
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "osm",
+    ],
+    "sql": "SELECT * FROM geo.import WHERE project_id = $1 AND kind = $2 AND status = 'done' ORDER BY finished_at DESC LIMIT 1",
+  },
+  {
+    "params": [
+      "osm-2",
+    ],
+    "sql": "SELECT count(*) AS n FROM "geo"."osm_way_road" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "osm-2",
+    ],
+    "sql": "SELECT count(*) AS n FROM "geo"."osm_building" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "dem",
+    ],
+    "sql": "SELECT * FROM geo.import WHERE project_id = $1 AND kind = $2 AND status = 'done' ORDER BY finished_at DESC LIMIT 1",
+  },
+  {
+    "params": [
+      "dem-2",
+    ],
+    "sql": "SELECT count(*) AS n FROM geo.dem_tile WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "dem_upload",
+    ],
+    "sql": "SELECT * FROM geo.import WHERE project_id = $1 AND kind = $2 AND status = 'done' ORDER BY finished_at DESC LIMIT 1",
+  },
+  {
+    "params": [
+      "up-2",
+    ],
+    "sql": "SELECT count(*) AS n FROM geo.dem_tile WHERE import_id = $1",
+  },
+]
+`;
+
+exports[`import panel status (status) > answers a project with no area > status 1`] = `
+{
+  "area": null,
+  "canImport": true,
+  "dem": {
+    "coversDrawing": false,
+    "current": null,
+    "latest": null,
+    "matchesDrawing": false,
+  },
+  "demUpload": {
+    "current": null,
+    "latest": null,
+  },
+  "limits": {
+    "demMaxAreaKm2": 250000,
+    "demUploadMaxMb": 500,
+    "maxPbfMb": 4000,
+    "osmMaxAreaKm2": 250000,
+    "overpassMaxKm2": 400,
+  },
+  "osm": {
+    "coversDrawing": false,
+    "current": {
+      "bbox": [
+        7,
+        50,
+        7.02,
+        50.02,
+      ],
+      "bufferKm": 0,
+      "createdAt": "2026-12-27T11:00:00.000Z",
+      "error": null,
+      "finishedAt": "2026-12-27T11:00:00.000Z",
+      "id": "osm-done",
+      "kind": "osm",
+      "method": "overpass",
+      "options": {
+        "area": [
+          {
+            "detail": "full",
+            "id": "a1",
+            "name": "Polygon a1",
+            "ring": [
+              [
+                7,
+                50,
+              ],
+              [
+                7.02,
+                50,
+              ],
+              [
+                7.02,
+                50.02,
+              ],
+              [
+                7,
+                50.02,
+              ],
+              [
+                7,
+                50,
+              ],
+            ],
+          },
+        ],
+      },
+      "progress": {},
+      "source": {
+        "id": "x",
+      },
+      "startedAt": "2026-12-27T11:00:00.000Z",
+      "stats": {},
+      "status": "done",
+    },
+    "latest": {
+      "bbox": [
+        7,
+        50,
+        7.02,
+        50.02,
+      ],
+      "bufferKm": 0,
+      "createdAt": "2026-12-27T11:00:00.000Z",
+      "error": null,
+      "finishedAt": "2026-12-27T11:00:00.000Z",
+      "id": "osm-done",
+      "kind": "osm",
+      "method": "overpass",
+      "options": {
+        "area": [
+          {
+            "detail": "full",
+            "id": "a1",
+            "name": "Polygon a1",
+            "ring": [
+              [
+                7,
+                50,
+              ],
+              [
+                7.02,
+                50,
+              ],
+              [
+                7.02,
+                50.02,
+              ],
+              [
+                7,
+                50.02,
+              ],
+              [
+                7,
+                50,
+              ],
+            ],
+          },
+        ],
+      },
+      "progress": {},
+      "source": {
+        "id": "x",
+      },
+      "startedAt": "2026-12-27T11:00:00.000Z",
+      "stats": {},
+      "status": "done",
+    },
+    "matchesDrawing": false,
+  },
+  "suggestedMethod": "overpass",
+}
+`;
+
+exports[`import panel status (status) > gives the current and latest import of each kind, whether they cover and match the area, and the limits > log 1`] = `
+[
+  {
+    "access": [
+      "11111111-1111-4111-8111-111111111111",
+      "read",
+    ],
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+    ],
+    "sql": "SELECT * FROM geo.import WHERE project_id = $1 ORDER BY created_at DESC LIMIT 30",
+  },
+]
+`;
+
+exports[`import panel status (status) > gives the current and latest import of each kind, whether they cover and match the area, and the limits > status 1`] = `
+{
+  "area": {
+    "areaKm2": 3.2,
+    "bbox": [
+      7,
+      50,
+      7.2,
+      50.2,
+    ],
+    "largestKm2": 3.2,
+    "polygons": [
+      {
+        "detail": "full",
+        "id": "a1",
+        "name": "Polygon a1",
+        "ring": [
+          [
+            7,
+            50,
+          ],
+          [
+            7.02,
+            50,
+          ],
+          [
+            7.02,
+            50.02,
+          ],
+          [
+            7,
+            50.02,
+          ],
+          [
+            7,
+            50,
+          ],
+        ],
+      },
+    ],
+  },
+  "canImport": true,
+  "dem": {
+    "coversDrawing": true,
+    "current": {
+      "bbox": [
+        7,
+        50,
+        7.02,
+        50.02,
+      ],
+      "bufferKm": 0,
+      "createdAt": "2026-12-26T11:00:00.000Z",
+      "error": null,
+      "finishedAt": "2026-12-26T11:00:00.000Z",
+      "id": "dem-done",
+      "kind": "dem",
+      "method": "copernicus",
+      "options": {
+        "area": [
+          {
+            "detail": "full",
+            "id": "a1",
+            "name": "Polygon a1",
+            "ring": [
+              [
+                7,
+                50,
+              ],
+              [
+                7.02,
+                50,
+              ],
+              [
+                7.02,
+                50.02,
+              ],
+              [
+                7,
+                50.02,
+              ],
+              [
+                7,
+                50,
+              ],
+            ],
+          },
+        ],
+      },
+      "progress": {},
+      "source": {
+        "id": "x",
+      },
+      "startedAt": "2026-12-26T11:00:00.000Z",
+      "stats": {},
+      "status": "done",
+    },
+    "latest": {
+      "bbox": [
+        7,
+        50,
+        7.02,
+        50.02,
+      ],
+      "bufferKm": 0,
+      "createdAt": "2026-12-26T11:00:00.000Z",
+      "error": null,
+      "finishedAt": "2026-12-26T11:00:00.000Z",
+      "id": "dem-done",
+      "kind": "dem",
+      "method": "copernicus",
+      "options": {
+        "area": [
+          {
+            "detail": "full",
+            "id": "a1",
+            "name": "Polygon a1",
+            "ring": [
+              [
+                7,
+                50,
+              ],
+              [
+                7.02,
+                50,
+              ],
+              [
+                7.02,
+                50.02,
+              ],
+              [
+                7,
+                50.02,
+              ],
+              [
+                7,
+                50,
+              ],
+            ],
+          },
+        ],
+      },
+      "progress": {},
+      "source": {
+        "id": "x",
+      },
+      "startedAt": "2026-12-26T11:00:00.000Z",
+      "stats": {},
+      "status": "done",
+    },
+    "matchesDrawing": true,
+  },
+  "demUpload": {
+    "current": null,
+    "latest": {
+      "bbox": [
+        7,
+        50,
+        7.02,
+        50.02,
+      ],
+      "bufferKm": 0,
+      "createdAt": "2026-12-25T11:00:00.000Z",
+      "error": "Something broke",
+      "finishedAt": "2026-12-25T11:00:00.000Z",
+      "id": "dem-up-failed",
+      "kind": "dem_upload",
+      "method": "geotiff",
+      "options": {
+        "area": [
+          {
+            "detail": "full",
+            "id": "a1",
+            "name": "Polygon a1",
+            "ring": [
+              [
+                7,
+                50,
+              ],
+              [
+                7.02,
+                50,
+              ],
+              [
+                7.02,
+                50.02,
+              ],
+              [
+                7,
+                50.02,
+              ],
+              [
+                7,
+                50,
+              ],
+            ],
+          },
+        ],
+      },
+      "progress": {},
+      "source": {
+        "id": "x",
+      },
+      "startedAt": "2026-12-25T11:00:00.000Z",
+      "stats": {},
+      "status": "failed",
+    },
+  },
+  "limits": {
+    "demMaxAreaKm2": 250000,
+    "demUploadMaxMb": 500,
+    "maxPbfMb": 4000,
+    "osmMaxAreaKm2": 250000,
+    "overpassMaxKm2": 400,
+  },
+  "osm": {
+    "coversDrawing": true,
+    "current": {
+      "bbox": [
+        7,
+        50,
+        7.02,
+        50.02,
+      ],
+      "bufferKm": 0,
+      "createdAt": "2026-12-27T11:00:00.000Z",
+      "error": null,
+      "finishedAt": "2026-12-27T11:00:00.000Z",
+      "id": "osm-done",
+      "kind": "osm",
+      "method": "overpass",
+      "options": {
+        "area": [
+          {
+            "detail": "full",
+            "id": "a1",
+            "name": "Polygon a1",
+            "ring": [
+              [
+                7,
+                50,
+              ],
+              [
+                7.02,
+                50,
+              ],
+              [
+                7.02,
+                50.02,
+              ],
+              [
+                7,
+                50.02,
+              ],
+              [
+                7,
+                50,
+              ],
+            ],
+          },
+          {
+            "detail": "full",
+            "id": "a2",
+            "name": "Polygon a2",
+            "ring": [
+              [
+                7.1,
+                50.1,
+              ],
+              [
+                7.119999999999999,
+                50.1,
+              ],
+              [
+                7.119999999999999,
+                50.120000000000005,
+              ],
+              [
+                7.1,
+                50.120000000000005,
+              ],
+              [
+                7.1,
+                50.1,
+              ],
+            ],
+          },
+        ],
+      },
+      "progress": {},
+      "source": {
+        "id": "x",
+      },
+      "startedAt": "2026-12-27T11:00:00.000Z",
+      "stats": {},
+      "status": "done",
+    },
+    "latest": {
+      "bbox": [
+        7,
+        50,
+        7.02,
+        50.02,
+      ],
+      "bufferKm": 0,
+      "createdAt": "2026-12-28T11:00:00.000Z",
+      "error": null,
+      "finishedAt": null,
+      "id": "osm-running",
+      "kind": "osm",
+      "method": "overpass",
+      "options": {
+        "area": [
+          {
+            "detail": "full",
+            "id": "a1",
+            "name": "Polygon a1",
+            "ring": [
+              [
+                7,
+                50,
+              ],
+              [
+                7.02,
+                50,
+              ],
+              [
+                7.02,
+                50.02,
+              ],
+              [
+                7,
+                50.02,
+              ],
+              [
+                7,
+                50,
+              ],
+            ],
+          },
+        ],
+      },
+      "progress": {},
+      "source": {
+        "id": "x",
+      },
+      "startedAt": "2026-12-28T11:00:00.000Z",
+      "stats": {},
+      "status": "running",
+    },
+    "matchesDrawing": false,
+  },
+  "suggestedMethod": "overpass",
+}
+`;
+
+exports[`import panel status (status) > suggests Geofabrik when the largest polygon is beyond Overpass, and says who may import > status 1`] = `
+[
+  {
+    "area": {
+      "areaKm2": 1976.5,
+      "bbox": [
+        7,
+        50,
+        7.2,
+        50.2,
+      ],
+      "largestKm2": 1976.6,
+      "polygons": [
+        {
+          "detail": "full",
+          "id": "a1",
+          "name": "Polygon a1",
+          "ring": [
+            [
+              7,
+              50,
+            ],
+            [
+              7.5,
+              50,
+            ],
+            [
+              7.5,
+              50.5,
+            ],
+            [
+              7,
+              50.5,
+            ],
+            [
+              7,
+              50,
+            ],
+          ],
+        },
+        {
+          "detail": "full",
+          "id": "a2",
+          "name": "Polygon a2",
+          "ring": [
+            [
+              7.1,
+              50.1,
+            ],
+            [
+              7.109999999999999,
+              50.1,
+            ],
+            [
+              7.109999999999999,
+              50.11,
+            ],
+            [
+              7.1,
+              50.11,
+            ],
+            [
+              7.1,
+              50.1,
+            ],
+          ],
+        },
+      ],
+    },
+    "canImport": false,
+    "osm": {
+      "coversDrawing": false,
+      "current": null,
+      "latest": null,
+      "matchesDrawing": false,
+    },
+    "suggestedMethod": "geofabrik",
+  },
+  {
+    "area": {
+      "areaKm2": 1976.5,
+      "bbox": [
+        7,
+        50,
+        7.2,
+        50.2,
+      ],
+      "largestKm2": 1976.6,
+      "polygons": [
+        {
+          "detail": "full",
+          "id": "a1",
+          "name": "Polygon a1",
+          "ring": [
+            [
+              7,
+              50,
+            ],
+            [
+              7.5,
+              50,
+            ],
+            [
+              7.5,
+              50.5,
+            ],
+            [
+              7,
+              50.5,
+            ],
+            [
+              7,
+              50,
+            ],
+          ],
+        },
+        {
+          "detail": "full",
+          "id": "a2",
+          "name": "Polygon a2",
+          "ring": [
+            [
+              7.1,
+              50.1,
+            ],
+            [
+              7.109999999999999,
+              50.1,
+            ],
+            [
+              7.109999999999999,
+              50.11,
+            ],
+            [
+              7.1,
+              50.11,
+            ],
+            [
+              7.1,
+              50.1,
+            ],
+          ],
+        },
+      ],
+    },
+    "canImport": true,
+    "osm": {
+      "coversDrawing": false,
+      "current": null,
+      "latest": null,
+      "matchesDrawing": false,
+    },
+    "suggestedMethod": "overpass",
+  },
+  {
+    "area": {
+      "areaKm2": 4,
+      "bbox": [
+        7,
+        50,
+        7.2,
+        50.2,
+      ],
+      "largestKm2": 3.2,
+      "polygons": [
+        {
+          "detail": "full",
+          "id": "a1",
+          "name": "Polygon a1",
+          "ring": [
+            [
+              7,
+              50,
+            ],
+            [
+              7.02,
+              50,
+            ],
+            [
+              7.02,
+              50.02,
+            ],
+            [
+              7,
+              50.02,
+            ],
+            [
+              7,
+              50,
+            ],
+          ],
+        },
+        {
+          "detail": "full",
+          "id": "a2",
+          "name": "Polygon a2",
+          "ring": [
+            [
+              7.1,
+              50.1,
+            ],
+            [
+              7.109999999999999,
+              50.1,
+            ],
+            [
+              7.109999999999999,
+              50.11,
+            ],
+            [
+              7.1,
+              50.11,
+            ],
+            [
+              7.1,
+              50.1,
+            ],
+          ],
+        },
+      ],
+    },
+    "canImport": true,
+    "osm": {
+      "coversDrawing": false,
+      "current": null,
+      "latest": null,
+      "matchesDrawing": false,
+    },
+    "suggestedMethod": "overpass",
+  },
+]
+`;
+
+exports[`own elevation GeoTIFF job (demUploadJob) > reads the file, stores the tiles in the polygons at a higher priority and records its source > log accuracy 0.5 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "resampleDem": [
+      "456789",
+      [
+        7,
+        50,
+        7.02,
+        50.02,
+      ],
+      {
+        "crs": "EPSG:32637",
+        "maxCells": 25000000,
+      },
+    ],
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"tiles":0,"pixels":12,"cellsWithData":11,"notes":["Single no-data pixels were filled from their neighbours."]}",
+      "{"id":"own_geotiff","name":"City survey","kind":"own","file":"heights.tif","licence":"CC BY 4.0","crs":"EPSG:32637","resolutionM":12.3,"fileResolutionM":1,"verticalAccuracyM":0.5,"note":"Uploaded by the planner; heights taken as metres.","retrievedAt":"2026-12-28T12:00:00.000Z"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "dem_upload",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+]
+`;
+
+exports[`own elevation GeoTIFF job (demUploadJob) > reads the file, stores the tiles in the polygons at a higher priority and records its source > log accuracy null 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "resampleDem": [
+      "456789",
+      [
+        7,
+        50,
+        7.02,
+        50.02,
+      ],
+      {
+        "crs": "EPSG:32637",
+        "maxCells": 25000000,
+      },
+    ],
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "tx": "begin",
+  },
+  {
+    "params": [
+      "{"tiles":0,"pixels":12,"cellsWithData":11,"notes":["Single no-data pixels were filled from their neighbours."]}",
+      "{"id":"own_geotiff","name":"heights.tif","kind":"own","file":"heights.tif","licence":"CC BY 4.0","crs":"EPSG:32637","resolutionM":12.3,"fileResolutionM":1,"note":"Uploaded by the planner; heights taken as metres.","retrievedAt":"2026-12-28T12:00:00.000Z"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = 'done', finished_at = now(), progress = '{}'::jsonb, stats = $1::jsonb, source = $2::jsonb WHERE id = $3",
+  },
+  {
+    "params": [
+      "11111111-1111-4111-8111-111111111111",
+      "dem_upload",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.import WHERE project_id = $1 AND kind = $2 AND id <> $3 AND status IN ('done', 'failed', 'cancelled')",
+  },
+  {
+    "tx": "commit",
+  },
+  {
+    "changed": "11111111-1111-4111-8111-111111111111",
+  },
+]
+`;
+
+exports[`own elevation GeoTIFF job (demUploadJob) > refuses a file that ends early > error 1`] = `
+[
+  "DemUploadError",
+  "The file ends early; it may be damaged",
+]
+`;
+
+exports[`own elevation GeoTIFF job (demUploadJob) > refuses a file that ends early > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+]
+`;
+
+exports[`own elevation GeoTIFF job (demUploadJob) > stops when cancelled after reading the file > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+]
+`;
