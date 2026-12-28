@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsHa = {
   "drawing.depots": "tashoshin ajiye bas",
   "create.depots": "Tashoshin ajiye",
+  "create.next.depot": "Na gaba: sanya ma'aji, inda motocin layukan titi ke fara da gama yini.",
+  "create.next.depotGo": "Sanya ma'aji",
   "depot.title": "Tashoshin ajiye bas",
   "depot.failed": "Binciken wurin ajiya ya gaza: {error}",
   "depot.failed.load": "Ba a loda tsarin shimfiɗa wurin ajiya ba: {error}",

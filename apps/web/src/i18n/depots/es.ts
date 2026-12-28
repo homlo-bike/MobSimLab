@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsEs = {
   "drawing.depots": "cocheras de autobuses",
   "create.depots": "Cocheras",
+  "create.next.depot":
+    "Siguiente: coloca una cochera, donde los vehículos de las líneas de calle empiezan y terminan el día.",
+  "create.next.depotGo": "Colocar una cochera",
   "depot.title": "Cocheras de autobuses",
   "depot.failed": "Falló la comprobación de la cochera: {error}",
   "depot.failed.load": "No se cargó el módulo de distribución de la cochera: {error}",

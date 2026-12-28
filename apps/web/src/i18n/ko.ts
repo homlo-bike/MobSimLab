@@ -336,7 +336,7 @@ export const ko: Messages = {
   "create.rail": "철도 노선",
   "create.noArea":
     "아직 연구 지역이 없습니다. 경로 탐색과 승객 추정을 위해 먼저 OpenStreetMap에서 도로와 인구를 가져오세요.",
-  "create.setArea": "GIS에서 지역 설정",
+  "create.setArea": "프로젝트 영역 설정",
   "create.chooseFirst": "그릴 대상을 선택해 시작하세요.",
   "create.hiddenStreet": "프로젝트에 도로 수단이 계획되어 있지 않아 도로 도구가 숨겨져 있습니다.",
   "create.hiddenRail": "프로젝트에 철도 수단이 계획되어 있지 않아 철도 도구가 숨겨져 있습니다.",

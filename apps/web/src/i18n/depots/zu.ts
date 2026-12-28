@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsZu = {
   "drawing.depots": "iziteshi zokupaka amabhasi",
   "create.depots": "Iziteshi zokupaka",
+  "create.next.depot":
+    "Okulandelayo: beka idepho, lapho izimoto zemizila yemigwaqo ziqala futhi ziqede khona usuku.",
+  "create.next.depotGo": "Beka idepho",
   "depot.title": "Iziteshi zokupaka amabhasi",
   "depot.failed": "Ukuhlolwa kwedepho kuhlulekile: {error}",
   "depot.failed.load": "Imojula yokuhlela idepho ayilayishekanga: {error}",

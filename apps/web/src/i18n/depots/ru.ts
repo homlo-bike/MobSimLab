@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsRu = {
   "drawing.depots": "автобусные парки",
   "create.depots": "Парки",
+  "create.next.depot": "Далее: разместите депо, где транспорт уличных линий начинает и заканчивает день.",
+  "create.next.depotGo": "Разместить депо",
   "depot.title": "Автобусные парки",
   "depot.failed": "Проверка депо не удалась: {error}",
   "depot.failed.load": "Модуль размещения депо не загрузился: {error}",

@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsIg = {
   "drawing.depots": "ebe nchekwa bọs",
   "create.depots": "Ebe nchekwa",
+  "create.next.depot":
+    "Ihe na-esote: tinye ebe nchekwa ụgbọ, ebe ụgbọ ahịrị okporo ụzọ na-amalite ma na-akwụsị ụbọchị.",
+  "create.next.depotGo": "Tinye ebe nchekwa ụgbọ",
   "depot.title": "Ebe nchekwa bọs",
   "depot.failed": "Nlele ebe a na-edebe dara: {error}",
   "depot.failed.load": "Ngwa nhazi ebe a na-edebe ebubataghị: {error}",

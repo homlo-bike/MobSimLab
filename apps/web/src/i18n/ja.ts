@@ -339,7 +339,7 @@ export const ja: Messages = {
   "create.rail": "鉄道路線",
   "create.noArea":
     "対象地域がまだありません。経路探索と旅客推計のため、まず OpenStreetMap から道路と人口を取り込んでください。",
-  "create.setArea": "GIS で地域を設定",
+  "create.setArea": "プロジェクト範囲を設定",
   "create.chooseFirst": "描くものを選んで開始してください。",
   "create.hiddenStreet": "プロジェクトで道路の交通手段が計画されていないため、道路のツールは非表示です。",
   "create.hiddenRail": "プロジェクトで鉄道の交通手段が計画されていないため、鉄道のツールは非表示です。",

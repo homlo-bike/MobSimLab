@@ -338,7 +338,7 @@ export const sw: Messages = {
   "create.rail": "Njia ya reli",
   "create.noArea":
     "Bado hakuna eneo la utafiti. Leta kwanza barabara na idadi ya watu kutoka OpenStreetMap kwa njia na makadirio ya abiria.",
-  "create.setArea": "Weka eneo kwenye GIS",
+  "create.setArea": "Weka eneo la mradi",
   "create.chooseFirst": "Chagua cha kuchora ili kuanza.",
   "create.hiddenStreet": "Mradi haupangi njia yoyote ya barabarani, kwa hiyo zana za barabarani zimefichwa.",
   "create.hiddenRail": "Mradi haupangi njia yoyote ya reli, kwa hiyo zana za reli zimefichwa.",

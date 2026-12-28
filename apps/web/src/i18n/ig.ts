@@ -339,7 +339,7 @@ export const ig: Messages = {
   "create.rail": "Ụzọ ígwè",
   "create.noArea":
     "Enwebeghị mpaghara ọmụmụ. Buru ụzọ bubata okporo ụzọ na ọnụ ọgụgụ ndị mmadụ site na OpenStreetMap maka nhazi ụzọ na atụmatụ ndị njem.",
-  "create.setArea": "Debe mpaghara na GIS",
+  "create.setArea": "Debe mpaghara ọrụ",
   "create.chooseFirst": "Họrọ ihe ị ga-ese ka ịmalite.",
   "create.hiddenStreet": "Ọrụ ahụ ezubeghị ụdị njem okporo ụzọ ọ bụla, ya mere e zoro ngwaọrụ okporo ụzọ.",
   "create.hiddenRail": "Ọrụ ahụ ezubeghị ụdị njem ụgbọ oloko ọ bụla, ya mere e zoro ngwaọrụ ụgbọ oloko.",
