@@ -202,7 +202,7 @@ export const runTime = (finishedAt: string | null) => (finishedAt ? formatDateTi
  * Purpose: where the Tables tab's ridership comes from for the scenario shown: the full simulation it was taken
  * from, or, when the scenario has none with riders, that the formula estimates stand in, with a way to Sim Lab's
  * Run. Inputs: the scenario's name; the simulation the riders come from (null: none), with whether it is the
- * scenario's newest (an older one was chosen in Sim Lab, or the newest saved no riders); whether the scenario's
+ * older one chosen in Sim Lab as the scenario's source; whether the scenario's
  * simulations are still being read; and the action that opens Sim Lab (absent for people who may not run).
  */
 export function RunSourceNotice({
@@ -212,7 +212,7 @@ export function RunSourceNotice({
   onRun,
 }: {
   scenario: string;
-  run: { finishedAt: string | null; newest?: boolean } | null;
+  run: { finishedAt: string | null; chosen?: boolean } | null;
   loading?: boolean;
   onRun?: (() => void) | undefined;
 }) {
@@ -221,7 +221,7 @@ export function RunSourceNotice({
   if (run)
     return (
       <p className="text-xs text-slate-600" data-run-source="run">
-        {t(run.newest === false ? "results.fromOlderRun" : "results.fromRun", {
+        {t(run.chosen ? "results.fromOlderRun" : "results.fromRun", {
           when: runTime(run.finishedAt),
         })}
       </p>

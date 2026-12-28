@@ -428,7 +428,7 @@ export function Workspace({
   const {
     riders: shownSimRiders,
     reading: ridersReading,
-    newest: ridersNewest,
+    chosen: ridersChosen,
   } = useScenarioRiders(simulationList, scenarios.shown, simulations, shownScenario?.source);
   const runRidership = shownSimRiders?.ridership ?? null;
   const changeSetups = (next: StreetSetup[]) => drawings.set("street-setups", next);
@@ -507,7 +507,7 @@ export function Workspace({
       {drawings.loaded && (
         <RunSourceNotice
           scenario={shownScenario?.name || scenarios.shown}
-          run={shownSimRiders ? { finishedAt: shownSimRiders.finishedAt, newest: ridersNewest } : null}
+          run={shownSimRiders ? { finishedAt: shownSimRiders.finishedAt, chosen: ridersChosen } : null}
           loading={ridersReading}
           onRun={editable ? () => onTab("simulator") : undefined}
         />

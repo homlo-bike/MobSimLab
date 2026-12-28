@@ -481,6 +481,11 @@ export function SimLabTest({
         tag: scenarioTag(scenarios),
         ...(dwellPlan ? { dwellPlan } : {}),
       });
+      // A new full simulation with riders is what the tables follow once it is done: an older one chosen as the
+      // scenario's source no longer stands.
+      const shownDef = scenarios?.list.find((x) => x.id === scenarios.shown);
+      if (settings.scope.kind === "full" && checks.ridership && shownDef?.source)
+        scenarios?.setSource(shownDef.id, null);
       setFollowed(r);
       took(r);
     } catch (e) {
@@ -525,6 +530,13 @@ export function SimLabTest({
 
   // The full simulations of the scenario shown the Tables tab can read, newest first: one is chosen as the source.
   const sources = scenarios ? riderSimulations(saved, scenarios.shown) : [];
+  const chosenSource = scenarios?.list.find((x) => x.id === scenarios.shown)?.source;
+  // Any of them but the one the tables read; the newest only to undo a choice (else it is the one, or it saved
+  // no riders and choosing it would change nothing).
+  const canChoose = (runId: string) =>
+    runId !== tablesRun &&
+    sources.some((x) => x.id === runId) &&
+    (runId !== sources[0]?.id || !!chosenSource);
   const when = (s: string) =>
     new Date(s).toLocaleString(language, { dateStyle: "medium", timeStyle: "short" });
   const label = (r: Simulation) =>
@@ -702,7 +714,7 @@ export function SimLabTest({
                       run={r}
                       shown={r.id === tablesRun}
                       choose={
-                        scenarios?.editable && sources.some((x) => x.id === r.id)
+                        scenarios?.editable && canChoose(r.id)
                           ? () => scenarios.setSource(scenarios.shown, r.id === sources[0]?.id ? null : r.id)
                           : null
                       }

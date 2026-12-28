@@ -25,8 +25,8 @@ export interface SimulationRiders {
  * newest), which is read first.
  * Output: `riders`, null while none of those simulations (the chosen one, then the three newest) saved riders
  * that can be read (or while they download); `reading`, true until those simulations were read to the end, so a
- * reader can tell "no run" from "not read yet"; `newest`, whether the riders are those of the scenario's newest
- * such simulation.
+ * reader can tell "no run" from "not read yet"; `chosen`, whether the riders are those of an older simulation
+ * chosen as the source (not those of the newest, nor of an older one read because the newest saved none).
  * Side effects: downloads the simulations' `ridership-result` parts.
  */
 export function useScenarioRiders(
@@ -34,7 +34,7 @@ export function useScenarioRiders(
   scenario: string,
   api: Pick<SimulationsApi, "part"> | null | undefined,
   source?: string | null,
-): { riders: SimulationRiders | null; reading: boolean; newest: boolean } {
+): { riders: SimulationRiders | null; reading: boolean; chosen: boolean } {
   const all = useMemo(() => riderSimulations(list, scenario), [list, scenario]);
   const newestId = all[0]?.id ?? null;
   const sims = useMemo(() => {
@@ -82,5 +82,9 @@ export function useScenarioRiders(
   // Only riders of a simulation of the scenario shown: right after a switch of scenario, the other scenario's
   // riders are not shown while the new ones download.
   const shown = riders && sims.some((r) => r.id === riders.id) ? riders : null;
-  return { riders: shown, reading: !shown && readFor !== key, newest: !shown || shown.id === newestId };
+  return {
+    riders: shown,
+    reading: !shown && readFor !== key,
+    chosen: !!shown && shown.id === source && shown.id !== newestId,
+  };
 }

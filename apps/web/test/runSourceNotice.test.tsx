@@ -15,7 +15,7 @@ describe("where the Tables tab's ridership comes from", () => {
   });
   it("says when the simulation read is not the scenario's newest", () => {
     const { container } = render(
-      <RunSourceNotice scenario="2030" run={{ finishedAt: "2026-12-20T06:00:00Z", newest: false }} />,
+      <RunSourceNotice scenario="2030" run={{ finishedAt: "2026-12-20T06:00:00Z", chosen: true }} />,
     );
     expect(container.querySelector("[data-run-source='run']")?.textContent).toMatch(/\(not the newest\)\.$/);
   });
