@@ -579,6 +579,23 @@ describe("OpenStreetMap import job (osmJob)", () => {
     expect(existsSync(join(dirs.work, RUN_ID))).toBe(false);
   });
 
+  it("stops after osm2pgsql when cancelled during it: nothing copied, staging dropped, lock released", async () => {
+    const { x, log } = service({
+      answer: (sql) =>
+        sql.startsWith("SELECT status FROM geo.import") ? { rows: [{ status: "queued" }] } : copies(sql, []),
+      before: (name) => {
+        if (name === "osm2pgsql") x.cancelled.add(RUN_ID);
+      },
+    });
+    mocks.fetchArea.mockImplementation(async (_c, _b, dir: string) => fetched(join(dir, ".."), { tiles: 1 }));
+    await x.runQueued(RUN_ID, () => x.osmJob(run(), PROJECT, { planned: false }));
+    const sqls = log.map((l) => (l as { sql?: string }).sql ?? "");
+    expect(sqls.some((q) => q.startsWith('INSERT INTO "geo".'))).toBe(false);
+    expect(sqls.filter((q) => q.startsWith('DROP TABLE IF EXISTS "geo_stage".'))).toHaveLength(11);
+    expect(sqls.some((q) => q.startsWith("SELECT pg_advisory_unlock"))).toBe(true);
+    expect(log).toMatchSnapshot("log");
+  });
+
   it("marks the import failed with its error when loading fails, and gives back the region files", async () => {
     const { x, log } = service({
       answer: (sql) =>
@@ -650,6 +667,35 @@ describe("GLO-30 terrain job (demJob)", () => {
       ),
     ).toMatchSnapshot("errors");
     expect([down.log, refused.log]).toMatchSnapshot("log");
+  });
+
+  it("fails on a refusal from GLO-30 without asking Terrain Tiles", async () => {
+    const { x, log } = service({
+      cells: { Copernicus_DSM_COG_10_N50_00_E007_00_DEM: new DemError("forbidden", 403) },
+      terrainTiles: grid(2, 2),
+    });
+    const e = await x
+      .demJob(dem({ polygons: [square("a1", 7.3, 50.03)] }), PROJECT)
+      .catch((err: unknown) => err);
+    expect([(e as Error).message, (e as { status?: number }).status]).toEqual(["forbidden", 403]);
+    expect(log.some((l) => (l as { call?: string }).call === "terrainTiles.window")).toBe(false);
+    expect(log).toMatchSnapshot("log");
+  });
+
+  it("stores the tiles 32 to a statement", async () => {
+    const { x, log } = service({
+      cells: { Copernicus_DSM_COG_10_N50_00_E007_00_DEM: grid(1600, 1600, 7.1001, 50.4999) },
+    });
+    await x.demJob(dem({ bbox: [7.1, 50.1, 7.5, 50.5], polygons: [] }), PROJECT);
+    const inserts = log
+      .filter((l) => (l as { sql?: string }).sql?.startsWith("INSERT INTO geo.dem_tile"))
+      .map((l) => (l as { params: unknown[] }).params.length / 14);
+    const finish = log.find((l) => (l as { sql?: string }).sql?.includes("status = 'done'")) as {
+      params: string[];
+    };
+    const tiles = (JSON.parse(finish.params[0]!) as { tiles: number }).tiles;
+    expect(tiles).toBeGreaterThan(32);
+    expect(inserts).toEqual([32, tiles - 32]);
   });
 
   it("stops when cancelled, also while a cell fails", async () => {

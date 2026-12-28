@@ -1,5 +1,31 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`GLO-30 terrain job (demJob) > fails on a refusal from GLO-30 without asking Terrain Tiles > log 1`] = `
+[
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"download","done":0,"total":1}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "Copernicus_DSM_COG_10_N50_00_E007_00_DEM",
+      [
+        6.9,
+        49.9,
+        8.1,
+        50.1,
+      ],
+    ],
+    "call": "glo30.window",
+  },
+]
+`;
+
 exports[`GLO-30 terrain job (demJob) > fails when no source gives any cell, and on a refusal > errors 1`] = `
 [
   {
@@ -3241,6 +3267,224 @@ exports[`OpenStreetMap import job (osmJob) > reads the area from Overpass, sorts
       },
     ],
   ],
+]
+`;
+
+exports[`OpenStreetMap import job (osmJob) > stops after osm2pgsql when cancelled during it: nothing copied, staging dropped, lock released > log 1`] = `
+[
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "SELECT status FROM geo.import WHERE id = $1",
+  },
+  {
+    "params": [
+      "running",
+      true,
+      null,
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"merge"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/tiles/tile-0.osm",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-0.osm.pbf",
+    ],
+    "call": "osmium.sort",
+  },
+  {
+    "args": [
+      [
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/sorted-0.osm.pbf",
+      ],
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/merged.osm.pbf",
+    ],
+    "call": "osmium.merge",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"extract"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/merged.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "params": [
+      null,
+      false,
+      "{"step":"database"}",
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = COALESCE($1, status), started_at = CASE WHEN $2 THEN now() ELSE started_at END, progress = COALESCE($3::jsonb, progress) WHERE id = $4",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_lock($1)",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
+      {
+        "db": {
+          "host": "db",
+          "name": "mobsimlab",
+          "password": "<password>",
+          "port": 5432,
+          "user": "mobsimlab_app",
+        },
+        "planned": false,
+        "schema": "geo_stage",
+      },
+    ],
+    "call": "osm2pgsql",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_road"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_way_rail"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_building"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_landuse"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_water"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_pt"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_poi"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_barrier"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_place"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm_structure"",
+  },
+  {
+    "params": [],
+    "sql": "DROP TABLE IF EXISTS "geo_stage"."osm2pgsql_properties"",
+  },
+  {
+    "params": [
+      7316525311,
+    ],
+    "sql": "SELECT pg_advisory_unlock($1)",
+  },
+  {
+    "params": [
+      "cancelled",
+      null,
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "UPDATE geo.import SET status = $1, finished_at = now(), error = $2 WHERE id = $3",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM geo.dem_tile WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_way_road" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_way_rail" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_building" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_landuse" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_water" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_pt" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_poi" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_barrier" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_place" WHERE import_id = $1",
+  },
+  {
+    "params": [
+      "22222222-2222-4222-8222-222222222222",
+    ],
+    "sql": "DELETE FROM "geo"."osm_structure" WHERE import_id = $1",
+  },
 ]
 `;
 
