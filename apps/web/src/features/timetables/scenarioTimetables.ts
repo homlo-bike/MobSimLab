@@ -12,6 +12,13 @@ export type RunTimetableDoc = RunTimetable & {
   others?: Record<string, RunTimetable>;
 };
 
+/**
+ * The scenario of a timetable planned on the whole railway, every scenario's objects together (an agent's publish
+ * naming no scenario in a project with stages): it is no scenario's own, so none shows it, and it is not kept in
+ * `others` once a scenario's Run replaces it.
+ */
+export const WHOLE_RAILWAY = "*";
+
 /** Most a saved document holds (the API's `MAX_DRAWING_BYTES`, less room for the request around it). */
 export const MAX_TIMETABLE_DOC_BYTES = 7.5 * 1024 * 1024;
 
@@ -45,7 +52,7 @@ export function scenarioTimetable(
   if ((doc.scenario ?? base) === scenario) {
     out = doc.others === undefined ? doc : withoutOthers(doc);
   } else {
-    out = doc.others?.[scenario] ?? null;
+    out = doc.others && Object.hasOwn(doc.others, scenario) ? doc.others[scenario]! : null;
   }
   if (!byKey) shownCache.set(doc, (byKey = new Map()));
   byKey.set(key, out);
@@ -70,11 +77,12 @@ export function withScenarioTimetable(
   at: string,
   maxBytes: number = MAX_TIMETABLE_DOC_BYTES,
 ): RunTimetableDoc {
-  const others: Record<string, RunTimetable> = {};
+  // An own-property map: an id such as "constructor" is a key like any other.
+  const others: Record<string, RunTimetable> = Object.create(null);
   for (const [id, tt] of Object.entries(doc?.others ?? {})) others[id] = tt;
   if (doc && typeof doc === "object" && Array.isArray(doc.trips)) {
     const was = doc.scenario ?? base;
-    if (was !== scenario) others[was] = { ...withoutOthers(doc), scenario: was };
+    if (was !== scenario && was !== WHOLE_RAILWAY) others[was] = { ...withoutOthers(doc), scenario: was };
   }
   delete others[scenario];
   for (const id of Object.keys(others)) if (!scenarioIds.includes(id)) delete others[id];

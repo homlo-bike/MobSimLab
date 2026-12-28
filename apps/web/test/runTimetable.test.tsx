@@ -21,6 +21,7 @@ const {
   useRunFailure,
   withScenarioTimetable,
 } = await import("../src/features/timetables/runTimetable");
+const { WHOLE_RAILWAY } = await import("../src/features/timetables/scenarioTimetables");
 const { cancelCalculations, forgetCalcProgress, trackStep } = await import("../src/projects/calcProgress");
 const { useRunTimetable } = await import("../src/workspace/useRunTimetable");
 
@@ -279,6 +280,45 @@ describe("each scenario's timetable", () => {
     const doc = save.mock.calls[0]![0];
     expect(scenarioTimetable(doc, "s2", "default")?.report?.lines[0]?.trips).toBe(20);
     expect(scenarioTimetable(doc, "default", "default")?.report?.lines[0]?.trips).toBe(10);
+  });
+
+  it("Run moves the scenario shown's timetable to the top even when it did not change", async () => {
+    let doc = withScenarioTimetable(null, made(10), "default", "default", ids, "2026-12-25T08:00:00Z");
+    doc = withScenarioTimetable(doc, made(20), "s2", "default", ids, "2026-12-26T08:00:00Z");
+    plan.mockResolvedValue(made(10));
+    const save = vi.fn();
+    const h = renderHook(() =>
+      useRunTimetable({
+        railway: RAILWAY,
+        preferences: null,
+        editable: true,
+        saved: doc,
+        save,
+        ...SCN,
+        scenarioIds: ids,
+      }),
+    );
+    h.result.current();
+    await waitFor(() => expect(save).toHaveBeenCalled());
+    const next = save.mock.calls[0]![0];
+    expect(next.scenario).toBe("default");
+    expect(scenarioTimetable(next, "s2", "default")?.report?.lines[0]?.trips).toBe(20);
+  });
+
+  it("keeps a whole-railway timetable out of every scenario, and reads ids as own keys", () => {
+    const whole = withScenarioTimetable(
+      null,
+      made(10),
+      WHOLE_RAILWAY,
+      "default",
+      ids,
+      "2026-12-25T08:00:00Z",
+    );
+    expect(scenarioTimetable(whole, "default", "default")).toBeNull();
+    const next = withScenarioTimetable(whole, made(20), "s2", "default", ids, "2026-12-26T08:00:00Z");
+    expect(next.others).toBeUndefined();
+    expect(scenarioTimetable(next, "constructor", "default")).toBeNull();
+    expect(scenarioTimetable(next, "toString", "default")).toBeNull();
   });
 
   it("saves nothing when the scenario shown changed while planning", async () => {
