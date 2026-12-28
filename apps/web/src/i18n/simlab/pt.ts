@@ -43,6 +43,7 @@ export const simlabPt: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "Simulações guardadas",
   "simlab.showInTables": "Mostrar em Tabelas",
   "simlab.shownInTables": "Mostrada em Tabelas",
+  "simlab.runRecord": "Registro da execução",
   "simlab.none": "Ainda não há simulações guardadas.",
   "simlab.tag": "Cenário: {name}",
   "simlab.tagHidden":

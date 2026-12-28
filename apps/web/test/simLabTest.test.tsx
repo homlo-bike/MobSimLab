@@ -79,6 +79,7 @@ function fakeApi(list: SimulationDetail[] = []): SimulationsApi & { sent: NewSim
     remove: vi.fn(async () => undefined),
     part: vi.fn(async () => ({}) as never),
     topology: vi.fn(async () => null),
+    record: vi.fn(async (id: string) => ({ format: "mobsimlab-run-record", run: { id } })),
   };
 }
 
@@ -181,7 +182,7 @@ describe("Sim Lab Test tab", () => {
       />,
     );
     expect(await screen.findByText("Saved simulations")).toBeTruthy();
-    fireEvent.click(await screen.findByRole("button", { name: /Full simulation · 2027/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Full simulation · 2027/ }));
     expect(await screen.findByRole("button", { name: "Close" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Run simulation" })).toBeNull();
     // Run again waits until the simulation is stopped; Delete asks first.
@@ -190,6 +191,32 @@ describe("Sim Lab Test tab", () => {
     await waitFor(() => expect(api.resume).toHaveBeenCalledWith("s1"));
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.getByRole("button", { name: "Run simulation" })).toBeTruthy();
+  });
+
+  it("downloads the run record of a settled simulation, and offers none while one runs", async () => {
+    const api = fakeApi([sim({ id: "s1", status: "done" }), sim({ id: "s2", status: "running" })]);
+    const made: Blob[] = [];
+    const url = vi.spyOn(URL, "createObjectURL").mockImplementation((b) => (made.push(b as Blob), "blob:x"));
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
+    render(
+      <SimLabTest
+        api={api}
+        canRun
+        railway={null}
+        preferences={PREFS}
+        tables={TABLES}
+        currency={null}
+        today={TODAY}
+      />,
+    );
+    const buttons = await screen.findAllByRole("button", { name: /^Run record: / });
+    expect(buttons).toHaveLength(1);
+    fireEvent.click(buttons[0]!);
+    await waitFor(() => expect(click).toHaveBeenCalled());
+    expect(api.record).toHaveBeenCalledWith("s1");
+    expect(JSON.parse(await made[0]!.text())).toEqual({ format: "mobsimlab-run-record", run: { id: "s1" } });
+    url.mockRestore();
+    click.mockRestore();
   });
 
   it("keeps the steps of a simulation that failed in a step, says why, and resumes it", async () => {
@@ -222,7 +249,7 @@ describe("Sim Lab Test tab", () => {
         today={TODAY}
       />,
     );
-    fireEvent.click(await screen.findByRole("button", { name: /Full simulation · 2027/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Full simulation · 2027/ }));
     expect((await screen.findByRole("alert")).textContent).toContain("Street peak am failed");
     expect(screen.queryByText("Works as intended")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Resume" }));
@@ -242,7 +269,7 @@ describe("Sim Lab Test tab", () => {
         today={TODAY}
       />,
     );
-    fireEvent.click(await screen.findByRole("button", { name: /Full simulation/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Full simulation/ }));
     expect(await screen.findByRole("alert")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Resume" })).toBeNull();
   });
@@ -478,7 +505,7 @@ describe("a finished simulation's capacity period", () => {
         today={TODAY}
       />,
     );
-    fireEvent.click(await screen.findByRole("button", { name: /Full simulation · 2027/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Full simulation · 2027/ }));
     const advice = await screen.findByRole("region", { name: "What to improve" });
     expect(advice.textContent).toContain("M1: trips that do not fit on the track: 4");
   });
@@ -508,7 +535,7 @@ describe("a finished simulation's Ridership step", () => {
         today={TODAY}
       />,
     );
-    fireEvent.click(await screen.findByRole("button", { name: /Full simulation · 2027/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Full simulation · 2027/ }));
   };
 
   it("says the day's trips and how many go by public transport", async () => {

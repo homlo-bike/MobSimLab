@@ -44,6 +44,7 @@ export const simlabZu: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "Ukulingisa okugciniwe",
   "simlab.showInTables": "Bonisa kumaThebula",
   "simlab.shownInTables": "Kuboniswa kumaThebula",
+  "simlab.runRecord": "Irekhodi lokusebenza",
   "simlab.none": "Akukho kulingisa okugciniwe okwamanje.",
   "simlab.tag": "Isimo: {name}",
   "simlab.tagHidden":

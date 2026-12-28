@@ -43,6 +43,7 @@ export const simlabYo: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "Àwọn ìṣàfarawé tí a tọ́jú",
   "simlab.showInTables": "Fihàn nínú Tábìlì",
   "simlab.shownInTables": "Ti hàn nínú Tábìlì",
+  "simlab.runRecord": "Àkọsílẹ̀ ìṣiṣẹ́",
   "simlab.none": "Kò tíì sí ìṣàfarawé tí a tọ́jú.",
   "simlab.tag": "Ìṣẹ̀lẹ̀: {name}",
   "simlab.tagHidden": "Máàpù kò lè yí padà sí ìṣẹ̀lẹ̀ ìṣiṣẹ́ yìí, {name}: a ti fi pamọ́ tàbí pa á rẹ́.",

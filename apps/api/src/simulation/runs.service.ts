@@ -11,7 +11,8 @@ import {
   type OnModuleDestroy,
 } from "@nestjs/common";
 import { JobQueue } from "../jobs/job-queue";
-import { type Kysely } from "kysely";
+import { type Kysely, sql } from "kysely";
+import { BUILD_INFO } from "../config/build-info";
 import { AuditService, projectChain } from "../audit/audit.service";
 import { type DB, DATABASE, type Database } from "../db/database";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
@@ -315,6 +316,8 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
           started_at: null,
           finished_at: null,
           agent_connection_id: via?.connectionId ?? null,
+          // The run record names the app version it runs on now; its drawings and settings stay as they went in.
+          input: sql`case when input ? 'record' then jsonb_set(input #- '{record,resumed_on}', '{record,app_version}', to_jsonb(${BUILD_INFO.version}::text)) else input end`,
         })
         .where("id", "=", runId)
         .execute();
@@ -658,6 +661,8 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
           error: null,
           job_id: null,
           finished_at: null,
+          // The run record also names the app version a resumed simulation goes on with, when it is another one.
+          input: sql`case when input ? 'record' and to_jsonb(${BUILD_INFO.version}::text) <> coalesce(input #> '{record,resumed_on}' -> -1, input #> '{record,app_version}') then jsonb_set(input, '{record,resumed_on}', coalesce(input #> '{record,resumed_on}', '[]'::jsonb) || to_jsonb(${BUILD_INFO.version}::text)) else input end`,
         })
         .where("id", "=", runId)
         .execute();
@@ -685,6 +690,11 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    */
   replayPart(actor: ProjectActor, projectId: string, runId: string, part: string): Promise<Buffer> {
     return this.reads.replayPart(actor, projectId, runId, part);
+  }
+
+  /** Purpose: the run record of a simulation (`RunsRead.runRecord`). 404 when it is not one of the project's. */
+  runRecord(actor: ProjectActor, projectId: string, runId: string): Promise<Record<string, unknown>> {
+    return this.reads.runRecord(actor, projectId, runId);
   }
 
   /**
