@@ -8,6 +8,7 @@ import { useProjectSettings } from "./useProjectSettings";
 import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResults";
 import { useScenarioRiders } from "./useScenarioRiders";
 import { useNetworkData } from "./useNetworkData";
+import { useLiveProject } from "./useLiveProject";
 import { useRunTimetable } from "./useRunTimetable";
 import type { RunTimetable } from "../features/timetables/runTimetable";
 import { useStoryMap } from "./useStoryMap";
@@ -93,19 +94,10 @@ import { SimulationFindingsProvider } from "../features/capacity/simulationFindi
 import type { SimView } from "./SimulatorPanel";
 import type { GisView } from "./GisTools";
 import { STATIC_VIEWER } from "../static/mode";
-import {
-  LiveSelectionContext,
-  type Peer,
-  peerColor,
-  type Selected,
-  useDeviceOnline,
-  useLive,
-  useProjectsFeed,
-} from "../collab/live";
+import { LiveSelectionContext, type Peer, type Selected, useProjectsFeed } from "../collab/live";
 import { peopleOf } from "../collab/PeopleBar";
 import { ShareReport } from "../collab/ShareReport";
 import { useAgentChat } from "../features/agent-chat/chat";
-import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
 import { useCommentNotices } from "../features/comments/notices";
@@ -334,63 +326,22 @@ export function Workspace({
   // The drawings as the scenario chosen under Map layers shows them: the map, the tools and the tables see only
   // its objects, and their changes are merged back into the whole drawings (features/scenarios).
   const { drawings, scenarios } = useScenarios(allDrawings, projectId, editable, t("scn2.default"));
-  // Who else has the project open and where, and the drawings they save, over one WebSocket (10 §1.2).
-  // Who saved each kind last, for the colour of the check mark's pulse.
-  const savedBy = useRef(new Map<string, string | null>());
-  const live = useLive(projectId, !STATIC_VIEWER && !!project, (x) => {
-    if (!DRAWING_KINDS.has(x.kind as DrawingKind)) return;
-    savedBy.current.set(x.kind, x.by?.id ?? null);
-    // A save an agent made names the agent and the person it works for.
-    const who = x.agent
-      ? t("live.agentFor", { client: x.agent.client, name: x.by?.displayName || t("save.someone") })
-      : (x.by?.displayName ?? null);
-    drawings.remoteSaved(x.kind as DrawingKind, x.version, who);
+  // Who else has the project open and where, the drawings they save, the device's network and the save check
+  // mark's pulse when someone else's drawing loaded here (useLiveProject.ts).
+  const { live, online, changedNote } = useLiveProject({
+    api,
+    projectId,
+    open: !!project,
+    drawings,
+    allDrawings,
   });
-  // The device's network, which the save symbol shows at once; once it and the server are back, saves waiting to
-  // try again go at once.
-  const online = useDeviceOnline();
-  const resume = useRef(allDrawings.resume);
-  resume.current = allDrawings.resume;
-  useEffect(() => {
-    if (online && live.link === "up") resume.current();
-  }, [online, live.link]);
   // New comments and replies on all the person's projects; read again when this project's comments change.
   const notices = useCommentNotices(noticesApi, live.commentsPing);
   // The object selected in the tool in use, which the others see outlined on the map.
   const [selected, setSelected] = useState<Selected | null>(null);
   const people = useMemo(() => peopleOf(live.peers, userId), [live.peers, userId]);
-  // Someone else's drawing loaded here: the save check mark pulses for a few seconds in that person's colour, so a
-  // tool opening again is no surprise. Its tooltip and the screen reader say who saved what.
-  const [changedNote, setChangedNote] = useState<{ text: string; colour: string } | null>(null);
-  useEffect(() => {
-    const c = drawings.changed;
-    if (!c) return;
-    const by = savedBy.current.get(c.kind);
-    setChangedNote({
-      colour: by ? peerColor(by) : "#0284c7",
-      text: t("live.changed", {
-        who: c.by ?? t("save.someone"),
-        // Not every kind has a name of its own.
-        drawing:
-          t(`drawing.${c.kind}` as MessageKey) === `drawing.${c.kind}`
-            ? t("live.otherData")
-            : t(`drawing.${c.kind}` as MessageKey),
-      }),
-    });
-    const timer = window.setTimeout(() => setChangedNote(null), 5000);
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per change loaded
-  }, [drawings.changed]);
   // Map data the tools read live, outside the project's imports, said once (useLiveDataNote.ts).
   const { liveData, liveNote, hideLiveNote } = useLiveDataNote(projectId);
-  // A new session (Try again after a refused save loads it) sends what was refused once more.
-  const firstApi = useRef(api);
-  useEffect(() => {
-    if (api !== firstApi.current && drawings.status === "failed") drawings.retry();
-    firstApi.current = api;
-    // Only a new API client (a new CSRF token) is a reason to try again.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new API client (a new CSRF token) is a reason to try again
-  }, [api]);
   const streetLines = drawings.doc<StreetLinesDoc>("street-lines");
   const railway = drawings.doc<Network>("railway");
   // The railway the map's backdrop layers (network, pinned layers, helpers, fleet homes) are built from: held while
