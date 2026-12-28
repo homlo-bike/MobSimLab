@@ -30,7 +30,7 @@ For the first release after `v2026.12.12` (25 Dec 2026) that holds the one-Run w
 ### Rollback plan
 
 - [ ] The previous image is still on the server (`docker image ls mobsimlab`; `deploy/scripts/update` keeps the newest 5).
-- [ ] The way back is clear: `deploy/scripts/update v2026.12.12` switches back to the previous release. The database stays migrated, which that release can run on. Restoring the backup (`pg_restore` of `data/backups/mobsimlab-before-<time>.dump`) is needed only if data was damaged, and loses what users saved since.
+- [ ] The way back is clear: `deploy/scripts/update v2026.12.12` switches back to the previous release. The database stays migrated, which that release can run on. Restoring the backup (`pg_restore` of `data/backups/mobsimlab-before-<ref>-<commit>-<time>.dump`) is needed only if data was damaged, and loses what users saved since.
 
 ### People
 
@@ -39,7 +39,7 @@ For the first release after `v2026.12.12` (25 Dec 2026) that holds the one-Run w
 ## The deploy
 
 - [ ] On the server, from the folder with `compose.yaml` and `.env`: `nohup deploy/scripts/update v<tag> >/dev/null 2>&1 &`, then follow the log with `tail -f "$(ls -t data/updates/*.log | head -1)"`.
-- [ ] The script backs up the database before the switch (the release brings migrations) and checks the backup can be read.
+- [ ] The log says **Backing up: …** before the switch, and the script checked the backup can be read. The script backs up only when the commit brings migrations the running image lacks, or the newest backup is older than `MOBSIMLAB_BACKUP_EVERY_HOURS`: an instance already on a `main` build with 0062 and 0063 gets no backup. If the log says **No backup this time**, make one by hand first (`MOBSIMLAB_BACKUP_EVERY_HOURS=0 deploy/scripts/update v<tag>` backs up before every update).
 - [ ] `data/updates/status` says the update finished; the script checked the container is healthy (`/api/health`) and runs the new commit and version. If the health check or version check failed, the script has put the previous image back: stop here and read the log.
 - [ ] **About** in the app shows the new version.
 
