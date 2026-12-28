@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("maplibre-gl", () => {
@@ -16,75 +16,12 @@ vi.mock("maplibre-gl", () => {
     setWorkerUrl: () => {},
   };
 });
-import { App } from "../src/App";
 import { noteSource } from "../src/geodata/projectData";
 import { loadMessages } from "../src/i18n/messages";
-import type { Project } from "../src/projects/api";
-import type { Me } from "../src/session/api";
+import { drawing, json, open, P1, stubApi } from "./workspaceHarness";
 
 // Safety tests for the parts of Workspace.tsx that its second refactoring pass moves: the console notices, the
 // version preview and the tab bar. They pin what the page does today, through the whole app.
-
-const owner: Me = {
-  instance: { mode: "open", name: "MobSimLab" },
-  signInAvailable: true,
-  user: { id: "u1", role: "owner", email: "alice@example.org", displayName: "Alice Smith", preferences: {} },
-  csrfToken: "csrf-123",
-};
-const P1 = "11111111-1111-4111-8111-111111111111";
-const lakeside: Project = {
-  id: P1,
-  name: "Lakeside network",
-  description: "",
-  areaName: "Lakeside",
-  modes: ["tram"],
-  myRole: "owner",
-  viaPublic: false,
-  owner: { id: "u1", displayName: "Alice Smith" },
-  memberCount: 1,
-  visibility: "private",
-  createdAt: "2026-11-01T10:00:00Z",
-  updatedAt: "2026-11-01T10:00:00Z",
-  archivedAt: null,
-};
-
-interface Call {
-  url: string;
-  method: string;
-}
-
-type Answer = (url: string, method: string) => Response | undefined;
-
-/** Purpose: stub fetch with a small fake API for one owned project; `answer` replies first. Returns the calls. */
-function stubApi(answer: Answer = () => undefined) {
-  const calls: Call[] = [];
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (input: string | URL, init?: RequestInit) => {
-      const url = String(input);
-      const method = init?.method ?? "GET";
-      calls.push({ url, method });
-      const reply = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status });
-      const own = answer(url, method);
-      if (own) return own;
-      if (url === "/api/auth/me") return reply(owner);
-      if (url.startsWith("/api/projects?")) return reply({ projects: [] });
-      if (method === "GET" && url === "/api/projects") return reply({ projects: [lakeside] });
-      if (method === "GET" && url === `/api/projects/${P1}`) return reply({ project: lakeside });
-      if (method === "GET" && url === `/api/projects/${P1}/drawings`) return reply({ drawings: {} });
-      return reply({ ok: true });
-    }),
-  );
-  return calls;
-}
-
-const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status });
-
-/** Purpose: open the project on a tab, as a link would. */
-function open(tab: string) {
-  window.history.replaceState(null, "", `/projects/${P1}/${tab}`);
-  render(<App />);
-}
 
 beforeAll(async () => {
   await Promise.all([
@@ -179,7 +116,7 @@ describe("workspace console notices", () => {
   });
 
   it("says nothing of a summary agent while one keeps the summary", async () => {
-    const calls = stubApi((url) =>
+    stubApi((url) =>
       url.startsWith(`/api/projects/${P1}/agent-chat`)
         ? json({
             messages: [],
@@ -196,11 +133,37 @@ describe("workspace console notices", () => {
         : undefined,
     );
     open("schematic");
+    // The console's Agents tab shows once the chat's reply has been read.
+    await screen.findByTestId("console-agents-tab", {}, { timeout: 5000 });
+    expect(screen.getByRole("log").textContent).not.toMatch(/No summary agent chosen/);
+  });
+});
+
+describe("workspace save clash", () => {
+  it("keeps my drawing on Keep mine and saves it over theirs", async () => {
+    window.localStorage.setItem(`mobsimlab.streetSetups.${P1}`, JSON.stringify([{ way: 7 }]));
+    const theirs = drawing("street-setups", [{ way: 8 }], 3, "Ana Kovač");
+    let refused = false;
+    const calls = stubApi((url, method) => {
+      if (method === "PUT" && url.endsWith("/drawings/street-setups") && !refused) {
+        refused = true;
+        return json({ message: "someone else saved", current: theirs }, 409);
+      }
+      return undefined;
+    });
+    open("schematic");
     const log = await screen.findByRole("log", {}, { timeout: 5000 });
-    await waitFor(() =>
-      expect(calls.some((c) => c.url.startsWith(`/api/projects/${P1}/agent-chat`))).toBe(true),
-    );
-    expect(log.textContent).not.toMatch(/No summary agent chosen/);
+    await waitFor(() => expect(log.textContent).toMatch(/Ana Kovač saved the street setups/), {
+      timeout: 5000,
+    });
+    fireEvent.click(within(log).getByRole("button", { name: "Keep mine" }));
+    // Mine is sent again, on top of their version.
+    await waitFor(() => {
+      const puts = calls.filter((c) => c.method === "PUT" && c.url.endsWith("/drawings/street-setups"));
+      expect(puts).toHaveLength(2);
+      expect(puts[1]!.body).toMatchObject({ doc: [{ way: 7 }], baseVersion: 3 });
+    });
+    await waitFor(() => expect(within(log).queryByRole("button", { name: "Keep mine" })).toBeNull());
   });
 });
 
@@ -266,5 +229,38 @@ describe("workspace tab bar", () => {
       .getAllByRole("link")
       .filter((a) => a.getAttribute("aria-current") === "page");
     expect(current.map((a) => a.textContent)).toEqual(["Sim Lab"]);
+  });
+
+  it("names a bundled plugin's tab by its text and an installed plugin's tab by its own label", async () => {
+    const routes = {
+      id: "org.example.timetable-csv",
+      name: "CSV timetables",
+      description: "",
+      publisher: { name: "Example Transit Lab" },
+      bundled: false,
+      enabled: true,
+      version: "1.0.0",
+      versions: ["1.0.0"],
+      permissions: [],
+      contributes: { modes: [], tools: [], parameters: 0, calculations: [], mapLayers: [] },
+      missing: false,
+      entry: {
+        id: "org.example.timetable-csv",
+        name: "CSV timetables",
+        bundled: false,
+        modes: [],
+        tools: [],
+        contexts: [],
+        defaults: {},
+        mapLayers: [],
+        calculations: [],
+        tabs: [{ id: "csv-routes", label: "Routes", ui: "tab/index.html" }],
+      },
+    };
+    stubApi((url) => (url === `/api/projects/${P1}/plugins` ? json({ plugins: [routes] }) : undefined));
+    open("schematic");
+    const nav = (await screen.findAllByRole("navigation", { name: "Project" }, { timeout: 5000 }))[0]!;
+    await waitFor(() => expect(within(nav).getByRole("link", { name: "Routes" })).toBeTruthy());
+    expect(within(nav).getByRole("link", { name: "E-mobility" })).toBeTruthy();
   });
 });
