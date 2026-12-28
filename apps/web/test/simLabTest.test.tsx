@@ -360,6 +360,12 @@ describe("a railway drawing with errors", () => {
     fireEvent.click(screen.getByRole("button", { name: "Run simulation" }));
     await waitFor(() => expect(screen.getByTestId("drawn-errors").textContent).toContain(ERROR.text));
     expect(api.sent).toHaveLength(0);
+    // The "Building the railway…" status ends with the refusal, so Run can be pressed again.
+    await waitFor(() =>
+      expect((screen.getByRole("button", { name: "Run simulation" }) as HTMLButtonElement).disabled).toBe(
+        false,
+      ),
+    );
     const rail = groups.find((g) => g.source === "rail");
     expect(rail?.live).toBe(false);
     expect(rail?.items.map((i) => [i.severity, i.text, i.rule])).toEqual([["error", ERROR.text, undefined]]);
