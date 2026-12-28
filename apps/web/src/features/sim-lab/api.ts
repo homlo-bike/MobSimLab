@@ -185,8 +185,8 @@ export const RIDERSHIP_PART = "ridership-result";
 /**
  * Purpose: the finished full simulations of a scenario that were asked for riders, newest first: the scenario's
  * ridership is the first of them whose Ridership step saved its result (a one-period test's quick estimate never
- * counts, nor does a simulation of another scenario or one from before runs had tags (the server's
- * `RunsService.latestRidership` takes the same for the base scenario).
+ * counts, nor does a simulation of another scenario or one from before runs had tags). The server's
+ * `RunsService.latestRidership` takes the same for the base scenario.
  * Inputs: the saved simulations and the scenario shown.
  */
 export const riderSimulations = (list: readonly Simulation[], scenario: string) =>
