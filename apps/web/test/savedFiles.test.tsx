@@ -232,11 +232,15 @@ describe("Save as .mslab file", () => {
       prepareMslab,
     } as unknown as ProjectsApi;
     render(<SaveMslabDialog api={api} project={project} onClose={() => {}} />);
-    const runs = screen.getByRole("checkbox", { name: /simulation runs/ }) as HTMLInputElement;
-    await waitFor(() => expect(runs.checked).toBe(false));
-    expect(
-      (screen.getByRole("checkbox", { name: /results the tools worked out/ }) as HTMLInputElement).checked,
-    ).toBe(false);
+    // Wait for a choice the preferences change: the runs start unticked before they are read as well.
+    const results = screen.getByRole("checkbox", {
+      name: /results the tools worked out/,
+    }) as HTMLInputElement;
+    expect(results.checked).toBe(true);
+    await waitFor(() => expect(results.checked).toBe(false));
+    expect((screen.getByRole("checkbox", { name: /simulation runs/ }) as HTMLInputElement).checked).toBe(
+      false,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Save file" }));
     expect(mslabUrl).toHaveBeenCalledWith(project.id, false, false, {
       results: false,
