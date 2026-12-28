@@ -1,0 +1,144 @@
+"""Run a step in a process of its own, so the memory it used is given back when it ends.
+
+A street peak leaves about 2 GB in the worker process (libsumo and the network it loaded are not given back to
+the system when SUMO closes), and the next street peak builds its candidate routes on top of that: on the
+Damascus run of 28 Dec 2026 the evening peak reached 7.9 GB of the app's 8 GB limit. In a process of its own,
+each street peak starts from the worker's own memory and gives everything back when it ends.
+
+The step reports and learns that it should stop as in the worker (``Reporter``): its progress goes to the
+worker through a pipe, and the worker passes a stop on through an event it checks every
+``STOP_CHECK_EVERY_S``.
+"""
+
+from __future__ import annotations
+
+import multiprocessing
+import os
+import pickle
+import time
+from collections.abc import Callable
+from multiprocessing.connection import Connection
+from typing import Any, Protocol
+
+import structlog
+
+log = structlog.get_logger("mobsim_worker")
+
+#: Seconds between the worker's checks of ``should_stop`` while the step runs.
+STOP_CHECK_EVERY_S = 0.5
+
+
+class Reporter(Protocol):
+    """Where the step reports to and learns that it should stop."""
+
+    def report(self, step: dict[str, Any], result: dict[str, Any]) -> None: ...  # noqa: D102
+
+    def should_stop(self) -> bool: ...  # noqa: D102
+
+
+class StepProcessDied(RuntimeError):
+    """The step's process ended without an answer (killed, for example for want of memory)."""
+
+
+class _PipeReporter:
+    """The step's reporter in its own process: progress goes down the pipe; a stop comes as an event."""
+
+    def __init__(self, pipe: Connection, stop: Any, parent: int) -> None:
+        self._pipe = pipe
+        self._stop = stop
+        self._parent = parent
+
+    def report(self, step: dict[str, Any], result: dict[str, Any]) -> None:
+        self._pipe.send(("report", step, result))
+
+    def should_stop(self) -> bool:
+        # A worker that is gone cannot take the result: stop as if it had asked.
+        return self._stop.is_set() or os.getppid() != self._parent
+
+
+def _main(
+    fn: Callable[..., Any],
+    args: tuple[Any, ...],
+    pipe: Connection,
+    stop: Any,
+    parent: int,
+    context: dict[str, Any],
+) -> None:
+    """The step's process: log as the worker does, run ``fn(*args, reporter)`` and send back what it gave."""
+    from mobsim_worker.main import configure_logging  # noqa: PLC0415 (only in the step's process)
+
+    configure_logging()
+    structlog.contextvars.bind_contextvars(**context)
+    try:
+        out = fn(*args, _PipeReporter(pipe, stop, parent))
+    except BaseException as e:  # noqa: BLE001 (every failure goes back to the worker, which raises it)
+        try:
+            pickle.loads(pickle.dumps(e))  # noqa: S301 (its own bytes, just made)
+        except Exception:  # noqa: BLE001 (an exception that cannot be pickled goes back as its text)
+            e = RuntimeError(f"{type(e).__name__}: {e}")
+        pipe.send(("raised", e))
+        return
+    pipe.send(("done", out))
+
+
+def run_apart(fn: Callable[..., Any], args: tuple[Any, ...], reporter: Reporter) -> Any:
+    """Run ``fn(*args, reporter)`` in a process of its own and return what it returns.
+
+    Args:
+        fn: A function the process can import (a module's top-level function).
+        args: Its arguments before the reporter; they are pickled into the process.
+        reporter: Gets the step's progress, in order, and is asked whether to stop.
+
+    Returns:
+        What ``fn`` returned.
+
+    Raises:
+        Whatever ``fn`` raised (or a ``RuntimeError`` with its text when it cannot be pickled);
+        ``StepProcessDied`` when the process ended without an answer.
+    """
+    ctx = multiprocessing.get_context("spawn")
+    mine, theirs = ctx.Pipe(duplex=False)
+    stop = ctx.Event()
+    context = dict(structlog.contextvars.get_contextvars())
+    proc = ctx.Process(
+        target=_main,
+        args=(fn, args, theirs, stop, os.getpid(), context),
+        name="mobsim-step",
+        daemon=True,
+    )
+    proc.start()
+    theirs.close()
+    next_check = 0.0
+    try:
+        while True:
+            now = time.monotonic()
+            if now >= next_check:
+                if reporter.should_stop():
+                    stop.set()
+                next_check = now + STOP_CHECK_EVERY_S
+            if not mine.poll(STOP_CHECK_EVERY_S):
+                if not proc.is_alive() and not mine.poll():
+                    raise StepProcessDied(
+                        f"the step's process ended without an answer (exit code {proc.exitcode})"
+                    )
+                continue
+            try:
+                msg = mine.recv()
+            except EOFError:
+                proc.join()
+                raise StepProcessDied(
+                    f"the step's process ended without an answer (exit code {proc.exitcode})"
+                ) from None
+            if msg[0] == "report":
+                reporter.report(msg[1], msg[2])
+            elif msg[0] == "done":
+                return msg[1]
+            elif msg[0] == "raised":
+                raise msg[1]
+    finally:
+        mine.close()
+        proc.join(timeout=30)
+        if proc.is_alive():
+            log.warning("the step's process did not end; it is stopped", pid=proc.pid)
+            proc.kill()
+            proc.join()
