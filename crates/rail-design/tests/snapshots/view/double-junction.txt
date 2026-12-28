@@ -1,0 +1,49 @@
+hash 21400a957e25ca68
+checks 0746c27273b8a67a
+layers 15
+  abandoned 0 features cbf29ce484222325
+  connections 13 features 20a778a3a469d3a2
+  corridors 5 features 1c2ff22f714a0748
+  edges 0 features cbf29ce484222325
+  existing 0 features cbf29ce484222325
+  level_crossings 1 features e56282daa81d7164
+  markers 13 features f5fa14dc1a451e4b
+  masts 106 features 4cad184cd1d36f14
+  platforms 12 features d201661937120e4d
+  rails 26 features f1f9ec09c9a75576
+  signals 28 features 65b746de99c7c526
+  street_running 0 features cbf29ce484222325
+  structures 8 features fa85c2cee1dff67f
+  tracks 13 features 153ef4e1aa30f3c4
+  wires 13 features 92c8101f56730511
+checks layers 4
+  existing 0 features cbf29ce484222325
+  level_crossings 1 features e56282daa81d7164
+  signals 28 features 65b746de99c7c526
+  street_running 0 features cbf29ce484222325
+members 23
+  bbox dc4b8a7bf36c5d4e (4 items)
+  changeovers 09612b07b5ecb5a5 (0 items)
+  connections d6437443fc4d7da9 (13 items)
+  counts 9e15cabb9941b1f3
+  crossings 8b626710cf7521c6 (1 items)
+  existing_count af63ad4c86019caf
+  existing_joins 09612b07b5ecb5a5 (0 items)
+  handles 3167fd4208e38405 (11 items)
+  issues 39cbae66d4128864 (3 items)
+  level_crossings 09612b07b5ecb5a5 (0 items)
+  modes 77e2fecaf8746e5c
+  params d8054c41608d5a9e
+  signals d39f71e6e9272758 (14 items)
+  signals_edited b5fae2c14238b978
+  signals_removed af63ad4c86019caf
+  slip_elements e9ff5e6d739d3fe3 (2 items)
+  slips 09612b07b5ecb5a5 (0 items)
+  stations 2d1d45c30e02095a (2 items)
+  street_running 09612b07b5ecb5a5 (0 items)
+  switches 0bbf6d4308eff314 (2 items)
+  tracks 6bad9c508789c88f (3 items)
+  train_length_m c35043a3684ddf5d
+  turnouts 22aec1d15832df93 (3 items)
+counts {"errors":0,"route_km":0.842407,"track_km":1.795919,"warnings":2}
+bbox [6.995245,50.900000,7.004755,50.901989]
