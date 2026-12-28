@@ -534,7 +534,7 @@ def test_a_line_counts_only_its_trams_in_the_reported_period_and_their_departure
     assert r["mean_delay_s"] == pytest.approx(30.0) and r["punctuality"] == 1.0
 
 
-def _net(tmp_path: Path, lanes: int, sidewalk: bool = False) -> str:
+def _net(tmp_path: Path, lanes: int, sidewalk: bool = False, back: bool = False) -> str:
     from mobsim_worker.jobs.road import network  # noqa: PLC0415
 
     nod = tmp_path / "n.nod.xml"
@@ -544,8 +544,10 @@ def _net(tmp_path: Path, lanes: int, sidewalk: bool = False) -> str:
         '<nodes><node id="a" x="0" y="0"/><node id="b" x="100" y="0"/><node id="c" x="200" y="0"/></nodes>'
     )
     edg.write_text(
-        f'<edges><edge id="ab" from="a" to="b" numLanes="{lanes}" speed="13.9"{walk}/>'
-        f'<edge id="bc" from="b" to="c" numLanes="{lanes}" speed="13.9"{walk}/></edges>'
+        f'<edges><edge id="ab" from="a" to="b" numLanes="{lanes}" speed="13.9" priority="7"{walk}/>'
+        f'<edge id="bc" from="b" to="c" numLanes="{lanes}" speed="13.9"{walk}/>'
+        + ('<edge id="-bc" from="c" to="b" numLanes="1" speed="13.9"/>' if back else "")
+        + "</edges>"
     )
     out = str(tmp_path / "n.net.xml")
     import subprocess  # noqa: PLC0415
@@ -632,3 +634,51 @@ def test_a_path_with_no_lane_on_one_edge_leaves_its_other_edges_free(tmp_path: P
     assert streets[0].paths == {}  # Not planned, and track 1 has the lane along bc.
     assert streets[1].paths[0].lanes == [0]
     assert third.paths[0].lanes == [0]  # Along ab, which track 0 did not keep.
+
+
+def test_the_way_back_against_a_one_way_street_is_on_edges_added_for_trams(tmp_path: Path) -> None:
+    # Damascus: 51 of the 56 ways trams took with no path were trams against one-way streets.
+    sumolib = pytest.importorskip("sumolib")
+    net = _net(tmp_path, 1, back=True)  # bc has a way back; ab is one-way.
+    there = StreetPath(edges=["ab", "bc"], from_pos=10.0, to_pos=90.0, lengths=[100.0, 100.0])
+    road = sumolib.net.readNet(net)
+    lengths = {e.getID(): e.getLength() for e in road.getEdges()}
+    back = trams.against(road, there)
+    assert back.edges == ["-bc", "ab~tram"]
+    assert back.against == {"ab~tram": "ab"}
+    assert back.from_pos == pytest.approx(lengths["-bc"] - 90.0)
+    assert back.to_pos == pytest.approx(lengths["ab"] - 10.0)
+
+    street = trams.Street(
+        index=0, id="s", line=0, way=0, running="mixed", line_lonlat=[], paths={0: there, 1: back}
+    )
+    trams.patch_network(net, str(tmp_path), [street])
+    built = sumolib.net.readNet(net)
+    added = built.getEdge("ab~tram")
+    assert (added.getFromNode().getID(), added.getToNode().getID()) == ("b", "a")
+    assert [sorted(ln.getPermissions()) for ln in added.getLanes()] == [["tram"]]
+    # As much right of way as the street it runs against: not a minor road that yields to every side street.
+    assert added.getPriority() == built.getEdge("ab").getPriority() == 7
+    assert street.paths[1].lanes == [0, 0]
+    assert street.paths[1].lengths[1] == pytest.approx(added.getLength())
+    lane = built.getEdge("-bc").getLane(0)
+    assert any(c.getToLane() == added.getLane(0) for c in lane.getOutgoing())
+
+
+def test_a_way_the_matcher_cannot_find_goes_back_along_the_other(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    sumolib = pytest.importorskip("sumolib")
+    road = sumolib.net.readNet(_net(tmp_path, 1))
+    monkeypatch.setattr(road, "convertLonLat2XY", lambda lon, lat: (lon, lat), raising=False)
+
+    def trace(pts: Any, net: Any, *args: Any, **kwargs: Any) -> list[Any]:
+        return [net.getEdge("ab"), net.getEdge("bc")] if pts[0][0] < pts[-1][0] else []
+
+    monkeypatch.setattr(sumolib.route, "mapTrace", trace)
+    street = trams.Street(
+        index=0, id="s", line=0, way=0, running="mixed", line_lonlat=[(10.0, 0.0), (190.0, 0.0)]
+    )
+    trams.match(road, [street])
+    assert street.paths[0].edges == ["ab", "bc"]
+    assert street.paths[1].edges == ["bc~tram", "ab~tram"]

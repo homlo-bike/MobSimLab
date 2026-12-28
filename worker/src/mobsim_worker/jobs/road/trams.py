@@ -94,6 +94,8 @@ class Path:
     lengths: list[float]
     #: Index of the tram's lane on each edge (set when the network is changed).
     lanes: list[int] = field(default_factory=list)
+    #: Edges added for trams only, against a one-way street: the added edge's id -> the edge it runs against.
+    against: dict[str, str] = field(default_factory=dict)
 
     @property
     def length_m(self) -> float:
@@ -242,9 +244,11 @@ def match(net: Any, streets: Sequence[Street]) -> None:
     """Match each stretch's centre line to the street's edges, both ways (``Street.paths``).
 
     A way is matched when SUMO has the street's edges in that direction and the matched path is about as
-    long as the stretch; a pedestrian street (not in the road network) or a one-way street against the tram
-    has no path, and so has a way whose matched edges do not join end to start (the matcher bridges a gap it
-    cannot fill, or takes a street against its direction; netconvert then refuses the tram lanes).
+    long as the stretch; a pedestrian street (not in the road network) has no path, and so has a way whose
+    matched edges do not join end to start (the matcher bridges a gap it cannot fill, or takes a street
+    against its direction; netconvert then refuses the tram lanes). A way that has no path while the other
+    way has one goes back along it (:func:`against`): on a one-way street, on an edge added for trams only
+    (Damascus: 51 of the 56 ways trams took with no path, the trams running against one-way streets).
     """
     import sumolib  # noqa: PLC0415 (only in the worker image and local builds with the ``sim`` extra)
 
@@ -275,6 +279,47 @@ def match(net: Any, streets: Sequence[Street]) -> None:
             if path.length_m <= 0 or abs(path.length_m - centre) > MATCH_TOLERANCE * centre + 20.0:
                 continue
             st.paths[end] = path
+        for end in (0, 1):
+            if end not in st.paths and 1 - end in st.paths:
+                st.paths[end] = against(net, st.paths[1 - end])
+
+
+#: Suffix of an edge added for trams only against a one-way street.
+AGAINST = "~tram"
+
+
+def against(net: Any, path: Path) -> Path:
+    """Return the way back along a matched path: the street's edges the other way, where it has them.
+
+    Where the street is one-way the other way (trams run both ways), the way back takes an edge added for
+    trams only (``AGAINST`` after the id of the edge it runs against, ``Path.against``), which
+    :func:`patch_network` adds to the network.
+    """
+    edges: list[str] = []
+    lengths: list[float] = []
+    added: dict[str, str] = {}
+    for eid in reversed(path.edges):
+        e = net.getEdge(eid)
+        back = [
+            o
+            for o in e.getToNode().getOutgoing()
+            if o.getToNode() == e.getFromNode() and (o.allows("bus") or o.allows("tram"))
+        ]
+        if back:
+            back.sort(key=lambda o: abs(o.getLength() - e.getLength()))
+            edges.append(back[0].getID())
+            lengths.append(float(back[0].getLength()))
+        else:
+            edges.append(eid + AGAINST)
+            lengths.append(float(e.getLength()))
+            added[eid + AGAINST] = eid
+    return Path(
+        edges=edges,
+        from_pos=max(0.0, min(lengths[0] - path.to_pos, lengths[0])),
+        to_pos=max(0.0, min(lengths[-1] - path.from_pos, lengths[-1])),
+        lengths=lengths,
+        against=added,
+    )
 
 
 def joined(edges: Sequence[Any]) -> bool:
@@ -312,8 +357,9 @@ def patch_network(
     an edge (two tracks side by side in a street) takes the next lane in, or where the street has none left
     (a sidewalk or a cycle lane is not one), a lane added for trams only. The ways trams are planned to take
     (``planned``: stretch index and end; all when not given) get their lanes first; a way no tram is planned
-    to take gets a lane the street has left or is dropped. Consecutive edges of a path are joined on those
-    lanes. Sets ``Path.lanes``.
+    to take gets a lane the street has left or is dropped. An edge added against a one-way street
+    (``Path.against``) has a lane for each track on it, for trams only. Consecutive edges of a path are joined
+    on those lanes. Sets ``Path.lanes``, and the lengths of the added edges.
 
     Returns:
         How many edges were changed.
@@ -324,6 +370,7 @@ def patch_network(
     # edge -> track (street index) -> its lane; lanes added to each edge.
     lanes_of: dict[str, dict[int, int]] = {}
     added: dict[str, int] = {}
+    new_edges: dict[str, str] = {}  # Added for trams only -> the edge it runs against.
     ways = [(st, end, path) for st in streets for end, path in st.paths.items()]
     first = None if planned is None else set(planned)
     if first is not None:
@@ -338,9 +385,13 @@ def patch_network(
             if st.index in mine or eid in taken:
                 lanes.append(mine.get(st.index, taken.get(eid, -1)))
                 continue
-            e = net.getEdge(eid)
-            n = e.getLaneNumber()
-            free = [x for x in range(n - 1, -1, -1) if x not in mine.values() and _road_lane(e.getLane(x))]
+            e = None if eid in path.against else net.getEdge(eid)  # None: an edge added for trams only.
+            n = 0 if e is None else e.getLaneNumber()
+            free = (
+                []
+                if e is None
+                else [x for x in range(n - 1, -1, -1) if x not in mine.values() and _road_lane(e.getLane(x))]
+            )
             lane = free[0] if free and st.running != "reserved" else -1
             if lane < 0 and (st.running == "reserved" or wanted):
                 lane = n + added.get(eid, 0) + extra.get(eid, 0)
@@ -354,12 +405,24 @@ def patch_network(
             continue
         for eid, lane in taken.items():
             lanes_of.setdefault(eid, {})[st.index] = lane
+        new_edges.update(path.against)
         for eid, k in extra.items():
             added[eid] = added.get(eid, 0) + k
         path.lanes = lanes
     changed: dict[str, str] = {}
     for eid, mine in lanes_of.items():
         if not mine:
+            continue
+        if eid in new_edges:
+            e = net.getEdge(new_edges[eid])
+            shape = " ".join(f"{x:.2f},{y:.2f}" for x, y in reversed(e.getShape()))
+            # The street's right of way: with none (a minor road), a tram yields to every side street and
+            # left turn, and stood inside a Damascus junction for over an hour in steady traffic.
+            changed[eid] = (
+                f"<edge id={quoteattr(eid)} from={quoteattr(e.getToNode().getID())} "
+                f'to={quoteattr(e.getFromNode().getID())} numLanes="{added[eid]}" '
+                f'speed="{e.getSpeed():.2f}" priority="{e.getPriority()}" allow="tram" shape="{shape}"/>'
+            )
             continue
         e = net.getEdge(eid)
         n = e.getLaneNumber()
@@ -412,6 +475,20 @@ def patch_network(
     if should_stop is not None and should_stop():
         return 0
     shutil.move(out, net_file)
+    if new_edges:  # Their lengths as netconvert built them: the way's positions scale with them.
+        built = sumolib.net.readNet(net_file, withInternal=False)
+        for st in streets:
+            for path in st.paths.values():
+                for k, eid in enumerate(path.edges):
+                    if eid not in path.against:
+                        continue
+                    length = float(built.getEdge(eid).getLength())
+                    scale = length / path.lengths[k] if path.lengths[k] > 0 else 1.0
+                    if k == 0:
+                        path.from_pos = min(length, path.from_pos * scale)
+                    if k == len(path.edges) - 1:
+                        path.to_pos = min(length, path.to_pos * scale)
+                    path.lengths[k] = length
     return len(changed)
 
 
