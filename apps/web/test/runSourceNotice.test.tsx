@@ -13,6 +13,12 @@ describe("where the Tables tab's ridership comes from", () => {
       /^Ridership from the full simulation of /,
     );
   });
+  it("says when the simulation read is not the scenario's newest", () => {
+    const { container } = render(
+      <RunSourceNotice scenario="2030" run={{ finishedAt: "2026-12-20T06:00:00Z", newest: false }} />,
+    );
+    expect(container.querySelector("[data-run-source='run']")?.textContent).toMatch(/\(not the newest\)\.$/);
+  });
   it("says when the scenario has none yet, and opens Sim Lab", () => {
     const onRun = vi.fn();
     render(<RunSourceNotice scenario="2030" run={null} onRun={onRun} />);

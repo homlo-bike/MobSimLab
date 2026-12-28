@@ -39,6 +39,8 @@ export const simlabJa: Record<keyof typeof simlabEn, string> = {
   "simlab.pause": "一時停止",
   "simlab.resume": "再開",
   "simlab.saved": "保存済みシミュレーション",
+  "simlab.showInTables": "表に表示",
+  "simlab.shownInTables": "表に表示中",
   "simlab.none": "保存済みのシミュレーションはまだありません。",
   "simlab.tag": "シナリオ: {name}",
   "simlab.tagHidden":

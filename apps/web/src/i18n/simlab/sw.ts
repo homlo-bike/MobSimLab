@@ -42,6 +42,8 @@ export const simlabSw: Record<keyof typeof simlabEn, string> = {
   "simlab.pause": "Sitisha",
   "simlab.resume": "Endelea",
   "simlab.saved": "Uigaji uliohifadhiwa",
+  "simlab.showInTables": "Onyesha katika Majedwali",
+  "simlab.shownInTables": "Unaonyeshwa katika Majedwali",
   "simlab.none": "Bado hakuna uigaji uliohifadhiwa.",
   "simlab.tag": "Hali: {name}",
   "simlab.tagHidden":

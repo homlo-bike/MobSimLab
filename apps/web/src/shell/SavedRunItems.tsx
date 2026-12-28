@@ -33,6 +33,7 @@ export function SavedRunItems<R extends Run>({
   when,
   open,
   badge,
+  after,
 }: {
   runs: readonly R[];
   viewingId: string | undefined;
@@ -43,6 +44,8 @@ export function SavedRunItems<R extends Run>({
   open: (run: R) => void;
   /** Something to show before a run's status, such as its open comment threads. */
   badge?: (run: R) => ReactNode;
+  /** Something to show under a run's button, such as a control of its own. */
+  after?: (run: R) => ReactNode;
 }) {
   const { t } = useI18n();
   return (
@@ -69,6 +72,7 @@ export function SavedRunItems<R extends Run>({
               })}
             </span>
           </button>
+          {after?.(r)}
         </li>
       ))}
     </ul>

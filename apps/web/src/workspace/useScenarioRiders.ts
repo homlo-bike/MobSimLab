@@ -20,25 +20,30 @@ export interface SimulationRiders {
 /**
  * Purpose: the riders of the latest full simulation of the scenario shown with a Ridership step, so switching
  * scenario switches them (the server's tables take the base scenario's, `RunsService.latestRidership`).
- * Inputs: the project's saved simulations, the scenario shown and the simulations' server connection (null or
- * undefined while there is none).
- * Output: `riders`, null while none of the scenario's three newest such simulations saved riders that can be read
- * (or while they download); `reading`, true until those simulations were read to the end, so a reader can tell
- * "no run" from "not read yet".
+ * Inputs: the project's saved simulations, the scenario shown, the simulations' server connection (null or
+ * undefined while there is none) and the simulation chosen as the scenario's source in Sim Lab (absent: the
+ * newest), which is read first.
+ * Output: `riders`, null while none of those simulations (the chosen one, then the three newest) saved riders
+ * that can be read (or while they download); `reading`, true until those simulations were read to the end, so a
+ * reader can tell "no run" from "not read yet"; `newest`, whether the riders are those of the scenario's newest
+ * such simulation.
  * Side effects: downloads the simulations' `ridership-result` parts.
  */
 export function useScenarioRiders(
   list: readonly Simulation[],
   scenario: string,
   api: Pick<SimulationsApi, "part"> | null | undefined,
-): { riders: SimulationRiders | null; reading: boolean } {
-  const sims = useMemo(
-    () =>
-      riderSimulations(list, scenario)
-        .slice(0, 3)
-        .map((r) => ({ id: r.id, finishedAt: r.finishedAt })),
-    [list, scenario],
-  );
+  source?: string | null,
+): { riders: SimulationRiders | null; reading: boolean; newest: boolean } {
+  const all = useMemo(() => riderSimulations(list, scenario), [list, scenario]);
+  const newestId = all[0]?.id ?? null;
+  const sims = useMemo(() => {
+    const chosen = all.find((r) => r.id === source);
+    return [...(chosen ? [chosen] : []), ...all.filter((r) => r !== chosen).slice(0, 3)].map((r) => ({
+      id: r.id,
+      finishedAt: r.finishedAt,
+    }));
+  }, [all, source]);
   const key = sims.map((r) => r.id).join(",");
   const [riders, setRiders] = useState<SimulationRiders | null>(null);
   // The simulations (their key) whose riders were last read to the end.
@@ -77,5 +82,5 @@ export function useScenarioRiders(
   // Only riders of a simulation of the scenario shown: right after a switch of scenario, the other scenario's
   // riders are not shown while the new ones download.
   const shown = riders && sims.some((r) => r.id === riders.id) ? riders : null;
-  return { riders: shown, reading: !shown && readFor !== key };
+  return { riders: shown, reading: !shown && readFor !== key, newest: !shown || shown.id === newestId };
 }

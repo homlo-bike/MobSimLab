@@ -41,6 +41,8 @@ export const simlabDe: Record<keyof typeof simlabEn, string> = {
   "simlab.pause": "Pause",
   "simlab.resume": "Fortsetzen",
   "simlab.saved": "Gespeicherte Simulationen",
+  "simlab.showInTables": "In Tabellen zeigen",
+  "simlab.shownInTables": "In Tabellen gezeigt",
   "simlab.none": "Noch keine gespeicherten Simulationen.",
   "simlab.tag": "Szenario: {name}",
   "simlab.tagHidden":

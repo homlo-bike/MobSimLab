@@ -17,6 +17,9 @@ export const resultsEn = {
     "No full simulation of {scenario} yet: ridership comes from the formula estimates until one has run.",
   "results.openSimLab": "Open Sim Lab",
   "results.fromRun": "Ridership from the full simulation of {when}.",
+  "results.fromOlderRun": "Ridership from the full simulation of {when}, chosen in Sim Lab (not the newest).",
+  "results.changedSinceRun":
+    "The project has changed since the full simulation of {when}: run it again in Sim Lab to update the tables.",
   "results.calculating": "Calculating",
   "results.step.railway": "Building the railway",
   "results.step.service": "Planning the weekday service",

@@ -15,6 +15,10 @@ export const resultsNl = {
     "Nog geen volledige simulatie van {scenario}: reizigersaantallen komen uit de formuleramingen tot er een gedraaid heeft.",
   "results.openSimLab": "Sim Lab openen",
   "results.fromRun": "Reizigersaantallen uit de volledige simulatie van {when}.",
+  "results.fromOlderRun":
+    "Reizigers uit de volledige simulatie van {when}, gekozen in Sim Lab (niet de nieuwste).",
+  "results.changedSinceRun":
+    "Het project is gewijzigd sinds de volledige simulatie van {when}: voer die opnieuw uit in Sim Lab om de tabellen bij te werken.",
   "results.calculating": "Bezig met berekenen",
   "results.step.railway": "Spoorweg wordt opgebouwd",
   "results.step.service": "Dienst op werkdagen wordt gepland",
