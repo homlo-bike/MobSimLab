@@ -30,6 +30,7 @@ import { buildRailway } from "../../features/tables/railBuild";
 import type { SavedPluginLine } from "../../kits/saved";
 import { paramValue as benefitParam } from "../../features/benefits/params";
 import { projectTimetable } from "../../features/benefits/timetable";
+import { baseTimetable } from "../../features/timetables/scenarioTimetables";
 import { periodWindows, transitOf } from "../../features/demand/bundle";
 import {
   type DemandRidership,
@@ -160,8 +161,8 @@ export async function inProject<T>(
 }
 
 /**
- * Purpose: the project's network timetable as the Workspace has it (street lines, published rail trains and the
- * plugin lines of the tools the project has on).
+ * Purpose: the project's network timetable as the Workspace has it (street lines, the base scenario's latest Run's
+ * rail trains, as the runs' riders are the base's, and the plugin lines of the tools the project has on).
  */
 export function networkTimetable(docs: ProjectDocs, lines: SavedStreetLine[]): Timetable | null {
   const on = pluginTools().map((t) => t.id);
@@ -171,7 +172,7 @@ export function networkTimetable(docs: ProjectDocs, lines: SavedStreetLine[]): T
     .filter(([key]) => lineToolId(key, on) !== null)
     .map(([, x]) => x.line)
     .filter((l) => l !== null && l !== undefined);
-  return projectTimetable(lines, (docs["rail-timetable"] ?? null) as Timetable | null, plugin as never);
+  return projectTimetable(lines, baseTimetable(docs["rail-timetable"], docs.scenarios), plugin as never);
 }
 
 /** Purpose: the demand run's ridership moved with the frequency elasticity, as the Workspace uses it. */

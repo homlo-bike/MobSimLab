@@ -13,7 +13,16 @@ import { svgToPng } from "./png";
 import { MAX_ARCHIVE_TEXT } from "./tables";
 
 /** Drawing kinds the network's GIS export and the railway's alignments read. */
-const EXPORT_DOCS = ["railway", "street-lines", "rail-timetable", "depots", "preferences", "fleet"] as const;
+// `scenarios`: the timetable is the base scenario's latest Run (features/timetables/scenarioTimetables.ts).
+const EXPORT_DOCS = [
+  "railway",
+  "street-lines",
+  "rail-timetable",
+  "scenarios",
+  "depots",
+  "preferences",
+  "fleet",
+] as const;
 
 /** Drawing kinds the timetable downloads read. */
 const TIMETABLE_DOCS = [...EXPORT_DOCS, "plugin-lines"] as const;
@@ -22,6 +31,7 @@ const TIMETABLE_DOCS = [...EXPORT_DOCS, "plugin-lines"] as const;
 const ZONE_DOCS = [
   "street-lines",
   "rail-timetable",
+  "scenarios",
   "plugin-lines",
   "preferences",
   "fleet",

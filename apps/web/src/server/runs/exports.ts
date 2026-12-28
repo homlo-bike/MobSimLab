@@ -15,6 +15,7 @@ import { drawMapView, MAX_VIEW_TILES, type MapView, type MapViewAsk, viewTiles }
 import { localStamp } from "../../features/railways/AlignmentExports";
 import { loadAllTerrain } from "../../features/railways/terrainTiles";
 import type { LinePaths } from "../../features/railways/linePaths";
+import { baseTimetable } from "../../features/timetables/scenarioTimetables";
 import type { DepotsDoc } from "../../features/depots/types";
 import { fileName } from "../../features/schematic/export";
 import { allDays, type LineBlocks, linesOn } from "../../features/timetables/TimetableTables";
@@ -106,7 +107,8 @@ export async function networkLayers(docs: ProjectDocs, railway: Network | null) 
     streetLines: (docs["street-lines"] ?? null) as StreetLinesDoc | null,
     railway,
     railView,
-    railPaths: (docs["rail-timetable"] as { line_paths?: LinePaths } | null)?.line_paths ?? null,
+    // The base scenario's latest Run, as the other server runs read it.
+    railPaths: baseTimetable(docs["rail-timetable"], docs.scenarios)?.line_paths ?? null,
     depots: (docs.depots ?? null) as DepotsDoc | null,
   });
 }
