@@ -9,5 +9,5 @@ export const demandSimpleTr: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "Hafta içi yolculuk",
   "dem2.quick": "Hızlı tahmin",
   "dem2.fromRegions": "{count} bölge sizin alan değerlerinizi kullanıyor.",
-  "dzone2.none": "Henüz bölge yok: bir hat yayınlayın.",
+  "dzone2.none": "Henüz bölge yok: hatları Sim Lab'de çalıştırın.",
 };

@@ -71,7 +71,7 @@ export const economicsFr = {
   "ben.intro":
     "Estimations de l’accès, de la fréquentation et des gains économiques. Bas, moyen et haut sont les 10e, 50e et 90e centiles.",
   "ben.noStations":
-    "Aucune station pour l’instant. Tracez une ligne de rue ou publiez des lignes ferroviaires.",
+    "Pas encore de stations. Dessinez une ligne routière ou lancez les lignes ferroviaires dans Sim Lab.",
   "ben.timesFailed": "Échec des temps de trajet : {error}",
   "ben.show": "Afficher",
   "ben.allLines": "Toutes les lignes",
@@ -313,7 +313,7 @@ export const economicsFr = {
   "dem.step.skims": "Temps de trajet",
   "dem.step.feedback": "Trajets et trafic",
   "dem.step.assignment": "Charges du transport public",
-  "dem.block.noLines": "Publiez d’abord une ligne.",
+  "dem.block.noLines": "Lancez d'abord les lignes dans Sim Lab.",
   "dem.block.noZones": "Il n'y a aucune zone.",
   "dem.block.noWorldBank":
     "Banque mondiale indisponible ({error}) : les valeurs du temps ne peuvent pas être définies.",
@@ -374,7 +374,8 @@ export const economicsFr = {
     "Les zones du modèle de demande. Saisissez les personnes, emplois et lieux d'une zone dans l'onglet Tableaux (Modèle de demande).",
   "dzone.own": "{count} zones à vous.",
   "dzone.auto": "{count} hexagones automatiques à moins de {buffer} m des lignes.",
-  "dzone.none": "Pas encore de zones : publiez une ligne ou chargez des zones dans l'onglet Tableaux.",
+  "dzone.none":
+    "Pas encore de zones : lancez les lignes dans Sim Lab, ou importez des zones dans l'onglet Tableaux.",
   "dzone.distanceTitle": "Distance à l'arrêt le plus proche",
   "dzone.under": "moins de {m} m",
   "dzone.between": "{a}–{b} m",

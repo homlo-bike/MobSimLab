@@ -9,5 +9,5 @@ export const demandSimpleFr: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "Déplacements par jour ouvré",
   "dem2.quick": "Estimation rapide",
   "dem2.fromRegions": "{count} zones utilisent vos valeurs de régions.",
-  "dzone2.none": "Pas encore de zones : publiez une ligne.",
+  "dzone2.none": "Pas encore de zones : lancez les lignes dans Sim Lab.",
 };

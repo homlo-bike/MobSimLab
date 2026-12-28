@@ -9,5 +9,5 @@ export const demandSimpleMr: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "कामाच्या दिवशी प्रवास",
   "dem2.quick": "झटपट अंदाज",
   "dem2.fromRegions": "{count} झोन तुमच्या प्रदेशांचे आकडे वापरतात.",
-  "dzone2.none": "अजून झोन नाहीत: एक लाइन प्रकाशित करा.",
+  "dzone2.none": "अजून झोन नाहीत: मार्ग Sim Lab मध्ये चालवा.",
 };

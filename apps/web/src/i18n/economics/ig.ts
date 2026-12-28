@@ -67,7 +67,8 @@ export const economicsIg = {
   "ben.workingTimes": "Na-agụ oge njem…",
   "ben.title": "Uru",
   "ben.intro": "Atụmatụ nnweta, ndị njem na uru akụ na ụba. Dị ala, etiti na elu bụ pasent nke 10, 50 na 90.",
-  "ben.noStations": "Enweghị ọdụ ugbu a. See ahịrị okporo ụzọ ma ọ bụ bipụta ahịrị okporo ígwè.",
+  "ben.noStations":
+    "Enweghị ọdụ ka ọ dị ugbu a. See ahịrị okporo ụzọ ma ọ bụ gbaa ahịrị ụgbọ okporo ígwè na Sim Lab.",
   "ben.timesFailed": "Oge njem emezughị: {error}",
   "ben.show": "Gosi",
   "ben.allLines": "Ahịrị niile",
@@ -301,7 +302,7 @@ export const economicsIg = {
   "dem.step.skims": "oge njem",
   "dem.step.feedback": "Njem na okporo ụzọ",
   "dem.step.assignment": "ibu ụgbọ ọha",
-  "dem.block.noLines": "Bipụta ahịrị ụzọ mbụ.",
+  "dem.block.noLines": "Buru ụzọ gbaa ahịrị ndị ahụ na Sim Lab.",
   "dem.block.noZones": "Enweghị mpaghara.",
   "dem.block.noWorldBank": "Ụlọ Akụ Ụwa adịghị ({error}): enweghị ike ịtọ ụkpụrụ oge.",
   "dem.block.waiting": "Na-eche ọnụ ọgụgụ Ụlọ Akụ Ụwa.",
@@ -361,7 +362,8 @@ export const economicsIg = {
     "Mpaghara ụdị ọchịchọ. A na-atọ ndị mmadụ, ọrụ na ebe nke mpaghara na taabụ Tebụl (Ụdị ọchịchọ).",
   "dzone.own": "Mpaghara gị {count}.",
   "dzone.auto": "Hexagon akpaaka {count} n'ime m {buffer} site n'ahịrị.",
-  "dzone.none": "Enweghị mpaghara ugbu a: bipụta ahịrị ma ọ bụ bulite mpaghara na taabụ Tebụl.",
+  "dzone.none":
+    "Enweghị mpaghara ka ọ dị ugbu a: gbaa ahịrị ndị ahụ na Sim Lab, ma ọ bụ bulite mpaghara na taabụ Tebụl.",
   "dzone.distanceTitle": "Anya ruo ebe nkwụsị kacha nso",
   "dzone.under": "n'okpuru m {m}",
   "dzone.between": "m {a}–{b}",

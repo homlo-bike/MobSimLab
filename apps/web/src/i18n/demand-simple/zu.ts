@@ -9,5 +9,5 @@ export const demandSimpleZu: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "Uhambo ngosuku lomsebenzi",
   "dem2.quick": "Isilinganiso esisheshayo",
   "dem2.fromRegions": "Izindawo ezingu-{count} zisebenzisa izinombolo zezifunda zakho.",
-  "dzone2.none": "Azikho izindawo okwamanje: shicilela umzila.",
+  "dzone2.none": "Azikabikho izindawo: qhuba imizila ku-Sim Lab.",
 };

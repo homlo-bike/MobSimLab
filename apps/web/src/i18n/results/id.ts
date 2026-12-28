@@ -9,8 +9,6 @@ export const resultsId = {
   "results.recalculate": "Hitung ulang",
   "results.recalculating": "Menghitung ulang…",
   "results.saveFailed": "Tidak dapat disimpan bersama proyek: {error}",
-  "results.notCalculated": "Belum dihitung: belum ada yang dihitung dari jalur kereta ini.",
-  "results.calculate": "Hitung",
   "results.noRun":
     "Belum ada simulasi penuh untuk {scenario}: jumlah penumpang berasal dari perkiraan rumus sampai satu dijalankan.",
   "results.openSimLab": "Buka Sim Lab",
@@ -32,4 +30,9 @@ export const resultsId = {
   "results.waitingMapData": "Menunggu data peta dari OpenStreetMap",
   "results.done": "Selesai",
   "results.staleBar": "Tabel, biaya, jadwal, dan skema sudah usang: proyek telah berubah sejak dihitung.",
+  "results.notCalculated": "Belum dihitung: belum ada yang dihitung dari jalur kereta ini.",
+  "results.notCalculatedRun":
+    "Belum dihitung: belum ada yang dihitung dari jalur kereta ini. Jalankan di Sim Lab untuk menghitungnya.",
+  "results.staleBarRun":
+    "Tabel, biaya, jadwal, dan skema sudah usang: proyek telah berubah sejak dihitung. Jalankan di Sim Lab untuk memperbaruinya.",
 } satisfies ResultsMessages;

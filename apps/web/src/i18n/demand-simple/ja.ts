@@ -9,5 +9,5 @@ export const demandSimpleJa: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "平日のトリップ",
   "dem2.quick": "簡易推計",
   "dem2.fromRegions": "{count} ゾーンが地域の数値を使っています。",
-  "dzone2.none": "ゾーンはまだありません。路線を公開してください。",
+  "dzone2.none": "ゾーンはまだありません：Sim Lab で系統を実行してください。",
 };

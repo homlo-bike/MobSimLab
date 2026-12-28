@@ -68,7 +68,8 @@ export const economicsUz = {
   "ben.title": "Foyda",
   "ben.intro":
     "Yetish imkoniyati, yo‘lovchilar va iqtisodiy foyda baholari. Past, o‘rta va yuqori — 10-, 50- va 90-persentil.",
-  "ben.noStations": "Hali bekat yo‘q. Ko‘cha liniyasini chizing yoki relsli liniyalarni e’lon qiling.",
+  "ben.noStations":
+    "Hali bekatlar yo'q. Ko'cha liniyasini chizing yoki temir yo'l liniyalarini Sim Lab'da ishga tushiring.",
   "ben.timesFailed": "Sayohat vaqtlari amalga oshmadi: {error}",
   "ben.show": "Ko‘rsatish",
   "ben.allLines": "Barcha yo‘nalishlar",
@@ -304,7 +305,7 @@ export const economicsUz = {
   "dem.step.skims": "qatnov vaqtlari",
   "dem.step.feedback": "Safarlar va harakat",
   "dem.step.assignment": "jamoat transporti yuklamalari",
-  "dem.block.noLines": "Avval liniyani e’lon qiling.",
+  "dem.block.noLines": "Avval liniyalarni Sim Lab'da ishga tushiring.",
   "dem.block.noZones": "Zonalar yo‘q.",
   "dem.block.noWorldBank": "Jahon banki mavjud emas ({error}): vaqt qiymatlarini belgilab bo‘lmaydi.",
   "dem.block.waiting": "Jahon banki raqamlari kutilmoqda.",
@@ -365,7 +366,8 @@ export const economicsUz = {
     "Talab modelining zonalari. Zonadagi odamlar, ish o‘rinlari va joylar Jadvallar yorlig‘ida (Talab modeli) kiritiladi.",
   "dzone.own": "Sizning {count} ta zonangiz.",
   "dzone.auto": "Yo‘nalishlardan {buffer} m ichida {count} ta avtomatik oltiburchak.",
-  "dzone.none": "Hali zonalar yo‘q: yo‘nalish e’lon qiling yoki Jadvallar yorlig‘ida zonalarni yuklang.",
+  "dzone.none":
+    "Hali zonalar yo'q: liniyalarni Sim Lab'da ishga tushiring yoki Jadvallar yorlig'ida zonalarni yuklang.",
   "dzone.distanceTitle": "Eng yaqin bekatgacha masofa",
   "dzone.under": "{m} m dan kam",
   "dzone.between": "{a}–{b} m",

@@ -9,8 +9,6 @@ export const resultsKk = {
   "results.recalculate": "Қайта есептеу",
   "results.recalculating": "Қайта есептелуде…",
   "results.saveFailed": "Жобамен бірге сақтау мүмкін болмады: {error}",
-  "results.notCalculated": "Әлі есептелмеген: бұл теміржол бойынша әлі ештеңе есептелген жоқ.",
-  "results.calculate": "Есептеу",
   "results.noRun":
     "{scenario} үшін әлі толық симуляция жоқ: біреуі іске қосылғанша жолаушылар саны формула бағалауларынан алынады.",
   "results.openSimLab": "Sim Lab ашу",
@@ -33,4 +31,9 @@ export const resultsKk = {
   "results.done": "Дайын",
   "results.staleBar":
     "Кестелер, шығындар, қозғалыс кестелері және сызба ескірген: есептеуден кейін жоба өзгерді.",
+  "results.notCalculated": "Әлі есептелмеген: бұл теміржол бойынша әлі ештеңе есептелген жоқ.",
+  "results.notCalculatedRun":
+    "Әлі есептелмеген: бұл теміржол бойынша әлі ештеңе есептелген жоқ. Есептеу үшін Sim Lab-те іске қосыңыз.",
+  "results.staleBarRun":
+    "Кестелер, шығындар, қозғалыс кестелері және сызба ескірген: есептеуден кейін жоба өзгерді. Жаңарту үшін Sim Lab-те іске қосыңыз.",
 } satisfies ResultsMessages;

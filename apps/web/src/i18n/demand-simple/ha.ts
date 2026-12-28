@@ -9,5 +9,5 @@ export const demandSimpleHa: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "Tafiye-tafiye a ranar aiki",
   "dem2.quick": "Ƙiyasi mai sauri",
   "dem2.fromRegions": "Yankuna {count} suna amfani da lambobin yankunanku.",
-  "dzone2.none": "Babu yankuna tukuna: wallafa layi.",
+  "dzone2.none": "Babu yankuna tukuna: gudanar da layuka a Sim Lab.",
 };

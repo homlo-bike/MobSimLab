@@ -9,5 +9,5 @@ export const demandSimpleNl: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "Verplaatsingen per werkdag",
   "dem2.quick": "Snelle schatting",
   "dem2.fromRegions": "{count} zones gebruiken uw gebiedswaarden.",
-  "dzone2.none": "Nog geen zones: publiceer een lijn.",
+  "dzone2.none": "Nog geen zones: voer de lijnen uit in Sim Lab.",
 };

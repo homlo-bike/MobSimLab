@@ -9,5 +9,5 @@ export const demandSimpleVi: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "Chuyến đi ngày thường",
   "dem2.quick": "Ước tính nhanh",
   "dem2.fromRegions": "{count} vùng dùng số liệu khu vực của bạn.",
-  "dzone2.none": "Chưa có vùng: hãy công bố một tuyến.",
+  "dzone2.none": "Chưa có vùng: hãy chạy các tuyến trong Sim Lab.",
 };

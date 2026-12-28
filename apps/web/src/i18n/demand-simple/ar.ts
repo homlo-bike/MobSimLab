@@ -9,5 +9,5 @@ export const demandSimpleAr: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "الرحلات في يوم عمل",
   "dem2.quick": "تقدير سريع",
   "dem2.fromRegions": "{count} منطقة تستخدم أرقام مناطقك.",
-  "dzone2.none": "لا مناطق بعد: انشر خطًا.",
+  "dzone2.none": "لا توجد مناطق بعد: شغّل الخطوط في Sim Lab.",
 };

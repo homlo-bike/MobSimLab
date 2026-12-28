@@ -9,8 +9,6 @@ export const resultsJa = {
   "results.recalculate": "再計算",
   "results.recalculating": "再計算中…",
   "results.saveFailed": "プロジェクトに保存できませんでした：{error}",
-  "results.notCalculated": "未計算：この鉄道からはまだ何も計算されていません。",
-  "results.calculate": "計算する",
   "results.noRun":
     "{scenario} の完全シミュレーションはまだありません：実行されるまで、利用者数は式による推計です。",
   "results.openSimLab": "Sim Lab を開く",
@@ -32,4 +30,9 @@ export const resultsJa = {
   "results.waitingMapData": "OpenStreetMap の地図データを待っています",
   "results.done": "完了",
   "results.staleBar": "表、費用、時刻表、配線略図は古くなっています：計算後にプロジェクトが変更されました。",
+  "results.notCalculated": "未計算：この鉄道からはまだ何も計算されていません。",
+  "results.notCalculatedRun":
+    "未計算：この鉄道からはまだ何も計算されていません。計算するには Sim Lab で実行してください。",
+  "results.staleBarRun":
+    "表、費用、時刻表、配線略図は古くなっています：計算後にプロジェクトが変更されました。更新するには Sim Lab で実行してください。",
 } satisfies ResultsMessages;

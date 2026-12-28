@@ -9,5 +9,5 @@ export const demandSimpleYo: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.trips": "Ìrìn ní ọjọ́ iṣẹ́",
   "dem2.quick": "Ìṣirò kíákíá",
   "dem2.fromRegions": "Àwọn agbègbè {count} ń lo nọ́mbà agbègbè rẹ.",
-  "dzone2.none": "Kò sí agbègbè síbẹ̀: tẹ ìlà kan jáde.",
+  "dzone2.none": "Kò sí agbègbè síbẹ̀: ṣiṣẹ́ àwọn ìlà nínú Sim Lab.",
 };
