@@ -1,7 +1,7 @@
 import { ScenarioField } from "../scenarios/ScenarioField";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useEngineValue } from "../../shell/useEngineValue";
-import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useEngineText, engineErrorText } from "../../i18n/engine";
 import { useI18n } from "../../i18n/i18n";
@@ -17,15 +17,11 @@ import { depotIssueFixes } from "./depotFixes";
 import { loadDepotEngine } from "./engine";
 import {
   ALL_MODES,
-  depotFit,
   MIN_CORNERS,
   depotInput,
-  lineFleet,
   linesOf,
   typicalVehicle,
-  lineVehicle,
   newDepot,
-  resizeLane,
   ringArea,
   scaledOutline,
   withOutline,
@@ -45,32 +41,22 @@ import type {
   Report,
   SavedDepot,
   Sizing,
-  Zone,
 } from "./types";
-import { withUnit } from "../../i18n/units";
 import { useConsoleMessage } from "../../shell/messageConsole";
 import { HintButton } from "../../shell/HintButton";
 import {
-  AngleIcon,
-  BoltIcon,
-  BusIcon,
   CheckIcon,
   CloseIcon,
-  CopyIcon,
   DrawAreaIcon,
-  GateBothIcon,
-  GateInIcon,
-  GateOutIcon,
-  HelpIcon,
-  LaneIcon,
   LayoutIcon,
-  MoveIcon,
   PlusIcon,
-  RulerIcon,
   TrashIcon,
   WholeAreaIcon,
 } from "../../shell/icons";
 import { fitDepot, type Tool, useDepotMap } from "./useDepotMap";
+import { DepotLaneBox } from "./DepotLaneBox";
+import { GateIcon, NameInput, SectionHead, ZoneRow } from "./DepotPanelParts";
+import { DepotCapacity, DepotLines, DepotSizing } from "./DepotTables";
 
 /** No swept path: one value, so the map is not redrawn on each render. */
 const NO_PATH: never[] = [];
@@ -80,7 +66,6 @@ const GATE_LABEL: Record<GateKind, MessageKey> = {
   exit: "depot.gate.exit",
   both: "depot.gate.both",
 };
-const ANGLES: LaneAngle[] = [90, 60, 45];
 const NO_LINES: readonly SavedStreetLine[] = [];
 
 interface Props {
@@ -262,16 +247,16 @@ export function DepotEditor({
     setTool({ kind: "outline", points: [] });
   };
 
-  const autoLayout = () => {
-    if (!engine || !input || !selected) return;
-    setBusy("depot.busy.layout");
-    // Let the panel show the note before the layout runs.
+  /**
+   * Purpose: run one of the depot layout module's longer jobs with its note in the console: the panel shows the
+   * note first, then the job runs; an error is shown, and the note goes when the job ends either way.
+   */
+  const runBusy = (note: MessageKey, job: () => Promise<void>) => {
+    setBusy(note);
+    // Let the panel show the note before the job runs.
     setTimeout(async () => {
       try {
-        const g = await engine.generate({ ...input, layout: null });
-        save(selected.id, { ...selected, layout: g.layout });
-        setLayoutIssues(g.issues);
-        setLaneId(null);
+        await job();
         setError(null);
       } catch (err) {
         setError(engineErrorText(err));
@@ -280,39 +265,35 @@ export function DepotEditor({
     }, 20);
   };
 
+  const autoLayout = () => {
+    if (!engine || !input || !selected) return;
+    runBusy("depot.busy.layout", async () => {
+      const g = await engine.generate({ ...input, layout: null });
+      save(selected.id, { ...selected, layout: g.layout });
+      setLayoutIssues(g.issues);
+      setLaneId(null);
+    });
+  };
+
   const size = () => {
     if (!engine || !input) return;
-    setBusy("depot.busy.size");
-    setTimeout(async () => {
-      try {
-        setSizing(await engine.size(input));
-        setError(null);
-      } catch (err) {
-        setError(engineErrorText(err));
-      }
-      setBusy(null);
-    }, 20);
+    runBusy("depot.busy.size", async () => {
+      setSizing(await engine.size(input));
+    });
   };
 
   // Shrink the outline to the area the fleet needs at one parking angle, keeping its shape, and lay it out again.
   const shrink = (area_m2: number) => {
     if (!engine || !selected) return;
-    setBusy("depot.busy.layout");
-    setTimeout(async () => {
-      try {
-        const next = withOutline(selected, scaledOutline(selected.boundary, area_m2));
-        const nextInput = depotInput(next, lines, prefs);
-        const g = await engine.generate({ ...nextInput, layout: null });
-        save(selected.id, { ...next, layout: g.layout });
-        setLayoutIssues(g.issues);
-        setSizing(await engine.size({ ...nextInput, layout: g.layout }));
-        setLaneId(null);
-        setError(null);
-      } catch (err) {
-        setError(engineErrorText(err));
-      }
-      setBusy(null);
-    }, 20);
+    runBusy("depot.busy.layout", async () => {
+      const next = withOutline(selected, scaledOutline(selected.boundary, area_m2));
+      const nextInput = depotInput(next, lines, prefs);
+      const g = await engine.generate({ ...nextInput, layout: null });
+      save(selected.id, { ...next, layout: g.layout });
+      setLayoutIssues(g.issues);
+      setSizing(await engine.size({ ...nextInput, layout: g.layout }));
+      setLaneId(null);
+    });
   };
 
   // Set a zone to straight lanes and lay the depot out again, for a vehicle that cannot turn into angled ones.
@@ -323,19 +304,12 @@ export function DepotEditor({
       zones: selected.zones.map((z) => (z.id === zoneId ? { ...z, angle_deg: 90 as LaneAngle } : z)),
     };
     save(selected.id, next);
-    setBusy("depot.busy.layout");
-    setTimeout(async () => {
-      try {
-        const g = await engine.generate({ ...depotInput(next, lines, prefs), layout: null });
-        save(selected.id, { ...next, layout: g.layout });
-        setLayoutIssues(g.issues);
-        setLaneId(null);
-        setError(null);
-      } catch (err) {
-        setError(engineErrorText(err));
-      }
-      setBusy(null);
-    }, 20);
+    runBusy("depot.busy.layout", async () => {
+      const g = await engine.generate({ ...depotInput(next, lines, prefs), layout: null });
+      save(selected.id, { ...next, layout: g.layout });
+      setLayoutIssues(g.issues);
+      setLaneId(null);
+    });
   };
 
   const fixActions = {
@@ -682,247 +656,35 @@ export function DepotEditor({
               {selected.layout ? t("depot.relayout") : t("depot.autoLayout")}
             </button>
             {lane ? (
-              <div className="mt-2 rounded-lg border border-amber-300 bg-amber-50 p-2">
-                <p className="font-medium">
-                  {t("depot.lane", { kind: t(ZONE_LABEL[lane.kind]), n: lane.slots.length })}
-                </p>
-                {laneCheck && (
-                  <p className={laneCheck.entry_ok && laneCheck.exit_ok ? "text-slate-600" : "text-red-700"}>
-                    {laneCheck.entry_ok && laneCheck.exit_ok
-                      ? t("depot.laneOk")
-                      : laneCheck.message
-                        ? engineText({ text: laneCheck.message, msg: laneCheck.message_msg })
-                        : t("depot.laneBad")}
-                  </p>
-                )}
-                {laneReach && (!laneReach.from_entrance || !laneReach.to_exit) && (
-                  <p className="text-red-700">{t("depot.laneUnreached")}</p>
-                )}
-                <div
-                  role="group"
-                  aria-label={t("depot.slots")}
-                  className="mt-1 flex flex-wrap items-center gap-1"
-                >
-                  <button
-                    type="button"
-                    className="icon-btn"
-                    aria-label={t("depot.fewer")}
-                    disabled={lane.slots.length <= 1}
-                    onClick={() =>
-                      setLanes((ls) =>
-                        ls.map((x) => (x.id === lane.id ? resizeLane(x, x.slots.length - 1) : x)),
-                      )
-                    }
-                  >
-                    −
-                  </button>
-                  <span className="min-w-6 text-center font-mono">{lane.slots.length}</span>
-                  <button
-                    type="button"
-                    className="icon-btn"
-                    aria-label={t("depot.more")}
-                    onClick={() =>
-                      setLanes((ls) =>
-                        ls.map((x) => (x.id === lane.id ? resizeLane(x, x.slots.length + 1) : x)),
-                      )
-                    }
-                  >
-                    +
-                  </button>
-                  <HintButton
-                    label={t("depot.chargers")}
-                    icon={<BoltIcon />}
-                    aria-pressed={lane.slots.every((s) => s.charger)}
-                    className="icon-btn aria-pressed:bg-green-100 aria-pressed:text-green-800"
-                    onClick={() => {
-                      const on = !lane.slots.every((s) => s.charger);
-                      setLanes((ls) =>
-                        ls.map((x) =>
-                          x.id === lane.id ? { ...x, slots: x.slots.map((s) => ({ ...s, charger: on })) } : x,
-                        ),
-                      );
-                    }}
-                  />
-                  <select
-                    aria-label={t("depot.ends")}
-                    title={t("depot.ends")}
-                    className="ms-1 min-h-10 rounded border border-slate-300 bg-white px-1 dark:bg-slate-800"
-                    value={lane.dead_end ?? ""}
-                    onChange={(e) => {
-                      const v = e.target.value;
-                      const dead_end = v === "back_in" || v === "back_out" ? v : undefined;
-                      setLanes((ls) => ls.map((x) => (x.id === lane.id ? { ...x, dead_end } : x)));
-                    }}
-                  >
-                    <option value="">{t("depot.driveThrough")}</option>
-                    <option value="back_in">{t("depot.backIn")}</option>
-                    <option value="back_out">{t("depot.backOut")}</option>
-                  </select>
-                </div>
-                {tool.kind === "move" || tool.kind === "copy" ? null : (
-                  <div className="mt-1 flex flex-wrap gap-1">
-                    <HintButton
-                      label={t("depot.move")}
-                      icon={<MoveIcon />}
-                      onClick={() => setTool({ kind: "move" })}
-                    />
-                    <HintButton
-                      label={t("depot.copy")}
-                      icon={<CopyIcon />}
-                      onClick={() => setTool({ kind: "copy" })}
-                    />
-                    <HintButton label={t("depot.removeLane")} icon={<TrashIcon />} onClick={removeLane} />
-                    <HintButton
-                      label={t("depot.laneDone")}
-                      icon={<CheckIcon />}
-                      onClick={() => setLaneId(null)}
-                    />
-                  </div>
-                )}
-              </div>
+              <DepotLaneBox
+                lane={lane}
+                laneCheck={laneCheck}
+                laneReach={laneReach}
+                tool={tool}
+                setTool={setTool}
+                setLanes={setLanes}
+                removeLane={removeLane}
+                setLaneId={setLaneId}
+              />
             ) : null}
           </div>
 
           {/* Capacity */}
-          {report && (
-            <div>
-              <h3 className="font-medium">{t("depot.capacity")}</h3>
-              <p className="text-slate-600">
-                {t("depot.capacitySummary", {
-                  parking: report.capacity.slots.parking,
-                  charging: report.capacity.slots.charging,
-                  reserve: report.capacity.slots.reserve,
-                  maintenance: report.capacity.slots.maintenance,
-                  chargers: report.capacity.chargers,
-                  kw: report.capacity.charger_power_kw,
-                })}
-              </p>
-              {report.capacity.rows.length > 0 && (
-                <table className="mt-1 w-full text-xs">
-                  <thead>
-                    <tr className="text-left text-slate-500">
-                      <th className="font-normal">{t("depot.col.vehicle")}</th>
-                      <th className="text-right font-normal">{t("depot.col.needed")}</th>
-                      <th className="text-right font-normal">{t("depot.col.slots")}</th>
-                      <th className="text-right font-normal">{t("depot.col.placed")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {report.capacity.rows.map((r) => (
-                      <tr key={r.vehicle} className={r.placed < r.needed ? "text-red-700" : ""}>
-                        <td>
-                          {r.name} ({r.length_m} m)
-                        </td>
-                        <td className="text-right font-mono">
-                          {r.needed}
-                          {r.charging_needed > 0 && ` (${r.charging_needed} ⚡)`}
-                        </td>
-                        <td className="text-right font-mono">
-                          {r.fitting_slots}
-                          {r.fitting_charging > 0 && ` (${r.fitting_charging} ⚡)`}
-                        </td>
-                        <td className="text-right font-mono">{r.placed}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-            </div>
-          )}
+          {report && <DepotCapacity report={report} />}
 
           {/* Lines */}
-          <div>
-            <SectionHead title={t("depot.lines")} note={t("depot.linesNote")} />
-            {using.length === 0 ? (
-              <p className="text-slate-600">{t("depot.noLines")}</p>
-            ) : (
-              <ul className="mt-1 flex flex-col gap-0.5">
-                {using.map(({ line, index }) => {
-                  const problem = depotFit(selected, line);
-                  return (
-                    <li key={index} className="flex justify-between gap-2">
-                      <span className="min-w-0 truncate">
-                        {line.name || t("depot.lineN", { n: index + 1 })}
-                      </span>
-                      <span className={`shrink-0 ${problem ? "text-red-700" : "text-slate-500"}`}>
-                        {problem
-                          ? problem === "depot.fit.size"
-                            ? `${t(problem)}: ${withUnit(lineVehicle(line).length_m, "m")}`
-                            : t(problem)
-                          : t("depot.vehiclesN", { n: lineFleet(line, prefs) })}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
+          <DepotLines selected={selected} using={using} prefs={prefs} />
 
           {/* Sizing */}
-          <div>
-            <SectionHead title={t("depot.sizing")} note={t("depot.sizingNote")} />
-            <button
-              type="button"
-              className="btn mt-1 inline-flex min-h-10 items-center gap-1.5"
-              disabled={!engine || busy !== null}
-              onClick={size}
-            >
-              <RulerIcon size={18} />
-              {t("depot.size")}
-            </button>
-            {sizing && (
-              <div className="mt-1">
-                <p className="text-slate-600">
-                  {t("depot.sizingFor", { n: sizing.fleet, vehicle: vehicleName(sizing.vehicle) })}
-                </p>
-                <table className="mt-1 w-full text-xs">
-                  <thead>
-                    <tr className="text-left text-slate-500">
-                      <th className="font-normal">{t("depot.col.angle")}</th>
-                      <th className="text-right font-normal">{t("depot.col.area")}</th>
-                      <th className="text-right font-normal">{t("depot.col.rect")}</th>
-                      <th className="text-right font-normal">{t("depot.col.holds")}</th>
-                      <th>
-                        <span className="sr-only">{t("depot.shrink")}</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[90, 60, 45].map((angle) => {
-                      const f = sizing.footprints.find((x) => x.angle_deg === angle);
-                      const holds = sizing.holds.find((h) => h.angle_deg === angle);
-                      if (!f && !holds) return null;
-                      return (
-                        <tr key={angle}>
-                          <td>{angle}°</td>
-                          <td className="text-right font-mono">
-                            {f ? `${Math.round(f.area_m2).toLocaleString()} m²` : "–"}
-                          </td>
-                          <td className="text-right font-mono">
-                            {f ? `${Math.round(f.width_m)} × ${withUnit(Math.round(f.depth_m), "m")}` : "–"}
-                          </td>
-                          <td className="text-right font-mono">{holds ? holds.vehicles : "–"}</td>
-                          <td className="text-right">
-                            {f && f.area_m2 < 0.98 * ringArea(selected.boundary) && (
-                              <button
-                                type="button"
-                                className="btn min-h-8 px-2 text-xs"
-                                disabled={busy !== null}
-                                aria-label={t("depot.shrinkTo", { angle })}
-                                onClick={() => shrink(f.area_m2)}
-                              >
-                                {t("depot.shrink")}
-                              </button>
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
+          <DepotSizing
+            engine={engine}
+            busy={busy}
+            size={size}
+            sizing={sizing}
+            vehicleName={vehicleName}
+            selected={selected}
+            shrink={shrink}
+          />
 
           {/* Issues */}
           {!checksElsewhere && issues.length > 0 && (
@@ -995,237 +757,4 @@ export function DepotEditor({
     </div>
   );
   return panel ? createPortal(body, panel) : body;
-}
-
-/** One zone in the panel: kind, bay angle, vehicles per lane, the vehicle the slots are sized for. */
-function ZoneRow({
-  zone,
-  index,
-  vehicles,
-  onChange,
-  onRemove,
-}: {
-  zone: Zone;
-  index: number;
-  vehicles: [string, string][];
-  onChange: (z: Zone) => void;
-  onRemove: () => void;
-}) {
-  const { t } = useI18n();
-  const slots = zone.kind !== "circulation";
-  return (
-    <li
-      className="rounded-lg border border-slate-200 p-2"
-      style={{ borderLeft: `4px solid ${ZONE_COLOR[zone.kind]}` }}
-    >
-      <div className="flex items-center gap-2">
-        <span className="text-slate-500">{index + 1}</span>
-        <select
-          aria-label={t("depot.zoneKind")}
-          value={zone.kind}
-          onChange={(e) => onChange({ ...zone, kind: e.target.value as Zone["kind"] })}
-          className="min-w-0 flex-1 rounded border border-slate-300 p-0.5"
-        >
-          {ZONE_KINDS.map((k) => (
-            <option key={k} value={k}>
-              {t(ZONE_LABEL[k])}
-            </option>
-          ))}
-        </select>
-        <span className="text-xs text-slate-500">{Math.round(ringArea(zone.ring)).toLocaleString()} m²</span>
-        <HintButton
-          label={t("depot.removeZone", { n: index + 1 })}
-          icon={<TrashIcon size={18} />}
-          onClick={onRemove}
-        />
-      </div>
-      {slots && (
-        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <ZoneField icon={<AngleIcon size={18} />} label={t("depot.angle")}>
-            <select
-              aria-label={t("depot.angle")}
-              title={t("depot.angle")}
-              value={zone.angle_deg}
-              onChange={(e) => onChange({ ...zone, angle_deg: Number(e.target.value) as LaneAngle })}
-              className="rounded border border-slate-300 p-0.5"
-            >
-              {ANGLES.map((a) => (
-                <option key={a} value={a}>
-                  {a === 90 ? t("depot.straight") : t("depot.angled", { a })}
-                </option>
-              ))}
-            </select>
-          </ZoneField>
-          <ZoneField icon={<LaneIcon size={18} />} label={t("depot.perLane")}>
-            <select
-              aria-label={t("depot.perLane")}
-              title={t("depot.perLane")}
-              value={zone.vehicles_per_lane ?? ""}
-              onChange={(e) =>
-                onChange({ ...zone, vehicles_per_lane: e.target.value ? Number(e.target.value) : null })
-              }
-              className="rounded border border-slate-300 p-0.5"
-            >
-              <option value="">{t("depot.auto")}</option>
-              {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </ZoneField>
-          <ZoneField icon={<BusIcon size={18} />} label={t("depot.sizedFor")}>
-            <select
-              aria-label={t("depot.sizedFor")}
-              title={t("depot.sizedFor")}
-              value={zone.vehicle ?? ""}
-              onChange={(e) => onChange({ ...zone, vehicle: e.target.value || null })}
-              className="min-w-0 rounded border border-slate-300 p-0.5"
-            >
-              <option value="">{t("depot.longest")}</option>
-              {vehicles.map(([k, name]) => (
-                <option key={k} value={k}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </ZoneField>
-        </div>
-      )}
-    </li>
-  );
-}
-
-/** Purpose: one of a zone's settings: its icon (named on hover, read out with the field) and its field. */
-function ZoneField({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
-  return (
-    <span className="flex min-w-0 items-center gap-1 text-slate-500" title={label}>
-      {icon}
-      {children}
-    </span>
-  );
-}
-
-/** How long typing in the name pauses before the name is saved, ms. */
-const NAME_PAUSE_MS = 500;
-
-/**
- * Purpose: the depot's name field. What is typed stays in the field and is saved after a short pause, on leaving
- * the field or on Enter: saving each key changed the whole drawing (saved on the device, an undo step, the map and
- * the depot check again), which made typing lag.
- * Inputs: the saved name, what saves a new one, and a place to put what saves a waiting name now (for the panel
- * to save it before it puts the depot back or deletes it).
- */
-function NameInput({
-  value,
-  onCommit,
-  flush,
-}: {
-  value: string;
-  onCommit: (name: string) => void;
-  flush: { current: (() => boolean) | null };
-}) {
-  const [text, setText] = useState(value);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  // The latest values for the pause and for leaving the panel, so the last name typed is not lost.
-  const now = useRef({ text, value, onCommit });
-  now.current = { text, value, onCommit };
-  /** Saves the name typed, if it changed; whether it did. */
-  const commit = (): boolean => {
-    clearTimeout(timer.current);
-    timer.current = undefined;
-    const { text: x, value: v, onCommit: f } = now.current;
-    if (x === v) return false;
-    // Saved: leaving the panel before the new name comes back does not save it again (over a Cancel or Delete).
-    now.current.value = x;
-    f(x);
-    return true;
-  };
-  flush.current = commit;
-  // The name changed elsewhere (undo, someone else): show it, unless a change typed here is still waiting.
-  useEffect(() => {
-    if (timer.current === undefined) setText(value);
-  }, [value]);
-  // Leaving the panel saves a name still waiting for its pause.
-  useEffect(
-    () => () => {
-      commit();
-      flush.current = null;
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- saved once, on leaving
-    [],
-  );
-  return (
-    <input
-      className="input mt-1 w-full"
-      autoComplete="off"
-      value={text}
-      onChange={(e) => {
-        setText(e.target.value);
-        clearTimeout(timer.current);
-        timer.current = setTimeout(commit, NAME_PAUSE_MS);
-      }}
-      onBlur={() => void commit()}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") commit();
-      }}
-    />
-  );
-}
-
-/** Purpose: the icon of a gate kind: in, out, or both ways. */
-function GateIcon({ kind, size }: { kind: GateKind; size?: number }) {
-  return kind === "entrance" ? (
-    <GateInIcon size={size} />
-  ) : kind === "exit" ? (
-    <GateOutIcon size={size} />
-  ) : (
-    <GateBothIcon size={size} />
-  );
-}
-
-/**
- * Purpose: a section's heading with its icon buttons beside it, and its explanation behind an (i) button, so the
- * panel shows names and actions and a planner reads the longer text only when they ask for it.
- */
-function SectionHead({
-  title,
-  note,
-  level = 3,
-  children,
-}: {
-  title: string;
-  note?: string;
-  level?: 2 | 3;
-  children?: ReactNode;
-}) {
-  const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const id = useId();
-  const H = level === 2 ? "h2" : "h3";
-  return (
-    <div>
-      <div className="flex min-h-10 items-center gap-1">
-        <H className={level === 2 ? "text-lg font-semibold" : "font-medium"}>{title}</H>
-        {note && (
-          <button
-            type="button"
-            className="icon-btn text-slate-500"
-            aria-label={t("depot.about", { section: title })}
-            aria-expanded={open}
-            aria-controls={id}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <HelpIcon size={18} />
-          </button>
-        )}
-        <span className="ms-auto flex flex-wrap justify-end gap-1">{children}</span>
-      </div>
-      {note && (
-        <p id={id} hidden={!open} className="mb-1 text-slate-600">
-          {note}
-        </p>
-      )}
-    </div>
-  );
 }
