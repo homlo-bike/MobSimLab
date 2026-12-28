@@ -54,7 +54,7 @@ export const guideHa: Guide = [
     body: [
       "Zaɓi **Hanyar dogo** don tsara layukan tram, ƙaramin dogo, metro, na kewayen gari, na yanki, na tsakanin birane da na gudu mai tsanani bisa ma'auni: tashoshi, dogayen dogo, masu sauya hanya da mahaɗa.",
       "Da farko zaɓi hanyar sufuri: faɗin dogo, tazarar dogayen dogo, radiyon lanƙwasa, gangara, gudu da dandamali duk suna fitowa daga gare ta. Zana tashoshi, sannan dogayen dogo a tsakaninsu, ka ƙara masu sauya hanya a inda layuka ke haɗuwa. Mai gyara yana duba zanen bisa dokokin ƙira na hanyar sufurin yayin da kake aiki kuma yana nuna tsayi da gangara tare da dogon.",
-      "Layukan hidima suna gudana a kan dogayen dogo: ba kowanne tashoshinsa, jirginsa da tazarar tashi, sannan **Wallafa jadawali**. Layukan da aka wallafa su ne abin da Mai kwaikwayo, Taswirar zane da Teburori ke karantawa.",
+      "Layukan sabis suna tafiya a kan dogo: ba kowanne tashoshi, jirgi da tazara, sannan danna **Gudanar da kwaikwayo** a Sim Lab, wanda ke tsara jadawalinsu. Mai kwaikwayo, Zane da Teburori suna karanta layukan da aka tsara.",
       "Sauran kayan aikin ƙarin manhajojin aikin, kamar motocin igiya, jiragen ruwa ko kekunan ɗaukar kaya, suna bayyana kusa da Hanyar titi da Hanyar dogo.",
     ],
   },

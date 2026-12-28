@@ -11,6 +11,14 @@ export const resultsDe = {
   "results.saveFailed": "Konnte nicht mit dem Projekt gespeichert werden: {error}",
   "results.notCalculated": "Noch nicht berechnet: Aus dieser Bahn wurde noch nichts berechnet.",
   "results.calculate": "Berechnen",
+  "results.noRun":
+    "Noch keine vollständige Simulation von {scenario}: Die Fahrgastzahlen kommen aus den Formelschätzungen, bis eine gelaufen ist.",
+  "results.openSimLab": "Sim Lab öffnen",
+  "results.fromRun": "Fahrgastzahlen aus der vollständigen Simulation vom {when}.",
+  "results.fromOlderRun":
+    "Fahrgastzahlen aus der vollständigen Simulation vom {when}, in Sim Lab gewählt (nicht die neueste).",
+  "results.changedSinceRun":
+    "Das Projekt hat sich seit der vollständigen Simulation vom {when} geändert: Starten Sie sie in Sim Lab erneut, um die Tabellen zu aktualisieren.",
   "results.calculating": "Berechnung",
   "results.step.railway": "Bahn wird aufgebaut",
   "results.step.service": "Werktagsbetrieb wird geplant",

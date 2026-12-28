@@ -11,6 +11,13 @@ export const resultsUk = {
   "results.saveFailed": "Не вдалося зберегти разом із проєктом: {error}",
   "results.notCalculated": "Ще не розраховано: за цією залізницею ще нічого не розраховано.",
   "results.calculate": "Розрахувати",
+  "results.noRun":
+    "Повної симуляції для {scenario} ще немає: пасажиропотік береться з оцінок за формулами, доки її не буде виконано.",
+  "results.openSimLab": "Відкрити Sim Lab",
+  "results.fromRun": "Пасажиропотік із повної симуляції від {when}.",
+  "results.fromOlderRun": "Пасажиропотік із повної симуляції від {when}, вибраної в Sim Lab (не найновішої).",
+  "results.changedSinceRun":
+    "Проєкт змінився після повної симуляції від {when}: запустіть її знову в Sim Lab, щоб оновити таблиці.",
   "results.calculating": "Розрахунок",
   "results.step.railway": "Побудова залізниці",
   "results.step.service": "Планування руху в будні",

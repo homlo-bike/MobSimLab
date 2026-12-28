@@ -1,0 +1,335 @@
+import { gunzipSync, gzipSync } from "node:zlib";
+import { type Logger, NotFoundException } from "@nestjs/common";
+import { sql } from "kysely";
+import { type Database, type RunKind, type RunStatus } from "../../db/database";
+import { type ProjectActor, ProjectsService } from "../../projects/projects.service";
+import { type RunsQueue } from "./queue";
+import {
+  DEFAULT_SCENARIO,
+  type RunDetail,
+  type RunFile,
+  type RunSummary,
+  type StoredInput,
+  iso,
+  runVerdict,
+  savedTopology,
+  shownPlan,
+} from "./types";
+
+/**
+ * Reading saved runs (RunsService): the project's runs and their statuses, one run with its result, its files,
+ * replays and saved inputs, and the latest ridership. Every read is held to the project's members.
+ */
+export class RunsRead {
+  constructor(
+    private readonly db: Database,
+    private readonly projects: ProjectsService,
+    private readonly runQueue: RunsQueue,
+    private readonly log: Logger,
+  ) {}
+
+  /** Purpose: the project's runs, newest first (at most 100), for every member who can read the project. */
+  async list(actor: ProjectActor, projectId: string): Promise<RunSummary[]> {
+    await this.projects.authorize(actor, projectId, "read");
+    const rows = await this.query()
+      .select("r.result")
+      .where("r.project_id", "=", projectId)
+      .orderBy("r.created_at", "desc")
+      .limit(100)
+      .execute();
+    await this.runQueue.reconcile(rows);
+    return rows.map((r) => this.summary(r));
+  }
+
+  /** Purpose: one run with its progress and result. 404 when it is not a run of this project. */
+  async get(actor: ProjectActor, projectId: string, runId: string): Promise<RunDetail> {
+    await this.projects.authorize(actor, projectId, "read");
+    const r = await this.query()
+      .select(["r.progress", "r.result"])
+      .where("r.project_id", "=", projectId)
+      .where("r.id", "=", runId)
+      .executeTakeFirst();
+    if (!r) throw new NotFoundException("run not found");
+    await this.runQueue.reconcile([r]);
+    return { ...this.summary(r), progress: r.progress ?? null, result: r.result ?? null };
+  }
+
+  /**
+   * Purpose: the riders of the latest finished full simulation of the project's base scenario asked for them: the
+   * demand model's whole result, saved as the simulation's part `ridership-result`, as the project's ridership.
+   * Of the three newest finished full simulations of that scenario with Ridership checked, the first whose step
+   * saved riders that can be read (one whose step could not run has none); a test of one period (quick estimate)
+   * never counts, nor does a simulation of another scenario or one from before runs had tags. The page takes the
+   * same for the scenario it shows
+   * (`riderSimulations`). Null when none has riders; a part that cannot be read is passed over and logged.
+   * Inputs: the caller (must be able to read the project) and the project.
+   */
+  async latestRidership(
+    actor: ProjectActor,
+    projectId: string,
+  ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
+    await this.projects.authorize(actor, projectId, "read");
+    const base = await this.baseScenario(actor, projectId);
+    const tagId = sql<string | null>`r.input -> 'tag' ->> 'id'`;
+    const rows = await this.db
+      .selectFrom("simulation.run as r")
+      .leftJoin("simulation.run_replay_part as p", (j) =>
+        j.onRef("p.run_id", "=", "r.id").on("p.part", "=", "ridership-result"),
+      )
+      .where(tagId, "=", base)
+      .select(["r.id", "r.finished_at", "p.data"])
+      .where("r.project_id", "=", projectId)
+      .where("r.kind", "=", "simulation")
+      .where("r.status", "=", "done")
+      .where(sql<string>`r.input -> 'simulation' -> 'scope' ->> 'kind'`, "=", "full")
+      .where(
+        sql<boolean>`coalesce((r.input -> 'simulation' -> 'checks' ->> 'ridership')::boolean, false)`,
+        "=",
+        true,
+      )
+      .orderBy("r.finished_at", "desc")
+      .limit(3)
+      .execute();
+    for (const r of rows) {
+      if (!r.data) continue;
+      try {
+        const result = JSON.parse(gunzipSync(r.data).toString()) as { transit?: unknown; zones?: unknown };
+        if (!result?.transit || !Array.isArray(result.zones)) continue;
+        return { id: r.id, finishedAt: iso(r.finished_at), status: "done", result };
+      } catch (e) {
+        this.log.warn(`simulation ${r.id}: its riders cannot be read: ${String(e)}`);
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Purpose: where some runs of a project stand, without their results: for an agent waiting on them
+   * (wait_for_run), which asks every few seconds. Output: the runs found, in the order asked; ids of other
+   * projects' runs are left out.
+   */
+  async statuses(
+    actor: ProjectActor,
+    projectId: string,
+    runIds: string[],
+  ): Promise<(RunSummary & { progress: unknown })[]> {
+    await this.projects.authorize(actor, projectId, "read");
+    if (!runIds.length) return [];
+    const rows = await this.query()
+      .select("r.progress")
+      .where("r.project_id", "=", projectId)
+      .where("r.id", "in", runIds)
+      .execute();
+    await this.runQueue.reconcile(rows);
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    return runIds.flatMap((id) => {
+      const r = byId.get(id);
+      return r ? [{ ...this.summary(r), progress: r.progress ?? null }] : [];
+    });
+  }
+
+  /**
+   * Purpose: what a run saved besides its result: its files (name, media type, size), whether it has a replay
+   * and its size, and, for a road run, the size of the scenario it ran. 404 when the run is not in the project.
+   */
+  async fileList(
+    actor: ProjectActor,
+    projectId: string,
+    runId: string,
+  ): Promise<{
+    files: { name: string; mediaType: string; bytes: number }[];
+    replayBytes: number | null;
+    scenarioBytes: number | null;
+  }> {
+    await this.projects.authorize(actor, projectId, "read");
+    const r = await this.db
+      .selectFrom("simulation.run as r")
+      .leftJoin("simulation.run_replay as p", "p.run_id", "r.id")
+      .select(["r.kind"])
+      .select((eb) => [
+        eb.fn<number | null>("octet_length", ["p.data"]).as("replay_bytes"),
+        eb.fn<number | null>("octet_length", ["r.lines"]).as("lines_bytes"),
+      ])
+      .where("r.project_id", "=", projectId)
+      .where("r.id", "=", runId)
+      .executeTakeFirst();
+    if (!r) throw new NotFoundException("run not found");
+    const files = await this.db
+      .selectFrom("simulation.run_file")
+      .select(["name", "media_type"])
+      .select((eb) => eb.fn<number>("octet_length", ["content"]).as("bytes"))
+      .where("run_id", "=", runId)
+      .orderBy("name")
+      .execute();
+    return {
+      files: files.map((f) => ({ name: f.name, mediaType: f.media_type, bytes: Number(f.bytes) })),
+      replayBytes: r.replay_bytes === null ? null : Number(r.replay_bytes),
+      scenarioBytes: r.kind === "road" && r.lines_bytes !== null ? Number(r.lines_bytes) : null,
+    };
+  }
+
+  /**
+   * Purpose: a file a run saved next to its result (a demand run's `od.omx`). 404 when the run or the file is
+   * not there. Every member who can read the project may download it.
+   */
+  async file(actor: ProjectActor, projectId: string, runId: string, name: string): Promise<RunFile> {
+    await this.projects.authorize(actor, projectId, "read");
+    const f = await this.db
+      .selectFrom("simulation.run_file as f")
+      .innerJoin("simulation.run as r", "r.id", "f.run_id")
+      .select(["f.name", "f.media_type", "f.content"])
+      .where("r.project_id", "=", projectId)
+      .where("r.id", "=", runId)
+      .where("f.name", "=", name)
+      .executeTakeFirst();
+    if (!f) throw new NotFoundException("file not found");
+    return { name: f.name, mediaType: f.media_type, content: f.content };
+  }
+
+  /**
+   * Purpose: a saved part of a simulation's replay (gzipped JSON): the movement of a day type
+   * (`movement-<day type>`) or the replay of a street peak (`road-<peak>`). 404 when there is no such part.
+   */
+  async replayPart(actor: ProjectActor, projectId: string, runId: string, part: string): Promise<Buffer> {
+    await this.projects.authorize(actor, projectId, "read");
+    const r = await this.db
+      .selectFrom("simulation.run_replay_part as p")
+      .innerJoin("simulation.run as r", "r.id", "p.run_id")
+      .select("p.data")
+      .where("r.project_id", "=", projectId)
+      .where("r.id", "=", runId)
+      .where("p.part", "=", part)
+      .executeTakeFirst();
+    if (!r) throw new NotFoundException("this simulation has no such part");
+    return r.data;
+  }
+
+  /**
+   * Purpose: the track layout (rail topology) a simulation ran on, as saved with the run (`network.rail`), gzipped,
+   * so its replay draws the trains on the very railway they moved on without building the drawing again.
+   * 404 when the run is not a simulation of the project or ran without a drawn railway (none, or the example).
+   */
+  async simulationTopology(actor: ProjectActor, projectId: string, runId: string): Promise<Buffer> {
+    await this.projects.authorize(actor, projectId, "read");
+    const r = await this.db
+      .selectFrom("simulation.run")
+      // Only the rail text: the street tiles next to it in the same column can be large.
+      .select(sql<string | null>`(network::json) ->> 'rail'`.as("rail"))
+      .where("project_id", "=", projectId)
+      .where("id", "=", runId)
+      .where("kind", "=", "simulation")
+      .executeTakeFirst();
+    const topology = savedTopology(r?.rail ?? null);
+    if (topology === null) throw new NotFoundException("this simulation has no such part");
+    return gzipSync(topology);
+  }
+
+  /**
+   * Purpose: the replay of a road run (gzipped JSON, worker `pack_replay`), for every member who can read the
+   * project. 404 when the run is not in the project or has no replay (not a road run, or not finished).
+   */
+  async replay(actor: ProjectActor, projectId: string, runId: string): Promise<Buffer> {
+    await this.projects.authorize(actor, projectId, "read");
+    const r = await this.db
+      .selectFrom("simulation.run_replay as p")
+      .innerJoin("simulation.run as r", "r.id", "p.run_id")
+      .select("p.data")
+      .where("r.project_id", "=", projectId)
+      .where("r.id", "=", runId)
+      .executeTakeFirst();
+    if (!r) throw new NotFoundException("this run has no replay");
+    return r.data;
+  }
+
+  /**
+   * Purpose: the scenario a road run ran (lines with their legs and departures, depots, streets), as the
+   * simulator panel sent it; the noise map takes the run's lines from it. 404 for another kind of run.
+   */
+  async roadScenario(actor: ProjectActor, projectId: string, runId: string): Promise<string> {
+    await this.projects.authorize(actor, projectId, "read");
+    const r = await this.db
+      .selectFrom("simulation.run")
+      .select("lines")
+      .where("project_id", "=", projectId)
+      .where("id", "=", runId)
+      .where("kind", "=", "road")
+      .executeTakeFirst();
+    if (!r) throw new NotFoundException("no such road run");
+    return r.lines;
+  }
+
+  /**
+   * Purpose: the project's base scenario (web `features/scenarios/model.ts` `baseOf`): the one the project's own
+   * drawings are, `DEFAULT_SCENARIO` when the project never made a scenario.
+   */
+  private async baseScenario(actor: ProjectActor, projectId: string): Promise<string> {
+    const doc = (await this.projects.drawings(actor, projectId, "scenarios")).scenarios?.doc as
+      { base?: unknown } | undefined;
+    return typeof doc?.base === "string" && doc.base ? doc.base : DEFAULT_SCENARIO;
+  }
+
+  private query() {
+    return this.db
+      .selectFrom("simulation.run as r")
+      .leftJoin("iam.user as u", "u.id", "r.created_by")
+      .leftJoin("agent.connection as c", "c.id", "r.agent_connection_id")
+      .select([
+        "c.name as agent_name",
+        "r.id",
+        "r.kind",
+        "r.status",
+        "r.input",
+        "r.error",
+        "r.cancel_requested",
+        "r.pause_requested",
+        "r.job_id",
+        "r.created_by",
+        "u.display_name as created_by_name",
+        "r.created_at",
+        "r.started_at",
+        "r.finished_at",
+      ]);
+  }
+
+  private summary(r: {
+    id: string;
+    kind: RunKind;
+    agent_name: string | null;
+    status: RunStatus;
+    input: unknown;
+    error: string | null;
+    cancel_requested: boolean;
+    pause_requested: boolean;
+    created_by: string | null;
+    created_by_name: string | null;
+    created_at: Date;
+    started_at: Date | null;
+    finished_at: Date | null;
+    result?: unknown;
+  }): RunSummary {
+    const input = r.input as StoredInput;
+    return {
+      id: r.id,
+      kind: r.kind,
+      status: r.status,
+      network: input.network,
+      params: input.params,
+      sweep: input.sweep,
+      ...(input.design ? { design: input.design, objectives: input.objectives ?? [] } : {}),
+      ...(input.plan ? { plan: shownPlan(input.plan) } : {}),
+      ...(input.lineDesignParams ? { lineDesignParams: input.lineDesignParams } : {}),
+      ...(input.simulation ? { simulation: input.simulation } : {}),
+      ...(r.kind === "simulation" ? { tag: input.tag ?? null } : {}),
+      agent: r.agent_name,
+      // A failed simulation keeps its finished steps, but their verdict is not the run's.
+      verdict: r.status === "failed" ? null : runVerdict(r.result),
+      error: r.error,
+      cancelRequested: r.cancel_requested,
+      pauseRequested: r.pause_requested,
+      createdBy: r.created_by ? { id: r.created_by, displayName: r.created_by_name } : null,
+      createdAt: r.created_at.toISOString(),
+      startedAt: iso(r.started_at),
+      finishedAt: iso(r.finished_at),
+    };
+  }
+}

@@ -303,7 +303,7 @@ export const editorsDe = {
   "rail.stationN": "Station {id}",
   "rail.line.title": "Linien",
   "rail.line.intro":
-    "Linien auf diesem Gleis. Mit dem Linienwerkzeug eine anlegen, dann veröffentlichen, um den Fahrplan zu planen.",
+    "Linien auf diesem Gleis. Mit dem Linienwerkzeug eine anlegen; Ausführen in Sim Lab plant ihren Fahrplan.",
   "rail.line.noStops": "Noch keine Halte",
   "rail.line.every": "alle {every}",
   "rail.line.everyPeak": "Spitze {peak}, Nebenzeit {offpeak}",
@@ -316,24 +316,29 @@ export const editorsDe = {
   "rail.line.lines.one": "{count} Linie",
   "rail.line.lines.other": "{count} Linien",
   "rail.line.new": "Neue Linie",
-  "rail.line.publish": "Fahrplan veröffentlichen",
-  "rail.line.publishAgain": "Erneut veröffentlichen",
-  "rail.line.fixFirst": "Beheben Sie vor dem Veröffentlichen die Fehler unter Prüfungen.",
+  "rail.line.fixFirst": "Beheben Sie die Fehler unter Prüfungen vor dem Ausführen.",
   "rail.line.fixFirstMenu":
-    "Beheben Sie vor dem Veröffentlichen die Fehler. Sie stehen unter Prüfungen, der Glocken-Schaltfläche oben.",
+    "Beheben Sie die Fehler vor dem Ausführen. Sie stehen unter Prüfungen, der Glocke oben.",
   "rail.line.stale":
-    "Die Zeichnung hat sich seit dem Veröffentlichen geändert. Veröffentlichen Sie erneut, um den Reiseplaner zu aktualisieren.",
+    "Die Zeichnung hat sich seit dem letzten Lauf geändert. Führen Sie Sim Lab erneut aus, um die Züge neu zu planen.",
   "rail.netcheck.run": "Netz prüfen",
   "rail.netcheck.running": "Netz wird geprüft …",
   "rail.netcheck.hint":
-    "Prüft jede Linie auf den gezeichneten Gleisen: beide Richtungen auf dem Gleis ihrer Richtung, Wenden an den Endstationen und Stellen, an denen eine schnellere Linie eine langsamere überholen kann. Beim Veröffentlichen kommen Abstellplätze, Wartezeiten an Endstationen und die Kapazität jedes Streckenabschnitts (UIC 406) hinzu.",
+    "Prüft jede Linie auf den gezeichneten Gleisen: beide Richtungen auf dem Gleis ihrer Richtung, Wenden an den Endstationen und Stellen, an denen eine schnellere Linie eine langsamere überholen kann. Ausführen in Sim Lab ergänzt Abstellplätze, Wartezeiten an Endstationen und die Kapazität jedes Streckenabschnitts (UIC 406).",
   "rail.netcheck.clear": "Netzprüfung: Für die Linien auf den Gleisen nichts gefunden.",
   "rail.netcheck.found": "Netzprüfung: siehe Prüfungen ({count}).",
   "rail.netcheck.failed": "Netzprüfung fehlgeschlagen: {error}",
   "rail.netcheck.layer2": "Linienbetrieb",
   "rail.netcheck.layer3": "Kapazität",
   "rail.line.published":
-    "{lines} · {trips} veröffentlicht. Fahren Sie mit ihnen unter Simulator → Reiseplaner.",
+    "Fahrplan des letzten Laufs: {lines} · {trips}. Fahren Sie sie in Simulator → Reiseplaner.",
+  "rail.run.saved": "Fahrplan gespeichert: {trips}. Fahren Sie sie in Simulator → Reiseplaner.",
+  "rail.run.savedLost":
+    "Fahrplan gespeichert: {trips}, {lost} konnten nicht fahren. Siehe Linien im Bahnwerkzeug.",
+  "rail.run.failed": "Der Fahrplan konnte nicht geplant werden: {error}.",
+  "rail.run.dropped":
+    "Die Zeichnung hat sich während der Planung geändert, daher wurde nichts gespeichert. Erneut ausführen, um sie zu planen.",
+  "rail.run.noTrack": "Kein Fahrplan gespeichert: Die Linien haben kein Gleis, auf dem sie fahren können.",
   "rail.line.notes": "Hinweise",
   "rail.tdg.open": "Bildfahrplan",
   "rail.tdg.title": "Bildfahrplan · {line}",
@@ -353,7 +358,7 @@ export const editorsDe = {
   "rail.tdg.unplacedBy": "{trip} konnte nicht fahren: {reason} ({other} ist im Weg).",
   "rail.tdg.shiftedRow": "{trip} ({time}) um {by} verschoben, um anderen Zügen auszuweichen.",
   "rail.tdg.noTrips": "In dieser Zeit fahren keine Züge dieser Linie.",
-  "rail.tdg.noData": "Veröffentlichen Sie den Fahrplan erneut, um den Bildfahrplan dieser Linie zu sehen.",
+  "rail.tdg.noData": "Führen Sie Sim Lab erneut aus, um das Diagramm dieser Linie zu sehen.",
   "rail.line.name": "Name der Linie",
   "rail.line.colour": "Farbe der Linie",
   "rail.line.stops": "Halte",
@@ -1449,7 +1454,7 @@ export const editorsDe = {
   "jp.ferry": "Fähre „{name}“ (alle {headway})",
   "jp.cableCar": "Seilbahn „{name}“ (alle {headway})",
   "jp.noTimetable":
-    "Noch kein Fahrplan: Straßenlinie zeichnen oder Schienenlinien veröffentlichen. Sie verbinden sich an Stationen mit gleichem Namen.",
+    "Noch kein Fahrplan: Zeichnen Sie eine Straßenlinie oder führen Sie die Bahnlinien in Sim Lab aus. Sie verbinden sich an gleichnamigen Stationen.",
   "jp.gtfs.title": "Bestehendes Netz (GTFS)",
   "jp.gtfs.intro":
     "Importieren Sie einen GTFS-Feed (zip), um die heutigen Busse und Bahnen zusammen mit Ihren Linien zu fahren. Ein Betriebstag wird gelesen.",
@@ -1939,7 +1944,7 @@ export const editorsDe = {
   "capacity.loads.fits": "Alle finden Platz.",
   "capacity.loads.missing": "Keine Einsteiger an {stops}.",
   "capacity.loads.none":
-    "Keine Einsteiger für diese Linie. Veröffentliche die Linien, damit der Tabellen-Tab sie schätzen kann, oder trage sie unter Einsteiger pro Station oder Haltestelle ein.",
+    "Keine Einsteiger für diese Linie. Führen Sie Sim Lab aus, damit der Tab Tabellen sie schätzen kann, oder geben Sie sie unter Einsteiger je Station oder Halt ein.",
   "capacity.loads.editor": "Einstiege je Halt",
   "capacity.loads.editorHelp":
     "Einsteiger an einem Werktag, alle Linien zusammen. Leeres Feld: Schätzung des Tabellen-Tabs.",
@@ -2245,7 +2250,7 @@ export const editorsDe = {
     "Vorher: das aus GTFS importierte bestehende Netz ({count} Feeds). Nachher: die Linien des Projekts und das bestehende Netz.",
   "acc.beforeWalk":
     "Vorher: nur zu Fuß, da kein bestehendes Netz aus GTFS importiert ist. Nachher: die Linien des Projekts.",
-  "acc.drawFirst": "Zeichnen Sie zuerst eine Straßenlinie oder veröffentlichen Sie Bahnlinien.",
+  "acc.drawFirst": "Zeichnen Sie zuerst eine Straßenlinie oder führen Sie die Bahnlinien in Sim Lab aus.",
   "acc.compute": "Erreichbarkeit berechnen",
   "acc.computeAgain": "Erneut berechnen",
   "acc.step.zones": "Einwohner, Arbeitsplätze und Orte der Zonen werden geladen…",

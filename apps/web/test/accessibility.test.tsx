@@ -332,6 +332,6 @@ describe("AccessibilityAnalysis", () => {
         loadReach={loader}
       />,
     );
-    expect(screen.getByText("Draw a street line or publish rail lines first.")).toBeTruthy();
+    expect(screen.getByText("Draw a street line, or run the rail lines in Sim Lab first.")).toBeTruthy();
   });
 });

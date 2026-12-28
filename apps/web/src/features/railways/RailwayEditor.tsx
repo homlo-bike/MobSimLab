@@ -9,7 +9,6 @@ import type { DelayShares, TileFetcher } from "../street-lines/types";
 import type { StreetSetup } from "../street-setup/types";
 import { stationPlaces, type LeadRule, type LocalConnection } from "./doc";
 import { useKeptOpts } from "./keptOpts";
-import { type LinePaths } from "./linePaths";
 import {
   type Cursor,
   type Dragging,
@@ -41,7 +40,7 @@ import { OsmChangesSection } from "./OsmChangesSection";
 import { TakeoverPanel } from "./TakeoverPanel";
 import { boxRing, mapViewBox } from "../area/viewBox";
 import type { Bbox } from "../area/drawnBox";
-import type { Timetable } from "../journey-planner/types";
+import type { RunTimetable } from "../timetables/runTimetable";
 import { useEditHandles } from "./useEditHandles";
 import { useEditorKeys } from "./useEditorKeys";
 import { useMapEditing } from "./useMapEditing";
@@ -137,10 +136,10 @@ interface Props {
   /** Told about the drawing after every change, so the project can save it. */
   onDocChange?: (doc: Network) => void;
   /**
-   * Called with the published service lines' timetable (`null` when withdrawn), for the journey planner, and the
-   * tracks each line's trains take on any day type, for maps that show the lines.
+   * The timetable Sim Lab's Run saved (`rail-timetable`): the service lines' trips, conflicts and tracks show from
+   * it until the drawing changes.
    */
-  onPublish?: (timetable: Timetable | null, paths?: LinePaths) => void;
+  savedTimetable?: RunTimetable | null;
   /**
    * Told while a change is under way (a track half drawn, a drag), so someone else's saved railway waits until it
    * is done instead of opening the editor again under the planner's hands.
@@ -183,7 +182,7 @@ export function RailwayEditor({
   frame = true,
   optsKey,
   onDocChange,
-  onPublish,
+  savedTimetable = null,
   onBusy,
 }: Props) {
   const { t } = useI18n();
@@ -333,7 +332,7 @@ export function RailwayEditor({
     },
     [latestRef, holding, keepQuiet, setDoc],
   );
-  const { view, checking, lastView, drawnView, loadAllTerrain } = useRailBuild({
+  const { view, checking, lastView, drawnView } = useRailBuild({
     map,
     engine,
     ready,
@@ -354,13 +353,12 @@ export function RailwayEditor({
     onFullBuild: pinBuilt,
   });
 
-  const { published, publication, linesStale, networkIssues, networkCheck, publish } = useRailPublish({
+  const { published, publication, linesStale, networkIssues, networkCheck } = useRailPublish({
     engine,
     doc,
     calendar,
     prefValues,
-    loadAllTerrain,
-    onPublish,
+    saved: savedTimetable,
     post,
     source,
   });
@@ -641,7 +639,6 @@ export function RailwayEditor({
       checking={checking}
       service={{
         publication,
-        publish: () => void publish(),
         networkCheck,
         picking,
         setPicking: pickFor,

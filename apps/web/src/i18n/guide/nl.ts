@@ -54,7 +54,7 @@ export const guideNl: Guide = [
     body: [
       "Kies **Spoorroute** om tram-, lightrail-, metro-, voorstads-, regionale, intercity- en hogesnelheidsspoorlijnen op schaal te ontwerpen: stations, sporen, wissels en kruisingen.",
       "Kies eerst de vervoerwijze: spoorwijdte, spoorafstand, boogstralen, hellingen, snelheden en perrons volgen daaruit. Teken stations, dan sporen ertussen, en voeg wissels toe waar lijnen samenkomen. De editor toetst de tekening tijdens het werken aan de ontwerpregels van de vervoerwijze en toont hoogtes en hellingen langs het spoor.",
-      "Dienstlijnen rijden over de sporen: geef elk zijn haltes, trein en frequentie, en kies dan **Dienstregeling publiceren**. Gepubliceerde lijnen zijn wat de Simulator, het Schema en de Tabellen lezen.",
+      "Lijnen rijden over de sporen: geef elke lijn haltes, trein en interval, en druk dan op **Simulatie starten** in Sim Lab, dat de dienstregeling plant. Simulator, Schema en Tabellen lezen de geplande lijnen.",
       "Andere gereedschappen van de plug-ins van het project, zoals kabelbanen, veerboten of bakfietsen, verschijnen naast Wegroute en Spoorroute.",
     ],
   },

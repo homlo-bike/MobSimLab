@@ -11,6 +11,14 @@ export const resultsNl = {
   "results.saveFailed": "Kon niet bij het project worden opgeslagen: {error}",
   "results.notCalculated": "Nog niet berekend: uit deze spoorweg is nog niets berekend.",
   "results.calculate": "Berekenen",
+  "results.noRun":
+    "Nog geen volledige simulatie van {scenario}: reizigersaantallen komen uit de formuleramingen tot er een gedraaid heeft.",
+  "results.openSimLab": "Sim Lab openen",
+  "results.fromRun": "Reizigersaantallen uit de volledige simulatie van {when}.",
+  "results.fromOlderRun":
+    "Reizigers uit de volledige simulatie van {when}, gekozen in Sim Lab (niet de nieuwste).",
+  "results.changedSinceRun":
+    "Het project is gewijzigd sinds de volledige simulatie van {when}: voer die opnieuw uit in Sim Lab om de tabellen bij te werken.",
   "results.calculating": "Bezig met berekenen",
   "results.step.railway": "Spoorweg wordt opgebouwd",
   "results.step.service": "Dienst op werkdagen wordt gepland",

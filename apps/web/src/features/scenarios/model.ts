@@ -19,6 +19,11 @@ export interface ScenarioDef {
   name: string;
   /** Hidden from the map's choice of scenarios; its objects are kept. */
   archived?: boolean;
+  /**
+   * The full simulation of this scenario the tabs read, chosen in Sim Lab under Saved simulations; absent: the
+   * newest.
+   */
+  source?: string;
 }
 
 /** What the `scenarios` drawing holds of the project's scenarios. */

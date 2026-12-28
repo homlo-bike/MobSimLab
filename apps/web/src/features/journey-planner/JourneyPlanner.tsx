@@ -1,35 +1,17 @@
-import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
+import type { Map as MapLibreMap } from "maplibre-gl";
 import { ConsoleBusy } from "../../shell/JobProgress";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { useEngineText, engineErrorText } from "../../i18n/engine";
+import { useEngineText } from "../../i18n/engine";
 import { tNow, useI18n } from "../../i18n/i18n";
-import { useAnswer } from "../../shell/useAnswer";
 import { loadWasmPlanner } from "./engine";
-import {
-  fetchGroundHeights,
-  fetchHeightsByKey,
-  type HeightFetcher,
-  missingStopPoints,
-  withStopHeights,
-} from "./heights";
-import { clock, duration, minutes, part, PARTS, parseClock } from "./format";
+import { fetchGroundHeights, type HeightFetcher } from "./heights";
+import { clock, duration, minutes, part, PARTS } from "./format";
 import type { DemandZone } from "../../kits/ZoneEditor";
-import { drawJourney, drawNetwork, drawZones, ensureLayers, removeLayers } from "./mapLayers";
-import {
-  mergeTimetables,
-  pluginLineTimetable,
-  prefixTimetable,
-  type PluginLineInput,
-  projectServiceDay,
-  streetHeadways,
-  streetLineTimetable,
-  type StreetLineInput,
-} from "./network";
+import { type PluginLineInput, projectServiceDay, streetHeadways, type StreetLineInput } from "./network";
 import { ProfileChart } from "./ProfileChart";
-import { NO_RIDE_SOURCES, railLinkLines, ridePath, trackLayerLines, type RideSources } from "./rides";
-import { changeWalks, useParkRoutes, useStreetWalks, walkLegPath } from "./walks";
-import { drawnStops, journeyFare, withStopFacts } from "./stations";
+import { useJourneySearch } from "./useJourneySearch";
+import { useJourneyMap } from "./useJourneyMap";
 import { parkValuesFrom, type ParkValues } from "./projectSettings";
 import type { SchematicNetwork } from "../schematic/lines";
 import type { SchematicDoc } from "../schematic/common";
@@ -37,29 +19,12 @@ import type { FaresDoc } from "../fares/model";
 import { fmtFare } from "../fares/FareTables";
 import { fetchWalkTile, loadWalkEngine } from "../street-lines/engine";
 import type { WalkEngineLoader, WalkTileFetcher } from "../walk/types";
-import { buildRailView, loadRailEngine } from "../railways/engine";
+import { loadRailEngine } from "../railways/engine";
 import type { Network, RailEngineLoader } from "../railways/types";
-import type { LineView } from "../street-lines/types";
-import type {
-  Journey,
-  Leg,
-  LonLat,
-  NetworkSummary,
-  ParkMode,
-  Plan,
-  PlannerEngine,
-  PlannerLoader,
-  ProfilePoint,
-  Settings,
-  TimeMode,
-  Timetable,
-} from "./types";
+import type { Journey, Leg, LonLat, ParkMode, PlannerLoader, Settings, TimeMode, Timetable } from "./types";
 import { distanceKm } from "../../map/geo";
 import { LIBRARY_SAME_NAME_M } from "../../workspace/preferences";
-import { shortTrips } from "./shortTrips";
 import { ConsoleLine } from "../../shell/messageConsole";
-import { useHeldWhileHidden } from "../../shell/usePageVisible";
-import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
 
 const NO_STREET_LINES: readonly StreetLineInput[] = [];
 
@@ -109,8 +74,6 @@ interface Props {
 
 const LIBRARY_PARK = parkValuesFrom(undefined);
 
-const PROFILE_START = 4 * 3600;
-const PROFILE_END = 25 * 3600;
 const NO_PLUGIN_LINES: readonly PluginLineInput[] = [];
 const NO_ZONES: readonly DemandZone[] = [];
 
@@ -128,16 +91,6 @@ function inRing(p: LonLat, ring: readonly LonLat[]): boolean {
 /** Purpose: a headway as "45 s" or "15 min". */
 const formatHeadway = (s: number) =>
   s < 120 ? tNow("jp.s", { n: Math.round(s) }) : tNow("jp.min", { n: Math.round(s / 60) });
-
-/** What the planner answered for A, B and the time: journeys, or why there are none. */
-interface Planned {
-  plan: Plan | null;
-  error: string | null;
-}
-const NOT_PLANNED: Planned = { plan: null, error: null };
-const NO_PROFILE: ProfilePoint[] = [];
-const NO_STOPS: Timetable["stops"] = [];
-const EMPTY_TT: Timetable = { stops: [], routes: [], trips: [], transfers: [], frequency_patterns: [] };
 
 /** One line of the itinerary: a walk, a ride, or a change (walk and wait between two rides). */
 type Step =
@@ -205,27 +158,6 @@ function median(xs: number[]): number {
   return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
 }
 
-/** Purpose: the A or B marker element (A filled, B outlined, as in design A). */
-function pinElement(label: string): HTMLElement {
-  const el = document.createElement("div");
-  el.textContent = label;
-  el.setAttribute("aria-label", tNow("jp.point", { label }));
-  Object.assign(el.style, {
-    width: "30px",
-    height: "30px",
-    boxSizing: "border-box",
-    borderRadius: "50%",
-    background: label === "A" ? "#0f172a" : "#ffffff",
-    color: label === "A" ? "#ffffff" : "#0f172a",
-    border: "2px solid #0f172a",
-    font: "700 14px/26px system-ui, sans-serif",
-    textAlign: "center",
-    boxShadow: "0 1px 4px rgba(0,0,0,.35)",
-    cursor: "grab",
-  });
-  return el;
-}
-
 /** Purpose: "Near <stop>" for a point, from the closest stop within 1 km. */
 function nearName(tt: Timetable | null, p: LonLat): string | null {
   if (!tt) return null;
@@ -271,8 +203,6 @@ export function JourneyPlanner({
   const engineText = useEngineText();
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set());
   const [useRailLines, setUseRailLines] = useState(true);
-  const [engine, setEngine] = useState<PlannerEngine | null>(null);
-  const [summary, setSummary] = useState<NetworkSummary | null>(null);
   const [a, setA] = useState<LonLat | null>(null);
   const [b, setB] = useState<LonLat | null>(null);
   const [picking, setPicking] = useState<"a" | "b" | null>(null);
@@ -281,71 +211,54 @@ export function JourneyPlanner({
   const [stepMin, setStepMin] = useState(10);
   const [chosen, setChosen] = useState(0);
   const [showTable, setShowTable] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [stepFree, setStepFree] = useState(false);
   const [access, setAccess] = useState<"walk" | ParkMode>("walk");
 
-  // Each street line with its own ids, so two lines of the same name cannot collide.
-  const street = useMemo(() => {
-    const parts = streetLines.flatMap((l, i) => {
-      const tt = skipped.has(`street:${i}`)
-        ? null
-        : streetTimetables
-          ? (streetTimetables[i] ?? null)
-          : streetLineTimetable(l);
-      return tt ? [prefixTimetable(tt, `s${i}:`)] : [];
-    });
-    return parts.length ? mergeTimetables(parts) : null;
-  }, [streetLines, streetTimetables, skipped]);
-  const drawnRail = useMemo(
-    () =>
-      railLines && useRailLines && (railLines.trips.length || railLines.frequency_patterns?.length)
-        ? prefixTimetable(railLines, "lines:")
-        : null,
-    [railLines, useRailLines],
-  );
-  const timetable: Timetable | null = useMemo(() => {
-    const plugin = pluginLines.filter((l) => !skipped.has(l.id)).map((l) => pluginLineTimetable(l));
-    const parts = [street, drawnRail, ...plugin].filter((p): p is Timetable => p !== null);
-    return parts.length ? mergeTimetables(parts) : null;
-  }, [street, drawnRail, pluginLines, skipped]);
-  // Trips that end short of their line's usual end, with where they end (B084).
-  const short = useMemo(() => shortTrips(timetable), [timetable]);
-  // Ground heights of the stops and of A and B: walks are timed on the slope between their ends.
-  const [stopHeights, setStopHeights] = useState<ReadonlyMap<string, number | null>>(new Map());
-  const stopHeightsRef = useRef(stopHeights);
-  stopHeightsRef.current = stopHeights;
-  const [heightsFailed, setHeightsFailed] = useState(false);
-  useEffect(() => {
-    if (!timetable) return;
-    const want = missingStopPoints(timetable, stopHeightsRef.current);
-    if (!want.length) return;
-    let alive = true;
-    fetchHeightsByKey(want, fetchHeights)
-      .then((got) => {
-        if (!alive) return;
-        setHeightsFailed(false);
-        setStopHeights((prev) => new Map([...prev, ...got]));
-      })
-      .catch(() => alive && setHeightsFailed(true));
-    return () => {
-      alive = false;
-    };
-  }, [timetable, fetchHeights]);
-  // What the drawings record about the stops: step-free access, bike parking, park and ride, tariff zones.
-  const fareStructure = fares?.structure ?? "flat";
-  const drawn = useMemo(
-    () => (stationNet ? drawnStops(stationNet, schematic, fareStructure === "zonal") : []),
-    [stationNet, schematic, fareStructure],
-  );
-  const annotated = useMemo(
-    () => (timetable ? withStopFacts(withStopHeights(timetable, stopHeights), drawn) : null),
-    [timetable, stopHeights, drawn],
-  );
-  const routed = annotated?.timetable ?? null;
-  const facts = annotated?.facts;
-  const aZ = usePointHeight(a, fetchHeights);
-  const bZ = usePointHeight(b, fetchHeights);
+  const {
+    timetable,
+    drawnRail,
+    short,
+    heightsFailed,
+    summary,
+    error,
+    effective,
+    streetWalks,
+    park,
+    parkRoutes,
+    parkFor,
+    time,
+    planned,
+    plan,
+    profile,
+    journey,
+    fare,
+  } = useJourneySearch({
+    streetLines,
+    streetTimetables,
+    railLines,
+    pluginLines,
+    sameNameM,
+    projectSettings,
+    loadPlanner,
+    fetchHeights,
+    loadWalk,
+    fetchWalkTiles,
+    stationNet,
+    schematic,
+    fares,
+    parkValues,
+    skipped,
+    useRailLines,
+    a,
+    b,
+    mode,
+    timeText,
+    stepMin,
+    stepFree,
+    access,
+    chosen,
+    setChosen,
+  });
   const toggle = (id: string, use: boolean) =>
     setSkipped((s) => {
       const n = new Set(s);
@@ -354,194 +267,26 @@ export function JourneyPlanner({
       return n;
     });
 
-  // Compile the timetable whenever it, its stop heights or the settings change.
-  useEffect(() => {
-    if (!routed) {
-      setEngine(null);
-      setSummary(null);
-      return;
-    }
-    let alive = true;
-    let made: PlannerEngine | null = null;
-    loadPlanner(routed, {
-      same_name_station_m: sameNameM,
-      ...projectSettings,
-      ...(stepFree ? { step_free: true } : {}),
-    })
-      .then(async (e) => {
-        made = e;
-        if (!alive) return e.dispose();
-        const s = await e.summary();
-        if (!alive) return;
-        setEngine(e);
-        setSummary(s);
-        setError(null);
-      })
-      .catch((err) => setError(tNow("jp.engineFailed", { error: engineErrorText(err) })));
-    return () => {
-      alive = false;
-      if (!made) return;
-      const gone = made;
-      // No question goes to an engine that is ended: until the new one is compiled there is no answer, not
-      // "the journey planner stopped" (Damascus retest, 14 Dec: three such errors while stop heights came in).
-      setEngine((e) => (e === gone ? null : e));
-      gone.dispose();
-    };
-  }, [routed, sameNameM, projectSettings, stepFree, loadPlanner]);
-
-  // The walks from A and to B along the streets; until they are loaded the planner's own estimate applies.
-  // The walks at a change in the planned journeys follow once the plan names them.
-  const [changes, setChanges] = useState<[string, string][]>([]);
-  const effective = { ...projectSettings };
-  const streetWalks = useStreetWalks({
+  const { shownZones, done } = useJourneyMap({
+    map,
+    timetable,
+    drawnRail,
+    railway,
+    loadRail,
+    streetLines,
+    pluginLines,
+    demandZones,
+    skipped,
+    journey,
+    walkPaths: streetWalks.walks?.paths,
+    parkPaths: parkRoutes?.paths,
     a,
     b,
-    stops: routed?.stops ?? NO_STOPS,
-    maxAccessM: effective.max_access_m ?? 1000,
-    maxWalkOnlyM: effective.max_walk_only_m ?? 3000,
-    walkSpeedKmh: effective.walk_speed_kmh ?? 4.5,
-    walkSlopeK: effective.walk_slope_k ?? 3.5,
-    stepFree,
-    loadWalk: engine?.planWithWalks ? loadWalk : null,
-    fetchTile: fetchWalkTiles,
-    fetchHeights,
-    changes,
+    setA,
+    setB,
+    picking,
+    setPicking,
   });
-  // The drives or rides from A to the stations the car or bicycle may be parked at.
-  const parkStops = useMemo(
-    () =>
-      access === "walk" || !routed || !facts
-        ? NO_STOPS
-        : routed.stops.filter((s) =>
-            access === "car" ? facts.get(s.stop_id)?.parkRide : facts.get(s.stop_id)?.bike,
-          ),
-    [access, routed, facts],
-  );
-  const parkFor = access === "walk" ? null : parkValues[access];
-  const park = useParkRoutes({
-    a,
-    mode: access === "walk" ? null : access,
-    stops: parkStops,
-    values: parkFor ?? parkValues.car,
-    loadWalk: engine?.planWithWalks ? loadWalk : null,
-    fetchTile: fetchWalkTiles,
-  });
-  const parkRoutes = park.routes;
-  const baseWalks = streetWalks.walks?.walks ?? null;
-  const walks = useMemo(
-    () =>
-      parkRoutes?.park.length
-        ? { ...(baseWalks ?? { access: [], egress: [] }), park: parkRoutes.park }
-        : baseWalks,
-    [baseWalks, parkRoutes],
-  );
-  const time = parseClock(timeText);
-  const planned = useAnswer(
-    (): Planned | Promise<Planned> => {
-      if (!engine || !a || !b || time === null) return NOT_PLANNED;
-      const failed = (err: unknown): Planned => ({ plan: null, error: engineErrorText(err) });
-      try {
-        const q = { from: a, to: b, time_s: time, mode, ...pointHeights(aZ, bZ) };
-        const plan = walks && engine.planWithWalks ? engine.planWithWalks(q, walks) : engine.plan(q);
-        return plan instanceof Promise
-          ? plan.then((p) => ({ plan: p, error: null }), failed)
-          : { plan, error: null };
-      } catch (err) {
-        return failed(err);
-      }
-    },
-    NOT_PLANNED,
-    [engine, a, b, time, mode, aZ, bZ, walks],
-  );
-  const plan = planned.plan;
-  useEffect(() => setChanges(changeWalks(plan?.journeys ?? [])), [plan]);
-  useEffect(() => setChosen(0), [plan]);
-  const profile = useAnswer(
-    (): ProfilePoint[] | Promise<ProfilePoint[]> => {
-      if (!engine || !a || !b) return NO_PROFILE;
-      try {
-        const q = {
-          from: a,
-          to: b,
-          mode,
-          start_s: PROFILE_START,
-          end_s: PROFILE_END,
-          step_s: stepMin * 60,
-          ...pointHeights(aZ, bZ),
-        };
-        const points =
-          walks && engine.profileWithWalks ? engine.profileWithWalks(q, walks) : engine.profile(q);
-        return points instanceof Promise ? points.catch(() => NO_PROFILE) : points;
-      } catch {
-        return NO_PROFILE;
-      }
-    },
-    NO_PROFILE,
-    [engine, a, b, mode, stepMin, aZ, bZ, walks],
-  );
-  const journey = plan?.journeys[chosen] ?? null;
-
-  // Map layers, network and journey drawing.
-  useEffect(() => {
-    if (!map) return;
-    ensureLayers(map);
-    return () => removeLayers(map);
-  }, [map]);
-  // Lines and rides are drawn along their street line, the railway's tracks or the ferry's legs, walks along
-  // the streets.
-  const [tracks, setTracks] = useState<LonLat[][]>([]);
-  const railKey = drawnRail && railway?.tracks?.length ? JSON.stringify(railway) : "";
-  // Not built again for each save made in another tab while this page is in the background: once, when shown.
-  const shownKey = useHeldWhileHidden(railKey);
-  useEffect(() => {
-    if (!shownKey) {
-      setTracks([]);
-      return;
-    }
-    let live = true;
-    void buildRailView(JSON.parse(shownKey) as Network, loadRail)
-      .then((view) => {
-        if (live) setTracks(railLinkLines(trackLayerLines(view), view.stations));
-      })
-      .catch(() => live && setTracks([]));
-    return () => {
-      live = false;
-    };
-  }, [shownKey, loadRail]);
-  const rideSources: RideSources = useMemo(() => {
-    const lines = new Map<string, LineView>();
-    streetLines.forEach((l, i) => lines.set(`s${i}:street-${l.name}`, l.view));
-    const plugin = new Map(pluginLines.filter((l) => l.legPaths).map((l) => [`plugin:${l.id}`, l]));
-    return lines.size || tracks.length || plugin.size ? { street: lines, tracks, plugin } : NO_RIDE_SOURCES;
-  }, [streetLines, tracks, pluginLines]);
-  useEffect(() => {
-    if (map) drawNetwork(map, timetable ?? EMPTY_TT, rideSources);
-  }, [map, timetable, rideSources]);
-  const walkPaths = streetWalks.walks?.paths;
-  const parkPaths = parkRoutes?.paths;
-  useEffect(() => {
-    if (map)
-      drawJourney(map, journey, {
-        walk: (l) => walkLegPath(l, walkPaths),
-        ride: (l) => ridePath(l, rideSources),
-        park: (l) => (l.to.stop_id ? parkPaths?.get(l.to.stop_id) : null),
-      });
-  }, [map, journey, walkPaths, parkPaths, rideSources]);
-  // One ticket for the whole journey under the project's fare structure, changes free.
-  const fare = useMemo(
-    () =>
-      journey && routed
-        ? journeyFare(journey, routed, facts ?? new Map(), fareStructure, fares?.values)
-        : null,
-    [journey, routed, facts, fareStructure, fares?.values],
-  );
-  const shownZones = useMemo(
-    () => demandZones.filter((z) => !skipped.has(`zone:${z.id}`)),
-    [demandZones, skipped],
-  );
-  useEffect(() => {
-    if (map) drawZones(map, shownZones);
-  }, [map, shownZones]);
   // An on-demand ride when A and B are both in a zone: the zone's average wait plus the ride for this trip.
   const onDemand = useMemo(() => {
     if (!a || !b) return null;
@@ -553,69 +298,6 @@ export function JourneyPlanner({
     // The simulated day's average wait, when the planner ran it; else the estimate's.
     return { name: z.name, wait: z.simulated?.wait_s ?? z.view.wait_s!, ride };
   }, [a, b, shownZones]);
-
-  // Picking A and B by clicking the map. Once both are chosen they stay until the planner clears them.
-  const done = !!a && !!b;
-  const pickRef = useRef(picking);
-  pickRef.current = done ? null : picking;
-  useEffect(() => {
-    if (!map) return;
-    const onClick = (e: MapMouseEvent) => {
-      const which = pickRef.current;
-      if (!which) return;
-      const p: LonLat = [e.lngLat.lng, e.lngLat.lat];
-      if (which === "a") {
-        setA(p);
-        setPicking((cur) => (cur === "a" && !b ? "b" : null));
-      } else {
-        setB(p);
-        setPicking(null);
-      }
-    };
-    map.on("click", onClick);
-    return () => {
-      map.off("click", onClick);
-    };
-  }, [map, b]);
-  useMapCursor(map, "pick", picking && !done ? MAP_CURSOR.pin : null);
-
-  // Draggable A and B markers.
-  const markers = useRef<{ a?: Marker; b?: Marker }>({});
-  useEffect(() => {
-    if (!map) return;
-    for (const [key, pos, set] of [
-      ["a", a, setA],
-      ["b", b, setB],
-    ] as const) {
-      const m = markers.current[key];
-      if (!pos) {
-        m?.remove();
-        delete markers.current[key];
-        continue;
-      }
-      if (m) {
-        m.setLngLat(pos);
-        m.setDraggable(!(a && b));
-        continue;
-      }
-      const nm = new Marker({ element: pinElement(key.toUpperCase()), draggable: !(a && b) })
-        .setLngLat(pos)
-        .addTo(map);
-      nm.on("dragend", () => {
-        const ll = nm.getLngLat();
-        set([ll.lng, ll.lat]);
-      });
-      markers.current[key] = nm;
-    }
-  }, [map, a, b]);
-  useEffect(
-    () => () => {
-      markers.current.a?.remove();
-      markers.current.b?.remove();
-      markers.current = {};
-    },
-    [],
-  );
 
   const totals = profile.flatMap((p) => (p.journey ? [p.journey.total_s] : []));
   const arriveBy = mode === "arrive_by";
@@ -1106,31 +788,4 @@ export function JourneyPlanner({
   );
 
   return panel ? createPortal(body, panel) : body;
-}
-
-/** Purpose: the heights of A and B a query carries, where known. */
-function pointHeights(aZ: number | null, bZ: number | null) {
-  return {
-    ...(aZ !== null ? { from_elevation_m: aZ } : {}),
-    ...(bZ !== null ? { to_elevation_m: bZ } : {}),
-  };
-}
-
-/**
- * Purpose: the ground height at a point picked on the map, for timing walks on their slope.
- * Output: the height in metres, or null while it loads, where the terrain has no data, or when it failed.
- */
-function usePointHeight(p: LonLat | null, fetchHeights: HeightFetcher): number | null {
-  const [got, setGot] = useState<{ p: LonLat; z: number | null } | null>(null);
-  useEffect(() => {
-    if (!p) return;
-    let alive = true;
-    fetchHeights([p])
-      .then(([z]) => alive && setGot({ p, z: typeof z === "number" && Number.isFinite(z) ? z : null }))
-      .catch(() => alive && setGot({ p, z: null }));
-    return () => {
-      alive = false;
-    };
-  }, [p, fetchHeights]);
-  return got && p && got.p === p ? got.z : null;
 }

@@ -801,6 +801,48 @@ describe("Depot editor, what later moves must keep", () => {
     expect(screen.getByRole("button", { name: /Lay out again/ })).toHaveProperty("disabled", false);
   });
 
+  it("says it is sizing, and says a failed sizing again after one that worked", async () => {
+    const engine = fakeEngine();
+    const works = vi.mocked(engine.size).getMockImplementation()!;
+    vi.mocked(engine.size).mockImplementationOnce(() => {
+      throw new Error("size broke");
+    });
+    let now: readonly { kind: string; text: string }[] = [];
+    const seen: string[] = [];
+    function Lines() {
+      now = useConsoleEntries();
+      for (const e of now) if (!seen.includes(e.text)) seen.push(e.text);
+      return null;
+    }
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <Lines />
+        <ChecksProvider>
+          <Harness engine={engine} map={fakeMap().map} docs={[]} start={[withAisle()]} />
+        </ChecksProvider>
+      </MessageConsoleProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /North/ }));
+    const size = screen.getByRole("button", { name: "Size the depot" });
+    await waitFor(() => expect(size).toHaveProperty("disabled", false));
+    fireEvent.click(size);
+    await waitFor(() => expect(seen).toContain("Sizing the depot…"));
+    expect(seen).not.toContain("Laying out…");
+    await waitFor(() => expect(now.map((e) => e.text)).toContain("Depot check failed: size broke"));
+    await waitFor(() => expect(size).toHaveProperty("disabled", false));
+    // A sizing that works clears the error, so the same failure after it is said again.
+    vi.mocked(engine.size).mockImplementation(works);
+    fireEvent.click(size);
+    await waitFor(() => expect(size).toHaveProperty("disabled", true));
+    await waitFor(() => expect(size).toHaveProperty("disabled", false));
+    vi.mocked(engine.size).mockImplementationOnce(() => {
+      throw new Error("size broke");
+    });
+    fireEvent.click(size);
+    const failed = () => now.filter((e) => e.text === "Depot check failed: size broke").length;
+    await waitFor(() => expect(failed()).toBe(2));
+  });
+
   it("shows a failed shrink and lets the planner try again", async () => {
     const engine = fakeEngine();
     vi.mocked(engine.size).mockImplementation(() => ({

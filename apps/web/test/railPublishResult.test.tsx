@@ -43,14 +43,13 @@ const result = {
   notes: [],
 } as unknown as ServicePublication;
 
-function panel(errors: number, checksInMenu: boolean) {
+function panel(errors: number, checksInMenu: boolean, error: string | null = null) {
   render(
     <ServiceLinesPanel
       doc={doc}
       view={view(errors)}
       setDoc={vi.fn()}
-      publication={{ result, error: null, stale: false }}
-      publish={vi.fn()}
+      publication={{ result, error, stale: !!error }}
       picking={null}
       setPicking={vi.fn()}
       show={vi.fn()}
@@ -82,7 +81,7 @@ describe("publish result of the service lines", () => {
     cleanup();
     // On its own (no project around it), the checks are listed in the panel.
     panel(2, false);
-    expect(screen.getByText("Fix the errors under Checks before publishing.")).toBeTruthy();
+    expect(screen.getByText("Fix the errors under Checks before running.")).toBeTruthy();
   });
 
   it("has a Notes field on an open line, and Escape closes the line (O50)", () => {
@@ -93,7 +92,6 @@ describe("publish result of the service lines", () => {
         view={{ ...view(0), stations: [], tracks: [], connections: [], modes: {} } as unknown as RailView}
         setDoc={setDoc}
         publication={null}
-        publish={vi.fn()}
         picking={null}
         setPicking={vi.fn()}
         show={vi.fn()}
@@ -108,5 +106,11 @@ describe("publish result of the service lines", () => {
     expect(setDoc).toHaveBeenCalled();
     const saved = setDoc.mock.calls.at(-1)![0] as Network;
     expect(saved.lines?.[0]?.note).toBe("Why T1 runs every 6 min");
+  });
+
+  it("says why the last Run saved no timetable instead of showing the older one as current", () => {
+    panel(0, false, "The timetable could not be planned: terrain source offline.");
+    expect(screen.getByTestId("run-failed").textContent).toMatch(/terrain source offline/);
+    expect(screen.queryByTestId("lines-published")).toBeNull();
   });
 });

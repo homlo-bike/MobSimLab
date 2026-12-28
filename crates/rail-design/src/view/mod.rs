@@ -1,0 +1,981 @@
+//! What the map editor shows: GeoJSON layers drawn to scale, edit handles, connection points,
+//! summaries for the side panel and the issue list.
+//!
+//! Every drawn feature carries `z`, the level's drawing order (0 = underground −2 … 4 = elevated
+//! +2, ramps with the structure they belong to). The editor draws one stack of layers per level,
+//! lowest first, and inside each level all beds and sleepers before all rails, so tracks that
+//! meet or cross on one level merge into one piece of trackwork (ADR-0030, ADR-0033).
+
+use crate::design::Design;
+use crate::geom::{slice, Sample, P2};
+use crate::issue::Severity;
+use crate::model::{Anchor, Level, Network, TrackUse};
+use crate::params::{defaults, Element};
+use serde_json::{json, Map, Value};
+use std::collections::{BTreeMap, HashMap};
+use std::fmt::Write;
+
+mod crossings;
+mod handles;
+mod signals;
+mod stations;
+mod tracks;
+
+/// Lateral position of a third rail from the track centre: outside the running rail, m.
+const THIRD_RAIL_OFFSET_M: f64 = 0.72;
+/// Overhead line mast distance from the track centre, m (drawing).
+const MAST_OFFSET_M: f64 = 2.8;
+
+/// Drawn coordinates kept between builds, found by the points they were worked out from: a line or
+/// outline that did not change since the last build is not simplified, projected and written
+/// again. Most of a rebuild after one edit of a national network went into drawing the tracks that
+/// had not changed (Syria test: 13 MB of map features per build).
+#[derive(Default)]
+pub struct ViewCache {
+    /// The projection the coordinates were worked out with; another one starts again.
+    proj: Option<crate::proj::LocalTm>,
+    /// GeoJSON coordinates text by the fingerprint of the points, and the build that last used it.
+    coords: HashMap<(u64, u64), (std::rc::Rc<str>, u32)>,
+    /// Number of the build under way.
+    build: u32,
+}
+
+impl ViewCache {
+    /// Purpose: start a build: coordinates no feature of the build before used are forgotten.
+    fn begin(&mut self, proj: crate::proj::LocalTm) {
+        if self.proj != Some(proj) {
+            self.coords.clear();
+            self.proj = Some(proj);
+        }
+        let last = self.build;
+        self.coords.retain(|_, v| v.1 == last);
+        self.build = last.wrapping_add(1);
+    }
+}
+
+/// A fingerprint under way (see [`fingerprint`]).
+struct Fingerprint(u64, u64);
+
+impl Fingerprint {
+    fn new(kind: u64) -> Self {
+        Self(
+            0x9e37_79b9_7f4a_7c15_u64 ^ kind,
+            0xc2b2_ae3d_27d4_eb4f_u64 ^ kind,
+        )
+    }
+    fn add(&mut self, x: u64) {
+        self.0 = (self.0.rotate_left(5) ^ x).wrapping_mul(0x517c_c1b7_2722_0a95);
+        let mut y = x ^ (x >> 33);
+        y = y.wrapping_mul(0xff51_afd7_ed55_8ccd);
+        y ^= y >> 29;
+        self.1 = (self.1 ^ y)
+            .wrapping_mul(0x9e37_79b9_7f4a_7c15)
+            .rotate_left(27);
+    }
+    fn add_p(&mut self, p: P2) {
+        self.add(p.x.to_bits());
+        self.add(p.y.to_bits());
+    }
+}
+
+/// Purpose: fingerprint of points and how they are drawn (128 bits, so that two different lines
+/// sharing one is not a practical concern).
+fn fingerprint(pts: &[P2], kind: u64) -> (u64, u64) {
+    let mut f = Fingerprint::new(kind);
+    f.add(pts.len() as u64);
+    for p in pts {
+        f.add_p(*p);
+    }
+    (f.0, f.1)
+}
+
+/// Purpose: write a number as JSON (null when it is not finite), as `serde_json` does.
+fn write_number(out: &mut String, v: f64) {
+    match serde_json::Number::from_f64(v) {
+        Some(n) => {
+            let _ = write!(out, "{n}");
+        }
+        None => out.push_str("null"),
+    }
+}
+
+/// Fingerprint kinds of a track's centre line and lines in the view's cache (layer coordinates use
+/// 0 and 1).
+const CENTRE_KIND: u64 = 2;
+const LINES_KIND: u64 = 3;
+/// Fingerprint kinds of a line and a band beside a track's samples (see [`Layers::offset_text`]).
+const OFFSET_KIND: u64 = 4;
+const BAND_KIND: u64 = 5;
+/// Fingerprint kind of a track's centre samples (see [`Layers::track_centre_text`]).
+const TRACK_CENTRE_KIND: u64 = 6;
+
+struct Layers<'a> {
+    proj: crate::proj::LocalTm,
+    /// The features of each layer as JSON text, one per line (JSON text has no line breaks).
+    out: BTreeMap<String, String>,
+    cache: &'a mut ViewCache,
+    /// Only the layers a full build adds from its checks ([`CHECK_LAYERS`]): see [`view_parts_checks`].
+    checks_only: bool,
+}
+
+impl Layers<'_> {
+    fn ll(&self, p: P2) -> Value {
+        let [lon, lat] = self.proj.to_lonlat(p);
+        json!([(lon * 1e8).round() / 1e8, (lat * 1e8).round() / 1e8])
+    }
+    /// Purpose: write a position as GeoJSON `[lon, lat]`, rounded as [`Layers::ll`] rounds it.
+    fn write_ll(&self, out: &mut String, p: P2) {
+        let [lon, lat] = self.proj.to_lonlat(p);
+        out.push('[');
+        write_number(out, (lon * 1e8).round() / 1e8);
+        out.push(',');
+        write_number(out, (lat * 1e8).round() / 1e8);
+        out.push(']');
+    }
+    /// Purpose: add a feature to a layer. `coordinates` is its GeoJSON coordinates as JSON text.
+    fn push(&mut self, layer: &str, kind: &str, coordinates: &str, props: &Value) {
+        self.push_text(layer, kind, coordinates, &props.to_string());
+    }
+    /// Purpose: [`Layers::push`] with the properties already written as JSON text.
+    fn push_text(&mut self, layer: &str, kind: &str, coordinates: &str, props: &str) {
+        if self.checks_only && !CHECK_LAYERS.contains(&layer) {
+            return;
+        }
+        let fc = match self.out.get_mut(layer) {
+            Some(fc) => fc,
+            None => self.out.entry(layer.to_string()).or_default(),
+        };
+        if !fc.is_empty() {
+            fc.push('\n');
+        }
+        // Keys in alphabetical order, as `serde_json` writes an object.
+        fc.push_str("{\"geometry\":{\"coordinates\":");
+        fc.push_str(coordinates);
+        fc.push_str(",\"type\":\"");
+        fc.push_str(kind);
+        fc.push_str("\"},\"properties\":");
+        fc.push_str(props);
+        fc.push_str(",\"type\":\"Feature\"}");
+    }
+    /// Purpose: the coordinates text of a line or a polygon's ring, from the cache when these
+    /// points were drawn in the last build.
+    fn coordinates(&mut self, pts: &[P2], tol: f64, ring: bool) -> std::rc::Rc<str> {
+        let key = fingerprint(pts, u64::from(ring));
+        let build = self.cache.build;
+        if let Some(c) = self.cache.coords.get_mut(&key) {
+            c.1 = build;
+            return c.0.clone();
+        }
+        let kept = simplify_within(pts, tol);
+        let mut c = String::with_capacity(kept.len() * 24 + 8);
+        c.push_str(if ring { "[[" } else { "[" });
+        for (i, p) in kept.iter().enumerate() {
+            if i > 0 {
+                c.push(',');
+            }
+            self.write_ll(&mut c, *p);
+        }
+        if ring {
+            // A ring ends where it starts.
+            c.push(',');
+            self.write_ll(&mut c, kept[0]);
+            c.push(']');
+        }
+        c.push(']');
+        let c: std::rc::Rc<str> = c.into();
+        self.cache.coords.insert(key, (c.clone(), build));
+        c
+    }
+    /// Purpose: a track's centre line as JSON `[[lon, lat], ...]` text, from the cache when the
+    /// same points were written in the build before.
+    fn centre_text(&mut self, pts: &[P2]) -> std::rc::Rc<str> {
+        let key = fingerprint(pts, CENTRE_KIND);
+        let build = self.cache.build;
+        if let Some(c) = self.cache.coords.get_mut(&key) {
+            c.1 = build;
+            return c.0.clone();
+        }
+        let mut c = String::with_capacity(pts.len() * 24 + 2);
+        c.push('[');
+        for (i, p) in pts.iter().enumerate() {
+            if i > 0 {
+                c.push(',');
+            }
+            self.write_ll(&mut c, *p);
+        }
+        c.push(']');
+        let c: std::rc::Rc<str> = c.into();
+        self.cache.coords.insert(key, (c.clone(), build));
+        c
+    }
+    /// Purpose: [`Layers::centre_text`] of a track's centre line from 0 to `length` m, at most about
+    /// 400 points, from the cache when the same samples were drawn in the build before: they are then
+    /// not cut and thinned out again.
+    fn track_centre_text(&mut self, centre: &[Sample], length: f64) -> std::rc::Rc<str> {
+        let mut f = Fingerprint::new(TRACK_CENTRE_KIND);
+        f.add(centre.len() as u64);
+        f.add(length.to_bits());
+        for q in centre {
+            f.add_p(q.p);
+            f.add(q.h.to_bits());
+            f.add(q.k.to_bits());
+            f.add(q.s.to_bits());
+        }
+        let key = (f.0, f.1);
+        let build = self.cache.build;
+        if let Some(c) = self.cache.coords.get_mut(&key) {
+            c.1 = build;
+            return c.0.clone();
+        }
+        let c = self.centre_text(
+            &slice(centre, 0.0, length)
+                .iter()
+                .step_by((centre.len() / 400).max(1))
+                .map(|q| q.p)
+                .collect::<Vec<_>>(),
+        );
+        self.cache.coords.insert(key, (c.clone(), build));
+        c
+    }
+    /// Purpose: a double track's lines as JSON `[[[lon, lat, s], ...], ...]` text (at most about 400
+    /// points a line, and its last one; chainage on the centre line, m, to 0.1 m), from the cache
+    /// when the same samples were written in the build before.
+    fn lines_text(&mut self, lines: &[Vec<Sample>]) -> std::rc::Rc<str> {
+        // The fingerprint of each line's length and its points and chainages, without gathering them first.
+        let mut f = Fingerprint::new(LINES_KIND);
+        f.add(lines.iter().map(|l| 1 + 2 * l.len()).sum::<usize>() as u64);
+        for l in lines {
+            f.add_p(P2::new(l.len() as f64, f64::NAN));
+            for q in l {
+                f.add_p(q.p);
+                f.add_p(P2::new(q.s, 0.0));
+            }
+        }
+        let key = (f.0, f.1);
+        let build = self.cache.build;
+        if let Some(c) = self.cache.coords.get_mut(&key) {
+            c.1 = build;
+            return c.0.clone();
+        }
+        let mut c = String::from("[");
+        for (k, l) in lines.iter().enumerate() {
+            if k > 0 {
+                c.push(',');
+            }
+            c.push('[');
+            let step = (l.len() / 400).max(1);
+            let last = l.last().filter(|_| (l.len() - 1) % step != 0);
+            for (i, q) in l.iter().step_by(step).chain(last).enumerate() {
+                if i > 0 {
+                    c.push(',');
+                }
+                self.write_ll(&mut c, q.p);
+                c.pop();
+                c.push(',');
+                write_number(&mut c, (q.s * 10.0).round() / 10.0);
+                c.push(']');
+            }
+            c.push(']');
+        }
+        c.push(']');
+        let c: std::rc::Rc<str> = c.into();
+        self.cache.coords.insert(key, (c.clone(), build));
+        c
+    }
+    fn line(&mut self, layer: &str, pts: &[P2], props: Value) {
+        if pts.len() < 2 {
+            return;
+        }
+        let c = self.coordinates(pts, MAP_TOLERANCE_M, false);
+        self.push(layer, "LineString", &c, &props);
+    }
+    fn polygon(&mut self, layer: &str, ring: &[P2], props: Value) {
+        if ring.len() < 3 {
+            return;
+        }
+        let c = self.coordinates(ring, MAP_TOLERANCE_M, true);
+        self.push(layer, "Polygon", &c, &props);
+    }
+    /// Purpose: the coordinates text of a line beside the samples `pts`, `o(sample)` metres to the
+    /// left, or with `band` of the outline `o(sample)` metres to each side (see [`band`]), from the
+    /// cache when the same samples and distances were drawn in the build before: the points beside a
+    /// track are then not worked out again (most of redrawing a large network after one edit went
+    /// into the rails, beds and walls of the tracks that had not changed: Syria test).
+    fn offset_text(
+        &mut self,
+        pts: &[Sample],
+        o: impl Fn(&Sample) -> f64,
+        band_of: bool,
+    ) -> std::rc::Rc<str> {
+        let mut f = Fingerprint::new(if band_of { BAND_KIND } else { OFFSET_KIND });
+        f.add(pts.len() as u64);
+        for q in pts {
+            f.add_p(q.p);
+            f.add(q.h.to_bits());
+            f.add(o(q).to_bits());
+        }
+        let key = (f.0, f.1);
+        let build = self.cache.build;
+        if let Some(c) = self.cache.coords.get_mut(&key) {
+            c.1 = build;
+            return c.0.clone();
+        }
+        let c = if band_of {
+            self.coordinates(&band(pts, o), MAP_TOLERANCE_M, true)
+        } else {
+            self.coordinates(&offset_line(pts, |q| o(q)), MAP_TOLERANCE_M, false)
+        };
+        self.cache.coords.insert(key, (c.clone(), build));
+        c
+    }
+    /// Purpose: [`Layers::line`] of the line `o(sample)` metres left of the samples `pts`.
+    fn offset_line(
+        &mut self,
+        layer: &str,
+        pts: &[Sample],
+        o: impl Fn(&Sample) -> f64,
+        props: Value,
+    ) {
+        if pts.len() < 2 {
+            return;
+        }
+        let c = self.offset_text(pts, o, false);
+        self.push(layer, "LineString", &c, &props);
+    }
+    /// Purpose: [`Layers::polygon`] of the band `half(sample)` metres each side of the samples `pts`.
+    fn band(&mut self, layer: &str, pts: &[Sample], half: impl Fn(&Sample) -> f64, props: Value) {
+        if 2 * pts.len() < 3 {
+            return;
+        }
+        let c = self.offset_text(pts, half, true);
+        self.push(layer, "Polygon", &c, &props);
+    }
+    fn point(&mut self, layer: &str, p: P2, props: Value) {
+        let mut c = String::with_capacity(32);
+        self.write_ll(&mut c, p);
+        self.push(layer, "Point", &c, &props);
+    }
+}
+
+/// How far a line or outline drawn on the map may stray from its points, m: a few centimetres, under a pixel
+/// at the closest zoom. Points kept every few millimetres made the map layers of a large network megabytes
+/// that the map tiled anew on each edit (Homlo: the rail editor is slow).
+const MAP_TOLERANCE_M: f64 = 0.03;
+/// Points a kept stretch may span at most, so that the check of a long straight stays short.
+const MAX_SPAN: usize = 256;
+
+/// Purpose: the points of a line to draw, without those that lie within `tol` of the line between the
+/// points kept on either side of them (every point left out is checked, so the drawn line strays by at most
+/// `tol` from any of them).
+fn simplify_within(pts: &[P2], tol: f64) -> Vec<P2> {
+    if pts.len() < 3 {
+        return pts.to_vec();
+    }
+    let mut out = vec![pts[0]];
+    let mut a = 0;
+    let mut i = 1;
+    while i < pts.len() - 1 {
+        let b = pts[i + 1];
+        let (pa, ab) = (pts[a], b.sub(pts[a]));
+        let l = ab.len();
+        let strays = |p: P2| {
+            if l > 0.0 {
+                ab.cross(p.sub(pa)).abs() / l > tol
+            } else {
+                p.dist(pa) > tol
+            }
+        };
+        if i + 1 - a > MAX_SPAN || pts[a + 1..=i].iter().any(|&p| strays(p)) {
+            out.push(pts[i]);
+            a = i;
+        }
+        i += 1;
+    }
+    out.push(pts[pts.len() - 1]);
+    out
+}
+
+fn offset_line(pts: &[Sample], o: impl Fn(&Sample) -> f64) -> Vec<P2> {
+    pts.iter().map(|q| q.offset(o(q))).collect()
+}
+
+/// Band polygon round a centre line, `half(sample)` metres each side.
+fn band(pts: &[Sample], half: impl Fn(&Sample) -> f64) -> Vec<P2> {
+    let mut ring: Vec<P2> = pts.iter().map(|q| q.offset(half(q))).collect();
+    ring.extend(pts.iter().rev().map(|q| q.offset(-half(q))));
+    ring
+}
+
+fn level_name(l: Option<Level>) -> Value {
+    l.map_or(json!("ramp"), |l| json!(l))
+}
+
+/// A view in parts: the map layers apart from the rest, so that an editor can compare each layer
+/// with the one before and redraw only the features that changed.
+pub struct ViewParts {
+    /// The view's JSON text up to the value of its `layers` member.
+    pub head: String,
+    /// The view's JSON text after the value of its `layers` member.
+    pub tail: String,
+    /// The layers by name, in alphabetical order: each one's GeoJSON features as JSON text, one
+    /// feature per line.
+    pub layers: Vec<(String, String)>,
+}
+
+impl ViewParts {
+    /// Purpose: the whole view as JSON text (see [`view`]).
+    pub fn json(&self) -> String {
+        let n: usize = self.layers.iter().map(|l| l.1.len() + l.0.len() + 48).sum();
+        let mut out = String::with_capacity(self.head.len() + self.tail.len() + n + 2);
+        out.push_str(&self.head);
+        out.push('{');
+        for (i, (k, v)) in self.layers.iter().enumerate() {
+            if i > 0 {
+                out.push(',');
+            }
+            out.push_str(&Value::String(k.clone()).to_string());
+            out.push_str(":{\"features\":[");
+            // One feature per line becomes the members of a JSON array.
+            for (j, f) in v.split('\n').enumerate() {
+                if j > 0 {
+                    out.push(',');
+                }
+                out.push_str(f);
+            }
+            out.push_str("],\"type\":\"FeatureCollection\"}");
+        }
+        out.push('}');
+        out.push_str(&self.tail);
+        out
+    }
+}
+
+/// Purpose: everything the editor needs after a rebuild, as one JSON value.
+pub fn view(dz: &Design) -> Value {
+    serde_json::from_str(&view_json(dz, &mut ViewCache::default())).unwrap_or(Value::Null)
+}
+
+/// Purpose: [`view`] as JSON text, written without building the whole value first.
+/// Inputs: the design, and the coordinates kept from the build before (an empty one works too).
+/// Side effects: `cache` afterwards holds the coordinates this view drew.
+pub fn view_json(dz: &Design, cache: &mut ViewCache) -> String {
+    view_parts(dz, cache).json()
+}
+
+/// The map layers a full build adds to the quick build's, from its checks: the signals, level crossings and
+/// crossings of tracks, street running and the existing railways joined. Every other layer is the same in a
+/// quick build (with the streets). The railway editor's `CHECK_LAYERS` (railEdit.worker.ts) lists the same.
+pub const CHECK_LAYERS: [&str; 4] = ["existing", "level_crossings", "signals", "street_running"];
+
+/// Purpose: [`view_json`] with the map layers apart from the rest (see [`ViewParts`]).
+pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
+    parts(dz, cache, false)
+}
+
+/// Purpose: [`view_parts`] with only the layers of [`CHECK_LAYERS`], the rest of the view whole. The railway
+/// editor draws the other layers from the quick build of its geometry worker and kept only these of its checks
+/// worker's full build: making and sending every layer there took seconds on a national network (Syria, SYR-2).
+pub fn view_parts_checks(dz: &Design, cache: &mut ViewCache) -> ViewParts {
+    parts(dz, cache, true)
+}
+
+/// Purpose: the view in parts, with every layer or only those of the checks (`checks_only`).
+fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
+    let net = &dz.network;
+    cache.begin(dz.proj);
+    let mut ly = Layers {
+        proj: dz.proj,
+        out: BTreeMap::new(),
+        cache,
+        checks_only,
+    };
+    // The elements the geometry layers are drawn from: none when only the checks' layers are made.
+    fn drawn<T>(checks_only: bool, all: &[T]) -> &[T] {
+        if checks_only {
+            &[]
+        } else {
+            all
+        }
+    }
+    for k in [
+        "structures",
+        "edges",
+        "tracks",
+        "rails",
+        "platforms",
+        "wires",
+        "masts",
+        "markers",
+        "level_crossings",
+        "signals",
+        "street_running",
+        "existing",
+        "corridors",
+        "connections",
+        "abandoned",
+    ] {
+        if !checks_only || CHECK_LAYERS.contains(&k) {
+            ly.out.insert(k.into(), String::new());
+        }
+    }
+    let mut pieces: Vec<(Vec<Sample>, Value)> = Vec::new();
+
+    // Stations.
+    stations::stations(dz, &mut ly, drawn(checks_only, &dz.stations), &mut pieces);
+
+    // Tracks.
+    tracks::tracks(dz, &mut ly, drawn(checks_only, &dz.tracks), &mut pieces);
+
+    // Switch paths.
+    tracks::switch_paths(dz, &mut ly, drawn(checks_only, &dz.switches), &mut pieces);
+    // Crossings of two tracks.
+    crossings::crossings(dz, &mut ly);
+    // System changeover points.
+    let changeovers = crossings::changeovers(dz, &mut ly);
+
+    // Level crossings.
+    crossings::level_crossings(dz, &mut ly);
+
+    // Street running.
+    crossings::street_running(dz, &mut ly);
+
+    // Existing railways from OpenStreetMap.
+    signals::existing(dz, &mut ly);
+
+    // Signals of the effective plan.
+    let signal_list = signals::signals(dz, &mut ly);
+
+    // Track pieces.
+    tracks::track_pieces(dz, &mut ly, drawn(checks_only, &dz.slips), pieces);
+
+    // Connection points.
+    let conn_out = tracks::connections(dz, &mut ly);
+
+    // Abandoned tracks.
+    tracks::abandoned(&mut ly, drawn(checks_only, &dz.abandoned));
+
+    // Edit handles.
+    let handles = handles::handles(dz, &ly);
+
+    let stations: Vec<Value> = dz
+        .stations
+        .iter()
+        .zip(&net.stations)
+        .map(|(st, doc)| {
+            let layout: Vec<&str> = {
+                let mut v = Vec::new();
+                let mut plats = st.platforms.iter().peekable();
+                let mut tracks = st.tracks.iter().peekable();
+                // right to left: platforms and tracks interleave by offset
+                loop {
+                    match (plats.peek(), tracks.peek()) {
+                        (Some(pl), Some(tr)) if pl.n0 < tr.n => {
+                            v.push(if pl.island { "I" } else { "S" });
+                            plats.next();
+                        }
+                        (_, Some(_)) => {
+                            v.push("│");
+                            tracks.next();
+                        }
+                        (Some(pl), None) => {
+                            v.push(if pl.island { "I" } else { "S" });
+                            plats.next();
+                        }
+                        (None, None) => break,
+                    }
+                }
+                v
+            };
+            json!({
+                "id": doc.id, "name": doc.name, "tracks": st.tracks.len(),
+                "platform_edges": st.tracks.iter().filter(|t| t.platform_left || t.platform_right).count(),
+                "layout": layout.join(" "), "box_length_m": st.end_a(1) - st.end_a(0), "box_width_m": st.half_w * 2.0,
+                "platform_height_mm": dz.params_for(dz.station_mode(doc)).platform_height_mm, "lonlat": ly.ll(st.centre),
+                "mode": dz.station_mode(doc),
+                "shape": station_shape(st, dz.params_for(dz.station_mode(doc))),
+                "height": dz.heights.stations.get(&st.id).map(|h| json!({
+                    "rail_m": h.rail_m, "ground_min_m": h.ground_min_m, "ground_max_m": h.ground_max_m})),
+            })
+        })
+        .collect();
+
+    // Each track as JSON text: its centre line and lines in degrees, the most of it, come from the
+    // cache when the track's samples did not change (Damascus, Hijaz: every drag step wrote them all again).
+    let tracks: Vec<String> = dz
+        .tracks
+        .iter()
+        .map(|g| {
+            let centre = ly.track_centre_text(&g.centre, g.length);
+            let lines = if g.ntracks == 2 {
+                ly.lines_text(&g.lines)
+            } else {
+                "[]".into()
+            };
+            let sp = dz.speeds.get(&g.id);
+            let mut pi_s: Vec<Option<f64>> = vec![
+                None;
+                dz.network
+                    .tracks
+                    .iter()
+                    .find(|t| t.id == g.id)
+                    .map_or(0, |t| t.points.len())
+            ];
+            for (k, pi) in g.pi_of.iter().enumerate() {
+                if let (Some(i), Some(s)) = (pi, g.vert_s.get(k)) {
+                    if let Some(x) = pi_s.get_mut(*i) {
+                        *x = Some(*s);
+                    }
+                }
+            }
+            let v = json!({
+                "id": g.id, "length_m": g.length, "tracks": g.ntracks, "mode": dz.track_mode(g.id),
+                "curves": g.curves.iter().map(|c| json!({
+                    "pi": c.pi, "kind": format!("{:?}", c.kind).to_lowercase(), "radius_m": c.radius, "nominal_radius_m": c.nominal_radius,
+                    "deflection_deg": c.deflection.to_degrees(), "transition_m": c.transition, "speed_kmh": c.speed_kmh,
+                    "cant_mm": c.cant_mm, "cant_deficiency_mm": c.cant_deficiency_mm, "s0_m": c.s0, "s1_m": c.s1,
+                })).collect::<Vec<_>>(),
+                // Chainage of each of the planner's points (its curve's middle), by point index.
+                "pi_s": pi_s,
+                "ramps": g.ramps.iter().map(|r| json!({"from": r.from, "to": r.to, "dh_m": r.dh, "length_m": r.length, "gradient_permille": r.gradient_permille})).collect::<Vec<_>>(),
+                "level_profile": level_profile(g, dz.params_for(dz.track_mode(g.id))),
+                "levels": g.zones.iter().map(|z| json!({"from_m": z.s0, "to_m": z.s1, "level": level_name(z.level)})).collect::<Vec<_>>(),
+                "spread_m": [g.spread_start, g.spread_end],
+                "embedded": dz.doc_track(g.id).is_some_and(|t| dz.embedded(t)),
+                "speed": sp.map(|s| json!({"max_kmh": s.vmax, "time_s": s.time_s,
+                    "profile": s.s.iter().zip(&s.limit).zip(&s.v).step_by((s.s.len() / 120).max(1)).map(|((a, b), c)| json!([a, b, c])).collect::<Vec<_>>()})),
+                "elevation": dz.heights.tracks.get(&g.id).map(|h| {
+                    let (lo, hi) = h.rail.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |(a, b), v| (a.min(*v), b.max(*v)));
+                    json!({
+                        "rail_min_m": lo, "rail_max_m": hi, "steepest_permille": h.steepest(),
+                        "max_permille": dz.track_params(g.id).max_gradient_permille,
+                        // Chainage, smoothed ground, rail top; at most about 200 points.
+                        "profile": h.s.iter().zip(&h.ground_smooth).zip(&h.rail).enumerate()
+                            .filter(|(i, _)| i % (h.s.len() / 200).max(1) == 0 || *i + 1 == h.s.len())
+                            .map(|(_, ((a, b), c))| json!([a, b, c])).collect::<Vec<_>>(),
+                    })
+                }),
+            });
+            // The centre line and, for a double track, each line as [lon, lat, chainage on the centre
+            // line m], so a map can draw a service line on the side it runs on; empty for a single track.
+            let mut text = v.to_string();
+            text.pop();
+            text.push_str(",\"centre\":");
+            text.push_str(&centre);
+            text.push_str(",\"lines\":");
+            text.push_str(&lines);
+            text.push('}');
+            text
+        })
+        .collect();
+
+    let drawn_switches: std::collections::HashMap<u32, &crate::model::Switch> =
+        dz.network.switches.iter().map(|w| (w.id, w)).collect();
+    let switches: Vec<Value> = dz
+        .switches
+        .iter()
+        .map(|s| {
+            let mut v = json!({"id": s.id, "track": s.track, "label": s.label, "element": s.element, "kind": s.kind, "length_m": s.s1 - s.s0,
+                   "diverging_speed_kmh": s.turnout.diverging_kmh, "crossing_ratio_n": s.turnout.n, "radius_m": s.turnout.radius,
+                   "s0": s.s0, "s1": s.s1});
+            // The pin a save gives the switch: where it was built, local m, with its chainage (`SwitchPin`).
+            let drawn = drawn_switches.get(&s.id).filter(|w| w.kind != crate::model::SwitchKind::Merge);
+            if let (Some(w), Some(g)) = (drawn, dz.track(s.track)) {
+                let p = crate::geom::at_s(&g.centre, w.s).p;
+                v["pin"] = json!({"x": p.x, "y": p.y, "s": w.s});
+            }
+            v
+        })
+        .collect();
+
+    let issues: Vec<Value> = dz
+        .issues
+        .iter()
+        .map(|i| {
+            let mut v = json!({"severity": i.severity, "text": i.text, "msg": i.msg, "at": i.at.map(|a| ly.ll(a)), "ref_id": i.ref_id});
+            // What the editor stores when the planner accepts the finding, and their reason once they did.
+            if let (Some(kind), Some(at), Some(track)) = (i.accept, i.at, i.ref_id) {
+                v["accept"] = json!({"kind": kind, "track": track, "x": at.x, "y": at.y});
+            }
+            if let Some(reason) = &i.accepted {
+                v["accepted"] = json!(reason);
+            }
+            v
+        })
+        .collect();
+
+    let all: Vec<P2> = dz
+        .tracks
+        .iter()
+        .flat_map(|g| g.centre.iter().map(|q| q.p))
+        .chain(
+            dz.stations
+                .iter()
+                .flat_map(|s| [0u8, 1].into_iter().map(move |e| s.point(s.end_a(e), 0.0))),
+        )
+        .collect();
+    let bbox = if all.is_empty() {
+        Value::Null
+    } else {
+        let b = crate::geom::BBox::of(all);
+        let (sw, ne) = (ly.ll(b.min), ly.ll(b.max));
+        json!([sw[0], sw[1], ne[0], ne[1]])
+    };
+
+    let counts = json!({
+        "errors": dz.issues.iter().filter(|i| i.severity == Severity::Error).count(),
+        "warnings": dz.issues.iter().filter(|i| i.severity == Severity::Warning).count(),
+        "track_km": dz.tracks.iter().map(|g| g.length * g.ntracks as f64 - g.dropped.iter().chain(&g.merged).map(|d| d[1] - d[0]).sum::<f64>() - g.merged.iter().map(|d| d[1] - d[0]).sum::<f64>()).sum::<f64>() / 1000.0,
+        "route_km": dz.tracks.iter().filter(|g| dz.doc_track(g.id).is_some_and(|t| t.usage == TrackUse::Running)).map(|g| g.length).sum::<f64>() / 1000.0,
+    });
+
+    let crossings: Vec<Value> = dz.crossings.iter().map(|c| json!({
+        "id": c.id, "kind": format!("{:?}", c.kind).to_lowercase(), "tracks": c.tracks, "modes": c.modes,
+        "angle_deg": c.angle.to_degrees(), "ratio_n": 1.0 / c.angle.tan().max(1e-6), "lonlat": ly.ll(c.p),
+        "single_tracks": c.tracks.iter().all(|t| dz.track(*t).is_some_and(|g| g.ntracks == 1)),
+    })).collect();
+    let slip_elements: Vec<Value> = defaults()
+        .switches
+        .iter()
+        .filter(|s| matches!(s.element, crate::params::Element::SingleSlip | crate::params::Element::DoubleSlip))
+        .filter(|s| dz.switch_choice.uses(&s.id))
+        .map(|s| json!({"id": s.id, "label": s.label, "element": s.element, "crossing_ratio_n": s.crossing_ratio_n,
+                        "typical_modes": s.typical_modes, "diverging_speed_kmh": s.diverging_speed_kmh}))
+        .collect();
+
+    let level_crossings: Vec<Value> = dz
+        .level_crossings
+        .iter()
+        .map(|x| {
+            json!({
+                "id": x.id, "track": x.track, "mode": x.mode, "street": x.street, "class": x.class,
+                "angle_deg": x.angle.to_degrees(), "protection": x.protection, "standard": x.standard, "special_measures": x.special_measures,
+                "bus": x.bus, "trolley_wire": x.trolley_wire, "keep_clear_m": x.keep_clear_m, "path": x.path,
+                "approach_m": x.approach_m, "lonlat": ly.ll(x.p),
+            })
+        })
+        .collect();
+
+    let street_running: Vec<Value> = dz.street_running.iter().map(|r| json!({
+            "id": r.id, "track": r.track, "running": r.running, "speed_limit_kmh": r.speed_limit_kmh,
+            "length_m": r.to_m - r.from_m, "street": r.street.name, "class": r.street.class, "bus": r.street.bus,
+            "stops": r.stops, "way": r.street.way, "separated": r.separated, "source": r.source,
+            "bike_lane": r.street.bike_lane, "traffic_delay_share": r.traffic_delay_share,
+            "lonlat": dz.track(r.track).map(|g| ly.ll(crate::geom::at_s(&g.centre, (r.from_m + r.to_m) / 2.0).p)),
+        })).collect::<Vec<_>>();
+
+    let existing_joins: Vec<Value> = dz
+        .joins
+        .iter()
+        .map(|j| {
+            json!({
+                "track": j.track, "end": j.end, "way": j.way, "name": j.name, "railway": j.kind,
+                "continues": j.continues, "angle_deg": j.angle_deg, "lonlat": ly.ll(j.p),
+            })
+        })
+        .collect();
+    let existing_count = dz.existing.len();
+    let slips: Vec<Value> = dz
+        .slips
+        .iter()
+        .map(|s| {
+            json!({"crossing": s.crossing, "element": s.element, "kind": s.kind, "tracks": s.tracks,
+                   "routes": s.routes.len(), "diverging_speed_kmh": s.diverging_speed_kmh, "ok": s.ok})
+        })
+        .collect();
+
+    let rest = json!({
+        "connections": conn_out,
+        "handles": handles,
+        "stations": stations,
+        // Written as text below.
+        "tracks": Value::Null,
+        "switches": switches,
+        "issues": issues,
+        "params": dz.params,
+        "train_length_m": dz.train_length,
+        "turnouts": turnouts(dz.mode, &dz.switch_choice),
+        "modes": dz.modes.iter().map(|(m, p)| (m.id().to_string(), json!({"params": p, "turnouts": turnouts(*m, &dz.switch_choice)}))).collect::<Map<String, Value>>(),
+        "crossings": crossings,
+        "changeovers": changeovers,
+        "level_crossings": level_crossings,
+        "signals": signal_list,
+        "street_running": street_running,
+        "existing_joins": existing_joins,
+        "slips": slips,
+        "slip_elements": slip_elements,
+        "existing_count": existing_count,
+        "signals_edited": net.signals.as_ref().is_some_and(|l| !l.is_empty()) || !net.signals_removed.is_empty(),
+        "signals_removed": net.signals_removed.len(),
+        "counts": counts,
+        "bbox": bbox,
+    });
+    // The layers are text already: their place is between the other members, in alphabetical
+    // order as `serde_json` writes an object.
+    let (mut head, mut tail) = (String::from("{"), String::new());
+    if let Value::Object(m) = &rest {
+        for (k, v) in m {
+            let out = if k.as_str() < "layers" {
+                &mut head
+            } else {
+                &mut tail
+            };
+            if k.as_str() < "layers" {
+                if out.len() > 1 {
+                    out.push(',');
+                }
+            } else {
+                out.push(',');
+            }
+            out.push_str(&Value::String(k.clone()).to_string());
+            out.push(':');
+            if k == "tracks" {
+                out.push('[');
+                out.push_str(&tracks.join(","));
+                out.push(']');
+            } else {
+                out.push_str(&v.to_string());
+            }
+        }
+    }
+    if head.len() > 1 {
+        head.push(',');
+    }
+    head.push_str("\"layers\":");
+    tail.push('}');
+    ViewParts {
+        head,
+        tail,
+        layers: ly.out.into_iter().collect(),
+    }
+}
+
+/// Purpose: a mode's catalogue turnouts the project uses, for the panel.
+fn turnouts(m: crate::params::RailMode, choice: &crate::params::SwitchChoice) -> Vec<Value> {
+    defaults()
+        .turnouts_for(m)
+        .iter()
+        .filter(|s| choice.uses(&s.id))
+        .map(|s| {
+            json!({
+                "id": s.id, "label": s.label, "radius_m": s.radius_m, "crossing_ratio_n": s.crossing_ratio_n,
+                "diverging_speed_kmh": s.diverging_speed_kmh, "total_length_m": s.total_length_m, "length_a_m": s.length_a_m,
+            })
+        })
+        .collect()
+}
+
+/// Purpose: the railway system a connection point belongs to.
+fn anchor_mode(dz: &Design, a: &Anchor) -> crate::params::RailMode {
+    match a {
+        Anchor::Station { station, .. } => dz
+            .network
+            .stations
+            .iter()
+            .find(|s| s.id == *station)
+            .map_or(dz.mode, |s| dz.station_mode(s)),
+        Anchor::Switch { switch, .. } => dz
+            .switch(*switch)
+            .map_or(dz.mode, |s| dz.track_mode(s.track)),
+        Anchor::Free { .. } => dz.mode,
+    }
+}
+
+trait FreeEnd {
+    fn is_none_or_free(&self) -> bool;
+}
+
+impl FreeEnd for Option<&Anchor> {
+    fn is_none_or_free(&self) -> bool {
+        matches!(self, None | Some(Anchor::Free { .. }))
+    }
+}
+
+/// Purpose: the catalogue's turnouts and diamonds for a mode, for the panel's pickers.
+pub fn catalogue_for(mode: crate::params::RailMode) -> Value {
+    let d = defaults();
+    json!(d
+        .switches
+        .iter()
+        .filter(|s| s.typical_modes.contains(&mode) && matches!(s.element, Element::Turnout))
+        .map(|s| json!({"id": s.id, "label": s.label, "radius_m": s.radius_m, "diverging_speed_kmh": s.diverging_speed_kmh}))
+        .collect::<Vec<_>>())
+}
+
+/// Purpose: an empty document for a mode around an origin, as JSON.
+pub fn empty(mode: crate::params::RailMode, lon: f64, lat: f64) -> Network {
+    Network::new(mode, [lon, lat])
+}
+
+/// Purpose: a track's heights from its levels and ramps, relative to street level, as
+/// [chainage m, height m] at each zone end: the vertical profile when there are no terrain heights.
+fn level_profile(g: &crate::alignment::TrackGeo, p: &crate::params::ModeParams) -> Vec<[f64; 2]> {
+    let mut out: Vec<[f64; 2]> = Vec::new();
+    for z in &g.zones {
+        let (h0, h1) = match (z.level, z.ramp.and_then(|r| g.ramps.get(r))) {
+            (Some(l), _) => (l.height_m(p), l.height_m(p)),
+            (None, Some(r)) => {
+                let at = |s: f64| {
+                    let k = ((s - r.s0) / (r.s1 - r.s0).max(1e-9)).clamp(0.0, 1.0);
+                    r.from.height_m(p) + (r.to.height_m(p) - r.from.height_m(p)) * k
+                };
+                (at(z.s0), at(z.s1))
+            }
+            _ => (0.0, 0.0),
+        };
+        let r2 = |v: f64| (v * 100.0).round() / 100.0;
+        if out
+            .last()
+            .is_none_or(|l| (l[0] - r2(z.s0)).abs() > 1e-9 || (l[1] - r2(h0)).abs() > 1e-9)
+        {
+            out.push([r2(z.s0), r2(h0)]);
+        }
+        out.push([r2(z.s1), r2(h1)]);
+    }
+    out
+}
+
+/// Purpose: what the station panel shows about a station's curve and ends, with the limits its grips
+/// keep to. Output: JSON (radii in m, the door gap in mm; infinite radii as null).
+fn station_shape(st: &crate::station::StationGeo, p: &crate::params::ModeParams) -> Value {
+    let fin = |r: f64| {
+        if r.is_finite() {
+            json!(rd1(r))
+        } else {
+            Value::Null
+        }
+    };
+    let (taper_min, taper_auto) = crate::station::taper_bounds(p, st.max_delta);
+    let ends: Vec<Value> = st
+        .ends
+        .iter()
+        .map(|e| {
+            json!({"taper": e.taper, "past_platform_m": rd1(e.reach - st.platform_half),
+                   "radius_m": fin(e.radius), "into_platform_m": rd1((st.platform_half - e.start).max(0.0))})
+        })
+        .collect();
+    json!({
+        "curve_radius_m": if st.k == 0.0 { Value::Null } else { json!(rd1(1.0 / st.k)) },
+        "platform_radius_m": fin(st.platform_radius_m()),
+        "door_gap_mm": st.curve_gap_mm().round(),
+        "usable_platform_m": rd1(st.usable_platform_m()),
+        "platform_length_m": rd1(2.0 * st.platform_half),
+        "can_taper": st.max_delta > 0.0,
+        "max_delta_m": st.max_delta,
+        "ends": ends,
+        "taper_min_m": rd1(taper_min),
+        "taper_auto_m": rd1(taper_auto),
+        "min_radius_m": p.min_radius_m,
+        "recommended_radius_m": p.recommended_radius_m,
+        "platform_min_radius_m": p.platform_min_radius_m,
+        "half_width_m": rd1(st.half_w),
+        "inner_offset_m": rd1(st.tracks.iter().map(|t| t.n.abs()).fold(0.0, f64::max)),
+    })
+}
+
+/// Purpose: a number rounded to 0.1.
+fn rd1(x: f64) -> f64 {
+    (x * 10.0).round() / 10.0
+}
+
+#[cfg(test)]
+mod tests;

@@ -11,6 +11,13 @@ export const resultsKo = {
   "results.saveFailed": "프로젝트와 함께 저장할 수 없습니다: {error}",
   "results.notCalculated": "아직 계산되지 않음: 이 철도에서 아직 아무것도 계산되지 않았습니다.",
   "results.calculate": "계산",
+  "results.noRun":
+    "{scenario}의 전체 시뮬레이션이 아직 없습니다. 실행되기 전까지 이용객 수는 공식 추정치에서 나옵니다.",
+  "results.openSimLab": "Sim Lab 열기",
+  "results.fromRun": "이용객 수는 {when} 전체 시뮬레이션에서 나왔습니다.",
+  "results.fromOlderRun": "이용객 수는 Sim Lab에서 선택한 {when}의 전체 시뮬레이션 결과입니다(최신 아님).",
+  "results.changedSinceRun":
+    "{when}의 전체 시뮬레이션 이후 프로젝트가 바뀌었습니다. 표를 업데이트하려면 Sim Lab에서 다시 실행하세요.",
   "results.calculating": "계산 중",
   "results.step.railway": "철도 구축 중",
   "results.step.service": "평일 운행 계획 중",

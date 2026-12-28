@@ -11,6 +11,14 @@ export const resultsYo = {
   "results.saveFailed": "Ko le fipamọ pẹlu iṣẹ akanṣe: {error}",
   "results.notCalculated": "A kò tíì ṣírò rẹ̀: a kò tíì ṣírò ohunkóhun láti inú ojú irin yìí.",
   "results.calculate": "Ṣírò",
+  "results.noRun":
+    "Kò sí ìṣàpẹẹrẹ kíkún ti {scenario} síbẹ̀: iye èrò ń wá láti inú ìṣirò fọ́múlà títí tí a ó fi ṣe ọ̀kan.",
+  "results.openSimLab": "Ṣí Sim Lab",
+  "results.fromRun": "Iye èrò láti inú ìṣàpẹẹrẹ kíkún ti {when}.",
+  "results.fromOlderRun":
+    "Iye àwọn èrò láti inú àfarawé kíkún ti {when}, tí a yàn nínú Sim Lab (kì í ṣe tuntun jù).",
+  "results.changedSinceRun":
+    "Iṣẹ́ náà ti yípadà láti àfarawé kíkún ti {when}: tún un ṣe nínú Sim Lab láti ṣe àtúnṣe àwọn tábìlì.",
   "results.calculating": "Ó ń ṣírò",
   "results.step.railway": "Ó ń kọ́ ojú irin",
   "results.step.service": "Ó ń ṣètò iṣẹ́ ọjọ́ iṣẹ́",

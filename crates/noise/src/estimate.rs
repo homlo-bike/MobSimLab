@@ -125,7 +125,7 @@ pub struct LineInput {
 }
 
 /// A fixed source of A-weighted sound power: a cable car tower or station, a ferry at the berth,
-/// or a stretch of a ferry route (the vessels' time there spread over the hour).
+/// or a ferry route (the vessels' time there spread over the hour, and their sound along `path`).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PointSourceInput {
     /// Id.
@@ -159,6 +159,11 @@ pub struct PointSourceInput {
     /// follows `noise.ferry_cruise_speed_slope_db` (Nastasi et al. 2020). `None` keeps it as given.
     #[serde(default)]
     pub speed_ms: Option<f64>,
+    /// The route the sound is spread along, local metres (a ferry under way): with two points or
+    /// more it is a line source of the same total sound power, in pieces of at most `ELEMENT_M`,
+    /// and `p` is not used as a position. Empty for a source at `p`.
+    #[serde(default)]
+    pub path: Vec<[f64; 2]>,
 }
 
 /// Speeds the Livorno ferry pass-bys covered, m/s (Nastasi et al. 2020, §2: 4.8–9.3 kn): the speed
@@ -442,7 +447,7 @@ struct Element {
     power: [[f64; NB]; 3],
 }
 
-/// Transfer factors tabulated against log distance for one source height.
+/// Transfer factors tabulated against log distance for one source height, from a nearest distance on.
 struct TransferTable {
     ln_min: f64,
     step: f64,
@@ -452,11 +457,13 @@ struct TransferTable {
 }
 
 impl TransferTable {
-    fn new(prop: &Propagation, hs: f64, vert: Vertical, hr: f64, max_d: f64) -> Self {
+    /// `near`: receivers nearer than this, m, get the level at this distance: half the length of a
+    /// piece of a spread source, whose sound comes from along the piece, not from its middle.
+    fn new(prop: &Propagation, hs: f64, vert: Vertical, near: f64, hr: f64, max_d: f64) -> Self {
         let (min, n) = (0.5f64, 240usize);
         let ln_min = min.ln();
         let step = ((max_d * 1.01).ln() - ln_min) / (n - 1) as f64;
-        let d = |i: usize| (ln_min + step * i as f64).exp();
+        let d = |i: usize| (ln_min + step * i as f64).exp().max(near);
         let rows = (0..n)
             .map(|i| {
                 let mut t = prop.transfer(d(i), hs, hr);
@@ -820,14 +827,15 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
     let rail_hb = lib.central("noise.rail_source_height_b_m");
     let road_hs = lib.central("noise.road_source_height_m");
 
-    let mut tables_key: Vec<(f64, Vertical)> = Vec::new();
-    let mut table_of = |h: f64, v: Vertical| -> usize {
+    let mut tables_key: Vec<(f64, Vertical, f64)> = Vec::new();
+    let mut table_near = |h: f64, v: Vertical, near: f64| -> usize {
         let h = (h * 20.0).round() / 20.0;
+        let near = (near * 20.0).round() / 20.0;
         tables_key
             .iter()
-            .position(|&x| x == (h, v))
+            .position(|&x| x == (h, v, near))
             .unwrap_or_else(|| {
-                tables_key.push((h, v));
+                tables_key.push((h, v, near));
                 tables_key.len() - 1
             })
     };
@@ -887,7 +895,7 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
                     p: q.p,
                     dipole: None,
                     facing: None,
-                    table: table_of(hs, Vertical::None),
+                    table: table_near(hs, Vertical::None, 0.0),
                     h: hs,
                     z: hs,
                     owner: li,
@@ -910,7 +918,7 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
                     p: q.p,
                     dipole: dir,
                     facing: None,
-                    table: table_of(hs, vert),
+                    table: table_near(hs, vert, 0.0),
                     h: hs,
                     z: hs,
                     owner: li,
@@ -944,7 +952,7 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
                     p,
                     dipole: None,
                     facing: Some([q.dir[0] * out, q.dir[1] * out]),
-                    table: table_of(height, Vertical::None),
+                    table: table_near(height, Vertical::None, 0.0),
                     h: height,
                     z: height,
                     owner: li,
@@ -971,16 +979,34 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
             _ => ps.height_m,
         }
         .max(0.0);
-        elements.push(Element {
-            p: ps.p,
-            dipole: None,
-            facing: None,
-            table: table_of(h, Vertical::None),
-            h,
-            z: h,
-            owner: n_lines + pi,
-            power,
-        });
+        // A route: its sound spread evenly along it, like a line's, in pieces of at most
+        // `ELEMENT_M` heard from no nearer than half a piece. As separate points it would make a
+        // row of hot spots with quieter water between them, and a dotted band on the map.
+        let route = Path::new(&ps.path);
+        let (at, near): (Vec<[f64; 2]>, f64) = if route.pts.len() >= 2 && route.length() > 0.0 {
+            let len = route.length();
+            let n = (len / ELEMENT_M).ceil().max(1.0) as usize;
+            let at = (0..n)
+                .map(|i| route.at((i as f64 + 0.5) * len / n as f64).0)
+                .collect();
+            (at, len / n as f64 / 2.0)
+        } else {
+            (vec![ps.p], 0.0)
+        };
+        let table = table_near(h, Vertical::None, near);
+        let share = 1.0 / at.len() as f64;
+        for p in at {
+            elements.push(Element {
+                p,
+                dipole: None,
+                facing: None,
+                table,
+                h,
+                z: h,
+                owner: n_lines + pi,
+                power: power.map(|b| b.map(|x| x * share)),
+            });
+        }
     }
     // Buildings and terrain for the map grid (step N2); sources stand on the ground.
     let obstacles = Obstacles::new(
@@ -997,7 +1023,7 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
     }
     let tables: Vec<TransferTable> = tables_key
         .iter()
-        .map(|&(h, v)| TransferTable::new(&prop, h, v, hr, max_d))
+        .map(|&(h, v, near)| TransferTable::new(&prop, h, v, near, hr, max_d))
         .collect();
     let buckets = Buckets::new(&elements, 50.0);
 

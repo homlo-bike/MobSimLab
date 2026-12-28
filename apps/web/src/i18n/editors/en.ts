@@ -313,7 +313,7 @@ export const editorsEn = {
   "rail.stationN": "Station {id}",
   "rail.line.title": "Service lines",
   "rail.line.intro":
-    "Lines on this track. Create one with the service line tool, then publish to plan its timetable.",
+    "Lines on this track. Create one with the service line tool; Run in Sim Lab plans its timetable.",
   "rail.line.noStops": "No stops yet",
   "rail.line.every": "every {every}",
   "rail.line.everyPeak": "peak {peak}, off-peak {offpeak}",
@@ -326,22 +326,28 @@ export const editorsEn = {
   "rail.line.lines.one": "{count} line",
   "rail.line.lines.other": "{count} lines",
   "rail.line.new": "New service line",
-  "rail.line.publish": "Publish timetable",
-  "rail.line.publishAgain": "Publish again",
-  "rail.line.fixFirst": "Fix the errors under Checks before publishing.",
+  "rail.line.fixFirst": "Fix the errors under Checks before running.",
   "rail.line.fixFirstMenu":
-    "Fix the errors before publishing. They are listed under Checks, the bell button at the top.",
-  "rail.line.stale": "The drawing changed since publishing. Publish again to update the journey planner.",
+    "Fix the errors before running. They are listed under Checks, the bell button at the top.",
+  "rail.line.stale": "The drawing changed since the last run. Run in Sim Lab to plan the trains again.",
   "rail.netcheck.run": "Check network",
   "rail.netcheck.running": "Checking the network…",
   "rail.netcheck.hint":
-    "Checks each line on the drawn track: both directions on the track of their direction, turning at the terminals, and places where a faster line can pass a slower one. Publishing adds overnight stabling, terminal waits and the capacity of each line section (UIC 406).",
+    "Checks each line on the drawn track: both directions on the track of their direction, turning at the terminals, and places where a faster line can pass a slower one. Run in Sim Lab adds overnight stabling, terminal waits and the capacity of each line section (UIC 406).",
   "rail.netcheck.clear": "Network check: nothing found for the lines on the track.",
   "rail.netcheck.found": "Network check: see Checks ({count}).",
   "rail.netcheck.failed": "Network check failed: {error}",
   "rail.netcheck.layer2": "Line operation",
   "rail.netcheck.layer3": "Capacity",
-  "rail.line.published": "Published {lines} · {trips}. Ride them in Simulator → Journey planner.",
+  "rail.line.published":
+    "Timetable of the last run: {lines} · {trips}. Ride them in Simulator → Journey planner.",
+  "rail.run.saved": "Timetable saved: {trips}. Ride them in Simulator → Journey planner.",
+  "rail.run.savedLost":
+    "Timetable saved: {trips}, {lost} could not run. See Service lines in the railway tool.",
+  "rail.run.failed": "The timetable could not be planned: {error}.",
+  "rail.run.dropped":
+    "The drawing changed while its trains were planned, so nothing was saved. Run again to plan it.",
+  "rail.run.noTrack": "No timetable was saved: the service lines have no track to run on.",
   "rail.line.notes": "Notes",
   "rail.tdg.open": "Time-distance graph",
   "rail.tdg.title": "Time-distance graph · {line}",
@@ -361,7 +367,7 @@ export const editorsEn = {
   "rail.tdg.unplacedBy": "{trip} could not run: {reason} ({other} is in the way).",
   "rail.tdg.shiftedRow": "{trip} ({time}) moved {by} to keep clear of other trains.",
   "rail.tdg.noTrips": "No trains of this line in this time.",
-  "rail.tdg.noData": "Publish the timetable again to see this line's graph.",
+  "rail.tdg.noData": "Run in Sim Lab again to see this line's graph.",
   "rail.line.name": "Line name",
   "rail.line.colour": "Line colour",
   "rail.line.stops": "Stops",
@@ -1441,7 +1447,7 @@ export const editorsEn = {
   "jp.ferry": "Ferry “{name}” (every {headway})",
   "jp.cableCar": "Cable car “{name}” (every {headway})",
   "jp.noTimetable":
-    "No timetable yet: draw a street line or publish rail lines. They connect at stations with the same name.",
+    "No timetable yet: draw a street line, or run the rail lines in Sim Lab. They connect at stations with the same name.",
   "jp.gtfs.title": "Existing network (GTFS)",
   "jp.gtfs.intro":
     "Import a GTFS feed (zip) to ride today's buses and trains together with your lines. One service day is read.",
@@ -1916,7 +1922,7 @@ export const editorsEn = {
   "capacity.loads.fits": "Everyone fits.",
   "capacity.loads.missing": "No boardings at {stops}.",
   "capacity.loads.none":
-    "No boardings for this line. Publish the lines so the Tables tab can estimate them, or enter them under Boardings per station or stop.",
+    "No boardings for this line. Run in Sim Lab so the Tables tab can estimate them, or enter them under Boardings per station or stop.",
   "capacity.loads.editor": "Boardings per stop",
   "capacity.loads.editorHelp":
     "Weekday boardings, all lines together. Leave a field empty to use the Tables tab’s estimate.",
@@ -2193,7 +2199,7 @@ export const editorsEn = {
     "Before: the existing network imported from GTFS ({count} feeds). After: the project's lines and the existing network.",
   "acc.beforeWalk":
     "Before: walking only, as no existing network is imported from GTFS. After: the project's lines.",
-  "acc.drawFirst": "Draw a street line or publish rail lines first.",
+  "acc.drawFirst": "Draw a street line, or run the rail lines in Sim Lab first.",
   "acc.compute": "Calculate access",
   "acc.computeAgain": "Calculate again",
   "acc.step.zones": "Loading people, jobs and places of the zones…",

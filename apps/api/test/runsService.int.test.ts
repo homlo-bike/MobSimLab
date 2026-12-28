@@ -4,7 +4,7 @@ import request from "supertest";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AppConfig } from "../src/config/env";
 import { JobQueue } from "../src/jobs/job-queue";
-import type { ProjectActor } from "../src/projects/projects.service";
+import { type ProjectActor, ProjectsService } from "../src/projects/projects.service";
 import { RunQueue } from "../src/simulation/queue";
 import {
   MAX_OPEN_RUNS_PER_USER,
@@ -346,7 +346,10 @@ describe("runs service", () => {
       ).toBe(404);
     await refused(service.statuses(dave, project, [id]));
     await refused(service.fileList(dave, project, id));
+    // The latest ridership refuses before it reads the project's scenarios (which would refuse too, later).
+    const drawings = vi.spyOn(app.get(ProjectsService), "drawings");
     await refused(service.latestRidership(dave, project));
+    expect(drawings).not.toHaveBeenCalled();
     await refused(service.designBasis(dave, project));
   });
 });

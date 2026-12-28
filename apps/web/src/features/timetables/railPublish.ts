@@ -87,7 +87,37 @@ export function planDaysAway(
   options: PublishOptions,
   fetchHeights: HeightsFetcher = fetchTerrainHeights,
   onDay?: (publications: DayPublications, view: RailView) => void,
-): Promise<{ publications: DayPublications; view: RailView }> {
+): Promise<DaysPlan> {
+  // Run plans the timetable it saves while the calculation plans the Tables' timetables of the same drawing:
+  // the same plan is made once, and both take it.
+  const key = JSON.stringify([railway, lines, options]);
+  if (lastPlan?.key === key && lastPlan.fetchHeights === fetchHeights) return lastPlan.done;
+  const done = planDays(railway, lines, options, fetchHeights, onDay);
+  const plan = { key, fetchHeights, done };
+  lastPlan = plan;
+  done.catch(() => {
+    if (lastPlan === plan) lastPlan = null;
+  });
+  return done;
+}
+
+/** The last plan of `planDaysAway`, while it runs and after: what it was of, and what it gives. */
+let lastPlan: {
+  key: string;
+  fetchHeights: HeightsFetcher;
+  done: Promise<DaysPlan>;
+} | null = null;
+
+/** A plan of every day type: the publication of each, the build's view, and its topology (JSON text). */
+export type DaysPlan = { publications: DayPublications; view: RailView; topology: string };
+
+function planDays(
+  railway: Network,
+  lines: readonly (readonly [DayTypeId, EngineServiceLine[]])[],
+  options: PublishOptions,
+  fetchHeights: HeightsFetcher,
+  onDay?: (publications: DayPublications, view: RailView) => void,
+): Promise<DaysPlan> {
   return withBuiltAway(railway, fetchHeights, async ({ engine, view, failed, stop }) => {
     if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
     const days = lines.filter(([, l]) => l.length);
@@ -105,7 +135,8 @@ export function planDaysAway(
         if (--left > 0) onDay?.(publications, view);
       }),
     );
-    return { publications, view };
+    // The tracks the lines' trains use are drawn from it (Run's timetable), from the same build.
+    return { publications, view, topology: await engine.topology() };
   });
 }
 

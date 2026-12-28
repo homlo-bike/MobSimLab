@@ -118,9 +118,10 @@ export function hoursText(hours: readonly number[]): string {
 const COVER_STEP_M = 10;
 
 /**
- * Purpose: points every 10 m along the lines of both designs compared, so both estimates share one grid.
+ * Purpose: points every 10 m along the lines of both designs compared, so both estimates share one grid. A
+ * source of a single point (a pier, a cable car tower) gives that point.
  */
-export function coverPoints(lines: readonly NoiseLine[]): LonLat[] {
+export function coverPoints(lines: readonly { points: readonly LonLat[] }[]): LonLat[] {
   const out: LonLat[] = [];
   for (const l of lines) {
     const p = l.points;

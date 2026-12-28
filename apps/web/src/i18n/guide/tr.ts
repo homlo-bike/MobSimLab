@@ -54,7 +54,7 @@ export const guideTr: Guide = [
     body: [
       "Tramvay, hafif raylı sistem, metro, banliyö, bölgesel, şehirlerarası ve hızlı tren hatlarını ölçekli olarak tasarlamak için **Raylı hatlar**ı seçin: istasyonlar, raylar, makaslar ve geçitler.",
       "Önce modu seçin: ray açıklığı, hatlar arası mesafe, kurp yarıçapları, eğimler, hızlar ve peronlar ondan gelir. İstasyonları, sonra aralarındaki rayları çizin ve hatların buluştuğu yerlere makas ekleyin. Düzenleyici, siz çizerken çizimi modun tasarım kurallarına göre denetler ve ray boyunca yükseklikleri ve eğimleri gösterir.",
-      "Hizmet hatları rayların üzerinde çalışır: her birine duraklarını, trenini ve sefer aralığını verin, sonra **Tarifeyi yayımla**. Yayımlanan hatlar, Simülatörün, Şematiğin ve Tabloların okuduğu şeydir.",
+      "Hatlar rayların üzerinde çalışır: her birine duraklarını, trenini ve sıklığını verin, ardından tarifelerini planlayan Sim Lab'de **Simülasyonu çalıştır**'a basın. Simülatör, Şema ve Tablolar planlanan hatları okur.",
       "Teleferikler, vapurlar veya kargo bisikletleri gibi projenin eklentilerinin diğer araçları Karayolu hatları ve Raylı hatların yanında görünür.",
     ],
   },

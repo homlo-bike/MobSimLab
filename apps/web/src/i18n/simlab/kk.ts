@@ -40,6 +40,8 @@ export const simlabKk: Record<keyof typeof simlabEn, string> = {
   "simlab.pause": "Кідірту",
   "simlab.resume": "Жалғастыру",
   "simlab.saved": "Сақталған модельдеулер",
+  "simlab.showInTables": "Кестелерде көрсету",
+  "simlab.shownInTables": "Кестелерде көрсетілген",
   "simlab.none": "Сақталған модельдеу әзірге жоқ.",
   "simlab.tag": "Сценарий: {name}",
   "simlab.tagHidden":

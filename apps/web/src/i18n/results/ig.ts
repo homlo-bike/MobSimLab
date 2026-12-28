@@ -11,6 +11,14 @@ export const resultsIg = {
   "results.saveFailed": "Enweghị ike ichekwa ya na ọrụ ahụ: {error}",
   "results.notCalculated": "Agbakọbeghị ya: ọ nweghị ihe a gbakọrọ site n’okporo ụzọ ụgbọ oloko a.",
   "results.calculate": "Gbakọọ",
+  "results.noRun":
+    "Enweghị ịme ihe atụ zuru ezu nke {scenario} ka ugbu a: ọnụ ọgụgụ ndị njem si n'atụmatụ usoro ruo mgbe a ga-eme otu.",
+  "results.openSimLab": "Mepee Sim Lab",
+  "results.fromRun": "Ọnụ ọgụgụ ndị njem site n'ịme ihe atụ zuru ezu nke {when}.",
+  "results.fromOlderRun":
+    "Ọnụ ọgụgụ ndị njem sitere na ịme ihe atụ zuru ezu nke {when}, ahọpụtara na Sim Lab (ọ bụghị nke kachasị ọhụrụ).",
+  "results.changedSinceRun":
+    "Ọrụ a agbanweela kemgbe ịme ihe atụ zuru ezu nke {when}: mee ya ọzọ na Sim Lab iji melite tebụl ndị ahụ.",
   "results.calculating": "Na-agbakọ",
   "results.step.railway": "Na-ewu okporo ụzọ ụgbọ oloko",
   "results.step.service": "Na-ahazi ọrụ ụbọchị ọrụ",

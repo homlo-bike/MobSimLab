@@ -54,7 +54,7 @@ export const guidePl: Guide = [
     body: [
       "Wybierz **Linie szynowe**, aby w skali projektować linie tramwajowe, szybkiego tramwaju, metra, podmiejskie, regionalne, międzymiastowe i dużych prędkości: stacje, tory, rozjazdy i skrzyżowania.",
       "Najpierw wybierz rodzaj transportu: rozstaw szyn, odstęp między torami, promienie łuków, nachylenia, prędkości i perony wynikają z niego. Rysuj stacje, potem tory między nimi, i dodawaj rozjazdy tam, gdzie linie się spotykają. Edytor na bieżąco sprawdza rysunek według zasad projektowych rodzaju transportu i pokazuje wysokości i nachylenia wzdłuż toru.",
-      "Linie kursowe jeżdżą po torach: nadaj każdej przystanki, pociąg i częstotliwość, potem **Opublikuj rozkład**. Opublikowane linie to to, co czytają Symulator, Schemat i Tabele.",
+      "Linie kursują po torach: nadaj każdej przystanki, pociąg i takt, a potem naciśnij **Uruchom symulację** w Sim Lab, który planuje ich rozkład. Symulator, Schemat i Tabele czytają zaplanowane linie.",
       "Inne narzędzia z wtyczek projektu, takie jak kolejki linowe, promy czy rowery towarowe, pojawiają się obok Linii drogowych i Linii szynowych.",
     ],
   },

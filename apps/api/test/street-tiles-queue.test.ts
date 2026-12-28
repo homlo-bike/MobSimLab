@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { JobQueueSpec } from "../src/jobs/job-queue";
-import { RunsService, STREET_TILES_QUEUE, type StreetsJob } from "../src/simulation/runs.service";
+import { RunsNetworks } from "../src/simulation/runs/networks";
+import { STREET_TILES_QUEUE, type StreetsJob } from "../src/simulation/runs.service";
 
 type Internals = { loadStreets(job: StreetsJob): Promise<void> };
 
-/** The service's choice between the queue and this process: loading and settling are stand-ins that note it. */
+/** The runs' choice between the queue and this process: loading and settling are stand-ins that note it. */
 function service(jobs: unknown) {
-  const s = Object.create(RunsService.prototype) as RunsService;
+  const s = Object.create(RunsNetworks.prototype) as RunsNetworks;
   const notes: string[] = [];
   Object.assign(s, {
     jobs,
@@ -14,9 +15,11 @@ function service(jobs: unknown) {
     prepareStreets: async (id: string, _p: string, kind: string, tiles: unknown[]) => {
       notes.push(`load ${kind} ${id} ${tiles.length}`);
     },
-    settle: async (id: string, status: string, error: string) => {
-      notes.push(`${status} ${id}: ${error}`);
-      return true;
+    runQueue: {
+      settle: async (id: string, status: string, error: string) => {
+        notes.push(`${status} ${id}: ${error}`);
+        return true;
+      },
     },
   });
   return { x: s as unknown as Internals, notes };

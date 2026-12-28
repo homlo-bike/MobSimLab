@@ -57,8 +57,8 @@ export interface NoiseLine {
 }
 
 /**
- * A fixed source (Rust `noise::PointSourceInput`): a cable car tower or station, a ferry at a pier, or a stretch
- * of a ferry route with the vessels' time there spread over the hour.
+ * A fixed source (Rust `noise::PointSourceInput`): a cable car tower or station, a ferry at a pier, or a leg of a
+ * ferry route with the vessels' time there spread over the hour and their sound along the leg.
  */
 export interface NoisePointSource {
   id: string;
@@ -74,8 +74,10 @@ export interface NoisePointSource {
   context: string[];
   /** Share of each period it operates, or the mean number operating at once. */
   active: Flows;
-  /** Speed of the vessels on a ferry route stretch, m/s: the sound power under way rises with it. */
+  /** Speed of the vessels on a ferry route leg, m/s: the sound power under way rises with it. */
   speed_ms?: number;
+  /** The leg a ferry's sound is spread along, as a line source (then `p` is only its start). */
+  path?: LonLat[];
 }
 
 /** An OSM building footprint (API building tiles); the engine fills a missing height from storeys or a default. */

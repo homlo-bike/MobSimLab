@@ -1,11 +1,7 @@
-import { gunzipSync, gzipSync } from "node:zlib";
-import { agentUsage } from "../agents/agent-call";
 import { LiveHub } from "../collab/live.hub";
 import {
   BadRequestException,
   ConflictException,
-  HttpException,
-  HttpStatus,
   Inject,
   Injectable,
   Logger,
@@ -13,32 +9,23 @@ import {
   NotFoundException,
   type OnApplicationBootstrap,
   type OnModuleDestroy,
-  ServiceUnavailableException,
 } from "@nestjs/common";
 import { JobQueue } from "../jobs/job-queue";
-import { type Kysely, sql } from "kysely";
+import { type Kysely } from "kysely";
 import { AuditService, projectChain } from "../audit/audit.service";
-import { type DB, DATABASE, type Database, type RunKind, type RunStatus } from "../db/database";
+import { type DB, DATABASE, type Database } from "../db/database";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
-import { GbfsClient, GbfsError } from "../gateway/gbfs.client";
-import { factKey, ProjectDataCache } from "../projects/data-cache";
-import { OverpassError } from "../gateway/overpass.client";
-import { type BikeAccess, StreetNetworkService, TILE_ZOOM } from "../street-network/street-network.service";
-import { type JobState, RunQueue } from "./queue";
-import { MAX_ROAD_TILES, type RoadScenario, roadTiles, withHeights } from "./road";
+import { GbfsClient } from "../gateway/gbfs.client";
+import { ProjectDataCache } from "../projects/data-cache";
+import { StreetNetworkService } from "../street-network/street-network.service";
+import { RunQueue } from "./queue";
+import { type RoadScenario, roadTiles } from "./road";
 import { TerrainService } from "../terrain/terrain.service";
-import { dropUnusedStreetTiles, keepStreetTiles, moveStreetTiles, streetsNotLoaded } from "./street-tiles";
+import { streetsNotLoaded } from "./street-tiles";
 import { type LineDesignParams, workerSettings } from "./line-design";
 import { type ProjectPrefs, projectValues } from "../agents/values";
 import {
   type AgentVia,
-  DEFAULT_SCENARIO,
-  EXAMPLE_NETWORK,
-  type KeptGbfs,
-  LOST_STREETS_SWEEP_MS,
-  MAX_DEMAND_TILES,
-  MAX_OPEN_RUNS_PER_USER,
-  MAX_ROAD_NETWORK_CHARS,
   type NewDemandRun,
   type NewRun,
   type NewSimulationRun,
@@ -48,22 +35,17 @@ import {
   type RunFile,
   type RunNetwork,
   type RunSummary,
-  type RunTag,
-  SIMULATION_STOPPED,
-  STREET_TILES_QUEUE,
   type StoredInput,
   type StreetsJob,
-  WORKER_STOPPED,
   agentNote,
   demandTiles,
-  gzipList,
-  iso,
-  keptGbfs,
   runVerdict,
-  savedTopology,
-  shownPlan,
   simulationTiles,
 } from "./runs/types";
+import { RunsQueue } from "./runs/queue";
+import { RunsRead } from "./runs/read";
+import { RunsNetworks } from "./runs/networks";
+import { RunsSimulations } from "./runs/simulations";
 
 export {
   type AgentVia,
@@ -106,16 +88,14 @@ export {
 @Injectable()
 export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly log = new Logger("RunsService");
-  /**
-   * The street tile loading of each run that loads its streets in this process: the newest one alone goes on.
-   * Pausing and resuming (or stopping and running again) while the tiles loaded started a second loading next to
-   * the first, and both queued the run (code review 21 Dec, D4).
-   */
-  private readonly loading = new Map<string, object>();
-  /** Runs found waiting for streets with no job at the last sweep (`failLost`), failed if still so at the next. */
-  private lostOnce = new Set<string>();
-  private sweep: ReturnType<typeof setInterval> | undefined;
-  private tilesSweep: ReturnType<typeof setInterval> | undefined;
+  /** Queueing and settling runs, the limits of open runs, and the sweep for lost street loadings (runs/queue.ts). */
+  private readonly runQueue: RunsQueue;
+  /** The project's runs, one run, its files and replays, and the latest ridership (runs/read.ts). */
+  private readonly reads: RunsRead;
+  /** Street tiles, run networks and the street tiles worker (runs/networks.ts). */
+  private readonly networks: RunsNetworks;
+  /** Starting simulations (runs/simulations.ts). */
+  private readonly simulations: RunsSimulations;
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -132,7 +112,22 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
     @Optional() private readonly live?: LiveHub,
     // Absent in some tests: street tiles then load in this process.
     @Optional() private readonly jobs?: JobQueue,
-  ) {}
+  ) {
+    this.runQueue = new RunsQueue(db, queue, this.log, jobs);
+    this.reads = new RunsRead(db, projects, this.runQueue, this.log);
+    this.networks = new RunsNetworks(
+      db,
+      projects,
+      streets,
+      gbfs,
+      this.runQueue,
+      this.log,
+      kept,
+      terrain,
+      jobs,
+    );
+    this.simulations = new RunsSimulations(db, projects, audit, this.runQueue, this.reads, this.networks);
+  }
 
   /**
    * Purpose: settle the demand and road runs whose streets were still loading when the server stopped. Their
@@ -156,23 +151,6 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       this.log.warn(
         `could not settle runs left loading their streets: ${e instanceof Error ? e.message : String(e)}`,
       );
-    }
-  }
-
-  /**
-   * Purpose: a road run's street tile with the ground height of its nodes (the project's imported terrain, else
-   * Copernicus GLO-30), so battery and trolleybus energy climb and regenerate on the slopes.
-   * Output: the tile with `ele` tags; the tile as it was when the heights do not load (the run is then flat).
-   */
-  private async roadTileHeights(xml: string, projectId: string): Promise<string> {
-    if (!this.terrain) return xml;
-    try {
-      return await withHeights(xml, (points) => this.terrain!.points(points, projectId));
-    } catch (e) {
-      this.log.warn(
-        `road run: ground heights for a street tile did not load: ${e instanceof Error ? e.message : e}`,
-      );
-      return xml;
     }
   }
 
@@ -474,29 +452,13 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
   }
 
   /** Purpose: the project's runs, newest first (at most 100), for every member who can read the project. */
-  async list(actor: ProjectActor, projectId: string): Promise<RunSummary[]> {
-    await this.projects.authorize(actor, projectId, "read");
-    const rows = await this.query()
-      .select("r.result")
-      .where("r.project_id", "=", projectId)
-      .orderBy("r.created_at", "desc")
-      .limit(100)
-      .execute();
-    await this.reconcile(rows);
-    return rows.map((r) => this.summary(r));
+  list(actor: ProjectActor, projectId: string): Promise<RunSummary[]> {
+    return this.reads.list(actor, projectId);
   }
 
   /** Purpose: one run with its progress and result. 404 when it is not a run of this project. */
-  async get(actor: ProjectActor, projectId: string, runId: string): Promise<RunDetail> {
-    await this.projects.authorize(actor, projectId, "read");
-    const r = await this.query()
-      .select(["r.progress", "r.result"])
-      .where("r.project_id", "=", projectId)
-      .where("r.id", "=", runId)
-      .executeTakeFirst();
-    if (!r) throw new NotFoundException("run not found");
-    await this.reconcile([r]);
-    return { ...this.summary(r), progress: r.progress ?? null, result: r.result ?? null };
+  get(actor: ProjectActor, projectId: string, runId: string): Promise<RunDetail> {
+    return this.reads.get(actor, projectId, runId);
   }
 
   /**
@@ -509,43 +471,11 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * (`riderSimulations`). Null when none has riders; a part that cannot be read is passed over and logged.
    * Inputs: the caller (must be able to read the project) and the project.
    */
-  async latestRidership(
+  latestRidership(
     actor: ProjectActor,
     projectId: string,
   ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
-    await this.projects.authorize(actor, projectId, "read");
-    const base = await this.baseScenario(actor, projectId);
-    const tagId = sql<string | null>`r.input -> 'tag' ->> 'id'`;
-    const rows = await this.db
-      .selectFrom("simulation.run as r")
-      .leftJoin("simulation.run_replay_part as p", (j) =>
-        j.onRef("p.run_id", "=", "r.id").on("p.part", "=", "ridership-result"),
-      )
-      .where(tagId, "=", base)
-      .select(["r.id", "r.finished_at", "p.data"])
-      .where("r.project_id", "=", projectId)
-      .where("r.kind", "=", "simulation")
-      .where("r.status", "=", "done")
-      .where(sql<string>`r.input -> 'simulation' -> 'scope' ->> 'kind'`, "=", "full")
-      .where(
-        sql<boolean>`coalesce((r.input -> 'simulation' -> 'checks' ->> 'ridership')::boolean, false)`,
-        "=",
-        true,
-      )
-      .orderBy("r.finished_at", "desc")
-      .limit(3)
-      .execute();
-    for (const r of rows) {
-      if (!r.data) continue;
-      try {
-        const result = JSON.parse(gunzipSync(r.data).toString()) as { transit?: unknown; zones?: unknown };
-        if (!result?.transit || !Array.isArray(result.zones)) continue;
-        return { id: r.id, finishedAt: iso(r.finished_at), status: "done", result };
-      } catch (e) {
-        this.log.warn(`simulation ${r.id}: its riders cannot be read: ${String(e)}`);
-      }
-    }
-    return null;
+    return this.reads.latestRidership(actor, projectId);
   }
 
   /**
@@ -553,31 +483,19 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * (wait_for_run), which asks every few seconds. Output: the runs found, in the order asked; ids of other
    * projects' runs are left out.
    */
-  async statuses(
+  statuses(
     actor: ProjectActor,
     projectId: string,
     runIds: string[],
   ): Promise<(RunSummary & { progress: unknown })[]> {
-    await this.projects.authorize(actor, projectId, "read");
-    if (!runIds.length) return [];
-    const rows = await this.query()
-      .select("r.progress")
-      .where("r.project_id", "=", projectId)
-      .where("r.id", "in", runIds)
-      .execute();
-    await this.reconcile(rows);
-    const byId = new Map(rows.map((r) => [r.id, r]));
-    return runIds.flatMap((id) => {
-      const r = byId.get(id);
-      return r ? [{ ...this.summary(r), progress: r.progress ?? null }] : [];
-    });
+    return this.reads.statuses(actor, projectId, runIds);
   }
 
   /**
    * Purpose: what a run saved besides its result: its files (name, media type, size), whether it has a replay
    * and its size, and, for a road run, the size of the scenario it ran. 404 when the run is not in the project.
    */
-  async fileList(
+  fileList(
     actor: ProjectActor,
     projectId: string,
     runId: string,
@@ -586,49 +504,15 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
     replayBytes: number | null;
     scenarioBytes: number | null;
   }> {
-    await this.projects.authorize(actor, projectId, "read");
-    const r = await this.db
-      .selectFrom("simulation.run as r")
-      .leftJoin("simulation.run_replay as p", "p.run_id", "r.id")
-      .select(["r.kind"])
-      .select((eb) => [
-        eb.fn<number | null>("octet_length", ["p.data"]).as("replay_bytes"),
-        eb.fn<number | null>("octet_length", ["r.lines"]).as("lines_bytes"),
-      ])
-      .where("r.project_id", "=", projectId)
-      .where("r.id", "=", runId)
-      .executeTakeFirst();
-    if (!r) throw new NotFoundException("run not found");
-    const files = await this.db
-      .selectFrom("simulation.run_file")
-      .select(["name", "media_type"])
-      .select((eb) => eb.fn<number>("octet_length", ["content"]).as("bytes"))
-      .where("run_id", "=", runId)
-      .orderBy("name")
-      .execute();
-    return {
-      files: files.map((f) => ({ name: f.name, mediaType: f.media_type, bytes: Number(f.bytes) })),
-      replayBytes: r.replay_bytes === null ? null : Number(r.replay_bytes),
-      scenarioBytes: r.kind === "road" && r.lines_bytes !== null ? Number(r.lines_bytes) : null,
-    };
+    return this.reads.fileList(actor, projectId, runId);
   }
 
   /**
    * Purpose: a file a run saved next to its result (a demand run's `od.omx`). 404 when the run or the file is
    * not there. Every member who can read the project may download it.
    */
-  async file(actor: ProjectActor, projectId: string, runId: string, name: string): Promise<RunFile> {
-    await this.projects.authorize(actor, projectId, "read");
-    const f = await this.db
-      .selectFrom("simulation.run_file as f")
-      .innerJoin("simulation.run as r", "r.id", "f.run_id")
-      .select(["f.name", "f.media_type", "f.content"])
-      .where("r.project_id", "=", projectId)
-      .where("r.id", "=", runId)
-      .where("f.name", "=", name)
-      .executeTakeFirst();
-    if (!f) throw new NotFoundException("file not found");
-    return { name: f.name, mediaType: f.media_type, content: f.content };
+  file(actor: ProjectActor, projectId: string, runId: string, name: string): Promise<RunFile> {
+    return this.reads.file(actor, projectId, runId, name);
   }
 
   /**
@@ -799,18 +683,8 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * Purpose: a saved part of a simulation's replay (gzipped JSON): the movement of a day type
    * (`movement-<day type>`) or the replay of a street peak (`road-<peak>`). 404 when there is no such part.
    */
-  async replayPart(actor: ProjectActor, projectId: string, runId: string, part: string): Promise<Buffer> {
-    await this.projects.authorize(actor, projectId, "read");
-    const r = await this.db
-      .selectFrom("simulation.run_replay_part as p")
-      .innerJoin("simulation.run as r", "r.id", "p.run_id")
-      .select("p.data")
-      .where("r.project_id", "=", projectId)
-      .where("r.id", "=", runId)
-      .where("p.part", "=", part)
-      .executeTakeFirst();
-    if (!r) throw new NotFoundException("this simulation has no such part");
-    return r.data;
+  replayPart(actor: ProjectActor, projectId: string, runId: string, part: string): Promise<Buffer> {
+    return this.reads.replayPart(actor, projectId, runId, part);
   }
 
   /**
@@ -818,53 +692,24 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * so its replay draws the trains on the very railway they moved on without building the drawing again.
    * 404 when the run is not a simulation of the project or ran without a drawn railway (none, or the example).
    */
-  async simulationTopology(actor: ProjectActor, projectId: string, runId: string): Promise<Buffer> {
-    await this.projects.authorize(actor, projectId, "read");
-    const r = await this.db
-      .selectFrom("simulation.run")
-      // Only the rail text: the street tiles next to it in the same column can be large.
-      .select(sql<string | null>`(network::json) ->> 'rail'`.as("rail"))
-      .where("project_id", "=", projectId)
-      .where("id", "=", runId)
-      .where("kind", "=", "simulation")
-      .executeTakeFirst();
-    const topology = savedTopology(r?.rail ?? null);
-    if (topology === null) throw new NotFoundException("this simulation has no such part");
-    return gzipSync(topology);
+  simulationTopology(actor: ProjectActor, projectId: string, runId: string): Promise<Buffer> {
+    return this.reads.simulationTopology(actor, projectId, runId);
   }
 
   /**
    * Purpose: the replay of a road run (gzipped JSON, worker `pack_replay`), for every member who can read the
    * project. 404 when the run is not in the project or has no replay (not a road run, or not finished).
    */
-  async replay(actor: ProjectActor, projectId: string, runId: string): Promise<Buffer> {
-    await this.projects.authorize(actor, projectId, "read");
-    const r = await this.db
-      .selectFrom("simulation.run_replay as p")
-      .innerJoin("simulation.run as r", "r.id", "p.run_id")
-      .select("p.data")
-      .where("r.project_id", "=", projectId)
-      .where("r.id", "=", runId)
-      .executeTakeFirst();
-    if (!r) throw new NotFoundException("this run has no replay");
-    return r.data;
+  replay(actor: ProjectActor, projectId: string, runId: string): Promise<Buffer> {
+    return this.reads.replay(actor, projectId, runId);
   }
 
   /**
    * Purpose: the scenario a road run ran (lines with their legs and departures, depots, streets), as the
    * simulator panel sent it; the noise map takes the run's lines from it. 404 for another kind of run.
    */
-  async roadScenario(actor: ProjectActor, projectId: string, runId: string): Promise<string> {
-    await this.projects.authorize(actor, projectId, "read");
-    const r = await this.db
-      .selectFrom("simulation.run")
-      .select("lines")
-      .where("project_id", "=", projectId)
-      .where("id", "=", runId)
-      .where("kind", "=", "road")
-      .executeTakeFirst();
-    if (!r) throw new NotFoundException("no such road run");
-    return r.lines;
+  roadScenario(actor: ProjectActor, projectId: string, runId: string): Promise<string> {
+    return this.reads.roadScenario(actor, projectId, runId);
   }
 
   // ---------------------------------------------------------------------------------------------------------
@@ -876,146 +721,13 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * rail lines and street lines in `lines` (`{ rail, road }`), for worker `runner.py` `_simulation`.
    * Output: the queued run. Side effects as `start`.
    */
-  private async startSimulation(
+  private startSimulation(
     actor: ProjectActor,
     projectId: string,
     input: NewSimulationRun,
     via?: AgentVia,
   ): Promise<RunDetail> {
-    const s = input.simulation;
-    const peaks = s.checks.street_peaks && (s.scope.kind === "period" || s.street_peaks.length > 0);
-    const scenario = peaks ? input.scenario : null;
-    const matrixRun = scenario?.traffic.matrix;
-    if (matrixRun && "demand_run_id" in matrixRun)
-      await this.finishedDemandRun(projectId, matrixRun.demand_run_id);
-    const streets = scenario ? this.roadNetwork(scenario) : null;
-    // The Ridership step's zones need their own street tiles, after the street lines' (worker `runner.py`).
-    let demand = input.demand;
-    let ridershipNote = input.ridershipNote;
-    const zoneTiles = demand ? demandTiles(demand.bundle) : [];
-    if (demand && zoneTiles.length > MAX_DEMAND_TILES) {
-      ridershipNote = `the demand model's zones cover too large an area for one run (${zoneTiles.length} street tiles, at most ${MAX_DEMAND_TILES})`;
-      demand = undefined;
-    }
-    const roadTiles = streets?.tiles ?? [];
-    const tiles = simulationTiles(roadTiles, demand ? zoneTiles : []);
-    const rail = input.network ? await this.resolveNetwork(projectId, input.network) : null;
-    const tag = input.tag ? await this.projectTag(actor, projectId, input.tag) : null;
-    const stored: StoredInput = {
-      network: rail?.stored ?? { kind: "none" },
-      params: input.params,
-      sweep: false,
-      plan: input.plan,
-      simulation: s,
-      ...(demand
-        ? {
-            demand: {
-              values: demand.values,
-              quick: demand.quick,
-              ...(demand.gbfsUrl ? { gbfsUrl: demand.gbfsUrl } : {}),
-              // A full run is calibrated to the project's observed figures, as a run of the Demand section is.
-              ...(demand.observed && !demand.quick ? { observed: demand.observed } : {}),
-            },
-          }
-        : {}),
-      ...(ridershipNote ? { ridershipNote } : {}),
-      ...(tag ? { tag } : {}),
-    };
-    const id = await this.db.transaction().execute(async (tx) => {
-      if (via) await this.holdToLimit(tx, via);
-      else await this.holdUserToLimit(tx, actor.userId);
-      const r = await tx
-        .insertInto("simulation.run")
-        .values({
-          project_id: projectId,
-          kind: "simulation",
-          input: JSON.stringify(stored),
-          network: JSON.stringify({ rail: rail?.network ?? null }),
-          lines: JSON.stringify({
-            rail: rail?.lines ?? null,
-            road: scenario,
-            ...(demand ? { demand: demand.bundle } : {}),
-            // Kept with the lines, not the input: a network's plan can pass the input's size limit.
-            ...(demand && input.dwellPlan ? { dwell_plan: input.dwellPlan } : {}),
-          }),
-          progress: null,
-          result: null,
-          error: null,
-          job_id: null,
-          created_by: actor.userId,
-          started_at: null,
-          finished_at: null,
-          agent_connection_id: via?.connectionId ?? null,
-        })
-        .returning("id")
-        .executeTakeFirstOrThrow();
-      await this.audit.append(
-        {
-          chain: projectChain(projectId),
-          action: "simulation.run_started",
-          objectType: "simulation_run",
-          objectId: r.id,
-          projectId,
-          actorId: actor.userId,
-          actorIpHash: actor.ipHash,
-          requestId: actor.requestId,
-          after: {
-            kind: "simulation",
-            network: stored.network,
-            params: stored.params,
-            simulation: s,
-            streetLines: scenario ? scenario.lines.length : 0,
-            ...(stored.tag ? { tag: stored.tag } : {}),
-            ...(demand ? { ridership: { quick: demand.quick } } : {}),
-            ...(via ? { agent: agentNote(via) } : {}),
-          },
-        },
-        tx,
-      );
-      return r.id;
-    });
-    if (tiles.length)
-      await this.loadStreets({
-        runId: id,
-        projectId,
-        kind: "simulation",
-        tiles,
-        ...(demand?.gbfsUrl ? { gbfsUrl: demand.gbfsUrl } : {}),
-        simulation: { roadTiles: roadTiles.length, ...(demand ? { bikesFor: zoneTiles } : {}) },
-      });
-    else await this.enqueue(id);
-    return this.get(actor, projectId, id);
-  }
-
-  /**
-   * Purpose: the project's base scenario (web `features/scenarios/model.ts` `baseOf`): the one the project's own
-   * drawings are, `DEFAULT_SCENARIO` when the project never made a scenario.
-   */
-  private async baseScenario(actor: ProjectActor, projectId: string): Promise<string> {
-    const doc = (await this.projects.drawings(actor, projectId, "scenarios")).scenarios?.doc as
-      { base?: unknown } | undefined;
-    return typeof doc?.base === "string" && doc.base ? doc.base : DEFAULT_SCENARIO;
-  }
-
-  /**
-   * Purpose: the tag of a new simulation: the project scenario (stage) chosen under Map layers, with its name as
-   * the project's list of scenarios has it. A project that never made a scenario has only its first one
-   * (`DEFAULT_SCENARIO`), named by the page in the planner's language.
-   * Errors: 400 when the project has no such scenario.
-   */
-  private async projectTag(actor: ProjectActor, projectId: string, asked: RunTag): Promise<RunTag> {
-    const doc = (await this.projects.drawings(actor, projectId, "scenarios")).scenarios?.doc as
-      { list?: { id?: unknown; name?: unknown }[] } | undefined;
-    const list = Array.isArray(doc?.list) ? doc.list : [];
-    if (!list.length) {
-      if (asked.id !== DEFAULT_SCENARIO) throw new BadRequestException("the project has no such scenario");
-      return { id: asked.id, name: asked.name };
-    }
-    const found = list.find((s) => s?.id === asked.id);
-    if (!found) throw new BadRequestException("the project has no such scenario");
-    const name =
-      typeof found.name === "string" && found.name.trim() ? found.name.trim().slice(0, 200) : asked.name;
-    return { id: asked.id, name };
+    return this.simulations.startSimulation(actor, projectId, input, via);
   }
 
   /**
@@ -1029,23 +741,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
     lines: string;
     tiles: [number, number][];
   } {
-    const tiles = roadTiles(scenario);
-    if (!tiles.length) throw new BadRequestException("The street lines have no routes.");
-    if (tiles.length > MAX_ROAD_TILES)
-      throw new BadRequestException(
-        `The street lines and depots cover too large an area for one road run (${tiles.length} street tiles, at most ${MAX_ROAD_TILES}).`,
-      );
-    return {
-      stored: {
-        kind: "road",
-        lines: scenario.lines.map((l) => ({ index: l.index, name: l.name, mode: l.mode, color: l.color })),
-        depots: scenario.depots.length,
-        tiles: tiles.length,
-      },
-      network: "{}",
-      lines: JSON.stringify(scenario),
-      tiles,
-    };
+    return this.networks.roadNetwork(scenario);
   }
 
   /**
@@ -1059,32 +755,15 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
     lines: string;
     tiles: [number, number][];
   } {
-    const tiles = demandTiles(input.bundle);
-    if (!tiles.length) throw new BadRequestException("the demand model input has no zones");
-    if (tiles.length > MAX_DEMAND_TILES)
-      throw new BadRequestException(
-        `the zones cover too large an area for one demand run (${tiles.length} street tiles, at most ${MAX_DEMAND_TILES}); use a smaller buffer or fewer lines`,
-      );
-    return { stored: { kind: "demand", ...input.summary }, network: "{}", lines: input.bundle, tiles };
+    return this.networks.demandNetwork(input);
   }
 
   /**
    * Purpose: have a run's street tiles loaded in the background (`prepareStreets`): by the jobs process when jobs
    * go on the queue (ADR-0054), else in this process. A run whose job cannot be queued fails with the reason.
    */
-  private async loadStreets(job: StreetsJob): Promise<void> {
-    if (!this.jobs?.queued) {
-      void this.prepareStreets(job.runId, job.projectId, job.kind, job.tiles, job.gbfsUrl, job.simulation);
-      return;
-    }
-    try {
-      await this.jobs.send(STREET_TILES_QUEUE, job, { singletonKey: job.runId });
-    } catch (e) {
-      this.log.warn(`${job.kind} run ${job.runId}: its street tiles could not be queued: ${String(e)}`);
-      await this.settle(job.runId, "failed", "the run could not be queued; try again in a moment").catch(
-        () => undefined,
-      );
-    }
+  private loadStreets(job: StreetsJob): Promise<void> {
+    return this.networks.loadStreets(job);
   }
 
   /**
@@ -1093,19 +772,8 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * run points to any more (`street-tiles.ts`). Once at the start, the tiles of runs kept before 0061 move out of
    * their networks, in the background.
    */
-  async workQueue(): Promise<void> {
-    if (!this.jobs) return;
-    await this.failLost().catch((e: unknown) =>
-      this.log.warn(`looking for lost street loadings: ${String(e)}`),
-    );
-    this.tidyStreetTiles();
-    this.sweep = setInterval(() => {
-      void this.failLost().catch((e: unknown) =>
-        this.log.warn(`looking for lost street loadings: ${String(e)}`),
-      );
-    }, LOST_STREETS_SWEEP_MS);
-    this.sweep.unref?.();
-    await this.jobs.work<StreetsJob>(STREET_TILES_QUEUE, (job) => this.fromQueue(job));
+  workQueue(): Promise<void> {
+    return this.networks.workQueue();
   }
 
   /**
@@ -1114,73 +782,24 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * sets no run points to any more (`street-tiles.ts`). Started once per process.
    */
   private tidyStreetTiles(): void {
-    if (this.tilesSweep) return;
-    void moveStreetTiles(this.db).then(
-      (n) => n && this.log.log(`moved the street tiles of ${n} runs to their shared sets`),
-      (e: unknown) => this.log.warn(`moving runs' street tiles to their shared sets: ${String(e)}`),
-    );
-    this.tilesSweep = setInterval(() => {
-      void dropUnusedStreetTiles(this.db).catch((e: unknown) =>
-        this.log.warn(`removing unused street tile sets: ${String(e)}`),
-      );
-    }, LOST_STREETS_SWEEP_MS);
-    this.tilesSweep.unref?.();
+    return this.networks.tidyStreetTiles();
   }
 
   onModuleDestroy(): void {
-    clearInterval(this.sweep);
-    clearInterval(this.tilesSweep);
+    this.networks.stop();
   }
 
   /**
    * Purpose: load a queued job's street tiles, unless the run no longer waits for them: stopped, paused, deleted,
    * or loaded already (by an earlier try of the job, or an earlier job of a run paused and resumed meanwhile).
    */
-  private async fromQueue(job: StreetsJob): Promise<void> {
-    const waiting = await this.db
-      .selectFrom("simulation.run")
-      .select("id")
-      .where("id", "=", job.runId)
-      .where("status", "=", "queued")
-      .where("job_id", "is", null)
-      .where(streetsNotLoaded)
-      .executeTakeFirst();
-    if (!waiting) return;
-    await this.prepareStreets(job.runId, job.projectId, job.kind, job.tiles, job.gbfsUrl, job.simulation);
+  private fromQueue(job: StreetsJob): Promise<void> {
+    return this.networks.fromQueue(job);
   }
 
-  /**
-   * Purpose: fail the runs that wait for their streets with no job to load them (a job lost with its process, or
-   * one that could not be queued). A run is failed when two sweeps in a row find it so, so a run whose job is
-   * being sent as the sweep looks is left alone.
-   */
-  private async failLost(): Promise<void> {
-    if (!this.jobs) return;
-    const rows = await this.db
-      .selectFrom("simulation.run")
-      .select("id")
-      .where("status", "=", "queued")
-      .where("job_id", "is", null)
-      .where("kind", "in", ["demand", "road", "simulation"])
-      .where(streetsNotLoaded)
-      .execute();
-    const lost = new Set<string>();
-    for (const { id } of rows) {
-      if (await this.jobs.pending(STREET_TILES_QUEUE, id)) continue;
-      if (!this.lostOnce.has(id)) {
-        lost.add(id);
-        continue;
-      }
-      this.log.warn(`run ${id}: its street tiles job ended without loading them; marking it failed`);
-      await this.db
-        .updateTable("simulation.run")
-        .set({ status: "failed", error: RESTARTED_WHILE_LOADING, finished_at: new Date(), progress: null })
-        .where("id", "=", id)
-        .where("status", "=", "queued")
-        .where("job_id", "is", null)
-        .execute();
-    }
-    this.lostOnce = lost;
+  /** See RunsQueue.failLost (runs/queue.ts). */
+  private failLost(): Promise<void> {
+    return this.runQueue.failLost();
   }
 
   /**
@@ -1194,7 +813,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * in the result. A simulation with a Ridership step has the street lines' tiles first (`roadTiles` of them,
    * with heights, for the road simulator) and then its zones' (`bikesFor`, also read for bike points).
    */
-  private async prepareStreets(
+  private prepareStreets(
     id: string,
     projectId: string,
     kind: "demand" | "road" | "simulation",
@@ -1202,191 +821,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
     gbfsUrl?: string,
     simulation?: { roadTiles: number; bikesFor?: [number, number][] },
   ): Promise<void> {
-    const roadCount = kind === "demand" ? 0 : (simulation?.roadTiles ?? tiles.length);
-    // This loading goes on while it is the run's newest and the run is still queued.
-    const me = {};
-    this.loading.set(id, me);
-    const mine = () => this.loading.get(id) === me;
-    const open = async () =>
-      mine() &&
-      (
-        await this.db
-          .selectFrom("simulation.run")
-          .select(["status", "cancel_requested"])
-          .where("id", "=", id)
-          .executeTakeFirst()
-      )?.status === "queued" &&
-      mine();
-    let failedTile: string | undefined;
-    // A simulation's Ridership step needs the zones' tiles after the street lines' ones. When one of them cannot
-    // load, or they make the streets too large, the simulation runs without the step and says why.
-    let ridershipDropped: string | undefined;
-    const started = Date.now();
-    this.log.log(`${kind} run ${id}: loading ${tiles.length} street tiles`);
-    try {
-      await this.db
-        .updateTable("simulation.run")
-        .set({ progress: JSON.stringify({ step: "streets", done: 0, of: tiles.length }) })
-        .where("id", "=", id)
-        .execute();
-      // The tiles go into one gzipped JSON list in order as they arrive, so the API holds them compressed, not
-      // the whole area's OSM XML at once.
-      const list = gzipList();
-      const put = list.put;
-      let next = 0;
-      let done = 0;
-      let stopped = false;
-      const worker = async () => {
-        for (let i = next++; i < tiles.length && !stopped; i = next++) {
-          const zoneTile = kind === "simulation" && i >= roadCount;
-          if (zoneTile && ridershipDropped) continue;
-          const [x, y] = tiles[i]!;
-          // The project's own OSM import where it has one, as the street line tool reads it; Overpass otherwise.
-          let xml: string;
-          try {
-            xml = await this.streets.tile(x, y, projectId);
-          } catch (e) {
-            if (zoneTile) {
-              // The list stops before the first missing tile, so the street lines' tiles, which come first, stay.
-              this.log.warn(`simulation run ${id}: zone tile ${TILE_ZOOM}/${x}/${y} failed: ${String(e)}`);
-              ridershipDropped ??= "the streets of the demand model's zones could not be loaded";
-              continue;
-            }
-            // Name the tile that failed and why in the log; the run's reason stays the same.
-            failedTile ??= `tile ${TILE_ZOOM}/${x}/${y} of ${tiles.length}: ${e instanceof Error ? e.message : String(e)}`;
-            throw e;
-          }
-          put(i, i >= roadCount ? xml : await this.roadTileHeights(xml, projectId));
-          done++;
-          if (done % 8 === 0 || done === tiles.length) {
-            if (!(await open())) stopped = true;
-            else
-              await this.db
-                .updateTable("simulation.run")
-                .set({ progress: JSON.stringify({ step: "streets", done, of: tiles.length }) })
-                .where("id", "=", id)
-                .execute();
-          }
-        }
-      };
-      let packed: Buffer;
-      try {
-        await Promise.all([worker(), worker(), worker(), worker()]);
-      } finally {
-        packed = await list.finish();
-      }
-      if (stopped || !(await open())) {
-        this.log.log(`${kind} run ${id}: stopped while its street tiles loaded`);
-        return;
-      }
-      this.log.log(
-        `${kind} run ${id}: ${tiles.length} street tiles loaded in ${Math.round((Date.now() - started) / 1000)} s`,
-      );
-      let bikes: Awaited<ReturnType<RunsService["demandBikes"]>> | undefined;
-      const bikeTiles = kind === "demand" ? tiles : ridershipDropped ? undefined : simulation?.bikesFor;
-      if (bikeTiles) {
-        await this.db
-          .updateTable("simulation.run")
-          .set({ progress: JSON.stringify({ step: "bikes" }) })
-          .where("id", "=", id)
-          .execute();
-        bikes = await this.demandBikes(bikeTiles, gbfsUrl, projectId);
-        if (!(await open())) return;
-      }
-      // A simulation keeps its rail network next to the street tiles.
-      const rail =
-        kind === "simulation"
-          ? (
-              JSON.parse(
-                (
-                  await this.db
-                    .selectFrom("simulation.run")
-                    .select("network")
-                    .where("id", "=", id)
-                    .executeTakeFirstOrThrow()
-                ).network,
-              ) as { rail?: string | null }
-            ).rail
-          : undefined;
-      // The run's network without its street tiles, which are kept once per distinct set (`street-tiles.ts`).
-      const networkOf = () =>
-        JSON.stringify({
-          ...(kind === "simulation" ? { rail: rail ?? null } : {}),
-          ...(kind === "simulation" && simulation ? { road_tiles: simulation.roadTiles } : {}),
-          ...(bikes && !ridershipDropped ? { bikes } : {}),
-        });
-      // The size the run's tiles and network had together when the tiles were base64 in the network: the limit
-      // a dense area is held to, as before.
-      const sizeOf = (gz: Buffer) => Math.ceil(gz.length / 3) * 4 + networkOf().length;
-      if (sizeOf(packed) > MAX_ROAD_NETWORK_CHARS && kind === "simulation" && roadCount < tiles.length) {
-        ridershipDropped ??= "the streets of the demand model's zones are too large for one run";
-        const road = (JSON.parse(gunzipSync(packed).toString()) as string[]).slice(0, roadCount);
-        packed = gzipSync(JSON.stringify(road));
-      }
-      if (sizeOf(packed) > MAX_ROAD_NETWORK_CHARS) {
-        await this.settle(
-          id,
-          "failed",
-          kind === "demand"
-            ? "the streets of the model area are too large for one demand run; use a smaller buffer or fewer lines"
-            : kind === "road"
-              ? "The streets along the street lines are too large for one road run."
-              : "The streets along the street lines are too large for one simulation.",
-        );
-        return;
-      }
-      // Loaded: the run waits for the worker ("Waiting") until it takes it. Only a queued run whose streets are not
-      // in yet takes them, so of two loadings only the first to finish queues the run.
-      if (!mine()) return;
-      const without = ridershipDropped ? await this.withoutRidership(id, ridershipDropped) : {};
-      const network = networkOf();
-      const tilesKept = packed;
-      const stored = await this.db.transaction().execute(async (tx) => {
-        const tilesId = await keepStreetTiles(tx, tilesKept);
-        return tx
-          .updateTable("simulation.run")
-          .set({ network, tiles_id: tilesId, ...without, ...(kind === "demand" ? {} : { progress: null }) })
-          .where("id", "=", id)
-          .where("status", "=", "queued")
-          .where(streetsNotLoaded)
-          .executeTakeFirst();
-      });
-      if (!Number(stored.numUpdatedRows)) {
-        this.log.log(`${kind} run ${id}: stopped while its street tiles loaded`);
-        return;
-      }
-      await this.enqueue(id);
-    } catch (e) {
-      const reason =
-        e instanceof OverpassError
-          ? "OpenStreetMap streets are unavailable right now; run it again in a moment"
-          : e instanceof ServiceUnavailableException
-            ? "the run could not be queued; try again in a moment"
-            : `the streets of the model area could not be loaded: ${e instanceof Error ? e.message : String(e)}`;
-      this.log.warn(`${kind} run ${id}: ${reason}${failedTile ? ` (${failedTile})` : ""}`);
-      // A loading replaced by a newer one leaves the run to it.
-      if (mine()) await this.settle(id, "failed", reason).catch(() => undefined);
-    } finally {
-      if (mine()) this.loading.delete(id);
-    }
-  }
-
-  /**
-   * Purpose: a simulation's input and lines without its demand model input, and with the note that says why,
-   * for a simulation whose Ridership step cannot run (`prepareStreets`).
-   */
-  private async withoutRidership(id: string, note: string): Promise<{ input: string; lines: string }> {
-    const row = await this.db
-      .selectFrom("simulation.run")
-      .select(["input", "lines"])
-      .where("id", "=", id)
-      .executeTakeFirstOrThrow();
-    const input = { ...(row.input as StoredInput), ridershipNote: note };
-    delete input.demand;
-    const lines = JSON.parse(row.lines) as Record<string, unknown>;
-    delete lines.demand;
-    delete lines.dwell_plan;
-    return { input: JSON.stringify(input), lines: JSON.stringify(lines) };
+    return this.networks.prepareStreets(id, projectId, kind, tiles, gbfsUrl, simulation);
   }
 
   /**
@@ -1395,87 +830,23 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * stations a feed lists are kept with the project each time it is read, so a saved project file carries them;
    * when the feed cannot be read, the kept stations are used and the note says from when they are.
    */
-  private async demandBikes(
+  private demandBikes(
     tiles: [number, number][],
     gbfsUrl?: string,
     projectId?: string,
   ): Promise<{ parking: [number, number][]; rental: [number, number][]; notes: string[] }> {
-    const parking = new Map<string, [number, number]>();
-    const rental = new Map<string, [number, number]>();
-    const add = (m: Map<string, [number, number]>, p: [number, number]) => m.set(`${p[0]},${p[1]}`, p);
-    let failed = 0;
-    let next = 0;
-    const worker = async () => {
-      for (let i = next++; i < tiles.length; i = next++) {
-        const [x, y] = tiles[i]!;
-        try {
-          const t = JSON.parse(await this.streets.bikeAccessTile(x, y)) as BikeAccess;
-          for (const p of t.parking) add(parking, p);
-          for (const p of t.rental) add(rental, p);
-        } catch {
-          failed++;
-        }
-      }
-    };
-    await Promise.all([worker(), worker(), worker(), worker()]);
-    const notes: string[] = [];
-    if (failed)
-      notes.push(
-        `bike parkings and shared-bike stations of ${failed} of ${tiles.length} OpenStreetMap tiles could not be loaded`,
-      );
-    if (gbfsUrl) {
-      const key = factKey.gbfs(gbfsUrl);
-      try {
-        const stations = await this.gbfs.stations(gbfsUrl);
-        for (const p of stations) add(rental, p);
-        if (!stations.length) notes.push("the GBFS feed lists no shared-bike stations");
-        else if (projectId)
-          await this.kept?.put(
-            projectId,
-            "facts",
-            key,
-            JSON.stringify({ url: gbfsUrl, readAt: new Date().toISOString(), stations } satisfies KeptGbfs),
-          );
-      } catch (e) {
-        const why = e instanceof GbfsError ? e.message : "the GBFS feed could not be read";
-        const kept = projectId ? keptGbfs(await this.kept?.get(projectId, "facts", key)) : null;
-        if (kept) {
-          for (const p of kept.stations) add(rental, p);
-          notes.push(
-            `${why}; the ${kept.stations.length} shared-bike stations kept with the project on ${kept.readAt.slice(0, 10)} were used`,
-          );
-        } else notes.push(why);
-      }
-    }
-    return { parking: [...parking.values()], rental: [...rental.values()], notes };
+    return this.networks.demandBikes(tiles, gbfsUrl, projectId);
   }
 
   /**
    * Purpose: the network texts to store for a new run, and what the list shows about them. A `run` network is
    * copied from a saved run of the same project (404 when there is none).
    */
-  private async resolveNetwork(
+  private resolveNetwork(
     projectId: string,
     n: RunNetwork,
   ): Promise<{ stored: StoredInput["network"]; network: string; lines: string }> {
-    if (n.kind === "example") return { stored: n, network: EXAMPLE_NETWORK, lines: "" };
-    if (n.kind === "files")
-      return {
-        stored: { kind: "files", topologyName: n.topologyName, linesName: n.linesName },
-        network: n.topology,
-        lines: n.lines,
-      };
-    const r = await this.db
-      .selectFrom("simulation.run")
-      .select(["input", "network", "lines"])
-      .where("project_id", "=", projectId)
-      .where("id", "=", n.runId)
-      .executeTakeFirst();
-    if (!r) throw new NotFoundException("the run to take the network from was not found in this project");
-    const kind = (r.input as StoredInput).network.kind;
-    if (kind === "demand" || kind === "line_design")
-      throw new BadRequestException(`a ${kind.replace("_", " ")} run has no railway network to run again`);
-    return { stored: (r.input as StoredInput).network, network: r.network, lines: r.lines };
+    return this.networks.resolveNetwork(projectId, n);
   }
 
   /**
@@ -1484,36 +855,11 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * when there is neither. The page's Design lines form starts from it.
    * Inputs: the caller (must be able to read the project) and the project.
    */
-  async designBasis(
+  designBasis(
     actor: ProjectActor,
     projectId: string,
   ): Promise<{ id: string; kind: "simulation" | "demand"; finishedAt: string | null } | null> {
-    await this.projects.authorize(actor, projectId, "read");
-    const latest = (kind: "simulation" | "demand") => {
-      let q = this.db
-        .selectFrom("simulation.run as r")
-        .innerJoin("simulation.run_file as f", (j) =>
-          j.onRef("f.run_id", "=", "r.id").on("f.name", "=", "od.omx"),
-        )
-        .select(["r.id", "r.finished_at"])
-        .where("r.project_id", "=", projectId)
-        .where("r.kind", "=", kind)
-        .where("r.status", "=", "done");
-      if (kind === "simulation")
-        q = q
-          .where(sql<string>`r.input -> 'simulation' -> 'scope' ->> 'kind'`, "=", "full")
-          .where(
-            sql<boolean>`coalesce((r.input -> 'simulation' -> 'checks' ->> 'ridership')::boolean, false)`,
-            "=",
-            true,
-          );
-      return q.orderBy("r.finished_at", "desc").limit(1).executeTakeFirst();
-    };
-    for (const kind of ["simulation", "demand"] as const) {
-      const r = await latest(kind);
-      if (r) return { id: r.id, kind, finishedAt: iso(r.finished_at) };
-    }
-    return null;
+    return this.networks.designBasis(actor, projectId);
   }
 
   /**
@@ -1522,247 +868,43 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    * project (404 when there is none, 400 when it is not finished or kept no trips). The worker reads that run's
    * bundle, streets and trips when it starts (`jobs/line_design.py`).
    */
-  private async designNetwork(
+  private designNetwork(
     projectId: string,
     p: LineDesignParams,
   ): Promise<{ stored: StoredInput["network"]; network: string; lines: string }> {
-    const r = await this.db
-      .selectFrom("simulation.run as r")
-      .leftJoin("simulation.run_file as f", (j) =>
-        j.onRef("f.run_id", "=", "r.id").on("f.name", "=", "od.omx"),
-      )
-      .select(["r.kind", "r.status", sql<boolean>`f.run_id IS NOT NULL`.as("trips")])
-      .where("r.project_id", "=", projectId)
-      .where("r.id", "=", p.demandRunId)
-      .executeTakeFirst();
-    if (!r || (r.kind !== "demand" && r.kind !== "simulation"))
-      throw new NotFoundException("no such demand run or simulation in this project");
-    if (r.status !== "done")
-      throw new BadRequestException(
-        r.kind === "simulation"
-          ? "the simulation has not finished; lines are designed from its trips"
-          : "the demand run has not finished; lines are designed from its trips",
-      );
-    if (r.kind === "simulation" && !r.trips)
-      throw new BadRequestException(
-        "the simulation kept no demand model trips: run a full simulation with Ridership on again",
-      );
-    return { stored: { kind: "line_design", demandRunId: p.demandRunId }, network: "", lines: "" };
+    return this.networks.designNetwork(projectId, p);
   }
 
   /**
    * Purpose: check that a road run's car matrix comes from a finished demand run of the same project (#286);
    * 404 when there is none, 400 when it has not finished.
    */
-  private async finishedDemandRun(projectId: string, runId: string): Promise<void> {
-    const r = await this.db
-      .selectFrom("simulation.run")
-      .select(["kind", "status"])
-      .where("project_id", "=", projectId)
-      .where("id", "=", runId)
-      .executeTakeFirst();
-    if (!r || r.kind !== "demand") throw new NotFoundException("no such demand run in this project");
-    if (r.status !== "done")
-      throw new BadRequestException("the demand run has not finished; the car matrix comes from its trips");
+  private finishedDemandRun(projectId: string, runId: string): Promise<void> {
+    return this.simulations.finishedDemandRun(projectId, runId);
   }
 
-  /**
-   * Purpose: hold an agent connection to its limit of runs at once (ADR-0035 §7). Serialised per connection
-   * with a transaction lock, so two calls at the same moment cannot both pass. 429 when the limit is reached.
-   */
-  private async holdToLimit(tx: Kysely<DB>, via: AgentVia): Promise<void> {
-    await sql`SELECT pg_advisory_xact_lock(hashtext(${"agent-runs:" + via.connectionId}))`.execute(tx);
-    const open = await tx
-      .selectFrom("simulation.run")
-      .select((eb) => eb.fn.countAll<string>().as("n"))
-      .where("agent_connection_id", "=", via.connectionId)
-      .where("status", "in", ["queued", "running"])
-      .executeTakeFirstOrThrow();
-    if (Number(open.n) >= via.maxOpen)
-      throw new HttpException(
-        `this agent connection already has ${open.n} runs queued or running (the limit is ${via.maxOpen}); wait for one to finish or cancel one`,
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
-    // The daily limits its person set (ADR-0035, agent extras): runs started, and worker minutes, in the last 24 hours.
-    const c = await tx
-      .selectFrom("agent.connection")
-      .select(["runs_per_day", "compute_minutes_per_day"])
-      .where("id", "=", via.connectionId)
-      .executeTakeFirst();
-    if (!c || (c.runs_per_day === null && c.compute_minutes_per_day === null)) return;
-    const used = await agentUsage(tx, via.connectionId);
-    if (c.runs_per_day !== null && used.runs >= c.runs_per_day)
-      throw new HttpException(
-        `this agent connection started ${used.runs} runs in the last 24 hours, and its daily limit is ${c.runs_per_day}; the person who connected it can change the limit under Connected agents`,
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
-    if (c.compute_minutes_per_day !== null && used.computeMinutes >= c.compute_minutes_per_day)
-      throw new HttpException(
-        `this agent connection's runs of the last 24 hours used ${used.computeMinutes} worker minutes, and its daily limit is ${c.compute_minutes_per_day}; the person who connected it can change the limit under Connected agents`,
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
+  /** See RunsQueue.holdToLimit (runs/queue.ts). */
+  private holdToLimit(tx: Kysely<DB>, via: AgentVia): Promise<void> {
+    return this.runQueue.holdToLimit(tx, via);
   }
 
-  /**
-   * Purpose: hold a person to MAX_OPEN_RUNS_PER_USER runs queued or running at once, started from the web app
-   * (security review: one member must not be able to fill the queue for everyone). Serialised per user like
-   * holdToLimit. 429 when the limit is reached.
-   */
-  private async holdUserToLimit(tx: Kysely<DB>, userId: string): Promise<void> {
-    await sql`SELECT pg_advisory_xact_lock(hashtext(${"user-runs:" + userId}))`.execute(tx);
-    const open = await tx
-      .selectFrom("simulation.run")
-      .select((eb) => eb.fn.countAll<string>().as("n"))
-      .where("created_by", "=", userId)
-      .where("agent_connection_id", "is", null)
-      .where("status", "in", ["queued", "running"])
-      .executeTakeFirstOrThrow();
-    if (Number(open.n) >= MAX_OPEN_RUNS_PER_USER)
-      throw new HttpException(
-        `you already have ${open.n} runs queued or running (the limit is ${MAX_OPEN_RUNS_PER_USER}); wait for one to finish or stop one`,
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
+  /** See RunsQueue.holdUserToLimit (runs/queue.ts). */
+  private holdUserToLimit(tx: Kysely<DB>, userId: string): Promise<void> {
+    return this.runQueue.holdUserToLimit(tx, userId);
   }
 
-  /** Purpose: queue a stored run. 503 when the queue cannot be reached: the run is then settled as failed. */
-  private async enqueue(id: string): Promise<void> {
-    try {
-      const jobId = await this.queue.send({ runId: id });
-      await this.db.updateTable("simulation.run").set({ job_id: jobId }).where("id", "=", id).execute();
-    } catch (e) {
-      this.log.error(`could not queue run ${id}: ${e instanceof Error ? e.message : String(e)}`);
-      await this.settle(id, "failed", "the run could not be queued; try again in a moment");
-      throw new ServiceUnavailableException("the background worker queue cannot be reached; try again");
-    }
+  /** See RunsQueue.enqueue (runs/queue.ts). */
+  private enqueue(id: string): Promise<void> {
+    return this.runQueue.enqueue(id);
   }
 
-  private query() {
-    return this.db
-      .selectFrom("simulation.run as r")
-      .leftJoin("iam.user as u", "u.id", "r.created_by")
-      .leftJoin("agent.connection as c", "c.id", "r.agent_connection_id")
-      .select([
-        "c.name as agent_name",
-        "r.id",
-        "r.kind",
-        "r.status",
-        "r.input",
-        "r.error",
-        "r.cancel_requested",
-        "r.pause_requested",
-        "r.job_id",
-        "r.created_by",
-        "u.display_name as created_by_name",
-        "r.created_at",
-        "r.started_at",
-        "r.finished_at",
-      ]);
+  /** See RunsQueue.reconcile (runs/queue.ts). */
+  private reconcile(rows: Parameters<RunsQueue["reconcile"]>[0]): Promise<void> {
+    return this.runQueue.reconcile(rows);
   }
 
-  private summary(r: {
-    id: string;
-    kind: RunKind;
-    agent_name: string | null;
-    status: RunStatus;
-    input: unknown;
-    error: string | null;
-    cancel_requested: boolean;
-    pause_requested: boolean;
-    created_by: string | null;
-    created_by_name: string | null;
-    created_at: Date;
-    started_at: Date | null;
-    finished_at: Date | null;
-    result?: unknown;
-  }): RunSummary {
-    const input = r.input as StoredInput;
-    return {
-      id: r.id,
-      kind: r.kind,
-      status: r.status,
-      network: input.network,
-      params: input.params,
-      sweep: input.sweep,
-      ...(input.design ? { design: input.design, objectives: input.objectives ?? [] } : {}),
-      ...(input.plan ? { plan: shownPlan(input.plan) } : {}),
-      ...(input.lineDesignParams ? { lineDesignParams: input.lineDesignParams } : {}),
-      ...(input.simulation ? { simulation: input.simulation } : {}),
-      ...(r.kind === "simulation" ? { tag: input.tag ?? null } : {}),
-      agent: r.agent_name,
-      // A failed simulation keeps its finished steps, but their verdict is not the run's.
-      verdict: r.status === "failed" ? null : runVerdict(r.result),
-      error: r.error,
-      cancelRequested: r.cancel_requested,
-      pauseRequested: r.pause_requested,
-      createdBy: r.created_by ? { id: r.created_by, displayName: r.created_by_name } : null,
-      createdAt: r.created_at.toISOString(),
-      startedAt: iso(r.started_at),
-      finishedAt: iso(r.finished_at),
-    };
-  }
-
-  /**
-   * Purpose: settle runs whose job ended without the worker settling them: pg-boss failed the job after the
-   * worker stopped beating (a crash, a restart), or deleted it. A simulation that was running is paused
-   * instead, so Resume goes on from its last finished step. Runs whose job is still queued or running are
-   * left alone. Mutates the rows it settles, so the caller's answer is current.
-   */
-  private async reconcile(
-    rows: {
-      id: string;
-      kind: RunKind;
-      status: RunStatus;
-      job_id: string | null;
-      error: string | null;
-      finished_at: Date | null;
-    }[],
-  ): Promise<void> {
-    const open = rows.filter((r) => (r.status === "queued" || r.status === "running") && r.job_id);
-    if (!open.length) return;
-    let states: Map<string, JobState>;
-    try {
-      states = await this.queue.states(open.map((r) => r.job_id!));
-    } catch {
-      return;
-    }
-    for (const r of open) {
-      const s = states.get(r.job_id!);
-      if (s === "created" || s === "retry" || s === "active") continue;
-      // A completed job settled its run; read the run again rather than guess (the worker settles the run
-      // before the job, so this only happens in the instant between the two writes).
-      if (s === "completed") continue;
-      if (r.kind === "simulation" && r.status === "running" && (await this.pauseStopped(r.id))) {
-        r.status = "paused";
-        r.error = SIMULATION_STOPPED;
-        continue;
-      }
-      if (await this.settle(r.id, "failed", WORKER_STOPPED)) {
-        r.status = "failed";
-        r.error = WORKER_STOPPED;
-        r.finished_at = new Date();
-      }
-    }
-  }
-
-  /** Purpose: pause a running simulation whose worker stopped. Output: whether it was still running. */
-  private async pauseStopped(id: string): Promise<boolean> {
-    const r = await this.db
-      .updateTable("simulation.run")
-      .set({ status: "paused", progress: null, pause_requested: false, error: SIMULATION_STOPPED })
-      .where("id", "=", id)
-      .where("status", "=", "running")
-      .executeTakeFirst();
-    return Number(r.numUpdatedRows) > 0;
-  }
-
-  /** Purpose: settle a run that is still open. Output: whether it was open. */
-  private async settle(id: string, status: "failed" | "cancelled", error: string | null): Promise<boolean> {
-    const r = await this.db
-      .updateTable("simulation.run")
-      .set({ status, error, finished_at: new Date() })
-      .where("id", "=", id)
-      .where("status", "in", ["queued", "running"])
-      .executeTakeFirst();
-    return Number(r.numUpdatedRows) > 0;
+  /** See RunsQueue.settle (runs/queue.ts). */
+  private settle(id: string, status: "failed" | "cancelled", error: string | null): Promise<boolean> {
+    return this.runQueue.settle(id, status, error);
   }
 }

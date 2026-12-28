@@ -58,8 +58,10 @@ export type SimulatorPanelProps = {
   editable: boolean;
   /** Works out the tabs' results from the scenario as drawn when out of date (Run starts it). */
   onCalculate?: () => void;
-  /** While the tabs' results are worked out: its progress bar with Cancel, shown above the Run options. */
+  /** While the tabs' results are worked out: its progress, with Cancel, as a job line in the message console. */
   calcProgress?: ReactNode;
+  /** The full simulation of the scenario shown whose riders the Tables tab reads; null: none. */
+  tablesRun?: string | null;
   onTab: (t: Tab) => void;
   map: P<typeof SimLabTest>["map"];
   preferences: PreferencesDoc | null;
@@ -119,6 +121,7 @@ export function SimulatorPanel({
   editable,
   onCalculate,
   calcProgress,
+  tablesRun = null,
   onTab,
   map,
   preferences,
@@ -153,12 +156,13 @@ export function SimulatorPanel({
   return (
     <LoadingScreen>
       <ReplayNetwork.Provider value={network}>
-        {calcProgress && <div className="px-4 pt-3 md:px-5">{calcProgress}</div>}
+        {calcProgress}
         <SimLabTest
           api={simulations}
           {...(onSimulations ? { onSaved: onSimulations } : {})}
           canRun={editable}
           {...(onCalculate ? { onCalculate } : {})}
+          tablesRun={tablesRun}
           map={map}
           railway={railway}
           preferences={preferences}

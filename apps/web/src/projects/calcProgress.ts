@@ -92,3 +92,6 @@ export function forgetCalcProgress() {
   counted = new WeakSet();
   set(IDLE);
 }
+
+/** Purpose: whether the last calculation was cancelled (work that ends with it then fails for that reason). */
+export const calculationsCancelled = () => now.cancelled;

@@ -11,6 +11,14 @@ export const resultsSw = {
   "results.saveFailed": "Haikuweza kuhifadhiwa pamoja na mradi: {error}",
   "results.notCalculated": "Bado haijakokotolewa: hakuna kilichokokotolewa kutoka kwa reli hii bado.",
   "results.calculate": "Kokotoa",
+  "results.noRun":
+    "Bado hakuna uigaji kamili wa {scenario}: idadi ya abiria inatoka kwenye makadirio ya fomula hadi mmoja uendeshwe.",
+  "results.openSimLab": "Fungua Sim Lab",
+  "results.fromRun": "Idadi ya abiria kutoka uigaji kamili wa {when}.",
+  "results.fromOlderRun":
+    "Idadi ya abiria kutoka kwa uigaji kamili wa {when}, uliochaguliwa katika Sim Lab (si wa karibuni zaidi).",
+  "results.changedSinceRun":
+    "Mradi umebadilika tangu uigaji kamili wa {when}: uendeshe tena katika Sim Lab ili kusasisha majedwali.",
   "results.calculating": "Inakokotoa",
   "results.step.railway": "Inajenga reli",
   "results.step.service": "Inapanga huduma ya siku za kazi",
