@@ -423,14 +423,14 @@ export function Workspace({
   const railLines = drawings.doc<Timetable>("rail-timetable");
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
   const setups = drawings.doc<StreetSetup[]>("street-setups") ?? NO_SETUPS;
-  // The project's ridership is the riders of the latest full simulation with a Ridership step (the server's tables
-  // take the same, `ProjectRunsService.simulatedRidership`).
+  // The ridership is the riders of the latest full simulation of the scenario shown with a Ridership step, so
+  // switching scenario switches it (the server's tables take the base scenario's, `RunsService.latestRidership`).
   const riderSims = useMemo(
     () =>
-      riderSimulations(simulationList)
+      riderSimulations(simulationList, scenarios.shown)
         .slice(0, 3)
         .map((r) => ({ id: r.id, finishedAt: r.finishedAt })),
-    [simulationList],
+    [simulationList, scenarios.shown],
   );
   const riderSimsKey = riderSims.map((r) => r.id).join(",");
   const [simRiders, setSimRiders] = useState<{

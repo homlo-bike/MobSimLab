@@ -629,8 +629,8 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
           "The Tables tab's benefit estimate of the project, worked out now from its saved data as the benefit tables " +
           "work it out after Recalculate: each station's zone (people, jobs, students from OpenStreetMap buildings and " +
           "places, WorldPop and the GIS tab's regions), the travel times with and without each line from the journey " +
-          "planner, the cost estimate's spending, and the riders of the latest full simulation's Ridership step " +
-          "once one has run. Gives a row per line, per mode and the total with every metric as low, medium and high " +
+          "planner, the cost estimate's spending, and the riders of the Ridership step of the base scenario's " +
+          "latest full simulation once one has run. Gives a row per line, per mode and the total with every metric as low, medium and high " +
           "(10th, 50th, 90th percentile of a seeded Monte Carlo; ridership_daily is weekday riders), each line's " +
           "weekday boardings per station, the currency and country, and notes on what was left out. Takes up to a " +
           "few minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",

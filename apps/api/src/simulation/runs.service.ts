@@ -853,11 +853,13 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
   }
 
   /**
-   * Purpose: the riders of the project's latest finished full simulation asked for them: the demand model's whole
-   * result, saved as the simulation's part `ridership-result`, as the project's ridership. Of the three newest
-   * finished full simulations with Ridership checked, the first whose step saved riders that can be read (one
-   * whose step could not run has none); a test of one period (quick estimate) never counts. The page takes the
-   * same (`riderSimulations`). Null when none has riders; a part that cannot be read is passed over and logged.
+   * Purpose: the riders of the latest finished full simulation of the project's base scenario asked for them: the
+   * demand model's whole result, saved as the simulation's part `ridership-result`, as the project's ridership.
+   * Of the three newest finished full simulations of that scenario with Ridership checked, the first whose step
+   * saved riders that can be read (one whose step could not run has none); a test of one period (quick estimate)
+   * never counts, nor does a simulation of another scenario or one from before runs had tags. The page takes the
+   * same for the scenario it shows
+   * (`riderSimulations`). Null when none has riders; a part that cannot be read is passed over and logged.
    * Inputs: the caller (must be able to read the project) and the project.
    */
   async latestRidership(
@@ -865,11 +867,14 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
     projectId: string,
   ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
     await this.projects.authorize(actor, projectId, "read");
+    const base = await this.baseScenario(actor, projectId);
+    const tagId = sql<string | null>`r.input -> 'tag' ->> 'id'`;
     const rows = await this.db
       .selectFrom("simulation.run as r")
       .leftJoin("simulation.run_replay_part as p", (j) =>
         j.onRef("p.run_id", "=", "r.id").on("p.part", "=", "ridership-result"),
       )
+      .where(tagId, "=", base)
       .select(["r.id", "r.finished_at", "p.data"])
       .where("r.project_id", "=", projectId)
       .where("r.kind", "=", "simulation")
@@ -1333,6 +1338,16 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       });
     else await this.enqueue(id);
     return this.get(actor, projectId, id);
+  }
+
+  /**
+   * Purpose: the project's base scenario (web `features/scenarios/model.ts` `baseOf`): the one the project's own
+   * drawings are, `DEFAULT_SCENARIO` when the project never made a scenario.
+   */
+  private async baseScenario(actor: ProjectActor, projectId: string): Promise<string> {
+    const doc = (await this.projects.drawings(actor, projectId, "scenarios")).scenarios?.doc as
+      { base?: unknown } | undefined;
+    return typeof doc?.base === "string" && doc.base ? doc.base : DEFAULT_SCENARIO;
   }
 
   /**
