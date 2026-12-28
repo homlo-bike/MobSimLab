@@ -2,6 +2,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { type Logger, NotFoundException } from "@nestjs/common";
 import { sql } from "kysely";
 import { type Database, type RunKind, type RunStatus } from "../../db/database";
+import { assumptionsReport } from "../../agents/report";
 import { type ProjectActor, ProjectsService } from "../../projects/projects.service";
 import { type RunsQueue } from "./queue";
 import {
@@ -101,6 +102,90 @@ export class RunsRead {
       }
     }
     return null;
+  }
+
+  /**
+   * Purpose: the run record of a simulation: what went in and what it did, as one JSON document to keep with a
+   * report, so its results can be explained and repeated. It holds the run (who started it, when, how it ended),
+   * the scenario it ran, the app's version, the version of each saved part of the project, the settings and the
+   * steps asked for and done, and the assumptions the project changed from the library (with the library's value
+   * and sources; a plugin's own values are only in `preferences`). A simulation started before runs kept their
+   * record has the run, the scenario and the steps only, and says so.
+   * Inputs: the caller (must be able to read the project), the project and the simulation. 404 when it is not a
+   * simulation of the project.
+   */
+  async runRecord(actor: ProjectActor, projectId: string, runId: string): Promise<Record<string, unknown>> {
+    const run = await this.get(actor, projectId, runId);
+    if (run.kind !== "simulation") throw new NotFoundException("the project has no such simulation run");
+    const row = await this.db
+      .selectFrom("simulation.run")
+      .select(["input"])
+      .where("id", "=", runId)
+      .where("project_id", "=", projectId)
+      .executeTakeFirstOrThrow();
+    const input = row.input as StoredInput;
+    const project = await this.projects.get(actor, projectId);
+    const record = input.record ?? null;
+    const result = (run.result ?? {}) as { steps_done?: unknown; failed_step?: unknown };
+    const changed = record ? await this.changedAssumptions(record.preferences, project.modes) : null;
+    return {
+      format: "mobsimlab-run-record",
+      format_version: 1,
+      ...(record
+        ? {}
+        : {
+            note: "This simulation started before runs kept their record: only the run, its scenario and its steps are known.",
+          }),
+      project: { id: project.id, name: project.name, modes: project.modes },
+      scenario: run.tag ?? null,
+      run: {
+        id: run.id,
+        status: run.status,
+        verdict: run.verdict,
+        error: run.error,
+        started_by: run.createdBy?.displayName ?? null,
+        agent: run.agent,
+        created_at: run.createdAt,
+        started_at: run.startedAt,
+        finished_at: run.finishedAt,
+      },
+      app_version: record?.app_version ?? null,
+      drawings: record?.drawings ?? null,
+      settings: { simulation: input.simulation ?? null, params: input.params, network: input.network.kind },
+      steps: {
+        asked: input.simulation?.checks ?? null,
+        done: Array.isArray(result.steps_done) ? result.steps_done : null,
+        failed: typeof result.failed_step === "string" ? result.failed_step : null,
+        ...(input.ridershipNote ? { ridership_note: input.ridershipNote } : {}),
+      },
+      assumptions_changed: changed,
+      preferences: record?.preferences ?? null,
+    };
+  }
+
+  /**
+   * Purpose: the assumptions a run's preference values change from the library, as the assumptions report gives
+   * them (label, unit, value, the library's value and its sources). Null when the report module was not built
+   * (the record still has the values themselves).
+   */
+  private async changedAssumptions(preferences: Record<string, unknown> | null, modes: readonly string[]) {
+    try {
+      const report = await assumptionsReport({ values: preferences ?? {} }, modes, []);
+      return report.lines
+        .filter((l) => l.changed)
+        .map((l) => ({
+          preference_id: l.preference_id,
+          label: l.label,
+          mode: l.mode,
+          unit: l.unit,
+          value: l.value,
+          library: l.library,
+          sources: l.sources,
+        }));
+    } catch (e) {
+      this.log.warn(`run record: the assumptions report could not be made: ${String(e)}`);
+      return null;
+    }
   }
 
   /**

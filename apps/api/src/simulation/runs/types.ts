@@ -255,6 +255,19 @@ export interface StoredInput {
   ridershipNote?: string;
   /** Simulations: the project scenario (stage) it ran; kept as it was when the run started. */
   tag?: RunTag;
+  /** Simulations: what else went in, kept when the run started (the run record). */
+  record?: RunRecordInput;
+}
+
+/**
+ * What went into a simulation besides its settings, kept when it started, so its results can be explained and
+ * repeated (the run record, `RunsRead.runRecord`): the app's version, the version of each of the project's saved
+ * parts, and the project's preference values (the assumptions it changed from the library).
+ */
+export interface RunRecordInput {
+  app_version: string;
+  drawings: { kind: string; version: number; saved_at: string | null }[];
+  preferences: Record<string, unknown> | null;
 }
 
 /** A file a run saved next to its result. */

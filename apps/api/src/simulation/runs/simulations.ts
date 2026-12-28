@@ -1,5 +1,7 @@
 import { BadRequestException, NotFoundException } from "@nestjs/common";
 import { AuditService, projectChain } from "../../audit/audit.service";
+import { sql } from "kysely";
+import { BUILD_INFO } from "../../config/build-info";
 import { type Database } from "../../db/database";
 import { type ProjectActor, ProjectsService } from "../../projects/projects.service";
 import {
@@ -8,6 +10,7 @@ import {
   MAX_DEMAND_TILES,
   type NewSimulationRun,
   type RunDetail,
+  type RunRecordInput,
   type RunTag,
   type StoredInput,
   agentNote,
@@ -64,6 +67,7 @@ export class RunsSimulations {
     const tiles = simulationTiles(roadTiles, demand ? zoneTiles : []);
     const rail = input.network ? await this.networks.resolveNetwork(projectId, input.network) : null;
     const tag = input.tag ? await this.projectTag(actor, projectId, input.tag) : null;
+    const record = await this.recordOf(projectId);
     const stored: StoredInput = {
       network: rail?.stored ?? { kind: "none" },
       params: input.params,
@@ -83,6 +87,7 @@ export class RunsSimulations {
         : {}),
       ...(ridershipNote ? { ridershipNote } : {}),
       ...(tag ? { tag } : {}),
+      record,
     };
     const id = await this.db.transaction().execute(async (tx) => {
       if (via) await this.runQueue.holdToLimit(tx, via);
@@ -148,6 +153,37 @@ export class RunsSimulations {
       });
     else await this.runQueue.enqueue(id);
     return this.reads.get(actor, projectId, id);
+  }
+
+  /**
+   * Purpose: what goes into a simulation besides its settings, for its run record: the app's version, the version
+   * and save time of each of the project's saved parts, and its preference values (only those the project changed
+   * are kept in its preferences). Inputs: the project (the caller was let in already).
+   */
+  private async recordOf(projectId: string): Promise<RunRecordInput> {
+    const rows = await this.db
+      .selectFrom("project.drawing")
+      .select([
+        "kind",
+        "version",
+        "updated_at",
+        sql<Record<string, unknown> | null>`case when kind = 'preferences' then doc -> 'values' end`.as(
+          "values",
+        ),
+      ])
+      .where("project_id", "=", projectId)
+      .orderBy("kind")
+      .execute();
+    const prefs = rows.find((r) => r.kind === "preferences")?.values;
+    return {
+      app_version: BUILD_INFO.version,
+      drawings: rows.map((r) => ({
+        kind: r.kind,
+        version: r.version,
+        saved_at: r.updated_at ? new Date(r.updated_at).toISOString() : null,
+      })),
+      preferences: prefs && typeof prefs === "object" && !Array.isArray(prefs) ? prefs : null,
+    };
   }
 
   /**

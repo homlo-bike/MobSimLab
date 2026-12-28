@@ -19039,6 +19039,59 @@
         ]
       }
     },
+    "/api/projects/{id}/simulation-runs/{runId}/record": {
+      "get": {
+        "operationId": "Runs_record",
+        "tags": [
+          "Simulation runs"
+        ],
+        "summary": "A simulation's run record",
+        "description": "What went into a simulation and what it did, as one JSON document: the run, its scenario, the app's version, the version of each saved part of the project, the settings, the steps asked for and done, and the assumptions the project changed from the library. Sent as a file to download.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
     "/api/projects/{id}/simulation-runs/{runId}/replay": {
       "get": {
         "operationId": "Runs_replay",

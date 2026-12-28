@@ -480,6 +480,81 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
     }
   });
 
+  it("keeps what went into a simulation, and sends its run record as a file to every member", async () => {
+    const su = await db.superuser();
+    try {
+      await as("alice").put(`/api/projects/${project}/drawings/preferences`, {
+        doc: { values: { "street.mixed_traffic_delay_share": 0.4 } },
+        baseVersion: null,
+      });
+      const res = await as("alice").post(runs(), {
+        kind: "simulation",
+        network: { kind: "example" },
+        params: { stability_runs: 1 },
+        plan: {
+          mode: "date",
+          day_types: Object.fromEntries(
+            ["weekday", "saturday", "sunday", "holiday"].map((d) => [
+              d,
+              {
+                from_s: 25200,
+                to_s: 32400,
+                per_day: {
+                  vehicle_km: 1,
+                  vehicle_hours: 1,
+                  passengers: null,
+                  energy_kwh: null,
+                  operating_cost: 1,
+                },
+              },
+            ]),
+          ),
+          periods: [{ label: "2027-05-01", counts: { holiday: 1 }, share_of_year: 1 / 365 }],
+          fixed_per_year: { operating_cost: null },
+          currency: null,
+        },
+        simulation: {
+          scope: { kind: "full" },
+          checks: { max_capacity: true, ridership: false, street_peaks: false, conflicts: false },
+          periods: [{ id: "am", ...AM }],
+          street_peaks: [],
+        },
+        scenario: null,
+      });
+      expect(res.status).toBe(201);
+      const id = res.body.run.id as string;
+      await waitFor(id);
+      const record = await as("bob").get(`${runs()}/${id}/record`);
+      expect(record.status).toBe(200);
+      expect(record.headers["content-disposition"]).toBe(`attachment; filename="run-record-${id}.json"`);
+      expect(record.body).toMatchObject({
+        format: "mobsimlab-run-record",
+        project: { id: project, modes: ["metro"] },
+        run: { id },
+        preferences: { "street.mixed_traffic_delay_share": 0.4 },
+        steps: { asked: { max_capacity: true, ridership: false, street_peaks: false, conflicts: false } },
+      });
+      expect(typeof record.body.app_version).toBe("string");
+      expect(record.body.drawings).toContainEqual(expect.objectContaining({ kind: "preferences" }));
+      expect(record.body.note).toBeUndefined();
+      // A simulation from before runs kept their record says so, with what is known.
+      await su.query(`UPDATE simulation.run SET input = input - 'record' WHERE id = $1`, [id]);
+      const old = (await as("bob").get(`${runs()}/${id}/record`)).body;
+      expect(old.note).toMatch(/before runs kept their record/);
+      expect(old).toMatchObject({
+        run: { id },
+        drawings: null,
+        preferences: null,
+        assumptions_changed: null,
+      });
+      // Someone outside the project gets nothing.
+      expect((await as("dave").get(`${runs()}/${id}/record`)).status).toBe(404);
+      await as("alice").del(`${runs()}/${id}`);
+    } finally {
+      await su.end();
+    }
+  });
+
   it("stops a run that is cancelled, and keeps what it found", async () => {
     const res = await as("alice").post(runs(), {
       kind: "capacity",

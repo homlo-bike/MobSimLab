@@ -687,6 +687,11 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
     return this.reads.replayPart(actor, projectId, runId, part);
   }
 
+  /** Purpose: the run record of a simulation (`RunsRead.runRecord`). 404 when it is not one of the project's. */
+  runRecord(actor: ProjectActor, projectId: string, runId: string): Promise<Record<string, unknown>> {
+    return this.reads.runRecord(actor, projectId, runId);
+  }
+
   /**
    * Purpose: the track layout (rail topology) a simulation ran on, as saved with the run (`network.rail`), gzipped,
    * so its replay draws the trains on the very railway they moved on without building the drawing again.

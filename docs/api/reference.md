@@ -3397,6 +3397,21 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 
 Answer `200` (application/json): OK.
 
+### `GET /api/projects/{id}/simulation-runs/{runId}/record`
+
+A simulation's run record
+
+What went into a simulation and what it did, as one JSON document: the run, its scenario, the app's version, the version of each saved part of the project, the settings, the steps asked for and done, and the assumptions the project changed from the library. Sent as a file to download.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `runId` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
 ### `GET /api/projects/{id}/simulation-runs/{runId}/replay`
 
 The replay of a road run

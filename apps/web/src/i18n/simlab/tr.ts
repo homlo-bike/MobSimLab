@@ -44,6 +44,7 @@ export const simlabTr: Record<keyof typeof simlabEn, string> = {
   "simlab.saved": "Kayıtlı simülasyonlar",
   "simlab.showInTables": "Tablolarda göster",
   "simlab.shownInTables": "Tablolarda gösteriliyor",
+  "simlab.runRecord": "Çalıştırma kaydı",
   "simlab.none": "Henüz kayıtlı simülasyon yok.",
   "simlab.tag": "Senaryo: {name}",
   "simlab.tagHidden": "Harita bu simülasyonun senaryosuna, {name}, geçemiyor: arşivlenmiş ya da silinmiş.",

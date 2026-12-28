@@ -50,6 +50,8 @@ import type { SignalCorridor } from "../signal-plan/types";
 import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { RUN_STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
+import { downloadText } from "../timetables/departures";
+import { STATIC_VIEWER } from "../../static/mode";
 import { CloseIcon, StopIcon, SyncIcon, TrashIcon } from "../../shell/icons";
 import { ConsoleLine, ConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
 import { useReportChecks } from "../../shell/checks";
@@ -710,16 +712,40 @@ export function SimLabTest({
                   statusText={statusText}
                   open={(r) => void openRun(r.id)}
                   after={(r) => (
-                    <TablesSource
-                      run={r}
-                      shown={r.id === tablesRun}
-                      choose={
-                        scenarios?.editable && canChoose(r.id)
-                          ? () => scenarios.setSource(scenarios.shown, r.id === sources[0]?.id ? null : r.id)
-                          : null
-                      }
-                      name={`${label(r)} · ${r.finishedAt ? when(r.finishedAt) : ""}`}
-                    />
+                    <>
+                      <TablesSource
+                        run={r}
+                        shown={r.id === tablesRun}
+                        choose={
+                          scenarios?.editable && canChoose(r.id)
+                            ? () =>
+                                scenarios.setSource(scenarios.shown, r.id === sources[0]?.id ? null : r.id)
+                            : null
+                        }
+                        name={`${label(r)} · ${r.finishedAt ? when(r.finishedAt) : ""}`}
+                      />
+                      {!isGoing(r) && api && !STATIC_VIEWER && (
+                        <button
+                          type="button"
+                          className="btn mt-1 min-h-9 text-xs"
+                          data-run-record={r.id}
+                          aria-label={`${t("simlab.runRecord")}: ${label(r)} · ${r.finishedAt ? when(r.finishedAt) : ""}`}
+                          onClick={() =>
+                            void api.record(r.id).then(
+                              (rec) =>
+                                downloadText(
+                                  `run-record-${r.id}.json`,
+                                  JSON.stringify(rec, null, 2),
+                                  "application/json",
+                                ),
+                              (e: unknown) => setError(message(e)),
+                            )
+                          }
+                        >
+                          {t("simlab.runRecord")}
+                        </button>
+                      )}
+                    </>
                   )}
                 />
               )}
