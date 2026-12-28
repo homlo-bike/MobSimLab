@@ -651,12 +651,16 @@ function PreferencesLayout({
     if (first) choose(first.id);
   };
   // Opened from a link in another tab: the section it names takes keyboard focus, at its heading when it has one.
+  // The section's box is scrolled to (its scroll margin keeps it clear of the sticky navigation on phones).
+  const shownId = useRef(current?.id);
+  shownId.current = current?.id;
   useEffect(() => {
     if (!focusOnShow.delete(projectId)) return;
-    const id = lastSection.get(projectId);
-    focusWhenShown(() => {
-      const body = id ? bodies.current.get(id) : undefined;
-      return body?.querySelector<HTMLElement>("h2, h3") ?? body ?? null;
+    return focusWhenShown(() => {
+      const body = shownId.current ? bodies.current.get(shownId.current) : undefined;
+      if (!body) return null;
+      const scroll = body.parentElement ?? body;
+      return { focus: body.querySelector<HTMLElement>("h2, h3") ?? body, scroll };
     });
   }, [projectId]);
   useEffect(() => {

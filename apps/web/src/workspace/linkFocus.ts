@@ -8,24 +8,41 @@
 const TRIES = 50;
 const TRY_MS = 100;
 
+/** Where a link lands: the element to focus, and the one to scroll into view (its box, with its scroll margin). */
+export interface LinkTarget {
+  focus: HTMLElement;
+  scroll?: HTMLElement;
+}
+
 /**
  * Purpose: scroll a part of the page into view and focus it once it is there.
- * Inputs: a function that finds the element (null until it shows). Side effects: polls for up to five seconds;
- * an element that cannot take focus gets tabIndex -1 first.
+ * Inputs: a function that finds it (null until it shows), and one that finds what to use instead when it never
+ * shows (such as the panel's box when its content failed to load).
+ * Output: a function that stops waiting (for an effect's cleanup, so focus does not jump once the person has moved
+ * on). Side effects: polls for up to five seconds; an element that cannot take focus gets tabIndex -1 first.
  */
-export function focusWhenShown(find: () => HTMLElement | null): void {
+export function focusWhenShown(
+  find: () => LinkTarget | null,
+  fallback?: () => LinkTarget | null,
+): () => void {
   let tries = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const land = ({ focus, scroll = focus }: LinkTarget) => {
+    if (!focus.hasAttribute("tabindex")) focus.tabIndex = -1;
+    scroll.scrollIntoView?.({ block: "start" });
+    focus.focus({ preventScroll: true });
+  };
   const step = () => {
-    const el = find();
-    if (!el) {
-      if (++tries < TRIES) setTimeout(step, TRY_MS);
-      return;
+    const target = find();
+    if (target) return land(target);
+    if (++tries < TRIES) timer = setTimeout(step, TRY_MS);
+    else {
+      const instead = fallback?.();
+      if (instead) land(instead);
     }
-    if (!el.hasAttribute("tabindex")) el.tabIndex = -1;
-    el.scrollIntoView?.({ block: "start" });
-    el.focus({ preventScroll: true });
   };
   step();
+  return () => clearTimeout(timer);
 }
 
 /** When "Open GIS › Population" was pressed (ms), so the GIS tab brings its Population panel into view. */
