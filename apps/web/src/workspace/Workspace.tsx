@@ -9,6 +9,7 @@ import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResult
 import { useScenarioRiders } from "./useScenarioRiders";
 import { useNetworkData } from "./useNetworkData";
 import { useLiveProject } from "./useLiveProject";
+import { useWorkspaceTabs } from "./useWorkspaceTabs";
 import { useVersionPreview } from "./useVersionPreview";
 import { ResultsStaleNotice, WorkspaceNotices } from "./WorkspaceNotices";
 import { useRunTimetable } from "./useRunTimetable";
@@ -17,7 +18,6 @@ import { useStoryMap } from "./useStoryMap";
 import { useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
 import { useTableEstimates } from "./useTableEstimates";
-import { BottomTabs, TopTabs } from "./WorkspaceTabs";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
@@ -37,21 +37,10 @@ import {
 import { forgetSetups, loadSetups } from "../features/street-setup/model";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
 import { useI18n } from "../i18n/i18n";
-import type { MessageKey } from "../i18n/messages";
 import type { PluginLinesDoc } from "../kits/saved";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { pluginTabs } from "../plugins/registry";
 import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
-import {
-  CargoBikeIcon,
-  GearIcon,
-  LayersIcon,
-  PenIcon,
-  PlayIcon,
-  SchematicIcon,
-  StoryIcon,
-  TableIcon,
-} from "../shell/icons";
 import { usePeerNavigation, WorkspaceTopBar } from "./WorkspaceTopBar";
 import { WorkspaceChecks } from "./WorkspaceChecks";
 import { VersionHistory } from "./VersionHistory";
@@ -72,7 +61,7 @@ import { SidePanel } from "./SidePanel";
 import { TabBodies } from "./TabBodies";
 import { useHeldWhileHidden } from "../shell/usePageVisible";
 import { isPhone } from "../shell/coarsePointer";
-import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
+import type { Tab } from "../shell/route";
 import { PROJECT_TOUR, Tour } from "../shell/Tour";
 import { calendarFrom } from "./calendar";
 import { WeekendContext } from "./dayTypeLabel";
@@ -101,21 +90,7 @@ import { HolidaysKeeper } from "./HolidaysKeeper";
 import { CreateOnPhone, PHONE_TOUR } from "./PhoneLayout";
 import { usePhoneSheet } from "./usePhoneSheet";
 
-type IconFn = (p: { size?: number }) => ReactNode;
-const TAB_ICONS: Record<CoreTab, IconFn> = {
-  simulator: PlayIcon,
-  create: PenIcon,
-  schematic: SchematicIcon,
-  story: StoryIcon,
-  gis: LayersIcon,
-  tables: TableIcon,
-  preferences: GearIcon,
-};
-/** Icons of the views plugin tabs show (the view id of the tab). */
-const VIEW_ICONS: Record<string, IconFn> = { "cargo-bike": CargoBikeIcon };
 const PLUGIN_TABS = pluginTabs();
-const tabIcon = (x: Tab): IconFn =>
-  TAB_ICONS[x as CoreTab] ?? VIEW_ICONS[PLUGIN_TABS.find((p) => p.id === x)?.view ?? ""] ?? LayersIcon;
 /** Tabs drawn over the map; the others are full pages. The plugins' tabs all use the map. */
 const MAP_TABS: readonly Tab[] = ["simulator", "create", "story", "gis", ...PLUGIN_TABS.map((x) => x.id)];
 const NO_SETUPS: StreetSetup[] = [];
@@ -658,34 +633,15 @@ export function Workspace({
   }, []);
   const hasPanel = onMap && project !== null;
   const pluginTab = projectTabs.includes(tab) ? (activeTabs.find((x) => x.id === tab) ?? null) : null;
-  const tabLabel = (x: Tab) => {
-    const p = activeTabs.find((y) => y.id === x) ?? PLUGIN_TABS.find((y) => y.id === x);
-    if (!p) return t(`tab.${x}` as MessageKey);
-    // An installed plugin's tab is named by the plugin.
-    if (!p.view) return p.label;
-    const key = `plugin.${p.view}.tab` as MessageKey;
-    const label = t(key);
-    return label === key ? p.label : label;
-  };
-
-  const tabIconAt = (x: Tab, size: number) => {
-    const Icon = tabIcon(x);
-    return <Icon size={size} />;
-  };
-  // Story mode is the Sim Lab map's: the bar shows Sim Lab chosen.
-  // Phones never show Create: its editor engines need more memory than a phone browser gives a tab.
-  const barTabs = projectTabs.filter((x) => !HIDDEN_TABS.includes(x) && !(phone && x === "create"));
-  const barTab = tab === "story" ? "simulator" : tab;
-  const tabs = (
-    <TopTabs
-      projectId={projectId}
-      tabs={barTabs}
-      tab={barTab}
-      onTab={onTab}
-      label={tabLabel}
-      icon={tabIconAt}
-    />
-  );
+  // The tab bars and the tabs' names (useWorkspaceTabs.tsx).
+  const { tabLabel, tabs, bottomTabs } = useWorkspaceTabs({
+    projectId,
+    tab,
+    onTab,
+    projectTabs,
+    activeTabs,
+    phone,
+  });
 
   // Where the others in the project are, in words, and going there (WorkspaceTopBar.tsx).
   const { goToPeer, peerPlace } = usePeerNavigation({
@@ -736,10 +692,6 @@ export function Workspace({
       }
       tabs={tabs}
     />
-  );
-
-  const bottomTabs = (
-    <BottomTabs tabs={barTabs} tab={barTab} onTab={onTab} label={tabLabel} icon={tabIconAt} />
   );
 
   // The last finished access-to-opportunities result of the GIS tab, for who gains in the appraisal (#306).
