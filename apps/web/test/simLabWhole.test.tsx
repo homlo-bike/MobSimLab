@@ -402,7 +402,9 @@ describe("reading the runs again", () => {
     expect(api.get).toHaveBeenCalledWith("s1");
     api.set(sim({ status: "done", result: result() }));
     await waitFor(() => expect(screen.queryByText("Step 2 of 4: Street peak, Morning peak")).toBeNull());
-    await new Promise((r) => setTimeout(r, 60));
+    // Once the list too says it is done, nothing is read any more.
+    const item = screen.getByRole("button", { name: /^Full simulation · 2027/ });
+    await waitFor(() => expect(within(item).getByText("Done")).toBeTruthy());
     const after = api.list.mock.calls.length;
     await new Promise((r) => setTimeout(r, 100));
     expect(api.list.mock.calls.length).toBe(after);
