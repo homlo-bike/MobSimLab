@@ -15,6 +15,7 @@ import { TerrainTilesClient } from "../gateway/terrain-tiles.client";
 import { GeofabrikClient, type GeofabrikRegion } from "../gateway/geofabrik.client";
 import { OverpassClient } from "../gateway/overpass.client";
 import { type AreaPolygon } from "../projects/area-polygons";
+import { projectArea } from "../projects/project-area";
 import { dataLimits } from "../config/data-limits";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 
@@ -25,6 +26,7 @@ import { JobQueue } from "../jobs/job-queue";
 import { LiveHub } from "../collab/live.hub";
 import { fail, get, mark } from "./import-rows";
 import { osmJob, pruneDownloads } from "./osm-import";
+import { type FollowOutcome, followArea } from "./osm-tiles";
 import { demJob, demUploadJob } from "./dem-import";
 import { checkData, current, extractPath, status } from "./status";
 import {
@@ -452,6 +454,24 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
   /** @internal Purpose: run an OpenStreetMap import (`osm-import.ts`). */
   async osmJob(run: ImportRun, projectId: string, o: Parameters<typeof osmJob>[3]): Promise<void> {
     return osmJob(this, run, projectId, o);
+  }
+
+  /**
+   * Purpose: bring the project's current OpenStreetMap import to its area tile by tile (`osm-tiles.ts`): fetch only
+   * the tiles the area adds, and remove the tiles it freed once their 24 hours are over. Inputs: the project, the
+   * time (tests). Output: what was done, or null when there is nothing to follow: no current import, no area, or an
+   * import of the whole area queued or running (it takes the area as it is then).
+   */
+  async followArea(projectId: string, now?: Date): Promise<FollowOutcome | null> {
+    const run = await this.current(projectId, "osm");
+    if (!run) return null;
+    const { rows } = await sql<{ busy: boolean }>`
+      SELECT EXISTS (SELECT 1 FROM geo.import WHERE project_id = ${projectId} AND kind = 'osm'
+        AND status IN ('queued', 'running')) AS busy`.execute(this.db);
+    if (rows[0]?.busy) return null;
+    const area = await projectArea(this.db, projectId);
+    if (!area) return null;
+    return followArea(this, run, projectId, area.polygons, now);
   }
 
   /** @internal Purpose: keep the downloaded Geofabrik region files within their limits (`osm-import.ts`). Never throws. */

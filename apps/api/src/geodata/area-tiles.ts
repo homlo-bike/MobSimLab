@@ -105,7 +105,8 @@ function envelopeWkt(t: { x: number; y: number }): string {
 
 /**
  * Purpose: the tiles an OpenStreetMap import holds. An import from before tile bookkeeping holds the tiles of the
- * polygons it was cut to: they are recorded the first time they are asked for.
+ * polygons it was cut to (an import from before polygons, those of its box): they are recorded the first time they
+ * are asked for.
  * Inputs: the database, the import id, and the polygons the import covers (`importPolygons`). Output: the tiles.
  * Side effects: records the tiles of an import that has none yet.
  */
@@ -122,8 +123,30 @@ export async function heldTiles(
       )
     ).rows.map((r) => ({ x: r.x, y: r.y, detail: r.detail, freedAt: r.freed_at }));
   const rows = await read();
-  if (rows.length || !polygons.length) return rows;
-  await recordTiles(db, importId, areaTiles(polygons));
+  if (rows.length) return rows;
+  let from = polygons;
+  if (!from.length) {
+    // An import from before polygons holds its box, at full detail.
+    const { rows: r } = await sql<{ bbox: number[] }>`
+      SELECT bbox FROM geo.import WHERE id = ${importId}`.execute(db);
+    const b = r[0]?.bbox.map(Number);
+    if (!b) return [];
+    from = [
+      {
+        id: "abox",
+        name: "Import box",
+        detail: "full",
+        ring: [
+          [b[0]!, b[1]!],
+          [b[2]!, b[1]!],
+          [b[2]!, b[3]!],
+          [b[0]!, b[3]!],
+          [b[0]!, b[1]!],
+        ],
+      },
+    ];
+  }
+  await recordTiles(db, importId, areaTiles(from));
   return read();
 }
 
@@ -196,11 +219,15 @@ const MAIN_ROWS: Record<string, ReturnType<typeof sql>> = {
 /**
  * Purpose: remove an import's rows that no tile it holds needs: rows that touch no held tile, and rows beyond main
  * roads and railways that touch no tile held at full detail. A road or railway across tile edges stays while any
- * held tile touches it.
+ * held tile touches it. An import with no tiles recorded is left as it is.
  * Inputs: the database or a transaction, the import id. Output: the rows removed per table (none listed: none).
  */
 export async function removeUnheldRows(db: Database, importId: string): Promise<Record<string, number>> {
   const removed: Record<string, number> = {};
+  // An import with no tiles recorded has not been asked for them yet (`heldTiles`): it keeps its rows.
+  const { rows } = await sql<{ any: boolean }>`
+    SELECT EXISTS (SELECT 1 FROM geo.osm_tile WHERE import_id = ${importId}) AS any`.execute(db);
+  if (!rows[0]?.any) return removed;
   for (const table of Object.keys(OSM_TABLES)) {
     const main = MAIN_ROWS[table] ?? sql`false`;
     const res = await sql`
