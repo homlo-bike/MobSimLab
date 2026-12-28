@@ -21,6 +21,20 @@ import {
 const RUN_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
+ * The riders of the full simulation the Tables read (`RunsRead.latestRidership`), with where they come from: the
+ * run, when it finished, its scenario's name as it was when it ran, and whether it is the run chosen in Sim Lab
+ * as the scenario's source (else the newest with riders).
+ */
+export interface RidershipOfRun {
+  id: string;
+  finishedAt: string | null;
+  status: string;
+  result: unknown;
+  scenario: string | null;
+  chosen: boolean;
+}
+
+/**
  * Reading saved runs (RunsService): the project's runs and their statuses, one run with its result, its files,
  * replays and saved inputs, and the latest ridership. Every read is held to the project's members.
  */
@@ -69,10 +83,7 @@ export class RunsRead {
    * passed over and logged.
    * Inputs: the caller (must be able to read the project) and the project.
    */
-  async latestRidership(
-    actor: ProjectActor,
-    projectId: string,
-  ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
+  async latestRidership(actor: ProjectActor, projectId: string): Promise<RidershipOfRun | null> {
     await this.projects.authorize(actor, projectId, "read");
     const { base, source } = await this.baseScenarioSource(actor, projectId);
     const tagId = sql<string | null>`r.input -> 'tag' ->> 'id'`;
@@ -83,7 +94,12 @@ export class RunsRead {
           j.onRef("p.run_id", "=", "r.id").on("p.part", "=", "ridership-result"),
         )
         .where(tagId, "=", base)
-        .select(["r.id", "r.finished_at", "p.data"])
+        .select([
+          "r.id",
+          "r.finished_at",
+          "p.data",
+          sql<string | null>`r.input -> 'tag' ->> 'name'`.as("tag_name"),
+        ])
         .where("r.project_id", "=", projectId)
         .where("r.kind", "=", "simulation")
         .where("r.status", "=", "done")
@@ -102,7 +118,14 @@ export class RunsRead {
       try {
         const result = JSON.parse(gunzipSync(r.data).toString()) as { transit?: unknown; zones?: unknown };
         if (!result?.transit || !Array.isArray(result.zones)) continue;
-        return { id: r.id, finishedAt: iso(r.finished_at), status: "done", result };
+        return {
+          id: r.id,
+          finishedAt: iso(r.finished_at),
+          status: "done",
+          result,
+          scenario: r.tag_name,
+          chosen: r.id === source,
+        };
       } catch (e) {
         this.log.warn(`simulation ${r.id}: its riders cannot be read: ${String(e)}`);
       }

@@ -290,6 +290,8 @@ export const roadYo = {
     "Tram: {matched} nínú {stretches} apá òpópónà ni a wakọ̀ nínú ọkọ̀ ({edges} etí òpópónà gba ọ̀nà tram); níbòmíràn tram ń tẹ̀lé àfarawé ojú-irin nìkan.",
   "road.note.tramsLeftOut": "Kò sí tram nínú ìṣiṣẹ́ yìí: {why}.",
   "road.note.tramsStopped": "Tram: ojú-irin kò lè tẹ̀síwájú ({why}); ìṣiṣẹ́ náà tẹ̀síwájú láìsí wọn.",
+  "road.note.tramsRestarted":
+    "Tram: ojú-irin dí kí àkókò ìkúnlẹ̀ yìí tó dé ({why}); àwọn tram rẹ̀ bẹ̀rẹ̀ tuntun pẹ̀lú iṣẹ́ àkókò náà nìkan, bí àkókò agbára.",
   "road.replay.pick.vehicle": "Ọkọ̀",
   "road.replay.pick.station": "Ibùdókọ̀",
   "road.replay.pick.choose": "Èwo?",

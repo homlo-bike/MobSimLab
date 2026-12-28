@@ -27,6 +27,12 @@ describe("road run notes from the worker", () => {
       msg: { key: "road.note.noSlot", args: { n: 1 } },
     };
     expect(roadNoteText(tOf(roadAr), slot)).toBe("المركبة 1 بلا موضع في المستودع: تبدأ عند البوابة.");
+    const restarted: RoadNote = {
+      text: "Trams: the railway locked up before this peak (deadlock at 42703 s); …",
+      msg: { key: "road.note.tramsRestarted", args: { why: "deadlock at 42703 s" } },
+    };
+    expect(roadNoteText(t, restarted)).toContain("(deadlock at 42703 s)");
+    expect(roadNoteText(t, restarted)).toMatch(/^Straßenbahnen: die Bahn war vor dieser Spitze blockiert/);
     const line = {
       problem: "no way for a bus from Main Street onto …",
       problem_msg: {

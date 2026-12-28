@@ -302,6 +302,8 @@ export const roadIt = {
   "road.note.tramsLeftOut": "I tram non sono in questa simulazione: {why}.",
   "road.note.tramsStopped":
     "Tram: la ferrovia non ha potuto proseguire ({why}); la simulazione è continuata senza di essi.",
+  "road.note.tramsRestarted":
+    "Tram: la ferrovia si è bloccata prima di questo picco ({why}); i suoi tram sono ripartiti con il solo servizio del picco, come un periodo di capacità.",
   "road.replay.pick.vehicle": "Veicolo",
   "road.replay.pick.station": "Stazione",
   "road.replay.pick.choose": "Quale?",

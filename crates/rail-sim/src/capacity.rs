@@ -496,6 +496,17 @@ fn cut(l: &LineSpec, p: &CapacityParams, headway_s: Option<f64>) -> LineSpec {
     out
 }
 
+/// Purpose: the lines that run in the period, each cut to the period and its margins (warm-up
+/// before, recovery after), as a capacity run plans them.
+/// Output: the cut lines; empty when no line runs in the period.
+pub fn lines_in_period(lines: &[LineSpec], p: &CapacityParams) -> Vec<LineSpec> {
+    lines
+        .iter()
+        .filter(|l| period_headway(l, p).is_some())
+        .map(|l| cut(l, p, None))
+        .collect()
+}
+
 /// Purpose: the line's headway in the period: the shortest of the bands that overlap it.
 /// Output: None when the line has no service in the period.
 pub fn period_headway(l: &LineSpec, p: &CapacityParams) -> Option<f64> {
@@ -1371,5 +1382,31 @@ mod tests {
         let ends: Vec<&str> = names.split(" / ").collect();
         assert_eq!(ends.len(), 2, "{names}");
         assert!(ends.iter().all(|n| !n.is_empty()), "{names}");
+    }
+
+    #[test]
+    fn the_lines_of_a_period_run_only_in_it_and_its_margins() {
+        let l = rail_plan::examples::metro_m1();
+        let p = CapacityParams {
+            from_s: 17.0 * 3600.0,
+            to_s: 18.0 * 3600.0,
+            ..CapacityParams::default()
+        };
+        let cut = lines_in_period(std::slice::from_ref(&l), &p);
+        assert_eq!(cut.len(), 1);
+        assert!(!cut[0].bands.is_empty());
+        let (a, b) = (p.from_s - p.warmup_s, p.to_s + p.recovery_s);
+        for band in &cut[0].bands {
+            assert!(band.from_s >= a && band.to_s <= b, "{band:?}");
+        }
+        // A period with no service: no line.
+        let night = CapacityParams {
+            from_s: 2.0 * 3600.0,
+            to_s: 2.5 * 3600.0,
+            warmup_s: 0.0,
+            recovery_s: 0.0,
+            ..CapacityParams::default()
+        };
+        assert!(lines_in_period(std::slice::from_ref(&l), &night).is_empty());
     }
 }
