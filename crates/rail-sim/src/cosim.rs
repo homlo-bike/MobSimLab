@@ -486,6 +486,27 @@ impl NetworkSim<'_> {
             })
             .collect()
     }
+
+    /// Purpose: the level crossings on some of the street stretches, by id (`id@section`).
+    /// There a tram crosses the street in a junction of the road traffic, which gives way to it as
+    /// to any vehicle: a barrier closing the street there holds cars inside the very junction the
+    /// tram must cross (Damascus: a tram stood in a junction for the rest of the run).
+    /// Inputs: indices of the stretches (as set by [`NetworkSim::set_street`]).
+    pub fn street_crossings(&self, stretches: &[usize]) -> Vec<String> {
+        self.m
+            .level_crossings
+            .iter()
+            .filter(|lc| {
+                let at = lc.spec.position_m;
+                stretches
+                    .iter()
+                    .filter_map(|&k| self.street.pieces.get(k))
+                    .flatten()
+                    .any(|p| p.piece == lc.piece && at >= p.c0 - 1e-6 && at <= p.c1 + 1e-6)
+            })
+            .map(|lc| lc.spec.id.clone())
+            .collect()
+    }
 }
 
 /// Purpose: work out the stretches on a train's current path, once per path.
@@ -498,8 +519,9 @@ fn ensure_on_path(sim: &mut NetworkSim, ti: usize) {
 }
 
 fn on_path(m: &Model, st: &Street, path: &Path) -> Vec<OnPath> {
-    // (on path, where it enters and leaves along the stretch).
-    let mut found: Vec<(OnPath, f64, f64)> = Vec::new();
+    // Each piece of a stretch the path runs on: (start, end) in path coordinates, stretch, where it
+    // enters and leaves along the stretch.
+    let mut parts: Vec<(f64, f64, usize, f64, f64)> = Vec::new();
     for (i, step) in path.steps.iter().enumerate() {
         let pc = &m.pieces[step.piece as usize];
         for (k, ps) in st.pieces.iter().enumerate() {
@@ -509,25 +531,37 @@ fn on_path(m: &Model, st: &Street, path: &Path) -> Vec<OnPath> {
                     Dir::Down => (pc.to_m - sp.c1, pc.to_m - sp.c0, sp.c1, sp.c0),
                 };
                 let (s0, s1) = (path.start[i] + u0, path.start[i] + u1);
-                let (a0, a1) = (sp.along(in_ch), sp.along(out_ch));
-                match found.last_mut() {
-                    Some((l, _, out)) if l.stretch == k && (s0 - l.s1).abs() < JOIN_M => {
-                        l.s1 = s1;
-                        *out = a1;
-                    }
-                    _ => found.push((
-                        OnPath {
-                            s0,
-                            s1,
-                            stretch: k,
-                            end: 0,
-                            from: 0.0,
-                        },
-                        a0,
-                        a1,
-                    )),
-                }
+                parts.push((s0, s1, k, sp.along(in_ch), sp.along(out_ch)));
             }
+        }
+    }
+    // In the order the path runs, the parts of one stretch that follow on are one stretch on the
+    // path, whatever lies between them in that order: a piece that two stretches share puts a part
+    // of the other in between (Damascus: a stretch cut in two by a few metres of the one before it
+    // was a second portal 24 m into the street, and the end of the authority of a tram already on
+    // it was put there while it ran at 40 km/h).
+    parts.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let mut found: Vec<(OnPath, f64, f64)> = Vec::new();
+    for (s0, s1, k, a0, a1) in parts {
+        let joined = found.iter_mut().rev().find(|(l, b0, b1)| {
+            l.stretch == k && (s0 - l.s1).abs() < JOIN_M && (b1 < b0) == (a1 < a0)
+        });
+        match joined {
+            Some((l, _, out)) => {
+                l.s1 = s1;
+                *out = a1;
+            }
+            None => found.push((
+                OnPath {
+                    s0,
+                    s1,
+                    stretch: k,
+                    end: 0,
+                    from: 0.0,
+                },
+                a0,
+                a1,
+            )),
         }
     }
     // It enters by the stretch's end when it runs against the stretch.
@@ -744,6 +778,62 @@ mod tests {
         };
         assert!(held(&mut s, 50.0), "in the street's traffic");
         assert!(!held(&mut s, 1.0), "at the end of its authority");
+    }
+
+    /// Purpose: a stretch that runs on from a piece it shares with the stretch before it is one
+    /// stretch on the path, not two: a second portal inside it would end the authority of a tram
+    /// already on it (Damascus, 6:18: the railway stopped on a tram at 40 km/h 24 m into it).
+    #[test]
+    fn a_stretch_that_shares_a_piece_with_the_one_before_it_is_one_stretch_on_the_path() {
+        let spec = examples::metro_line();
+        let m = Model::compile(&spec).unwrap();
+        let p = plan(
+            &m,
+            &[rail_plan::examples::metro_m1()],
+            &PlanParams::default(),
+        )
+        .unwrap();
+        let mut s = NetworkSim::new(&m, &p, NetParams::default()).unwrap();
+        // The later stretch on the way is listed first, so its part on the shared piece came first.
+        s.set_street(vec![
+            Stretch {
+                id: "sr-after".into(),
+                line: 0,
+                parts: vec![("e1".into(), 700.0, 1000.0), ("ea2".into(), 0.0, 150.0)],
+            },
+            Stretch {
+                id: "sr-before".into(),
+                line: 0,
+                parts: vec![("e1".into(), 100.0, 690.0)],
+            },
+        ]);
+        let ti = loop {
+            s.step().unwrap();
+            let found = (0..s.trains.len()).find(|&ti| {
+                ensure_on_path(&mut s, ti);
+                s.trains[ti]
+                    .street
+                    .on_path
+                    .as_deref()
+                    .is_some_and(|o| o.iter().any(|o| o.stretch == 1))
+            });
+            if let Some(ti) = found {
+                break ti;
+            }
+            assert!(s.time() < 12.0 * 3600.0, "no train on the stretches");
+        };
+        let on = s.trains[ti].street.on_path.clone().unwrap();
+        for k in 0..2 {
+            assert_eq!(
+                on.iter().filter(|o| o.stretch == k).count(),
+                1,
+                "stretch {k}: {on:?}"
+            );
+        }
+        assert!(
+            on.windows(2).all(|w| w[0].s0 <= w[1].s0),
+            "in order: {on:?}"
+        );
     }
 
     /// Purpose: a train that waits for one that gets on (runs, dwells, or the road holds it) is
