@@ -10,6 +10,7 @@ import { useScenarioRiders } from "./useScenarioRiders";
 import { useNetworkData } from "./useNetworkData";
 import { useLiveProject } from "./useLiveProject";
 import { useWorkspaceTabs } from "./useWorkspaceTabs";
+import { WorkspaceKeepers } from "./WorkspaceKeepers";
 import { useVersionPreview } from "./useVersionPreview";
 import { ResultsStaleNotice, WorkspaceNotices } from "./WorkspaceNotices";
 import { useRunTimetable } from "./useRunTimetable";
@@ -21,7 +22,7 @@ import { useTableEstimates } from "./useTableEstimates";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
-import { CalcProgressBar, CalcJob, NotCalculatedNotice, RunSourceNotice } from "../projects/CalcProgress";
+import { CalcProgressBar, NotCalculatedNotice, RunSourceNotice } from "../projects/CalcProgress";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
 import type { Timetable } from "../features/journey-planner/types";
@@ -50,8 +51,6 @@ import { JobsProvider } from "../shell/jobs";
 import { MessageConsole } from "../shell/messageConsole";
 import { isOn, type LayerStack } from "../map/layerStack";
 import { PINNABLE, projectElements, type ProjectContent } from "./PinnedLayers";
-import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
-import { RunsWatcher } from "../projects/RunsWatcher";
 import { COMMENT_KIND } from "../shell/CommentNoticeList";
 import { useOtherProjectRows } from "./OtherProjectsPanel";
 import type { OtherProjectsDoc } from "../features/other-projects/snapshot";
@@ -78,15 +77,12 @@ import type { GisView } from "./GisTools";
 import { STATIC_VIEWER } from "../static/mode";
 import { LiveSelectionContext, type Peer, type Selected, useProjectsFeed } from "../collab/live";
 import { peopleOf } from "../collab/PeopleBar";
-import { ShareReport } from "../collab/ShareReport";
 import { useAgentChat } from "../features/agent-chat/chat";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
 import { useCommentNotices } from "../features/comments/notices";
 import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
-import { ClimateKeeper } from "./ClimateKeeper";
-import { HolidaysKeeper } from "./HolidaysKeeper";
 import { CreateOnPhone, PHONE_TOUR } from "./PhoneLayout";
 import { usePhoneSheet } from "./usePhoneSheet";
 
@@ -1042,38 +1038,24 @@ export function Workspace({
                 <JobsProvider key={projectId}>
                   <SimulationFindingsProvider>
                     <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
-                    {/* The tabs' calculations show in the message console whichever tab is open. */}
-                    <CalcJob projectId={projectId} />
-                    {/* The agents in the project read the checks and console messages this page shows. */}
-                    {project && !STATIC_VIEWER && <ShareReport sendReport={live.sendReport} />}
-                    {project && !STATIC_VIEWER && (
-                      <ImportsWatcher api={geodata} population={population} editable={editable} />
-                    )}
-                    {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
-                    {project && !STATIC_VIEWER && (
-                      <HolidaysKeeper
-                        country={placeCountry}
-                        preferences={preferences}
-                        onPreferences={
-                          editable && drawings.loaded
-                            ? (d: PreferencesDoc) => drawings.set("preferences", d)
-                            : undefined
-                        }
-                      />
-                    )}
-                    {project && !STATIC_VIEWER && (
-                      <ClimateKeeper
-                        place={climateAt}
-                        bbox={areaView?.bbox}
-                        polygons={areaView?.polygons}
-                        preferences={preferences}
-                        onPreferences={
-                          editable && drawings.loaded
-                            ? (d: PreferencesDoc) => drawings.set("preferences", d)
-                            : undefined
-                        }
-                      />
-                    )}
+                    {/* What runs in the background while the project is open (WorkspaceKeepers.tsx). */}
+                    <WorkspaceKeepers
+                      projectId={projectId}
+                      open={!!project}
+                      sendReport={live.sendReport}
+                      geodata={geodata}
+                      population={population}
+                      editable={editable}
+                      country={placeCountry}
+                      climateAt={climateAt}
+                      area={areaView}
+                      preferences={preferences}
+                      onPreferences={
+                        editable && drawings.loaded
+                          ? (d: PreferencesDoc) => drawings.set("preferences", d)
+                          : undefined
+                      }
+                    />
                     {/* The design checks that run on every tab, listed in the message console. */}
                     <WorkspaceChecks
                       open={project !== null}
