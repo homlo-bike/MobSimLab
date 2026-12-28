@@ -332,6 +332,16 @@ describe("JourneyPlanner, whole panel", () => {
     // The journey's park leg is drawn along its route when there is one; none here.
     const paths = vi.mocked(drawJourney).mock.lastCall![2];
     expect(paths!.park!(parkJourney(0).legs[0] as never)).toBeUndefined();
+
+    // A new plan (another time) shows its first journey again.
+    fireEvent.change(screen.getByLabelText("Time of day"), { target: { value: "09:00" } });
+    await waitFor(() => expect(plan).toHaveBeenLastCalledWith(expect.objectContaining({ time_s: 9 * 3600 })));
+    await waitFor(() => expect(screen.getByTestId("total").textContent).toBe("15 min"));
+    expect(
+      within(screen.getByRole("tablist", { name: "Alternatives" }))
+        .getAllByRole("tab")
+        .map((t) => t.getAttribute("aria-selected")),
+    ).toEqual(["true", "false"]);
   });
 
   it("says when no journey is found after or before the time asked", async () => {
