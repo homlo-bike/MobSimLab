@@ -102,6 +102,7 @@ describe("Sim Lab Test tab", () => {
 
   it("runs the full simulation with every check on by default", async () => {
     const api = fakeApi();
+    const onCalculate = vi.fn();
     render(
       <SimLabTest
         api={api}
@@ -112,6 +113,7 @@ describe("Sim Lab Test tab", () => {
         currency={null}
         streetLines={[LINE]}
         today={TODAY}
+        onCalculate={onCalculate}
       />,
     );
     expect(screen.getByText("Simulation years 2027 to 2028.")).toBeTruthy();
@@ -137,6 +139,8 @@ describe("Sim Lab Test tab", () => {
     expect(s.simulation.street_peaks.map((p) => p.id)).toEqual(["am", "pm"]);
     expect(s.plan.mode).toBe("years");
     expect(s.scenario).toBeNull();
+    // Run also works out the tabs' results from the scenario as drawn.
+    expect(onCalculate).toHaveBeenCalledTimes(1);
   });
 
   it("runs one period", async () => {

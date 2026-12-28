@@ -28,6 +28,14 @@ function withoutVisuals(p: PreferencesDoc | null): PreferencesDoc | null {
   delete rest.visuals;
   return rest;
 }
+/**
+ * Purpose: whether Sim Lab's Run should start the calculation: the kept results were read and are out of date or
+ * were never worked out, and no calculation runs already.
+ */
+export function runNeedsCalculation(s: { ready: boolean; pending: boolean; stale: boolean; busy: boolean }) {
+  return !s.busy && s.ready && (s.pending || s.stale);
+}
+
 /** Purpose: whether a railway has no track, so nothing was calculated from it. */
 const noTrack = (r: Network | null) => !r || !r.tracks.length;
 
@@ -78,7 +86,12 @@ export function useCalculatedResults({
   // Tables, Costs, Timetables and Schematic calculate from the railway as last calculated: after a change they
   // show the last results, marked out of date, until the planner recalculates.
   const wantsResults =
-    tab === "schematic" || tab === "tables" || tab === "preferences" || inputsChanged === projectId;
+    tab === "schematic" ||
+    tab === "tables" ||
+    tab === "preferences" ||
+    // Sim Lab's Run calculates when they are out of date, so it must know whether they are.
+    tab === "simulator" ||
+    inputsChanged === projectId;
   const calculated = useCalculatedDoc(
     projectId,
     scenarioCalculatedName("railway", scenario),
