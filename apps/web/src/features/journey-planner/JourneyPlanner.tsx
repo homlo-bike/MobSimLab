@@ -2,26 +2,26 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { ConsoleBusy } from "../../shell/JobProgress";
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { useEngineText } from "../../i18n/engine";
 import { tNow, useI18n } from "../../i18n/i18n";
 import { loadWasmPlanner } from "./engine";
 import { fetchGroundHeights, type HeightFetcher } from "./heights";
-import { clock, duration, minutes, part, PARTS } from "./format";
+import { clock, duration } from "./format";
 import type { DemandZone } from "../../kits/ZoneEditor";
-import { type PluginLineInput, projectServiceDay, streetHeadways, type StreetLineInput } from "./network";
-import { ProfileChart } from "./ProfileChart";
+import type { PluginLineInput, StreetLineInput } from "./network";
 import { useJourneySearch } from "./useJourneySearch";
 import { useJourneyMap } from "./useJourneyMap";
+import { JourneyDayProfile } from "./JourneyDayProfile";
+import { JourneyResult } from "./JourneyResult";
+import { NetworkControls } from "./NetworkControls";
 import { parkValuesFrom, type ParkValues } from "./projectSettings";
 import type { SchematicNetwork } from "../schematic/lines";
 import type { SchematicDoc } from "../schematic/common";
 import type { FaresDoc } from "../fares/model";
-import { fmtFare } from "../fares/FareTables";
 import { fetchWalkTile, loadWalkEngine } from "../street-lines/engine";
 import type { WalkEngineLoader, WalkTileFetcher } from "../walk/types";
 import { loadRailEngine } from "../railways/engine";
 import type { Network, RailEngineLoader } from "../railways/types";
-import type { Journey, Leg, LonLat, ParkMode, PlannerLoader, Settings, TimeMode, Timetable } from "./types";
+import type { LonLat, ParkMode, PlannerLoader, Settings, TimeMode, Timetable } from "./types";
 import { distanceKm } from "../../map/geo";
 import { LIBRARY_SAME_NAME_M } from "../../workspace/preferences";
 import { ConsoleLine } from "../../shell/messageConsole";
@@ -88,76 +88,6 @@ function inRing(p: LonLat, ring: readonly LonLat[]): boolean {
   return c;
 }
 
-/** Purpose: a headway as "45 s" or "15 min". */
-const formatHeadway = (s: number) =>
-  s < 120 ? tNow("jp.s", { n: Math.round(s) }) : tNow("jp.min", { n: Math.round(s / 60) });
-
-/** One line of the itinerary: a walk, a ride, or a change (walk and wait between two rides). */
-type Step =
-  | { kind: "walk"; at: number; text: string }
-  | { kind: "park"; at: number; text: string }
-  | { kind: "ride"; at: number; leg: Extract<Leg, { type: "ride" }> }
-  | { kind: "change"; at: number; text: string };
-
-/** Purpose: legs as design A's itinerary; the first wait is left out (it is in the tiles and the tip). */
-function steps(j: Journey): Step[] {
-  const out: Step[] = [];
-  const legs = j.legs;
-  for (let i = 0; i < legs.length; i++) {
-    const l = legs[i]!;
-    if (l.type === "ride") {
-      out.push({ kind: "ride", at: l.start_s, leg: l });
-    } else if (l.type === "park_ride") {
-      out.push({
-        kind: "park",
-        at: l.start_s,
-        text: tNow(l.mode === "car" ? "jp.driveTo" : "jp.cycleTo", {
-          km: (l.distance_m / 1000).toFixed(1),
-          to: l.to.name,
-          time: duration(l.end_s - l.start_s - l.park_s),
-          park: duration(l.park_s),
-        }),
-      });
-    } else if (l.type === "walk" && l.kind !== "transfer") {
-      const to = l.kind === "access" ? l.to.name : "B";
-      const what =
-        l.kind === "direct" ? tNow("jp.walkAll") : tNow("jp.walkTo", { m: Math.round(l.distance_m), to });
-      out.push({
-        kind: "walk",
-        at: l.start_s,
-        text: tNow("jp.stepTime", { what, time: duration(l.end_s - l.start_s) }),
-      });
-    } else if (l.type === "walk" || (l.type === "wait" && l.kind === "transfer")) {
-      // A change: an optional transfer walk followed by an optional wait.
-      const walk = l.type === "walk" ? l : null;
-      const next = legs[i + 1];
-      const wait = l.type === "wait" ? l : next?.type === "wait" && next.kind === "transfer" ? next : null;
-      if (walk && wait) i++;
-      const where = walk
-        ? walk.to.platform_code
-          ? tNow("jp.platform", { code: walk.to.platform_code })
-          : walk.to.name
-        : (wait!.at.platform_code ?? wait!.at.name);
-      const parts = [
-        walk && tNow("jp.walkPart", { time: duration(walk.end_s - walk.start_s) }),
-        wait && tNow("jp.waitPart", { time: duration(wait.end_s - wait.start_s) }),
-      ].filter(Boolean);
-      out.push({
-        kind: "change",
-        at: l.start_s,
-        text: tNow("jp.changeTo", { where, parts: parts.join(tNow("setup.x.sep")) }),
-      });
-    }
-  }
-  return out;
-}
-
-function median(xs: number[]): number {
-  const s = [...xs].sort((a, b) => a - b);
-  const m = Math.floor(s.length / 2);
-  return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
-}
-
 /** Purpose: "Near <stop>" for a point, from the closest stop within 1 km. */
 function nearName(tt: Timetable | null, p: LonLat): string | null {
   if (!tt) return null;
@@ -199,8 +129,7 @@ export function JourneyPlanner({
   farePrices = null,
   parkValues = LIBRARY_PARK,
 }: Props) {
-  const { t, tn } = useI18n();
-  const engineText = useEngineText();
+  const { t } = useI18n();
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set());
   const [useRailLines, setUseRailLines] = useState(true);
   const [a, setA] = useState<LonLat | null>(null);
@@ -299,105 +228,21 @@ export function JourneyPlanner({
     return { name: z.name, wait: z.simulated?.wait_s ?? z.view.wait_s!, ride };
   }, [a, b, shownZones]);
 
-  const totals = profile.flatMap((p) => (p.journey ? [p.journey.total_s] : []));
   const arriveBy = mode === "arrive_by";
-  const parts = journey
-    ? PARTS.filter(
-        (p) =>
-          (p.key !== "early_arrival_s" || arriveBy) &&
-          (p.key !== "park_ride_s" || part(journey.breakdown, p.key) > 0),
-      )
-    : [];
 
   const networkControls = (
-    <div className="space-y-2">
-      {streetLines.map((l, i) => {
-        const key = `street:${i}`;
-        const { peakS, offPeakS } = streetHeadways(l);
-        return (
-          <label key={key} className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={!skipped.has(key)}
-              onChange={(e) =>
-                setSkipped((s) => {
-                  const n = new Set(s);
-                  if (e.target.checked) n.delete(key);
-                  else n.add(key);
-                  return n;
-                })
-              }
-            />
-            {t("jp.streetLine", {
-              name: l.name,
-              headway: Math.round(offPeakS / 6) / 10,
-              peak: Math.round(peakS / 6) / 10,
-            })}
-          </label>
-        );
-      })}
-      {railLines && (railLines.trips.length > 0 || railLines.frequency_patterns?.length > 0) && (
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={useRailLines} onChange={(e) => setUseRailLines(e.target.checked)} />
-          {t("jp.railLines", {
-            names: railLines.routes.map((r) => r.route_short_name).join(t("setup.x.sep")),
-            trips: railLines.trips.length,
-          })}
-        </label>
-      )}
-      {pluginLines.map((l) => (
-        <label key={l.id} className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            checked={!skipped.has(l.id)}
-            onChange={(e) => toggle(l.id, e.target.checked)}
-          />
-          {t(l.mode === "ferry" ? "jp.ferry" : "jp.cableCar", {
-            name: l.name,
-            headway: formatHeadway(l.headwayS),
-          })}
-        </label>
-      ))}
-      {demandZones.map((z) => (
-        <label key={z.id} className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            checked={!skipped.has(`zone:${z.id}`)}
-            onChange={(e) => toggle(`zone:${z.id}`, e.target.checked)}
-          />
-          {z.simulated
-            ? t("jp.drtZoneSim", {
-                name: z.name,
-                wait: duration(z.simulated.wait_s),
-                ride: duration(z.simulated.ride_s),
-              })
-            : z.view.wait_s === null
-              ? t("jp.drtZoneShort", { name: z.name })
-              : t("jp.drtZone", {
-                  name: z.name,
-                  wait: duration(z.view.wait_s),
-                  ride: duration(z.view.ride_s),
-                })}
-        </label>
-      ))}
-      {!timetable && <p className="text-xs text-slate-600">{t("jp.noTimetable")}</p>}
-      {summary && (
-        <p className="text-xs text-slate-600" data-testid="network-summary">
-          {t("jp.summary", { stops: summary.stops, routes: summary.routes, trips: summary.trips })}
-          {summary.first_departure_s !== null &&
-            t("jp.service", {
-              from: clock(summary.first_departure_s),
-              to: clock(summary.last_arrival_s ?? 0),
-            })}
-          {summary.joined_by_name ? tn("jp.joined", summary.joined_by_name) : ""}
-        </p>
-      )}
-      {summary?.warnings.slice(0, 3).map((w, k) => (
-        <p key={w} className="text-xs text-amber-700">
-          {engineText({ text: w, msg: summary.warning_msgs?.[k] })}
-        </p>
-      ))}
-    </div>
+    <NetworkControls
+      streetLines={streetLines}
+      railLines={railLines}
+      useRailLines={useRailLines}
+      setUseRailLines={setUseRailLines}
+      pluginLines={pluginLines}
+      demandZones={demandZones}
+      skipped={skipped}
+      toggle={toggle}
+      timetable={timetable}
+      summary={summary}
+    />
   );
 
   const body = (
@@ -565,204 +410,28 @@ export function JourneyPlanner({
         )}
 
         {journey && (
-          <section aria-label={t("jp.result")} className="flex flex-col gap-3.5">
-            <div className="flex items-baseline gap-2.5">
-              <span className="text-4xl font-bold tracking-tight tabular-nums" data-testid="total">
-                {duration(journey.total_s)}
-              </span>
-              <span className="text-[13px] text-slate-600">
-                {clock(journey.depart_s)} → {clock(journey.arrive_s)} · {tn("jp.changes", journey.transfers)}
-              </span>
-            </div>
-            <div
-              className="flex h-3.5 gap-0.5 overflow-hidden rounded"
-              role="img"
-              aria-label={t("jp.timeSplit")}
-            >
-              {parts
-                .filter((p) => part(journey.breakdown, p.key) > 0)
-                .map((p) => (
-                  <div
-                    key={p.key}
-                    title={t("jp.partTitle", {
-                      label: t(p.label),
-                      time: duration(part(journey.breakdown, p.key)),
-                    })}
-                    style={{
-                      width: `${(part(journey.breakdown, p.key) / journey.total_s) * 100}%`,
-                      background: p.color,
-                    }}
-                  />
-                ))}
-            </div>
-            <dl
-              className="grid gap-1.5 text-[11px] text-slate-600"
-              style={{ gridTemplateColumns: `repeat(${parts.length}, minmax(0, 1fr))` }}
-            >
-              {parts.map((p) => (
-                <div key={p.key} className="flex flex-col-reverse gap-0.5">
-                  <dt>{t(p.short)}</dt>
-                  <dd className="flex items-center gap-1 text-[15px] font-semibold tabular-nums text-slate-900">
-                    <span
-                      className="inline-block h-2 w-2 rounded-sm"
-                      style={{ background: p.color }}
-                      aria-hidden="true"
-                    />
-                    {minutes(part(journey.breakdown, p.key))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            {journey.rides > 0 && journey.leave_s > journey.depart_s && (
-              <p className="rounded-lg bg-blue-50 px-3 py-2.5 text-[13px] text-blue-900">
-                {t("jp.leaveAt", { time: clock(journey.leave_s), total: duration(journey.door_to_door_s) })}
-              </p>
-            )}
-            {fare && (
-              <p className="text-[13px]" data-testid="fare">
-                {t(`jp.fare.${fare.structure}`, {
-                  fare: farePrices
-                    ? fmtFare(fare.intl * farePrices.perIntl, farePrices.currency)
-                    : t("jp.fareIntl", { v: fare.intl.toFixed(2) }),
-                  zones: fare.zones,
-                  km: fare.km.toFixed(1),
-                })}
-                {!farePrices && <span className="block text-xs text-slate-600">{t("jp.fareIntlNote")}</span>}
-              </p>
-            )}
-            {plan!.journeys.length > 1 && (
-              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t("jp.alternatives")}>
-                {plan!.journeys.map((j, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    role="tab"
-                    aria-selected={i === chosen}
-                    onClick={() => setChosen(i)}
-                    className={`h-7 rounded-md border px-2 text-xs ${i === chosen ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 hover:bg-slate-50"}`}
-                  >
-                    {duration(j.total_s)} · {j.rides === 0 ? t("jp.walk") : tn("jp.changes", j.transfers)}
-                  </button>
-                ))}
-              </div>
-            )}
-            <ol aria-label={t("jp.itinerary")} className="flex flex-col text-[13px]">
-              {steps(journey).map((s, i) => (
-                <li key={i} className="flex gap-3 py-1.5">
-                  <span className="w-11 shrink-0 tabular-nums text-slate-600">{clock(s.at)}</span>
-                  {s.kind === "ride" ? (
-                    <span>
-                      <span
-                        className="me-1 rounded px-1.5 py-px text-xs font-bold text-white"
-                        style={{ background: `#${s.leg.route_color ?? "1f2937"}` }}
-                      >
-                        {s.leg.route_short_name}
-                      </span>
-                      {s.leg.from.name} → <b className="font-semibold">{s.leg.to.name}</b> ·{" "}
-                      {duration(s.leg.end_s - s.leg.start_s)}
-                      {s.leg.intermediate_stops > 0 &&
-                        t("setup.x.sep") + tn("jp.stops", s.leg.intermediate_stops)}
-                      {s.leg.guaranteed && <span className="ms-1 text-emerald-700">{t("jp.timed")}</span>}
-                      {short.has(s.leg.trip_id) && (
-                        <span className="ms-1 text-amber-800">
-                          {t("jp.shortTrip", { end: short.get(s.leg.trip_id)! })}
-                        </span>
-                      )}
-                    </span>
-                  ) : (
-                    <span>{s.text}</span>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </section>
+          <JourneyResult
+            journey={journey}
+            plan={plan!}
+            arriveBy={arriveBy}
+            fare={fare}
+            farePrices={farePrices}
+            chosen={chosen}
+            setChosen={setChosen}
+            short={short}
+          />
         )}
 
         {profile.length > 0 && (
-          <section
-            aria-label={t("jp.throughDay")}
-            className="flex flex-col gap-2 border-t border-slate-200 pt-3"
-          >
-            <div className="flex items-baseline gap-2">
-              <h3 className="text-[13px] font-semibold">{t("jp.throughDay")}</h3>
-              {totals.length > 0 && (
-                <span className="text-xs text-slate-600">
-                  {t("jp.stats", {
-                    fast: minutes(Math.min(...totals)),
-                    median: minutes(median(totals)),
-                    slow: minutes(Math.max(...totals)),
-                  })}
-                </span>
-              )}
-            </div>
-            <p className="text-xs text-slate-600">{t("jp.chartNote")}</p>
-            <ProfileChart
-              points={profile}
-              selected={time}
-              peaks={projectServiceDay().peaks}
-              onSelect={(t) => setTimeText(clock(t))}
-            />
-            <div className="flex items-center gap-3 text-xs text-slate-600">
-              <button type="button" className="underline" onClick={() => setShowTable(!showTable)}>
-                {t(showTable ? "jp.hideTable" : "jp.showTable")}
-              </button>
-              <label className="ms-auto">
-                {t("jp.every")}{" "}
-                <select
-                  aria-label={t("jp.profileStep")}
-                  value={stepMin}
-                  onChange={(e) => setStepMin(Number(e.target.value))}
-                  className="rounded border border-slate-300"
-                >
-                  {[5, 10, 15, 30, 60].map((s) => (
-                    <option key={s} value={s}>
-                      {t("jp.min", { n: s })}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            {showTable && (
-              <table className="w-full text-xs tabular-nums">
-                <thead>
-                  <tr className="text-start text-slate-600">
-                    <th>{t("jp.time")}</th>
-                    <th>{t("jp.th.total")}</th>
-                    <th>{t("jp.part.walkShort")}</th>
-                    <th>{t("jp.part.waitShort")}</th>
-                    <th>{t("jp.part.onBoard")}</th>
-                    <th>{t("jp.th.change")}</th>
-                    <th>{t("jp.th.changes")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {profile.map((p) => (
-                    <tr key={p.time_s}>
-                      <td>{clock(p.time_s)}</td>
-                      {p.journey ? (
-                        <>
-                          <td>{duration(p.journey.total_s)}</td>
-                          <td>{duration(p.journey.breakdown.walk_s)}</td>
-                          <td>
-                            {duration(p.journey.breakdown.wait_s + p.journey.breakdown.early_arrival_s)}
-                          </td>
-                          <td>{duration(p.journey.breakdown.in_vehicle_s)}</td>
-                          <td>
-                            {duration(
-                              p.journey.breakdown.transfer_walk_s + p.journey.breakdown.transfer_wait_s,
-                            )}
-                          </td>
-                          <td>{p.journey.transfers}</td>
-                        </>
-                      ) : (
-                        <td colSpan={6}>{t("jp.noJourney")}</td>
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </section>
+          <JourneyDayProfile
+            profile={profile}
+            time={time}
+            stepMin={stepMin}
+            setStepMin={setStepMin}
+            showTable={showTable}
+            setShowTable={setShowTable}
+            onSelect={(t) => setTimeText(clock(t))}
+          />
         )}
 
         <div className="mt-auto flex flex-col gap-2 border-t border-slate-200 pt-3 text-xs">
