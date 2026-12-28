@@ -1434,6 +1434,10 @@ export const editorsNl = {
   "jp.engineFailed": "Planner mislukt: {error}",
   "jp.streetLine": "Straatlijn ‘{name}’ (elke {headway} min, in de spits elke {peak} min)",
   "jp.railLines": "Spoor: {names} · {trips} ritten",
+  "jp.railFrom": "Scenario {scenario} · run van {when}",
+  "jp.railFromEarlier": "Scenario {scenario} · uit een eerdere run",
+  "jp.railNoRun":
+    "Dit scenario heeft nog geen dienstregeling voor het spoor: voer het uit in Sim Lab om met de spoorlijnen te reizen.",
   "jp.ferry": "Veerboot ‘{name}’ (elke {headway})",
   "jp.cableCar": "Kabelbaan ‘{name}’ (elke {headway})",
   "jp.noTimetable":

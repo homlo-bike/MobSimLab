@@ -1451,6 +1451,10 @@ export const editorsDe = {
   "jp.engineFailed": "Planer fehlgeschlagen: {error}",
   "jp.streetLine": "Straßenlinie „{name}“ (alle {headway} min, in der Spitze alle {peak} min)",
   "jp.railLines": "Schiene: {names} · {trips} Fahrten",
+  "jp.railFrom": "Szenario {scenario} · Lauf vom {when}",
+  "jp.railFromEarlier": "Szenario {scenario} · aus einem früheren Lauf",
+  "jp.railNoRun":
+    "Dieses Szenario hat noch keinen Bahnfahrplan: Starten Sie es in Sim Lab, um mit seinen Bahnlinien zu fahren.",
   "jp.ferry": "Fähre „{name}“ (alle {headway})",
   "jp.cableCar": "Seilbahn „{name}“ (alle {headway})",
   "jp.noTimetable":

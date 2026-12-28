@@ -5,6 +5,7 @@ import { NotFoundException } from "@nestjs/common";
 import type { InstanceRole, RunStatus } from "../db/database";
 import type { ProjectActor, ProjectsService } from "../projects/projects.service";
 import type { ProjectRunsService } from "../simulation/project-runs";
+import type { ScenarioRunSource } from "../simulation/project-runs/tables";
 import type { RunsService } from "../simulation/runs.service";
 import { agentCall } from "./agent-call";
 import { AgentRefusal } from "./raw";
@@ -47,6 +48,27 @@ export const COMPARED: readonly { key: string; unit: string }[] = [
 export function changePct(v: number, base: number): number | null {
   if (Math.abs(v - base) < 1e-9 || base === 0) return null;
   return Math.round(((v - base) / Math.abs(base)) * 1000) / 10;
+}
+
+/**
+ * Purpose: a scenario's run as compare_project_scenarios gives it: the full simulation it reads (its id, when it
+ * finished, whether it was chosen in Sim Lab) and whether it is up to date, out of date (with what changed since)
+ * or missing. Pure.
+ */
+export function runSource(s: ScenarioRunSource | undefined): Record<string, unknown> {
+  if (!s || s.state === "missing" || !s.run)
+    return {
+      state: "missing",
+      note: "the scenario has no full simulation with its Ridership step; Run it in Sim Lab",
+    };
+  return {
+    state: s.state,
+    run_id: s.run.run_id,
+    finished_at: s.run.finished_at,
+    chosen_in_sim_lab: s.run.chosen_in_sim_lab,
+    ...(s.state === "out_of_date" ? { changed_since: s.run.changed_since } : {}),
+    ...(s.riders_from_run ? {} : { note: "the run's riders were not read: the design has no service" }),
+  };
 }
 
 /** Most sections, maps and table rows of one write-up. */
@@ -275,32 +297,41 @@ export function registerExtraTools(h: ExtraToolHost, d: ExtraToolDeps): void {
       {
         title: "Compare the project's scenarios",
         description:
-          "The Tables tab's Compare scenarios table in one call: the current design and each scenario saved in " +
-          "the Tables tab (named copies of the railway and the street lines), side by side, worked out now as the " +
-          "page works it out: lines, route km of rail and street lines, track km, stations, stops, km in tunnel and " +
-          "on bridges, fleet with spares, vehicles in service, vehicle-km a year, places an hour, and the medium " +
-          "construction and yearly operating cost at the cost library's prices, in the project's currency; and, " +
-          "from the benefit tables, weekday riders of all lines (low, medium, high) and the people and jobs " +
-          "within walking reach of the stations and stops (each mode's catchment, mode.catchment_m). Riders come " +
-          "from the benefit tables' formulas for every design, not from a demand run, so the designs are counted " +
-          "alike. Each scenario's figures come with their change from the current design in percent. Every " +
-          "railway is built with its terrain heights and the benefit tables run once per design, so this takes " +
-          "a few minutes, longer with many scenarios. Save a scenario in the Tables tab, or with " +
-          "save_line_design_options.",
+          "The Tables tab's Compare scenarios table in one call: each of the project's scenarios (the objects " +
+          "that belong to it, as the page's columns) and each copy of the design saved in the Tables tab before " +
+          "scenarios, side by side, worked out now as the page works it out: lines, route km of rail and street " +
+          "lines, track km, stations, stops, km in tunnel and on bridges, fleet with spares, vehicles in service, " +
+          "vehicle-km a year, places an hour, and the medium construction and yearly operating cost at the cost " +
+          "library's prices, in the project's currency; and, from the benefit tables, weekday riders of all lines " +
+          "(low, medium, high) and the people and jobs within walking reach of the stations and stops (each mode's " +
+          "catchment, mode.catchment_m). Scenarios are compared run against run: each scenario's riders are those " +
+          "of the full simulation it reads (the one chosen in Sim Lab as its source, else the newest with its " +
+          "Ridership step), and its run_source names that run (run_id, finished_at, chosen_in_sim_lab) and says " +
+          "whether it is up_to_date, out_of_date (with the saved parts changed since it started, changed_since; " +
+          "a change to any scenario's objects counts), unknown (a run from before runs kept their record) or " +
+          "missing (no such run: Run the scenario in Sim Lab). riders_from says whether riders came from the run " +
+          "or from the benefit tables' formulas, which give them for a scenario without a run and for a copy, " +
+          "which has no runs. Each design's figures come with their change in percent from the base scenario's. " +
+          "Every railway is built with its terrain heights and the benefit tables run once per design, so this " +
+          "takes a few minutes, longer with many scenarios.",
         inputSchema: { project_id: projectId },
         annotations: { readOnlyHint: true, openWorldHint: true },
       },
       run("project:read", async (a: { project_id: string }) => {
         const c = await tables.scenarioComparison(actor, a.project_id);
-        const now = c.designs[0]!;
-        const base = now.figures;
+        const ref = c.designs.find((x) => x.base) ?? c.designs[0]!;
+        const base = ref.figures;
         const round = (v: number) => Math.round(v * 100) / 100;
         return {
           currency: c.currency,
           units: Object.fromEntries(COMPARED.map((f) => [f.key, f.unit.replace("currency", c.currency)])),
-          designs: c.designs.map((dsg, i) => ({
-            design: i === 0 ? "current design" : dsg.name,
-            ...(dsg.id ? { scenario_id: dsg.id, saved_at: dsg.savedAt } : {}),
+          designs: c.designs.map((dsg) => ({
+            design: dsg.name,
+            ...(dsg.kind === "scenario"
+              ? { scenario_id: dsg.id, ...(dsg.base ? { base_scenario: true } : {}) }
+              : { copy_saved_before_scenarios: dsg.id, saved_at: dsg.savedAt }),
+            ...(dsg.kind === "scenario" ? { run_source: runSource(dsg.source) } : {}),
+            riders_from: dsg.demandRidership ? "run" : "formulas",
             figures: Object.fromEntries(COMPARED.map((f) => [f.key, round(dsg.figures[f.key] ?? 0)])),
             riders_per_weekday: dsg.riders
               ? {
@@ -312,15 +343,15 @@ export function registerExtraTools(h: ExtraToolHost, d: ExtraToolDeps): void {
             within_walking_reach: dsg.coverage
               ? { people: Math.round(dsg.coverage.people), jobs: Math.round(dsg.coverage.jobs) }
               : null,
-            ...(i === 0
+            ...(dsg === ref
               ? {}
               : {
                   change_pct: Object.fromEntries(
                     [
                       ...COMPARED.map((f) => [f.key, dsg.figures[f.key] ?? 0, base[f.key] ?? 0] as const),
-                      ["riders_medium", dsg.riders?.[1] ?? 0, now.riders?.[1] ?? 0] as const,
-                      ["people_within_reach", dsg.coverage?.people ?? 0, now.coverage?.people ?? 0] as const,
-                      ["jobs_within_reach", dsg.coverage?.jobs ?? 0, now.coverage?.jobs ?? 0] as const,
+                      ["riders_medium", dsg.riders?.[1] ?? 0, ref.riders?.[1] ?? 0] as const,
+                      ["people_within_reach", dsg.coverage?.people ?? 0, ref.coverage?.people ?? 0] as const,
+                      ["jobs_within_reach", dsg.coverage?.jobs ?? 0, ref.coverage?.jobs ?? 0] as const,
                     ].flatMap(([k, v, b]) => {
                       const p = changePct(v, b);
                       return p === null ? [] : [[k, p]];
@@ -329,7 +360,7 @@ export function registerExtraTools(h: ExtraToolHost, d: ExtraToolDeps): void {
                 }),
           })),
           ...(c.designs.length === 1
-            ? { note: "the project has no saved scenarios; only the current design is shown" }
+            ? { note: "the project has one scenario and no saved copies; only it is shown" }
             : {}),
           ...(c.notes.length ? { notes: c.notes } : {}),
         };

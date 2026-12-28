@@ -1413,6 +1413,10 @@ export const editorsTe = {
   "jp.engineFailed": "ప్లానర్ విఫలం: {error}",
   "jp.streetLine": "వీధి మార్గం “{name}” (ప్రతి {headway} నిమి, రద్దీ సమయంలో ప్రతి {peak} నిమి)",
   "jp.railLines": "రైలు: {names} · {trips} ప్రయాణాలు",
+  "jp.railFrom": "సన్నివేశం {scenario} · {when} రన్",
+  "jp.railFromEarlier": "సన్నివేశం {scenario} · మునుపటి రన్ నుండి",
+  "jp.railNoRun":
+    "ఈ సన్నివేశానికి ఇంకా రైలు సమయపట్టిక లేదు: దాని రైలు మార్గాల్లో ప్రయాణించడానికి Sim Labలో నడపండి.",
   "jp.ferry": "ఫెర్రీ “{name}” (ప్రతి {headway})",
   "jp.cableCar": "కేబుల్ కార్ “{name}” (ప్రతి {headway})",
   "jp.noTimetable":

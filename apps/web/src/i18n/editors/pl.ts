@@ -1473,6 +1473,10 @@ export const editorsPl = {
   "jp.engineFailed": "Planer nie zadziałał: {error}",
   "jp.streetLine": "Linia drogowa „{name}” (co {headway} min, w szczycie co {peak} min)",
   "jp.railLines": "Kolej: {names} · {trips} kursów",
+  "jp.railFrom": "Scenariusz {scenario} · uruchomienie z {when}",
+  "jp.railFromEarlier": "Scenariusz {scenario} · z wcześniejszego uruchomienia",
+  "jp.railNoRun":
+    "Ten scenariusz nie ma jeszcze rozkładu kolejowego: uruchom go w Sim Lab, aby jeździć jego liniami kolejowymi.",
   "jp.ferry": "Prom „{name}” (co {headway})",
   "jp.cableCar": "Kolej linowa „{name}” (co {headway})",
   "jp.noTimetable":

@@ -1395,6 +1395,10 @@ export const editorsTr = {
   "jp.engineFailed": "Planlayıcı başarısız: {error}",
   "jp.streetLine": "Karayolu hattı “{name}” (her {headway} dk, zirvede {peak} dk)",
   "jp.railLines": "Ray: {names} · {trips} sefer",
+  "jp.railFrom": "Senaryo {scenario} · {when} çalıştırması",
+  "jp.railFromEarlier": "Senaryo {scenario} · önceki bir çalıştırmadan",
+  "jp.railNoRun":
+    "Bu senaryonun henüz tren tarifesi yok: raylı hatlarında yolculuk için Sim Lab'de çalıştırın.",
   "jp.ferry": "Vapur “{name}” (her {headway})",
   "jp.cableCar": "Teleferik “{name}” (her {headway})",
   "jp.noTimetable":

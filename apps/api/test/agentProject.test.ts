@@ -215,20 +215,71 @@ async function connect(
       return {
         designs: [
           {
-            id: null,
-            name: null,
+            id: "default",
+            name: "Today",
             savedAt: null,
+            kind: "scenario",
+            base: true,
             figures: fig(1),
             riders: [800, 1000, 1200],
+            demandRidership: true,
             coverage: { people: 40_000, jobs: 10_000 },
+            source: {
+              state: "up_to_date",
+              run: {
+                run_id: "r-today",
+                finished_at: "2026-12-27T10:00:00.000Z",
+                scenario: "Today",
+                chosen_in_sim_lab: false,
+                changed_since: [],
+              },
+              riders_from_run: true,
+            },
           },
           {
             id: "s1",
             name: "Longer line",
-            savedAt: "2026-12-08T10:00:00Z",
+            savedAt: null,
+            kind: "scenario",
+            base: false,
             figures: fig(1.5),
             riders: [1000, 1250.4, 1500],
+            demandRidership: true,
             coverage: { people: 50_000, jobs: 10_000 },
+            source: {
+              state: "out_of_date",
+              run: {
+                run_id: "r-longer",
+                finished_at: "2026-12-26T09:00:00.000Z",
+                scenario: "Longer line",
+                chosen_in_sim_lab: true,
+                changed_since: ["railway"],
+              },
+              riders_from_run: true,
+            },
+          },
+          {
+            id: "s2",
+            name: "2040",
+            savedAt: null,
+            kind: "scenario",
+            base: false,
+            figures: fig(1),
+            riders: [800, 1000, 1200],
+            demandRidership: false,
+            coverage: { people: 40_000, jobs: 10_000 },
+            source: { state: "missing", run: null, riders_from_run: false },
+          },
+          {
+            id: "c1",
+            name: "Old copy",
+            savedAt: "2026-12-08T10:00:00Z",
+            kind: "copy",
+            base: false,
+            figures: fig(1),
+            riders: [800, 1000, 1200],
+            demandRidership: false,
+            coverage: { people: 40_000, jobs: 10_000 },
           },
         ],
         currency: "SYP",
@@ -320,6 +371,26 @@ async function connect(
       };
     }),
     costTables: vi.fn(async (_a: unknown, id: string) => costs(id)),
+    fitReport: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      const stats = (geh: number | null) => ({
+        rows: [{ kind: "stop", id: "Central", observed: 240, modelled: geh === null ? null : 250, geh }],
+        matched: geh === null ? 0 : 1,
+        geh_under_5_share: geh === null ? null : 1,
+        rmse_pct: null,
+        r2: null,
+      });
+      return {
+        has_run: true,
+        geh_hours: 10,
+        counts: stats(null),
+        stations: stats(0.2),
+        mode_shares: { transit: { observed: 0.3, modelled: 0.25 } },
+        mean_car_km: { observed: null, modelled: 7.5 },
+        notes: [],
+        ridershipRun: { run_id: "r1", finished_at: null, scenario: "Base", chosen_in_sim_lab: false },
+      };
+    }),
     networkTables: vi.fn(async (_a: unknown, id: string) => {
       known(id);
       return {
@@ -661,6 +732,22 @@ describe("Tables tab tools", () => {
     expect(part.json!.value).toBe(1.2);
   });
 
+  it("give the fit report against what was observed, with the run it compares", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("get_fit_report", { project_id: PROJECT });
+    expect(r.isError).toBe(false);
+    expect(r.json!.value).toMatchObject({
+      run: { run_id: "r1", scenario: "Base", chosen_in_sim_lab: false },
+      geh_hours: 10,
+      stations: { matched: 1, geh_under_5_share: 1, rows: [{ id: "Central", observed: 240, modelled: 250 }] },
+      counts: { matched: 0 },
+      mean_car_km: { modelled: 7.5 },
+    });
+    const part = await call("get_fit_report", { project_id: PROJECT, path: ["stations", "rows", 0, "geh"] });
+    expect(part.json!.value).toBe(0.2);
+    expect((await call("get_fit_report", { project_id: OTHER })).isError).toBe(true);
+  });
+
   it("export the network for GIS as an attached file", async () => {
     const { call } = await connect(["project:read"]);
     const r = await call("export_network_gis", { project_id: PROJECT });
@@ -770,21 +857,41 @@ describe("Tables tab tools", () => {
 });
 
 describe("agent extras: comparing scenarios and write-ups (ADR-0035, agent extras)", () => {
-  it("compare the current design with the saved scenarios in one table, with the change in percent", async () => {
+  it("compare the scenarios run against run in one table, with the change in percent and each run named", async () => {
     const { call } = await connect(["project:read"]);
     const r = await call("compare_project_scenarios", { project_id: PROJECT });
     expect(r.isError).toBe(false);
     expect(r.json!.currency).toBe("SYP");
     expect(r.json!.units.construction).toBe("SYP");
     expect(r.json!.units.operating).toBe("SYP a year");
-    const [now, longer] = r.json!.designs;
-    expect(now.design).toBe("current design");
+    const [now, longer, later, copy] = r.json!.designs;
+    // The base scenario is the one the others are compared with, and reads a run that is up to date.
+    expect(now).toMatchObject({
+      design: "Today",
+      scenario_id: "default",
+      base_scenario: true,
+      riders_from: "run",
+      run_source: {
+        state: "up_to_date",
+        run_id: "r-today",
+        finished_at: "2026-12-27T10:00:00.000Z",
+        chosen_in_sim_lab: false,
+      },
+    });
+    expect(now.run_source.changed_since).toBeUndefined();
     expect(now.change_pct).toBeUndefined();
     expect(longer).toMatchObject({
       design: "Longer line",
       scenario_id: "s1",
       figures: { railKm: 15, construction: 600_000_000 },
+      run_source: {
+        state: "out_of_date",
+        run_id: "r-longer",
+        chosen_in_sim_lab: true,
+        changed_since: ["railway"],
+      },
     });
+    expect(longer.base_scenario).toBeUndefined();
     // Unchanged figures are left out of the change.
     expect(longer.change_pct).toEqual(expect.objectContaining({ railKm: 50, fleet: 50 }));
     expect(longer.change_pct.stops).toBeUndefined();
@@ -794,6 +901,23 @@ describe("agent extras: comparing scenarios and write-ups (ADR-0035, agent extra
       expect.objectContaining({ riders_medium: 25, people_within_reach: 25 }),
     );
     expect(longer.change_pct.jobs_within_reach).toBeUndefined();
+    // A scenario without a run says so, and its riders come from the formulas.
+    expect(later).toMatchObject({
+      design: "2040",
+      riders_from: "formulas",
+      run_source: { state: "missing" },
+    });
+    expect(later.run_source.run_id).toBeUndefined();
+    expect(later.run_source.note).toMatch(/Run it in Sim Lab/);
+    // A copy saved before scenarios has no runs at all.
+    expect(copy).toMatchObject({
+      design: "Old copy",
+      copy_saved_before_scenarios: "c1",
+      saved_at: "2026-12-08T10:00:00Z",
+      riders_from: "formulas",
+    });
+    expect(copy.run_source).toBeUndefined();
+    expect(copy.scenario_id).toBeUndefined();
     expect(r.json!.notes).toEqual(["Longer line: one note"]);
   });
 

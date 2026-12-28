@@ -1417,6 +1417,10 @@ export const editorsKk = {
   "jp.engineFailed": "Жоспарлаушы орындалмады: {error}",
   "jp.streetLine": "Көше желісі «{name}» (әр {headway} мин, қарбалас уақытта әр {peak} мин)",
   "jp.railLines": "Рельс: {names} · {trips} рейс",
+  "jp.railFrom": "Сценарий {scenario} · {when} іске қосу",
+  "jp.railFromEarlier": "Сценарий {scenario} · бұрынғы іске қосудан",
+  "jp.railNoRun":
+    "Бұл сценарийде әлі пойыз кестесі жоқ: оның теміржол желілерімен жүру үшін оны Sim Lab-та іске қосыңыз.",
   "jp.ferry": "Паром «{name}» (әр {headway})",
   "jp.cableCar": "Аспалы жол «{name}» (әр {headway})",
   "jp.noTimetable":
