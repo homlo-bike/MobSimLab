@@ -11,6 +11,7 @@
   "designChecks": "function",
   "fareTables": "function",
   "fileImport": "function",
+  "fitReportBuilt": "function",
   "fleetEdit": "function",
   "gisExport": "function",
   "initEngines": "function",

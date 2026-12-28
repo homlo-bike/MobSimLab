@@ -23,6 +23,7 @@ import {
   type NetworkTablesBuilt,
   type FareTablesBuilt,
   type AppraisalTablesBuilt,
+  type FitReportBuilt,
   type CalendarRunAsk,
   type CalendarRunBuilt,
   type DemandRunBuilt,
@@ -71,6 +72,7 @@ export {
   type NetworkTablesBuilt,
   type FareTablesBuilt,
   type AppraisalTablesBuilt,
+  type FitReportBuilt,
   type CalendarRunAsk,
   type CalendarRunBuilt,
   type DemandRunBuilt,
@@ -155,6 +157,11 @@ export class ProjectRunsService {
   /** See ProjectRunsTables.fareTables. */
   fareTables(actor: ProjectActor, projectId: string): Promise<FareTablesBuilt> {
     return this.tables.fareTables(actor, projectId);
+  }
+
+  /** See ProjectRunsTables.fitReport. */
+  fitReport(actor: ProjectActor, projectId: string): Promise<FitReportBuilt> {
+    return this.tables.fitReport(actor, projectId);
   }
 
   /** See ProjectRunsTables.appraisalTables. */
