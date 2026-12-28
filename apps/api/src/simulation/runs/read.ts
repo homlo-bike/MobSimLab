@@ -150,6 +150,7 @@ export class RunsRead {
         finished_at: run.finishedAt,
       },
       app_version: record?.app_version ?? null,
+      ...(record?.resumed_on?.length ? { resumed_on_app_versions: record.resumed_on } : {}),
       drawings: record?.drawings ?? null,
       settings: { simulation: input.simulation ?? null, params: input.params, network: input.network.kind },
       steps: {

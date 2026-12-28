@@ -712,7 +712,7 @@ export function SimLabTest({
                   statusText={statusText}
                   open={(r) => void openRun(r.id)}
                   after={(r) => (
-                    <>
+                    <div className="flex flex-wrap gap-x-2">
                       <TablesSource
                         run={r}
                         shown={r.id === tablesRun}
@@ -745,7 +745,7 @@ export function SimLabTest({
                           {t("simlab.runRecord")}
                         </button>
                       )}
-                    </>
+                    </div>
                   )}
                 />
               )}

@@ -537,6 +537,17 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
       expect(typeof record.body.app_version).toBe("string");
       expect(record.body.drawings).toContainEqual(expect.objectContaining({ kind: "preferences" }));
       expect(record.body.note).toBeUndefined();
+      // Run again names the app version it runs on now (code review of PR 1068).
+      await su.query(
+        `UPDATE simulation.run SET input = jsonb_set(input, '{record,app_version}', '"0.0.0-old"') WHERE id = $1`,
+        [id],
+      );
+      expect((await as("alice").post(`${runs()}/${id}/rerun`)).status).toBe(200);
+      await waitFor(id);
+      const again = (await as("bob").get(`${runs()}/${id}/record`)).body;
+      expect(again.app_version).toBe(record.body.app_version);
+      expect(again.app_version).not.toBe("0.0.0-old");
+      expect(again.resumed_on_app_versions).toBeUndefined();
       // A simulation from before runs kept their record says so, with what is known.
       await su.query(`UPDATE simulation.run SET input = input - 'record' WHERE id = $1`, [id]);
       const old = (await as("bob").get(`${runs()}/${id}/record`)).body;

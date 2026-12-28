@@ -266,6 +266,8 @@ export interface StoredInput {
  */
 export interface RunRecordInput {
   app_version: string;
+  /** The app versions a resumed simulation went on with, in order, when they differ from the one before. */
+  resumed_on?: string[];
   drawings: { kind: string; version: number; saved_at: string | null }[];
   preferences: Record<string, unknown> | null;
 }
