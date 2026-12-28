@@ -68,6 +68,7 @@ export const areaUz = {
   "aw.data.area": "Loyiha hududi: {names}. Import faqat shu ko‘pburchaklarni qamraydi, {area} km².",
   "aw.pop.none": "Hali loyiha hududi yo‘q. Uni Loyiha sozlamalarida chizing.",
   "aw.pop.box": "Loyiha hududining ko‘pburchaklari: {km2} km². Import faqat ularni qamraydi.",
+  "aw.pop.view": "Hali loyiha hududi yoʻq: import siz koʻrib turgan xaritani qamrab oladi.",
   "aw.tiles.other": "{count} ta xarita plitkasi",
   "aw.count.other": "{count} ta ko‘pburchak",
   "aw.out.title": "Loyiha hududidan tashqaridagi xarita maʼlumotlari yuklab olinsinmi?",

@@ -21,7 +21,7 @@ import { OverpassError } from "../gateway/overpass.client";
 import { WorldPopError } from "../gateway/worldpop.client";
 import { Requires } from "../iam/requires";
 import type { ProjectActor } from "../projects/projects.service";
-import { importRequest, layerDetails, PopulationLayersService, viewRequest } from "./layers.service";
+import { layerDetails, PopulationLayersService, viewImportRequest, viewRequest } from "./layers.service";
 import { type Bbox, PopulationService } from "./population.service";
 import { uploadMeta } from "./uploads";
 import { parse } from "../http/parse";
@@ -93,12 +93,12 @@ export class PopulationLayersController {
     description:
       'Body: `{ source: "worldpop", year? }` or `{ source: "ghsl", epoch?, resolution? }`, with optional `name` and `confidence`.',
     returns: "`{ layer }`, importing; poll `GET layers/:layerId` until it is ready or failed.",
-    body: importRequest,
+    body: viewImportRequest,
   })
   @Requires("projects.read")
   async startImport(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     return {
-      layer: await this.layers.startImport(this.actor(req), parse(uuid, id), parse(importRequest, body)),
+      layer: await this.layers.startImport(this.actor(req), parse(uuid, id), parse(viewImportRequest, body)),
     };
   }
 

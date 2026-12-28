@@ -70,6 +70,7 @@ export const areaEs = {
   "aw.data.area": "Área del proyecto: {names}. Las importaciones cubren solo estos polígonos, {area} km².",
   "aw.pop.none": "Aún no hay área del proyecto. Dibújela en Preferencias del proyecto.",
   "aw.pop.box": "Los polígonos del área del proyecto: {km2} km². Las importaciones cubren solo ellos.",
+  "aw.pop.view": "Aún no hay área del proyecto: la importación cubre el mapa que ve.",
   "aw.tiles.one": "{count} tesela de mapa",
   "aw.tiles.other": "{count} teselas de mapa",
   "aw.count.one": "{count} polígono",

@@ -176,6 +176,39 @@ describe("Population view", () => {
     expect(within(import_).queryByRole("progressbar")).toBeNull();
   });
 
+  it("imports the map view in a project without an area yet, and says so", async () => {
+    const api = fakeApi([]);
+    const none = { ...(await api.overview()), area: null, areaKm2: null };
+    api.overview = vi.fn(async () => none);
+    (api.startImport as ReturnType<typeof vi.fn>).mockResolvedValue(layer({ id: "wp", status: "importing" }));
+    const viewed = {
+      ...noMap,
+      getBounds: () => ({
+        getWest: () => 36.234,
+        getSouth: () => 33.456,
+        getEast: () => 36.4,
+        getNorth: () => 33.6,
+      }),
+    } as unknown as MapLibreMap;
+    renderWithJobs(<PopulationPanel map={viewed} api={api} editable onPrimaryChange={() => undefined} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Import" }));
+    const import_ = await screen.findByRole("region", { name: "Import population" });
+    expect(within(import_).getByText("No project area yet: the import covers the map you see.")).toBeTruthy();
+    fireEvent.click(within(import_).getByRole("button", { name: "Import" }));
+    await waitFor(() =>
+      expect(api.startImport).toHaveBeenCalledWith(
+        expect.objectContaining({ view: [36.24, 33.46, 36.4, 33.6] }),
+      ),
+    );
+    // Without a map to take the view from, the import waits for an area.
+    cleanup();
+    renderWithJobs(<PopulationPanel map={noMap} api={api} editable onPrimaryChange={() => undefined} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Import" }));
+    const off = await screen.findByRole("region", { name: "Import population" });
+    expect(within(off).getByText(/No project area yet. Draw it/)).toBeTruthy();
+    expect((within(off).getByRole("button", { name: "Import" }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
   it("starts a failed import again with Try again, and offers it only for WorldPop and GHSL imports", async () => {
     const failed = layer({
       id: "wp",

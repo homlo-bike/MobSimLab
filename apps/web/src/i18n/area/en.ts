@@ -73,6 +73,7 @@ export const areaEn = {
   "aw.data.area": "Project area: {names}. The imports cover only these polygons, {area} km².",
   "aw.pop.none": "No project area yet. Draw it in Project preferences.",
   "aw.pop.box": "The project area's polygons: {km2} km². The imports cover only them.",
+  "aw.pop.view": "No project area yet: the import covers the map you see.",
   "aw.out.title": "Download map data outside the project area?",
   "aw.out.note": "The region {name} reaches outside the project area. Its outside part needs new map data.",
   "aw.out.part": "Outside part",

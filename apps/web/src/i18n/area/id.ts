@@ -67,6 +67,7 @@ export const areaId = {
   "aw.data.area": "Area proyek: {names}. Impor hanya mencakup poligon ini, {area} km².",
   "aw.pop.none": "Belum ada area proyek. Gambar di Preferensi proyek.",
   "aw.pop.box": "Poligon area proyek: {km2} km². Impor hanya mencakup poligon ini.",
+  "aw.pop.view": "Belum ada area proyek: impor mencakup peta yang Anda lihat.",
   "aw.tiles.other": "{count} petak peta",
   "aw.count.other": "{count} poligon",
   "aw.out.title": "Unduh data peta di luar area proyek?",

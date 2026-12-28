@@ -179,6 +179,37 @@ export const layerDetails = z.strictObject({
 });
 export type LayerDetails = z.infer<typeof layerDetails>;
 
+/**
+ * The map view `[west, south, east, north]` an import covers in a project without an area yet (one that follows its
+ * drawing, with nothing drawn); ignored once the project has an area.
+ */
+const viewBox = z
+  .tuple([
+    z.number().min(-180).max(180),
+    z.number().min(-85).max(85),
+    z.number().min(-180).max(180),
+    z.number().min(-85).max(85),
+  ])
+  .refine(([w, s, e, n]) => w < e && s < n, "view must be west,south,east,north")
+  .optional();
+
+/** The polygon id of a map view an import covers (`viewArea`). */
+const VIEW_ID = "view";
+
+/** Purpose: a map view as the area an import covers: one polygon, the box, at full detail; null without one. */
+function viewArea(view: Bbox | undefined): ProjectArea | null {
+  if (!view) return null;
+  const [w, s, e, n] = view;
+  const ring: [number, number][] = [
+    [w, s],
+    [e, s],
+    [e, n],
+    [w, n],
+    [w, s],
+  ];
+  return { bbox: view, polygons: [{ id: VIEW_ID, name: "Map view", detail: "full", ring }] };
+}
+
 /** What an import asks for. */
 export const importRequest = z.discriminatedUnion("source", [
   z.strictObject({
@@ -202,7 +233,15 @@ export const importRequest = z.discriminatedUnion("source", [
     confidence: z.enum(["high", "medium", "low"]).default("medium"),
   }),
 ]);
-export type ImportRequest = z.infer<typeof importRequest>;
+/**
+ * What the app's import asks for: `importRequest` and the map view for a project without an area yet. The agents'
+ * tool keeps `importRequest` (phase 3.5 of the optional project area decides what agents give).
+ */
+export const viewImportRequest = z.discriminatedUnion("source", [
+  importRequest.options[0].extend({ view: viewBox }),
+  importRequest.options[1].extend({ view: viewBox }),
+]);
+export type ImportRequest = z.infer<typeof viewImportRequest>;
 
 /** What the difference or layer view asks for. */
 export const viewRequest = z.strictObject({
@@ -591,15 +630,17 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
   ): Promise<PopulationLayer> {
     await this.projects.access(actor, projectId, "edit");
     refuseWhenProposing(projectId);
-    const area = await projectArea(this.db, projectId);
+    // Without an area yet (it follows the drawing, and nothing is drawn), the map view the planner looks at.
+    const area = (await projectArea(this.db, projectId)) ?? viewArea(req.view);
     if (!area)
       throw new BadRequestException(
         "Draw the project area first (Project preferences, Project area): the import covers it",
       );
+    const inView = area.polygons[0]?.id === VIEW_ID;
     const km2 = polygonsKm2(area.polygons);
     if (km2 > populationSettings().maxAreaKm2)
       throw new BadRequestException(
-        `The project area is ${Math.round(km2).toLocaleString("en")} km², above the ${populationSettings().maxAreaKm2.toLocaleString("en")} km² an import may cover; make the project area smaller or ask the administrator to raise MOBSIMLAB_POPULATION_MAX_AREA_KM2`,
+        `The ${inView ? "map view" : "project area"} is ${Math.round(km2).toLocaleString("en")} km², above the ${populationSettings().maxAreaKm2.toLocaleString("en")} km² an import may cover; ${inView ? "zoom in" : "make the project area smaller"} or ask the administrator to raise MOBSIMLAB_POPULATION_MAX_AREA_KM2`,
       );
     const year = new Date().getUTCFullYear();
     const isWp = req.source === "worldpop";

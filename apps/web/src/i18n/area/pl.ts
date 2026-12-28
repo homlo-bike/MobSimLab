@@ -67,6 +67,7 @@ export const areaPl = {
   "aw.data.area": "Obszar projektu: {names}. Importy obejmują tylko te wielokąty, {area} km².",
   "aw.pop.none": "Brak obszaru projektu. Narysuj go w Preferencjach projektu.",
   "aw.pop.box": "Wielokąty obszaru projektu: {km2} km². Importy obejmują tylko je.",
+  "aw.pop.view": "Brak jeszcze obszaru projektu: import obejmie widoczną mapę.",
   "aw.tiles.one": "{count} kafelek mapy",
   "aw.tiles.few": "{count} kafelki mapy",
   "aw.tiles.many": "{count} kafelków mapy",

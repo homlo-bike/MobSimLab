@@ -183,12 +183,16 @@ export class StreetNetworkController {
   /**
    * Purpose: OSM XML with every railway of the project's OpenStreetMap import, for taking existing railways over as
    * project tracks; read live for a project area without an import, up to `LIVE_RAIL_AREA_MAX_KM2`.
-   * Inputs: `?project=` (read access checked). Output: `application/xml`; 204 without an import and without an
-   * area small enough to read live; 502/504 when OpenStreetMap is unavailable.
+   * Inputs: `?project=` (read access checked); `bbox=west,south,east,north`, the map view, read instead for a
+   * project without an area yet (one that follows its drawing, with nothing drawn), cut to its middle
+   * `LIVE_RAIL_AREA_MAX_KM2`. Output: `application/xml`; 204 without an import and without an area (or view)
+   * small enough to read live; 400 for an invalid box; 502/504 when OpenStreetMap is unavailable.
    */
   @Get("rail-area")
   @ApiDoc({
     summary: "OSM XML with every railway of the project's OpenStreetMap import, or read live for its area",
+    description:
+      "Query: `project` (read access checked) and, optionally, `bbox=west,south,east,north`: the map view, read for a project without an area yet.",
     returns:
       "OSM XML; 204 when the project has no import and no area small enough to read live; 502 or 504 when OpenStreetMap is unavailable.",
     response: "xml",
@@ -198,14 +202,16 @@ export class StreetNetworkController {
   @Header("Cache-Control", "private, max-age=3600")
   async railArea(
     @Query("project") project: string | undefined,
+    @Query("bbox") bbox: string | undefined,
     @Req() req: MslRequest,
     @Res({ passthrough: true })
     res: { status(code: number): unknown; setHeader(name: string, value: string): unknown },
   ): Promise<string> {
     const projectId = await this.gate?.readable(req, project);
     if (!projectId) throw new HttpException("A project is needed", 400);
+    const view = bbox === undefined ? undefined : parseBbox(bbox, RAIL_OVERVIEW_SPAN_DEG);
     try {
-      const got = await this.streets.railAreaWithImport(projectId);
+      const got = await this.streets.railAreaWithImport(projectId, view);
       // Read live (or none): not kept by the browser, since a changed area or a new import answers at the same
       // address. The server keeps what it read live for the project.
       if (!got?.importId) res.setHeader("Cache-Control", "no-store");

@@ -71,6 +71,7 @@ export const areaFr = {
   "aw.data.area": "Zone du projet : {names}. Les imports couvrent uniquement ces polygones, {area} km².",
   "aw.pop.none": "Pas encore de zone du projet. Dessinez-la dans Préférences du projet.",
   "aw.pop.box": "Les polygones de la zone du projet : {km2} km². Les imports ne couvrent qu'eux.",
+  "aw.pop.view": "Pas encore de zone du projet : l’import couvre la carte affichée.",
   "aw.tiles.one": "{count} tuile de carte",
   "aw.tiles.other": "{count} tuiles de carte",
   "aw.count.one": "{count} polygone",

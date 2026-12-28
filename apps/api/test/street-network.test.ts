@@ -18,6 +18,8 @@ import {
   places,
   LIVE_RAIL_AREA_MAX_KM2,
   railAreaQuery,
+  middleOf,
+  boxKm2,
   railQuery,
   StreetNetworkService,
   streetQuery,
@@ -376,6 +378,35 @@ describe("street tiles", () => {
     const s2 = new StreetNetworkService(c, withImport, undefined, db([square("a1", 36.2, 33.4, 0.2)]));
     expect(await s2.railAreaWithImport("p1")).toEqual({ xml: "<osm/>", importId: "i1" });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads the railways of the map view for a project without an area yet, cut to its middle", async () => {
+    const noArea = {
+      selectFrom: () => ({
+        select: () => ({ where: () => ({ executeTakeFirst: async () => ({ area_polygons: [] }) }) }),
+      }),
+    } as never;
+    const noImport = {
+      railArea: async () => null,
+      hasOsm: async () => false,
+      onChange: () => {},
+    } as unknown as GeodataReader;
+    const { fetchImpl, c } = client([XML, XML]);
+    const s = new StreetNetworkService(c, noImport, undefined, noArea);
+    // Without a view, none, as before.
+    expect(await s.railAreaWithImport("p1")).toBeNull();
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(await s.railAreaWithImport("p1", [36.2, 33.4, 36.4, 33.6])).toEqual({ xml: XML, importId: null });
+    const asked = decodeURIComponent(String(((fetchImpl.mock.calls[0] as unknown[])[1] as RequestInit).body));
+    expect(asked).toContain("33.40000,36.20000,33.60000,36.40000");
+    // A whole country in view: its middle, within the limit.
+    expect(await s.railAreaWithImport("p1", [35.5, 32.25, 42.5, 37.5])).toEqual({ xml: XML, importId: null });
+    const middle = middleOf([35.5, 32.25, 42.5, 37.5], LIVE_RAIL_AREA_MAX_KM2);
+    expect(boxKm2(middle)).toBeLessThanOrEqual(LIVE_RAIL_AREA_MAX_KM2);
+    expect(boxKm2(middle)).toBeGreaterThan(LIVE_RAIL_AREA_MAX_KM2 * 0.9);
+    expect((middle[0] + middle[2]) / 2).toBeCloseTo(39, 1);
+    expect((middle[1] + middle[3]) / 2).toBeCloseTo(34.875, 1);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 
   it("asks for every railway, station and platform of the area's boxes with the railways' nodes", () => {
