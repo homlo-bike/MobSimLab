@@ -2184,6 +2184,7 @@ export const editorsZu = {
   "suggest.popLoading": "Idatha yabantu ye-{countries} isalandwa kuseva. Zama futhi emizuzwini embalwa.",
   "suggest.popUnavailable":
     "Ayikho idatha yabantu yale ndawo: {reason}. Ngenisa isendlalelo sabantu ku-GIS › Abantu.",
+  "suggest.openPopulation": "Vula i-GIS › Inani yabantu",
   "suggest.problem.noTrips":
     "Alukho uhambo okufanele lusetshenzelwe: ukusebenza kwesidingo akubhali uhambo izithuthi zomphakathi ezilusebenzela kabi, noma akekho ohlala endaweni.",
   "suggest.problem.noCandidates":

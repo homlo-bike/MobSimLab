@@ -2090,6 +2090,7 @@ export const editorsFa = {
     "آمار جمعیت {countries} هنوز در حال بارگیری روی سرور است. چند دقیقهٔ دیگر دوباره امتحان کنید.",
   "suggest.popUnavailable":
     "برای این محدوده دادهٔ جمعیت نیست: {reason}. یک لایهٔ جمعیت را در GIS › جمعیت وارد کنید.",
+  "suggest.openPopulation": "باز کردن GIS › جمعیت",
   "suggest.problem.noTrips":
     "سفری برای پوشش نیست: اجرای تقاضا هیچ سفری را که حمل‌ونقل عمومی بد پوشش دهد نام نمی‌برد، یا کسی در محدوده زندگی نمی‌کند.",
   "suggest.problem.noCandidates":

@@ -2145,6 +2145,7 @@ export const editorsAr = {
   "suggest.popLoading": "لا تزال بيانات السكان لـ {countries} تُنزَّل إلى الخادم. حاول مجددًا بعد بضع دقائق.",
   "suggest.popUnavailable":
     "لا توجد بيانات سكان لهذه المنطقة: {reason}. استورد طبقة سكان من نظم المعلومات الجغرافية › السكان.",
+  "suggest.openPopulation": "فتح GIS › السكان",
   "suggest.problem.noTrips":
     "لا توجد رحلات لخدمتها: لا يذكر تشغيل الطلب رحلات يخدمها النقل العام بشكل سيئ، أو لا يسكن أحد في المنطقة.",
   "suggest.problem.noCandidates":

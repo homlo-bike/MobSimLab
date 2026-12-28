@@ -2062,6 +2062,7 @@ export const editorsJa = {
     "{countries} の人口データはまだサーバーにダウンロード中です。数分後にもう一度お試しください。",
   "suggest.popUnavailable":
     "この範囲の人口データがありません：{reason}。GIS › 人口 で人口レイヤーを取り込んでください。",
+  "suggest.openPopulation": "GIS › 人口を開く",
   "suggest.problem.noTrips":
     "対象となる移動がありません。需要計算に公共交通のサービスが悪い移動がないか、範囲に誰も住んでいません。",
   "suggest.problem.noCandidates":

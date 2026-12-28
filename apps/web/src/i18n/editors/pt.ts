@@ -2153,6 +2153,7 @@ export const editorsPt = {
     "Os dados de população de {countries} ainda estão a ser descarregados no servidor. Tente de novo dentro de alguns minutos.",
   "suggest.popUnavailable":
     "Não há dados de população para esta área: {reason}. Importe uma camada de população em SIG › População.",
+  "suggest.openPopulation": "Abrir SIG › População",
   "suggest.problem.noTrips":
     "Não há viagens a servir: a simulação de procura não lista viagens mal servidas pelo transporte público, ou ninguém vive na área.",
   "suggest.problem.noCandidates":

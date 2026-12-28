@@ -270,6 +270,31 @@ describe("Suggest lines", () => {
     expect(fetchPeople).toHaveBeenCalled();
   });
 
+  it("offers GIS › Population when the area has no population data", async () => {
+    const { map } = fakeMap();
+    const onOpenPopulation = vi.fn();
+    const fetchPeople = vi.fn(async (): Promise<PopulationAnswer> => ({
+      status: "unavailable",
+      reason: "no WorldPop grid",
+    }));
+    render(
+      <SuggestLines
+        map={map}
+        lines={[]}
+        preferences={null}
+        demandRuns={runs(null)}
+        area={undefined}
+        onAdd={() => {}}
+        onClose={() => {}}
+        onOpenPopulation={onOpenPopulation}
+        fetchPeople={fetchPeople}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Suggest" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Open GIS › Population" }));
+    expect(onOpenPopulation).toHaveBeenCalledTimes(1);
+  });
+
   it("refuses an area too large for an estimate, and a demand run with too few trips", async () => {
     const { map } = fakeMap();
     render(

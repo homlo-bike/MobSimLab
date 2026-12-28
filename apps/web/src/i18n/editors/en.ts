@@ -2163,6 +2163,7 @@ export const editorsEn = {
     "People counts for {countries} are still downloading to the server. Try again in a few minutes.",
   "suggest.popUnavailable":
     "There is no population data for this area: {reason}. Import a population layer in GIS › Population.",
+  "suggest.openPopulation": "Open GIS › Population",
   "suggest.problem.noTrips":
     "There are no trips to serve: the demand run lists no trips that public transport serves badly, or nobody lives in the area.",
   "suggest.problem.noCandidates":

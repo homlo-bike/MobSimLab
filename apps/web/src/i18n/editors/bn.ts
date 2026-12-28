@@ -2098,6 +2098,7 @@ export const editorsBn = {
     "{countries}-এর জনসংখ্যার তথ্য এখনও সার্ভারে ডাউনলোড হচ্ছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।",
   "suggest.popUnavailable":
     "এই এলাকার জনসংখ্যার তথ্য নেই: {reason}। GIS › জনসংখ্যায় একটি জনসংখ্যা স্তর আমদানি করুন।",
+  "suggest.openPopulation": "GIS › জনসংখ্যা খুলুন",
   "suggest.problem.noTrips":
     "সেবা দেওয়ার মতো যাত্রা নেই: চাহিদা রানে গণপরিবহনের খারাপ সেবা পাওয়া কোনো যাত্রা নেই, বা এলাকায় কেউ থাকে না।",
   "suggest.problem.noCandidates":
