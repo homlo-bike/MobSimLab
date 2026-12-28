@@ -1444,6 +1444,9 @@ export const editorsEn = {
   "jp.engineFailed": "Planner failed: {error}",
   "jp.streetLine": "Street line “{name}” (every {headway} min, peak every {peak} min)",
   "jp.railLines": "Rail: {names} · {trips} trips",
+  "jp.railFrom": "Scenario {scenario} · Run of {when}",
+  "jp.railFromEarlier": "Scenario {scenario} · earlier Run",
+  "jp.railNoRun": "This scenario has no rail timetable yet: Run it in Sim Lab to ride its rail lines.",
   "jp.ferry": "Ferry “{name}” (every {headway})",
   "jp.cableCar": "Cable car “{name}” (every {headway})",
   "jp.noTimetable":

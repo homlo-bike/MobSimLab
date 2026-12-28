@@ -1405,6 +1405,10 @@ export const editorsHi = {
   "jp.engineFailed": "प्लानर विफल: {error}",
   "jp.streetLine": "सड़क लाइन “{name}” (हर {headway} मिनट, व्यस्त समय में हर {peak} मिनट)",
   "jp.railLines": "रेल: {names} · {trips} यात्राएँ",
+  "jp.railFrom": "परिदृश्य {scenario} · {when} का रन",
+  "jp.railFromEarlier": "परिदृश्य {scenario} · पिछले रन से",
+  "jp.railNoRun":
+    "इस परिदृश्य की अभी कोई रेल समय-सारणी नहीं है: इसकी रेल लाइनों पर यात्रा के लिए इसे Sim Lab में चलाएँ।",
   "jp.ferry": "फ़ेरी “{name}” (हर {headway})",
   "jp.cableCar": "केबल कार “{name}” (हर {headway})",
   "jp.noTimetable":

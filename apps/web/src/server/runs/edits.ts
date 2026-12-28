@@ -75,7 +75,20 @@ import {
   railwayPinned,
   railwayPublishing,
 } from "../railEdit";
-import { railwayIn, type StageAsk, type StageDone, stageOf, stageResult } from "../railStages";
+import {
+  projectScenarios,
+  railwayIn,
+  type StageAsk,
+  type StageDone,
+  stageOf,
+  stageResult,
+} from "../railStages";
+import type { RunTimetable } from "../../features/timetables/runTimetable";
+import {
+  type RunTimetableDoc,
+  WHOLE_RAILWAY,
+  withScenarioTimetable,
+} from "../../features/timetables/scenarioTimetables";
 import { loadRailEngine } from "../../features/railways/engine";
 import type { LonLat, Network } from "../../features/railways/types";
 import type { SavedDepot } from "../../features/depots/types";
@@ -298,11 +311,27 @@ export async function railwayPublish(
   // As the railway tool publishes the scenario it shows.
   const where = stageOf(docs.scenarios, { scenario: ask.scenario });
   const railway = railwayIn((docs.railway ?? null) as Network | null, where.stage, where.base);
-  return withRailRules(docs, () =>
+  const done = await withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
       railwayPublishing(railway, prefs, (points) => api.heights(points)),
     ),
   );
+  if (!done.timetable) return done;
+  // As Run saves it: the scenario's own timetable, the other scenarios' kept (`runTimetable.ts`). Without a
+  // scenario the whole railway was planned: that is the base's timetable only when the base shows all of it
+  // (a project without stages); else it is no scenario's (`WHOLE_RAILWAY`), and the runs and exports read it
+  // until the next Run.
+  const full = (docs.railway ?? null) as Network | null;
+  const of = where.stage ?? (railwayIn(full, where.base, where.base) === full ? where.base : WHOLE_RAILWAY);
+  const timetable = withScenarioTimetable(
+    (docs["rail-timetable"] ?? null) as RunTimetableDoc | null,
+    done.timetable as RunTimetable,
+    of,
+    where.base,
+    projectScenarios(docs.scenarios).map((s) => s.id),
+    new Date().toISOString(),
+  );
+  return { ...done, timetable };
 }
 
 /**

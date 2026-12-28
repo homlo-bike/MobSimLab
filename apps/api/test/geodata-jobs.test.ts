@@ -756,7 +756,7 @@ describe("own elevation GeoTIFF job (demUploadJob)", () => {
         },
       );
       await x.demUploadJob(
-        run({ kind: "dem_upload", method: "geotiff" }),
+        run({ kind: "dem_upload", method: "geotiff", polygons: [square("a1", 7.3, 50.03)] }),
         PROJECT,
         file,
         options(accuracy, name),
@@ -773,7 +773,12 @@ describe("own elevation GeoTIFF job (demUploadJob)", () => {
       read(0, 16),
     );
     const e = await x
-      .demUploadJob(run({ kind: "dem_upload", method: "geotiff" }), PROJECT, file, options(null))
+      .demUploadJob(
+        run({ kind: "dem_upload", method: "geotiff", polygons: [square("a1", 7.3, 50.03)] }),
+        PROJECT,
+        file,
+        options(null),
+      )
       .catch((err: unknown) => err);
     expect([(e as Error).constructor.name, (e as Error).message]).toMatchSnapshot("error");
     expect(log).toMatchSnapshot("log");
@@ -788,7 +793,12 @@ describe("own elevation GeoTIFF job (demUploadJob)", () => {
       return resampled;
     });
     const e = await x
-      .demUploadJob(run({ kind: "dem_upload", method: "geotiff" }), PROJECT, file, options(null))
+      .demUploadJob(
+        run({ kind: "dem_upload", method: "geotiff", polygons: [square("a1", 7.3, 50.03)] }),
+        PROJECT,
+        file,
+        options(null),
+      )
       .catch((err: unknown) => err);
     expect((e as Error).constructor.name).toBe("Cancelled");
     expect(log).toMatchSnapshot("log");

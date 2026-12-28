@@ -7,32 +7,24 @@ import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
 import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResults";
 import { useScenarioRiders } from "./useScenarioRiders";
+import { useNetworkData } from "./useNetworkData";
+import { useLiveProject } from "./useLiveProject";
+import { useWorkspaceTabs } from "./useWorkspaceTabs";
+import { WorkspaceKeepers } from "./WorkspaceKeepers";
+import { useVersionPreview } from "./useVersionPreview";
+import { ResultsStaleNotice, WorkspaceNotices } from "./WorkspaceNotices";
 import { useRunTimetable } from "./useRunTimetable";
-import type { RunTimetable } from "../features/timetables/runTimetable";
+import { type RunTimetableDoc, scenarioTimetable } from "../features/timetables/runTimetable";
 import { useStoryMap } from "./useStoryMap";
 import { useCreateTools } from "./useCreateTools";
 import { useCommentNavigation } from "./useCommentNavigation";
 import { useTableEstimates } from "./useTableEstimates";
-import { BottomTabs, TopTabs } from "./WorkspaceTabs";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { schematicNetwork } from "../features/schematic/lines";
-import { periodWindows, transitOf } from "../features/demand/bundle";
-import { lineDepartures, withFrequency } from "../features/demand/ridership";
-import { paramValue as benefitParam } from "../features/benefits/params";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
-import {
-  CalcProgressBar,
-  CalcJob,
-  NotCalculatedNotice,
-  RunSourceNotice,
-  runTime,
-} from "../projects/CalcProgress";
-import { projectTimetable } from "../features/benefits/timetable";
+import { CalcProgressBar, NotCalculatedNotice, RunSourceNotice } from "../projects/CalcProgress";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
-import type { PluginLineInput } from "../features/journey-planner/network";
-import type { Timetable } from "../features/journey-planner/types";
 import type { Network } from "../features/railways/types";
 import type { LinePaths } from "../features/railways/linePaths";
 import { PlannedModesProvider } from "../projects/plannedModes";
@@ -44,36 +36,20 @@ import {
 } from "../features/street-lines/saved";
 import { forgetSetups, loadSetups } from "../features/street-setup/model";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
-import { formatDateTime, useI18n } from "../i18n/i18n";
-import { engineErrorText } from "../i18n/engine";
-import type { MessageKey } from "../i18n/messages";
-import { lineToolId, pluginLineOf, type PluginLinesDoc, type SavedPluginLine } from "../kits/saved";
+import { useI18n } from "../i18n/i18n";
+import type { PluginLinesDoc } from "../kits/saved";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { pluginTabs } from "../plugins/registry";
 import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
-import {
-  CargoBikeIcon,
-  GearIcon,
-  LayersIcon,
-  PenIcon,
-  PlayIcon,
-  SchematicIcon,
-  StoryIcon,
-  TableIcon,
-} from "../shell/icons";
 import { usePeerNavigation, WorkspaceTopBar } from "./WorkspaceTopBar";
 import { WorkspaceChecks } from "./WorkspaceChecks";
 import { VersionHistory } from "./VersionHistory";
-import { clearVersionPreview, showVersionPreview } from "./versionPreview";
-import type { DrawingVersion } from "../projects/versions";
 import { ChecksProvider } from "../shell/checks";
 import { checkSettingsFrom } from "./checkRules";
 import { JobsProvider } from "../shell/jobs";
-import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
+import { MessageConsole } from "../shell/messageConsole";
 import { isOn, type LayerStack } from "../map/layerStack";
 import { PINNABLE, projectElements, type ProjectContent } from "./PinnedLayers";
-import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
-import { RunsWatcher } from "../projects/RunsWatcher";
 import { COMMENT_KIND } from "../shell/CommentNoticeList";
 import { useOtherProjectRows } from "./OtherProjectsPanel";
 import type { OtherProjectsDoc } from "../features/other-projects/snapshot";
@@ -83,7 +59,7 @@ import { SidePanel } from "./SidePanel";
 import { TabBodies } from "./TabBodies";
 import { useHeldWhileHidden } from "../shell/usePageVisible";
 import { isPhone } from "../shell/coarsePointer";
-import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
+import type { Tab } from "../shell/route";
 import { PROJECT_TOUR, Tour } from "../shell/Tour";
 import { calendarFrom } from "./calendar";
 import { WeekendContext } from "./dayTypeLabel";
@@ -98,44 +74,18 @@ import { SimulationFindingsProvider } from "../features/capacity/simulationFindi
 import type { SimView } from "./SimulatorPanel";
 import type { GisView } from "./GisTools";
 import { STATIC_VIEWER } from "../static/mode";
-import {
-  LiveSelectionContext,
-  type Peer,
-  peerColor,
-  type Selected,
-  useDeviceOnline,
-  useLive,
-  useProjectsFeed,
-} from "../collab/live";
+import { LiveSelectionContext, type Peer, type Selected, useProjectsFeed } from "../collab/live";
 import { peopleOf } from "../collab/PeopleBar";
-import { ShareReport } from "../collab/ShareReport";
 import { useAgentChat } from "../features/agent-chat/chat";
-import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
 import { useCommentNotices } from "../features/comments/notices";
 import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
-import { ClimateKeeper } from "./ClimateKeeper";
-import { HolidaysKeeper } from "./HolidaysKeeper";
 import { CreateOnPhone, PHONE_TOUR } from "./PhoneLayout";
 import { usePhoneSheet } from "./usePhoneSheet";
 
-type IconFn = (p: { size?: number }) => ReactNode;
-const TAB_ICONS: Record<CoreTab, IconFn> = {
-  simulator: PlayIcon,
-  create: PenIcon,
-  schematic: SchematicIcon,
-  story: StoryIcon,
-  gis: LayersIcon,
-  tables: TableIcon,
-  preferences: GearIcon,
-};
-/** Icons of the views plugin tabs show (the view id of the tab). */
-const VIEW_ICONS: Record<string, IconFn> = { "cargo-bike": CargoBikeIcon };
 const PLUGIN_TABS = pluginTabs();
-const tabIcon = (x: Tab): IconFn =>
-  TAB_ICONS[x as CoreTab] ?? VIEW_ICONS[PLUGIN_TABS.find((p) => p.id === x)?.view ?? ""] ?? LayersIcon;
 /** Tabs drawn over the map; the others are full pages. The plugins' tabs all use the map. */
 const MAP_TABS: readonly Tab[] = ["simulator", "create", "story", "gis", ...PLUGIN_TABS.map((x) => x.id)];
 const NO_SETUPS: StreetSetup[] = [];
@@ -143,7 +93,6 @@ const NO_JUNCTIONS: JunctionSetup[] = [];
 const NO_STREET_LINES: SavedStreetLine[] = [];
 
 const NO_REGIONS: Region[] = [];
-const NO_PLUGIN_LINES: Record<string, SavedPluginLine> = {};
 const NO_DEPOTS: SavedDepot[] = [];
 
 /**
@@ -290,28 +239,12 @@ export function Workspace({
   const [phone] = useState(isPhone);
   // A Create link opened on a phone: the page says Create needs a larger screen, and has no side panel.
   const createOnPhone = phone && tab === "create";
-  // Version history: the panel, and an earlier railway version shown on the map.
-  const [historyOpen, setHistoryOpen] = useState(false);
-  const [previewed, setPreviewed] = useState<DrawingVersion | null>(null);
-  const [previewError, setPreviewError] = useState<string | null>(null);
-  useEffect(() => {
-    if (!map || !previewed || typeof api.versionPreview !== "function") return;
-    let gone = false;
-    setPreviewError(null);
-    api.versionPreview(projectId, previewed.version).then(
-      (data) => {
-        if (!gone) showVersionPreview(map, data);
-      },
-      (e: unknown) => {
-        if (!gone) setPreviewError(engineErrorText(e));
-      },
-    );
-    return () => {
-      gone = true;
-      clearVersionPreview(map);
-    };
-  }, [map, previewed, api, projectId]);
-  useEffect(() => setPreviewed(null), [projectId]);
+  // Version history: the panel, and an earlier railway version shown on the map (useVersionPreview.ts).
+  const { historyOpen, setHistoryOpen, previewed, setPreviewed, previewError } = useVersionPreview(
+    api,
+    projectId,
+    map,
+  );
   // A Commenter cannot change the network but can comment: the badge and the Create tab say so.
   const commenter = !editable && project?.myRole === "commenter" && !project.viaPublic;
   // The project's server connections (comments, results, simulations, demand, population, map data) and what
@@ -340,88 +273,34 @@ export function Workspace({
   // The drawings as the scenario chosen under Map layers shows them: the map, the tools and the tables see only
   // its objects, and their changes are merged back into the whole drawings (features/scenarios).
   const { drawings, scenarios } = useScenarios(allDrawings, projectId, editable, t("scn2.default"));
-  // Who else has the project open and where, and the drawings they save, over one WebSocket (10 §1.2).
-  // Who saved each kind last, for the colour of the check mark's pulse.
-  const savedBy = useRef(new Map<string, string | null>());
-  const live = useLive(projectId, !STATIC_VIEWER && !!project, (x) => {
-    if (!DRAWING_KINDS.has(x.kind as DrawingKind)) return;
-    savedBy.current.set(x.kind, x.by?.id ?? null);
-    // A save an agent made names the agent and the person it works for.
-    const who = x.agent
-      ? t("live.agentFor", { client: x.agent.client, name: x.by?.displayName || t("save.someone") })
-      : (x.by?.displayName ?? null);
-    drawings.remoteSaved(x.kind as DrawingKind, x.version, who);
+  // Who else has the project open and where, the drawings they save, the device's network and the save check
+  // mark's pulse when someone else's drawing loaded here (useLiveProject.ts).
+  const { live, online, changedNote } = useLiveProject({
+    api,
+    projectId,
+    open: !!project,
+    drawings,
+    allDrawings,
   });
-  // The device's network, which the save symbol shows at once; once it and the server are back, saves waiting to
-  // try again go at once.
-  const online = useDeviceOnline();
-  const resume = useRef(allDrawings.resume);
-  resume.current = allDrawings.resume;
-  useEffect(() => {
-    if (online && live.link === "up") resume.current();
-  }, [online, live.link]);
   // New comments and replies on all the person's projects; read again when this project's comments change.
   const notices = useCommentNotices(noticesApi, live.commentsPing);
   // The object selected in the tool in use, which the others see outlined on the map.
   const [selected, setSelected] = useState<Selected | null>(null);
   const people = useMemo(() => peopleOf(live.peers, userId), [live.peers, userId]);
-  // Someone else's drawing loaded here: the save check mark pulses for a few seconds in that person's colour, so a
-  // tool opening again is no surprise. Its tooltip and the screen reader say who saved what.
-  const [changedNote, setChangedNote] = useState<{ text: string; colour: string } | null>(null);
-  useEffect(() => {
-    const c = drawings.changed;
-    if (!c) return;
-    const by = savedBy.current.get(c.kind);
-    setChangedNote({
-      colour: by ? peerColor(by) : "#0284c7",
-      text: t("live.changed", {
-        who: c.by ?? t("save.someone"),
-        // Not every kind has a name of its own.
-        drawing:
-          t(`drawing.${c.kind}` as MessageKey) === `drawing.${c.kind}`
-            ? t("live.otherData")
-            : t(`drawing.${c.kind}` as MessageKey),
-      }),
-    });
-    const timer = window.setTimeout(() => setChangedNote(null), 5000);
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per change loaded
-  }, [drawings.changed]);
   // Map data the tools read live, outside the project's imports, said once (useLiveDataNote.ts).
   const { liveData, liveNote, hideLiveNote } = useLiveDataNote(projectId);
-  // A new session (Try again after a refused save loads it) sends what was refused once more.
-  const firstApi = useRef(api);
-  useEffect(() => {
-    if (api !== firstApi.current && drawings.status === "failed") drawings.retry();
-    firstApi.current = api;
-    // Only a new API client (a new CSRF token) is a reason to try again.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new API client (a new CSRF token) is a reason to try again
-  }, [api]);
   const streetLines = drawings.doc<StreetLinesDoc>("street-lines");
   const railway = drawings.doc<Network>("railway");
   // The railway the map's backdrop layers (network, pinned layers, helpers, fleet homes) are built from: held while
   // this page is in the background, so a tab left open there does not build it on the server again for each save
   // made in another tab, only once for the latest when it is shown again (useHeldWhileHidden).
   const backdropRailway = useHeldWhileHidden(railway);
-  // Cable car and ferry lines of the plugin tools, per tool: the drawing, the line the journey
-  // planner rides and the shape the noise map needs.
-  // Lines drawn with the tools of a plugin that is now off stay in the project but are not shown or counted
-  // until the plugin is on again. A tool's further lines are kept under `<tool id>-2`, `<tool id>-3`…
-  const pluginDoc = drawings.doc<PluginLinesDoc>("plugin-lines")?.tools ?? NO_PLUGIN_LINES;
-  const toolOn = useMemo(() => {
-    const on = PLUGIN_TOOLS.map((x) => x.id);
-    return (key: string) => lineToolId(key, on) !== null;
-  }, [PLUGIN_TOOLS]);
-  const pluginSaved = useMemo(() => {
-    const kept = Object.entries(pluginDoc).filter(([key]) => toolOn(key));
-    return kept.length === Object.keys(pluginDoc).length ? pluginDoc : Object.fromEntries(kept);
-  }, [pluginDoc, toolOn]);
-  const pluginLines: Record<string, PluginLineInput | null> = useMemo(
-    () => Object.fromEntries(Object.entries(pluginSaved).map(([id, x]) => [id, pluginLineOf(x)])),
-    [pluginSaved],
+  // The trains of the rail service lines as the scenario shown's latest Run saved them, for the journey planner.
+  const railLines = scenarioTimetable(
+    drawings.doc<RunTimetableDoc>("rail-timetable"),
+    scenarios.shown,
+    scenarios.base,
   );
-  // The trains of the rail service lines as last published in the railway tool, for the journey planner.
-  const railLines = drawings.doc<Timetable>("rail-timetable");
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
   const setups = drawings.doc<StreetSetup[]>("street-setups") ?? NO_SETUPS;
   // The riders of the latest full simulation of the scenario shown (useScenarioRiders.ts).
@@ -442,13 +321,29 @@ export function Workspace({
   const benefitsDoc = drawings.doc<BenefitsDoc>("benefits");
   // Project preferences: assumption values the project changes, such as the delays in traffic.
   const preferences = drawings.doc<PreferencesDoc>("preferences");
+  // The plugin tools' lines, the drawn stations, the published network's timetable, the run's ridership as the
+  // timetable moved it and the on-demand zones, as the tabs read them (useNetworkData.ts).
+  const { pluginSaved, pluginLineList, stationNet, networkTimetable, usedRidership, demandZoneList } =
+    useNetworkData({
+      pluginDoc: drawings.doc<PluginLinesDoc>("plugin-lines"),
+      pluginTools: PLUGIN_TOOLS,
+      railway,
+      streetLines,
+      railLines,
+      preferences,
+      runRidership,
+      demandZones,
+    });
   // Run saves the timetable of the scenario shown's service lines (useRunTimetable.ts).
   const saveRunTimetable = useRunTimetable({
     railway,
     preferences,
     editable,
-    saved: drawings.doc<RunTimetable>("rail-timetable"),
+    saved: drawings.doc<RunTimetableDoc>("rail-timetable"),
     save: (tt) => drawings.set("rail-timetable", tt),
+    scenario: scenarios.shown,
+    base: scenarios.base,
+    scenarioIds: scenarios.list.map((x) => x.id),
   });
   // The project values the fleet's homes are planned with (a server rail build and a whole day's run), held while
   // the page is in the background as the railway is (backdropRailway).
@@ -456,19 +351,6 @@ export function Workspace({
   // How the project shows each design rule's findings in Checks (Project preferences → Design rules).
   const checkSettings = useMemo(() => checkSettingsFrom(preferences), [preferences]);
 
-  // The drawn stations as the network map has them, for the journey planner's step-free stops, bike and car
-  // parking and tariff zones.
-  const pluginLinesKey = JSON.stringify(Object.values(pluginLines).filter((l) => l !== null));
-  const stationNet = useMemo(
-    () =>
-      schematicNetwork(
-        railway,
-        streetLines,
-        JSON.parse(pluginLinesKey) as PluginLineInput[],
-        preferences?.values,
-      ),
-    [railway, streetLines, pluginLinesKey, preferences?.values],
-  );
   // The results as last calculated, whether they are out of date, the calculation Run starts, and Cancel
   // (useCalculatedResults.ts).
   const {
@@ -753,34 +635,15 @@ export function Workspace({
   }, []);
   const hasPanel = onMap && project !== null;
   const pluginTab = projectTabs.includes(tab) ? (activeTabs.find((x) => x.id === tab) ?? null) : null;
-  const tabLabel = (x: Tab) => {
-    const p = activeTabs.find((y) => y.id === x) ?? PLUGIN_TABS.find((y) => y.id === x);
-    if (!p) return t(`tab.${x}` as MessageKey);
-    // An installed plugin's tab is named by the plugin.
-    if (!p.view) return p.label;
-    const key = `plugin.${p.view}.tab` as MessageKey;
-    const label = t(key);
-    return label === key ? p.label : label;
-  };
-
-  const tabIconAt = (x: Tab, size: number) => {
-    const Icon = tabIcon(x);
-    return <Icon size={size} />;
-  };
-  // Story mode is the Sim Lab map's: the bar shows Sim Lab chosen.
-  // Phones never show Create: its editor engines need more memory than a phone browser gives a tab.
-  const barTabs = projectTabs.filter((x) => !HIDDEN_TABS.includes(x) && !(phone && x === "create"));
-  const barTab = tab === "story" ? "simulator" : tab;
-  const tabs = (
-    <TopTabs
-      projectId={projectId}
-      tabs={barTabs}
-      tab={barTab}
-      onTab={onTab}
-      label={tabLabel}
-      icon={tabIconAt}
-    />
-  );
+  // The tab bars and the tabs' names (useWorkspaceTabs.tsx).
+  const { tabLabel, tabs, bottomTabs } = useWorkspaceTabs({
+    projectId,
+    tab,
+    onTab,
+    projectTabs,
+    activeTabs,
+    phone,
+  });
 
   // Where the others in the project are, in words, and going there (WorkspaceTopBar.tsx).
   const { goToPeer, peerPlace } = usePeerNavigation({
@@ -833,39 +696,8 @@ export function Workspace({
     />
   );
 
-  const bottomTabs = (
-    <BottomTabs tabs={barTabs} tab={barTab} onTab={onTab} label={tabLabel} icon={tabIconAt} />
-  );
-
-  // The whole published network for the benefit tables, with the cost tables' line ids.
-  const pluginKey = JSON.stringify(pluginLines);
-  const networkTimetable = useMemo(
-    () =>
-      projectTimetable(
-        streetLines?.lines ?? [],
-        railLines ?? null,
-        Object.values(pluginLines).filter((l): l is PluginLineInput => l !== null),
-      ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `pluginKey` stands for the plugin lines
-    [streetLines, railLines, pluginKey],
-  );
-  // The run's ridership, moved with the frequency elasticity on lines whose timetable changed since (#336).
   // The last finished access-to-opportunities result of the GIS tab, for who gains in the appraisal (#306).
   const [accessResult, setAccessResult] = useState<AccessResult | null>(null);
-  const usedRidership = useMemo(() => {
-    if (!runRidership?.departures) return runRidership;
-    const w = periodWindows(preferences);
-    const hours = Object.fromEntries(Object.entries(w).map(([k, [a, b]]) => [k, (b - a) / 3600]));
-    const now = lineDepartures(transitOf(networkTimetable, preferences).lines, hours);
-    const e = benefitParam("benefit.ridership.frequency_elasticity", "*", preferences?.values)[1];
-    return withFrequency(runRidership, now, e);
-  }, [runRidership, networkTimetable, preferences]);
-
-  // The same list while the lines do not change: the journey planner redraws its network when it changes.
-  const pluginLineList = useMemo(
-    () => Object.values(pluginLines).filter((l): l is PluginLineInput => l !== null),
-    [pluginLines],
-  );
 
   if (createOnPhone && !missing) return <CreateOnPhone top={top} bottomTabs={bottomTabs} />;
 
@@ -883,61 +715,23 @@ export function Workspace({
       </div>
     );
 
-  // On-demand zones of a plugin that is now off are left out of the journey planner too.
-  const demandZoneList = Object.entries(demandZones)
-    .filter(([id]) => toolOn(id))
-    .map(([, z]) => z)
-    .filter((z): z is DemandZone => z !== null);
-
   const body = (
     <div className="flex h-full flex-col overflow-clip">
       {top}
-      {/* These notices are lines in the message console, with their buttons. */}
-      {drawings.clash && (
-        <ConsoleNotice
-          id="project.clash"
-          kind="warning"
-          source={t("tab.label")}
-          text={t("save.conflict", {
-            who: drawings.clash.by ?? t("save.someone"),
-            drawing: t(`drawing.${drawings.clash.kind}` as MessageKey),
-          })}
-          actions={[
-            { label: t("save.keepMine"), run: drawings.keepMine },
-            { label: t("save.takeTheirs"), run: drawings.takeTheirs, primary: true },
-          ]}
-        />
-      )}
-      {drawings.removal && (
-        <ConsoleNotice
-          id="project.bigRemoval"
-          kind="warning"
-          source={t("tab.label")}
-          text={t("history.bigRemoval", {
-            removed: drawings.removal.before - drawings.removal.after,
-            total: drawings.removal.before,
-          })}
-          actions={[
-            { label: t("history.saveAnyway"), run: drawings.saveRemoval },
-            { label: t("undo.undo"), run: drawings.undo, primary: true },
-          ]}
-        />
-      )}
-      {previewed && (
-        <ConsoleNotice
-          id="project.versionPreview"
-          kind={previewError ? "error" : "suggestion"}
-          source={t("history.title")}
-          text={
-            previewError ??
-            t("history.previewing", { n: previewed.version, when: formatDateTime(previewed.savedAt) })
-          }
-          actions={[
-            { label: t("history.back"), run: () => setHistoryOpen(true), primary: true },
-            { label: t("history.closePreview"), run: () => setPreviewed(null) },
-          ]}
-        />
-      )}
+      {/* These notices are lines in the message console, with their buttons (WorkspaceNotices.tsx). */}
+      <WorkspaceNotices
+        drawings={drawings}
+        preview={{
+          previewed,
+          error: previewError,
+          onBack: () => setHistoryOpen(true),
+          onClose: () => setPreviewed(null),
+        }}
+        agentChat={agentChat}
+        live={{ note: liveNote, data: liveData, hide: hideLiveNote }}
+        tab={tab}
+        onTab={onTab}
+      />
       {historyOpen && project && typeof api.versions === "function" && (
         <VersionHistory
           api={api}
@@ -950,46 +744,6 @@ export function Workspace({
             if (!onMap) onTab(phone ? "simulator" : "create");
           }}
           onClose={() => setHistoryOpen(false)}
-        />
-      )}
-      {agentChat && agentChat.participants.agents.length > 0 && agentChat.summaryKeptBy === null && (
-        <ConsoleNotice
-          id="agentChat.noKeeper"
-          kind="warning"
-          source={t("agentChat.tab")}
-          text={t("agentChat.keeper.missing")}
-          actions={[{ label: t("agentChat.keeper.choose"), run: () => onTab("preferences"), primary: true }]}
-        />
-      )}
-      {drawings.loadError && (
-        <ConsoleNotice
-          id="project.loadError"
-          kind="error"
-          source={t("tab.label")}
-          text={t("save.loadFailed", { error: drawings.loadError })}
-          actions={[{ label: t("save.retry"), run: drawings.reload }]}
-        />
-      )}
-      {liveNote && (
-        <ConsoleNotice
-          id="project.liveData"
-          kind="suggestion"
-          source={t("data.title")}
-          text={t(liveData.noImport ? "data.liveNoImport" : "data.liveNotice", {
-            tiles: liveData.tiles,
-            heights: liveData.heights,
-          })}
-          actions={[
-            ...(tab !== "preferences"
-              ? [
-                  {
-                    label: t(liveData.noImport ? "data.startImport" : "data.extendImport"),
-                    run: () => onTab("preferences"),
-                  },
-                ]
-              : []),
-            { label: t("data.hideLive"), run: hideLiveNote },
-          ]}
         />
       )}
       <main className="relative flex min-h-0 flex-1 flex-col overflow-clip md:flex-row">
@@ -1240,23 +994,13 @@ export function Workspace({
           />
         )}
       </main>
-      {(calculated.stale || (others.stale && !othersAdopting)) && !calcBusy && (
-        <ConsoleNotice
-          id="project.resultsStale"
-          kind="warning"
-          source={t("console.source.results")}
-          text={
-            shownSimRiders
-              ? t("results.changedSinceRun", { when: runTime(shownSimRiders.finishedAt) })
-              : t(editable ? "results.staleBarRun" : "results.staleBar")
-          }
-          actions={
-            editable && tab !== "simulator"
-              ? [{ label: t("results.openSimLab"), run: () => onTab("simulator"), primary: true }]
-              : []
-          }
-        />
-      )}
+      <ResultsStaleNotice
+        shown={(calculated.stale || (others.stale && !othersAdopting)) && !calcBusy}
+        run={shownSimRiders}
+        editable={editable}
+        tab={tab}
+        onTab={onTab}
+      />
       {/* On the tabs without a map, the message console sits at the bottom of the page. */}
       {!onMap && <MessageConsole comments={consoleComments} agentChat={agentChat} />}
       {bottomTabs}
@@ -1300,38 +1044,24 @@ export function Workspace({
                 <JobsProvider key={projectId}>
                   <SimulationFindingsProvider>
                     <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
-                    {/* The tabs' calculations show in the message console whichever tab is open. */}
-                    <CalcJob projectId={projectId} />
-                    {/* The agents in the project read the checks and console messages this page shows. */}
-                    {project && !STATIC_VIEWER && <ShareReport sendReport={live.sendReport} />}
-                    {project && !STATIC_VIEWER && (
-                      <ImportsWatcher api={geodata} population={population} editable={editable} />
-                    )}
-                    {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
-                    {project && !STATIC_VIEWER && (
-                      <HolidaysKeeper
-                        country={placeCountry}
-                        preferences={preferences}
-                        onPreferences={
-                          editable && drawings.loaded
-                            ? (d: PreferencesDoc) => drawings.set("preferences", d)
-                            : undefined
-                        }
-                      />
-                    )}
-                    {project && !STATIC_VIEWER && (
-                      <ClimateKeeper
-                        place={climateAt}
-                        bbox={areaView?.bbox}
-                        polygons={areaView?.polygons}
-                        preferences={preferences}
-                        onPreferences={
-                          editable && drawings.loaded
-                            ? (d: PreferencesDoc) => drawings.set("preferences", d)
-                            : undefined
-                        }
-                      />
-                    )}
+                    {/* What runs in the background while the project is open (WorkspaceKeepers.tsx). */}
+                    <WorkspaceKeepers
+                      projectId={projectId}
+                      open={!!project}
+                      sendReport={live.sendReport}
+                      geodata={geodata}
+                      population={population}
+                      editable={editable}
+                      country={placeCountry}
+                      climateAt={climateAt}
+                      area={areaView}
+                      preferences={preferences}
+                      onPreferences={
+                        editable && drawings.loaded
+                          ? (d: PreferencesDoc) => drawings.set("preferences", d)
+                          : undefined
+                      }
+                    />
                     {/* The design checks that run on every tab, listed in the message console. */}
                     <WorkspaceChecks
                       open={project !== null}

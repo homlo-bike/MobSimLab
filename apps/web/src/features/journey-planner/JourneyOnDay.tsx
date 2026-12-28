@@ -6,14 +6,23 @@ import type { Network } from "../railways/types";
 import type { Timetable } from "./types";
 import { dayTypeOf, holidaysFor, type ServiceCalendar, type SimulationYears } from "../../workspace/calendar";
 import { JourneyPlanner } from "./JourneyPlanner";
+import { useI18n } from "../../i18n/i18n";
+import { runTime } from "../../projects/CalcProgress";
+import { useScenariosState } from "../scenarios/useScenarios";
 
 type PlannerProps = ComponentProps<typeof JourneyPlanner>;
 
-interface Props extends Omit<PlannerProps, "streetLines" | "streetTimetables" | "railLines" | "serviceDay"> {
+interface Props extends Omit<
+  PlannerProps,
+  "streetLines" | "streetTimetables" | "railLines" | "serviceDay" | "railNote"
+> {
   /** The saved street lines. */
   savedStreet: readonly SavedStreetLine[];
-  /** The railway's lines as published for a weekday in the railway tool. */
-  weekdayRail: Timetable | null;
+  /**
+   * The railway's weekday trains as the scenario shown's latest Run saved them, with the scenario and when it ran
+   * (`runTimetable.ts`); null when the scenario has not run.
+   */
+  weekdayRail: (Timetable & { scenario?: string; at?: string }) | null;
   railway: Network | null;
   cal: ServiceCalendar;
   years: SimulationYears;
@@ -38,7 +47,8 @@ function firstWeekday(year: number, cal: ServiceCalendar): string {
 /**
  * Purpose: the journey planner on a service day the user picks within the simulation years: the lines run as
  * they do on that day's day type (weekday, Saturday, Sunday or holiday). The railway's weekday lines are those the
- * railway tool published; its lines on other day types are planned here when such a day is picked.
+ * scenario shown's latest Run saved, with a line that says which scenario and when it ran (or that the scenario
+ * has not run); its lines on other day types are planned here when such a day is picked.
  */
 export function JourneyOnDay({ savedStreet, weekdayRail, railway, cal, years, values, ...rest }: Props) {
   const [date, setDate] = useState(() => firstWeekday(years.first, cal));
@@ -59,6 +69,18 @@ export function JourneyOnDay({ savedStreet, weekdayRail, railway, cal, years, va
   const streetLines = useMemo(() => street.map((d) => d.input), [street]);
   const streetTimetables = useMemo(() => street.map((d) => d.timetable), [street]);
   const rail = dayType === "weekday" ? weekdayRail : (publications[dayType]?.timetable ?? null);
+  const { t } = useI18n();
+  const scenarios = useScenariosState();
+  let railNote: string | null = null;
+  if (dayType === "weekday" && weekdayRail) {
+    const id = weekdayRail.scenario ?? scenarios?.base;
+    const scenario = scenarios?.list.find((s) => s.id === id)?.name ?? id ?? "";
+    railNote = weekdayRail.at
+      ? t("jp.railFrom", { scenario, when: runTime(weekdayRail.at) })
+      : t("jp.railFromEarlier", { scenario });
+  } else if (dayType === "weekday" && railway?.lines?.length) {
+    railNote = t("jp.railNoRun");
+  }
   return (
     <JourneyPlanner
       {...rest}
@@ -66,6 +88,7 @@ export function JourneyOnDay({ savedStreet, weekdayRail, railway, cal, years, va
       streetLines={streetLines}
       streetTimetables={streetTimetables}
       railLines={rail}
+      railNote={railNote}
       serviceDay={{ date, min: `${years.first}-01-01`, max: `${years.last}-12-31`, onChange: setDate }}
     />
   );

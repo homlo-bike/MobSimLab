@@ -40,6 +40,8 @@ interface Props {
   serviceDay?: { date: string; min: string; max: string; onChange: (date: string) => void };
   /** Rail service lines published in the railway tool, if any. */
   railLines?: Timetable | null;
+  /** Where the rail lines come from ("Scenario … · Run of …"), or why there are none; shown under the lines. */
+  railNote?: string | null;
   /** Cable car and ferry lines from the plugin tools (ADR-0037). */
   pluginLines?: readonly PluginLineInput[];
   /** On-demand bus zones from the service zone kit. */
@@ -113,6 +115,7 @@ export function JourneyPlanner({
   streetTimetables,
   serviceDay,
   railLines = null,
+  railNote = null,
   pluginLines = NO_PLUGIN_LINES,
   demandZones = NO_ZONES,
   sameNameM = LIBRARY_SAME_NAME_M,
@@ -242,6 +245,7 @@ export function JourneyPlanner({
       toggle={toggle}
       timetable={timetable}
       summary={summary}
+      railNote={railNote}
     />
   );
 

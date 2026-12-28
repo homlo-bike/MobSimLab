@@ -1358,6 +1358,10 @@ export const editorsKo = {
   "jp.engineFailed": "플래너 실패: {error}",
   "jp.streetLine": "도로 노선 '{name}'({headway}분마다, 첨두 {peak}분마다)",
   "jp.railLines": "철도: {names} · {trips}회",
+  "jp.railFrom": "시나리오 {scenario} · {when} 실행",
+  "jp.railFromEarlier": "시나리오 {scenario} · 이전 실행에서",
+  "jp.railNoRun":
+    "이 시나리오에는 아직 철도 시간표가 없습니다. 철도 노선을 이용하려면 Sim Lab에서 실행하세요.",
   "jp.ferry": "페리 '{name}'({headway}마다)",
   "jp.cableCar": "케이블카 '{name}'({headway}마다)",
   "jp.noTimetable":

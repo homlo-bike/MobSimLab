@@ -799,6 +799,44 @@ export function registerProjectResultTools(h: RunToolHost, d: ProjectToolDeps): 
       }),
     );
     server.registerTool(
+      "get_fit_report",
+      {
+        title: "Get fit report",
+        description:
+          "How well the model matches what was observed: the weekday boardings of the base scenario's full " +
+          "simulation (the run the Tables read: the one chosen in Sim Lab, else the latest with riders) against the " +
+          "boardings counted per line or stop (Tables, Demand, observed data) and the boardings typed per station, " +
+          "and its mode shares and mean car trip against the observed ones. Each count gives observed, modelled and " +
+          "GEH (the weekday figures spread over demand.calibration.geh_hours hours); each set gives how many the run " +
+          "has, the share with GEH under 5, the %RMSE and R² (squared correlation). run names the simulation " +
+          "compared (null before one with riders has run). Large answers come back as an attached JSON file; read a " +
+          "part with path.",
+        inputSchema: { project_id: projectId, path },
+        annotations: read,
+      },
+      run("project:read", async (a: { project_id: string; path?: (string | number)[] }) => {
+        const f = await tables.fitReport(actor, a.project_id);
+        const value = {
+          run: f.ridershipRun ?? null,
+          geh_hours: f.geh_hours,
+          counts: f.counts,
+          stations: f.stations,
+          mode_shares: f.mode_shares,
+          mean_car_km: f.mean_car_km,
+          notes: f.notes,
+        };
+        return deliver(
+          `mobsimlab://projects/${a.project_id}/tables/fit.json`,
+          {
+            holds:
+              "Tables tab, fit report of the model against observed data, worked out from the saved data now",
+            ...(a.path?.length ? { path: a.path } : {}),
+          },
+          pick(value, a.path),
+        );
+      }),
+    );
+    server.registerTool(
       "export_network_gis",
       {
         title: "Export the network for GIS",

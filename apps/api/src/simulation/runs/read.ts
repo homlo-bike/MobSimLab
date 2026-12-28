@@ -32,6 +32,24 @@ export interface RidershipOfRun {
   result: unknown;
   scenario: string | null;
   chosen: boolean;
+  /**
+   * The version of each of the project's saved parts when the run started (its run record), or null for a run
+   * from before runs kept their record.
+   */
+  drawings: { kind: string; version: number }[] | null;
+}
+
+/**
+ * Purpose: the kind and version of each saved part a run record kept (`RunRecordInput.drawings`), or null when
+ * the run kept none (a run from before runs kept their record) or it cannot be read.
+ */
+function recordedVersions(v: unknown): { kind: string; version: number }[] | null {
+  if (!Array.isArray(v)) return null;
+  const out: { kind: string; version: number }[] = [];
+  for (const d of v as { kind?: unknown; version?: unknown }[])
+    if (typeof d?.kind === "string" && typeof d.version === "number")
+      out.push({ kind: d.kind, version: d.version });
+  return out;
 }
 
 /**
@@ -81,11 +99,16 @@ export class RunsRead {
    * counts, nor does a simulation of another scenario or one from before runs had tags. The page takes the same
    * for the scenario it shows (`useScenarioRiders`). Null when none has riders; a part that cannot be read is
    * passed over and logged.
-   * Inputs: the caller (must be able to read the project) and the project.
+   * Inputs: the caller (must be able to read the project), the project, and the scenario (absent: the base
+   * scenario; the scenario comparison asks for each of the project's scenarios).
    */
-  async latestRidership(actor: ProjectActor, projectId: string): Promise<RidershipOfRun | null> {
+  async latestRidership(
+    actor: ProjectActor,
+    projectId: string,
+    scenario?: string,
+  ): Promise<RidershipOfRun | null> {
     await this.projects.authorize(actor, projectId, "read");
-    const { base, source } = await this.baseScenarioSource(actor, projectId);
+    const { base, source } = await this.scenarioSource(actor, projectId, scenario);
     const tagId = sql<string | null>`r.input -> 'tag' ->> 'id'`;
     const riders = () =>
       this.db
@@ -99,6 +122,7 @@ export class RunsRead {
           "r.finished_at",
           "p.data",
           sql<string | null>`r.input -> 'tag' ->> 'name'`.as("tag_name"),
+          sql<unknown>`r.input -> 'record' -> 'drawings'`.as("drawings"),
         ])
         .where("r.project_id", "=", projectId)
         .where("r.kind", "=", "simulation")
@@ -125,6 +149,7 @@ export class RunsRead {
           result,
           scenario: r.tag_name,
           chosen: r.id === source,
+          drawings: recordedVersions(r.drawings),
         };
       } catch (e) {
         this.log.warn(`simulation ${r.id}: its riders cannot be read: ${String(e)}`);
@@ -374,18 +399,19 @@ export class RunsRead {
   }
 
   /**
-   * Purpose: the project's base scenario (web `features/scenarios/model.ts` `baseOf`: the one the project's own
-   * drawings are, `DEFAULT_SCENARIO` when the project never made a scenario) and the run chosen in Sim Lab as its
-   * source (web `ScenarioDef.source`), if any. A source that is not a run id is left out, so the query never gets
-   * one.
+   * Purpose: a scenario of the project (absent: its base scenario, web `features/scenarios/model.ts` `baseOf`: the
+   * one the project's own drawings are, `DEFAULT_SCENARIO` when the project never made a scenario) and the run
+   * chosen in Sim Lab as its source (web `ScenarioDef.source`), if any. A source that is not a run id is left out,
+   * so the query never gets one.
    */
-  private async baseScenarioSource(
+  private async scenarioSource(
     actor: ProjectActor,
     projectId: string,
+    scenario?: string,
   ): Promise<{ base: string; source: string | null }> {
     const doc = (await this.projects.drawings(actor, projectId, "scenarios")).scenarios?.doc as
       { base?: unknown; list?: unknown } | undefined;
-    const base = typeof doc?.base === "string" && doc.base ? doc.base : DEFAULT_SCENARIO;
+    const base = scenario ?? (typeof doc?.base === "string" && doc.base ? doc.base : DEFAULT_SCENARIO);
     const def = Array.isArray(doc?.list)
       ? (doc.list as ({ id?: unknown; source?: unknown } | null)[]).find((s) => s?.id === base)
       : undefined;

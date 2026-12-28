@@ -34,12 +34,7 @@ import {
   valueState,
 } from "../projects/projects.service";
 import { projectChain } from "../audit/audit.service";
-import {
-  COMMENT_OBJECT_TYPES,
-  COMMENT_STATUSES,
-  MAX_COMMENTS_PER_PROJECT,
-  PLACED_OBJECT_TYPES,
-} from "../comments/comments.service";
+import { COMMENT_OBJECT_TYPES, PLACED_OBJECT_TYPES } from "../comments/comments.service";
 import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON } from "../projects/value-history";
 import { ToolFailedError, ToolInputError, ToolRunner } from "../tool-runner/runner";
 import { ZipFileWriter } from "../tool-runner/zip.mts";
@@ -66,8 +61,8 @@ import {
   type CommentsFile,
   type HistoryFile,
 } from "./format.mts";
-import type { MslabReadResult } from "./read.mts";
-import { mslabMaxBytes } from "./upload";
+import { attribution, withRunFiles } from "./attribution";
+import { commentsFile, historyFile, readLimits, readResult, RUN_LIMITS, runFile } from "./read-checks";
 import { storedPolygons } from "../projects/area-polygons";
 import { areaPolygonsOf, areaRoundDrawing } from "../projects/project-area";
 import { type MapDataSummary, MslabMapService } from "./map-data";
@@ -75,12 +70,14 @@ import {
   ALL_FETCHED,
   type FetchedChoice,
   type FetchedCounts,
-  type FetchedSummary,
   MslabFetchedService,
   parseFetched,
 } from "./fetched";
 import { grantTokenProject } from "../iam/api-tokens";
 import { takeTiles, withTiles } from "../simulation/street-tiles";
+
+/** Kept importable from here, where it was before it moved. */
+export { withRunFiles };
 
 // Off the main thread, so a large project file does not hold up other requests while it is packed.
 const gunzip = promisify(gunzipCb);
@@ -99,190 +96,6 @@ const APP_VERSION = (() => {
 
 /** Room left in a file for its manifest and attribution when fetched data fills it. */
 const FETCHED_MARGIN_BYTES = 8 * 1024 * 1024;
-
-/**
- * Limits of the sandboxed reader: a file of up to 1 GB (or less, MOBSIMLAB_MSLAB_MAX_MB) that unpacks to up to
- * 2 GB. It reads the file from disk one entry at a time, so its memory holds about one entry (at most
- * `fileBytes`), not the file.
- */
-const readLimits = () => ({
-  inputBytes: mslabMaxBytes(),
-  memoryMb: 2048,
-  cpuSeconds: 600,
-  wallMs: 900_000,
-  outputBytes: 1024 * 1024,
-  fileBytes: MSLAB_ZIP_LIMITS.fileBytes,
-});
-
-/** What the reader returns, checked again here: the API trusts nothing that comes out of the sandbox. */
-const scratchName = z.string().regex(/^[A-Za-z0-9_-]{1,80}(\.[A-Za-z0-9]{1,10}){0,2}$/);
-const readResult = z.object({
-  formatVersion: z.string().max(20),
-  migratedFrom: z.string().max(20).nullable(),
-  appVersion: z.string().max(40),
-  project: z.object({
-    id: z.string().max(36),
-    name: z.string().trim().min(1).max(200),
-    description: z.string().max(2000),
-    areaName: z.string().max(200).nullable(),
-    modes: z.array(z.string().max(40)).max(20),
-    areaPolygons: z
-      .array(
-        z.object({
-          id: z.string().max(41),
-          name: z.string().max(200),
-          detail: z.enum(["full", "main"]),
-          ring: z.array(z.tuple([z.number(), z.number()])).max(2001),
-        }),
-      )
-      .max(50)
-      .optional(),
-  }),
-  plugins: z
-    .array(
-      z.object({
-        id: z.string().min(1).max(200),
-        enabled: z.boolean(),
-        version: z.string().max(64).nullable(),
-      }),
-    )
-    .max(500),
-  drawings: z.array(z.object({ kind: z.string().max(40), file: scratchName })).max(200),
-  runs: z
-    .array(
-      z.object({
-        file: scratchName,
-        network: scratchName,
-        lines: scratchName,
-        replay: scratchName.nullable(),
-        files: z
-          .array(
-            z.object({
-              name: z.string().regex(/^[a-z0-9][a-z0-9._-]{0,63}$/),
-              mediaType: z.string().min(1).max(100),
-              file: scratchName,
-            }),
-          )
-          .max(20)
-          .optional(),
-        parts: z
-          .array(z.object({ name: z.string().regex(/^(movement|road)-[a-z0-9_]{1,40}$/), file: scratchName }))
-          .max(40)
-          .optional(),
-      }),
-    )
-    .max(2000),
-  results: z
-    .array(z.object({ kind: z.string().max(40), file: scratchName }))
-    .max(100)
-    .optional(),
-  comments: scratchName.nullable().optional(),
-  history: scratchName.nullable().optional(),
-  fetched: z
-    .object({
-      facts: scratchName.nullable(),
-      live: z.array(scratchName).max(2000),
-      elevation: z
-        .object({
-          index: scratchName,
-          chunks: z.array(z.object({ n: z.number().int().min(1).max(9999), file: scratchName })).max(2000),
-        })
-        .nullable(),
-      population: z
-        .object({
-          index: scratchName,
-          files: z
-            .array(
-              z.object({
-                layer: z.number().int().min(1).max(50),
-                n: z.number().int().min(1).max(9999),
-                file: scratchName,
-              }),
-            )
-            .max(2000),
-        })
-        .nullable(),
-      osm: z
-        .object({ index: scratchName, chunks: z.array(scratchName).min(1).max(999) })
-        .nullable()
-        .optional(),
-    })
-    .nullable()
-    .optional(),
-  skipped: z.array(z.string().max(300)).max(500),
-}) satisfies z.ZodType<
-  Omit<MslabReadResult, "project"> & { project: Omit<ProjectFile, "createdAt" | "updatedAt"> }
->;
-
-const isoDate = z.iso.datetime({ offset: true });
-const runFile = z.object({
-  id: z.uuid(),
-  kind: z.enum(RUN_KINDS),
-  status: z.enum(FINISHED_RUN_STATUSES),
-  input: z.record(z.string(), z.unknown()),
-  progress: z.unknown(),
-  result: z.unknown(),
-  error: z.string().max(2000).nullable(),
-  createdAt: isoDate,
-  startedAt: isoDate.nullable(),
-  finishedAt: isoDate.nullable(),
-});
-
-const nameOrNull = z.string().max(200).nullable();
-const commentsFile = z.object({
-  comments: z
-    .array(
-      z.object({
-        id: z.uuid(),
-        objectType: z.string().regex(/^[a-z][a-z-]{1,39}$/),
-        objectId: z.string().min(1).max(100),
-        parentId: z.uuid().nullable(),
-        body: z.string().max(4000),
-        author: nameOrNull,
-        createdAt: isoDate,
-        editedAt: isoDate.nullable(),
-        resolvedAt: isoDate.nullable(),
-        resolvedBy: nameOrNull,
-        status: z.enum(COMMENT_STATUSES).optional(),
-        agent: nameOrNull.optional(),
-        at: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).optional(),
-        label: z.string().min(1).max(200).optional(),
-      }),
-    )
-    .max(MAX_COMMENTS_PER_PROJECT),
-});
-const stateInFile = z.object({
-  value: z.number().finite().nullable(),
-  reason: z.string().max(500).nullable(),
-});
-const historyFile = z.object({
-  entries: z
-    .array(
-      z.object({
-        id: z
-          .string()
-          .regex(/^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/)
-          .max(120),
-        kind: z.enum(["changed", "reason"]),
-        before: stateInFile,
-        after: stateInFile,
-        reason: z.string().max(500).nullable(),
-        at: isoDate,
-        by: nameOrNull,
-      }),
-    )
-    .max(MAX_FILE_HISTORY),
-});
-
-/** Size limits of a run's columns (db/migrations/0007, 0009). */
-const RUN_LIMITS = {
-  input: 65536,
-  network: 67108864,
-  lines: 8388608,
-  json: 8388608,
-  replay: 67108864,
-  file: 268435456,
-};
 
 /** Purpose: SHA-256 of bytes, lower-case hex. */
 function sha256(data: Buffer): string {
@@ -1234,126 +1047,4 @@ export class MslabService {
     }
     return { project: await this.projects.get(actor, newId), skipped, migratedFrom, queued };
   }
-}
-
-/**
- * Purpose: ATTRIBUTION.md: what the file holds and the sources the project refers to (ADR-0021). Reference
- * data (OpenStreetMap, terrain, population) is not in the file; the project refers to it by id or position.
- */
-/**
- * Purpose: a demand run's result listing only the saved files (the OD matrices) the `.mslab` file carries; other
- * results as they are.
- */
-export function withRunFiles(kind: string, result: unknown, carried: readonly string[]): unknown {
-  if (kind !== "demand" || !result || typeof result !== "object" || !("files" in result)) return result;
-  const listed = (result as { files?: unknown }).files;
-  return {
-    ...(result as Record<string, unknown>),
-    files: Array.isArray(listed) ? listed.filter((f) => typeof f === "string" && carried.includes(f)) : [],
-  };
-}
-
-/** Purpose: the Contents lines of ATTRIBUTION.md for the fetched data in `fetched/`. */
-function fetchedContents(f: FetchedSummary): string[] {
-  const out: string[] = [];
-  if (f.facts)
-    out.push(`- ${f.facts} looked-up location facts (country, holidays, climate, economy figures)`);
-  if (f.liveTiles) out.push(`- ${f.liveTiles} map tiles the tools fetched live`);
-  if (f.elevationTiles || f.liveHeights)
-    out.push(`- elevation: ${f.elevationTiles} tiles and ${f.liveHeights} heights fetched live`);
-  if (f.populationLayers.length) out.push(`- ${f.populationLayers.length} population layers`);
-  if (f.osmBytes)
-    out.push(`- the OpenStreetMap extract of the project area (${(f.osmBytes / 1_048_576).toFixed(1)} MB)`);
-  for (const kind of f.leftOut)
-    out.push(`- not included, because the file would be larger than a project file may be: ${kind}`);
-  return out;
-}
-
-/** Purpose: the Sources lines of ATTRIBUTION.md for the fetched data in `fetched/`. */
-function fetchedSources(f: FetchedSummary): string[] {
-  const out: string[] = [];
-  const line = (s: string) => s.replace(/[\r\n]/g, " ").slice(0, 400);
-  if (f.osmBytes)
-    out.push(
-      line(
-        `- The map extract in \`fetched/\` is OpenStreetMap data © OpenStreetMap contributors, available under the Open Database Licence (ODbL 1.0): https://www.openstreetmap.org/copyright${f.osmVia ? `, got from ${f.osmVia}` : ""}. Share it under the ODbL.`,
-      ),
-    );
-  if (f.liveTiles)
-    out.push(
-      "- The map tiles in `fetched/` are OpenStreetMap data © OpenStreetMap contributors, available under the",
-      "  Open Database Licence (ODbL 1.0): https://www.openstreetmap.org/copyright. Share them under the ODbL.",
-    );
-  for (const s of new Set(f.elevationSources)) out.push(line(`- Elevation in \`fetched/\`: ${s}.`));
-  if (f.liveHeights && !f.elevationSources.length)
-    out.push(
-      "- Heights in `fetched/`: Copernicus GLO-30 (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA).",
-    );
-  for (const l of f.populationLayers)
-    out.push(
-      line(
-        `- Population layer "${l.name}" in \`fetched/\`: ${
-          l.source === "worldpop" ? "WorldPop" : l.source === "ghsl" ? "GHSL" : "the planner's own data"
-        }${l.licence ? `, ${l.licence}` : ""}.`,
-      ),
-    );
-  if (f.facts)
-    out.push(
-      "- Location facts in `fetched/facts.json`: OpenStreetMap (country), Nager.Date (public holidays),",
-      "  Open-Meteo (climate, CC BY 4.0), World Bank Open Data (economy figures, CC BY 4.0), the GEBCO grid (water",
-      "  depths, public domain, attribution requested: GEBCO Compilation Group) and the shared-bike feeds (GBFS) the",
-      "  project's demand runs read, under each feed's own licence.",
-    );
-  return out;
-}
-
-function attribution(
-  project: ProjectFile,
-  drawings: { kind: string; doc: unknown }[],
-  runs: number,
-  formatVersion: string,
-  map: MapDataSummary | null,
-  fetched: FetchedSummary | null = null,
-): string {
-  const lines = [
-    `# ${project.name}`,
-    "",
-    `MobSimLab project file, format ${formatVersion}, saved ${new Date().toISOString().slice(0, 10)}.`,
-    "",
-    "## Contents",
-    "",
-    ...drawings.map((d) => `- \`data/${d.kind}.json\``),
-    `- ${runs} simulation run${runs === 1 ? "" : "s"}`,
-    ...(map
-      ? [
-          `- map data: ${map.tiles} map tiles (${map.kinds.join(", ")}), water, population and country figures`,
-        ]
-      : []),
-    ...(fetched ? fetchedContents(fetched) : []),
-    "",
-    "## Sources",
-    "",
-    ...(map
-      ? [
-          "- The map data in `map/` (streets, paths, railways, buildings, places, water and the country at the",
-          "  project area) is OpenStreetMap data © OpenStreetMap contributors, available under the Open Database",
-          "  Licence (ODbL 1.0): https://www.openstreetmap.org/copyright. Share it under the ODbL.",
-          `- Population in \`map/population.json\`: ${map.population ?? "not included (no population grid was ready)"}.`,
-          "- Country figures in `map/reference.json`: World Bank Open Data, CC BY 4.0.",
-        ]
-      : [
-          "- Street, railway and place references (OpenStreetMap way ids and positions) refer to OpenStreetMap data",
-          "  © OpenStreetMap contributors, available under the Open Database Licence (ODbL 1.0). The OpenStreetMap",
-          "  data itself is not in this file.",
-        ]),
-  ];
-  if (fetched) lines.push(...fetchedSources(fetched));
-  const gtfs = drawings.find((d) => d.kind === "gtfs-network")?.doc as
-    { feeds?: { name?: unknown }[] } | undefined;
-  for (const f of gtfs?.feeds ?? [])
-    if (typeof f.name === "string" && f.name)
-      lines.push(
-        `- GTFS feed "${f.name.replace(/[\r\n]/g, " ")}": timetable imported by the planner; see the feed's own licence.`,
-      );
-  return `${lines.join("\n")}\n`;
 }

@@ -1426,6 +1426,10 @@ export const editorsSw = {
   "jp.engineFailed": "Mpangaji ameshindwa: {error}",
   "jp.streetLine": "Njia ya barabarani “{name}” (kila dak {headway}, kilele kila dak {peak})",
   "jp.railLines": "Reli: {names} · safari {trips}",
+  "jp.railFrom": "Hali {scenario} · uendeshaji wa {when}",
+  "jp.railFromEarlier": "Hali {scenario} · kutoka uendeshaji wa awali",
+  "jp.railNoRun":
+    "Hali hii bado haina ratiba ya reli: iendeshe katika Sim Lab ili kusafiri kwa njia zake za reli.",
   "jp.ferry": "Kivuko “{name}” (kila {headway})",
   "jp.cableCar": "Gari la kamba “{name}” (kila {headway})",
   "jp.noTimetable":

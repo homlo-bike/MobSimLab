@@ -32,7 +32,14 @@ import { withBase } from "../../features/appraisal/vsBase";
 import { GRID, libraryRange, ownValue as energyOwn } from "../../features/energy/params";
 import { networkKey, type TestArchive } from "../../features/capacity/testSummary";
 import { resultFromJson } from "../../projects/results";
-import { type Figures, figures, type Scenario as SavedScenario } from "../../features/tables/scenarioModel";
+import {
+  type Figures,
+  figures,
+  type Scenario as SavedScenario,
+  type ScenariosDoc,
+} from "../../features/tables/scenarioModel";
+import { baseOf, SCENARIO_KINDS, scenarioView } from "../../features/scenarios/model";
+import { projectScenarios } from "../railStages";
 import { energyInputs } from "../../features/energy/EnergySection";
 import { loadWasmEnergy } from "../../features/energy/engine";
 import { energyInTables } from "../../features/energy/params";
@@ -222,14 +229,25 @@ export async function costTables(
 
 /** What the Tables tab's scenario comparison works out, with riders and coverage (ADR-0035, agent extras). */
 export interface ScenarioComparisonBuilt {
-  /** The current design, then each saved scenario, newest last; money in `currency`. */
+  /**
+   * Each of the project's scenarios in the order the planner sorted them (the page's columns), then each copy of
+   * the design saved before scenarios, newest last; money in `currency`.
+   */
   designs: {
+    /** The scenario's id, or the copy's. */
     id: string | null;
     name: string | null;
+    /** When a copy was saved; null for a scenario. */
     savedAt: string | null;
+    /** "scenario": one of the project's scenarios; "copy": a copy of the design saved before scenarios. */
+    kind: "scenario" | "copy";
+    /** Whether it is the project's base scenario, which the others are compared with. */
+    base: boolean;
     figures: Figures;
-    /** Weekday riders of all lines (low, medium, high) by the benefit tables' formulas; null without service. */
+    /** Weekday riders of all lines (low, medium, high); null without service. */
     riders: Triple | null;
+    /** Whether the riders are the scenario's run's (`runs`), else the benefit tables' formulas gave them. */
+    demandRidership: boolean;
     /** People and jobs within walking reach of the stations and stops; null without service. */
     coverage: { people: number; jobs: number } | null;
   }[];
@@ -243,42 +261,51 @@ export interface ScenarioComparisonBuilt {
 
 /**
  * Purpose: the Tables tab's Compare scenarios table, worked out as the page works it out, with each design's
- * weekday riders and walking coverage from the benefit tables: the figures of the current design and of each
- * saved scenario (each railway built by the engine with its terrain heights, and a scenario's trains run to the
- * timetable its build publishes), with the medium construction and operating cost at the library's prices in the
- * project's currency, else the country's currency as the cost tables pick it. Riders come from the benefit
- * tables' formulas for every design, not from a demand run, so the designs are counted alike.
- * Inputs: as `benefitTables` without the demand run, with the project's saved scenarios in `docs.scenarios`.
+ * weekday riders and walking coverage from the benefit tables: the figures of each of the project's scenarios
+ * (the objects that belong to it, as the page's columns) and of each copy of the design saved before scenarios
+ * (each railway built by the engine with its terrain heights), with the medium construction and operating cost
+ * at the library's prices in the project's currency, else the country's currency as the cost tables pick it.
+ * A scenario's riders are those of the full simulation it reads (`runs`), as the Tables read them when it is
+ * shown, so scenarios are compared run against run; a scenario without such a run, and a copy, which has no
+ * runs, take the benefit tables' formulas (`demandRidership` says which). With one scenario, its trains run to
+ * the published timetable, as the page's tables; with several, and for a copy, to the timetable its own build
+ * publishes, since the published timetable is the project's one.
+ * Inputs: as `benefitTables`, with the project's scenarios and saved copies in `docs.scenarios`, and in place of
+ * the demand run the riders of the full simulation each scenario reads, by scenario id (a scenario left out, or
+ * null, has none).
  * Output: the figures of each design. Throws when the engines were not loaded.
  */
 export async function scenarioComparison(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
   areaCountry: string | null,
+  runs: Readonly<Record<string, DemandRunIn | null>>,
   api: CostApi & BenefitsApi,
 ): Promise<ScenarioComparisonBuilt> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
-  const saved = ((docs.scenarios as { scenarios?: SavedScenario[] } | null)?.scenarios ??
-    []) as SavedScenario[];
+  const scenariosDoc = (docs.scenarios ?? null) as ScenariosDoc | null;
+  const copies = (scenariosDoc?.scenarios ?? []) as SavedScenario[];
+  const list = projectScenarios(scenariosDoc);
+  const base = baseOf(scenariosDoc);
   const notes: string[] = [];
   const measure = async (
-    railway: Network | null,
-    streetLines: StreetLinesDoc | null,
-    name: string | null,
+    own: ProjectDocs,
+    tag: string | null,
+    published: boolean,
+    run: DemandRunIn | null,
   ) => {
-    const built = await builtRail({ ...docs, railway }, plugins, api);
-    const tag = (n: string) => (name ? `${name}: ${n}` : n);
-    if (built.note) notes.push(tag(built.note));
-    const own: ProjectDocs = {
-      ...docs,
-      railway,
-      "street-lines": streetLines,
-      // The current design runs to its published timetable, as the page's tables; a scenario to its build's.
-      ...(name === null ? {} : { "rail-timetable": built.timetable ?? null }),
+    const railway = (own.railway ?? null) as Network | null;
+    const streetLines = (own["street-lines"] ?? null) as StreetLinesDoc | null;
+    const built = await builtRail(own, plugins, api);
+    const named = (n: string) => (tag ? `${tag}: ${n}` : n);
+    if (built.note) notes.push(named(built.note));
+    const inputs: ProjectDocs = {
+      ...own,
+      ...(published ? {} : { "rail-timetable": built.timetable ?? null }),
     };
-    const benefits = await benefitTables(own, plugins, areaCountry, null, api, built);
-    notes.push(...benefits.notes.map(tag));
+    const benefits = await benefitTables(inputs, plugins, areaCountry, run, api, built);
+    notes.push(...benefits.notes.map(named));
     const total = benefits.estimate?.rows.find((r) => r.scope === "total");
     return {
       benefits,
@@ -286,37 +313,55 @@ export async function scenarioComparison(
         figures(railway, built.rail, streetLines, prefs?.values),
       ),
       riders: (total?.values.ridership_daily ?? null) as Triple | null,
+      demandRidership: benefits.demandRidership,
       coverage: benefits.estimate ? (benefits.coverage ?? null) : null,
     };
   };
-  const current = await measure(
-    (docs.railway ?? null) as Network | null,
-    (docs["street-lines"] ?? null) as StreetLinesDoc | null,
-    null,
-  );
-  const designs: ScenarioComparisonBuilt["designs"] = [
-    {
-      id: null,
-      name: null,
-      savedAt: null,
-      figures: current.figures,
-      riders: current.riders,
-      coverage: current.coverage,
-    },
-  ];
-  for (const s of saved) {
-    const m = await measure(s.railway ?? null, s.streetLines ?? null, s.name);
+  const designs: ScenarioComparisonBuilt["designs"] = [];
+  let baseCosts: CostTablesBuilt | null = null;
+  for (const s of list) {
+    // The scenario's own objects of every drawing whose objects belong to scenarios, as the page shows them.
+    const own: ProjectDocs = { ...docs };
+    for (const kind of SCENARIO_KINDS)
+      if (kind in docs)
+        (own as Record<string, unknown>)[kind] = scenarioView(
+          kind,
+          docs[kind as keyof ProjectDocs],
+          s.id,
+          base,
+        );
+    const m = await measure(own, list.length > 1 ? s.name : null, list.length === 1, runs[s.id] ?? null);
+    // The base scenario's cost tables pick the currency (any scenario's would: they share the country).
+    if (s.id === base || !baseCosts) baseCosts = m.benefits.costs;
     designs.push({
       id: s.id,
       name: s.name,
-      savedAt: s.savedAt,
+      savedAt: null,
+      kind: "scenario",
+      base: s.id === base,
       figures: m.figures,
       riders: m.riders,
+      demandRidership: m.demandRidership,
+      coverage: m.coverage,
+    });
+  }
+  for (const c of copies) {
+    const own: ProjectDocs = { ...docs, railway: c.railway ?? null, "street-lines": c.streetLines ?? null };
+    const m = await measure(own, c.name, false, null);
+    designs.push({
+      id: c.id,
+      name: c.name,
+      savedAt: c.savedAt,
+      kind: "copy",
+      base: false,
+      figures: m.figures,
+      riders: m.riders,
+      demandRidership: false,
       coverage: m.coverage,
     });
   }
   // The currency as the page shows it: the project's, else the country's that the cost tables pick.
-  const costs = current.benefits.costs;
+  const costs = baseCosts!;
   const currency =
     (await projectCurrency(prefs, api, notes)) ??
     countryCurrency(costs.currency, (costs.prices as { fx?: number }).fx);
