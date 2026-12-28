@@ -248,6 +248,29 @@
     ],
     "out": { "built": "appraisalTables", "ridershipRun": null }
   },
+  "fitReport": {
+    "threads": [
+      {
+        "fn": "fitReportBuilt",
+        "args": [
+          { "demand": null, "benefits": null, "preferences": "<preferences doc>" },
+          {
+            "id": "d1",
+            "finishedAt": null,
+            "status": "done",
+            "result": {},
+            "scenario": "2030 network",
+            "chosen": true
+          }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["runs.latestRidership", "<actor>", "p1"]
+    ],
+    "out": { "built": "fitReportBuilt", "ridershipRun": null }
+  },
   "gisExport": {
     "threads": [
       {

@@ -94,5 +94,9 @@ export {
   type StreetTileApi,
 } from "./runs/engines";
 
+/** The fit report: the base scenario's full simulation against what was observed (`runs/fit.ts`). */
+export { fitReportBuilt } from "./runs/fit";
+export type { FitReport } from "../features/fit/report";
+
 /** The project's scenarios for an agent: list, create and rename them (`scenarioEdit.ts`). */
 export { scenarioEdit } from "./scenarioEdit";

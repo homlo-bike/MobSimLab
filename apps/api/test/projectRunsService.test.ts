@@ -333,6 +333,7 @@ const CALLS: [string, (s: Svc) => Promise<unknown>][] = [
   ["networkTables", (s) => s.networkTables(ACTOR, P)],
   ["fareTables", (s) => s.fareTables(ACTOR, P)],
   ["appraisalTables", (s) => s.appraisalTables(ACTOR, P)],
+  ["fitReport", (s) => s.fitReport(ACTOR, P)],
   ["gisExport", (s) => s.gisExport(ACTOR, P, "kml")],
   ["alignmentExport", (s) => s.alignmentExport(ACTOR, P, "landxml")],
   [
