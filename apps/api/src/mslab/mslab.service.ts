@@ -1,6 +1,4 @@
 import { grantMadeProject } from "../agents/agent-call";
-import { promisify } from "node:util";
-import { gzip as gzipCb } from "node:zlib";
 import {
   BadRequestException,
   ForbiddenException,
@@ -9,38 +7,22 @@ import {
   Logger,
   Optional,
 } from "@nestjs/common";
-import { z } from "zod";
 import { DATABASE, type Database } from "../db/database";
 import { GeodataService } from "../geodata/geodata.service";
-import { BUNDLED } from "../plugins/validate";
-import { PROJECT_MODES } from "../projects/projects.controller";
-import { DRAWING_KINDS, isDrawingKind, MAX_DRAWING_BYTES } from "../projects/drawings";
-import { INPUTS_PATTERN, isResultKind, MAX_RESULT_BYTES } from "../projects/results";
+import { DRAWING_KINDS } from "../projects/drawings";
 import { type ProjectActor, ProjectsService, type ProjectSummary } from "../projects/projects.service";
-import { COMMENT_OBJECT_TYPES, PLACED_OBJECT_TYPES } from "../comments/comments.service";
 import { ToolFailedError, ToolInputError, ToolRunner } from "../tool-runner/runner";
-import type { ResultFile } from "./format.mts";
 import { withRunFiles } from "./attribution";
 import { exportProject, mslabFileName, type SavedMslab } from "./export";
-import { commentsFile, historyFile, readLimits, readResult, RUN_LIMITS, runFile } from "./read-checks";
-import { storedPolygons } from "../projects/area-polygons";
-import { areaRoundDrawing } from "../projects/project-area";
+import { checkImport } from "./import-checks";
+import { readLimits } from "./read-checks";
 import { MslabMapService } from "./map-data";
-import {
-  ALL_FETCHED,
-  type FetchedChoice,
-  type FetchedCounts,
-  MslabFetchedService,
-  parseFetched,
-} from "./fetched";
+import { ALL_FETCHED, type FetchedChoice, type FetchedCounts, MslabFetchedService } from "./fetched";
 import { grantTokenProject } from "../iam/api-tokens";
 import { takeTiles } from "../simulation/street-tiles";
 
 /** Kept importable from here, where they were before they moved. */
 export { mslabFileName, type SavedMslab, withRunFiles };
-
-// Off the main thread, so a large project file does not hold up other requests while it is packed.
-const gzip = promisify(gzipCb);
 
 /**
  * Purpose: a project name not in `taken`: the name itself, else the name with the first free number from 2,
@@ -157,173 +139,19 @@ export class MslabService {
         "mslab-read",
         upload,
         async (raw, scratch) => {
-          const r = readResult.safeParse(raw);
-          if (!r.success) throw new ToolFailedError("mslab-read returned an unexpected result");
-          const res = r.data;
-          const skipped = [...res.skipped];
-
-          const drawings: { kind: keyof typeof DRAWING_KINDS; doc: string }[] = [];
-          for (const d of res.drawings) {
-            if (!isDrawingKind(d.kind)) {
-              skipped.push(`${d.kind}: this MobSimLab does not have this tool`);
-              continue;
-            }
-            const file = JSON.parse((await scratch.read(d.file)).toString("utf8")) as { doc: unknown };
-            const doc = DRAWING_KINDS[d.kind].schema.safeParse(file.doc);
-            if (!doc.success)
-              throw new BadRequestException(
-                `data/${d.kind}.json: ${doc.error.issues[0]?.message ?? "not a valid drawing"}`.slice(0, 300),
-              );
-            const json = JSON.stringify(doc.data);
-            if (Buffer.byteLength(json) > MAX_DRAWING_BYTES)
-              throw new BadRequestException(`data/${d.kind}.json is larger than a drawing may be`);
-            drawings.push({ kind: d.kind, doc: json });
-          }
-
-          const runs: {
-            m: z.infer<typeof runFile>;
-            input: string;
-            network: string;
-            lines: string;
-            progress: string | null;
-            result: string | null;
-            replay: Buffer | null;
-            files: { name: string; mediaType: string; content: Buffer }[];
-            parts: { name: string; data: Buffer }[];
-          }[] = [];
-          for (const f of res.runs) {
-            const meta = runFile.safeParse(JSON.parse((await scratch.read(f.file)).toString("utf8")));
-            if (!meta.success) throw new BadRequestException("a simulation run in the file is not valid");
-            const m = meta.data;
-            const network = (await scratch.read(f.network)).toString("utf8");
-            const lines = (await scratch.read(f.lines)).toString("utf8");
-            const replay = f.replay ? await scratch.read(f.replay) : null;
-            const parts: { name: string; data: Buffer }[] = [];
-            for (const p of f.parts ?? []) {
-              const data = await scratch.read(p.file);
-              if (data.length > RUN_LIMITS.replay)
-                throw new BadRequestException(`simulation run ${m.id} is larger than a run may be`);
-              parts.push({ name: p.name, data });
-            }
-            const runFiles: { name: string; mediaType: string; content: Buffer }[] = [];
-            for (const rf of f.files ?? []) {
-              const content = await scratch.read(rf.file);
-              if (content.length > RUN_LIMITS.file)
-                throw new BadRequestException(
-                  `simulation run ${m.id} has a file larger than a run file may be`,
-                );
-              runFiles.push({ name: rf.name, mediaType: rf.mediaType, content });
-            }
-            const input = JSON.stringify(m.input);
-            const progress = m.progress == null ? null : JSON.stringify(m.progress);
-            const result = m.result == null ? null : JSON.stringify(m.result);
-            if (
-              Buffer.byteLength(input) >= RUN_LIMITS.input ||
-              network.length > RUN_LIMITS.network ||
-              lines.length > RUN_LIMITS.lines ||
-              (progress && Buffer.byteLength(progress) >= RUN_LIMITS.json) ||
-              (result && Buffer.byteLength(result) >= RUN_LIMITS.json) ||
-              (replay && replay.length > RUN_LIMITS.replay)
-            )
-              throw new BadRequestException(`simulation run ${m.id} is larger than a run may be`);
-            runs.push({ m, input, network, lines, progress, result, replay, files: runFiles, parts });
-          }
-
-          const results: { kind: string; inputs: string; computedAt: Date; body: Buffer }[] = [];
-          for (const f of res.results ?? []) {
-            if (!isResultKind(f.kind)) {
-              skipped.push(`${f.kind}: this MobSimLab does not keep this kind of result`);
-              continue;
-            }
-            const file = JSON.parse((await scratch.read(f.file)).toString("utf8")) as ResultFile;
-            const body = await gzip(JSON.stringify(file.doc));
-            if (
-              file.kind !== f.kind ||
-              !INPUTS_PATTERN.test(file.inputs) ||
-              Number.isNaN(Date.parse(file.computedAt)) ||
-              body.length > MAX_RESULT_BYTES
-            ) {
-              skipped.push(`${f.kind}: the saved result is not valid`);
-              continue;
-            }
-            results.push({ kind: f.kind, inputs: file.inputs, computedAt: new Date(file.computedAt), body });
-          }
-
-          // Comments (format 1.5): threads on objects this MobSimLab knows, replies after their first comment.
-          const comments: z.infer<typeof commentsFile>["comments"] = [];
-          if (res.comments) {
-            const parsed = commentsFile.safeParse(
-              JSON.parse((await scratch.read(res.comments)).toString("utf8")),
-            );
-            if (!parsed.success)
-              throw new BadRequestException(
-                "the comments or the history of changed values in the file are not valid",
-              );
-            const firsts = new Set<string>();
-            for (const c of parsed.data.comments)
-              if (
-                c.parentId === null &&
-                (COMMENT_OBJECT_TYPES as readonly string[]).includes(c.objectType) &&
-                // A map pin, street or junction thread only shows where its point is.
-                (c.at !== undefined ||
-                  !PLACED_OBJECT_TYPES.includes(c.objectType as (typeof COMMENT_OBJECT_TYPES)[number])) &&
-                // A thread on a simulation run comes only with its run.
-                (c.objectType !== "simulation-run" || runs.some((r) => r.m.id === c.objectId)) &&
-                c.body.trim()
-              ) {
-                comments.push(c);
-                firsts.add(c.id);
-              }
-            for (const c of parsed.data.comments)
-              if (c.parentId !== null && firsts.has(c.parentId) && c.body.trim()) comments.push(c);
-            const left = parsed.data.comments.length - comments.length;
-            if (left > 0)
-              skipped.push(
-                `${left} comment${left === 1 ? "" : "s"}: on objects this MobSimLab does not have, or replies without their thread`,
-              );
-          }
-          const history = res.history
-            ? historyFile.safeParse(JSON.parse((await scratch.read(res.history)).toString("utf8")))
-            : null;
-          if (history && !history.success)
-            throw new BadRequestException(
-              "the comments or the history of changed values in the file are not valid",
-            );
-          const historyEntries = history?.success ? history.data.entries : [];
-          // Fetched and imported data (format 1.6).
-          const fetchedData = res.fetched ? await parseFetched(res.fetched, (n) => scratch.read(n)) : null;
-
-          const installed = await this.db
-            .selectFrom("plugin.package")
-            .select(["plugin_id", "version"])
-            .execute();
-          const plugins = res.plugins.filter((pl) => {
-            const ok =
-              pl.version === null
-                ? BUNDLED.some((b) => b.id === pl.id)
-                : installed.some((i) => i.plugin_id === pl.id && i.version === pl.version);
-            if (!ok)
-              skipped.push(
-                `plugin ${pl.id}${pl.version ? ` ${pl.version}` : ""}: not installed on this MobSimLab`.slice(
-                  0,
-                  300,
-                ),
-              );
-            return ok;
-          });
-
-          const modes = [...new Set(res.project.modes)].filter((m): m is (typeof PROJECT_MODES)[number] =>
-            (PROJECT_MODES as readonly string[]).includes(m),
-          );
-          // A file saved before projects had drawn polygons carries no area: the box round its drawing, as the
-          // project area then was, so the imported project can load its map data straight away.
-          const saved = storedPolygons(res.project.areaPolygons);
-          const area = saved.length
-            ? saved
-            : areaRoundDrawing(
-                Object.fromEntries(drawings.map((d) => [d.kind, JSON.parse(d.doc) as unknown])),
-                res.project.areaName ?? res.project.name,
-              );
+          const {
+            res,
+            skipped,
+            drawings,
+            runs,
+            results,
+            comments,
+            historyEntries,
+            fetchedData,
+            plugins,
+            modes,
+            area,
+          } = await checkImport(this.db, raw, scratch);
           const newId = await this.db.transaction().execute(async (tx) => {
             const now = new Date();
             // A name the importer already uses gets a number: "Damascus (2)", "Damascus (3)"…
