@@ -871,10 +871,15 @@ export function Workspace({
         {!onMap && tab === "tables" && (
           <TablesTab
             project={project}
-            onOpenPreferences={(section) => {
-              showPreferencesSection(projectId, section);
-              onTab("preferences");
-            }}
+            // Only editors change the settings, so only they get the links to them.
+            onOpenPreferences={
+              editable
+                ? (section) => {
+                    showPreferencesSection(projectId, section);
+                    onTab("preferences");
+                  }
+                : undefined
+            }
             drawings={drawings}
             editable={editable}
             calculated={calculated}
