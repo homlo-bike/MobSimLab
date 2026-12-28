@@ -726,7 +726,7 @@ export function DepotEditor({
           )}
           <ObjectComments type="depot" id={selected.id} />
           {/* Back to the list: keep the changes, or undo them (a depot made new is removed). */}
-          <div className="sticky bottom-0 -mx-3 -mb-3 flex gap-2 rounded-b-xl border-t border-slate-200 bg-white p-3 dark:bg-slate-900">
+          <div className="sticky bottom-0 -mx-3 -mb-3 flex gap-2 rounded-b-xl border-t border-slate-200 bg-white p-3">
             <button
               type="button"
               className="btn btn-pri inline-flex min-h-10 items-center gap-1.5"
