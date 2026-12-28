@@ -12,7 +12,7 @@ See how your street lines run in traffic: every bus, BRT vehicle and trolleybus 
 
 The panel lists what will run: every routed [street line](street-line-tool.md) with at least two stops and a departure in the period. A line that is not routed or has no departures is left out, with the reason. A line whose depot has no layout yet (see the depot tool) runs too, but its vehicles start and end on the street next to the first stop.
 
-Saved runs work as in [Run on the server and save](simulator.md#run-on-the-server-and-save): they keep running when you close the tab, every project member can open them, and Owners and Editors can **Stop**, **Run again** and **Delete** them. While a run goes, the panel shows the step: building the street network, planning the vehicles, adding the background traffic, and the simulated time.
+Saved runs work as in [Saved simulations](simulator.md#saved-simulations): they keep running when you close the tab, every project member can open them, and Owners and Editors can **Stop**, **Run again** and **Delete** them. While a run goes, the panel shows the step: building the street network, planning the vehicles, adding the background traffic, and the simulated time.
 
 ## What it simulates
 

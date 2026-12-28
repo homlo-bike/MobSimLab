@@ -1,0 +1,41 @@
+{
+ "given": {
+  "net.net.xml": "9ee14763ec481f56d1bfff6b7e14aa19fcacd1cf69e63895883f3860c58b0593",
+  "streets.osm": "5f6fc8cd69814c9ddd5528ad60226eb27f06e24487cacd819e8d498a2012038b",
+  "transit.rou.xml": "3d9ec66baa3a49ca9740a5295875863f443fac262a2d1b9a07604799ed626bbf"
+ },
+ "outcome": "stopped",
+ "replay": null,
+ "reports": [
+  {
+   "step": "network"
+  },
+  {
+   "step": "planning"
+  },
+  {
+   "step": "traffic"
+  }
+ ],
+ "result": {
+  "events": [],
+  "lines": [],
+  "network": {
+   "edges": 89,
+   "km": 15.12776,
+   "osm_signals": 1,
+   "signals": 1,
+   "warnings": 0
+  },
+  "notes": [
+   {
+    "msg": {
+     "key": "road.note.flatGround"
+    },
+    "text": "The ground heights did not load, so the streets are flat in this run: battery use leaves out climbs and descents."
+   }
+  ],
+  "run": null,
+  "traffic": null
+ }
+}
