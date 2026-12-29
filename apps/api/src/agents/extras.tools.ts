@@ -1,5 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import type { McpServer, CallToolResult } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { NotFoundException } from "@nestjs/common";
 import type { InstanceRole, RunStatus } from "../db/database";
@@ -233,7 +232,7 @@ export function registerExtraTools(h: ExtraToolHost, d: ExtraToolDeps): void {
           `seconds at the latest (default ${WAIT_DEFAULT_S}, at most ${WAIT_MAX_S}) with where each run stands; ` +
           "then call it again. Many apps end a tool call after about a minute, so keep timeout_s under 60 unless " +
           "yours waits longer.",
-        inputSchema: {
+        inputSchema: z.object({
           project_id: projectId,
           run_ids: z
             .array(z.uuid())
@@ -242,7 +241,7 @@ export function registerExtraTools(h: ExtraToolHost, d: ExtraToolDeps): void {
             .describe("run ids from start_run, run_sweep, start_road_run, start_demand_run or list_runs"),
           until: z.enum(["all", "any"]).default("all"),
           timeout_s: z.number().int().min(1).max(WAIT_MAX_S).default(WAIT_DEFAULT_S),
-        },
+        }),
         annotations: { readOnlyHint: true, openWorldHint: false },
       },
       run(
@@ -314,7 +313,7 @@ export function registerExtraTools(h: ExtraToolHost, d: ExtraToolDeps): void {
           "which has no runs. Each design's figures come with their change in percent from the base scenario's. " +
           "Every railway is built with its terrain heights and the benefit tables run once per design, so this " +
           "takes a few minutes, longer with many scenarios.",
-        inputSchema: { project_id: projectId },
+        inputSchema: z.object({ project_id: projectId }),
         annotations: { readOnlyHint: true, openWorldHint: true },
       },
       run("project:read", async (a: { project_id: string }) => {
@@ -382,7 +381,7 @@ export function registerExtraTools(h: ExtraToolHost, d: ExtraToolDeps): void {
           "get_appraisal, coverage_report and so on); write in plain text, one paragraph per item. " +
           `At most ${REPORT_LIMITS.sections} sections, ${REPORT_LIMITS.maps} maps, ${REPORT_LIMITS.rows} rows and ` +
           `${REPORT_LIMITS.columns} columns a table. Give the file to the person; it is not saved in MobSimLab.`,
-        inputSchema: {
+        inputSchema: z.object({
           project_id: projectId,
           title: z.string().trim().min(1).max(200),
           summary: z.string().trim().max(3000).optional().describe("the key findings, shown first"),
@@ -420,7 +419,7 @@ export function registerExtraTools(h: ExtraToolHost, d: ExtraToolDeps): void {
             .regex(/^[\w .-]{1,80}$/)
             .optional()
             .describe("without .html; default from the title"),
-        },
+        }),
         annotations: { readOnlyHint: true, openWorldHint: true },
       },
       run(

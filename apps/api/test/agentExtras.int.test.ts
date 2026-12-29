@@ -1,4 +1,6 @@
 import type { NestExpressApplication } from "@nestjs/platform-express";
+import type { AddressInfo } from "node:net";
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { NOT_PROPOSABLE, OTHER_PROJECT, READ_ONLY } from "../src/agents/agent-call";
@@ -49,6 +51,8 @@ describe("agent connection settings", () => {
       .set("Content-Type", "application/json")
       .send({ jsonrpc: "2.0", id: rpcId++, method: "tools/call", params: { name, arguments: args } });
     expect(r.status).toBe(200);
+    // A tool the connection does not have is a JSON-RPC error ("Tool … not found"), not a tool result.
+    if (r.body.error) return { error: true, text: String(r.body.error.message), json: null };
     const result = r.body.result as { content: { text: string }[]; isError?: boolean };
     const text = result.content[0]?.text ?? "";
     return { error: result.isError === true, text, json: result.isError ? null : JSON.parse(text) };
@@ -906,10 +910,63 @@ describe("agent connection settings", () => {
         protocolVersion: "1999-01-01",
         rpcMethod: "tools/list",
       });
-      expect(lines[1]![0]).toContain("Invalid JSON-RPC message");
+      expect(lines[1]![0]).toContain("not a valid JSON-RPC message");
       // A request the transport answers is not logged.
       expect((await tool(a.token, "list_projects")).error).toBe(false);
       expect(warn.mock.calls.filter(([m]) => String(m).startsWith("MCP request refused"))).toHaveLength(2);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it("serves agents that speak MCP 2026-07-28 and agents that speak the 2025 protocol, without refusals", async () => {
+    const a = await agent(null);
+    const warn = vi.spyOn(app.get<AppLogger>(LOGGER), "warn");
+    const http = server();
+    if (!http.listening) await new Promise<void>((done) => http.listen(0, "127.0.0.1", done));
+    const { port } = http.address() as AddressInfo;
+    const url = new URL(`http://127.0.0.1:${port}/mcp`);
+    const connect = async (versionNegotiation?: { mode: "auto" } | { mode: { pin: "2026-07-28" } }) => {
+      const client = new Client(
+        { name: "era-test", version: "1.0" },
+        versionNegotiation ? { versionNegotiation } : {},
+      );
+      await client.connect(
+        new StreamableHTTPClientTransport(url, {
+          requestInit: { headers: { Authorization: `Bearer ${a.token}` } },
+        }),
+      );
+      return client;
+    };
+    try {
+      for (const [era, client] of [
+        ["modern", await connect({ mode: "auto" })],
+        ["modern", await connect({ mode: { pin: "2026-07-28" } })],
+        ["legacy", await connect()],
+      ] as const) {
+        expect(client.getProtocolEra()).toBe(era);
+        expect((await client.listTools()).tools.map((t) => t.name)).toContain("list_projects");
+        const r = (await client.callTool({ name: "list_projects", arguments: {} })) as {
+          content: { text: string }[];
+          isError?: boolean;
+        };
+        expect(r.isError ?? false).toBe(false);
+        expect(JSON.parse(r.content[0]!.text).projects).toEqual(expect.any(Array));
+        await client.close();
+      }
+      // A server lives for one request, so it says its lists never change, and a 2026 listen stream ends at once
+      // instead of holding a connection open that nothing writes to.
+      const listener = await connect({ mode: "auto" });
+      expect(listener.getServerCapabilities()?.tools?.listChanged).toBe(false);
+      const sub = await listener.listen({ toolsListChanged: true } as Parameters<Client["listen"]>[0]);
+      const ended = await Promise.race([
+        sub.closed,
+        new Promise<"open">((ok) => setTimeout(() => ok("open"), 5000)),
+      ]);
+      expect(ended).not.toBe("open");
+      await listener.close();
+      // The 2026 discovery is answered, not refused with "Unsupported protocol version".
+      expect(warn.mock.calls.filter(([m]) => String(m).startsWith("MCP request refused"))).toEqual([]);
     } finally {
       warn.mockRestore();
     }

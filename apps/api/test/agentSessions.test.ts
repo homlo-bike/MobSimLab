@@ -1,5 +1,4 @@
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { ForbiddenException } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
 import { ACCOUNT_TOOLS, buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
@@ -121,7 +120,7 @@ describe("agent sessions in chosen projects", () => {
       expect.arrayContaining(["create_project", "duplicate_project", "import_project_file"]),
     );
     // A project tool is not there at all.
-    expect((await s.call("list_comments", { project_id: PROJECT })).isError).toBe(true);
+    await expect(s.call("list_comments", { project_id: PROJECT })).rejects.toThrow(/list_comments not found/);
     expect(s.comments.list).not.toHaveBeenCalled();
   });
 
