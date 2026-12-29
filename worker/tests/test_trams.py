@@ -741,6 +741,42 @@ def test_a_way_the_matcher_cannot_find_goes_back_along_the_other(
     assert street.paths[1].edges == ["bc~tram", "ab~tram"]
 
 
+def test_a_stretch_ending_at_a_junction_does_not_take_the_street_beyond_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Damascus: a stretch ending at a junction took 0.2 m of a side street; its trams turned across the
+    # junction to reach it and stood 30 minutes behind cars queued at a level crossing just past it.
+    sumolib = pytest.importorskip("sumolib")
+    road = sumolib.net.readNet(_net(tmp_path, 1, back=True))
+    monkeypatch.setattr(road, "convertLonLat2XY", lambda lon, lat: (lon, lat), raising=False)
+
+    def trace(pts: Any, net: Any, *args: Any, **kwargs: Any) -> list[Any]:
+        ids = ["ab", "bc"] if pts[0][0] < pts[-1][0] else ["-bc"]
+        return [net.getEdge(i) for i in ids]
+
+    monkeypatch.setattr(sumolib.route, "mapTrace", trace)
+    street = trams.Street(
+        index=0, id="s", line=0, way=0, running="mixed", line_lonlat=[(10.0, 0.0), (101.0, 0.0)]
+    )
+    trams.match(road, [street])
+    ab = road.getEdge("ab").getLength()
+    assert street.paths[0].edges == ["ab"]
+    assert street.paths[0].to_pos == pytest.approx(ab)
+
+
+def test_the_ends_of_a_path_with_less_than_a_few_metres_on_an_edge_are_left_out() -> None:
+    path = StreetPath(
+        edges=["x", "a", "b", "y"], from_pos=98.5, to_pos=0.4, lengths=[100.0, 50.0, 60.0, 80.0]
+    )
+    assert trams._trimmed(path) == StreetPath(
+        edges=["a", "b"], from_pos=0.0, to_pos=60.0, lengths=[50.0, 60.0]
+    )
+    whole = StreetPath(edges=["a", "b"], from_pos=10.0, to_pos=5.0, lengths=[50.0, 60.0])
+    assert trams._trimmed(whole) is whole
+    one = StreetPath(edges=["a"], from_pos=10.0, to_pos=11.0, lengths=[50.0])
+    assert trams._trimmed(one) is one
+
+
 def test_the_way_back_takes_a_carriageway_split_at_another_node(tmp_path: Path) -> None:
     # A way back over two edges (split at a node of its own) is the street's, not an edge added beside it.
     sumolib = pytest.importorskip("sumolib")
