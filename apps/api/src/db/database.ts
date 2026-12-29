@@ -453,6 +453,8 @@ export interface DB {
     coverage: ColumnType<unknown, never, never>;
     people_total: Generated<number>;
     feature_count: Generated<number>;
+    /** Bytes of the layer's features, measured when they were stored (migration 0066); null: not measured yet. */
+    feature_bytes: ColumnType<string | null, string | null | undefined, string | null>;
     is_primary: Generated<boolean>;
     options: ColumnType<Record<string, unknown>, string, string>;
     created_by: string | null;

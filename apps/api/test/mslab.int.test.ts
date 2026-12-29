@@ -852,6 +852,15 @@ describe("mslab project files", () => {
       );
       expect(zone.rows[0].zone_id).toBe('z "1"');
       expect(zone.rows[0].g).toMatch(/^POLYGON/);
+      // The opened layers keep the size of their features (0066).
+      const sizes = await su2.query(
+        `SELECT l.feature_bytes::bigint AS kept,
+                (SELECT sum(pg_column_size(geom) + 16) FROM geo.population_feature WHERE layer_id = l.id)::bigint AS now
+         FROM geo.population_layer l WHERE l.project_id = $1`,
+        [id],
+      );
+      expect(sizes.rows.length).toBeGreaterThan(0);
+      for (const r of sizes.rows) expect(r.kept).toBe(r.now);
     } finally {
       await su2.end();
     }
@@ -1033,6 +1042,18 @@ describe("mslab project files", () => {
     }
     const res = await as("alice").get(`/api/projects/${source}/mslab/contents`);
     expect(res.status).toBe(200);
+    // Layers stored before their size was kept are measured once, and keep it (0066).
+    const su3 = await db.superuser();
+    try {
+      const unmeasured = await su3.query(
+        `SELECT count(*)::int AS n FROM geo.population_layer
+         WHERE project_id = $1 AND status = 'ready' AND feature_bytes IS NULL`,
+        [source],
+      );
+      expect(unmeasured.rows[0].n).toBe(0);
+    } finally {
+      await su3.end();
+    }
     const rows = Object.fromEntries(
       (
         res.body.rows as { id: string; bytes: number; items: number; at: string | null; sources: string[] }[]
