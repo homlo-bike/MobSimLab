@@ -278,6 +278,27 @@ describe("Overpass servers (B093)", () => {
     expect(asked).toEqual(["b.test", "b.test", "c.test"]);
   });
 
+  it("still tries a server that failed a moment ago, last, when the others fail now", async () => {
+    const asked: string[] = [];
+    let aUp = true;
+    let bUp = false;
+    const fetchImpl = (async (url: string) => {
+      asked.push(new URL(url).host);
+      const up = url === A ? aUp : bUp;
+      return up ? new Response("ok", { status: 200 }) : new Response("busy", { status: 502 });
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({ endpoints: [B, A], fetchImpl, minIntervalMs: 0, backoffMs: [1] });
+    // B fails, A answers.
+    expect(await c.run("Q")).toBe("ok");
+    expect(asked).toEqual(["b.test", "a.test"]);
+    // Now A fails and B is back: B, which failed a moment ago, is still asked, last.
+    aUp = false;
+    bUp = true;
+    asked.length = 0;
+    expect(await c.run("Q")).toBe("ok");
+    expect(asked).toEqual(["a.test", "b.test"]);
+  });
+
   it("does not take a server as slow when the request only waited here for its turn (SYR-B3)", async () => {
     let release: () => void = () => {};
     const held = new Promise<void>((r) => (release = r));

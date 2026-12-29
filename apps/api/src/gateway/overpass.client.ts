@@ -143,11 +143,10 @@ export class OverpassClient {
     }
     // A server that failed a moment ago is not asked while another one may answer: with every server down
     // (Syria, 23 Dec 2026: one answered 502, two served a broken database, one 504), each request waited for all
-    // four in turn. When all failed a moment ago, only the one that failed longest ago is tried.
+    // four in turn. Of those, only the one that failed longest ago is tried, last.
     const fresh = this.servers.filter((x) => !x.failing());
-    const order = fresh.length
-      ? fresh
-      : [[...this.servers].sort((a, b) => a.failingSince - b.failingSince)[0]!];
+    const failing = this.servers.filter((x) => x.failing()).sort((a, b) => a.failingSince - b.failingSince);
+    const order = failing.length ? [...fresh, failing[0]!] : fresh;
     const started = Date.now();
     const tried: string[] = [];
     let last: OverpassError | null = null;
