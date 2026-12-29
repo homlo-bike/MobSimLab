@@ -186,8 +186,17 @@ export class McpController {
     const refused: string[] = [];
     const onerror = (e: Error) => refused.push(e.message);
     res.on("finish", () => {
-      if (res.statusCode < 400 || res.statusCode >= 500) return;
-      this.refusal(req, res.statusCode, refused.join("; ") || "no reason given", principal.clientName);
+      if (res.statusCode < 400) return;
+      // The 2026-07-28 handler answers its own failures with a 500 (the catch below never sees them), and an
+      // unknown method with a 404 that gives no reason.
+      if (res.statusCode >= 500) {
+        if (refused.length)
+          this.log.error(`MCP request failed with ${res.statusCode}: ${refused.join("; ")}`);
+        return;
+      }
+      const reason =
+        refused.join("; ") || (res.statusCode === 404 ? "unknown method or path" : "no reason given");
+      this.refusal(req, res.statusCode, reason, principal.clientName);
     });
     // Two protocol eras on one endpoint: a 2025-era request (initialize, then calls without the per-request
     // envelope) goes to the stateless Streamable HTTP transport as before; a 2026-07-28 request (server/discover,
