@@ -1,7 +1,7 @@
 //! Swept-path check: drive a vehicle body along a path made of straights and one arc, and test that no
 //! unit comes closer than the clearance to a parked vehicle or leaves the depot.
 
-use crate::geom::{bbox, boxes_near, inside_margin, line_meet, ring_distance, V2};
+use crate::geom::{bbox, boxes_near, closer_than, line_meet, margin_below, V2};
 use crate::vehicle::{Body, Pose};
 
 /// Step along the path between poses, m.
@@ -116,7 +116,7 @@ pub enum Hit {
 /// Inputs: `check_outline_from` / `check_outline_to`: the path indexes between which the outline is
 /// checked (the lead-in and lead-out run along aisles that leave the zone).
 pub fn sweep(body: &Body, path: &Path, scene: &Scene, outline: (usize, usize)) -> Option<Hit> {
-    sweep_with(body, path, scene, outline, |_| {})
+    drive(body, path, scene, outline, true, |_| {})
 }
 
 /// Purpose: like [`sweep`], and hand every pose's unit outlines to `seen` (for drawing the envelope).
@@ -125,11 +125,44 @@ pub fn sweep_with(
     path: &Path,
     scene: &Scene,
     outline: (usize, usize),
+    seen: impl FnMut(&[[V2; 4]]),
+) -> Option<Hit> {
+    drive(body, path, scene, outline, false, seen)
+}
+
+/// Purpose: [`sweep`] and [`sweep_with`]: drive the body along the path; with `stop`, end at the first conflict
+/// (nothing needs the poses after it). Only the obstacles near the path are tested: every unit of every pose
+/// lies within the body's length and width of a rear-axle point of the path, so an obstacle farther from the
+/// path's box than that, and the clearance, cannot be hit. A lane is tested against its neighbours' parked
+/// vehicles 60 m round, of which a path reaches only a few.
+fn drive(
+    body: &Body,
+    path: &Path,
+    scene: &Scene,
+    outline: (usize, usize),
+    stop: bool,
     mut seen: impl FnMut(&[[V2; 4]]),
 ) -> Option<Hit> {
     let &(p0, h0) = path.pts.first()?;
     let mut pose: Pose = body.straight(p0, h0);
-    let boxes: Vec<(V2, V2)> = scene.obstacles.iter().map(|o| bbox(o)).collect();
+    let reach = body.length + body.width + 1.0;
+    let lo = path
+        .pts
+        .iter()
+        .fold(V2::new(f64::INFINITY, f64::INFINITY), |a, (p, _)| {
+            V2::new(a.x.min(p.x), a.y.min(p.y))
+        });
+    let hi = path.pts.iter().fold(
+        V2::new(f64::NEG_INFINITY, f64::NEG_INFINITY),
+        |a, (p, _)| V2::new(a.x.max(p.x), a.y.max(p.y)),
+    );
+    let swept = (lo.sub(V2::new(reach, reach)), hi.add(V2::new(reach, reach)));
+    let (obstacles, boxes): (Vec<&[V2]>, Vec<(V2, V2)>) = scene
+        .obstacles
+        .iter()
+        .map(|o| (*o, bbox(o)))
+        .filter(|(_, b)| boxes_near(swept, *b, scene.clearance))
+        .unzip();
     let mut first: Option<Hit> = None;
     for (i, &(p, h)) in path.pts.iter().enumerate() {
         body.advance(&mut pose, p, h);
@@ -140,8 +173,8 @@ pub fn sweep_with(
         }
         for u in &units {
             let ub = bbox(u);
-            for (o, ob) in scene.obstacles.iter().zip(&boxes) {
-                if boxes_near(ub, *ob, scene.clearance) && ring_distance(u, o) < scene.clearance {
+            for (o, ob) in obstacles.iter().zip(&boxes) {
+                if boxes_near(ub, *ob, scene.clearance) && closer_than(u, o, scene.clearance) {
                     first = Some(Hit::Obstacle);
                     break;
                 }
@@ -150,14 +183,15 @@ pub fn sweep_with(
                 break;
             }
             if let Some(b) = scene.boundary {
-                if i >= outline.0
-                    && i < outline.1
-                    && inside_margin(u, b) < scene.clearance.min(0.05)
+                if i >= outline.0 && i < outline.1 && margin_below(u, b, scene.clearance.min(0.05))
                 {
                     first = Some(Hit::Outside);
                     break;
                 }
             }
+        }
+        if stop && first.is_some() {
+            break;
         }
     }
     first

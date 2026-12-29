@@ -127,7 +127,13 @@ pub fn contains(ring: &[V2], p: V2) -> bool {
     let mut inside = false;
     for i in 0..n {
         let (a, b) = (ring[i], ring[(i + 1) % n]);
-        if dist_point_segment(p, a, b) < 1e-7 {
+        // On the edge (within 1e-7 m): only a point inside the edge's box padded by that can be.
+        if p.x >= a.x.min(b.x) - 1e-7
+            && p.x <= a.x.max(b.x) + 1e-7
+            && p.y >= a.y.min(b.y) - 1e-7
+            && p.y <= a.y.max(b.y) + 1e-7
+            && dist_point_segment(p, a, b) < 1e-7
+        {
             return true;
         }
         if (a.y > p.y) != (b.y > p.y) {
@@ -243,6 +249,70 @@ pub fn inside_margin(inner: &[V2], outer: &[V2]) -> f64 {
     d
 }
 
+/// Purpose: a lower bound of the distance between two segments, from their boxes (0 when the boxes meet).
+fn boxes_gap(a: V2, b: V2, c: V2, d: V2) -> f64 {
+    let gx = (c.x.min(d.x) - a.x.max(b.x)).max(a.x.min(b.x) - c.x.max(d.x));
+    let gy = (c.y.min(d.y) - a.y.max(b.y)).max(a.y.min(b.y) - c.y.max(d.y));
+    gx.max(gy).max(0.0)
+}
+
+/// Purpose: whether `ring_distance(a, b) < gap`, without measuring the pairs of edges that cannot decide it:
+/// it stops at the first pair closer than `gap` and skips pairs whose boxes are `gap` or more apart. The swept
+/// path tests every pose of a vehicle against the parked vehicles round it, so this is most of its time.
+pub fn closer_than(a: &[V2], b: &[V2], gap: f64) -> bool {
+    if gap <= 0.0 {
+        return false;
+    }
+    // Two edges closer than the gap decide it as well as a corner inside the other ring, and are cheaper to
+    // find, so they are looked for first; the answer is the same either way.
+    for i in 0..a.len() {
+        let (p, q) = (a[i], a[(i + 1) % a.len()]);
+        for j in 0..b.len() {
+            let (r, s) = (b[j], b[(j + 1) % b.len()]);
+            if boxes_gap(p, q, r, s) >= gap {
+                continue;
+            }
+            if dist_segments(p, q, r, s) < gap {
+                return true;
+            }
+        }
+    }
+    // A corner can lie inside the other ring only where the two boxes overlap.
+    boxes_near(bbox(a), bbox(b), 0.0)
+        && (a.iter().any(|p| contains(b, *p)) || b.iter().any(|p| contains(a, *p)))
+}
+
+/// Purpose: whether `inside_margin(inner, outer) < m`, answered as soon as one corner or edge decides it, and
+/// without measuring edges whose boxes are `m` or more apart (they neither touch nor come within `m`).
+pub fn margin_below(inner: &[V2], outer: &[V2], m: f64) -> bool {
+    if !inner.iter().all(|p| contains(outer, *p)) {
+        return -1.0 < m;
+    }
+    for i in 0..inner.len() {
+        let (p, q) = (inner[i], inner[(i + 1) % inner.len()]);
+        for j in 0..outer.len() {
+            let (r, s) = (outer[j], outer[(j + 1) % outer.len()]);
+            let g = boxes_gap(p, q, r, s);
+            if g > 0.0 && g >= m {
+                continue;
+            }
+            let e = dist_segments(p, q, r, s);
+            if e == 0.0 {
+                let mid = p.add(q).mul(0.5);
+                return if contains(outer, mid) {
+                    0.0 < m
+                } else {
+                    -1.0 < m
+                };
+            }
+            if e < m {
+                return true;
+            }
+        }
+    }
+    false
+}
+
 /// Purpose: the ring with consecutive duplicates and a closing repeat of the first corner removed.
 pub fn clean_ring(ring: &[V2]) -> Vec<V2> {
     let mut out: Vec<V2> = Vec::with_capacity(ring.len());
@@ -315,6 +385,58 @@ mod tests {
         assert!(!contains(&r, V2::new(11., 5.)));
         assert!((area(&r) - 100.0).abs() < 1e-9);
         assert!(centroid(&r).dist(V2::new(5., 5.)) < 1e-9);
+    }
+
+    /// The quick tests the swept path uses answer as the measures they stand for, on rectangles placed all
+    /// round a ring (apart, near, touching, crossing, inside) and gaps from none to wide.
+    #[test]
+    fn quick_tests_match_the_measures() {
+        let outer = vec![
+            V2::new(0., 0.),
+            V2::new(30., 0.),
+            V2::new(30., 12.),
+            V2::new(14., 12.),
+            V2::new(14., 25.),
+            V2::new(0., 25.),
+        ];
+        // A small deterministic generator, so the cases are the same on every run.
+        let mut seed = 7u64;
+        let mut next = || {
+            seed = seed
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            (seed >> 11) as f64 / (1u64 << 53) as f64
+        };
+        let mut checked = 0;
+        for _ in 0..4000 {
+            let at = V2::new(next() * 40.0 - 5.0, next() * 35.0 - 5.0);
+            let dir = V2::dir(next() * std::f64::consts::TAU);
+            // Some rectangles sit exactly on a side of the ring, to test touching.
+            let at = if next() < 0.1 { V2::new(at.x, 0.0) } else { at };
+            let r = rect(at, dir, 1.0 + next() * 12.0, 0.5 + next() * 3.0);
+            let other = rect(
+                at.add(V2::new(next() * 6.0 - 3.0, next() * 6.0 - 3.0)),
+                V2::dir(next() * std::f64::consts::TAU),
+                1.0 + next() * 12.0,
+                0.5 + next() * 3.0,
+            );
+            for gap in [0.0, 0.05, 0.1, 0.3, 1.0, 4.0] {
+                assert_eq!(
+                    margin_below(&r, &outer, gap),
+                    inside_margin(&r, &outer) < gap
+                );
+                assert_eq!(
+                    closer_than(&r, &other, gap),
+                    ring_distance(&r, &other) < gap
+                );
+                assert_eq!(
+                    closer_than(&r, &outer, gap),
+                    ring_distance(&r, &outer) < gap
+                );
+                checked += 1;
+            }
+        }
+        assert_eq!(checked, 24000);
     }
 
     #[test]
