@@ -13,6 +13,7 @@
             "preferences": "<preferences doc>",
             "fleet": null,
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "plugin-lines": "<plugin-lines doc>",
             "regions": null,
             "benefits": null,
@@ -78,9 +79,9 @@
             "regions": null,
             "costs": null,
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "benefits": null,
-            "demand": null,
-            "scenarios": null
+            "demand": null
           },
           ["cable-car"],
           null,
@@ -134,6 +135,7 @@
             "regions": null,
             "costs": null,
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "benefits": null,
             "demand": null
           },
@@ -171,6 +173,7 @@
             "regions": null,
             "costs": null,
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "benefits": null,
             "demand": null
           },
@@ -208,6 +211,7 @@
             "regions": null,
             "costs": null,
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "benefits": null,
             "demand": null,
             "schematic": "<schematic doc>",
@@ -247,12 +251,12 @@
             "regions": null,
             "costs": null,
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "benefits": null,
             "demand": null,
             "schematic": "<schematic doc>",
             "fares": null,
-            "appraisal": null,
-            "scenarios": null
+            "appraisal": null
           },
           ["cable-car"],
           null,
@@ -307,6 +311,7 @@
             "railway": "<railway doc>",
             "street-lines": "<street-lines doc>",
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "depots": "<depots doc>",
             "preferences": "<preferences doc>",
             "fleet": null
@@ -333,6 +338,7 @@
             "railway": "<railway doc>",
             "street-lines": "<street-lines doc>",
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "depots": "<depots doc>",
             "preferences": "<preferences doc>",
             "fleet": null
@@ -364,6 +370,7 @@
             "railway": "<railway doc>",
             "street-lines": "<street-lines doc>",
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "depots": "<depots doc>",
             "preferences": "<preferences doc>",
             "fleet": null,
@@ -396,6 +403,7 @@
           {
             "street-lines": "<street-lines doc>",
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "plugin-lines": "<plugin-lines doc>",
             "preferences": "<preferences doc>",
             "fleet": null,
@@ -931,6 +939,7 @@
             "railway": "<railway doc>",
             "street-lines": "<street-lines doc>",
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "depots": "<depots doc>",
             "preferences": "<preferences doc>",
             "fleet": null
@@ -989,6 +998,7 @@
             "regions": null,
             "costs": null,
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "benefits": null,
             "demand": null
           },
@@ -1027,6 +1037,7 @@
             "regions": null,
             "costs": null,
             "rail-timetable": "<rail-timetable doc>",
+            "scenarios": null,
             "benefits": null,
             "demand": null,
             "street-setups": null
