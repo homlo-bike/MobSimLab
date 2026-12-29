@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   CHECKS_KEPT_MS,
+  checksKey,
   checksPiece,
+  PARTIAL_CHECKS_KEPT_MS,
   forgetKeptChecks,
   keptChecks,
   type RailwayChecked,
@@ -57,6 +59,32 @@ describe("a railway's checks kept for its pieces", () => {
     t += CHECKS_KEPT_MS + 1;
     await keptChecks("k", build, () => t);
     expect(builds).toBe(2);
+  });
+
+  it("keeps the checks from when the build is done, and checks missing streets only briefly", async () => {
+    let t = 0;
+    let builds = 0;
+    const slow = async () => {
+      builds++;
+      t += 4 * 60_000;
+      return checks(1);
+    };
+    await keptChecks("k", slow, () => t);
+    t += CHECKS_KEPT_MS - 1;
+    await keptChecks("k", slow, () => t);
+    expect(builds).toBe(1);
+    const partial = () =>
+      Promise.resolve((builds++, { ...checks(1), streets: "3 of 9 street tiles did not load" }));
+    await keptChecks("p", partial, () => t);
+    t += PARTIAL_CHECKS_KEPT_MS + 1;
+    await keptChecks("p", partial, () => t);
+    expect(builds).toBe(3);
+  });
+
+  it("tells a proposal's draft from the live railway of the same version", () => {
+    const live = { railway: { version: 8 } };
+    const draft = { railway: { version: 8, proposal: { id: "pr1" } } };
+    expect(checksKey("p", undefined, live, [])).not.toBe(checksKey("p", undefined, draft, []));
   });
 
   it("does not keep a failed build", async () => {

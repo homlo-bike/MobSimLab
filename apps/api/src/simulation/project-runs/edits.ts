@@ -183,55 +183,75 @@ export interface StreetLayoutChange {
 /** What a railway edit reads: the railway with the rules, vehicles and plugins of the project. */
 const RAIL_DOCS = ["railway", "preferences", "fleet", "scenarios"] as const;
 
-/** How long the checks of a saved railway are kept, ms: long enough for an agent to read them in pieces. */
+/** How long the checks of a saved railway are kept after they are built, ms: long enough to read them in pieces. */
 export const CHECKS_KEPT_MS = 5 * 60_000;
+
+/**
+ * How long checks built without some street tiles or terrain heights are kept, ms: the pieces of one answer still
+ * come from them, and a look a little later builds again for what was missing.
+ */
+export const PARTIAL_CHECKS_KEPT_MS = 30_000;
+
+/** Most builds a waiting caller starts again after the callers they were started for hung up. */
+const CHECKS_RESTARTS = 3;
 
 /** Most railways whose checks are kept at once. */
 const CHECKS_KEPT = 16;
 
-/** The railways' checks being built or kept, by {@link checksKey}, oldest first. */
-const checksKept = new Map<string, { at: number; checks: Promise<RailwayChecked | null> }>();
+/**
+ * The railways' checks being built or kept, by {@link checksKey}, oldest first: until when they are kept (Infinity
+ * while they are built).
+ */
+const checksKept = new Map<string, { until: number; checks: Promise<RailwayChecked | null> }>();
 
 /**
  * Purpose: what one railway's checks are of: the project, the scenario, the version of each drawing the build reads
- * and the project's plugins. A save of any of them gives another key, so checks are never of an older railway.
+ * (and the proposal it comes from: a proposing agent reads its draft, whose version can be the live one's next) and
+ * the project's plugins. A save of any of them gives another key, so checks are never of an older railway.
  */
-function checksKey(
+export function checksKey(
   projectId: string,
   scenario: string | undefined,
-  all: Partial<Record<string, { version: number } | null>>,
+  all: Partial<Record<string, { version: number; proposal?: { id: string } } | null>>,
   plugins: unknown,
 ): string {
-  const versions = RAIL_DOCS.map((k) => all[k]?.version ?? "-").join(",");
+  const versions = RAIL_DOCS.map((k) => `${all[k]?.version ?? "-"}:${all[k]?.proposal?.id ?? ""}`).join(",");
   return JSON.stringify([projectId, scenario ?? null, versions, plugins]);
 }
 
 /**
- * Purpose: the checks kept under `key`, else the ones being built for it, else a new build kept under it. A failed
- * build is not kept. A build stopped because the agent it was started for hung up is started again for a caller
- * still waiting. Output: the checks. Throws: the build's error.
+ * Purpose: the checks kept under `key`, else the ones being built for it, else a new build kept under it, for
+ * {@link CHECKS_KEPT_MS} from when it is done ({@link PARTIAL_CHECKS_KEPT_MS} when streets or heights were missing).
+ * A failed build is not kept. A build stopped because the agent it was started for hung up is started again for a
+ * caller still waiting. Output: the checks. Throws: the build's error.
  */
 export async function keptChecks(
   key: string,
   build: () => Promise<RailwayChecked | null>,
   now = Date.now,
 ): Promise<RailwayChecked | null> {
-  for (const [k, v] of checksKept) if (now() - v.at > CHECKS_KEPT_MS) checksKept.delete(k);
+  for (const [k, v] of checksKept) if (now() > v.until) checksKept.delete(k);
   for (let attempt = 0; ; attempt++) {
     let kept = checksKept.get(key);
     if (!kept) {
       const checks = build();
-      kept = { at: now(), checks };
-      checksKept.set(key, kept);
+      const entry = { until: Infinity, checks };
+      kept = entry;
+      checksKept.set(key, entry);
       while (checksKept.size > CHECKS_KEPT) checksKept.delete(checksKept.keys().next().value!);
-      checks.catch(() => {
-        if (checksKept.get(key)?.checks === checks) checksKept.delete(key);
-      });
+      checks.then(
+        (r) => {
+          entry.until = now() + (r && (r.streets || r.terrain) ? PARTIAL_CHECKS_KEPT_MS : CHECKS_KEPT_MS);
+        },
+        () => {
+          if (checksKept.get(key) === entry) checksKept.delete(key);
+        },
+      );
     }
     try {
       return await kept.checks;
     } catch (e) {
-      if (e instanceof CallerGoneError && attempt === 0 && !callerGoneSignal()?.aborted) continue;
+      if (e instanceof CallerGoneError && attempt < CHECKS_RESTARTS && !callerGoneSignal()?.aborted) continue;
       throw e;
     }
   }
