@@ -149,7 +149,7 @@ export async function buildInThread<T>(fn: string, args: unknown[], data: DataCa
 }
 
 /**
- * How many builds run at once: one core fewer than the server has, at least 2. Each build is a thread that keeps a
+ * How many builds run at once: one core fewer than the server has, but at least 2 (so on 1 or 2 cores, every core). Each build is a thread that keeps a
  * core busy for seconds to minutes; nine agents' builds at once (Syria, 29 Dec: 200 to 570% CPU) left the API and
  * every page waiting, and each build slower. `MOBSIMLAB_AGENT_BUILDS` sets another number; tests set `slots`.
  */
@@ -204,10 +204,14 @@ export function buildTurn(owner: string, gone: AbortSignal | undefined): Promise
   });
 }
 
-/** Purpose: give free turns to the builds that wait: the first of the agent waiting longest, which then goes last. */
+/**
+ * Purpose: give free turns to the builds that wait. A page's build ("", such as a run started with Ridership)
+ * goes first, since its request waits for it; then the first of the agent waiting longest, which then goes last.
+ */
 function next(): void {
   while (running < buildSlots.slots && waiting.size) {
-    const [owner, queue] = waiting.entries().next().value as [string, (() => void)[]];
+    const page = waiting.get("");
+    const [owner, queue] = page ? ["", page] : (waiting.entries().next().value as [string, (() => void)[]]);
     const start = queue.shift()!;
     waiting.delete(owner);
     // Back at the end of the round with what it still has waiting.
