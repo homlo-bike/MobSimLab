@@ -325,8 +325,9 @@ export const editorsId = {
   "rail.netcheck.failed": "Pemeriksaan jaringan gagal: {error}",
   "rail.netcheck.layer2": "Operasi jalur",
   "rail.netcheck.layer3": "Kapasitas",
-  "rail.line.published": "Jadwal run terakhir: {lines} · {trips}. Naiki di Simulator → Perencana perjalanan.",
-  "rail.run.saved": "Jadwal disimpan: {trips}. Naiki di Simulator → Perencana perjalanan.",
+  "rail.line.published":
+    "Jadwal run terakhir: {lines} · {trips}. Naiki di Sim Lab, pada “Waktu perjalanan A → B”.",
+  "rail.run.saved": "Jadwal disimpan: {trips}. Naiki di Sim Lab, pada “Waktu perjalanan A → B”.",
   "rail.run.savedLost": "Jadwal disimpan: {trips}, {lost} tidak dapat berjalan. Lihat Jalur di alat rel.",
   "rail.run.failed": "Jadwal tidak dapat direncanakan: {error}.",
   "rail.run.dropped":
@@ -2141,6 +2142,7 @@ export const editorsId = {
     "Data penduduk untuk {countries} masih diunduh ke server. Coba lagi dalam beberapa menit.",
   "suggest.popUnavailable":
     "Tidak ada data penduduk untuk area ini: {reason}. Impor lapisan penduduk di GIS › Penduduk.",
+  "suggest.openPopulation": "Buka GIS › Penduduk",
   "suggest.problem.noTrips":
     "Tidak ada perjalanan untuk dilayani: simulasi permintaan tidak mencantumkan perjalanan yang dilayani buruk oleh angkutan umum, atau tidak ada yang tinggal di area ini.",
   "suggest.problem.noCandidates":

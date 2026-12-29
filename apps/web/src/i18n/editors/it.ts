@@ -329,8 +329,8 @@ export const editorsIt = {
   "rail.netcheck.layer2": "Esercizio delle linee",
   "rail.netcheck.layer3": "Capacità",
   "rail.line.published":
-    "Orario dell'ultima esecuzione: {lines} · {trips}. Viaggiaci in Simulatore → Pianificatore di viaggio.",
-  "rail.run.saved": "Orario salvato: {trips}. Viaggiaci in Simulatore → Pianificatore di viaggio.",
+    "Orario dell'ultima esecuzione: {lines} · {trips}. Viaggiaci in Sim Lab, in «Tempo di viaggio A → B».",
+  "rail.run.saved": "Orario salvato: {trips}. Viaggiaci in Sim Lab, in «Tempo di viaggio A → B».",
   "rail.run.savedLost":
     "Orario salvato: {trips}, {lost} non hanno potuto circolare. Vedi Linee nello strumento ferroviario.",
   "rail.run.failed": "Impossibile pianificare l'orario: {error}.",
@@ -2166,6 +2166,7 @@ export const editorsIt = {
     "I dati di popolazione per {countries} si stanno ancora scaricando sul server. Riprova tra qualche minuto.",
   "suggest.popUnavailable":
     "Non ci sono dati di popolazione per quest'area: {reason}. Importa un livello di popolazione in GIS › Popolazione.",
+  "suggest.openPopulation": "Apri GIS › Popolazione",
   "suggest.problem.noTrips":
     "Non ci sono spostamenti da servire: la simulazione della domanda non elenca spostamenti serviti male dal trasporto pubblico, oppure nell'area non vive nessuno.",
   "suggest.problem.noCandidates":

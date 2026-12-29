@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsPl = {
   "drawing.depots": "zajezdnie autobusowe",
   "create.depots": "Zajezdnie",
+  "create.next.depot": "Dalej: umieść zajezdnię, w której pojazdy linii ulicznych zaczynają i kończą dzień.",
+  "create.next.depotGo": "Umieść zajezdnię",
   "depot.title": "Zajezdnie autobusowe",
   "depot.failed": "Kontrola zajezdni nie powiodła się: {error}",
   "depot.failed.load": "Nie wczytano modułu układu zajezdni: {error}",

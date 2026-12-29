@@ -321,8 +321,8 @@ export const editorsBn = {
   "rail.netcheck.failed": "নেটওয়ার্ক পরীক্ষা ব্যর্থ: {error}",
   "rail.netcheck.layer2": "লাইন পরিচালনা",
   "rail.netcheck.layer3": "ক্ষমতা",
-  "rail.line.published": "শেষ রানের সময়সূচি: {lines} · {trips}। সিমুলেটর → যাত্রা পরিকল্পকে চড়ুন।",
-  "rail.run.saved": "সময়সূচি সংরক্ষিত: {trips}। সিমুলেটর → যাত্রা পরিকল্পকে চড়ুন।",
+  "rail.line.published": "শেষ রানের সময়সূচি: {lines} · {trips}। Sim Lab-এ «যাত্রার সময় A → B»-তে চড়ুন।",
+  "rail.run.saved": "সময়সূচি সংরক্ষিত: {trips}। Sim Lab-এ «যাত্রার সময় A → B»-তে চড়ুন।",
   "rail.run.savedLost": "সময়সূচি সংরক্ষিত: {trips}, {lost}টি চলতে পারেনি। রেল টুলে লাইন দেখুন।",
   "rail.run.failed": "সময়সূচি পরিকল্পনা করা যায়নি: {error}.",
   "rail.run.dropped":
@@ -2098,6 +2098,7 @@ export const editorsBn = {
     "{countries}-এর জনসংখ্যার তথ্য এখনও সার্ভারে ডাউনলোড হচ্ছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।",
   "suggest.popUnavailable":
     "এই এলাকার জনসংখ্যার তথ্য নেই: {reason}। GIS › জনসংখ্যায় একটি জনসংখ্যা স্তর আমদানি করুন।",
+  "suggest.openPopulation": "GIS › জনসংখ্যা খুলুন",
   "suggest.problem.noTrips":
     "সেবা দেওয়ার মতো যাত্রা নেই: চাহিদা রানে গণপরিবহনের খারাপ সেবা পাওয়া কোনো যাত্রা নেই, বা এলাকায় কেউ থাকে না।",
   "suggest.problem.noCandidates":

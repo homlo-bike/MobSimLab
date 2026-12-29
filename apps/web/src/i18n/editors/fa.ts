@@ -305,8 +305,8 @@ export const editorsFa = {
   "rail.netcheck.failed": "بررسی شبکه ناموفق بود: {error}",
   "rail.netcheck.layer2": "بهره‌برداری خطوط",
   "rail.netcheck.layer3": "ظرفیت",
-  "rail.line.published": "جدول آخرین اجرا: {lines} · {trips}. در شبیه‌ساز ← برنامه‌ریز سفر سوار شوید.",
-  "rail.run.saved": "جدول ذخیره شد: {trips}. در شبیه‌ساز ← برنامه‌ریز سفر سوار شوید.",
+  "rail.line.published": "جدول آخرین اجرا: {lines} · {trips}. در Sim Lab، در «زمان سفر A ← B» سوار شوید.",
+  "rail.run.saved": "جدول ذخیره شد: {trips}. در Sim Lab، در «زمان سفر A ← B» سوار شوید.",
   "rail.run.savedLost": "جدول ذخیره شد: {trips}، {lost} سفر اجرا نشد. خطوط را در ابزار ریلی ببینید.",
   "rail.run.failed": "جدول برنامه‌ریزی نشد: {error}.",
   "rail.run.dropped":
@@ -2090,6 +2090,7 @@ export const editorsFa = {
     "آمار جمعیت {countries} هنوز در حال بارگیری روی سرور است. چند دقیقهٔ دیگر دوباره امتحان کنید.",
   "suggest.popUnavailable":
     "برای این محدوده دادهٔ جمعیت نیست: {reason}. یک لایهٔ جمعیت را در GIS › جمعیت وارد کنید.",
+  "suggest.openPopulation": "باز کردن GIS › جمعیت",
   "suggest.problem.noTrips":
     "سفری برای پوشش نیست: اجرای تقاضا هیچ سفری را که حمل‌ونقل عمومی بد پوشش دهد نام نمی‌برد، یا کسی در محدوده زندگی نمی‌کند.",
   "suggest.problem.noCandidates":

@@ -21,7 +21,7 @@ const {
   useRunFailure,
   withScenarioTimetable,
 } = await import("../src/features/timetables/runTimetable");
-const { WHOLE_RAILWAY } = await import("../src/features/timetables/scenarioTimetables");
+const { baseTimetable, WHOLE_RAILWAY } = await import("../src/features/timetables/scenarioTimetables");
 const { cancelCalculations, forgetCalcProgress, trackStep } = await import("../src/projects/calcProgress");
 const { useRunTimetable } = await import("../src/workspace/useRunTimetable");
 
@@ -319,6 +319,27 @@ describe("each scenario's timetable", () => {
     expect(next.others).toBeUndefined();
     expect(scenarioTimetable(next, "constructor", "default")).toBeNull();
     expect(scenarioTimetable(next, "toString", "default")).toBeNull();
+  });
+
+  it("gives the server's runs the base scenario's latest Run, not the latest of any scenario", () => {
+    let doc = withScenarioTimetable(null, made(10), "default", "default", ids, "2026-12-25T08:00:00Z");
+    doc = withScenarioTimetable(doc, made(20), "s2", "default", ids, "2026-12-26T08:00:00Z");
+    expect(baseTimetable(doc, null)?.report?.lines[0]?.trips).toBe(10);
+    // The base the scenarios drawing names.
+    expect(baseTimetable(doc, { base: "s2" })?.report?.lines[0]?.trips).toBe(20);
+    // A timetable saved before scenarios kept their own, and a whole-railway one.
+    const old = made(30);
+    expect(baseTimetable(old, null)).toBe(old);
+    const whole = withScenarioTimetable(
+      null,
+      made(40),
+      WHOLE_RAILWAY,
+      "default",
+      ids,
+      "2026-12-27T08:00:00Z",
+    );
+    expect(baseTimetable(whole, null)).toBeNull();
+    expect(baseTimetable(null, null)).toBeNull();
   });
 
   it("saves nothing when the scenario shown changed while planning", async () => {

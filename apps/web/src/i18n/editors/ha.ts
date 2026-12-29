@@ -324,8 +324,8 @@ export const editorsHa = {
   "rail.netcheck.layer2": "Gudanar da layi",
   "rail.netcheck.layer3": "Ƙarfi",
   "rail.line.published":
-    "Jadawalin gudanarwa ta ƙarshe: {lines} · {trips}. Hau su a Mai kwaikwayo → Mai tsara tafiya.",
-  "rail.run.saved": "An adana jadawali: {trips}. Hau su a Mai kwaikwayo → Mai tsara tafiya.",
+    "Jadawalin gudanarwa ta ƙarshe: {lines} · {trips}. Hau su a Sim Lab, a “Lokacin tafiya A → B”.",
+  "rail.run.saved": "An adana jadawali: {trips}. Hau su a Sim Lab, a “Lokacin tafiya A → B”.",
   "rail.run.savedLost":
     "An adana jadawali: {trips}, {lost} ba su iya tafiya ba. Duba Layuka a kayan aikin dogo.",
   "rail.run.failed": "Ba a iya tsara jadawalin ba: {error}.",
@@ -2138,6 +2138,7 @@ export const editorsHa = {
     "Bayanan yawan jama'a na {countries} har yanzu ana saukewa zuwa sabar. Sake gwadawa bayan 'yan mintoci.",
   "suggest.popUnavailable":
     "Babu bayanan yawan jama'a ga wannan yankin: {reason}. Shigo da layin yawan jama'a a GIS › Yawan jama'a.",
+  "suggest.openPopulation": "Buɗe GIS › Yawan jama'a",
   "suggest.problem.noTrips":
     "Babu tafiye-tafiyen da za a yi wa hidima: aikin buƙata bai lissafa tafiye-tafiyen da sufurin jama'a ke yi musu mummunan hidima ba, ko babu wanda ke zaune a yankin.",
   "suggest.problem.noCandidates":

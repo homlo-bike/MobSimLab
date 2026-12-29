@@ -342,7 +342,7 @@ export const id: Messages = {
   "create.rail": "Jalur rel",
   "create.noArea":
     "Belum ada wilayah studi. Impor jalan dan penduduk dari OpenStreetMap terlebih dahulu agar rute dan perkiraan penumpang tersedia.",
-  "create.setArea": "Tetapkan wilayah di GIS",
+  "create.setArea": "Tetapkan wilayah proyek",
   "create.chooseFirst": "Pilih apa yang akan digambar untuk memulai.",
   "create.hiddenStreet": "Proyek tidak merencanakan moda jalan, jadi alat jalan disembunyikan.",
   "create.hiddenRail": "Proyek tidak merencanakan moda rel, jadi alat rel disembunyikan.",

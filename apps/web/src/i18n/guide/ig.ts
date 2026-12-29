@@ -54,7 +54,7 @@ export const guideIg: Guide = [
     body: [
       "Họrọ **Ụzọ ígwè** ka ị chepụta n'ụdị ihe e ji atụ ụzọ tram, ụgbọ ígwè dị mfe, metro, nke obodo nta, nke mpaghara, nke n'etiti obodo na nke ọsọ dị elu: ọdụ, ụzọ ígwè, ndị na-agbanwe ụzọ na ebe ịgafe.",
       "Buru ụzọ họrọ ụzọ njem: obosara ụzọ ígwè, oghere n'etiti ụzọ, radịọs ngbagọ, mkpọda, ọsọ na ikpo ọdụ si na ya pụta. Se ọdụ, mgbe ahụ ụzọ ígwè n'etiti ha, ma tinye ndị na-agbanwe ụzọ ebe ụzọ na-ezukọ. Onye ndezi na-enyocha eserese ahụ n'iwu nhazi nke ụzọ njem ahụ ka ị na-arụ ọrụ ma na-egosi ịdị elu na mkpọda n'akụkụ ụzọ ígwè.",
-      "Ahịrị ọrụ na-agba n'elu okporo ígwè: nye nke ọ bụla nkwụsị, ụgbọ na oge n'etiti ha, wee pịa **Gbaa ịme ka ọ dị ka** na Sim Lab, nke na-ahazi usoro oge ha. Simulator, Eserese na Tebụl na-agụ ahịrị a haziri.",
+      "Ahịrị ọrụ na-agba n'elu okporo ígwè: nye nke ọ bụla nkwụsị, ụgbọ na oge n'etiti ha, wee pịa **Gbaa ịme ka ọ dị ka** na Sim Lab, nke na-ahazi usoro oge ha. Sim Lab, Eserese na Tebụl na-agụ ahịrị a haziri.",
       "Ngwa ndị ọzọ nke ngwa mgbakwunye ọrụ ahụ, dị ka ụgbọ eriri, ụgbọ mmiri ma ọ bụ igwe kwụ ụtọ ibu, na-apụta n'akụkụ Ụzọ okporo ụzọ na Ụzọ ígwè.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideIg: Guide = [
       "**Nwalee sistemụ ahụ** na-agba ọrụ ahụ na sava: **Ịme ka ọ dị ka zuru ezu** n'ime afọ ịme ihe, ma ọ bụ **Otu oge** n'otu ụbọchị. Kaa akara ihe a ga-agbakọ: **Chọta ike ijide kachasị**, **Atụmatụ ndị njem**, **Mee ka ọ dị ka oge ọnụ ụzọ okporo ụzọ** (ahịrị okporo ụzọ n'ime okporo ụzọ, site na ebe nchekwa ha na ịlaghachi) na **Gụọ esemokwu ụgbọ ala**.",
       "Ihe ngosi ozi na-egosi nzọụkwụ ọ bụla ka ọ na-agba; mgbe ahụ lee ngosi ọzọ na maapụ. A na-edozi afọ ịme ihe na **Mmasị**, **Kalenda na afọ**.",
       "**Oge njem A → B** na-eme atụmatụ njem site n'ọnụ ụzọ ruo n'ọnụ ụzọ na netwọk gị mgbe ịme ihe zuru ezu gbachara: pịa A, mgbe ahụ B, ma họrọ **Pụọ na** ma ọ bụ **Ruo tupu**.",
-      "A na-edobe ọgbụgba na **Ịme ka ọ dị ka echekwara** ya na ọnọdụ ha gbara, ka ndị ọzọ wee nwee ike imeghe ha. Tebụl na-ewere ọnụ ọgụgụ ndị njem site n'ịme ihe zuru ezu ikpeazụ nwere **Atụmatụ ndị njem**.",
+      "A na-edobe ọgbụgba na **Ịme ka ọ dị ka echekwara** ya na ọnọdụ ha gbara, ka ndị ọzọ wee nwee ike imeghe ha. Tebụl na-ewere ọnụ ọgụgụ ndị njem site n'ịme ihe zuru ezu ikpeazụ nwere **Atụmatụ ndị njem**. Iji jiri nke ochie mee ihe, pịa **Gosi na Tebụl** n'okpuru ya.",
     ],
   },
   {

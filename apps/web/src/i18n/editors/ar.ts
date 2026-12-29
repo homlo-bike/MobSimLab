@@ -357,8 +357,8 @@ export const editorsAr = {
   "rail.netcheck.failed": "فشل فحص الشبكة: {error}",
   "rail.netcheck.layer2": "تشغيل الخطوط",
   "rail.netcheck.layer3": "السعة",
-  "rail.line.published": "جدول آخر تشغيل: {lines} · {trips}. اركبها من المحاكي ← مخطِّط الرحلات.",
-  "rail.run.saved": "حُفظ الجدول: {trips}. اركبها من المحاكي ← مخطِّط الرحلات.",
+  "rail.line.published": "جدول آخر تشغيل: {lines} · {trips}. اركبها في Sim Lab من «زمن الرحلة من A إلى B».",
+  "rail.run.saved": "حُفظ الجدول: {trips}. اركبها في Sim Lab من «زمن الرحلة من A إلى B».",
   "rail.run.savedLost": "حُفظ الجدول: {trips}، تعذّر تسيير {lost}. انظر خطوط الخدمة في أداة السكك.",
   "rail.run.failed": "تعذّر تخطيط الجدول: {error}.",
   "rail.run.dropped": "تغيّر الرسم أثناء تخطيط القطارات، لذلك لم يُحفظ شيء. شغّل مرة أخرى لتخطيطه.",
@@ -2145,6 +2145,7 @@ export const editorsAr = {
   "suggest.popLoading": "لا تزال بيانات السكان لـ {countries} تُنزَّل إلى الخادم. حاول مجددًا بعد بضع دقائق.",
   "suggest.popUnavailable":
     "لا توجد بيانات سكان لهذه المنطقة: {reason}. استورد طبقة سكان من نظم المعلومات الجغرافية › السكان.",
+  "suggest.openPopulation": "فتح GIS › السكان",
   "suggest.problem.noTrips":
     "لا توجد رحلات لخدمتها: لا يذكر تشغيل الطلب رحلات يخدمها النقل العام بشكل سيئ، أو لا يسكن أحد في المنطقة.",
   "suggest.problem.noCandidates":

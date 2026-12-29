@@ -308,8 +308,8 @@ export const editorsTr = {
   "rail.netcheck.layer2": "Hat işletmesi",
   "rail.netcheck.layer3": "Kapasite",
   "rail.line.published":
-    "Son çalıştırmanın tarifesi: {lines} · {trips}. Simülatör → Yolculuk planlayıcı'da binin.",
-  "rail.run.saved": "Tarife kaydedildi: {trips}. Simülatör → Yolculuk planlayıcı'da binin.",
+    "Son çalıştırmanın tarifesi: {lines} · {trips}. Sim Lab'de “Yolculuk süresi A → B” bölümünde binin.",
+  "rail.run.saved": "Tarife kaydedildi: {trips}. Sim Lab'de “Yolculuk süresi A → B” bölümünde binin.",
   "rail.run.savedLost": "Tarife kaydedildi: {trips}, {lost} sefer yapılamadı. Raylı araçta Hatlar'a bakın.",
   "rail.run.failed": "Tarife planlanamadı: {error}.",
   "rail.run.dropped":
@@ -2109,6 +2109,7 @@ export const editorsTr = {
     "{countries} için nüfus verileri hâlâ sunucuya indiriliyor. Birkaç dakika sonra yeniden deneyin.",
   "suggest.popUnavailable":
     "Bu alan için nüfus verisi yok: {reason}. CBS › Nüfus bölümünden bir nüfus katmanı içe aktarın.",
+  "suggest.openPopulation": "CBS › Nüfus'u aç",
   "suggest.problem.noTrips":
     "Hizmet verilecek yolculuk yok: talep çalıştırması toplu taşımanın kötü hizmet verdiği bir yolculuk listelemiyor ya da alanda kimse yaşamıyor.",
   "suggest.problem.noCandidates":

@@ -339,7 +339,7 @@ export const vi: Messages = {
   "create.rail": "Tuyến đường sắt",
   "create.noArea":
     "Chưa có khu vực nghiên cứu. Hãy nhập đường phố và dân số từ OpenStreetMap trước để có tìm đường và ước tính hành khách.",
-  "create.setArea": "Đặt khu vực trong GIS",
+  "create.setArea": "Đặt khu vực dự án",
   "create.chooseFirst": "Chọn nội dung cần vẽ để bắt đầu.",
   "create.hiddenStreet": "Dự án không có phương thức đường phố nào, nên các công cụ đường phố bị ẩn.",
   "create.hiddenRail": "Dự án không có phương thức đường sắt nào, nên các công cụ đường sắt bị ẩn.",

@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsVi = {
   "drawing.depots": "bãi đỗ xe buýt",
   "create.depots": "Bãi đỗ",
+  "create.next.depot": "Tiếp theo: đặt một bãi đỗ, nơi xe của các tuyến đường phố bắt đầu và kết thúc ngày.",
+  "create.next.depotGo": "Đặt bãi đỗ",
   "depot.title": "Bãi đỗ xe buýt",
   "depot.failed": "Kiểm tra bãi đỗ thất bại: {error}",
   "depot.failed.load": "Không tải được mô-đun bố trí bãi đỗ: {error}",

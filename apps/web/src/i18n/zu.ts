@@ -344,7 +344,7 @@ export const zu: Messages = {
   "create.rail": "Umzila kajantshi",
   "create.noArea":
     "Ayikho indawo yokufunda okwamanje. Qala ngokungenisa imigwaqo nenani labantu kusuka ku-OpenStreetMap ukuze uhlele imizila futhi ulinganise abagibeli.",
-  "create.setArea": "Setha indawo ku-GIS",
+  "create.setArea": "Setha indawo yephrojekthi",
   "create.chooseFirst": "Khetha ozokudweba ukuze uqale.",
   "create.hiddenStreet":
     "Iphrojekthi ayihleli noma iyiphi imodi yomgwaqo, ngakho amathuluzi omgwaqo afihliwe.",

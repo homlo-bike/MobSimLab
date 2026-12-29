@@ -168,7 +168,7 @@ class Priority:
         #: Whether any street line asks for priority (the trams aside).
         self.for_lines = bool(self.rules)
         self.lights: dict[str, _Light] = {}
-        self.active: set[str] = set()
+        self.active: dict[str, None] = {}  # In the order they entered (a set would follow the hash seed).
         #: The light each vehicle is calling now, so it counts once each time it comes to a light.
         self._calling: dict[str, str] = {}
 
@@ -227,9 +227,9 @@ class Priority:
             if self.trams and str(vid).startswith(TRAM_PREFIX):
                 self.rules[vid] = TRAM_RULE
             if vid in self.rules:
-                self.active.add(vid)
+                self.active[vid] = None
         for vid in libsumo.simulation.getArrivedIDList():
-            self.active.discard(vid)
+            self.active.pop(vid, None)
             self._calling.pop(vid, None)
             if str(vid).startswith(TRAM_PREFIX):
                 self.rules.pop(vid, None)
@@ -241,7 +241,7 @@ class Priority:
                 nxt = libsumo.vehicle.getNextTLS(vid)
             except libsumo.TraCIException:
                 # Taken out of the run (a tram the railway took back): removed vehicles never arrive.
-                self.active.discard(vid)
+                self.active.pop(vid, None)
                 self._calling.pop(vid, None)
                 self.rules.pop(vid, None)
                 continue

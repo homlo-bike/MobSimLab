@@ -323,8 +323,8 @@ export const editorsHi = {
   "rail.netcheck.layer2": "लाइन संचालन",
   "rail.netcheck.layer3": "क्षमता",
   "rail.line.published":
-    "पिछले रन की समय-सारणी: {lines} · {trips}। सिम्युलेटर → यात्रा योजनाकार में सवारी करें।",
-  "rail.run.saved": "समय-सारणी सहेजी गई: {trips}। सिम्युलेटर → यात्रा योजनाकार में सवारी करें।",
+    "पिछले रन की समय-सारणी: {lines} · {trips}। Sim Lab में «यात्रा समय A → B» में सवारी करें।",
+  "rail.run.saved": "समय-सारणी सहेजी गई: {trips}। Sim Lab में «यात्रा समय A → B» में सवारी करें।",
   "rail.run.savedLost": "समय-सारणी सहेजी गई: {trips}, {lost} नहीं चल सकीं। रेल टूल में लाइनें देखें।",
   "rail.run.failed": "समय-सारणी नहीं बन सकी: {error}.",
   "rail.run.dropped":
@@ -2119,6 +2119,7 @@ export const editorsHi = {
     "{countries} की जनसंख्या के आँकड़े अभी सर्वर पर डाउनलोड हो रहे हैं। कुछ मिनट बाद फिर कोशिश करें।",
   "suggest.popUnavailable":
     "इस क्षेत्र के लिए जनसंख्या आँकड़े नहीं हैं: {reason}। GIS › जनसंख्या में जनसंख्या परत आयात करें।",
+  "suggest.openPopulation": "GIS › जनसंख्या खोलें",
   "suggest.problem.noTrips":
     "सेवा देने को कोई यात्रा नहीं: माँग रन में ऐसी यात्राएँ नहीं जिन्हें सार्वजनिक परिवहन ठीक से सेवा न दे, या क्षेत्र में कोई नहीं रहता।",
   "suggest.problem.noCandidates":

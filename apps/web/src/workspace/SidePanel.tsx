@@ -321,7 +321,15 @@ export function SidePanel({
             {project && !project.areaName && (
               <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3">
                 <p className="min-w-48 flex-1 text-xs text-slate-700">{t("create.noArea")}</p>
-                <button type="button" className="btn min-h-10" onClick={() => onTab("gis")}>
+                <button
+                  type="button"
+                  className="btn min-h-10"
+                  onClick={() => {
+                    // The area is drawn in Preferences, Project area.
+                    showPreferencesSection(project.id, "area");
+                    onTab("preferences");
+                  }}
+                >
                   {t("create.setArea")}
                 </button>
               </div>

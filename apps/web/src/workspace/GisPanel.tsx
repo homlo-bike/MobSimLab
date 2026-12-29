@@ -1,11 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { type ComponentProps, type Dispatch, type ElementType, type SetStateAction, useState } from "react";
+import {
+  type ComponentProps,
+  type Dispatch,
+  type ElementType,
+  type SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useI18n } from "../i18n/i18n";
 import type { DemandWithDestinations } from "../features/accessibility/AccessibilityAnalysis";
 import type { RegionsDoc } from "../features/benefits/regions";
 import type { GtfsNetworkDoc } from "../features/gtfs/types";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import type { GisView } from "./GisTools";
+import { focusWhenShown, populationAsked, populationShown } from "./linkFocus";
 import type { PreferencesDoc } from "./preferences";
 import type { Drawings } from "./useDrawings";
 
@@ -79,6 +88,21 @@ export function GisPanel({
   const { t } = useI18n();
   // Access to opportunities, folded away until asked for like Walk to a stop.
   const [accessOpen, setAccessOpen] = useState(false);
+  // "Open GIS › Population" in Suggest lines: the Population panel, under the regions, comes into view with focus.
+  const populationBox = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (gis !== "regions" || !populationAsked()) return;
+    const box = () => populationBox.current;
+    // Its heading once the layers load; the panel's box when they never do (a load error).
+    return focusWhenShown(
+      () => {
+        const heading = box()?.querySelector<HTMLElement>("h3");
+        return heading ? { focus: heading, scroll: box() ?? heading } : null;
+      },
+      () => (box() ? { focus: box()! } : null),
+      populationShown,
+    );
+  }, [gis]);
   return (
     <>
       {/* Walk to a stop is a demand analysis: it shows under Demand zones only. */}
@@ -145,14 +169,16 @@ export function GisPanel({
       )}
       {/* The population the project uses, its imports and layers, under the regions. */}
       {gis === "regions" && project && (
-        <LoadingScreen>
-          <PopulationPanel
-            map={map}
-            api={population}
-            editable={editable}
-            onPrimaryChange={() => setPopulationVersion((n) => n + 1)}
-          />
-        </LoadingScreen>
+        <div ref={populationBox}>
+          <LoadingScreen>
+            <PopulationPanel
+              map={map}
+              api={population}
+              editable={editable}
+              onPrimaryChange={() => setPopulationVersion((n) => n + 1)}
+            />
+          </LoadingScreen>
+        </div>
       )}
     </>
   );

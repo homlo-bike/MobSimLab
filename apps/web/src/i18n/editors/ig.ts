@@ -304,8 +304,8 @@ export const editorsIg = {
   "rail.netcheck.layer2": "Ọrụ ahịrị",
   "rail.netcheck.layer3": "Ikike",
   "rail.line.published":
-    "Usoro oge nke ọsọ ikpeazụ: {lines} · {trips}. Banye ha na Simulator → Onye nhazi njem.",
-  "rail.run.saved": "Echekwala usoro oge: {trips}. Banye ha na Simulator → Onye nhazi njem.",
+    "Usoro oge nke ọsọ ikpeazụ: {lines} · {trips}. Banye ha na Sim Lab, n'“Oge njem A → B”.",
+  "rail.run.saved": "Echekwala usoro oge: {trips}. Banye ha na Sim Lab, n'“Oge njem A → B”.",
   "rail.run.savedLost":
     "Echekwala usoro oge: {trips}, {lost} enweghị ike ịga. Lee Ahịrị na ngwá okporo ígwè.",
   "rail.run.failed": "Enweghị ike ịhazi usoro oge: {error}.",
@@ -2093,6 +2093,7 @@ export const editorsIg = {
     "A ka na-ebudata data ọnụ ọgụgụ mmadụ maka {countries} na sava. Nwaa ọzọ n'ime nkeji ole na ole.",
   "suggest.popUnavailable":
     "Enweghị data ọnụ ọgụgụ mmadụ maka mpaghara a: {reason}. Bubata akwa ọnụ ọgụgụ mmadụ na GIS › Ọnụ ọgụgụ mmadụ.",
+  "suggest.openPopulation": "Mepee GIS › Ọnụ ọgụgụ mmadụ",
   "suggest.problem.noTrips":
     "Enweghị njem a ga-ejere ozi: ọrụ ọchịchọ edepụtaghị njem ndị njem ọha na-ejere ozi ọjọọ, ma ọ bụ ọ dịghị onye bi na mpaghara ahụ.",
   "suggest.problem.noCandidates":

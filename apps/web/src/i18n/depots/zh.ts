@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsZh = {
   "drawing.depots": "道路车场",
   "create.depots": "车场",
+  "create.next.depot": "下一步：放置一个车场，街道线路的车辆在这里开始和结束一天的运营。",
+  "create.next.depotGo": "放置车场",
   "depot.title": "道路车场",
   "depot.failed": "车场检查失败：{error}",
   "depot.failed.load": "车场布置模块未能加载：{error}",

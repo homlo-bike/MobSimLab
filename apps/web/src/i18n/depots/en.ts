@@ -6,6 +6,8 @@
 export const depotsEn = {
   "drawing.depots": "road depots",
   "create.depots": "Depots",
+  "create.next.depot": "Next: place a depot, where the street lines' vehicles start and end the day.",
+  "create.next.depotGo": "Place a depot",
   "depot.title": "Road depots",
   "depot.failed": "Depot check failed: {error}",
   "depot.failed.load": "Depot tools unavailable: {error}",

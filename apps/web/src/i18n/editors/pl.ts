@@ -364,8 +364,8 @@ export const editorsPl = {
   "rail.netcheck.layer2": "Ruch na liniach",
   "rail.netcheck.layer3": "Przepustowość",
   "rail.line.published":
-    "Rozkład z ostatniego przebiegu: {lines} · {trips}. Jedź nimi w Symulator → Planer podróży.",
-  "rail.run.saved": "Rozkład zapisany: {trips}. Jedź nimi w Symulator → Planer podróży.",
+    "Rozkład z ostatniego przebiegu: {lines} · {trips}. Jedź nimi w Sim Lab, w „Czas podróży A → B”.",
+  "rail.run.saved": "Rozkład zapisany: {trips}. Jedź nimi w Sim Lab, w „Czas podróży A → B”.",
   "rail.run.savedLost":
     "Rozkład zapisany: {trips}, {lost} nie mogło pojechać. Zobacz Linie w narzędziu kolejowym.",
   "rail.run.failed": "Nie udało się zaplanować rozkładu: {error}.",
@@ -2214,6 +2214,7 @@ export const editorsPl = {
     "Dane o ludności dla {countries} wciąż pobierają się na serwer. Spróbuj ponownie za kilka minut.",
   "suggest.popUnavailable":
     "Brak danych o ludności dla tego obszaru: {reason}. Zaimportuj warstwę ludności w GIS › Ludność.",
+  "suggest.openPopulation": "Otwórz GIS › Ludność",
   "suggest.problem.noTrips":
     "Nie ma podróży do obsłużenia: przebieg popytu nie wymienia podróży źle obsługiwanych przez transport publiczny albo nikt nie mieszka na obszarze.",
   "suggest.problem.noCandidates":

@@ -55,6 +55,8 @@ const ROAD_DOCS = [
   "preferences",
   "fleet",
   "rail-timetable",
+  // The timetable is the base scenario's latest Run (features/timetables/scenarioTimetables.ts).
+  "scenarios",
   "plugin-lines",
   "regions",
   "benefits",
@@ -173,10 +175,11 @@ function scenarioIds(doc: unknown): string[] {
 }
 
 /** Drawing kinds the benefit tables read (with the cost tables' own). */
-const BENEFIT_DOCS = [...COST_DOCS, "rail-timetable", "benefits", "demand"] as const;
+// `scenarios`: the timetable is the base scenario's latest Run (features/timetables/scenarioTimetables.ts).
+const BENEFIT_DOCS = [...COST_DOCS, "rail-timetable", "scenarios", "benefits", "demand"] as const;
 
 /** Drawing kinds the scenario comparison reads: the benefit tables' own and the saved scenarios. */
-const SCENARIO_DOCS = [...BENEFIT_DOCS, "scenarios"] as const;
+const SCENARIO_DOCS = BENEFIT_DOCS;
 
 /** The full simulation whose riders a table read: where its ridership comes from (batch 5, provenance). */
 export interface RidershipRun {
@@ -247,7 +250,7 @@ export interface FareTablesBuilt {
 }
 
 /** Drawing kinds the appraisal reads (with the fare revenue table's own). */
-const APPRAISAL_DOCS = [...FARE_DOCS, "appraisal", "scenarios"] as const;
+const APPRAISAL_DOCS = [...FARE_DOCS, "appraisal"] as const;
 
 /** Largest saved archive of system tests read for the appraisal, bytes of JSON. */
 export const MAX_ARCHIVE_TEXT = 64 * 1024 * 1024;

@@ -4,6 +4,8 @@ import type { DepotsMessages } from "./en";
 export const depotsKo = {
   "drawing.depots": "도로 차고지",
   "create.depots": "차고지",
+  "create.next.depot": "다음: 도로 노선 차량이 하루를 시작하고 마치는 차고지를 배치하세요.",
+  "create.next.depotGo": "차고지 배치",
   "depot.title": "도로 차고지",
   "depot.failed": "차고지 검사 실패: {error}",
   "depot.failed.load": "차고지 배치 모듈을 불러오지 못했습니다: {error}",

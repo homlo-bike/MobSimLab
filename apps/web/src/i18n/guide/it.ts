@@ -54,7 +54,7 @@ export const guideIt: Guide = [
     body: [
       "Scegli **Linee su ferro** per progettare in scala tram, metropolitana leggera, metropolitana, ferrovie suburbane, regionali, interurbane e ad alta velocità: stazioni, binari, scambi e incroci.",
       "Scegli prima la modalità: scartamento, interasse, raggi di curva, pendenze, velocità e banchine ne derivano. Disegna le stazioni, poi i binari tra di esse, e aggiungi scambi dove le linee si incontrano. L'editor controlla il disegno con le regole di progetto della modalità mentre lavori e mostra altezze e pendenze lungo il binario.",
-      "Le linee corrono sui binari: dai a ciascuna fermate, treno e frequenza, poi premi **Avvia simulazione** in Sim Lab, che ne pianifica l'orario. Simulatore, Schema e Tabelle leggono le linee pianificate.",
+      "Le linee corrono sui binari: dai a ciascuna fermate, treno e frequenza, poi premi **Avvia simulazione** in Sim Lab, che ne pianifica l'orario. Sim Lab, Schema e Tabelle leggono le linee pianificate.",
       "Altri strumenti dei plugin del progetto, come funivie, traghetti o cargo bike, compaiono accanto a Linee su strada e Linee su ferro.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideIt: Guide = [
       "**Verifica il sistema** esegue il progetto sul server: una **Simulazione completa** sugli anni di simulazione oppure **Un periodo** di una giornata. Spunta cosa deve calcolare: **Trova la capacità massima**, **Stime dei passeggeri**, **Simula le punte stradali** (le linee stradali nel traffico, dai depositi e ritorno) e **Conta i conflitti tra veicoli**.",
       "La console dei messaggi mostra ogni passo mentre viene eseguito; poi guarda la riproduzione sulla mappa. Gli anni di simulazione si impostano in **Preferenze**, **Calendario e anni**.",
       "**Tempo di viaggio A → B** pianifica viaggi porta a porta sulla tua rete dopo che è stata eseguita una simulazione completa: fai clic su A, poi su B, e scegli **Partenza alle** o **Arrivo entro**.",
-      "Le esecuzioni restano in **Simulazioni salvate** con lo scenario simulato, così altri possono aprirle. Le Tabelle prendono i passeggeri dall'ultima simulazione completa con **Stime dei passeggeri**.",
+      "Le esecuzioni restano in **Simulazioni salvate** con lo scenario simulato, così altri possono aprirle. Le Tabelle prendono i passeggeri dall'ultima simulazione completa con **Stime dei passeggeri**. Per usarne una precedente, premi **Mostra in Tabelle** sotto di essa.",
     ],
   },
   {

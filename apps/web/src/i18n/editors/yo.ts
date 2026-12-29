@@ -305,8 +305,8 @@ export const editorsYo = {
   "rail.netcheck.layer2": "Iṣẹ́ ìlà",
   "rail.netcheck.layer3": "Agbára",
   "rail.line.published":
-    "Àkókò ìgbà tí a ṣe é kẹ́yìn: {lines} · {trips}. Wọ̀ wọ́n nínú Afarawé → Olùṣètò ìrìn-àjò.",
-  "rail.run.saved": "A ti fi àkókò pamọ́: {trips}. Wọ̀ wọ́n nínú Afarawé → Olùṣètò ìrìn-àjò.",
+    "Àkókò ìgbà tí a ṣe é kẹ́yìn: {lines} · {trips}. Wọ̀ wọ́n nínú Sim Lab, ní “Àkókò ìrìn-àjò A → B”.",
+  "rail.run.saved": "A ti fi àkókò pamọ́: {trips}. Wọ̀ wọ́n nínú Sim Lab, ní “Àkókò ìrìn-àjò A → B”.",
   "rail.run.savedLost": "A ti fi àkókò pamọ́: {trips}, {lost} kò lè lọ. Wo Àwọn ìlà nínú irinṣẹ́ ojú irin.",
   "rail.run.failed": "A kò lè ṣètò àkókò náà: {error}.",
   "rail.run.dropped":
@@ -2087,6 +2087,7 @@ export const editorsYo = {
     "Dátà iye ènìyàn fún {countries} ṣì ń wọlé sí olupin. Gbìyànjú lẹ́ẹ̀kan sí i lẹ́yìn ìṣẹ́jú díẹ̀.",
   "suggest.popUnavailable":
     "Kò sí dátà iye ènìyàn fún agbègbè yìí: {reason}. Gbé ìpele iye ènìyàn wọlé ní GIS › Iye ènìyàn.",
+  "suggest.openPopulation": "Ṣí GIS › Iye ènìyàn",
   "suggest.problem.noTrips":
     "Kò sí ìrìn-àjò láti sìn: ìṣiṣẹ́ ìbéèrè kò ka ìrìn-àjò tí ìrìnnà gbogbogbò kò sìn dáadáa, tàbí kò sí ẹni tó ń gbé agbègbè náà.",
   "suggest.problem.noCandidates":

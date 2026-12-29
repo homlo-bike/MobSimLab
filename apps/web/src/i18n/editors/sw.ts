@@ -326,8 +326,8 @@ export const editorsSw = {
   "rail.netcheck.layer2": "Uendeshaji wa laini",
   "rail.netcheck.layer3": "Uwezo",
   "rail.line.published":
-    "Ratiba ya uendeshaji wa mwisho: {lines} · {trips}. Zipande katika Kiigaji → Kipanga safari.",
-  "rail.run.saved": "Ratiba imehifadhiwa: {trips}. Zipande katika Kiigaji → Kipanga safari.",
+    "Ratiba ya uendeshaji wa mwisho: {lines} · {trips}. Zipande katika Sim Lab, kwenye “Muda wa safari A → B”.",
+  "rail.run.saved": "Ratiba imehifadhiwa: {trips}. Zipande katika Sim Lab, kwenye “Muda wa safari A → B”.",
   "rail.run.savedLost":
     "Ratiba imehifadhiwa: {trips}, {lost} hazikuweza kwenda. Angalia Njia katika zana ya reli.",
   "rail.run.failed": "Ratiba haikuweza kupangwa: {error}.",
@@ -2149,6 +2149,7 @@ export const editorsSw = {
     "Takwimu za idadi ya watu za {countries} bado zinapakuliwa kwenye seva. Jaribu tena baada ya dakika chache.",
   "suggest.popUnavailable":
     "Hakuna takwimu za idadi ya watu kwa eneo hili: {reason}. Leta tabaka la idadi ya watu katika GIS › Idadi ya watu.",
+  "suggest.openPopulation": "Fungua GIS › Idadi ya watu",
   "suggest.problem.noTrips":
     "Hakuna safari za kuhudumia: uendeshaji wa mahitaji hauorodheshi safari ambazo usafiri wa umma huhudumia vibaya, au hakuna anayeishi katika eneo.",
   "suggest.problem.noCandidates":

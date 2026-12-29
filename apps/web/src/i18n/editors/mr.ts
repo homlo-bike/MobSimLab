@@ -323,8 +323,8 @@ export const editorsMr = {
   "rail.netcheck.layer2": "मार्ग संचालन",
   "rail.netcheck.layer3": "क्षमता",
   "rail.line.published":
-    "मागील रनचे वेळापत्रक: {lines} · {trips}. सिम्युलेटर → प्रवास नियोजक मध्ये प्रवास करा.",
-  "rail.run.saved": "वेळापत्रक जतन केले: {trips}. सिम्युलेटर → प्रवास नियोजक मध्ये प्रवास करा.",
+    "मागील रनचे वेळापत्रक: {lines} · {trips}. Sim Lab मधील «प्रवास वेळ A → B» मध्ये प्रवास करा.",
+  "rail.run.saved": "वेळापत्रक जतन केले: {trips}. Sim Lab मधील «प्रवास वेळ A → B» मध्ये प्रवास करा.",
   "rail.run.savedLost": "वेळापत्रक जतन केले: {trips}, {lost} धावू शकल्या नाहीत. रेल्वे साधनातील मार्ग पहा.",
   "rail.run.failed": "वेळापत्रक आखता आले नाही: {error}.",
   "rail.run.dropped":
@@ -2111,6 +2111,7 @@ export const editorsMr = {
     "{countries} ची लोकसंख्या माहिती अजून सर्व्हरवर डाउनलोड होत आहे. काही मिनिटांनी पुन्हा प्रयत्न करा.",
   "suggest.popUnavailable":
     "या क्षेत्राची लोकसंख्या माहिती नाही: {reason}. GIS › लोकसंख्या मध्ये लोकसंख्या स्तर आयात करा.",
+  "suggest.openPopulation": "GIS › लोकसंख्या उघडा",
   "suggest.problem.noTrips":
     "सेवा देण्यासाठी प्रवास नाहीत: मागणी रनमध्ये सार्वजनिक वाहतूक नीट सेवा न देणारे प्रवास नाहीत, किंवा क्षेत्रात कोणी राहत नाही.",
   "suggest.problem.noCandidates":

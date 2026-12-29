@@ -327,8 +327,8 @@ export const editorsNl = {
   "rail.netcheck.layer2": "Lijnexploitatie",
   "rail.netcheck.layer3": "Capaciteit",
   "rail.line.published":
-    "Dienstregeling van de laatste run: {lines} · {trips}. Rijd ermee in Simulator → Reisplanner.",
-  "rail.run.saved": "Dienstregeling opgeslagen: {trips}. Rijd ermee in Simulator → Reisplanner.",
+    "Dienstregeling van de laatste run: {lines} · {trips}. Rijd ermee in Sim Lab, onder ‘Reistijd A → B’.",
+  "rail.run.saved": "Dienstregeling opgeslagen: {trips}. Rijd ermee in Sim Lab, onder ‘Reistijd A → B’.",
   "rail.run.savedLost":
     "Dienstregeling opgeslagen: {trips}, {lost} konden niet rijden. Zie Lijnen in het spoorgereedschap.",
   "rail.run.failed": "De dienstregeling kon niet worden gepland: {error}.",
@@ -2157,6 +2157,7 @@ export const editorsNl = {
     "De inwonersaantallen voor {countries} worden nog naar de server gedownload. Probeer het over een paar minuten opnieuw.",
   "suggest.popUnavailable":
     "Er zijn geen bevolkingsgegevens voor dit gebied: {reason}. Importeer een bevolkingslaag in GIS › Bevolking.",
+  "suggest.openPopulation": "GIS › Bevolking openen",
   "suggest.problem.noTrips":
     "Er zijn geen verplaatsingen te bedienen: de vraagberekening noemt geen verplaatsingen die het openbaar vervoer slecht bedient, of er woont niemand in het gebied.",
   "suggest.problem.noCandidates":

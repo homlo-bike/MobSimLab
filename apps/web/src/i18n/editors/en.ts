@@ -340,8 +340,8 @@ export const editorsEn = {
   "rail.netcheck.layer2": "Line operation",
   "rail.netcheck.layer3": "Capacity",
   "rail.line.published":
-    "Timetable of the last run: {lines} · {trips}. Ride them in Simulator → Journey planner.",
-  "rail.run.saved": "Timetable saved: {trips}. Ride them in Simulator → Journey planner.",
+    "Timetable of the last run: {lines} · {trips}. Ride them in Sim Lab under Journey time A → B.",
+  "rail.run.saved": "Timetable saved: {trips}. Ride them in Sim Lab under Journey time A → B.",
   "rail.run.savedLost":
     "Timetable saved: {trips}, {lost} could not run. See Service lines in the railway tool.",
   "rail.run.failed": "The timetable could not be planned: {error}.",
@@ -2163,6 +2163,7 @@ export const editorsEn = {
     "People counts for {countries} are still downloading to the server. Try again in a few minutes.",
   "suggest.popUnavailable":
     "There is no population data for this area: {reason}. Import a population layer in GIS › Population.",
+  "suggest.openPopulation": "Open GIS › Population",
   "suggest.problem.noTrips":
     "There are no trips to serve: the demand run lists no trips that public transport serves badly, or nobody lives in the area.",
   "suggest.problem.noCandidates":

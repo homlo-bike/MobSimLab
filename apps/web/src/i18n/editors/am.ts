@@ -313,8 +313,8 @@ export const editorsAm = {
   "rail.netcheck.failed": "የአውታረ መረብ ፍተሻ አልተሳካም፦ {error}",
   "rail.netcheck.layer2": "የመስመር አሠራር",
   "rail.netcheck.layer3": "አቅም",
-  "rail.line.published": "የመጨረሻው ሂደት የጊዜ ሰሌዳ፦ {lines} · {trips}። በማስመሰያ → የጉዞ እቅድ አውጪ ውስጥ ይሳፈሩባቸው።",
-  "rail.run.saved": "የጊዜ ሰሌዳው ተቀምጧል፦ {trips}። በማስመሰያ → የጉዞ እቅድ አውጪ ውስጥ ይሳፈሩባቸው።",
+  "rail.line.published": "የመጨረሻው ሂደት የጊዜ ሰሌዳ፦ {lines} · {trips}። በSim Lab ውስጥ በ«የጉዞ ጊዜ A → B» ይሳፈሩባቸው።",
+  "rail.run.saved": "የጊዜ ሰሌዳው ተቀምጧል፦ {trips}። በSim Lab ውስጥ በ«የጉዞ ጊዜ A → B» ይሳፈሩባቸው።",
   "rail.run.savedLost": "የጊዜ ሰሌዳው ተቀምጧል፦ {trips}፣ {lost} መሄድ አልቻሉም። በባቡር መሣሪያው መስመሮችን ይመልከቱ።",
   "rail.run.failed": "የጊዜ ሰሌዳውን ማቀድ አልተቻለም፦ {error}።",
   "rail.run.dropped": "ባቡሮቹ እየታቀዱ ሳሉ ስዕሉ ተቀይሯል፣ ስለዚህ ምንም አልተቀመጠም። ለማቀድ እንደገና ያሂዱ።",
@@ -2033,6 +2033,7 @@ export const editorsAm = {
   "suggest.tooLarge": "ክልሉ ለግምት በጣም ትልቅ ነው (ስፋቱ ከ{km} ኪ.ሜ በላይ)። ያቅርቡ ወይም ትንሽ የፕሮጀክት ክልል ይሳሉ።",
   "suggest.popLoading": "የ{countries} የሕዝብ ብዛት መረጃ አሁንም ወደ አገልጋዩ እየወረደ ነው። ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ።",
   "suggest.popUnavailable": "ለዚህ ክልል የሕዝብ ብዛት መረጃ የለም፦ {reason}። በGIS › የሕዝብ ብዛት የሕዝብ ብዛት ንብርብር ያስገቡ።",
+  "suggest.openPopulation": "GIS › ሕዝብ ይክፈቱ",
   "suggest.problem.noTrips":
     "የሚገለገሉ ጉዞዎች የሉም፦ የፍላጎት ሩጫው የሕዝብ ትራንስፖርት በደንብ የማያገለግላቸውን ጉዞዎች አይዘረዝርም፣ ወይም በክልሉ የሚኖር የለም።",
   "suggest.problem.noCandidates":

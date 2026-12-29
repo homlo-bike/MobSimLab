@@ -228,6 +228,9 @@ export async function osmJob(
       await mark(host, run.id, { progress: { step: "extract" } });
       await cutToArea(host, o.upload!, polygons, work, area);
       dataTimestamp = await host.tools.dataTimestamp(o.upload!);
+      // Read: removed before the import ends, so an import shown done has no upload left on the data volume.
+      // The queue removes it again afterwards, also when the job failed before here.
+      await rm(o.upload!, { force: true });
     }
     check(host, run.id);
     stats.extractBytes = (await stat(area)).size;

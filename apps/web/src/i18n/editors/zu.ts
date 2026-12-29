@@ -332,8 +332,8 @@ export const editorsZu = {
   "rail.netcheck.layer2": "Ukusebenza komugqa",
   "rail.netcheck.layer3": "Umthamo",
   "rail.line.published":
-    "Isimiso sokuqhuba kokugcina: {lines} · {trips}. Gibela kubo ku-Isilingisi → Umhleli wohambo.",
-  "rail.run.saved": "Isimiso silondoloziwe: {trips}. Gibela kubo ku-Isilingisi → Umhleli wohambo.",
+    "Isimiso sokuqhuba kokugcina: {lines} · {trips}. Gibela kubo ku-Sim Lab, ku-“Isikhathi sohambo A → B”.",
+  "rail.run.saved": "Isimiso silondoloziwe: {trips}. Gibela kubo ku-Sim Lab, ku-“Isikhathi sohambo A → B”.",
   "rail.run.savedLost":
     "Isimiso silondoloziwe: {trips}, olu-{lost} aluzange luhambe. Bheka Imizila ethuluzini lesitimela.",
   "rail.run.failed": "Isimiso asikwazanga ukuhlelwa: {error}.",
@@ -2184,6 +2184,7 @@ export const editorsZu = {
   "suggest.popLoading": "Idatha yabantu ye-{countries} isalandwa kuseva. Zama futhi emizuzwini embalwa.",
   "suggest.popUnavailable":
     "Ayikho idatha yabantu yale ndawo: {reason}. Ngenisa isendlalelo sabantu ku-GIS › Abantu.",
+  "suggest.openPopulation": "Vula i-GIS › Inani yabantu",
   "suggest.problem.noTrips":
     "Alukho uhambo okufanele lusetshenzelwe: ukusebenza kwesidingo akubhali uhambo izithuthi zomphakathi ezilusebenzela kabi, noma akekho ohlala endaweni.",
   "suggest.problem.noCandidates":

@@ -306,8 +306,9 @@ export const editorsJa = {
   "rail.netcheck.failed": "ネットワーク検査に失敗しました：{error}",
   "rail.netcheck.layer2": "系統の運行",
   "rail.netcheck.layer3": "容量",
-  "rail.line.published": "前回の実行のダイヤ：{lines} · {trips}。シミュレーター → 経路検索で乗車できます。",
-  "rail.run.saved": "ダイヤを保存しました：{trips}。シミュレーター → 経路検索で乗車できます。",
+  "rail.line.published":
+    "前回の実行のダイヤ：{lines} · {trips}。Sim Lab の「所要時間 A → B」で乗車できます。",
+  "rail.run.saved": "ダイヤを保存しました：{trips}。Sim Lab の「所要時間 A → B」で乗車できます。",
   "rail.run.savedLost":
     "ダイヤを保存しました：{trips}、{lost} 本は運行できませんでした。鉄道ツールの系統を確認してください。",
   "rail.run.failed": "ダイヤを計画できませんでした：{error}。",
@@ -2062,6 +2063,7 @@ export const editorsJa = {
     "{countries} の人口データはまだサーバーにダウンロード中です。数分後にもう一度お試しください。",
   "suggest.popUnavailable":
     "この範囲の人口データがありません：{reason}。GIS › 人口 で人口レイヤーを取り込んでください。",
+  "suggest.openPopulation": "GIS › 人口を開く",
   "suggest.problem.noTrips":
     "対象となる移動がありません。需要計算に公共交通のサービスが悪い移動がないか、範囲に誰も住んでいません。",
   "suggest.problem.noCandidates":

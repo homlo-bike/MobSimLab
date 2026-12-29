@@ -324,8 +324,8 @@ export const editorsTe = {
   "rail.netcheck.layer2": "లైన్ నిర్వహణ",
   "rail.netcheck.layer3": "సామర్థ్యం",
   "rail.line.published":
-    "చివరి రన్ టైమ్‌టేబుల్: {lines} · {trips}. సిమ్యులేటర్ → ప్రయాణ ప్రణాళికలో ప్రయాణించండి.",
-  "rail.run.saved": "టైమ్‌టేబుల్ సేవ్ అయింది: {trips}. సిమ్యులేటర్ → ప్రయాణ ప్రణాళికలో ప్రయాణించండి.",
+    "చివరి రన్ టైమ్‌టేబుల్: {lines} · {trips}. Sim Lab లోని «ప్రయాణ సమయం A → B» లో ప్రయాణించండి.",
+  "rail.run.saved": "టైమ్‌టేబుల్ సేవ్ అయింది: {trips}. Sim Lab లోని «ప్రయాణ సమయం A → B» లో ప్రయాణించండి.",
   "rail.run.savedLost": "టైమ్‌టేబుల్ సేవ్ అయింది: {trips}, {lost} నడవలేకపోయాయి. రైలు సాధనంలో లైన్లు చూడండి.",
   "rail.run.failed": "టైమ్‌టేబుల్ ప్రణాళిక చేయలేకపోయాం: {error}.",
   "rail.run.dropped":
@@ -2123,6 +2123,7 @@ export const editorsTe = {
     "{countries} జనాభా డేటా ఇంకా సర్వర్‌కు డౌన్‌లోడ్ అవుతోంది. కొన్ని నిమిషాల్లో మళ్లీ ప్రయత్నించండి.",
   "suggest.popUnavailable":
     "ఈ ప్రాంతానికి జనాభా డేటా లేదు: {reason}. GIS › జనాభాలో జనాభా పొరను దిగుమతి చేయండి.",
+  "suggest.openPopulation": "GIS › జనాభా తెరవండి",
   "suggest.problem.noTrips":
     "సేవ చేయడానికి ప్రయాణాలు లేవు: ప్రజా రవాణా సరిగా సేవ చేయని ప్రయాణాలను డిమాండ్ రన్ చూపలేదు, లేదా ప్రాంతంలో ఎవరూ నివసించరు.",
   "suggest.problem.noCandidates":

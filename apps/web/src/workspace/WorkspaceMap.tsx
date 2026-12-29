@@ -34,6 +34,8 @@ import { OtherProjectLayers } from "./OtherProjectLayers";
 import { PinnedLayers } from "./PinnedLayers";
 import { sameNameStationM } from "./preferences";
 import type { SimView } from "./SimulatorPanel";
+import { wantPopulation } from "./linkFocus";
+import { showPreferencesSection } from "./prefsSection";
 import { SUGGEST_LINES, type useCreateTools } from "./useCreateTools";
 import type { Drawings } from "./useDrawings";
 import type { useStoryMap } from "./useStoryMap";
@@ -87,6 +89,8 @@ export type WorkspaceMapProps = {
   peerName: P<typeof PeerOutlines>["nameOf"];
   sim: SimView;
   gis: GisView;
+  /** Shows a view of the GIS tab (Suggest lines opens Population when it has no population data). */
+  setGis: (view: GisView) => void;
   selected: P<typeof ShareWhere>["selected"];
   line: CreateToolsState["line"];
   depotsDoc: CT["depotsDoc"];
@@ -189,6 +193,7 @@ export function WorkspaceMap({
   peerName,
   sim,
   gis,
+  setGis,
   selected,
   line,
   depotsDoc,
@@ -422,6 +427,11 @@ export function WorkspaceMap({
                     demandRuns,
                     area: areaView?.polygons,
                     onAdd: addStreetLines,
+                    onOpenPopulation: () => {
+                      wantPopulation();
+                      setGis("regions");
+                      onTab("gis");
+                    },
                   }
                 : undefined
             }
@@ -448,7 +458,10 @@ export function WorkspaceMap({
             switchChoice={switchChoice}
             existingRailways={existingRailways}
             area={areaView?.polygons}
-            onOpenArea={() => onTab("preferences")}
+            onOpenArea={() => {
+              showPreferencesSection(projectId, "area");
+              onTab("preferences");
+            }}
             railway={railway}
             lineKey={lineKey}
             toolKeys={toolKeys}

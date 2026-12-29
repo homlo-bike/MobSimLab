@@ -331,8 +331,8 @@ export const editorsDe = {
   "rail.netcheck.layer2": "Linienbetrieb",
   "rail.netcheck.layer3": "Kapazität",
   "rail.line.published":
-    "Fahrplan des letzten Laufs: {lines} · {trips}. Fahren Sie sie in Simulator → Reiseplaner.",
-  "rail.run.saved": "Fahrplan gespeichert: {trips}. Fahren Sie sie in Simulator → Reiseplaner.",
+    "Fahrplan des letzten Laufs: {lines} · {trips}. Fahren Sie sie in Sim Lab unter „Reisezeit A → B“.",
+  "rail.run.saved": "Fahrplan gespeichert: {trips}. Fahren Sie sie in Sim Lab unter „Reisezeit A → B“.",
   "rail.run.savedLost":
     "Fahrplan gespeichert: {trips}, {lost} konnten nicht fahren. Siehe Linien im Bahnwerkzeug.",
   "rail.run.failed": "Der Fahrplan konnte nicht geplant werden: {error}.",
@@ -2182,6 +2182,7 @@ export const editorsDe = {
     "Die Einwohnerzahlen für {countries} werden noch auf den Server geladen. Versuchen Sie es in einigen Minuten erneut.",
   "suggest.popUnavailable":
     "Für dieses Gebiet gibt es keine Bevölkerungsdaten: {reason}. Importieren Sie eine Bevölkerungsebene unter GIS › Bevölkerung.",
+  "suggest.openPopulation": "GIS › Bevölkerung öffnen",
   "suggest.problem.noTrips":
     "Es gibt keine Fahrten zu bedienen: Der Nachfragelauf nennt keine Fahrten, die der öffentliche Verkehr schlecht bedient, oder im Gebiet wohnt niemand.",
   "suggest.problem.noCandidates":

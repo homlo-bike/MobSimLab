@@ -332,7 +332,7 @@ export const am: Messages = {
   "create.rail": "የሐዲድ መስመር",
   "create.noArea":
     "ገና የጥናት አካባቢ የለም። ለመስመር እቅድ እና ለተሳፋሪ ግምቶች መጀመሪያ መንገዶችን እና የሕዝብ ብዛትን ከ OpenStreetMap ያስገቡ።",
-  "create.setArea": "አካባቢውን በ GIS ያዘጋጁ",
+  "create.setArea": "የፕሮጀክት አካባቢን ያዘጋጁ",
   "create.chooseFirst": "ለመጀመር ምን እንደሚሳሉ ይምረጡ።",
   "create.hiddenStreet": "ፕሮጀክቱ ምንም የመንገድ ትራንስፖርት ዓይነት አላቀደም፤ ስለዚህ የመንገድ መሣሪያዎቹ ተደብቀዋል።",
   "create.hiddenRail": "ፕሮጀክቱ ምንም የባቡር ትራንስፖርት ዓይነት አላቀደም፤ ስለዚህ የባቡር መሣሪያዎቹ ተደብቀዋል።",

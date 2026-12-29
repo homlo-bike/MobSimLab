@@ -54,7 +54,7 @@ export const guidePt: Guide = [
     body: [
       "Escolha **Rota ferroviária** para projetar em escala linhas de bonde, VLT, metrô, trem urbano, regional, intermunicipal e de alta velocidade: estações, vias, chaves e cruzamentos.",
       "Escolha primeiro o modo: a bitola, o espaçamento entre vias, os raios de curva, as rampas, as velocidades e as plataformas vêm dele. Desenhe as estações, depois as vias entre elas, e acrescente chaves onde as linhas se encontram. O editor confere o desenho com as regras de projeto do modo enquanto você trabalha e mostra as alturas e rampas ao longo da via.",
-      "As linhas correm sobre as vias: dê a cada uma suas paradas, trem e intervalo, e pressione **Executar simulação** no Sim Lab, que planeja seu horário. O Simulador, o Esquema e as Tabelas leem as linhas planejadas.",
+      "As linhas correm sobre as vias: dê a cada uma suas paradas, trem e intervalo, e pressione **Executar simulação** no Sim Lab, que planeja seu horário. O Sim Lab, o Esquema e as Tabelas leem as linhas planejadas.",
       "Outras ferramentas dos plugins do projeto, como teleféricos, balsas ou bicicletas de carga, aparecem ao lado de Rota de rua e Rota ferroviária.",
     ],
   },
@@ -65,7 +65,7 @@ export const guidePt: Guide = [
       "**Testar o sistema** executa o projeto no servidor: uma **Simulação completa** pelos anos de simulação ou **Um período** de um dia. Marque o que deve calcular: **Encontrar a capacidade máxima**, **Estimativas de passageiros**, **Simular picos nas ruas** (as linhas de rua no trânsito, das garagens e de volta) e **Contar conflitos de veículos**.",
       "A consola de mensagens mostra cada passo enquanto corre; depois veja a reprodução no mapa. Os anos de simulação definem-se em **Preferências**, **Calendário e anos**.",
       "**Tempo de viagem A → B** planeia viagens porta a porta na sua rede depois de correr uma simulação completa: clique em A, depois em B, e escolha **Partida às** ou **Chegada até**.",
-      "As execuções ficam guardadas em **Simulações guardadas** com o cenário que simularam, para que outros as possam abrir. As Tabelas tiram a procura da última simulação completa com **Estimativas de passageiros**.",
+      "As execuções ficam guardadas em **Simulações guardadas** com o cenário que simularam, para que outros as possam abrir. As Tabelas tiram a procura da última simulação completa com **Estimativas de passageiros**. Para usar uma anterior, carregue em **Mostrar em Tabelas** por baixo dela.",
     ],
   },
   {

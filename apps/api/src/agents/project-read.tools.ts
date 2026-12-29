@@ -51,7 +51,7 @@ export const DRAWING_TEXT: Record<DrawingKind, string> = {
   "signal-corridors":
     "GIS tab, signal corridors: traffic lights along a street on one common cycle with offsets for a green wave",
   "rail-timetable":
-    "the trains of the railway's service lines as last published, which the journey planner rides",
+    "the trains of the railway's service lines as each scenario's latest Run planned them: the top level is the latest Run's (its scenario and time in scenario and at), others holds every other scenario's by id; the journey planner rides the scenario shown's, the server's runs and exports the base scenario's",
   "gtfs-network": "existing networks imported from GTFS feeds, for the journey planner",
   preferences:
     "Preferences tab: the assumption library values the project changed, with reasons, and its other choices",

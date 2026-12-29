@@ -330,8 +330,9 @@ export const editorsFr = {
   "rail.netcheck.layer2": "Exploitation des lignes",
   "rail.netcheck.layer3": "Capacité",
   "rail.line.published":
-    "Horaire de la dernière exécution : {lines} · {trips}. Empruntez-les dans Simulateur → Calcul d'itinéraire.",
-  "rail.run.saved": "Horaire enregistré : {trips}. Empruntez-les dans Simulateur → Calcul d'itinéraire.",
+    "Horaire de la dernière exécution : {lines} · {trips}. Empruntez-les dans Sim Lab, sous « Temps de trajet A → B ».",
+  "rail.run.saved":
+    "Horaire enregistré : {trips}. Empruntez-les dans Sim Lab, sous « Temps de trajet A → B ».",
   "rail.run.savedLost":
     "Horaire enregistré : {trips}, {lost} n'ont pas pu circuler. Voir Lignes dans l'outil ferroviaire.",
   "rail.run.failed": "L'horaire n'a pas pu être planifié : {error}.",
@@ -2182,6 +2183,7 @@ export const editorsFr = {
     "Les chiffres de population pour {countries} sont encore en téléchargement sur le serveur. Réessayez dans quelques minutes.",
   "suggest.popUnavailable":
     "Il n'y a pas de données de population pour cette zone : {reason}. Importez une couche de population dans SIG › Population.",
+  "suggest.openPopulation": "Ouvrir SIG › Population",
   "suggest.problem.noTrips":
     "Il n'y a aucun déplacement à desservir : le calcul de demande ne liste aucun déplacement mal desservi par les transports publics, ou personne n'habite la zone.",
   "suggest.problem.noCandidates":

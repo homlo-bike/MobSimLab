@@ -57,6 +57,7 @@ import type { Me } from "../src/session/api";
 import { APP_BUILD, APP_VERSION } from "../src/shell/about";
 import { parseRoute, routePath } from "../src/shell/route";
 import { resetStaleToken, watchStaleToken } from "../src/session/staleToken";
+import { wantPopulation } from "../src/workspace/linkFocus";
 
 const signedOut: Me = { instance: { mode: "open", name: "MobSimLab" }, signInAvailable: true };
 const owner: Me = {
@@ -577,6 +578,57 @@ describe("projects home", () => {
     expect(await screen.findByRole("complementary", { name: "Street route" })).toBeTruthy();
   });
 
+  it("opens a project created on a phone on Sim Lab, as phones have no Create", async () => {
+    const matchMedia = window.matchMedia;
+    window.matchMedia = ((q: string) => ({
+      matches: q === "(pointer: coarse)",
+      media: q,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      onchange: null,
+      dispatchEvent: () => false,
+    })) as typeof window.matchMedia;
+    vi.stubGlobal("screen", { width: 390, height: 844 });
+    try {
+      stubApi(owner);
+      render(<App />);
+      fireEvent.click((await screen.findAllByRole("button", { name: "New project" }))[0]!);
+      const dlg = screen.getByRole("dialog", { name: "New project" });
+      fireEvent.change(within(dlg).getByLabelText("Project name"), {
+        target: { value: "Riverside tram study" },
+      });
+      fireEvent.click(within(dlg).getByRole("radio", { name: /Draw area now/ }));
+      fireEvent.click(within(dlg).getByRole("button", { name: /Select area/ }));
+      fireEvent.click(await screen.findByRole("button", { name: "Save test area" }));
+      const create = within(dlg).getByRole("button", { name: "Create and open" }) as HTMLButtonElement;
+      await waitFor(() => expect(create.disabled).toBe(false));
+      fireEvent.click(create);
+      await waitFor(() => expect(window.location.pathname).toBe(`/projects/${NEW}/simulator`));
+      expect(window.location.search).toBe("");
+      expect(screen.queryByRole("heading", { name: "Larger screen needed" })).toBeNull();
+    } finally {
+      window.matchMedia = matchMedia;
+    }
+  });
+
+  it("sends Set project area in a new project's Create tab to Preferences, Project area", async () => {
+    stubApi(owner, { [`GET /api/projects/${NEW}/drawings`]: { drawings: {} } });
+    window.history.replaceState(null, "", `/projects/${NEW}/create?new=1`);
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: "Set project area" }, { timeout: 5000 }));
+    await waitFor(() => expect(window.location.pathname).toBe(`/projects/${NEW}/preferences`));
+    // Preferences opens on its Project area section.
+    await waitFor(() =>
+      expect([...document.querySelectorAll('[aria-current="true"]')].map((e) => e.textContent)).toContain(
+        "Project area",
+      ),
+    );
+    // Keyboard focus moves to the section's heading, not left on the button that is gone.
+    await waitFor(() => expect(document.activeElement?.id).toBe("pp-area"));
+  });
+
   it("keeps Viewers from creating projects", async () => {
     stubApi({ ...owner, user: { ...owner.user!, role: "viewer" } });
     render(<App />);
@@ -633,7 +685,7 @@ describe("project workspace", () => {
       within(nav)
         .getAllByRole("link")
         .map((a) => a.textContent),
-    ).toEqual(["Sim Lab", "Create", "Schematic", "GIS", "Tables", "Preferences", "E-mobility"]);
+    ).toEqual(["Create", "GIS", "Sim Lab", "Tables", "Schematic", "Preferences", "E-mobility"]);
     fireEvent.click(within(nav).getByRole("link", { name: "Create" }));
     // The project plans trams only: Create offers the rail tools and no street route.
     expect(await screen.findByRole("complementary", { name: "Rail route" })).toBeTruthy();
@@ -1337,6 +1389,72 @@ describe("project workspace, as a whole", () => {
     window.history.replaceState(null, "", `/projects/${NEW}/create`);
     render(<App />);
     expect(await screen.findByRole("complementary", { name: "Depots" }, { timeout: 5000 })).toBeTruthy();
+  });
+
+  it("brings the Population panel into view with focus when a link asked for it", async () => {
+    stubApi(owner, {
+      [`GET /api/projects/${P1}/drawings`]: { drawings: {} },
+      [`GET /api/projects/${P1}/population`]: {
+        area: null,
+        areaKm2: null,
+        layers: [],
+        choices: {
+          worldpopYears: { first: 2015, last: 2030 },
+          ghslEpochs: [2020],
+          ghslResolutions: ["3ss"],
+          maxUploadMb: 50,
+          maxAreaKm2: 10_000,
+          maxFeatures: 100_000,
+        },
+      },
+    });
+    window.history.replaceState(null, "", `/projects/${P1}/gis`);
+    render(<App />);
+    const regions = await screen.findByRole("tab", { name: "Regions" }, { timeout: 5000 });
+    // What "Open GIS › Population" in Suggest lines does before it shows the Regions view.
+    wantPopulation();
+    fireEvent.click(regions);
+    await waitFor(() => expect(document.activeElement?.textContent).toBe("Population used by the project"), {
+      timeout: 5000,
+    });
+  });
+
+  it("suggests placing a depot once a street line is saved and the project has none", async () => {
+    window.localStorage.setItem(`msl.create.tool.${NEW}`, "street");
+    const line = {
+      id: "l1",
+      name: "Bus 1",
+      profile: { mode: "bus" },
+      points: [],
+      view: { points: [], legs: [], directions: [] },
+      timing: { headwayMin: 10, dwellS: 20, layoverMin: 5 },
+    };
+    stubApi(owner, {
+      [`GET /api/projects/${NEW}/drawings`]: {
+        drawings: {
+          "street-lines": {
+            kind: "street-lines",
+            schemaVersion: 1,
+            doc: { lines: [line] },
+            version: 1,
+            updatedAt: "2026-11-03T10:00:00Z",
+            updatedBy: { id: "u1", displayName: "Alice Smith" },
+          },
+        },
+      },
+    });
+    window.history.replaceState(null, "", `/projects/${NEW}/create`);
+    render(<App />);
+    await screen.findByRole("button", { name: "Place a depot" }, { timeout: 5000 });
+    expect(screen.getByRole("log").textContent).toMatch(/Next: place a depot/);
+    // The depot tool opens, and the hint goes with the street tool. The console draws the line again while the
+    // street tool loads, so the button is looked up again on each try.
+    await waitFor(() => {
+      const go = screen.queryByRole("button", { name: "Place a depot" });
+      if (go) fireEvent.click(go);
+      expect(window.localStorage.getItem(`msl.create.tool.${NEW}`)).toBe("depots");
+    });
+    expect(screen.queryByRole("button", { name: "Place a depot" })).toBeNull();
   });
 
   it("opens the rail tool instead of a remembered street tool when the project plans no street mode", async () => {

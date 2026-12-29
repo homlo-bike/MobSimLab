@@ -4,6 +4,7 @@
  * it is of and when it ran, which the server's runs and exports read; `others` holds the latest Run of every
  * other scenario.
  */
+import { baseOf, type ScenarioListDoc } from "../scenarios/model";
 import type { RunTimetable } from "./runTimetable";
 
 /** The `rail-timetable` document: the latest Run's timetable, and the latest of each other scenario. */
@@ -97,4 +98,16 @@ export function withScenarioTimetable(
     out = docOf();
   }
   return out;
+}
+
+/**
+ * Purpose: the trains of the base scenario's latest Run, for what is worked out for the project as a whole
+ * without a scenario shown (the server's runs, Tables and exports, a snapshot of another project), as their
+ * riders are the base scenario's too.
+ * Inputs: the `rail-timetable` document and the `scenarios` document (null: the default base).
+ * Output: the base scenario's timetable; null when it has not run.
+ */
+export function baseTimetable(doc: unknown, scenarios: unknown): RunTimetable | null {
+  const base = baseOf((scenarios ?? null) as ScenarioListDoc | null);
+  return scenarioTimetable((doc ?? null) as RunTimetableDoc | null, base, base);
 }

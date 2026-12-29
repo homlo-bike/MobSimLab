@@ -341,7 +341,7 @@ export const it: Messages = {
   "create.rail": "Linee su ferro",
   "create.noArea":
     "Non c'è ancora un'area di studio. Importa prima strade e popolazione da OpenStreetMap, così instradamento e stime dei passeggeri saranno disponibili.",
-  "create.setArea": "Imposta l'area nel GIS",
+  "create.setArea": "Imposta l'area del progetto",
   "create.chooseFirst": "Scegli cosa disegnare per iniziare.",
   "create.hiddenStreet":
     "Il progetto non prevede modi stradali, quindi gli strumenti stradali sono nascosti.",

@@ -321,8 +321,9 @@ export const editorsUr = {
   "rail.netcheck.failed": "نیٹ ورک جانچ ناکام: {error}",
   "rail.netcheck.layer2": "لائن آپریشن",
   "rail.netcheck.layer3": "گنجائش",
-  "rail.line.published": "آخری رن کا ٹائم ٹیبل: {lines} · {trips}۔ سمیولیٹر → سفر منصوبہ ساز میں سفر کریں۔",
-  "rail.run.saved": "ٹائم ٹیبل محفوظ ہوا: {trips}۔ سمیولیٹر → سفر منصوبہ ساز میں سفر کریں۔",
+  "rail.line.published":
+    "آخری رن کا ٹائم ٹیبل: {lines} · {trips}۔ Sim Lab میں «سفر کا وقت A → B» میں سفر کریں۔",
+  "rail.run.saved": "ٹائم ٹیبل محفوظ ہوا: {trips}۔ Sim Lab میں «سفر کا وقت A → B» میں سفر کریں۔",
   "rail.run.savedLost": "ٹائم ٹیبل محفوظ ہوا: {trips}، {lost} نہیں چل سکے۔ ریل ٹول میں لائنیں دیکھیں۔",
   "rail.run.failed": "ٹائم ٹیبل نہیں بن سکا: {error}۔",
   "rail.run.dropped":
@@ -2118,6 +2119,7 @@ export const editorsUr = {
   "suggest.popLoading":
     "{countries} کی آبادی کا ڈیٹا ابھی سرور پر ڈاؤن لوڈ ہو رہا ہے۔ چند منٹ بعد دوبارہ کوشش کریں۔",
   "suggest.popUnavailable": "اس علاقے کا آبادی ڈیٹا نہیں: {reason}۔ GIS › آبادی میں آبادی کی تہہ درآمد کریں۔",
+  "suggest.openPopulation": "GIS › آبادی کھولیں",
   "suggest.problem.noTrips":
     "پورا کرنے کو کوئی سفر نہیں: طلب رن میں ایسے سفر نہیں جنہیں پبلک ٹرانسپورٹ بری طرح پورا کرے، یا علاقے میں کوئی نہیں رہتا۔",
   "suggest.problem.noCandidates":

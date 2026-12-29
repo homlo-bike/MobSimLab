@@ -343,7 +343,7 @@ export const uz: Messages = {
   "create.rail": "Relsli yoʻnalish",
   "create.noArea":
     "Hali oʻrganish hududi yoʻq. Yoʻnalish qurish va yoʻlovchilarni baholash uchun avval OpenStreetMap dan koʻchalar va aholini import qiling.",
-  "create.setArea": "GIS da hududni belgilash",
+  "create.setArea": "Loyiha hududini belgilash",
   "create.chooseFirst": "Boshlash uchun nima chizishni tanlang.",
   "create.hiddenStreet":
     "Loyihada ko'cha transport turi rejalashtirilmagan, shuning uchun ko'cha vositalari yashirilgan.",

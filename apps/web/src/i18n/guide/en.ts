@@ -57,7 +57,7 @@ export const guideEn: Guide = [
     body: [
       "Choose **Rail route** to design tram, light rail, metro, commuter, regional, intercity and high-speed railways to scale: stations, tracks, switches and crossings.",
       "Pick the mode first: gauge, track spacing, curve radii, gradients, speeds and platforms come from it. Draw stations, then tracks between them, and add switches where lines meet. The editor checks the drawing against the mode's design rules as you go and shows heights and gradients along the track.",
-      "Service lines run over the tracks: give each its stops, train and headway, then press **Run simulation** in Sim Lab, which plans their timetable. The planned lines are what the Simulator, the Schematic and the Tables read.",
+      "Service lines run over the tracks: give each its stops, train and headway, then press **Run simulation** in Sim Lab, which plans their timetable. The planned lines are what Sim Lab, the Schematic and the Tables read.",
       "Other tools of the project's plugins, such as cable cars, ferries or cargo bikes, appear next to Street route and Rail route.",
     ],
   },
@@ -68,7 +68,7 @@ export const guideEn: Guide = [
       "**Test the system** runs the project on the server: a **Full simulation** over the simulation years, or **One period** of a day. Tick what it should work out: **Find maximum capacity**, **Ridership estimates**, **Simulate street peaks** (street lines in traffic, from their depots and back) and **Count vehicle conflicts**.",
       "The message console shows each step as it runs; then watch the replay on the map. The simulation years are set in **Preferences**, **Calendar and years**.",
       "**Journey time A → B** plans door-to-door journeys over your network once a full simulation has run: click A, then B, and choose **Depart at** or **Arrive by**.",
-      "Runs are kept under **Saved simulations** with the scenario they ran, so others can open them. The Tables take their ridership from the latest full simulation with **Ridership estimates**.",
+      "Runs are kept under **Saved simulations** with the scenario they ran, so others can open them. The Tables take their ridership from the latest full simulation with **Ridership estimates**. To use an older one, press **Show in Tables** under it.",
     ],
   },
   {

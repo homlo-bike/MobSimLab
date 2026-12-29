@@ -344,7 +344,7 @@ export const fr: Messages = {
   "create.rail": "Ligne ferroviaire",
   "create.noArea":
     "Pas encore de zone d’étude. Importez d’abord les rues et la population depuis OpenStreetMap pour le tracé et l’estimation des voyageurs.",
-  "create.setArea": "Définir la zone dans SIG",
+  "create.setArea": "Définir la zone du projet",
   "create.chooseFirst": "Choisissez ce que vous voulez dessiner pour commencer.",
   "create.hiddenStreet": "Le projet ne prévoit aucun mode routier, les outils routiers sont donc masqués.",
   "create.hiddenRail":

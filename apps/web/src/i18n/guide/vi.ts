@@ -54,7 +54,7 @@ export const guideVi: Guide = [
     body: [
       "Chọn **Tuyến đường sắt** để thiết kế theo tỉ lệ các tuyến xe điện, đường sắt nhẹ, tàu điện ngầm, tàu ngoại ô, khu vực, liên tỉnh và cao tốc: nhà ga, đường ray, ghi và điểm giao.",
       "Chọn phương thức trước: khổ ray, khoảng cách giữa các đường, bán kính đường cong, độ dốc, tốc độ và sân ga đều lấy từ đó. Vẽ các nhà ga, rồi đường ray giữa chúng, và thêm ghi ở nơi các tuyến gặp nhau. Trình chỉnh sửa kiểm tra bản vẽ theo quy tắc thiết kế của phương thức khi bạn làm và hiện cao độ và độ dốc dọc đường ray.",
-      "Các tuyến chạy trên đường ray: đặt cho mỗi tuyến điểm dừng, tàu và giãn cách, rồi nhấn **Chạy mô phỏng** trong Sim Lab để lập biểu đồ. Trình mô phỏng, Sơ đồ và Bảng đọc các tuyến đã lập.",
+      "Các tuyến chạy trên đường ray: đặt cho mỗi tuyến điểm dừng, tàu và giãn cách, rồi nhấn **Chạy mô phỏng** trong Sim Lab để lập biểu đồ. Sim Lab, Sơ đồ và Bảng đọc các tuyến đã lập.",
       "Các công cụ khác của plugin trong dự án, như cáp treo, phà hay xe đạp chở hàng, xuất hiện bên cạnh Tuyến đường phố và Tuyến đường sắt.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideVi: Guide = [
       "**Kiểm tra hệ thống** chạy dự án trên máy chủ: một **Mô phỏng đầy đủ** qua các năm mô phỏng, hoặc **Một khoảng thời gian** trong một ngày. Đánh dấu những gì cần tính: **Tìm sức chứa tối đa**, **Ước tính lượng khách**, **Mô phỏng giờ cao điểm đường phố** (các tuyến đường phố trong dòng xe, từ depot ra và quay về) và **Đếm xung đột xe**.",
       "Bảng tin nhắn hiển thị từng bước khi chạy; sau đó xem phát lại trên bản đồ. Các năm mô phỏng được đặt trong **Tùy chọn**, **Lịch và năm**.",
       "**Thời gian hành trình A → B** lập hành trình từ cửa đến cửa trên mạng lưới của bạn sau khi đã chạy một mô phỏng đầy đủ: nhấp A, rồi B, và chọn **Khởi hành lúc** hoặc **Đến trước**.",
-      "Các lần chạy được giữ trong **Mô phỏng đã lưu** cùng kịch bản đã chạy, để người khác có thể mở. Các Bảng lấy lượng hành khách từ mô phỏng đầy đủ mới nhất có **Ước tính lượng khách**.",
+      "Các lần chạy được giữ trong **Mô phỏng đã lưu** cùng kịch bản đã chạy, để người khác có thể mở. Các Bảng lấy lượng hành khách từ mô phỏng đầy đủ mới nhất có **Ước tính lượng khách**. Để dùng một lần cũ hơn, bấm **Hiện trong Bảng** bên dưới nó.",
     ],
   },
   {

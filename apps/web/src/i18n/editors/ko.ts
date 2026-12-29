@@ -299,8 +299,9 @@ export const editorsKo = {
   "rail.netcheck.failed": "네트워크 검사 실패: {error}",
   "rail.netcheck.layer2": "노선 운행",
   "rail.netcheck.layer3": "용량",
-  "rail.line.published": "마지막 실행의 시간표: {lines} · {trips}. 시뮬레이터 → 여정 플래너에서 타 보세요.",
-  "rail.run.saved": "시간표 저장됨: {trips}. 시뮬레이터 → 여정 플래너에서 타 보세요.",
+  "rail.line.published":
+    "마지막 실행의 시간표: {lines} · {trips}. Sim Lab의 ‘이동 시간 A → B’에서 타 보세요.",
+  "rail.run.saved": "시간표 저장됨: {trips}. Sim Lab의 ‘이동 시간 A → B’에서 타 보세요.",
   "rail.run.savedLost": "시간표 저장됨: {trips}, {lost}회는 운행하지 못했습니다. 철도 도구의 노선을 보세요.",
   "rail.run.failed": "시간표를 계획하지 못했습니다: {error}.",
   "rail.run.dropped":
@@ -2048,6 +2049,7 @@ export const editorsKo = {
   "suggest.popLoading": "{countries} 인구 데이터를 아직 서버로 내려받는 중입니다. 몇 분 뒤 다시 시도하세요.",
   "suggest.popUnavailable":
     "이 영역의 인구 데이터가 없습니다: {reason}. GIS › 인구에서 인구 레이어를 가져오세요.",
+  "suggest.openPopulation": "GIS › 인구 열기",
   "suggest.problem.noTrips":
     "서비스할 통행이 없습니다. 수요 분석에 대중교통 서비스가 나쁜 통행이 없거나 영역에 사는 사람이 없습니다.",
   "suggest.problem.noCandidates":

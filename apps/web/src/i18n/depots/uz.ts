@@ -4,6 +4,9 @@ import type { DepotsMessages } from "./en";
 export const depotsUz = {
   "drawing.depots": "avtobus parklari",
   "create.depots": "Parklar",
+  "create.next.depot":
+    "Keyingi: ko'cha liniyalari transporti kunni boshlab, tugatadigan deponi joylashtiring.",
+  "create.next.depotGo": "Depo joylashtirish",
   "depot.title": "Avtobus parklari",
   "depot.failed": "Depo tekshiruvi bajarilmadi: {error}",
   "depot.failed.load": "Depo joylashuvi moduli yuklanmadi: {error}",
