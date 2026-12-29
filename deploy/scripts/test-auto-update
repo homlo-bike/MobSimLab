@@ -20,6 +20,7 @@ git init -q -b main "$tmp/work"
   cat >deploy/scripts/update <<'EOF'
 #!/usr/bin/env bash
 echo "update hold-for-runs=${MOBSIMLAB_UPDATE_HOLD_FOR_RUNS:-}" >>"$STUB/calls"
+[ -e data/updates/UPDATING ] && echo "update while UPDATING" >>"$STUB/calls"
 if [ -f "$STUB/update-holds" ]; then echo "held: 1 runs, 0 imports and 0 background jobs open" >data/updates/status
 else echo "finished main" >data/updates/status; fi
 EOF
@@ -61,6 +62,19 @@ chmod +x "$tmp/bin/docker"
 real_timeout=$(command -v timeout)
 printf '#!/usr/bin/env bash\necho "timeout $1" >>"$STUB/calls"\nexec %q "$@"\n' "$real_timeout" >"$tmp/bin/timeout"
 chmod +x "$tmp/bin/timeout"
+# sleep: notes the call and ends the agent turns named in $STUB/turns-end, instead of waiting. The minute between two
+# touches of UPDATING becomes one real second.
+real_sleep=$(command -v sleep)
+cat >"$tmp/bin/sleep" <<EOF
+#!/usr/bin/env bash
+[ "\$1" = 60 ] && exec "$real_sleep" 1
+EOF
+cat >>"$tmp/bin/sleep" <<'EOF'
+echo "sleep $1" >>"$STUB/calls"
+[ -f "$STUB/turns-end" ] && xargs rm -f <"$STUB/turns-end"
+exit 0
+EOF
+chmod +x "$tmp/bin/sleep"
 
 export STUB="$tmp/stub"
 export PATH="$tmp/bin:$PATH"
@@ -215,6 +229,63 @@ run_check "$old" "0 0 0 0 0 0"; git -C "$tmp/root" remote set-url origin "$tmp/m
 git -C "$tmp/root" remote set-url origin "$tmp/origin.git"
 expect_log "says the fetch failed" "git fetch failed"
 expect_no_call "no update" "^update"
+
+echo "# no agents folder: no checkpoint wait"
+run_check "$old" "0 0 0 0 0 0"; go
+expect_no_call "does not wait" "^sleep"
+expect_call "makes UPDATING for the update" "update while UPDATING"
+[ ! -e "$tmp/root/data/updates/UPDATING" ] && ok "removes UPDATING after" || bad "UPDATING left behind"
+
+echo "# an agent turn running: waits for it before the switch"
+run_check "$old" "0 0 0 0 0 0"; mkdir -p "$tmp/root/agents/editor-a" "$tmp/root/agents/editor-b"
+touch "$tmp/root/agents/editor-a/turn-running"; echo "$tmp/root/agents/editor-a/turn-running" >"$STUB/turns-end"; go
+expect_call "waits" "^sleep 20"
+expect_log "logs the checkpoint" "checkpoint: 0 agent turns still running"
+expect_call "then updates" "^update"
+[ ! -e "$tmp/root/data/updates/UPDATING" ] && ok "removes UPDATING after" || bad "UPDATING left behind"
+
+echo "# a turn-running file untouched for 3 minutes, with no number in it, is left behind"
+run_check "$old" "0 0 0 0 0 0"; touch -d '-40 minutes' "$tmp/root/agents/editor-b/turn-running"; go
+expect_no_call "does not wait" "^sleep"
+expect_call "updates" "^update"
+
+echo "# an older turn-running whose process still runs counts"
+run_check "$old" "0 0 0 0 0 0"; echo $$ >"$tmp/root/agents/editor-b/turn-running"; touch -d '-40 minutes' "$tmp/root/agents/editor-b/turn-running"
+echo "$tmp/root/agents/editor-b/turn-running" >"$STUB/turns-end"; go
+expect_call "waits" "^sleep 20"
+expect_call "then updates" "^update"
+
+echo "# an older turn-running whose process has ended is left behind"
+run_check "$old" "0 0 0 0 0 0"; bash -c 'echo $$' >"$tmp/root/agents/editor-b/turn-running"; touch -d '-5 minutes' "$tmp/root/agents/editor-b/turn-running"; go
+expect_no_call "does not wait" "^sleep"
+rm -f "$tmp/root/agents/editor-b/turn-running"
+
+echo "# a turns folder whose name starts with -"
+run_check "$old" "0 0 0 0 0 0"; mkdir -p "$tmp/root/-agents/editor-c"; touch "$tmp/root/-agents/editor-c/turn-running"
+echo "$tmp/root/-agents/editor-c/turn-running" >"$STUB/turns-end"; MOBSIMLAB_AUTO_UPDATE_TURNS_DIR=-agents go
+expect_call "is read as a folder" "^sleep 20"
+rm -rf "$tmp/root/-agents"
+
+echo "# auto-update killed with SIGKILL during the drain"
+run_check "$old" "0 0 0 0 0 0"; touch "$tmp/root/agents/editor-b/turn-running"
+bash "$script" & pid=$!
+for _ in $(seq 50); do [ -e "$tmp/root/data/updates/UPDATING" ] && break; "$real_sleep" 0.1; done
+[ -e "$tmp/root/data/updates/UPDATING" ] && ok "drains with UPDATING" || bad "no UPDATING during the drain"
+kill -9 "$pid"; wait "$pid" 2>/dev/null || true
+# A check of the turns that was under way may hold the lock for a moment longer; the keeper never does.
+for _ in $(seq 20); do flock -n "$tmp/root/data/updates/.auto-update.lock" true && break; "$real_sleep" 0.1; done
+flock -n "$tmp/root/data/updates/.auto-update.lock" true && ok "the lock is free within 2 s" || bad "the lock is still held"
+"$real_sleep" 2.5; rm -f "$tmp/root/data/updates/UPDATING"; "$real_sleep" 2.5
+[ ! -e "$tmp/root/data/updates/UPDATING" ] && ok "the keeper of UPDATING has ended" || bad "UPDATING is still touched"
+rm -f "$tmp/root/agents/editor-b/turn-running"
+
+echo "# MOBSIMLAB_UPDATE_DRAIN_MINUTES=0 and MOBSIMLAB_AUTO_UPDATE_TURNS_DIR"
+run_check "$old" "0 0 0 0 0 0"; touch "$tmp/root/agents/editor-b/turn-running"; MOBSIMLAB_UPDATE_DRAIN_MINUTES=0 go
+expect_no_call "0: no wait" "^sleep"
+expect_no_call "0: no UPDATING" "update while UPDATING"
+run_check "$old" "0 0 0 0 0 0"; MOBSIMLAB_AUTO_UPDATE_TURNS_DIR="$tmp/elsewhere" go
+expect_no_call "another folder: no turns there" "^sleep"
+rm -rf "$tmp/root/agents"
 
 if [ "$fails" != 0 ]; then echo "$fails failed"; exit 1; fi
 echo "all passed"
