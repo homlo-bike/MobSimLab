@@ -21,8 +21,60 @@ const M_PER_DEG = 111_320;
 /** Ends this close (m) are the same point. */
 const SAME_M = 0.01;
 
+/** The drawn tracks' free ends by the grid cell (SAME_M) they lie in, to find the tracks that meet at a point. */
+type FreeEndIndex = Map<string, { track: number; x: number; y: number }[]>;
+
+const cellOf = (x: number, y: number) => `${Math.floor(x / SAME_M)},${Math.floor(y / SAME_M)}`;
+
+/** Purpose: the free ends of every track but `exclude`, by grid cell, built once for many look-ups. */
+function freeEndIndex(doc: Network, exclude: number | null): FreeEndIndex {
+  const out: FreeEndIndex = new Map();
+  for (const t of doc.tracks) {
+    if (t.id === exclude) continue;
+    for (const e of ["start", "end"] as const) {
+      const a = freeAt(t, e);
+      if (!a) continue;
+      const k = cellOf(a.x, a.y);
+      out.set(k, [...(out.get(k) ?? []), { track: t.id, x: a.x, y: a.y }]);
+    }
+  }
+  return out;
+}
+
+/** Purpose: the tracks other than `track` with a free end within SAME_M of (x, y), from the index. */
+function meetingIn(index: FreeEndIndex, track: number, x: number, y: number): number[] {
+  const found = new Set<number>();
+  const cx = Math.floor(x / SAME_M);
+  const cy = Math.floor(y / SAME_M);
+  for (let dx = -1; dx <= 1; dx++)
+    for (let dy = -1; dy <= 1; dy++)
+      for (const q of index.get(`${cx + dx},${cy + dy}`) ?? [])
+        if (q.track !== track && Math.hypot(q.x - x, q.y - y) < SAME_M) found.add(q.track);
+  return [...found];
+}
+
 /**
- * Purpose: the free ends of the drawn tracks, with their map position from the view's edit handles.
+ * Purpose: the other tracks whose free end lies at a track's end: where two tracks meet end to end without being
+ * one track (their settings differ). Such an end is a joint, not a free end: a third track drawn from it met
+ * both, and was joined to whichever had its settings (Syria, 23 Dec 2026, SYR-B2: a new track from t677's start,
+ * where t1320 already began, made t677 run on over t1320).
+ * Inputs: the drawing, the track and its end, and a track to leave out (the one being drawn).
+ * Output: the ids of the tracks that meet it there.
+ */
+export function tracksMeetingAt(
+  doc: Network,
+  track: number,
+  end: "start" | "end",
+  exclude: number | null = null,
+): number[] {
+  const t = doc.tracks.find((x) => x.id === track);
+  const a = t && freeAt(t, end);
+  return a ? meetingIn(freeEndIndex(doc, exclude), track, a.x, a.y) : [];
+}
+
+/**
+ * Purpose: the free ends of the drawn tracks, with their map position from the view's edit handles. An end another
+ * track already meets ({@link tracksMeetingAt}) is not free.
  * Inputs: the drawing, its view, and a track to leave out (the one being drawn).
  */
 export function freeTrackEnds(
@@ -32,11 +84,14 @@ export function freeTrackEnds(
 ): TrackEnd[] {
   if (!view) return [];
   const out: TrackEnd[] = [];
+  // Built once: a look-up per end over every track made the editor's snap points slow on a large railway.
+  const index = freeEndIndex(doc, exclude);
   for (const t of doc.tracks) {
     if (t.id === exclude) continue;
     for (const end of ["start", "end"] as const) {
       const a = end === "start" ? t.start : t.end;
       if (!a || a.type !== "free" || mergedEnd(doc, t.id, end)) continue;
+      if (meetingIn(index, t.id, a.x, a.y).length) continue;
       const h = view.handles.find((x) => "track" in x && x.track === t.id && x.kind === end);
       if (!h) continue;
       const level = a.level ?? t.level;
@@ -239,6 +294,9 @@ export function joinAtFreeEnds(doc: Network, id: number, geometry?: JoinGeometry
     });
     const a = mine && freeAt(t, mine);
     if (!mine || !a || mergedEnd(d, t.id, mine)) continue;
+    // Where two other tracks meet already, the track only meets them: joined to one, it would run on over the
+    // other (SYR-B2).
+    if (tracksMeetingAt(d, t.id, mine).length > 1) continue;
     const other = d.tracks.find(
       (o) =>
         o.id !== cur &&

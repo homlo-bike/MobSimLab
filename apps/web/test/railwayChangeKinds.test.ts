@@ -330,7 +330,44 @@ describe("tracks", () => {
         from: { track: line2.track, end: "start" },
         to: { lonlat: deg(-1000, 300) },
       }),
-    ).rejects.toThrow(/is not a free end: it is joined to a station or switch/);
+    ).rejects.toThrow(/is not a free end: it is joined to a station, switch or merge/);
+  });
+
+  it("add_track refuses a track end another track already meets, instead of running that track on (SYR-B2)", async () => {
+    // Syria, 23 Dec 2026: a track drawn from t677's start with other settings stayed a track of its own (t1320);
+    // the same call with t677's settings later joined t677, which then ran on over t1320.
+    const first = await change(oneTrack(), {
+      action: "add_track",
+      tracks: 2,
+      level: "cutting",
+      power: "none",
+      from: { track: 10, end: "start" },
+      to: { lonlat: deg(-2000, 0) },
+    });
+    expect(first.made).not.toBe(10);
+    expect(first.doc.tracks).toHaveLength(2);
+    await expect(
+      change(first.doc, {
+        action: "add_track",
+        tracks: 2,
+        power: "none",
+        from: { track: 10, end: "start" },
+        to: { lonlat: deg(-2000, 500) },
+      }),
+    ).rejects.toThrow(
+      `the start of track 10 is not a free end: track ${String(first.made)} already meets it there`,
+    );
+    // Its far end is free: the line carries on from there.
+    const on = await change(first.doc, {
+      action: "add_track",
+      tracks: 2,
+      level: "cutting",
+      power: "none",
+      from: { track: first.made as number, end: "end" },
+      to: { lonlat: deg(-4000, 0) },
+    });
+    expect(on.made).toBe(first.made);
+    expect(on.doc.tracks.find((t) => t.id === 10)).toEqual(first.doc.tracks.find((t) => t.id === 10));
   });
 
   it("change_track joins a track's station end to other station tracks", async () => {
