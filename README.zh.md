@@ -49,7 +49,7 @@ MobSimLab 是一款开源、可自行部署的 Web 应用，用于公共交通�
 
 **共享与扩展**
 
-- **项目**：与他人共享项目，对实例中所有已登录用户公开，或保存为 `.mslab` 文件。[项目文件](docs/user/project-files.md)
+- **项目**：与他人共享项目，对实例中所有已登录用户公开，或保存为 `.mslab` 文件。已删除的项目会在回收站中保留 30 天，其 Owner 可在此恢复。[项目文件](docs/user/project-files.md)
 - **静态查看器**：无需服务器的网站，以只读方式展示已保存的项目，可直接部署到 Cloudflare Pages。[指南](docs/user/static-viewer.md)
 - **插件**：内置插件提供索道、渡轮、需求响应公交、货运自行车、能源与排放、GTFS 导入导出和噪声地图；管理员还可安装其他插件，它们在沙箱中运行。[内置插件](plugins/README.md)、[编写插件](docs/plugins/README.md)
 - **AI 智能体**：连接 Claude 或其他 MCP 应用来构建方案，并按 15 分钟步行规则检验。[指南](docs/user/ai-agents.md)
@@ -72,13 +72,13 @@ MobSimLab 是一款开源、可自行部署的 Web 应用，用于公共交通�
 deploy/scripts/init-secrets          # random secrets in deploy/secrets (never committed)
 cp .env.example .env                 # set MOBSIMLAB_VERSION, MOBSIMLAB_PUBLIC_URL and the OIDC provider
 docker compose pull                  # ready-made image from ghcr.io, nothing to build
-docker compose up -d                 # three containers: mobsimlab, mobsimlab-worker (simulations) and postgres
+docker compose up -d                 # three containers：mobsimlab, mobsimlab-worker (simulations) and postgres
 open http://localhost:8080
 ```
 
-每个版本都会在 `ghcr.io/homlo-bike/mobsimlab` 发布适用于 Intel/AMD 和 ARM 服务器的现成镜像，只使用版本号作为标签（例如 `2026.11.1-alpha`；没有 `latest` 标签）。拉取前请在 `.env` 中将该版本设为 `MOBSIMLAB_VERSION`；升级时改为更新的版本并运行 `docker compose pull && docker compose up -d`。如需从本仓库自行构建镜像，请运行 `deploy/scripts/update`。
+每个版本都会在 `ghcr.io/homlo-bike/mobsimlab` 发布适用于 Intel/AMD 和 ARM 服务器的现成镜像，只使用版本号作为标签（例如 `2026.12.28`；没有 `latest` 标签）。拉取前请在 `.env` 中将该版本设为 `MOBSIMLAB_VERSION`；升级时改为更新的版本并运行 `docker compose pull && docker compose up -d`。如需从本仓库自行构建镜像，请运行 `deploy/scripts/update`。
 
-发布版本的方式是推送版本标签（`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`）；**Release image** 工作流会构建镜像、做冒烟测试并发布。
+发布版本的方式是推送版本标签（`git tag -s v2026.12.28 -m "MobSimLab 2026.12.28" && git push origin v2026.12.28`）；**Release image** 工作流会构建镜像、做冒烟测试并发布。
 
 ### 登录与初始设置
 
@@ -98,8 +98,27 @@ Owner 账户丢失？运行 `docker compose exec mobsimlab /app/bin/mobsimlab ad
 
 ## 文档
 
-- [架构](docs/architecture/README.md)、[经过质疑的假设](docs/architecture/00-challenged-assumptions.md)和[架构决策记录](docs/adr/README.md)
-- 技术验证报告：[S1 联合仿真](docs/spikes/s1-cosimulation.md)、[S2 铁路内核性能](docs/spikes/s2-rail-kernel-performance.md)、[S3 OSM 导入](docs/spikes/s3-osm-import.md)
+**使用 MobSimLab**
+
+- 绘制：[街道线路](docs/user/street-line-tool.md)、[铁路](docs/user/railway-tool.md)、[车辆与车队](docs/user/vehicles-and-fleet.md)、[将其他项目作为地图图层](docs/user/other-projects.md)
+- 测试：[Sim Lab](docs/user/simulator.md)、[道路仿真](docs/user/road-simulation.md)、[出行规划](docs/user/journey-planner.md)、[需求模型](docs/user/demand-model.md)
+- 分析：[示意图](docs/user/schematic.md)、GIS ([地图数据](docs/user/gis-map-data.md)、[街道](docs/user/gis-streets.md)、[步行](docs/user/gis-walk.md)、[可达性](docs/user/gis-access.md)、[人口](docs/user/gis-population.md)、[区域](docs/user/gis-regions.md))、表格 ([网络](docs/user/network-tables.md)、[成本](docs/user/cost-tables.md)、[效益](docs/user/benefit-tables.md)、[票价](docs/user/fare-revenue.md))、[评估](docs/user/appraisal.md)
+- 共享：[项目文件](docs/user/project-files.md)、[故事地图](docs/user/story-map.md)、[静态查看器](docs/user/static-viewer.md)、[AI 代理](docs/user/ai-agents.md)、[桌面应用](docs/user/desktop.md)
+
+**运行实例**
+
+- [反向代理与 TLS](docs/user/reverse-proxy.md)、[测试实例的自动更新](docs/user/auto-update.md)、[数据库维护](docs/user/database-maintenance.md)
+- 每项设置及其默认值都在 [`.env.example`](.env.example) 中说明；服务定义在 [`compose.yaml`](compose.yaml) 中
+- [部署版本前的检查清单](docs/releases/deploy-checklist.md)、[版本说明](docs/releases/README.md)
+- [API 参考](docs/api/README.md) 供脚本和其他应用使用，含 API 令牌
+
+**扩展与开发**
+
+- [内置插件](plugins/README.md)、[编写插件](docs/plugins/README.md)
+- [架构](docs/architecture/README.md)、[经过质疑的假设](docs/architecture/00-challenged-assumptions.md)、[架构决策记录](docs/adr/README.md)
+- [界面与文字规范](docs/ui-standard.md)、[视觉审查](docs/testing/visual-review.md)、[运行基准测试](docs/testing/run-benchmark.md)
+- 安全：[策略](SECURITY.md)、[威胁模型](docs/security/threat-model.md)、[Alpha 版本安全审查](docs/security/alpha-release-review.md)
+- Spike 报告：[S1 协同仿真](docs/spikes/s1-cosimulation.md)、[S2 铁路内核性能](docs/spikes/s2-rail-kernel-performance.md)、[S3 OSM 导入](docs/spikes/s3-osm-import.md)
 
 ## 参与贡献
 
@@ -107,4 +126,6 @@ Owner 账户丢失？运行 `docker compose exec mobsimlab /app/bin/mobsimlab ad
 
 ## 许可证
 
-代码采用 [GNU Affero General Public License v3.0 或更高版本](LICENSE)。车辆目录、假设库和文档采用 CC BY 4.0。
+代码采用 [GNU Affero General Public License v3.0 或更高版本](LICENSE)。如果你通过网络向他人提供修改后的版本，须向他们提供其源代码（AGPL 第 13 条）。车辆目录、假设库和文档采用 CC BY 4.0。
+
+MobSimLab 使用按各自许可证发布的开源组件和开放数据；[许可证合规报告](docs/compliance/license-compliance-report.md)列出了它们，CI 会根据允许的许可证列表检查每个依赖（`tools/license-gate`）。地图会注明所显示数据的来源，例如 © OpenStreetMap 贡献者（ODbL）。

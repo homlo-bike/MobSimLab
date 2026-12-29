@@ -48,7 +48,7 @@ MobSimLab is an open-source, self-hosted web app for public transport planning, 
 **Share and extend it**
 
 - **Story map**: chapters that each set the map view, layers and a text, presented full screen. [Guide](docs/user/story-map.md)
-- **Projects**: share a project with others, make it public to everyone signed in to the instance, or save it as a `.mslab` file. [Project files](docs/user/project-files.md)
+- **Projects**: share a project with others, make it public to everyone signed in to the instance, or save it as a `.mslab` file. A deleted project stays in the bin for 30 days, where its Owner can restore it. [Project files](docs/user/project-files.md)
 - **Static viewer**: a website with no server that shows saved projects read-only, ready for Cloudflare Pages. [Guide](docs/user/static-viewer.md)
 - **Plugins**: bundled plugins add cable cars, ferries, cargo bikes, energy and emissions, GTFS import and export and the noise map; Admins can install more, which run in a sandbox. [Bundled plugins](plugins/README.md), [writing plugins](docs/plugins/README.md)
 - **AI agents**: connect Claude or another MCP app to build scenarios and check them against the 15-minute walk rule. [Guide](docs/user/ai-agents.md)
@@ -77,9 +77,9 @@ open http://localhost:8080
 
 The secrets you create are two database passwords, `db_password` for MobSimLab's database roles and `db_admin_password` for PostgreSQL's superuser, both in `deploy/secrets` (`deploy/scripts/init-secrets` makes them; set `MOBSIMLAB_SECRETS_PATH` in `.env` to keep them elsewhere). On its first start the mobsimlab container creates the roles and the database with the superuser, then applies the migrations; it uses the superuser again only when `db_password` changes, so you may take `db_admin_password` away from the mobsimlab service once it runs. `session_secret` and `master_key` are optional and used only when you provide them as Docker secrets (see `.env.example`); without `session_secret` a random key is made at each start, so people reload the page after a restart. API keys and map service passwords that Admins save are stored encrypted with `master_key`; without it MobSimLab makes its own key on the first start and keeps it in the `mobsimlab-data` volume, apart from the database, so back up both volumes. Installs from 2026.11.1-alpha keep their four database passwords with `COMPOSE_FILE=compose.yaml:deploy/compose.separate-db-passwords.yaml` in `.env`.
 
-Each release publishes a ready-made image for Intel/AMD and ARM servers to `ghcr.io/homlo-bike/mobsimlab`, tagged with its version only (for example `2026.11.1-alpha`; there is no `latest` tag). Set that version as `MOBSIMLAB_VERSION` in `.env` before pulling; to update, change it to the newer version and run `docker compose pull && docker compose up -d`. To run a build of this checkout instead, run `deploy/scripts/update` (the latest main) or `deploy/scripts/update <branch, tag or commit>`: in one step it builds the image from exactly that commit with its version and commit stamped in, backs up the database to `data/backups`, switches to the new image and keeps it in `.env` (`MOBSIMLAB_IMAGE`), waits until it is healthy and checks the version it reports, and goes back to the previous image if anything fails. Each run is logged in `data/updates`. An image build without its version stops at once, so About never shows a wrong one. To keep a test instance on the latest main by itself, without updating while people or simulation runs are at work, see [docs/user/auto-update.md](docs/user/auto-update.md).
+Each release publishes a ready-made image for Intel/AMD and ARM servers to `ghcr.io/homlo-bike/mobsimlab`, tagged with its version only (for example `2026.12.28`; there is no `latest` tag). Set that version as `MOBSIMLAB_VERSION` in `.env` before pulling; to update, change it to the newer version and run `docker compose pull && docker compose up -d`. To run a build of this checkout instead, run `deploy/scripts/update` (the latest main) or `deploy/scripts/update <branch, tag or commit>`: in one step it builds the image from exactly that commit with its version and commit stamped in, backs up the database to `data/backups`, switches to the new image and keeps it in `.env` (`MOBSIMLAB_IMAGE`), waits until it is healthy and checks the version it reports, and goes back to the previous image if anything fails. Each run is logged in `data/updates`. An image build without its version stops at once, so About never shows a wrong one. To keep a test instance on the latest main by itself, without updating while people or simulation runs are at work, see [docs/user/auto-update.md](docs/user/auto-update.md).
 
-Releases are made by pushing a version tag (`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`). The **Release image** workflow builds, smoke-tests and publishes the image. The **Release desktop** workflow creates the GitHub release as a pre-release and attaches the desktop installers.
+Releases are made by pushing a version tag (`git tag -s v2026.12.28 -m "MobSimLab 2026.12.28" && git push origin v2026.12.28`). The **Release image** workflow builds, smoke-tests and publishes the image. The **Release desktop** workflow creates the GitHub release as a pre-release and attaches the desktop installers.
 
 ### Desktop app
 
@@ -104,7 +104,26 @@ Lost the Owner account? Run `docker compose exec mobsimlab /app/bin/mobsimlab ad
 
 ## Documentation
 
+**Using MobSimLab**
+
+- Drawing: [street lines](docs/user/street-line-tool.md), [railways](docs/user/railway-tool.md), [vehicles and fleet](docs/user/vehicles-and-fleet.md), [other projects as map layers](docs/user/other-projects.md)
+- Testing: [Sim Lab](docs/user/simulator.md), [road simulation](docs/user/road-simulation.md), [journey planner](docs/user/journey-planner.md), [demand model](docs/user/demand-model.md)
+- Analysing: [schematic](docs/user/schematic.md), GIS ([map data](docs/user/gis-map-data.md), [streets](docs/user/gis-streets.md), [walk](docs/user/gis-walk.md), [access](docs/user/gis-access.md), [population](docs/user/gis-population.md), [regions](docs/user/gis-regions.md)), tables ([network](docs/user/network-tables.md), [costs](docs/user/cost-tables.md), [benefits](docs/user/benefit-tables.md), [fares](docs/user/fare-revenue.md)) and [appraisal](docs/user/appraisal.md)
+- Sharing: [project files](docs/user/project-files.md), [story map](docs/user/story-map.md), [static viewer](docs/user/static-viewer.md), [AI agents](docs/user/ai-agents.md), [desktop app](docs/user/desktop.md)
+
+**Running an instance**
+
+- [Reverse proxy and TLS](docs/user/reverse-proxy.md), [automatic updates of a test instance](docs/user/auto-update.md) and [database maintenance](docs/user/database-maintenance.md)
+- Every setting, with its default, is explained in [`.env.example`](.env.example); the services are in [`compose.yaml`](compose.yaml)
+- [Checklist before deploying a release](docs/releases/deploy-checklist.md) and [release notes](docs/releases/README.md)
+- [API reference](docs/api/README.md) for scripts and other apps, with API tokens
+
+**Extending and developing**
+
+- [Bundled plugins](plugins/README.md) and [writing plugins](docs/plugins/README.md)
 - [Architecture](docs/architecture/README.md), [challenged assumptions](docs/architecture/00-challenged-assumptions.md) and [Architecture Decision Records](docs/adr/README.md)
+- [UI and text standard](docs/ui-standard.md), [visual review](docs/testing/visual-review.md) and [run benchmark](docs/testing/run-benchmark.md)
+- Security: [policy](SECURITY.md), [threat model](docs/security/threat-model.md) and [alpha release review](docs/security/alpha-release-review.md)
 - Spike reports: [S1 co-simulation](docs/spikes/s1-cosimulation.md), [S2 rail kernel performance](docs/spikes/s2-rail-kernel-performance.md), [S3 OSM import](docs/spikes/s3-osm-import.md)
 
 ## Contributing
@@ -113,4 +132,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and follow the [code of conduct](
 
 ## Licence
 
-The code is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE). The vehicle catalogue, the assumption library and the documentation are licensed under CC BY 4.0.
+The code is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE). If you run a changed version for others over a network, offer them its source code (AGPL section 13). The vehicle catalogue, the assumption library and the documentation are licensed under CC BY 4.0.
+
+MobSimLab uses open-source components and open data under their own licences; the [licence compliance report](docs/compliance/license-compliance-report.md) lists them, and every dependency is checked against an allowed list in CI (`tools/license-gate`). The map credits the data it shows, such as © OpenStreetMap contributors (ODbL).

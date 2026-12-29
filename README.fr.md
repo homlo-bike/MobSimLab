@@ -49,7 +49,7 @@ MobSimLab est une application web libre et auto-hébergée pour la planification
 
 **Le partager et l'étendre**
 
-- **Projets** : partagez un projet avec d'autres, rendez-le public pour toutes les personnes connectées à l'instance, ou enregistrez-le en fichier `.mslab`. [Fichiers de projet](docs/user/project-files.md)
+- **Projets** : partagez un projet avec d'autres, rendez-le public pour toutes les personnes connectées à l'instance, ou enregistrez-le en fichier `.mslab`. Un projet supprimé reste 30 jours dans la corbeille, où son Owner peut le restaurer. [Fichiers de projet](docs/user/project-files.md)
 - **Visionneuse statique** : un site web sans serveur qui affiche les projets enregistrés en lecture seule, prêt pour Cloudflare Pages. [Guide](docs/user/static-viewer.md)
 - **Plugins** : les plugins fournis ajoutent téléphériques, ferries, bus à la demande, vélos cargo, énergie et émissions, import et export GTFS et la carte du bruit ; les administrateurs peuvent en installer d'autres, qui s'exécutent dans un bac à sable. [Plugins fournis](plugins/README.md), [écrire des plugins](docs/plugins/README.md)
 - **Agents IA** : connectez Claude ou une autre application MCP pour construire des scénarios et les vérifier selon la règle des 15 minutes à pied. [Guide](docs/user/ai-agents.md)
@@ -76,9 +76,9 @@ docker compose up -d                 # three containers: mobsimlab, mobsimlab-wo
 open http://localhost:8080
 ```
 
-Chaque version publie une image prête à l'emploi pour serveurs Intel/AMD et ARM sur `ghcr.io/homlo-bike/mobsimlab`, étiquetée uniquement avec son numéro de version (par exemple `2026.11.1-alpha` ; il n'y a pas d'étiquette `latest`). Indiquez cette version dans `MOBSIMLAB_VERSION` du fichier `.env` avant de la télécharger ; pour mettre à jour, remplacez-la par la version plus récente et lancez `docker compose pull && docker compose up -d`. Pour construire l'image vous-même à partir de ce dépôt, lancez `deploy/scripts/update`.
+Chaque version publie une image prête à l'emploi pour serveurs Intel/AMD et ARM sur `ghcr.io/homlo-bike/mobsimlab`, étiquetée uniquement avec son numéro de version (par exemple `2026.12.28` ; il n'y a pas d'étiquette `latest`). Indiquez cette version dans `MOBSIMLAB_VERSION` du fichier `.env` avant de la télécharger ; pour mettre à jour, remplacez-la par la version plus récente et lancez `docker compose pull && docker compose up -d`. Pour construire l'image vous-même à partir de ce dépôt, lancez `deploy/scripts/update`.
 
-Les versions sont créées en poussant une étiquette de version (`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`) ; le workflow **Release image** construit l'image, la teste rapidement et la publie.
+Les versions sont créées en poussant une étiquette de version (`git tag -s v2026.12.28 -m "MobSimLab 2026.12.28" && git push origin v2026.12.28`) ; le workflow **Release image** construit l'image, la teste rapidement et la publie.
 
 ### Connexion et première configuration
 
@@ -98,8 +98,27 @@ Compte Owner perdu ? Lancez `docker compose exec mobsimlab /app/bin/mobsimlab ad
 
 ## Documentation
 
-- [Architecture](docs/architecture/README.md), [hypothèses remises en question](docs/architecture/00-challenged-assumptions.md) et [Architecture Decision Records](docs/adr/README.md)
-- Rapports d'exploration : [S1 co-simulation](docs/spikes/s1-cosimulation.md), [S2 performance du noyau ferroviaire](docs/spikes/s2-rail-kernel-performance.md), [S3 import OSM](docs/spikes/s3-osm-import.md)
+**Utiliser MobSimLab**
+
+- Dessiner: [lignes routières](docs/user/street-line-tool.md), [voies ferrées](docs/user/railway-tool.md), [véhicules et flotte](docs/user/vehicles-and-fleet.md), [autres projets comme couches de carte](docs/user/other-projects.md)
+- Tester: [Sim Lab](docs/user/simulator.md), [simulation routière](docs/user/road-simulation.md), [calculateur d'itinéraires](docs/user/journey-planner.md), [modèle de demande](docs/user/demand-model.md)
+- Analyser: [schéma](docs/user/schematic.md), GIS ([données cartographiques](docs/user/gis-map-data.md), [rues](docs/user/gis-streets.md), [marche](docs/user/gis-walk.md), [accessibilité](docs/user/gis-access.md), [population](docs/user/gis-population.md), [régions](docs/user/gis-regions.md)), tableaux ([réseau](docs/user/network-tables.md), [coûts](docs/user/cost-tables.md), [bénéfices](docs/user/benefit-tables.md), [tarifs](docs/user/fare-revenue.md)), [évaluation](docs/user/appraisal.md)
+- Partager: [fichiers de projet](docs/user/project-files.md), [story map](docs/user/story-map.md), [visionneuse statique](docs/user/static-viewer.md), [agents IA](docs/user/ai-agents.md), [application de bureau](docs/user/desktop.md)
+
+**Exploiter une instance**
+
+- [Proxy inverse et TLS](docs/user/reverse-proxy.md), [mises à jour automatiques d'une instance de test](docs/user/auto-update.md), [maintenance de la base de données](docs/user/database-maintenance.md)
+- Chaque réglage est expliqué avec sa valeur par défaut dans [`.env.example`](.env.example) ; les services sont dans [`compose.yaml`](compose.yaml)
+- [Liste de contrôle avant de déployer une version](docs/releases/deploy-checklist.md), [notes de version](docs/releases/README.md)
+- [Référence de l'API](docs/api/README.md) pour les scripts et autres applications, avec jetons d'API
+
+**Étendre et développer**
+
+- [Plugins fournis](plugins/README.md), [écrire des plugins](docs/plugins/README.md)
+- [Architecture](docs/architecture/README.md), [hypothèses remises en question](docs/architecture/00-challenged-assumptions.md), [Architecture Decision Records](docs/adr/README.md)
+- [Norme d'interface et de texte](docs/ui-standard.md), [revue visuelle](docs/testing/visual-review.md), [benchmark des exécutions](docs/testing/run-benchmark.md)
+- Sécurité: [politique](SECURITY.md), [modèle de menaces](docs/security/threat-model.md), [revue de la version alpha](docs/security/alpha-release-review.md)
+- Rapports de spikes: [S1 co-simulation](docs/spikes/s1-cosimulation.md), [S2 performance du noyau ferroviaire](docs/spikes/s2-rail-kernel-performance.md), [S3 import OSM](docs/spikes/s3-osm-import.md)
 
 ## Contribuer
 
@@ -107,4 +126,6 @@ Lisez d'abord [CONTRIBUTING.md](CONTRIBUTING.md) et respectez le [code de condui
 
 ## Licence
 
-Le code est sous [GNU Affero General Public License v3.0 ou ultérieure](LICENSE). Le catalogue de véhicules, la bibliothèque d'hypothèses et la documentation sont sous CC BY 4.0.
+Le code est sous [GNU Affero General Public License v3.0 ou ultérieure](LICENSE). Si vous proposez une version modifiée à d'autres personnes via un réseau, offrez-leur son code source (article 13 de l'AGPL). Le catalogue de véhicules, la bibliothèque d'hypothèses et la documentation sont sous CC BY 4.0.
+
+MobSimLab utilise des composants open source et des données ouvertes sous leurs propres licences ; le [rapport de conformité des licences](docs/compliance/license-compliance-report.md) les répertorie, et chaque dépendance est vérifiée en CI contre une liste de licences autorisées (`tools/license-gate`). La carte crédite les données qu'elle affiche, comme © les contributeurs d'OpenStreetMap (ODbL).

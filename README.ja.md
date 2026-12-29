@@ -49,7 +49,7 @@ MobSimLab は、公共交通の計画、GIS 分析、運行シミュレーショ
 
 **共有と拡張**
 
-- **プロジェクト**：他の人と共有したり、インスタンスにサインインしている全員に公開したり、`.mslab` ファイルとして保存したりできます。[プロジェクトファイル](docs/user/project-files.md)
+- **プロジェクト**：他の人と共有したり、インスタンスにサインインしている全員に公開したり、`.mslab` ファイルとして保存したりできます。削除したプロジェクトは 30 日間ごみ箱に残り、Owner が復元できます。[プロジェクトファイル](docs/user/project-files.md)
 - **静的ビューアー**：保存したプロジェクトを読み取り専用で表示する、サーバー不要の Web サイト。Cloudflare Pages にそのまま置けます。[ガイド](docs/user/static-viewer.md)
 - **プラグイン**：同梱プラグインがロープウェイ、フェリー、デマンドバス、カーゴバイク、エネルギーと排出量、GTFS の入出力、騒音マップを追加します。管理者は他のプラグインもインストールでき、それらはサンドボックス内で動きます。[同梱プラグイン](plugins/README.md)、[プラグインの作成](docs/plugins/README.md)
 - **AI エージェント**：Claude などの MCP アプリを接続してシナリオを作り、徒歩 15 分ルールで検証できます。[ガイド](docs/user/ai-agents.md)
@@ -72,13 +72,13 @@ MobSimLab は、公共交通の計画、GIS 分析、運行シミュレーショ
 deploy/scripts/init-secrets          # random secrets in deploy/secrets (never committed)
 cp .env.example .env                 # set MOBSIMLAB_VERSION, MOBSIMLAB_PUBLIC_URL and the OIDC provider
 docker compose pull                  # ready-made image from ghcr.io, nothing to build
-docker compose up -d                 # three containers: mobsimlab, mobsimlab-worker (simulations) and postgres
+docker compose up -d                 # three containers：mobsimlab, mobsimlab-worker (simulations) and postgres
 open http://localhost:8080
 ```
 
-各リリースでは、Intel/AMD と ARM のサーバー向けのビルド済みイメージを `ghcr.io/homlo-bike/mobsimlab` に公開します。タグはバージョン番号のみです（例：`2026.11.1-alpha`。`latest` タグはありません）。pull の前にそのバージョンを `.env` の `MOBSIMLAB_VERSION` に設定してください。更新するときは新しいバージョンに書き換えて `docker compose pull && docker compose up -d` を実行します。このリポジトリから自分でイメージをビルドする場合は `deploy/scripts/update` を実行します。
+各リリースでは、Intel/AMD と ARM のサーバー向けのビルド済みイメージを `ghcr.io/homlo-bike/mobsimlab` に公開します。タグはバージョン番号のみです（例：`2026.12.28`。`latest` タグはありません）。pull の前にそのバージョンを `.env` の `MOBSIMLAB_VERSION` に設定してください。更新するときは新しいバージョンに書き換えて `docker compose pull && docker compose up -d` を実行します。このリポジトリから自分でイメージをビルドする場合は `deploy/scripts/update` を実行します。
 
-リリースはバージョンタグを push して作成します（`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`）。**Release image** ワークフローがイメージをビルドし、スモークテストを行い、公開します。
+リリースはバージョンタグを push して作成します（`git tag -s v2026.12.28 -m "MobSimLab 2026.12.28" && git push origin v2026.12.28`）。**Release image** ワークフローがイメージをビルドし、スモークテストを行い、公開します。
 
 ### サインインと初期設定
 
@@ -98,8 +98,27 @@ Owner アカウントを失った場合は、`docker compose exec mobsimlab /app
 
 ## ドキュメント
 
+**MobSimLab を使う**
+
+- 描く：[道路路線](docs/user/street-line-tool.md)、[鉄道](docs/user/railway-tool.md)、[車両と車両群](docs/user/vehicles-and-fleet.md)、[他のプロジェクトを地図レイヤーとして表示](docs/user/other-projects.md)
+- 試す：[Sim Lab](docs/user/simulator.md)、[道路シミュレーション](docs/user/road-simulation.md)、[経路検索](docs/user/journey-planner.md)、[需要モデル](docs/user/demand-model.md)
+- 分析する：[路線図](docs/user/schematic.md)、GIS ([地図データ](docs/user/gis-map-data.md)、[道路](docs/user/gis-streets.md)、[徒歩](docs/user/gis-walk.md)、[アクセス](docs/user/gis-access.md)、[人口](docs/user/gis-population.md)、[地域](docs/user/gis-regions.md))、表 ([ネットワーク](docs/user/network-tables.md)、[費用](docs/user/cost-tables.md)、[便益](docs/user/benefit-tables.md)、[運賃](docs/user/fare-revenue.md))、[評価](docs/user/appraisal.md)
+- 共有する：[プロジェクトファイル](docs/user/project-files.md)、[ストーリーマップ](docs/user/story-map.md)、[静的ビューアー](docs/user/static-viewer.md)、[AI エージェント](docs/user/ai-agents.md)、[デスクトップアプリ](docs/user/desktop.md)
+
+**インスタンスを運用する**
+
+- [リバースプロキシと TLS](docs/user/reverse-proxy.md)、[テスト用インスタンスの自動更新](docs/user/auto-update.md)、[データベースの保守](docs/user/database-maintenance.md)
+- すべての設定は既定値とともに [`.env.example`](.env.example) で説明しています。サービスは [`compose.yaml`](compose.yaml) にあります
+- [リリースをデプロイする前のチェックリスト](docs/releases/deploy-checklist.md)、[リリースノート](docs/releases/README.md)
+- [API リファレンス](docs/api/README.md) スクリプトや他のアプリ向け、API トークン付き
+
+**拡張と開発**
+
+- [同梱プラグイン](plugins/README.md)、[プラグインの作り方](docs/plugins/README.md)
 - [アーキテクチャ](docs/architecture/README.md)、[見直した前提](docs/architecture/00-challenged-assumptions.md)、[アーキテクチャ決定記録](docs/adr/README.md)
-- 技術検証レポート：[S1 連成シミュレーション](docs/spikes/s1-cosimulation.md)、[S2 鉄道カーネルの性能](docs/spikes/s2-rail-kernel-performance.md)、[S3 OSM インポート](docs/spikes/s3-osm-import.md)
+- [UI とテキストの基準](docs/ui-standard.md)、[画面レビュー](docs/testing/visual-review.md)、[実行ベンチマーク](docs/testing/run-benchmark.md)
+- セキュリティ：[ポリシー](SECURITY.md)、[脅威モデル](docs/security/threat-model.md)、[アルファ版のセキュリティレビュー](docs/security/alpha-release-review.md)
+- スパイク報告：[S1 協調シミュレーション](docs/spikes/s1-cosimulation.md)、[S2 鉄道カーネルの性能](docs/spikes/s2-rail-kernel-performance.md)、[S3 OSM 取り込み](docs/spikes/s3-osm-import.md)
 
 ## 貢献
 
@@ -107,4 +126,6 @@ Owner アカウントを失った場合は、`docker compose exec mobsimlab /app
 
 ## ライセンス
 
-コードは [GNU Affero General Public License v3.0 以降](LICENSE)で提供されます。車両カタログ、前提値ライブラリ、ドキュメントは CC BY 4.0 で提供されます。
+コードは [GNU Affero General Public License v3.0 以降](LICENSE)で提供されます。変更したバージョンをネットワーク経由で他の人に提供する場合は、そのソースコードも提供してください（AGPL 第 13 条）。車両カタログ、前提値ライブラリ、ドキュメントは CC BY 4.0 で提供されます。
+
+MobSimLab はそれぞれのライセンスのもとでオープンソースのコンポーネントとオープンデータを使っています。[ライセンス適合レポート](docs/compliance/license-compliance-report.md)に一覧があり、すべての依存関係は CI で許可リストと照合されます（`tools/license-gate`）。地図には表示するデータの出典（© OpenStreetMap contributors (ODbL) など）を示します。

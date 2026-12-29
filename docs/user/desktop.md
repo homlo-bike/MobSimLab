@@ -15,7 +15,7 @@ side; there is no automatic sync.
 
 ## Download and install
 
-Each release on GitHub (for example `v2026.11.1-alpha`) has these files. Each comes with a `.sha256` file to check the
+Each release on GitHub (for example `v2026.12.28`) has these files. Each comes with a `.sha256` file to check the
 download.
 
 | System                           | File                                           | Notes                                                        |

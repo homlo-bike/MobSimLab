@@ -75,7 +75,7 @@ Risk = likelihood × impact (H/M/L) **after** planned mitigations; anything stil
 | ID | Threat | Mitigation | Residual |
 |----|--------|------------|----------|
 | D1 | Huge OSM import area exhausts DB/disk | Area quotas, PBF path limits, disk usage checks before import | M |
-| D2 | Simulation runs starve the API | Separate processes, CPU/memory limits, concurrency caps, per-user run quotas | L |
+| D2 | Simulation runs starve the API | Simulation worker in a container of its own with its own CPU and memory limits (ADR-0003, 2026-12-29), lower CPU priority, concurrency caps, per-user run quotas; railway changes and timetable publications of one project run one at a time, and a second is refused (429) before it loads anything | L |
 | D3 | Zip bombs / decompression bombs / huge rasters | Entry count, uncompressed size and ratio limits; raster dimension limits (GDAL config) | L |
 | D4 | ReDoS in input validation | No user-supplied regex; vetted patterns; linear-time regex engine where possible | L |
 | D5 | Login/API flooding | Rate limiting per IP and per user; reverse proxy limits documented | M |
@@ -85,7 +85,7 @@ Risk = likelihood × impact (H/M/L) **after** planned mitigations; anything stil
 
 | ID | Threat | Mitigation | Residual |
 |----|--------|------------|----------|
-| E1 | Viewer escalates via mass assignment (e.g. `role` in body) | Zod schemas reject unknown fields; role changes only via admin endpoints | L |
+| E1 | Viewer escalates via mass assignment (e.g. `role` in body) | Zod schemas reject unknown fields, also in every AI agent tool's arguments and in railway edits (tool set 0.71.0); role changes only via admin endpoints | L |
 | E2 | IdP group claim manipulation | Groups only from validated ID token/userinfo of an allowlisted issuer; manual override pins | L |
 | E3 | Code execution via native tool parsing (osmium, GDAL, SUMO netconvert, JRE) | Sandboxed child processes: no network, seccomp, rlimits, read-only FS, non-root; patched versions tracked | M |
 | E4 | Container escape | Non-root, cap_drop ALL, no-new-privileges, no Docker socket, read-only root | L |

@@ -49,7 +49,7 @@ MobSimLab सार्वजनिक परिवहन योजना, GIS �
 
 **साझा कीजिए और बढ़ाइए**
 
-- **परियोजनाएँ**: किसी परियोजना को दूसरों के साथ साझा कीजिए, इंस्टेंस में साइन इन किए सभी लोगों के लिए सार्वजनिक कीजिए, या `.mslab` फ़ाइल के रूप में सहेजिए। [परियोजना फ़ाइलें](docs/user/project-files.md)
+- **परियोजनाएँ**: किसी परियोजना को दूसरों के साथ साझा कीजिए, इंस्टेंस में साइन इन किए सभी लोगों के लिए सार्वजनिक कीजिए, या `.mslab` फ़ाइल के रूप में सहेजिए। मिटाई गई परियोजना 30 दिन तक रद्दी में रहती है, जहाँ से उसका Owner उसे वापस ला सकता है। [परियोजना फ़ाइलें](docs/user/project-files.md)
 - **स्टैटिक व्यूअर**: बिना सर्वर वाली वेबसाइट जो सहेजी गई परियोजनाएँ केवल पढ़ने के लिए दिखाती है, Cloudflare Pages के लिए तैयार। [गाइड](docs/user/static-viewer.md)
 - **प्लगइन**: साथ आने वाले प्लगइन केबल कार, फ़ेरी, ऑन-डिमांड बस, कार्गो बाइक, ऊर्जा और उत्सर्जन, GTFS आयात और निर्यात तथा शोर का नक्शा जोड़ते हैं; एडमिन और प्लगइन इंस्टॉल कर सकते हैं, जो सैंडबॉक्स में चलते हैं। [साथ आने वाले प्लगइन](plugins/README.md), [प्लगइन लिखना](docs/plugins/README.md)
 - **AI एजेंट**: Claude या कोई अन्य MCP ऐप जोड़कर परिदृश्य बनाइए और उन्हें 15 मिनट पैदल नियम पर जाँचिए। [गाइड](docs/user/ai-agents.md)
@@ -76,9 +76,9 @@ docker compose up -d                 # three containers: mobsimlab, mobsimlab-wo
 open http://localhost:8080
 ```
 
-हर रिलीज़ Intel/AMD और ARM सर्वरों के लिए तैयार इमेज `ghcr.io/homlo-bike/mobsimlab` पर प्रकाशित करती है, केवल उसके संस्करण के टैग के साथ (जैसे `2026.11.1-alpha`; कोई `latest` टैग नहीं है)। पुल करने से पहले `.env` में यह संस्करण `MOBSIMLAB_VERSION` के रूप में सेट करें; अपडेट करने के लिए इसे नए संस्करण में बदलें और `docker compose pull && docker compose up -d` चलाएँ। इस रिपॉज़िटरी से इमेज ख़ुद बनाने के लिए `deploy/scripts/update` चलाएँ।
+हर रिलीज़ Intel/AMD और ARM सर्वरों के लिए तैयार इमेज `ghcr.io/homlo-bike/mobsimlab` पर प्रकाशित करती है, केवल उसके संस्करण के टैग के साथ (जैसे `2026.12.28`; कोई `latest` टैग नहीं है)। पुल करने से पहले `.env` में यह संस्करण `MOBSIMLAB_VERSION` के रूप में सेट करें; अपडेट करने के लिए इसे नए संस्करण में बदलें और `docker compose pull && docker compose up -d` चलाएँ। इस रिपॉज़िटरी से इमेज ख़ुद बनाने के लिए `deploy/scripts/update` चलाएँ।
 
-रिलीज़ एक संस्करण टैग पुश करके बनती है (`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`); **Release image** वर्कफ़्लो इमेज बनाता है, उसका स्मोक टेस्ट करता है और उसे प्रकाशित करता है।
+रिलीज़ एक संस्करण टैग पुश करके बनती है (`git tag -s v2026.12.28 -m "MobSimLab 2026.12.28" && git push origin v2026.12.28`); **Release image** वर्कफ़्लो इमेज बनाता है, उसका स्मोक टेस्ट करता है और उसे प्रकाशित करता है।
 
 ### साइन इन और पहला सेटअप
 
@@ -98,8 +98,27 @@ Owner खाता खो गया? `docker compose exec mobsimlab /app/bin/mob
 
 ## दस्तावेज़
 
-- [आर्किटेक्चर](docs/architecture/README.md), [परखी गई धारणाएँ](docs/architecture/00-challenged-assumptions.md) और [आर्किटेक्चर निर्णय रिकॉर्ड](docs/adr/README.md)
-- स्पाइक रिपोर्ट: [S1 को-सिमुलेशन](docs/spikes/s1-cosimulation.md), [S2 रेल कर्नेल प्रदर्शन](docs/spikes/s2-rail-kernel-performance.md), [S3 OSM आयात](docs/spikes/s3-osm-import.md)
+**MobSimLab का उपयोग**
+
+- बनाना: [सड़क लाइनें](docs/user/street-line-tool.md), [रेलवे](docs/user/railway-tool.md), [वाहन और बेड़ा](docs/user/vehicles-and-fleet.md), [दूसरी परियोजनाएँ मानचित्र परतों के रूप में](docs/user/other-projects.md)
+- परखना: [Sim Lab](docs/user/simulator.md), [सड़क सिमुलेशन](docs/user/road-simulation.md), [यात्रा योजनाकार](docs/user/journey-planner.md), [माँग मॉडल](docs/user/demand-model.md)
+- विश्लेषण: [योजनाबद्ध नक्शा](docs/user/schematic.md), GIS ([मानचित्र डेटा](docs/user/gis-map-data.md), [सड़कें](docs/user/gis-streets.md), [पैदल](docs/user/gis-walk.md), [पहुँच](docs/user/gis-access.md), [जनसंख्या](docs/user/gis-population.md), [क्षेत्र](docs/user/gis-regions.md)), तालिकाएँ ([नेटवर्क](docs/user/network-tables.md), [लागत](docs/user/cost-tables.md), [लाभ](docs/user/benefit-tables.md), [किराया](docs/user/fare-revenue.md)), [मूल्यांकन](docs/user/appraisal.md)
+- साझा करना: [परियोजना फ़ाइलें](docs/user/project-files.md), [स्टोरी मैप](docs/user/story-map.md), [स्थिर व्यूअर](docs/user/static-viewer.md), [AI एजेंट](docs/user/ai-agents.md), [डेस्कटॉप ऐप](docs/user/desktop.md)
+
+**इंस्टेंस चलाना**
+
+- [रिवर्स प्रॉक्सी और TLS](docs/user/reverse-proxy.md), [परीक्षण इंस्टेंस के स्वचालित अपडेट](docs/user/auto-update.md), [डेटाबेस रखरखाव](docs/user/database-maintenance.md)
+- हर सेटिंग अपने डिफ़ॉल्ट मान के साथ [`.env.example`](.env.example) में समझाई गई है; सेवाएँ [`compose.yaml`](compose.yaml) में हैं
+- [रिलीज़ तैनात करने से पहले की जाँच-सूची](docs/releases/deploy-checklist.md), [रिलीज़ नोट्स](docs/releases/README.md)
+- [API संदर्भ](docs/api/README.md) स्क्रिप्ट और दूसरे ऐप के लिए, API टोकन सहित
+
+**विस्तार और विकास**
+
+- [साथ आने वाले प्लगइन](plugins/README.md), [प्लगइन लिखना](docs/plugins/README.md)
+- [आर्किटेक्चर](docs/architecture/README.md), [परखी गई धारणाएँ](docs/architecture/00-challenged-assumptions.md), [आर्किटेक्चर निर्णय रिकॉर्ड](docs/adr/README.md)
+- [UI और पाठ मानक](docs/ui-standard.md), [दृश्य समीक्षा](docs/testing/visual-review.md), [रन बेंचमार्क](docs/testing/run-benchmark.md)
+- सुरक्षा: [नीति](SECURITY.md), [ख़तरा मॉडल](docs/security/threat-model.md), [अल्फ़ा रिलीज़ समीक्षा](docs/security/alpha-release-review.md)
+- स्पाइक रिपोर्ट: [S1 सह-सिमुलेशन](docs/spikes/s1-cosimulation.md), [S2 रेल कर्नेल प्रदर्शन](docs/spikes/s2-rail-kernel-performance.md), [S3 OSM आयात](docs/spikes/s3-osm-import.md)
 
 ## योगदान
 
@@ -107,4 +126,6 @@ Owner खाता खो गया? `docker compose exec mobsimlab /app/bin/mob
 
 ## लाइसेंस
 
-कोड [GNU Affero General Public License v3.0 या बाद के संस्करण](LICENSE) के तहत है। वाहन कैटलॉग, धारणा लाइब्रेरी और दस्तावेज़ CC BY 4.0 के तहत हैं।
+कोड [GNU Affero General Public License v3.0 या बाद के संस्करण](LICENSE) के तहत है। यदि आप बदला हुआ संस्करण नेटवर्क पर दूसरों के लिए चलाते हैं, तो उन्हें उसका स्रोत कोड दें (AGPL खंड 13)। वाहन कैटलॉग, धारणा लाइब्रेरी और दस्तावेज़ CC BY 4.0 के तहत हैं।
+
+MobSimLab अपने-अपने लाइसेंस वाले ओपन-सोर्स घटकों और खुले डेटा का उपयोग करता है; [लाइसेंस अनुपालन रिपोर्ट](docs/compliance/license-compliance-report.md) उनकी सूची देती है, और CI हर निर्भरता को अनुमत लाइसेंसों की सूची से जाँचता है (`tools/license-gate`)। मानचित्र दिखाए गए डेटा का श्रेय देता है, जैसे © OpenStreetMap योगदानकर्ता (ODbL)।
