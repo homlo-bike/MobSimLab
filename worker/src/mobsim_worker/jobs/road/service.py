@@ -384,6 +384,12 @@ class Matched:
     end_at: tuple[int, str, float]  # the start point again, at the end of the circuit
 
 
+#: How far along the matched route a stop is looked for, beyond the route drawn to it from the stop before:
+#: the matched route can be longer than the drawn one (a detour round a turn it may not take), m and times.
+AHEAD_FACTOR = 1.5
+AHEAD_M = 1000.0
+
+
 def match_circuit(net: RoadNet, line: Mapping[str, Any]) -> Matched | Note:
     """Match a line's circuit to the network and place its stops; a message when it cannot."""
     points = line["points"]
@@ -400,16 +406,20 @@ def match_circuit(net: RoadNet, line: Mapping[str, Any]) -> Matched | Note:
     at: dict[int, tuple[int, str, float]] = {}
     start = 0
     after = -math.inf
+    drawn = 0.0  # The route drawn since the stop before, m.
     for i, p in enumerate(points):
+        if i > 0:
+            drawn += net.drawn_m([_pt(c) for c in line["legs"][i - 1]["coords"]])
         if p["kind"] == "via":
             continue
-        placed = net.place(edges, _pt(p["lonlat"]), start, after)
+        placed = net.place(edges, _pt(p["lonlat"]), start, after, ahead_m=AHEAD_FACTOR * drawn + AHEAD_M)
         if placed is None:
             stop = str(p.get("name") or i + 1)
             return note(f"stop {stop} is not on the matched route", "road.problem.stopOffRoute", stop=stop)
         at[i] = (placed.index, placed.lane, placed.pos)
         start = placed.index
         after = placed.pos
+        drawn = 0.0
     # The start point again, at the end: search backwards from the last edge.
     p0 = _pt(points[0]["lonlat"])
     end = None
