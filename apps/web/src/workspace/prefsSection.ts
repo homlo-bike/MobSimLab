@@ -12,4 +12,8 @@ export const lastSection = new Map<string, string>();
  */
 export function showPreferencesSection(projectId: string, section: string): void {
   lastSection.set(projectId, section);
+  focusOnShow.add(projectId);
 }
+
+/** Projects whose Preferences, opened from a link, give keyboard focus to the section shown. */
+export const focusOnShow = new Set<string>();

@@ -34,6 +34,7 @@ import { OtherProjectLayers } from "./OtherProjectLayers";
 import { PinnedLayers } from "./PinnedLayers";
 import { sameNameStationM } from "./preferences";
 import type { SimView } from "./SimulatorPanel";
+import { wantPopulation } from "./linkFocus";
 import { showPreferencesSection } from "./prefsSection";
 import { SUGGEST_LINES, type useCreateTools } from "./useCreateTools";
 import type { Drawings } from "./useDrawings";
@@ -427,6 +428,7 @@ export function WorkspaceMap({
                     area: areaView?.polygons,
                     onAdd: addStreetLines,
                     onOpenPopulation: () => {
+                      wantPopulation();
                       setGis("regions");
                       onTab("gis");
                     },
