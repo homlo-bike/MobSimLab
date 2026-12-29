@@ -874,8 +874,9 @@ export class MslabFetchedService {
         // The totals as the stored features give them, not as the file says.
         await sql`
           UPDATE geo.population_layer l
-          SET feature_count = f.n, people_total = f.people
-          FROM (SELECT count(*)::integer AS n, coalesce(sum(people), 0) AS people
+          SET feature_count = f.n, people_total = f.people, feature_bytes = f.bytes
+          FROM (SELECT count(*)::integer AS n, coalesce(sum(people), 0) AS people,
+                       coalesce(sum(pg_column_size(geom) + 16), 0) AS bytes
                 FROM geo.population_feature WHERE layer_id = ${row.id}) f
           WHERE l.id = ${row.id}`.execute(tx);
         counts.populationLayers++;
