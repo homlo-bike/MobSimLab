@@ -24,4 +24,12 @@ export const scenariosUiUz: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "Har bir ssenariy raqamlari. Ssenariylarni loyiha sozlamalarida boshqaring.",
   "scn2.shownTag": "Xaritada",
   "scn2.vsShown": "{name} ga nisbatan {change}",
+  "scn2.runRow": "To‘liq simulyatsiya",
+  "scn2.runOf": "Oxirgi ishga tushirish: {when}",
+  "scn2.runOlder": "Tanlangan ishga tushirish: {when}",
+  "scn2.noRun": "Hali ishga tushirilmagan",
+  "scn2.runStale": "Ishga tushirish eskirgan",
+  "scn2.run": "Ishga tushirish",
+  "scn2.runName": "{name} ishga tushirish",
+  "scn2.runNote": "Ishga tushirish Sim Lab’ni shu ssenariy xaritada bo‘lgan holda ochadi.",
 };

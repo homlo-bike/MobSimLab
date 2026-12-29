@@ -24,4 +24,12 @@ export const scenariosUiNl: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "Cijfers per scenario. Beheer scenario's in de projectvoorkeuren.",
   "scn2.shownTag": "Op kaart",
   "scn2.vsShown": "{change} t.o.v. {name}",
+  "scn2.runRow": "Volledige simulatie",
+  "scn2.runOf": "Laatste run: {when}",
+  "scn2.runOlder": "Gekozen run: {when}",
+  "scn2.noRun": "Nog geen run",
+  "scn2.runStale": "Run verouderd",
+  "scn2.run": "Uitvoeren",
+  "scn2.runName": "{name} uitvoeren",
+  "scn2.runNote": "Uitvoeren opent Sim Lab met dat scenario op de kaart.",
 };

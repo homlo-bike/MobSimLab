@@ -14,6 +14,8 @@ import { DEFAULT_ID, scenarioView } from "../scenarios/model";
 import { useScenariosState } from "../scenarios/useScenarios";
 import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine } from "../../shell/messageConsole";
+import { runTime } from "../../projects/CalcProgress";
+import type { ScenarioRun } from "./scenarioRuns";
 
 interface Props {
   railway: Network | null;
@@ -35,6 +37,10 @@ interface Props {
    * a railway build; on the Syria network they ran on their own when Tables opened, retest 14 Dec 2026).
    */
   notCalculated?: boolean;
+  /** The full simulation each scenario reads, by scenario id (`useScenarioRuns`); absent: not shown. */
+  runs?: Readonly<Record<string, ScenarioRun>> | null;
+  /** Shows a scenario in Sim Lab to Run it; absent for people who may not run. */
+  onRun?: ((scenario: string) => void) | undefined;
 }
 
 const int = (v: number) => new Intl.NumberFormat("en").format(Math.round(v));
@@ -110,6 +116,8 @@ export function Scenarios({
   results = null,
   canSave = false,
   notCalculated = false,
+  runs = null,
+  onRun,
 }: Props) {
   const { t, language } = useI18n();
   const state = useScenariosState();
@@ -195,6 +203,9 @@ export function Scenarios({
   const valueOf = (c: Column) => (c.copy ? saved[c.copy.id] : figs[c.id]);
   const reference = figs[shown ?? ""] ?? figs[""] ?? null;
   const referenceName = list.find((s) => s.id === shown)?.name ?? t("scn.current");
+  // A scenario without a run, or whose run is out of date, gets a way to Run it.
+  const needsRun = (r: ScenarioRun | undefined) => r?.state === "missing" || r?.state === "out_of_date";
+  const runButtons = !!onRun && columns.some((c) => !c.copy && needsRun(runs?.[c.id]));
 
   return (
     <section aria-labelledby="compare-title" className="mt-10">
@@ -244,6 +255,34 @@ export function Scenarios({
               </tr>
             </thead>
             <tbody>
+              {runs && (
+                // The full simulation each scenario reads: a row of its own, as the figures below are measured
+                // from the drawings, not from the run.
+                <tr className="border-b border-slate-100 align-top" data-scenario-runs="">
+                  <th scope="row" className={`${td} text-left font-normal`}>
+                    {t("scn2.runRow")}
+                  </th>
+                  {columns.map((c) => {
+                    const r = c.copy ? undefined : runs[c.id];
+                    return (
+                      <td key={c.id} className={`${td} text-right text-xs`}>
+                        {r ? <RunOfScenario run={r} /> : "–"}
+                        {r && onRun && needsRun(r) && (
+                          <button
+                            type="button"
+                            className="btn mt-1 min-h-9 text-xs"
+                            aria-label={t("scn2.runName", { name: c.name })}
+                            data-scenario-run={c.id}
+                            onClick={() => onRun(c.id)}
+                          >
+                            {t("scn2.run")}
+                          </button>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              )}
               {ROWS.map((row) => (
                 <tr key={row.key} className="border-b border-slate-100">
                   <th scope="row" className={`${td} text-left font-normal`}>
@@ -269,6 +308,7 @@ export function Scenarios({
             </tbody>
           </table>
         </div>
+        {runButtons && <p className="mt-3 text-xs text-slate-500">{t("scn2.runNote")}</p>}
         <p className="mt-3 text-xs text-slate-500">
           {conv.currency === "USD"
             ? t("scn.note.usd")
@@ -279,5 +319,27 @@ export function Scenarios({
         </p>
       </section>
     </section>
+  );
+}
+
+/**
+ * Purpose: the full simulation a scenario reads: "Last run: 25 Dec, 08:00", or "Chosen run: …" for an older run
+ * chosen in Sim Lab, marked when the project changed since it ran; that the scenario has no run yet; nothing
+ * while its runs are being read.
+ */
+function RunOfScenario({ run }: { run: ScenarioRun }) {
+  const { t } = useI18n();
+  if (run.state === "reading") return null;
+  if (run.state === "missing")
+    return (
+      <span className="block text-amber-800" data-run-state="missing">
+        {t("scn2.noRun")}
+      </span>
+    );
+  return (
+    <span className="block text-slate-600" data-run-state={run.state}>
+      {t(run.chosen ? "scn2.runOlder" : "scn2.runOf", { when: runTime(run.finishedAt) })}
+      {run.state === "out_of_date" && <span className="block text-amber-800">{t("scn2.runStale")}</span>}
+    </span>
   );
 }

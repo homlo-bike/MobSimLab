@@ -24,4 +24,12 @@ export const scenariosUiTa: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "ஒவ்வொரு சூழ்நிலையின் எண்கள். சூழ்நிலைகளைத் திட்ட விருப்பங்களில் நிர்வகிக்கவும்.",
   "scn2.shownTag": "வரைபடத்தில்",
   "scn2.vsShown": "{name} உடன் ஒப்பிட {change}",
+  "scn2.runRow": "முழு உருவகப்படுத்தல்",
+  "scn2.runOf": "கடைசி ஓட்டம்: {when}",
+  "scn2.runOlder": "தேர்ந்த ஓட்டம்: {when}",
+  "scn2.noRun": "இன்னும் ஓட்டம் இல்லை",
+  "scn2.runStale": "ஓட்டம் காலாவதி",
+  "scn2.run": "இயக்கு",
+  "scn2.runName": "{name} இயக்கு",
+  "scn2.runNote": "“இயக்கு” அந்தச் சூழ்நிலையை வரைபடத்தில் காட்டி Sim Lab-ஐத் திறக்கும்.",
 };
