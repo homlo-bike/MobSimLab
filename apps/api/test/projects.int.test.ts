@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -725,9 +726,7 @@ describe("projects", () => {
     );
     // A project that is not in the bin, and one that does not exist.
     expect((await as("alice").post(`/api/projects/${lakeside}/restore`)).status).toBe(409);
-    expect(
-      (await as("alice").post(`/api/projects/00000000-0000-0000-0000-000000000001/restore`)).status,
-    ).toBe(404);
+    expect((await as("alice").post(`/api/projects/${randomUUID()}/restore`)).status).toBe(404);
 
     const sql = await db.superuser();
     const { rows } = await sql.query<{ action: string }>(
