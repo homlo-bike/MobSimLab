@@ -126,17 +126,17 @@ With a matrix and counts, **Traffic counts** in the results compares each count 
 
 ### Both peaks in one run
 
-Pick **Morning and evening peaks** to run 07:00–09:00 and 16:00–18:00 in one run on the same street network. Each peak gets its own departures, dwells from passengers, background traffic of that peak and its own service before it. The results show one peak at a time: switch between them with the two time buttons above the results. Every measure, the junctions and the map follow the peak shown. The replay shows the morning peak.
+A full simulation runs the morning peak (07:00–09:00) and the evening peak (16:00–18:00) on the same street network. Each peak gets its own departures, dwells from passengers, background traffic of that peak and its own service before it. The results show one peak at a time: switch between them with the two time buttons above the results. Every measure, the junctions and the map follow the peak shown. The replay shows the morning peak.
 
 ### Cars: fuel and exhaust
 
 Every run adds up what the background cars burn and emit: car-kilometres, fuel, CO₂, NOx and particles (PM10, from the exhaust and from tyres, brakes and the road surface), for the whole network and for the 20 streets with the most CO₂. Every car counts as one car of a single emission class of HBEFA 4.2, the model built into SUMO. The class is **Road simulation: emission class of the cars in background traffic** in **Project preferences → Parameters**; the default is a petrol car of Euro 4. Pick the class closest to the fleet of your city: an old fleet emits much more NOx and particles than a new one. Buses, trams and trolleybuses of the lines are not in these numbers; their energy is in each line's measures.
 
-To compare two designs, run both with the same period, seed and emission class and compare the **Whole network** rows. A line that takes cars off the street only shows here if you also lower the cars per hour of its streets.
+To compare two designs, run a full simulation of each with the same emission class and compare the **Whole network** rows. A line that takes cars off the street only shows here if you also lower the cars per hour of its streets.
 
 ### Conflicts between vehicles
 
-Tick **Also count conflicts between vehicles** before a run to count near misses. The run takes longer (about three quarters more in our tests), so it is off by default. A conflict is counted when:
+Leave **Count vehicle conflicts** ticked in Sim Lab to count near misses (it is on by default). The run takes longer (about three quarters more in our tests), so untick it when you need a faster run. A conflict is counted when:
 
 - two vehicles come closer than 1.5 s to a collision (time to collision), or
 - one would have to brake harder than 3.4 m/s² to avoid it, or
