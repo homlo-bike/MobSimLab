@@ -49,7 +49,7 @@ MobSimLab es una aplicación web de código abierto y autoalojada para planifica
 
 **Compartirla y ampliarla**
 
-- **Proyectos**: comparta un proyecto con otras personas, hágalo público para todos los usuarios de la instancia o guárdelo como archivo `.mslab`. Un proyecto eliminado permanece 30 días en la papelera, donde su Owner puede restaurarlo. [Archivos de proyecto](docs/user/project-files.md)
+- **Proyectos**: comparta un proyecto con otras personas, hágalo público para todos los usuarios de la instancia o guárdelo como archivo `.mslab`. [Archivos de proyecto](docs/user/project-files.md)
 - **Visor estático**: un sitio web sin servidor que muestra proyectos guardados en solo lectura, listo para Cloudflare Pages. [Guía](docs/user/static-viewer.md)
 - **Plugins**: los plugins incluidos añaden teleféricos, ferris, autobuses a demanda, bicicletas de carga, energía y emisiones, importación y exportación GTFS y el mapa de ruido; los administradores pueden instalar más, que se ejecutan en un entorno aislado. [Plugins incluidos](plugins/README.md), [escribir plugins](docs/plugins/README.md)
 - **Agentes de IA**: conecte Claude u otra aplicación MCP para crear escenarios y comprobarlos con la regla de 15 minutos a pie. [Guía](docs/user/ai-agents.md)
@@ -76,9 +76,9 @@ docker compose up -d                 # three containers: mobsimlab, mobsimlab-wo
 open http://localhost:8080
 ```
 
-Cada versión publica una imagen lista para servidores Intel/AMD y ARM en `ghcr.io/homlo-bike/mobsimlab`, etiquetada solo con su número de versión (por ejemplo `2026.12.28`; no hay etiqueta `latest`). Ponga esa versión como `MOBSIMLAB_VERSION` en `.env` antes de descargarla; para actualizar, cámbiela por la versión más reciente y ejecute `docker compose pull && docker compose up -d`. Para construir la imagen usted mismo desde este repositorio, ejecute `deploy/scripts/update`.
+Cada versión publica una imagen lista para servidores Intel/AMD y ARM en `ghcr.io/homlo-bike/mobsimlab`, etiquetada solo con su número de versión (por ejemplo `2026.11.1-alpha`; no hay etiqueta `latest`). Ponga esa versión como `MOBSIMLAB_VERSION` en `.env` antes de descargarla; para actualizar, cámbiela por la versión más reciente y ejecute `docker compose pull && docker compose up -d`. Para construir la imagen usted mismo desde este repositorio, ejecute `deploy/scripts/update`.
 
-Las versiones se crean al subir una etiqueta de versión (`git tag -s v2026.12.28 -m "MobSimLab 2026.12.28" && git push origin v2026.12.28`); el flujo de trabajo **Release image** construye la imagen, la prueba y la publica.
+Las versiones se crean al subir una etiqueta de versión (`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`); el flujo de trabajo **Release image** construye la imagen, la prueba y la publica.
 
 ### Inicio de sesión y primera configuración
 
@@ -98,27 +98,8 @@ MobSimLab no tiene contraseñas locales; las personas inician sesión con un pro
 
 ## Documentación
 
-**Usar MobSimLab**
-
-- Dibujar: [líneas de calle](docs/user/street-line-tool.md), [ferrocarriles](docs/user/railway-tool.md), [vehículos y flota](docs/user/vehicles-and-fleet.md), [otros proyectos como capas del mapa](docs/user/other-projects.md)
-- Probar: [Sim Lab](docs/user/simulator.md), [simulación vial](docs/user/road-simulation.md), [planificador de viajes](docs/user/journey-planner.md), [modelo de demanda](docs/user/demand-model.md)
-- Analizar: [esquema](docs/user/schematic.md), GIS ([datos del mapa](docs/user/gis-map-data.md), [calles](docs/user/gis-streets.md), [a pie](docs/user/gis-walk.md), [accesibilidad](docs/user/gis-access.md), [población](docs/user/gis-population.md), [regiones](docs/user/gis-regions.md)), tablas ([red](docs/user/network-tables.md), [costes](docs/user/cost-tables.md), [beneficios](docs/user/benefit-tables.md), [tarifas](docs/user/fare-revenue.md)), [evaluación](docs/user/appraisal.md)
-- Compartir: [archivos de proyecto](docs/user/project-files.md), [story map](docs/user/story-map.md), [visor estático](docs/user/static-viewer.md), [agentes de IA](docs/user/ai-agents.md), [aplicación de escritorio](docs/user/desktop.md)
-
-**Operar una instancia**
-
-- [Proxy inverso y TLS](docs/user/reverse-proxy.md), [actualizaciones automáticas de una instancia de prueba](docs/user/auto-update.md), [mantenimiento de la base de datos](docs/user/database-maintenance.md)
-- Cada ajuste se explica con su valor por defecto en [`.env.example`](.env.example); los servicios están en [`compose.yaml`](compose.yaml)
-- [Lista de comprobación antes de desplegar una versión](docs/releases/deploy-checklist.md), [notas de versión](docs/releases/README.md)
-- [Referencia de la API](docs/api/README.md) para scripts y otras aplicaciones, con tokens de API
-
-**Ampliar y desarrollar**
-
-- [Plugins incluidos](plugins/README.md), [escribir plugins](docs/plugins/README.md)
-- [Arquitectura](docs/architecture/README.md), [supuestos cuestionados](docs/architecture/00-challenged-assumptions.md), [registros de decisiones de arquitectura](docs/adr/README.md)
-- [Estándar de interfaz y textos](docs/ui-standard.md), [revisión visual](docs/testing/visual-review.md), [benchmark de ejecuciones](docs/testing/run-benchmark.md)
-- Seguridad: [política](SECURITY.md), [modelo de amenazas](docs/security/threat-model.md), [revisión de la versión alfa](docs/security/alpha-release-review.md)
-- Informes de spikes: [S1 co-simulación](docs/spikes/s1-cosimulation.md), [S2 rendimiento del núcleo ferroviario](docs/spikes/s2-rail-kernel-performance.md), [S3 importación OSM](docs/spikes/s3-osm-import.md)
+- [Arquitectura](docs/architecture/README.md), [supuestos cuestionados](docs/architecture/00-challenged-assumptions.md) y [registros de decisiones de arquitectura](docs/adr/README.md)
+- Informes de prueba de concepto: [S1 cosimulación](docs/spikes/s1-cosimulation.md), [S2 rendimiento del núcleo ferroviario](docs/spikes/s2-rail-kernel-performance.md), [S3 importación de OSM](docs/spikes/s3-osm-import.md)
 
 ## Contribuir
 
@@ -126,6 +107,4 @@ Lea primero [CONTRIBUTING.md](CONTRIBUTING.md) y siga el [código de conducta](C
 
 ## Licencia
 
-El código se publica bajo la [GNU Affero General Public License v3.0 o posterior](LICENSE). Si ofrece una versión modificada a otras personas a través de una red, ofrézcales su código fuente (sección 13 de la AGPL). El catálogo de vehículos, la biblioteca de supuestos y la documentación se publican bajo CC BY 4.0.
-
-MobSimLab usa componentes de código abierto y datos abiertos bajo sus propias licencias; el [informe de cumplimiento de licencias](docs/compliance/license-compliance-report.md) los enumera, y cada dependencia se comprueba en la CI contra una lista de licencias permitidas (`tools/license-gate`). El mapa cita las fuentes de los datos que muestra, como © colaboradores de OpenStreetMap (ODbL).
+El código se publica bajo la [GNU Affero General Public License v3.0 o posterior](LICENSE). El catálogo de vehículos, la biblioteca de supuestos y la documentación se publican bajo CC BY 4.0.

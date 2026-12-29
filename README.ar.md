@@ -51,7 +51,7 @@ MobSimLab تطبيق ويب مفتوح المصدر يُستضاف ذاتيًا�
 
 **المشاركة والتوسيع**
 
-- **المشاريع**: شارك مشروعًا مع آخرين، أو اجعله عامًا لكل من سجّل الدخول إلى النسخة، أو احفظه كملف `.mslab`. يبقى المشروع المحذوف في سلة المحذوفات 30 يومًا، ويستطيع مالكه (Owner) استعادته منها. [ملفات المشروع](docs/user/project-files.md)
+- **المشاريع**: شارك مشروعًا مع آخرين، أو اجعله عامًا لكل من سجّل الدخول إلى النسخة، أو احفظه كملف `.mslab`. [ملفات المشروع](docs/user/project-files.md)
 - **العارض الثابت**: موقع ويب بلا خادم يعرض المشاريع المحفوظة للقراءة فقط، جاهز لـ Cloudflare Pages. [الدليل](docs/user/static-viewer.md)
 - **الإضافات**: تضيف الإضافات المرفقة التلفريك والعبّارات والحافلات حسب الطلب ودراجات الشحن والطاقة والانبعاثات واستيراد GTFS وتصديره وخريطة الضوضاء؛ ويمكن للمسؤولين تثبيت المزيد، وتعمل داخل بيئة معزولة. [الإضافات المرفقة](plugins/README.md)، [كتابة الإضافات](docs/plugins/README.md)
 - **وكلاء الذكاء الاصطناعي**: اربط Claude أو أي تطبيق MCP آخر لبناء السيناريوهات وفحصها وفق قاعدة المشي 15 دقيقة. [الدليل](docs/user/ai-agents.md)
@@ -82,9 +82,9 @@ open http://localhost:8080
 
 <div dir="rtl">
 
-ينشر كل إصدار صورة جاهزة لخوادم Intel/AMD وARM على `ghcr.io/homlo-bike/mobsimlab`، موسومة برقم الإصدار فقط (مثل `2026.12.28`؛ لا يوجد وسم `latest`). اضبط هذا الإصدار في `MOBSIMLAB_VERSION` داخل `.env` قبل السحب؛ وللتحديث غيّره إلى الإصدار الأحدث وشغّل `docker compose pull && docker compose up -d`. لبناء الصورة بنفسك من هذا المستودع شغّل `deploy/scripts/update`.
+ينشر كل إصدار صورة جاهزة لخوادم Intel/AMD وARM على `ghcr.io/homlo-bike/mobsimlab`، موسومة برقم الإصدار فقط (مثل `2026.11.1-alpha`؛ لا يوجد وسم `latest`). اضبط هذا الإصدار في `MOBSIMLAB_VERSION` داخل `.env` قبل السحب؛ وللتحديث غيّره إلى الإصدار الأحدث وشغّل `docker compose pull && docker compose up -d`. لبناء الصورة بنفسك من هذا المستودع شغّل `deploy/scripts/update`.
 
-تُنشأ الإصدارات بدفع وسم إصدار (`git tag -s v2026.12.28 -m "MobSimLab 2026.12.28" && git push origin v2026.12.28`)؛ ويقوم سير العمل **Release image** ببناء الصورة واختبارها سريعًا ونشرها.
+تُنشأ الإصدارات بدفع وسم إصدار (`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`)؛ ويقوم سير العمل **Release image** ببناء الصورة واختبارها سريعًا ونشرها.
 
 ### تسجيل الدخول والإعداد الأول
 
@@ -104,27 +104,8 @@ open http://localhost:8080
 
 ## الوثائق
 
-**استخدام MobSimLab**
-
-- الرسم: [خطوط الشوارع](docs/user/street-line-tool.md)، [السكك الحديدية](docs/user/railway-tool.md)، [المركبات والأسطول](docs/user/vehicles-and-fleet.md)، [مشاريع أخرى كطبقات على الخريطة](docs/user/other-projects.md)
-- الاختبار: [Sim Lab](docs/user/simulator.md)، [محاكاة الطرق](docs/user/road-simulation.md)، [مخطط الرحلات](docs/user/journey-planner.md)، [نموذج الطلب](docs/user/demand-model.md)
-- التحليل: [المخطط](docs/user/schematic.md)، GIS ([بيانات الخريطة](docs/user/gis-map-data.md)، [الشوارع](docs/user/gis-streets.md)، [المشي](docs/user/gis-walk.md)، [الوصول](docs/user/gis-access.md)، [السكان](docs/user/gis-population.md)، [المناطق](docs/user/gis-regions.md))، الجداول ([الشبكة](docs/user/network-tables.md)، [التكاليف](docs/user/cost-tables.md)، [المنافع](docs/user/benefit-tables.md)، [الأجور](docs/user/fare-revenue.md))، [التقييم](docs/user/appraisal.md)
-- المشاركة: [ملفات المشروع](docs/user/project-files.md)، [خريطة القصة](docs/user/story-map.md)، [العارض الثابت](docs/user/static-viewer.md)، [وكلاء الذكاء الاصطناعي](docs/user/ai-agents.md)، [تطبيق سطح المكتب](docs/user/desktop.md)
-
-**تشغيل نسخة**
-
-- [الوكيل العكسي وTLS](docs/user/reverse-proxy.md)، [التحديث التلقائي لنسخة اختبار](docs/user/auto-update.md)، [صيانة قاعدة البيانات](docs/user/database-maintenance.md)
-- كل إعداد مشروح مع قيمته الافتراضية في [`.env.example`](.env.example)؛ والخدمات في [`compose.yaml`](compose.yaml)
-- [قائمة التحقق قبل نشر إصدار](docs/releases/deploy-checklist.md)، [ملاحظات الإصدارات](docs/releases/README.md)
-- [مرجع الواجهة البرمجية](docs/api/README.md) للسكربتات والتطبيقات الأخرى، مع رموز API
-
-**التوسيع والتطوير**
-
-- [الإضافات المرفقة](plugins/README.md)، [كتابة الإضافات](docs/plugins/README.md)
 - [البنية](docs/architecture/README.md)، [الافتراضات التي خضعت للمراجعة](docs/architecture/00-challenged-assumptions.md)، [سجلات القرارات المعمارية](docs/adr/README.md)
-- [معيار الواجهة والنصوص](docs/ui-standard.md)، [المراجعة المرئية](docs/testing/visual-review.md)، [قياس أداء التشغيل](docs/testing/run-benchmark.md)
-- الأمان: [السياسة](SECURITY.md)، [نموذج التهديدات](docs/security/threat-model.md)، [مراجعة إصدار ألفا](docs/security/alpha-release-review.md)
-- تقارير التجارب: [S1 المحاكاة المشتركة](docs/spikes/s1-cosimulation.md)، [S2 أداء نواة السكك](docs/spikes/s2-rail-kernel-performance.md)، [S3 استيراد OSM](docs/spikes/s3-osm-import.md)
+- تقارير إثبات المفهوم: [S1 المحاكاة المشتركة](docs/spikes/s1-cosimulation.md)، [S2 أداء نواة السكك الحديدية](docs/spikes/s2-rail-kernel-performance.md)، [S3 استيراد OSM](docs/spikes/s3-osm-import.md)
 
 ## المساهمة
 
@@ -132,8 +113,6 @@ open http://localhost:8080
 
 ## الترخيص
 
-الشيفرة مرخّصة بموجب [GNU Affero General Public License الإصدار 3.0 أو أحدث](LICENSE). إذا شغّلت نسخة معدّلة لآخرين عبر شبكة، فقدّم لهم شيفرتها المصدرية (المادة 13 من AGPL). فهرس المركبات ومكتبة الافتراضات والوثائق مرخّصة بموجب CC BY 4.0.
-
-يستخدم MobSimLab مكونات مفتوحة المصدر وبيانات مفتوحة بتراخيصها الخاصة؛ ويسردها [تقرير الامتثال للتراخيص](docs/compliance/license-compliance-report.md)، ويُفحص كل اعتماد في CI مقابل قائمة التراخيص المسموح بها (`tools/license-gate`). وتذكر الخريطة مصادر البيانات التي تعرضها، مثل © مساهمو OpenStreetMap ‏(ODbL).
+الشيفرة مرخّصة بموجب [GNU Affero General Public License الإصدار 3.0 أو أحدث](LICENSE). فهرس المركبات ومكتبة الافتراضات والوثائق مرخّصة بموجب CC BY 4.0.
 
 </div>
