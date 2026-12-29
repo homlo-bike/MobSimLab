@@ -330,8 +330,9 @@ export const editorsFr = {
   "rail.netcheck.layer2": "Exploitation des lignes",
   "rail.netcheck.layer3": "Capacité",
   "rail.line.published":
-    "Horaire de la dernière exécution : {lines} · {trips}. Empruntez-les dans Simulateur → Calcul d'itinéraire.",
-  "rail.run.saved": "Horaire enregistré : {trips}. Empruntez-les dans Simulateur → Calcul d'itinéraire.",
+    "Horaire de la dernière exécution : {lines} · {trips}. Empruntez-les dans Sim Lab, sous « Temps de trajet A → B ».",
+  "rail.run.saved":
+    "Horaire enregistré : {trips}. Empruntez-les dans Sim Lab, sous « Temps de trajet A → B ».",
   "rail.run.savedLost":
     "Horaire enregistré : {trips}, {lost} n'ont pas pu circuler. Voir Lignes dans l'outil ferroviaire.",
   "rail.run.failed": "L'horaire n'a pas pu être planifié : {error}.",

@@ -326,8 +326,8 @@ export const editorsSw = {
   "rail.netcheck.layer2": "Uendeshaji wa laini",
   "rail.netcheck.layer3": "Uwezo",
   "rail.line.published":
-    "Ratiba ya uendeshaji wa mwisho: {lines} · {trips}. Zipande katika Kiigaji → Kipanga safari.",
-  "rail.run.saved": "Ratiba imehifadhiwa: {trips}. Zipande katika Kiigaji → Kipanga safari.",
+    "Ratiba ya uendeshaji wa mwisho: {lines} · {trips}. Zipande katika Sim Lab, kwenye “Muda wa safari A → B”.",
+  "rail.run.saved": "Ratiba imehifadhiwa: {trips}. Zipande katika Sim Lab, kwenye “Muda wa safari A → B”.",
   "rail.run.savedLost":
     "Ratiba imehifadhiwa: {trips}, {lost} hazikuweza kwenda. Angalia Njia katika zana ya reli.",
   "rail.run.failed": "Ratiba haikuweza kupangwa: {error}.",

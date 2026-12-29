@@ -305,8 +305,8 @@ export const editorsFa = {
   "rail.netcheck.failed": "بررسی شبکه ناموفق بود: {error}",
   "rail.netcheck.layer2": "بهره‌برداری خطوط",
   "rail.netcheck.layer3": "ظرفیت",
-  "rail.line.published": "جدول آخرین اجرا: {lines} · {trips}. در شبیه‌ساز ← برنامه‌ریز سفر سوار شوید.",
-  "rail.run.saved": "جدول ذخیره شد: {trips}. در شبیه‌ساز ← برنامه‌ریز سفر سوار شوید.",
+  "rail.line.published": "جدول آخرین اجرا: {lines} · {trips}. در Sim Lab، در «زمان سفر A ← B» سوار شوید.",
+  "rail.run.saved": "جدول ذخیره شد: {trips}. در Sim Lab، در «زمان سفر A ← B» سوار شوید.",
   "rail.run.savedLost": "جدول ذخیره شد: {trips}، {lost} سفر اجرا نشد. خطوط را در ابزار ریلی ببینید.",
   "rail.run.failed": "جدول برنامه‌ریزی نشد: {error}.",
   "rail.run.dropped":

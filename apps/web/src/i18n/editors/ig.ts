@@ -304,8 +304,8 @@ export const editorsIg = {
   "rail.netcheck.layer2": "Ọrụ ahịrị",
   "rail.netcheck.layer3": "Ikike",
   "rail.line.published":
-    "Usoro oge nke ọsọ ikpeazụ: {lines} · {trips}. Banye ha na Simulator → Onye nhazi njem.",
-  "rail.run.saved": "Echekwala usoro oge: {trips}. Banye ha na Simulator → Onye nhazi njem.",
+    "Usoro oge nke ọsọ ikpeazụ: {lines} · {trips}. Banye ha na Sim Lab, n'“Oge njem A → B”.",
+  "rail.run.saved": "Echekwala usoro oge: {trips}. Banye ha na Sim Lab, n'“Oge njem A → B”.",
   "rail.run.savedLost":
     "Echekwala usoro oge: {trips}, {lost} enweghị ike ịga. Lee Ahịrị na ngwá okporo ígwè.",
   "rail.run.failed": "Enweghị ike ịhazi usoro oge: {error}.",

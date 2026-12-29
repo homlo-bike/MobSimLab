@@ -332,8 +332,8 @@ export const editorsZu = {
   "rail.netcheck.layer2": "Ukusebenza komugqa",
   "rail.netcheck.layer3": "Umthamo",
   "rail.line.published":
-    "Isimiso sokuqhuba kokugcina: {lines} · {trips}. Gibela kubo ku-Isilingisi → Umhleli wohambo.",
-  "rail.run.saved": "Isimiso silondoloziwe: {trips}. Gibela kubo ku-Isilingisi → Umhleli wohambo.",
+    "Isimiso sokuqhuba kokugcina: {lines} · {trips}. Gibela kubo ku-Sim Lab, ku-“Isikhathi sohambo A → B”.",
+  "rail.run.saved": "Isimiso silondoloziwe: {trips}. Gibela kubo ku-Sim Lab, ku-“Isikhathi sohambo A → B”.",
   "rail.run.savedLost":
     "Isimiso silondoloziwe: {trips}, olu-{lost} aluzange luhambe. Bheka Imizila ethuluzini lesitimela.",
   "rail.run.failed": "Isimiso asikwazanga ukuhlelwa: {error}.",

@@ -54,7 +54,7 @@ export const guideFr: Guide = [
     body: [
       "Choisissez **Ligne ferroviaire** pour concevoir à l’échelle des lignes de tramway, de tram-train, de métro, de RER, de TER, de grandes lignes et de grande vitesse : gares, voies, aiguillages et croisements.",
       "Choisissez d’abord le mode : l’écartement, l’entraxe, les rayons de courbe, les pentes, les vitesses et les quais en découlent. Dessinez les gares, puis les voies entre elles, et ajoutez des aiguillages là où les lignes se rejoignent. L’éditeur vérifie le dessin au fur et à mesure par rapport aux règles de conception du mode et montre les hauteurs et les pentes le long de la voie.",
-      "Les lignes circulent sur les voies : donnez à chacune ses arrêts, son train et sa fréquence, puis appuyez sur **Lancer la simulation** dans Sim Lab, qui planifie leur horaire. Le Simulateur, le Schéma et les Tableaux lisent les lignes planifiées.",
+      "Les lignes circulent sur les voies : donnez à chacune ses arrêts, son train et sa fréquence, puis appuyez sur **Lancer la simulation** dans Sim Lab, qui planifie leur horaire. Sim Lab, le Schéma et les Tableaux lisent les lignes planifiées.",
       "D’autres outils des modules du projet, comme les téléphériques, les bacs ou les vélos-cargos, apparaissent à côté de Ligne routière et Ligne ferroviaire.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideFr: Guide = [
       "**Tester le système** exécute le projet sur le serveur : une **Simulation complète** sur les années de simulation, ou **Une période** d'une journée. Cochez ce qu'il faut calculer : **Trouver la capacité maximale**, **Estimations de fréquentation**, **Simuler les pointes routières** (les lignes routières dans la circulation, depuis leurs dépôts et retour) et **Compter les conflits de véhicules**.",
       "La console des messages affiche chaque étape pendant son exécution ; regardez ensuite la relecture sur la carte. Les années de simulation se règlent dans **Préférences**, **Calendrier et années**.",
       "**Temps de trajet A → B** planifie des trajets de porte à porte sur votre réseau une fois qu'une simulation complète a tourné : cliquez sur A, puis sur B, et choisissez **Départ à** ou **Arrivée avant**.",
-      "Les exécutions sont conservées sous **Simulations enregistrées** avec le scénario qu'elles ont simulé, pour que d'autres puissent les ouvrir. Les Tableaux prennent la fréquentation de la dernière simulation complète avec **Estimations de fréquentation**.",
+      "Les exécutions sont conservées sous **Simulations enregistrées** avec le scénario qu'elles ont simulé, pour que d'autres puissent les ouvrir. Les Tableaux prennent la fréquentation de la dernière simulation complète avec **Estimations de fréquentation**. Pour en utiliser une plus ancienne, appuyez sur **Afficher dans Tableaux** sous celle-ci.",
     ],
   },
   {

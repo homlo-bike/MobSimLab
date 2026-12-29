@@ -54,7 +54,7 @@ export const guideTr: Guide = [
     body: [
       "Tramvay, hafif raylı sistem, metro, banliyö, bölgesel, şehirlerarası ve hızlı tren hatlarını ölçekli olarak tasarlamak için **Raylı hatlar**ı seçin: istasyonlar, raylar, makaslar ve geçitler.",
       "Önce modu seçin: ray açıklığı, hatlar arası mesafe, kurp yarıçapları, eğimler, hızlar ve peronlar ondan gelir. İstasyonları, sonra aralarındaki rayları çizin ve hatların buluştuğu yerlere makas ekleyin. Düzenleyici, siz çizerken çizimi modun tasarım kurallarına göre denetler ve ray boyunca yükseklikleri ve eğimleri gösterir.",
-      "Hatlar rayların üzerinde çalışır: her birine duraklarını, trenini ve sıklığını verin, ardından tarifelerini planlayan Sim Lab'de **Simülasyonu çalıştır**'a basın. Simülatör, Şema ve Tablolar planlanan hatları okur.",
+      "Hatlar rayların üzerinde çalışır: her birine duraklarını, trenini ve sıklığını verin, ardından tarifelerini planlayan Sim Lab'de **Simülasyonu çalıştır**'a basın. Sim Lab, Şema ve Tablolar planlanan hatları okur.",
       "Teleferikler, vapurlar veya kargo bisikletleri gibi projenin eklentilerinin diğer araçları Karayolu hatları ve Raylı hatların yanında görünür.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideTr: Guide = [
       "**Sistemi test et** projeyi sunucuda çalıştırır: simülasyon yılları boyunca bir **Tam simülasyon** ya da bir günün **Tek dönem**. Neyin hesaplanacağını işaretleyin: **En yüksek kapasiteyi bul**, **Yolcu tahminleri**, **Sokak yoğunluklarını simüle et** (trafikteki cadde hatları, depolarından çıkış ve dönüş) ve **Araç çatışmalarını say**.",
       "Mesaj konsolu her adımı çalışırken gösterir; ardından haritadaki tekrarı izleyin. Simülasyon yılları **Tercihler**, **Takvim ve yıllar** altında ayarlanır.",
       "**Yolculuk süresi A → B**, tam bir simülasyon çalıştıktan sonra ağınız üzerinde kapıdan kapıya yolculuk planlar: A'ya, sonra B'ye tıklayın ve **Kalkış** ya da **En geç varış** seçin.",
-      "Çalıştırmalar, çalıştırdıkları senaryoyla birlikte **Kayıtlı simülasyonlar** altında tutulur; böylece başkaları da açabilir. Tablolar yolcu sayılarını **Yolcu tahminleri** işaretli son tam simülasyondan alır.",
+      "Çalıştırmalar, çalıştırdıkları senaryoyla birlikte **Kayıtlı simülasyonlar** altında tutulur; böylece başkaları da açabilir. Tablolar yolcu sayılarını **Yolcu tahminleri** işaretli son tam simülasyondan alır. Daha eskisini kullanmak için altındaki **Tablolarda göster** düğmesine basın.",
     ],
   },
   {

@@ -304,8 +304,8 @@ export const editorsVi = {
   "rail.netcheck.layer2": "Vận hành tuyến",
   "rail.netcheck.layer3": "Năng lực",
   "rail.line.published":
-    "Biểu đồ của lần chạy trước: {lines} · {trips}. Đi thử trong Trình mô phỏng → Lập kế hoạch hành trình.",
-  "rail.run.saved": "Đã lưu biểu đồ: {trips}. Đi thử trong Trình mô phỏng → Lập kế hoạch hành trình.",
+    "Biểu đồ của lần chạy trước: {lines} · {trips}. Đi thử trong Sim Lab, mục “Thời gian hành trình A → B”.",
+  "rail.run.saved": "Đã lưu biểu đồ: {trips}. Đi thử trong Sim Lab, mục “Thời gian hành trình A → B”.",
   "rail.run.savedLost":
     "Đã lưu biểu đồ: {trips}, {lost} chuyến không chạy được. Xem Tuyến trong công cụ đường sắt.",
   "rail.run.failed": "Không lập được biểu đồ: {error}.",

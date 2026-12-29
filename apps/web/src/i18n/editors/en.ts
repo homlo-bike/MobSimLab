@@ -340,8 +340,8 @@ export const editorsEn = {
   "rail.netcheck.layer2": "Line operation",
   "rail.netcheck.layer3": "Capacity",
   "rail.line.published":
-    "Timetable of the last run: {lines} · {trips}. Ride them in Simulator → Journey planner.",
-  "rail.run.saved": "Timetable saved: {trips}. Ride them in Simulator → Journey planner.",
+    "Timetable of the last run: {lines} · {trips}. Ride them in Sim Lab under Journey time A → B.",
+  "rail.run.saved": "Timetable saved: {trips}. Ride them in Sim Lab under Journey time A → B.",
   "rail.run.savedLost":
     "Timetable saved: {trips}, {lost} could not run. See Service lines in the railway tool.",
   "rail.run.failed": "The timetable could not be planned: {error}.",

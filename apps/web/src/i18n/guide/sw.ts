@@ -54,7 +54,7 @@ export const guideSw: Guide = [
     body: [
       "Chagua **Njia ya reli** ili kubuni kwa kipimo njia za tramu, reli nyepesi, metro, abiria wa mijini, za kanda, za mikoani na za kasi kubwa: stesheni, njia za reli, vibadilishio na vivuko.",
       "Chagua njia ya usafiri kwanza: upana wa reli, umbali kati ya njia, kipenyo cha mikunjo, miteremko, kasi na majukwaa vinatokana nayo. Chora stesheni, kisha njia za reli kati yake, na ongeza vibadilishio mahali njia zinapokutana. Mhariri hukagua mchoro dhidi ya sheria za usanifu za njia ya usafiri unapofanya kazi na kuonyesha urefu na miteremko kando ya reli.",
-      "Njia za huduma hupita juu ya reli: ipe kila moja vituo, treni na muda kati ya treni, kisha bonyeza **Endesha uigaji** katika Sim Lab, inayopanga ratiba yao. Kiigaji, Mchoro na Majedwali husoma njia zilizopangwa.",
+      "Njia za huduma hupita juu ya reli: ipe kila moja vituo, treni na muda kati ya treni, kisha bonyeza **Endesha uigaji** katika Sim Lab, inayopanga ratiba yao. Sim Lab, Mchoro na Majedwali husoma njia zilizopangwa.",
       "Zana nyingine za programu-jalizi za mradi, kama magari ya kebo, vivuko au baiskeli za mizigo, huonekana kando ya Njia ya barabarani na Njia ya reli.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideSw: Guide = [
       "**Jaribu mfumo** huendesha mradi kwenye seva: **Uigaji kamili** kwa miaka ya uigaji, au **Kipindi kimoja** cha siku moja. Weka alama kwenye kinachopaswa kukokotolewa: **Tafuta uwezo wa juu zaidi**, **Makadirio ya abiria**, **Iga kilele cha barabara** (njia za barabarani katika msongamano, kutoka depo na kurudi) na **Hesabu migongano ya magari**.",
       "Kiweko cha ujumbe huonyesha kila hatua inapoendeshwa; kisha tazama marudio kwenye ramani. Miaka ya uigaji huwekwa katika **Mapendeleo**, **Kalenda na miaka**.",
       "**Muda wa safari A → B** hupanga safari za mlango hadi mlango kwenye mtandao wako baada ya uigaji kamili kuendeshwa: bofya A, kisha B, na uchague **Ondoka saa** au **Fika kabla ya**.",
-      "Uendeshaji huhifadhiwa chini ya **Uigaji uliohifadhiwa** pamoja na hali iliyoendeshwa, ili wengine waweze kuufungua. Majedwali huchukua idadi ya abiria kutoka uigaji kamili wa mwisho wenye **Makadirio ya abiria**.",
+      "Uendeshaji huhifadhiwa chini ya **Uigaji uliohifadhiwa** pamoja na hali iliyoendeshwa, ili wengine waweze kuufungua. Majedwali huchukua idadi ya abiria kutoka uigaji kamili wa mwisho wenye **Makadirio ya abiria**. Kutumia wa zamani zaidi, bonyeza **Onyesha katika Majedwali** chini yake.",
     ],
   },
   {

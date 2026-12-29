@@ -54,7 +54,7 @@ export const guideUz: Guide = [
     body: [
       "**Relsli yoʻnalish** ni tanlab, tramvay, yengil temir yoʻl, metro, shahar atrofi, mintaqaviy, shaharlararo va yuqori tezlikli yoʻnalishlarni masshtabda chizing: bekatlar, relslar, strelkalar va kesishmalar.",
       "Avval transport turini tanlang: izning kengligi, yoʻllar oraligʻi, burilish radiusi, qiyalik, tezlik va platformalar undan olinadi. Bekatlarni, soʻng ular orasidagi relslarni chizing va yoʻnalishlar kesishgan joyga strelkalar qoʻshing. Muharrir siz ishlayotganingizda chizmani transport turining loyihalash qoidalari bilan tekshiradi va rels boʻylab balandlik hamda qiyalikni koʻrsatadi.",
-      "Liniyalar yo'llar bo'ylab yuradi: har biriga bekatlar, poyezd va oraliqni bering, so'ng jadvalini rejalaydigan Sim Lab'da **Simulyatsiyani ishga tushirish**ni bosing. Simulyator, Sxema va Jadvallar rejalangan liniyalarni o'qiydi.",
+      "Liniyalar yo'llar bo'ylab yuradi: har biriga bekatlar, poyezd va oraliqni bering, so'ng jadvalini rejalaydigan Sim Lab'da **Simulyatsiyani ishga tushirish**ni bosing. Sim Lab, Sxema va Jadvallar rejalangan liniyalarni o'qiydi.",
       "Loyiha qoʻshimchalarining boshqa vositalari, masalan arqonli yoʻl, parom yoki yuk velosipedi, Koʻcha yoʻnalishi va Relsli yoʻnalish yonida paydo boʻladi.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideUz: Guide = [
       "**Tizimni sinash** loyihani serverda ishga tushiradi: simulyatsiya yillari bo'yicha **To‘liq simulyatsiya** yoki bir kunning **Bitta davr**. Nima hisoblanishini belgilang: **Eng katta sig‘imni topish**, **Yo‘lovchilar bahosi**, **Ko‘cha cho‘qqilarini simulyatsiya qilish** (harakat oqimidagi ko'cha yo'nalishlari, depodan chiqib qaytgan holda) va **Transport to‘qnashuvlarini sanash**.",
       "Xabarlar konsoli har bir qadamni bajarilayotganda ko'rsatadi; so'ng xaritada takroriy ko'rinishni tomosha qiling. Simulyatsiya yillari **Sozlamalar**, **Kalendar va yillar** bo'limida belgilanadi.",
       "To'liq simulyatsiya bajarilgandan so'ng **Safar vaqti A → B** tarmog'ingizda eshikdan eshikkacha bo'lgan safarlarni rejalashtiradi: A ni, so'ng B ni bosing va **Joʻnash vaqti** yoki **Yetib kelish vaqti** ni tanlang.",
-      "Ishga tushirishlar o'zlari bajargan ssenariy bilan birga **Saqlangan simulyatsiyalar** da saqlanadi, boshqalar ham ochishi mumkin. Jadvallar yo'lovchilar sonini **Yo‘lovchilar bahosi** belgilangan oxirgi to'liq simulyatsiyadan oladi.",
+      "Ishga tushirishlar o'zlari bajargan ssenariy bilan birga **Saqlangan simulyatsiyalar** da saqlanadi, boshqalar ham ochishi mumkin. Jadvallar yo'lovchilar sonini **Yo‘lovchilar bahosi** belgilangan oxirgi to'liq simulyatsiyadan oladi. Eskirog'idan foydalanish uchun uning ostidagi **Jadvallarda ko'rsatish** tugmasini bosing.",
     ],
   },
   {

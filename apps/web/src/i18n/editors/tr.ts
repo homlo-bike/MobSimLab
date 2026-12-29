@@ -308,8 +308,8 @@ export const editorsTr = {
   "rail.netcheck.layer2": "Hat işletmesi",
   "rail.netcheck.layer3": "Kapasite",
   "rail.line.published":
-    "Son çalıştırmanın tarifesi: {lines} · {trips}. Simülatör → Yolculuk planlayıcı'da binin.",
-  "rail.run.saved": "Tarife kaydedildi: {trips}. Simülatör → Yolculuk planlayıcı'da binin.",
+    "Son çalıştırmanın tarifesi: {lines} · {trips}. Sim Lab'de “Yolculuk süresi A → B” bölümünde binin.",
+  "rail.run.saved": "Tarife kaydedildi: {trips}. Sim Lab'de “Yolculuk süresi A → B” bölümünde binin.",
   "rail.run.savedLost": "Tarife kaydedildi: {trips}, {lost} sefer yapılamadı. Raylı araçta Hatlar'a bakın.",
   "rail.run.failed": "Tarife planlanamadı: {error}.",
   "rail.run.dropped":
