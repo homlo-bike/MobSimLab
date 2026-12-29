@@ -1,0 +1,9 @@
+#!/bin/sh
+# s6 runs this when the API exits, with its exit code as $1. Exit code 78 (EX_CONFIG) means the configuration is
+# wrong, for example no first Owner is named on a fresh install: restarting cannot fix it, and s6 would restart it
+# every second and flood the log. Stop the container instead, with the same exit code, so `docker compose ps`
+# shows it and Docker's own restart policy retries with a growing delay. Any other exit is restarted by s6 as before.
+if [ "$1" = 78 ]; then
+  echo 78 > /run/s6-linux-init-container-results/exitcode
+  exec /run/s6/basedir/bin/halt
+fi
