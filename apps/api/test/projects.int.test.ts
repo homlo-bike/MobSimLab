@@ -701,14 +701,16 @@ describe("projects", () => {
   });
 
   it("keeps a deleted project in its Owner's bin and lets the Owner bring it back", async () => {
+    const binIds = async (who: string) =>
+      (await as(who).get("/api/projects?bin=true")).body.projects.map((p: { id: string }) => p.id);
     const bin = (await as("alice").get("/api/projects?bin=true")).body.projects;
-    expect(bin.map((p: { id: string }) => p.id)).toEqual([lakeside]);
-    expect(bin[0]).toMatchObject({ name: "Lakeside 2030", myRole: "owner" });
+    // Newest deletion first: Lakeside, then any project an earlier test deleted.
+    expect(bin[0]).toMatchObject({ id: lakeside, name: "Lakeside 2030", myRole: "owner" });
     // The date the delete dialog promises: BIN_DAYS after the deletion, when the upkeep removes it for good.
     expect((Date.parse(bin[0].purgeAt) - Date.parse(bin[0].deletedAt)) / 86_400_000).toBe(BIN_DAYS);
     // Only the Owner sees it there and brings it back: a member gets 403, someone without access 404, even though
     // the project is public (left public by the visibility test), so its being in the bin does not show.
-    expect((await as("bob").get("/api/projects?bin=true")).body.projects).toEqual([]);
+    expect(await binIds("bob")).not.toContain(lakeside);
     expect((await as("bob").post(`/api/projects/${lakeside}/restore`)).status).toBe(403);
     expect((await as("carol").post(`/api/projects/${lakeside}/restore`)).status).toBe(404);
     expect((await as("alice").get(`/api/projects/${lakeside}`)).status).toBe(404);
@@ -716,7 +718,7 @@ describe("projects", () => {
     const back = await as("alice").post(`/api/projects/${lakeside}/restore`);
     expect(back.status).toBe(200);
     expect(back.body.project).toMatchObject({ id: lakeside, name: "Lakeside 2030", archivedAt: null });
-    expect((await as("alice").get("/api/projects?bin=true")).body.projects).toEqual([]);
+    expect(await binIds("alice")).not.toContain(lakeside);
     expect((await as("bob").get(`/api/projects/${lakeside}`)).status).toBe(200);
     expect((await as("bob").get("/api/projects")).body.projects.map((p: { id: string }) => p.id)).toContain(
       lakeside,
