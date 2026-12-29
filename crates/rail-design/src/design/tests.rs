@@ -2096,3 +2096,57 @@ fn a_track_on_station_tracks_nothing_leaves_at_the_other_end_is_flagged() {
     net.tracks.push(siding);
     assert!(flagged(&net).is_empty());
 }
+
+#[test]
+fn thousands_of_accepted_curves_are_matched_quickly() {
+    // Long tracks drawn along existing lines carry thousands of tight curves, and planners accept them all
+    // (Syria, 29 Dec 2026: about 2,100). Every curve finding is matched to its acceptance, in a few seconds at
+    // most even in a debug build.
+    use crate::model::{AcceptKind, Accepted, Pi};
+    let mut net = Network::new(RailMode::Metro, [7.0, 50.9]);
+    for track in 1..=2u32 {
+        let y0 = track as f64 * 50_000.0;
+        let mut t = straight(track, (0.0, y0), (30.0 * 1201.0, y0), None);
+        t.points = (0..1200)
+            .map(|k| Pi {
+                x: 30.0 * (k as f64 + 1.0),
+                y: y0 + if k % 2 == 0 { 12.0 } else { -12.0 },
+                radius_m: None,
+                transition_m: None,
+                level: None,
+            })
+            .collect();
+        net.tracks.push(t);
+    }
+    let curves = |dz: &Design| -> Vec<Issue> {
+        dz.issues
+            .iter()
+            .filter(|i| i.accept == Some(AcceptKind::Curve))
+            .cloned()
+            .collect()
+    };
+    let before = curves(&build(&net, None));
+    assert!(before.len() > 1000, "{}", before.len());
+    for i in &before {
+        let at = i.at.unwrap();
+        net.accepted.push(Accepted {
+            kind: AcceptKind::Curve,
+            track: i.ref_id.unwrap(),
+            x: at.x,
+            y: at.y,
+            reason: "Existing line".into(),
+        });
+    }
+    let started = std::time::Instant::now();
+    let after = curves(&build(&net, None));
+    let took = started.elapsed();
+    assert_eq!(after.len(), before.len());
+    assert!(after
+        .iter()
+        .all(|i| i.accepted.as_deref() == Some("Existing line")));
+    assert!(took.as_secs_f64() < 20.0, "{took:?}");
+    eprintln!(
+        "build with {} accepted curves: {took:?}",
+        net.accepted.len()
+    );
+}

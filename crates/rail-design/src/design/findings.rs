@@ -51,19 +51,17 @@ const ACCEPTED_STATION_TRACKS_M: f64 = 1.0;
 /// those they accepted into information carrying their reason.
 /// Side effects: changes `dz.issues`.
 fn apply_accepted(dz: &mut Design) {
-    use crate::model::AcceptKind;
-    let accepted = dz.network.accepted.clone();
+    use crate::model::{AcceptKind, Accepted};
+    /// An accepted finding, and for a curve the bend of its track nearest to it with how far it is.
+    type Candidate<'a> = (&'a Accepted, Option<(P2, f64)>);
+    let accepted = std::mem::take(&mut dz.network.accepted);
     // The bend of a track nearest to a point, and how far it is: its inner vertices.
-    let bends: BTreeMap<u32, Vec<P2>> = dz
+    let bends: BTreeMap<u32, &[P2]> = dz
         .tracks
         .iter()
         .map(|g| {
             let n = g.verts.len();
-            let inner = if n > 2 {
-                g.verts[1..n - 1].to_vec()
-            } else {
-                vec![]
-            };
+            let inner: &[P2] = if n > 2 { &g.verts[1..n - 1] } else { &[] };
             (g.id, inner)
         })
         .collect();
@@ -74,6 +72,25 @@ fn apply_accepted(dz: &mut Design) {
             .map(|v| (*v, v.dist(q)))
             .min_by(|a, b| a.1.total_cmp(&b.1))
     };
+    let code = |k: AcceptKind| match k {
+        AcceptKind::Curve => 0u8,
+        AcceptKind::Gradient => 1,
+        AcceptKind::StationTracks => 2,
+    };
+    // The accepted findings by kind and track, in the order they were accepted, each curve with its track's
+    // bend nearest to it, found once. Looking that bend up again for every finding and every accepted curve
+    // before it took 90 to 100 s a save once about 2,000 curves were accepted on long tracks (Syria, 29 Dec 2026).
+    let mut by: BTreeMap<(u8, u32), Vec<Candidate>> = BTreeMap::new();
+    for a in &accepted {
+        let bend = if a.kind == AcceptKind::Curve {
+            nearest_bend(a.track, P2::new(a.x, a.y))
+        } else {
+            None
+        };
+        by.entry((code(a.kind), a.track))
+            .or_default()
+            .push((a, bend));
+    }
     for i in &mut dz.issues {
         let kind = match i.msg.key.as_str() {
             "rail.alignment.radius_below_minimum"
@@ -92,22 +109,21 @@ fn apply_accepted(dz: &mut Design) {
             AcceptKind::Gradient => ACCEPTED_GRADIENT_M,
             AcceptKind::StationTracks => ACCEPTED_STATION_TRACKS_M,
         };
-        let same = |a: &&crate::model::Accepted| {
-            let q = P2::new(a.x, a.y);
-            at.dist(q) <= within
+        let same = |(a, bend): &&Candidate| {
+            at.dist(P2::new(a.x, a.y)) <= within
                 || (kind == AcceptKind::Curve
-                    && nearest_bend(id, q)
-                        .is_some_and(|(v, d)| d <= ACCEPTED_CURVE_MOVED_M && v.dist(at) < 1e-6))
+                    && bend.is_some_and(|(v, d)| d <= ACCEPTED_CURVE_MOVED_M && v.dist(at) < 1e-6))
         };
-        if let Some(a) = accepted
-            .iter()
-            .filter(|a| a.kind == kind && a.track == id)
-            .find(same)
+        if let Some((a, _)) = by
+            .get(&(code(kind), id))
+            .and_then(|list| list.iter().find(same))
         {
             i.severity = Severity::Info;
             i.accepted = Some(a.reason.clone());
         }
     }
+    drop(by);
+    dz.network.accepted = accepted;
 }
 
 /// More curves than this below the recommended radius on one track are one warning.
