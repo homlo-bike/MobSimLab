@@ -39,8 +39,20 @@
 #                                         (default 6; open runs hold it with no limit)
 #   MOBSIMLAB_UPDATE_BUILD_MINUTES        longest the build before the switch may take (default 120, as for
 #                                         deploy/scripts/update; at least 1)
+#   MOBSIMLAB_AUTO_UPDATE_TURNS_DIR       the folder of the agent editors that run on this computer (default: agents,
+#                                         when it exists). Each has a folder there, and an agent's runner keeps the
+#                                         file <agent>/turn-running while one of its turns runs.
+#   MOBSIMLAB_UPDATE_DRAIN_MINUTES        how long the switch waits for running agent turns to finish (default 35; 0:
+#                                         no wait). A turn-running file counts while its runner touches it at least
+#                                         every 3 minutes or while the process whose number it holds runs.
 #   MOBSIMLAB_AUTO_UPDATE_ONCE            1: make one check and end instead of waiting for the next (for tests and
 #                                         for running it from a scheduler such as cron or a systemd timer)
+
+# The checkpoint with the agent editors: right before deploy/scripts/update, data/updates/UPDATING is made and then
+# touched every minute until the update ends, so that agent runners start no new turn (they wait while it exists and
+# was touched in the last 10 minutes), and the update waits up to MOBSIMLAB_UPDATE_DRAIN_MINUTES for the turns already
+# running to end. UPDATING is removed when the update ends, also when the script is stopped.
+# docs/user/auto-update.md shows what a runner does on its side.
 
 # The whole script is one function that bash reads before running it, so the file can be replaced while it runs.
 main() {
@@ -50,6 +62,8 @@ main() {
   quiet_min=$(setting "${MOBSIMLAB_AUTO_UPDATE_QUIET_MINUTES:-}" 30 0)
   max_wait_h=$(setting "${MOBSIMLAB_UPDATE_MAX_WAIT_HOURS:-}" 6 0)
   build_min=$(setting "${MOBSIMLAB_UPDATE_BUILD_MINUTES:-}" 120 1)
+  drain_min=$(setting "${MOBSIMLAB_UPDATE_DRAIN_MINUTES:-}" 35 0)
+  turns_dir=${MOBSIMLAB_AUTO_UPDATE_TURNS_DIR:-agents}
   once=${MOBSIMLAB_AUTO_UPDATE_ONCE:-0}
   # Docker installed for one user only (as on a Webtop) is often in ~/.local/bin, which a login session's
   # autostart does not always put on PATH. Added after the system's own folders, never before them.
@@ -58,6 +72,7 @@ main() {
   LOG=data/updates/auto-update.log
   HELD=data/updates/held-since
   PAUSE=data/updates/PAUSE
+  UPDATING=data/updates/UPDATING
   # One auto-update at a time (say one in tmux and one from a systemd timer).
   if command -v flock >/dev/null 2>&1; then
     exec 7>data/updates/.auto-update.lock
@@ -86,7 +101,7 @@ log() {
 
 wait_minutes() {
   [ "$once" = 1 ] && exit 0
-  sleep "$(($1 * 60))"
+  sleep "$(($1 * 60))" 7>&-
 }
 
 # Sets busy (a number, 0 = quiet), runs (open simulation runs, imports and background jobs) and busy_why (what was
@@ -128,7 +143,7 @@ prebuild() {
   src=$(mktemp -d)
   git archive "$sha" | tar -x -C "$src" \
     && timeout "${build_min}m" docker build --network host -f "$src/deploy/Dockerfile" \
-         --build-arg MOBSIMLAB_BUILD="$described" -t "$image" "$src" >"data/updates/prebuild-$short.log" 2>&1 && ok=0
+         --build-arg MOBSIMLAB_BUILD="$described" -t "$image" "$src" >"data/updates/prebuild-$short.log" 2>&1 7>&- && ok=0
   rm -rf "$src"
   return $ok
 }
@@ -154,6 +169,54 @@ held_since() {
   echo "$t"
 }
 
+# How many agent turns are running: turn-running files in the agents' folders that their runner touched in the last
+# 3 minutes, or whose process (the number in the file) still runs. A file that is neither is left behind.
+turns_running() {
+  local dir=$turns_dir f pid n=0
+  [[ "$dir" == -* ]] && dir="./$dir"
+  [ -d "$dir" ] || { echo 0; return; }
+  while IFS= read -r f; do
+    if [ -n "$(find "$f" -mmin -3 2>/dev/null)" ]; then
+      n=$((n + 1))
+    else
+      pid=$(head -c 20 "$f" 2>/dev/null | tr -cd '0-9')
+      if [ -n "$pid" ] && { kill -0 "$pid" 2>/dev/null || [ -d "/proc/$pid" ]; }; then n=$((n + 1)); fi
+    fi
+  done < <(find "$dir" -mindepth 2 -maxdepth 2 -name turn-running 2>/dev/null)
+  echo "$n"
+}
+
+# Keeps UPDATING touched every minute until stop_updating, so runners can tell it from one a stopped script left
+# behind, however long the drain and the update's backup take.
+start_updating() {
+  touch "$UPDATING"
+  (
+    # Not holding this script's lock, and ending within a minute of this script (inside the subshell $$ is still
+    # the script's own number), also when it is killed with SIGKILL and its EXIT trap cannot run.
+    exec 7>&-
+    trap 'kill "$s" 2>/dev/null; exit 0' TERM
+    while kill -0 "$$" 2>/dev/null && touch "$UPDATING" 2>/dev/null; do sleep 60 & s=$!; wait "$s"; done
+  ) </dev/null >/dev/null 2>&1 &
+  updating_pid=$!
+  trap 'stop_updating' EXIT
+}
+
+stop_updating() {
+  [ -n "${updating_pid:-}" ] && kill "$updating_pid" 2>/dev/null && wait "$updating_pid" 2>/dev/null
+  updating_pid=""
+  rm -f "$UPDATING"
+}
+
+# Waits up to drain_min for the running agent turns to end. UPDATING already stops new ones.
+drain_turns() {
+  local t0 n
+  t0=$(date +%s)
+  while n=$(turns_running) && [ "$n" != 0 ] && [ $(($(date +%s) - t0)) -lt $((drain_min * 60)) ]; do
+    sleep 20 7>&-
+  done
+  log "checkpoint: $n agent turns still running after $(($(date +%s) - t0)) s; switching"
+}
+
 # Runs deploy/scripts/update, which checks for open runs again just before its switch. Sets next_wait when that
 # check held the switch.
 run_update() {
@@ -162,7 +225,13 @@ run_update() {
   old=$([ -n "$cid" ] && docker inspect -f '{{.Config.Image}}' "$cid" 2>/dev/null | tr ':/' '--')
   mkdir -p data/logs
   [ -n "$cid" ] && (umask 077 && docker logs "$cid" >"data/logs/container-${old:-unknown}-$(date -u +%Y%m%dT%H%M%SZ).log" 2>&1)
-  MOBSIMLAB_UPDATE_HOLD_FOR_RUNS=1 deploy/scripts/update >/dev/null 2>&1
+  if [ "$drain_min" -gt 0 ]; then
+    start_updating
+    drain_turns
+  fi
+  MOBSIMLAB_UPDATE_HOLD_FOR_RUNS=1 deploy/scripts/update >/dev/null 2>&1 7>&-
+  stop_updating
+  trap - EXIT
   log "update ended: $(head -1 data/updates/status 2>/dev/null)"
   if grep -q '^held' data/updates/status 2>/dev/null; then
     held_since >/dev/null

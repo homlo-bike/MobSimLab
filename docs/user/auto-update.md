@@ -15,7 +15,40 @@ An update restarts the app: open pages reload, a simulation run that is working 
 
 While it holds, it checks again every 10 minutes. When it is quiet (or the 6 hours are over), it builds the new image first, then checks again before the switch, since a build takes a while and someone may have started working in the meantime. `deploy/scripts/update` checks for open runs, imports and jobs once more right before the switch, after its own backup, and ends with `held` in `data/updates/status` if one has started; the script then tries again 10 minutes later.
 
+Right before the switch it also waits for agent editors that run on the same computer to finish their current turn (see below).
+
 Only one copy of the script runs at a time: a second one started in the same folder ends at once.
+
+## Agent editors on the same computer
+
+When agent editors run on the instance's own computer, each from a folder under `agents/` (or the folder in `MOBSIMLAB_AUTO_UPDATE_TURNS_DIR`), the update waits for the turns they have started, so that a restart does not cut a turn off halfway. Right before `deploy/scripts/update` the script creates `data/updates/UPDATING` and touches it every minute until the update ends. It then waits up to 35 minutes (`MOBSIMLAB_UPDATE_DRAIN_MINUTES`) until no agent folder has a running turn, and updates, whether or not every turn has ended. `UPDATING` is removed when the update ends, also when the script is stopped.
+
+A turn counts as running while the agent folder has a `turn-running` file that was touched in the last 3 minutes, or that holds the number of a process that still runs. A file that is neither was left behind by a runner that stopped, and does not hold the update.
+
+The agents' runner keeps its side of this:
+
+1. Before a turn, it writes `turn-running` first and only then looks for `UPDATING`, so the update cannot miss a turn that starts at the same moment. If `UPDATING` exists and was touched in the last 10 minutes, it removes `turn-running`, waits and tries again. An older `UPDATING` was left behind by a stopped script and is ignored.
+2. During the turn, it touches `turn-running` every minute.
+3. After the turn, it removes `turn-running`.
+
+For example, in bash, with `$root` the instance's folder and `$slug` the agent's folder name:
+
+```bash
+updating="$root/data/updates/UPDATING"
+mark="$root/agents/$slug/turn-running"
+while true; do
+  echo $$ >"$mark"
+  [ -e "$updating" ] && [ -z "$(find "$updating" -mmin +10)" ] || break
+  rm -f "$mark"
+  sleep 20
+done
+(while sleep 60 && kill -0 $$ 2>/dev/null; do touch "$mark" 2>/dev/null || exit; done) & keeper=$!
+# ... run the turn ...
+kill "$keeper"
+rm -f "$mark"
+```
+
+Without an `agents` folder nothing waits. Set `MOBSIMLAB_UPDATE_DRAIN_MINUTES=0` to switch the checkpoint off.
 
 ## Starting it
 
@@ -56,6 +89,8 @@ All optional, as environment variables of the script:
 | `MOBSIMLAB_AUTO_UPDATE_QUIET_MINUTES` | 30 | How long nobody may have been busy before an update. |
 | `MOBSIMLAB_UPDATE_MAX_WAIT_HOURS` | 6 | How long an update waits on busy people and agents before it goes ahead. Open runs, imports and jobs hold it with no limit. |
 | `MOBSIMLAB_UPDATE_BUILD_MINUTES` | 120 | Longest the build before the switch may take, at least 1 (also used by `deploy/scripts/update`). |
+| `MOBSIMLAB_AUTO_UPDATE_TURNS_DIR` | `agents` | The folder of the agent editors on this computer, one folder each, where a runner keeps `turn-running` during a turn. |
+| `MOBSIMLAB_UPDATE_DRAIN_MINUTES` | 35 | How long the switch waits for running agent turns to end; `0` waits for none. |
 | `MOBSIMLAB_AUTO_UPDATE_ONCE` | 0 | `1` makes one check and ends, for running it from cron or a systemd timer instead of as a loop. |
 
 A value that is not a whole number, or is below the least allowed, is ignored and the default used. The settings of `deploy/scripts/update` (backups, images kept, time limits) apply to the updates it starts.
