@@ -24,6 +24,7 @@ import {
   tileBounds,
 } from "../src/geodata/dem-tiles";
 import { DemUploadError, resampleDem } from "../src/geodata/dem-upload";
+import { ToolError } from "../src/geodata/osm-tools";
 import { clipTo, GeodataReader, holds, railKind, tileKey, toElement } from "../src/geodata/geodata-reader";
 import type { ProjectDataCache } from "../src/projects/data-cache";
 import type { Database } from "../src/db/database";
@@ -1002,7 +1003,8 @@ describe("street tiles cut from a project's import", () => {
       most = Math.max(most, running);
       await new Promise((r) => setTimeout(r, 30));
       running--;
-      if (boxes.some((b) => b[0] === 36.5)) throw new Error("osmium wrote more than 268435456 bytes");
+      if (boxes.some((b) => b[0] === 36.5)) throw new ToolError("osmium wrote more than 268435456 bytes");
+      if (boxes.some((b) => b[0] === 36.9)) throw new ToolError("osmium took longer than 10 min");
       return boxes.map((b) => `<osm box="${b.join(",")}"/>`);
     });
     const imports = {
@@ -1020,6 +1022,16 @@ describe("street tiles cut from a project's import", () => {
     ]);
     expect(a.status).toBe("rejected");
     expect(b).toEqual({ status: "fulfilled", value: `<osm box="${small.join(",")}"/>` });
+    // A failure the tiles share fails them all, without cutting each again.
+    const calls = filteredXmlMany.mock.calls.length;
+    const slow: [number, number, number, number] = [36.9, 33.5, 36.92, 33.52];
+    const other: [number, number, number, number] = [36.3, 33.5, 36.32, 33.52];
+    const both = await Promise.allSettled([
+      reader.tileXml("p1", "road", slow),
+      reader.tileXml("p1", "road", other),
+    ]);
+    expect(both.map((r) => r.status)).toEqual(["rejected", "rejected"]);
+    expect(filteredXmlMany.mock.calls.length).toBe(calls + 1);
     // Tiles asked for over several gathering windows: never more than two runs at once.
     const boxes = Array.from({ length: 8 }, (_, i): [number, number, number, number] => [
       36.6 + i * 0.01,
@@ -1040,10 +1052,21 @@ describe("street tiles cut from a project's import", () => {
   it("keeps a tile under its extract's version, so a tile of an extract that changed is cut again (SYR-B8)", () => {
     const box = [36.2, 33.5, 36.22, 33.52];
     expect(tileKey({ id: "run-1", stats: {} }, "road", box)).toBe("import:run-1:road:36.2,33.5,36.22,33.52");
-    // A follow that left the extract as it was keeps the tiles.
+    // An import that followed its area before extractAt was kept: its follow time.
     expect(tileKey({ id: "run-1", stats: { followedAt: "2026-12-29T15:00:00.000Z" } }, "road", box)).toBe(
-      "import:run-1:road:36.2,33.5,36.22,33.52",
+      "import:run-1@2026-12-29T15:00:00.000Z:road:36.2,33.5,36.22,33.52",
     );
+    // A follow that left the extract as it was keeps the tiles: extractAt stays.
+    expect(
+      tileKey(
+        {
+          id: "run-1",
+          stats: { followedAt: "2026-12-29T16:00:00.000Z", extractAt: "2026-12-29T14:46:11.000Z" },
+        },
+        "road",
+        box,
+      ),
+    ).toBe("import:run-1@2026-12-29T14:46:11.000Z:road:36.2,33.5,36.22,33.52");
     expect(tileKey({ id: "run-1", stats: { extractAt: "2026-12-29T14:46:11.000Z" } }, "road", box)).toBe(
       "import:run-1@2026-12-29T14:46:11.000Z:road:36.2,33.5,36.22,33.52",
     );

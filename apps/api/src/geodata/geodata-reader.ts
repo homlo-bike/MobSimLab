@@ -5,7 +5,7 @@ import { ProjectDataCache } from "../projects/data-cache";
 import { type DemTile, decodeValuesAsync, sample, tileBounds } from "./dem-tiles";
 import { boxMeetsPolygons } from "../projects/area-polygons";
 import { GeodataService, importPolygons, type ImportRun } from "./geodata.service";
-import type { Box } from "./osm-tools";
+import { type Box, ToolError } from "./osm-tools";
 
 /** At most this many railway ways go into one overview answer. */
 const RAIL_LINES_MAX = 50_000;
@@ -244,11 +244,13 @@ interface TileGroup {
 
 /**
  * Purpose: the key a tile cut from an import is kept under: the import, the version of its extract (when it
- * changed when it followed the project area: `stats.extractAt`, osm-tiles.ts) and the tile. Keys that only named the import gave
+ * changed when it followed the project area: `stats.extractAt`, osm-tiles.ts, else `stats.followedAt` for imports
+ * that followed before `extractAt` was kept) and the tile. Keys that only named the import gave
  * back tiles cut from the extract before it changed (SYR-B8).
  */
 export function tileKey(run: Pick<ImportRun, "id" | "stats">, kind: string, box: readonly number[]): string {
-  const version = run.stats?.extractAt;
+  // Imports that followed their area before `extractAt` was kept have only `followedAt`.
+  const version = run.stats?.extractAt ?? run.stats?.followedAt;
   return `import:${run.id}${typeof version === "string" ? `@${version}` : ""}:${kind}:${box.join(",")}`;
 }
 /**
@@ -479,8 +481,10 @@ export class GeodataReader {
       try {
         await cutKeep(keys);
       } catch (e) {
-        // One tile can fail a run (too large): the others are cut one by one, so only that tile fails.
-        if (keys.length === 1) fail(keys[0]!, e);
+        // One tile too large fails the run: the others are cut one by one, so only that tile fails. Any other
+        // failure (a timeout, no extract, no osmium) would fail each of them again: they fail now.
+        const tooLarge = e instanceof ToolError && /wrote more than/.test(e.message);
+        if (keys.length === 1 || !tooLarge) keys.forEach((k) => fail(k, e));
         else for (const k of keys) await cutKeep([k]).catch((err: unknown) => fail(k, err));
       }
     }
