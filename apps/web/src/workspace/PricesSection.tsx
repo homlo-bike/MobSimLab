@@ -6,7 +6,6 @@ import type { CostsDoc } from "../features/costs/CostTables";
 import { countryName, type IndicatorValue, PRICE_PREFS, pricesFrom } from "../features/costs/economy";
 import { libraryValue } from "../features/costs/params";
 import type { CountryEconomyState } from "../features/costs/useCountryEconomy";
-import { ConsoleLine } from "../shell/messageConsole";
 import { type PreferencesDoc, prefValue, withPref } from "./preferences";
 import { ReasonField } from "./ReasonField";
 
@@ -104,11 +103,10 @@ export function PricesSection({
           {t("cost.foundAtLocation")}
         </p>
       )}
-      <ConsoleLine
-        kind="warning"
-        source={t("tab.preferences")}
-        text={error ? t("cost.wbError", { error, year: BASE_YEAR }) : null}
-      />
+      {/* Said here, not in the console: the Tables tab already sends it there, and the section may be hidden. */}
+      {error && (
+        <p className="mt-2 text-sm text-amber-800">{t("cost.wbError", { error, year: BASE_YEAR })}</p>
+      )}
       {!econ && !error && !code && (
         <p className="mt-2 text-sm text-slate-600">{t("cost.noPlace", { year: BASE_YEAR })}</p>
       )}
