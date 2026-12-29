@@ -385,11 +385,14 @@ jobs:
           # Simulations run in a container of their own (ADR-0003): the worker started there, not in mobsimlab.
           test "$(docker inspect -f '{{.State.Status}}' mobsimlab-worker)" = running
           docker exec mobsimlab-worker id -u | grep -qx 10001
+          # Connected to the database, which a worker that cannot sign in never is (it keeps trying), and past the
+          # wait for the migrations: its last statement asks the run queue (pgboss), not meta.migration.
           for _ in $(seq 1 20); do
-            docker logs mobsimlab-worker 2>&1 | grep -q 'worker started' && break; sleep 3
+            w=$(docker compose exec -T postgres psql -U postgres -d mobsimlab -tAc \
+              "select count(*) from pg_stat_activity where application_name = 'mobsimlab-worker' and query like '%pgboss%'" || true)
+            [ "${w:-0}" -gt 0 ] && break; sleep 3
           done
-          docker logs mobsimlab-worker 2>&1 | grep -q 'worker started' \
-            || { echo "the worker did not start"; docker logs mobsimlab-worker; exit 1; }
+          test "${w:-0}" -gt 0 || { echo "the worker does not ask the run queue"; docker logs mobsimlab-worker; exit 1; }
           procs=$(docker exec mobsimlab sh -c 'cat /proc/[0-9]*/cmdline 2>/dev/null' | tr '\0' '\n')
           if grep -qx /app/venv/bin/mobsim-worker <<<"$procs"; then echo "mobsimlab runs the worker too"; exit 1; fi
           code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/setup)

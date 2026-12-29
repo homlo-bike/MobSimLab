@@ -27,8 +27,12 @@ services:
       # The database's name on this stack's own network only. Not "postgres": once mobsimlab also joins a shared
       # network (a reverse proxy's), that name can belong to another stack's database there.
       MOBSIMLAB_DB_HOST: mobsimlab-db
-      # Simulations run in mobsimlab-worker below, not here (ADR-0003).
+      # Simulations run in mobsimlab-worker below, not here (ADR-0003). The SIM settings stay for an image from
+      # before that (a rollback, or an older MOBSIMLAB_VERSION), which ignores this and runs its worker here too.
       MOBSIMLAB_RUN_WORKER: "false"
+      MOBSIMLAB_SIM_WORKERS: ${MOBSIMLAB_SIM_WORKERS:-1}
+      MOBSIMLAB_SIM_NICE: ${MOBSIMLAB_SIM_NICE:-10}
+      MOBSIMLAB_SIM_THREADS: ${MOBSIMLAB_SIM_THREADS:-}
       MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL: ${MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL:-}
       MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT: ${MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT:-}
       MOBSIMLAB_OIDC_ISSUER: ${MOBSIMLAB_OIDC_ISSUER:-}

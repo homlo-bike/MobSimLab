@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import multiprocessing
 import os
+import re
 import signal
 import sys
 import threading
 import time
 from collections.abc import Callable
 from multiprocessing.process import BaseProcess
+from pathlib import Path
 
 import psycopg
 import structlog
@@ -52,6 +54,24 @@ def connect(cfg: WorkerConfig) -> psycopg.Connection[tuple[object, ...]]:
     )
 
 
+#: A migration's file name, as apps/api/src/db/migrate.ts reads them.
+MIGRATION_FILE = re.compile(r"\d{4}_[a-z0-9_]+\.sql")
+
+
+def migration_names(folder: Path | None) -> list[str]:
+    """The file names of the migrations in ``folder``, as the app's migrate step records them.
+
+    Args:
+        folder: The image's migrations, or None.
+
+    Returns:
+        The ``.sql`` file names, sorted; empty when there is no such folder (development, tests).
+    """
+    if folder is None or not folder.is_dir():
+        return []
+    return sorted(p.name for p in folder.iterdir() if MIGRATION_FILE.fullmatch(p.name))
+
+
 def work(
     cfg: WorkerConfig,
     stop: StopSignal,
@@ -70,6 +90,9 @@ def work(
     told = False
     swept = False
     checkpoints = cfg.data_dir / "checkpoints"
+    expected = migration_names(cfg.migrations_dir)
+    migrated = not expected
+    told_migrations = False
     while not stop.is_set():
         try:
             with connector(cfg) as conn:
@@ -87,6 +110,14 @@ def work(
                         )
                 while not stop.is_set():
                     try:
+                        if not migrated:
+                            if not queue.migrated(expected):
+                                if not told_migrations:
+                                    log.info("waiting for the app to apply the database migrations")
+                                    told_migrations = True
+                                stop.wait(IDLE_WAIT_S * 5)
+                                continue
+                            migrated = True
                         if waiting and not queue.ready():
                             if not told:
                                 log.info("waiting for the API to set up the run queue")

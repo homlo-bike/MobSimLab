@@ -228,15 +228,13 @@ main() {
   if [ "$ref" = "origin/$(git branch --show-current)" ]; then
     git merge --ff-only "$sha" || echo "Note: this checkout has commits or changes of its own, so it stays as it is."
   fi
+  # Read after the merge above: the checkout's compose.yaml says whether simulations run in a container of their own.
+  if has_worker; then WORKER=1; fi
   PREV_IMAGE="$prev"
   PREV_ENV="$(env_value MOBSIMLAB_IMAGE)"
   SWITCHED=1
   set_env MOBSIMLAB_IMAGE "$image"
-  # Read after the merge above: the checkout's compose.yaml says whether simulations run in a container of their own.
-  if has_worker; then
-    WORKER=1
-    run_timeout 3 docker compose stop mobsimlab-worker
-  fi
+  if [ -n "${WORKER:-}" ]; then run_timeout 3 docker compose stop mobsimlab-worker; fi
   MOBSIMLAB_IMAGE="$image" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab
 
   step "Waiting for $image to be healthy"
@@ -368,13 +366,17 @@ check_build_info() {
 }
 
 # True when compose.yaml has a container of its own for the simulation worker (ADR-0003).
+# Fails the update when compose.yaml cannot be read: the answer decides whether the worker is stopped and moved.
 has_worker() {
-  grep -qx mobsimlab-worker <<<"$(run_timeout 1 docker compose config --services 2>/dev/null)"
+  local services
+  services="$(run_timeout 1 docker compose config --services)" || fail "docker compose config failed (see above)"
+  grep -qx mobsimlab-worker <<<"$services"
 }
 
-# Waits until the mobsimlab-worker container runs the given image and has kept running, without a restart, for 30 s.
-# It has no health check (the image's asks the API): a worker that cannot start (its settings, the database) stops
-# and Docker starts it again, so a count of restarts that grows, or a stopped container, is a failure.
+# Waits until the mobsimlab-worker container runs the given image, has kept running without a restart for 30 s, and
+# is connected to the database. It has no health check (the image's asks the API): a worker with wrong settings
+# stops and Docker starts it again (a count of restarts that grows), and one that cannot sign in to the database
+# keeps running and trying again, so only its session in pg_stat_activity shows that it works.
 wait_worker() {
   local image="$1" minutes="$2" want_id deadline cid id state restarts since="" seen=""
   want_id="$(docker image inspect -f '{{.Id}}' "$image")"
@@ -387,7 +389,7 @@ wait_worker() {
       restarts="${state#* }"; state="${state%% *}"
       if [ "$id" = "$want_id" ] && [ "$state" = running ]; then
         if [ "$restarts" != "$seen" ]; then seen="$restarts"; since="$(date +%s)"; fi
-        if [ $(( $(date +%s) - since )) -ge 30 ]; then echo "Running."; return 0; fi
+        if [ $(( $(date +%s) - since )) -ge 30 ] && worker_connected; then echo "Running."; return 0; fi
       else
         since="$(date +%s)"
       fi
@@ -396,6 +398,14 @@ wait_worker() {
     sleep 5
   done
   return 1
+}
+
+# True when the simulation worker has a database session (main.py names it mobsimlab-worker).
+worker_connected() {
+  local n
+  n="$(run_timeout 1 docker compose exec -T postgres psql -Atq -U postgres -d mobsimlab -c \
+    "SELECT count(*) FROM pg_stat_activity WHERE application_name = 'mobsimlab-worker'" < /dev/null 2>/dev/null || true)"
+  [ "${n:-0}" -gt 0 ] 2>/dev/null
 }
 
 # Waits until the mobsimlab container runs the given image and its health check passes.

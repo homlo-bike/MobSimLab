@@ -55,11 +55,13 @@ database (the pg-boss run queue, the run rows and their announcements) and keeps
   (an older `compose.yaml`, or the image run on its own) the worker runs inside `mobsimlab` as before. An image from
   before this change, run with the new `compose.yaml` (a rollback), runs the worker in both containers: they share
   the run queue safely, since `SKIP LOCKED` gives each run to one of them.
-- `mobsimlab-worker` starts after `mobsimlab` has started, not after it is healthy: until the roles and migrations
-  are in, the worker waits and asks again on its own. It shares the `mobsimlab-data` volume for its checkpoints.
+- `mobsimlab-worker` starts after `mobsimlab` has started, not after it is healthy, so a `mobsimlab` that refuses to
+  start does not hold it. Until the roles exist the worker tries again on its own, and it takes no run until every
+  migration its image comes with is in `meta.migration` (migration 0071 lets it read that table), so a new worker
+  never runs on the old schema after an update. It shares the `mobsimlab-data` volume for its checkpoints.
 - `deploy/scripts/update` stops the worker, switches `mobsimlab` to the new image, and once it is healthy (the
-  migrations applied) starts the worker on the same image and checks that it keeps running. A rollback puts both
-  back.
+  migrations applied) starts the worker on the same image and checks that it keeps running and has a database
+  session. A rollback puts both back.
 
 **Alternatives considered.** A separate worker image would make the image smaller but needs a second build, release
 and version to keep in step; one image keeps the update and the release as they are. A role switch in s6 for the
