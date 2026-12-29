@@ -247,6 +247,13 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "Such a call may or may not have been done, so before repeating a change or a chat message, read the part, " +
         "the comments or the chat to see whether it went through. " +
         `Tool set ${TOOLS_VERSION}.`,
+      // A server lives for one request: it never tells a client its lists changed. Saying so keeps 2026-07-28
+      // clients from opening a subscriptions/listen stream that nothing would ever write to or end.
+      capabilities: {
+        tools: { listChanged: false },
+        resources: { listChanged: false },
+        prompts: { listChanged: false },
+      },
     },
   );
   // A tool needs one scope, or any one of several (a tool both kinds of connection use, like list_projects).

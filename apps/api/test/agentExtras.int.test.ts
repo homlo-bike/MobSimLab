@@ -954,6 +954,17 @@ describe("agent connection settings", () => {
         expect(JSON.parse(r.content[0]!.text).projects).toEqual(expect.any(Array));
         await client.close();
       }
+      // A server lives for one request, so it says its lists never change, and a 2026 listen stream ends at once
+      // instead of holding a connection open that nothing writes to.
+      const listener = await connect({ mode: "auto" });
+      expect(listener.getServerCapabilities()?.tools?.listChanged).toBe(false);
+      const sub = await listener.listen({ toolsListChanged: true } as Parameters<Client["listen"]>[0]);
+      const ended = await Promise.race([
+        sub.closed,
+        new Promise<"open">((ok) => setTimeout(() => ok("open"), 5000)),
+      ]);
+      expect(ended).not.toBe("open");
+      await listener.close();
       // The 2026 discovery is answered, not refused with "Unsupported protocol version".
       expect(warn.mock.calls.filter(([m]) => String(m).startsWith("MCP request refused"))).toEqual([]);
     } finally {
