@@ -27,6 +27,7 @@ import { LiveHub } from "../collab/live.hub";
 import { fail, get, mark } from "./import-rows";
 import { osmJob, pruneDownloads } from "./osm-import";
 import { type FollowOutcome, followArea } from "./osm-tiles";
+import { type DemFollowOutcome, followHeights } from "./dem-follow";
 import { planFollow, startFollowing, sweepFollows } from "./area-follow";
 import { demJob, demUploadJob } from "./dem-import";
 import { checkData, current, extractPath, status } from "./status";
@@ -499,6 +500,25 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     // Past the size an import accepts, the data stays as it is; Map data says how much of the area it holds.
     if (polygonsKm2(area.polygons) > dataLimits().osmMaxAreaKm2) return null;
     return followArea(this, run, projectId, area.polygons, now);
+  }
+
+  /**
+   * Purpose: bring the project's current Copernicus GLO-30 elevation import to its area (`dem-follow.ts`): fetch
+   * heights only where no tile covers the area, and remove tiles it freed once their 24 hours are over. The
+   * planner's own elevation grid is not followed. Inputs: the project, the time (tests). Output: what was done, or
+   * null when there is nothing to follow, as `followArea`.
+   */
+  async followHeights(projectId: string, now?: Date): Promise<DemFollowOutcome | null> {
+    const run = await this.current(projectId, "dem");
+    if (!run) return null;
+    const { rows } = await sql<{ busy: boolean }>`
+      SELECT EXISTS (SELECT 1 FROM geo.import WHERE project_id = ${projectId} AND kind = 'dem'
+        AND status IN ('queued', 'running')) AS busy`.execute(this.db);
+    if (rows[0]?.busy) return null;
+    const area = await projectArea(this.db, projectId);
+    if (!area) return null;
+    if (polygonsKm2(area.polygons) > dataLimits().demMaxAreaKm2) return null;
+    return followHeights(this, run, projectId, area.polygons, now);
   }
 
   /** @internal Purpose: keep the downloaded Geofabrik region files within their limits (`osm-import.ts`). Never throws. */
