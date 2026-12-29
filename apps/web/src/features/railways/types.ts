@@ -298,12 +298,13 @@ export interface Network {
 }
 
 /**
- * A finding that can be accepted: a tight curve, a stretch steeper than the maximum gradient, or a track end on
- * station tracks no track leaves at the other end (a bay or loop track).
+ * A finding that can be accepted: a tight curve, a stretch steeper than the maximum gradient, a track end on
+ * station tracks no track leaves at the other end (a bay or loop track), or a turnout on a curve tighter than it
+ * allows (a junction kept there at reduced speed).
  */
-export type AcceptKind = "curve" | "gradient" | "station_tracks";
+export type AcceptKind = "curve" | "gradient" | "station_tracks" | "switch";
 
-/** Where a finding is, as the engine finds it again: its track and place in local metres. */
+/** Where a finding is, as the engine finds it again: its track (for a switch finding, the switch) and place in local metres. */
 export interface AcceptAt {
   kind: AcceptKind;
   track: number;

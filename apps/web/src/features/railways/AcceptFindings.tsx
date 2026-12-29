@@ -9,8 +9,9 @@ import type { IssueView, Network } from "./types";
 const REASON_MAX = 300;
 
 /**
- * Purpose: the findings of one track that the planner may accept one by one (a curve below the design rule, a
- * stretch steeper than the maximum gradient), each with Accept and a reason, or with its reason and Withdraw.
+ * Purpose: the findings of one track or switch that the planner may accept one by one (a curve below the design
+ * rule, a stretch steeper than the maximum gradient, a turnout on a tight curve), each with Accept and a reason, or
+ * with its reason and Withdraw.
  * An accepted finding counts as information: it stays in the list and no longer blocks publishing.
  * Inputs: the drawing, the track's findings and a setter for the drawing. Renders nothing without such findings.
  */

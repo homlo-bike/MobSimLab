@@ -6,6 +6,7 @@ import { pickConnection } from "../../features/railways/connectionPick";
 import {
   acceptFinding,
   acceptFindings,
+  findingTarget,
   autoLeads,
   deleteElement,
   kindOf,
@@ -407,12 +408,26 @@ export function acceptFindingsChange(
 ): void {
   // Many findings in one save: one version instead of one for each (Syria, 23 Dec 2026: about 2,000 curves).
   if (!ask.findings.length) throw new Error("give at least one finding to accept");
-  const tracks = new Set(ch.doc.tracks.map((t) => t.id));
-  const missing = [...new Set(ask.findings.map((f) => f.track).filter((t) => !tracks.has(t)))];
-  if (missing.length)
-    throw new Error(
-      `the railway has no track ${missing.slice(0, 20).join(", ")}${missing.length > 20 ? ` (and ${missing.length - 20} more)` : ""}; nothing was accepted`,
-    );
+  const drawn = findingTarget(ch.doc);
+  const absent = ask.findings.filter((f) => !drawn(f));
+  const named = (what: string, ids: number[]) => {
+    const all = [...new Set(ids)];
+    if (!all.length) return [];
+    return [
+      `${what} ${all.slice(0, 20).join(", ")}${all.length > 20 ? ` (and ${all.length - 20} more)` : ""}`,
+    ];
+  };
+  const missing = [
+    ...named(
+      "track",
+      absent.filter((f) => f.kind !== "switch").map((f) => f.track),
+    ),
+    ...named(
+      "switch",
+      absent.filter((f) => f.kind === "switch").map((f) => f.track),
+    ),
+  ];
+  if (missing.length) throw new Error(`the railway has no ${missing.join(" or ")}; nothing was accepted`);
   ch.doc = acceptFindings(
     ch.doc,
     ask.findings.map((f) => {

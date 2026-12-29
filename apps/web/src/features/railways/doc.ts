@@ -567,28 +567,35 @@ export function update<K extends "stations" | "tracks" | "switches">(
 }
 
 /** How far apart two places of the same kind on a track are still one finding, m (as the engine's limits). */
-const SAME_FINDING_M: Record<AcceptKind, number> = { curve: 5, gradient: 100, station_tracks: 1 };
+const SAME_FINDING_M: Record<AcceptKind, number> = { curve: 5, gradient: 100, station_tracks: 1, switch: 5 };
+
+/** Purpose: whether the track, or for a switch finding the switch, an acceptance names is still drawn. */
+export function findingTarget(doc: Network): (a: AcceptAt) => boolean {
+  const tracks = new Set(doc.tracks.map((t) => t.id));
+  const switches = new Set(doc.switches.map((s) => s.id));
+  return (a) => (a.kind === "switch" ? switches : tracks).has(a.track);
+}
 
 const sameFinding = (a: AcceptAt, b: AcceptAt) =>
   a.kind === b.kind && a.track === b.track && Math.hypot(a.x - b.x, a.y - b.y) <= SAME_FINDING_M[a.kind];
 
 /**
  * Purpose: accept a finding with the planner's reason, in place of an earlier acceptance of the same one.
- * Acceptances of tracks that are gone are dropped on the way.
+ * Acceptances of tracks or switches that are gone are dropped on the way.
  */
 export function acceptFinding(doc: Network, at: AcceptAt, reason: string): Network {
-  const tracks = new Set(doc.tracks.map((t) => t.id));
-  const kept = (doc.accepted ?? []).filter((a) => tracks.has(a.track) && !sameFinding(a, at));
+  const drawn = findingTarget(doc);
+  const kept = (doc.accepted ?? []).filter((a) => drawn(a) && !sameFinding(a, at));
   return { ...doc, accepted: [...kept, { kind: at.kind, track: at.track, x: at.x, y: at.y, reason }] };
 }
 
 /**
  * Purpose: accept many findings at once, each with its reason, as acceptFinding does one by one: a finding already
- * accepted takes the new reason, and acceptances of tracks no longer drawn are dropped. Of two that name the same
- * finding, the later one counts.
+ * accepted takes the new reason, and acceptances of tracks or switches no longer drawn are dropped. Of two that
+ * name the same finding, the later one counts.
  */
 export function acceptFindings(doc: Network, found: readonly AcceptedFinding[]): Network {
-  const tracks = new Set(doc.tracks.map((t) => t.id));
+  const drawn = findingTarget(doc);
   const key = (a: AcceptAt) => `${a.kind}|${a.track}`;
   const fresh = new Map<string, AcceptedFinding[]>();
   for (const f of found) {
@@ -601,7 +608,7 @@ export function acceptFindings(doc: Network, found: readonly AcceptedFinding[]):
   const asked = new Map<string, AcceptAt[]>();
   for (const f of found) asked.set(key(f), [...(asked.get(key(f)) ?? []), f]);
   const kept = (doc.accepted ?? []).filter(
-    (a) => tracks.has(a.track) && !(asked.get(key(a)) ?? []).some((f) => sameFinding(a, f)),
+    (a) => drawn(a) && !(asked.get(key(a)) ?? []).some((f) => sameFinding(a, f)),
   );
   return { ...doc, accepted: [...kept, ...[...fresh.values()].flat()] };
 }
