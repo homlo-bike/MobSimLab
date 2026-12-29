@@ -8,8 +8,7 @@ export const fitDe = {
     "Vergleicht die werktäglichen Einstiege der vollständigen Simulation mit den beobachteten. Ein GEH unter 5 gilt als gute Übereinstimmung; dafür werden Werktagswerte auf {hours} Stunden verteilt, da GEH für Stundenwerte gedacht ist.",
   "fit.noRun":
     "Lassen Sie in Sim Lab eine vollständige Simulation mit Fahrgastzahlen laufen, um zu vergleichen.",
-  "fit.nothing":
-    "Noch nichts beobachtet. Laden Sie beobachtete Zählungen hoch oder tragen Sie unten Einstiege je Haltestelle ein.",
+  "fit.nothing": "Noch nichts beobachtet. Tragen Sie unten Einstiege je Haltestelle ein.",
   "fit.counts": "Beobachtete Zählungen",
   "fit.stations": "Eingetragene Einstiege",
   "fit.col.set": "Beobachtungen",
@@ -34,8 +33,6 @@ export const fitDe = {
   "fit.mode.walk": "Zu Fuß",
   "fit.mode.cycle": "Fahrrad",
   "fit.carKm": "Mittlere Autofahrt",
-  "fit.upload": "Zählungen hochladen (CSV)",
-  "fit.uploadHelp":
-    "Spalten kind (line oder stop), id (eine ID oder ein Name) und werktägliche Einstiege. Ersetzt die zuvor gespeicherten Zählungen, und die Läufe in Sim Lab kalibrieren darauf.",
+  "fit.typedHelp": "Die Läufe in Sim Lab kalibrieren auf die je Haltestelle eingetragenen Einstiege.",
   "fit.remove": "Zählungen entfernen",
 } satisfies FitMessages;

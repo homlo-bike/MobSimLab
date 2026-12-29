@@ -7,7 +7,7 @@ export const fitAm = {
   "fit.intro":
     "የሙሉ ሲሙሌሽኑን የሥራ ቀን ተሳፋሪዎች ከታዩት ጋር ያነጻጽራል። ከ5 በታች GEH ጥሩ ተስማሚነት ነው፤ GEH ለሰዓት ፍሰቶች ስለሆነ የቀን አሃዞች በ{hours} ሰዓታት ይከፋፈላሉ።",
   "fit.noRun": "ለማነጻጸር በSim Lab ከተሳፋሪ ቁጥር ጋር ሙሉ ሲሙሌሽን ያሂዱ።",
-  "fit.nothing": "እስካሁን የታየ ነገር የለም። የታዩ ቆጠራዎችን ይጫኑ ወይም ከታች በእያንዳንዱ ማቆሚያ የሚሳፈሩትን ይጻፉ።",
+  "fit.nothing": "እስካሁን የታየ ነገር የለም። ከታች በእያንዳንዱ ማቆሚያ የሚሳፈሩትን ይጻፉ።",
   "fit.counts": "የታዩ ቆጠራዎች",
   "fit.stations": "የተጻፉ ተሳፋሪዎች",
   "fit.col.set": "ምልከታዎች",
@@ -32,8 +32,6 @@ export const fitAm = {
   "fit.mode.walk": "በእግር",
   "fit.mode.cycle": "ብስክሌት",
   "fit.carKm": "አማካይ የመኪና ጉዞ",
-  "fit.upload": "ቆጠራ CSV ጫን",
-  "fit.uploadHelp":
-    "አምዶች kind (line ወይም stop)፣ id (መለያ ወይም ስም) እና የሥራ ቀን ተሳፋሪዎች። ቀድሞ የተቀመጡ ቆጠራዎችን ይተካል፣ የSim Lab ሂደቶችም በእነሱ ይስተካከላሉ።",
+  "fit.typedHelp": "የSim Lab ሂደቶች በእያንዳንዱ ማቆሚያ በተጻፉት ተሳፋሪዎች ይስተካከላሉ።",
   "fit.remove": "ቆጠራዎችን አስወግድ",
 } satisfies FitMessages;

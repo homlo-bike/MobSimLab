@@ -7,8 +7,7 @@ export const fitPt = {
   "fit.intro":
     "Compara os embarques de um dia útil da simulação completa com os observados. Um GEH abaixo de 5 é um bom ajuste; os valores diários são repartidos por {hours} horas, pois o GEH é para fluxos horários.",
   "fit.noRun": "Execute uma simulação completa com Passageiros no Sim Lab para comparar.",
-  "fit.nothing":
-    "Nada observado ainda. Envie contagens observadas ou digite abaixo os embarques por paragem.",
+  "fit.nothing": "Nada observado ainda. Digite abaixo os embarques por paragem.",
   "fit.counts": "Contagens observadas",
   "fit.stations": "Embarques digitados",
   "fit.col.set": "Observações",
@@ -33,8 +32,6 @@ export const fitPt = {
   "fit.mode.walk": "A pé",
   "fit.mode.cycle": "Bicicleta",
   "fit.carKm": "Viagem média de carro",
-  "fit.upload": "Enviar contagens CSV",
-  "fit.uploadHelp":
-    "Colunas kind (line ou stop), id (um id ou nome) e embarques de um dia útil. Substitui as contagens guardadas, e as execuções do Sim Lab calibram-se a elas.",
+  "fit.typedHelp": "As execuções do Sim Lab são calibradas pelos embarques digitados por paragem.",
   "fit.remove": "Remover contagens",
 } satisfies FitMessages;

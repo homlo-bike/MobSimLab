@@ -1,6 +1,6 @@
 /**
- * Calibration of the demand model (09 §2.3): observed weekday boardings of lines and stops read from CSV (project
- * imports and the traffic counts), and the observed data a run is given.
+ * Calibration of the demand model (09 §2.3): observed weekday boardings of lines and stops read from CSV (an
+ * agent's import and the traffic counts), and the observed data a run is given, with the boardings typed per stop.
  */
 import { tNow } from "../../i18n/i18n";
 import type { Mode, ObservedDemand } from "./api";
@@ -69,20 +69,30 @@ export function parseCountsCsv(text: string): { counts: ObservedCount[]; errors:
 }
 
 /**
- * Purpose: what a run calibrates to, from the saved observed data: the shares when all four are given and
- * add up to more than 0, the mean car trip when above 0, and the counts. Undefined when there is nothing.
+ * Purpose: what a run calibrates to, from the saved observed data and the boardings typed per stop in the
+ * Tables tab's model fit: the shares when all four are given and add up to more than 0, the mean car trip when
+ * above 0, and the counts, with each typed stop as a stop count (by name) unless a saved count already has that
+ * stop. Undefined when there is nothing.
  */
-export function observedForRun(o: ObservedDoc | null | undefined): ObservedDemand | undefined {
-  if (!o) return undefined;
+export function observedForRun(
+  o: ObservedDoc | null | undefined,
+  typed?: Record<string, number> | null,
+): ObservedDemand | undefined {
   const out: ObservedDemand = {};
-  const s = o.shares ?? {};
+  const s = o?.shares ?? {};
   const shares = SHARE_MODES.map((m) => s[m]);
   if (shares.every((v) => typeof v === "number" && Number.isFinite(v) && v >= 0)) {
     const vals = shares as number[];
     if (vals.reduce((a, b) => a + b, 0) > 0)
       out.mode_shares = Object.fromEntries(SHARE_MODES.map((m, i) => [m, vals[i]])) as Record<Mode, number>;
   }
-  if (o.meanCarKm && o.meanCarKm > 0) out.mean_car_km = o.meanCarKm;
-  if (o.counts?.length) out.counts = o.counts.slice(0, MAX_COUNTS);
+  if (o?.meanCarKm && o.meanCarKm > 0) out.mean_car_km = o.meanCarKm;
+  const saved = o?.counts ?? [];
+  const counted = new Set(saved.filter((c) => c.kind === "stop").map((c) => c.id));
+  const stops: ObservedCount[] = Object.entries(typed ?? {})
+    .filter(([id, v]) => id && !counted.has(id) && Number.isFinite(v) && v >= 0)
+    .map(([id, value]) => ({ kind: "stop", id, value }));
+  const counts = [...saved, ...stops].slice(0, MAX_COUNTS);
+  if (counts.length) out.counts = counts;
   return out.mode_shares || out.mean_car_km || out.counts ? out : undefined;
 }

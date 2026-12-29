@@ -7,8 +7,7 @@ export const fitFr = {
   "fit.intro":
     "Compare les montées d'un jour ouvré de la simulation complète avec celles observées. Un GEH inférieur à 5 est une bonne correspondance ; les chiffres journaliers sont répartis sur {hours} heures, car le GEH vaut pour des flux horaires.",
   "fit.noRun": "Lancez une simulation complète avec Fréquentation dans Sim Lab pour comparer.",
-  "fit.nothing":
-    "Rien d'observé pour l'instant. Importez des comptages observés ou saisissez les montées par arrêt ci-dessous.",
+  "fit.nothing": "Rien d'observé pour l'instant. Saisissez les montées par arrêt ci-dessous.",
   "fit.counts": "Comptages observés",
   "fit.stations": "Montées saisies",
   "fit.col.set": "Observations",
@@ -33,8 +32,6 @@ export const fitFr = {
   "fit.mode.walk": "Marche",
   "fit.mode.cycle": "Vélo",
   "fit.carKm": "Trajet moyen en voiture",
-  "fit.upload": "Importer comptages CSV",
-  "fit.uploadHelp":
-    "Colonnes kind (line ou stop), id (un identifiant ou un nom) et montées d'un jour ouvré. Remplace les comptages enregistrés, et les calculs de Sim Lab s'y calibrent.",
+  "fit.typedHelp": "Les calculs de Sim Lab se calibrent sur les montées saisies par arrêt.",
   "fit.remove": "Retirer les comptages",
 } satisfies FitMessages;

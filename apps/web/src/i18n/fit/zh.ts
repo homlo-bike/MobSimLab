@@ -7,7 +7,7 @@ export const fitZh = {
   "fit.intro":
     "将完整仿真的工作日上车人数与观测值比较。GEH 小于 5 即为良好匹配；由于 GEH 适用于小时流量，工作日数值按 {hours} 小时分摊。",
   "fit.noRun": "请在 Sim Lab 中运行开启客流的完整仿真以进行比较。",
-  "fit.nothing": "尚无观测数据。请上传观测计数，或在下方填写各站上车人数。",
+  "fit.nothing": "尚无观测数据。请在下方填写各站点的上车人数。",
   "fit.counts": "观测计数",
   "fit.stations": "填写的上车人数",
   "fit.col.set": "观测",
@@ -32,8 +32,6 @@ export const fitZh = {
   "fit.mode.walk": "步行",
   "fit.mode.cycle": "自行车",
   "fit.carKm": "平均汽车出行距离",
-  "fit.upload": "上传计数 CSV",
-  "fit.uploadHelp":
-    "列为 kind（line 或 stop）、id（编号或名称）和工作日上车人数。它会替换之前保存的计数，Sim Lab 的运行将据此校准。",
+  "fit.typedHelp": "Sim Lab 的运行会按各站点填写的上车人数校准。",
   "fit.remove": "删除计数",
 } satisfies FitMessages;

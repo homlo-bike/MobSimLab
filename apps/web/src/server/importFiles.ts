@@ -6,7 +6,7 @@
  * - GTFS feeds (Journey planner → GTFS): the GTFS plugin's importer, the busiest Wednesday unless a date is given.
  * - Railway tracks (Project preferences → Import): the lines of a GeoJSON, KML or KMZ file, or LandXML alignments.
  * - Demand zones and destinations (GIS → Demand zones, Accessibility): GeoJSON.
- * - Observed counts for calibration (Tables → Demand): CSV.
+ * - Observed counts for calibration (agents only; Tables → Demand → Model fit compares with them): CSV.
  * - Traffic counts and a car matrix (GIS → Traffic counts): CSV.
  * - Own vehicles (Project preferences → Vehicles): JSON files.
  */

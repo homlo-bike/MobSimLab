@@ -866,4 +866,28 @@ describe("demand model calibration", () => {
       counts: [{ kind: "line", id: "T1", value: 900 }],
     });
   });
+
+  it("calibrates to the boardings typed per stop, after the saved counts of the same stop", () => {
+    expect(observedForRun(undefined, {})).toBeUndefined();
+    expect(observedForRun(null, { Central: 300, Bad: Number.NaN, Neg: -1 })).toEqual({
+      counts: [{ kind: "stop", id: "Central", value: 300 }],
+    });
+    expect(
+      observedForRun(
+        {
+          counts: [
+            { kind: "stop", id: "Central", value: 250 },
+            { kind: "line", id: "Harbour", value: 900 },
+          ],
+        },
+        { Central: 300, Harbour: 120 },
+      ),
+    ).toEqual({
+      counts: [
+        { kind: "stop", id: "Central", value: 250 },
+        { kind: "line", id: "Harbour", value: 900 },
+        { kind: "stop", id: "Harbour", value: 120 },
+      ],
+    });
+  });
 });

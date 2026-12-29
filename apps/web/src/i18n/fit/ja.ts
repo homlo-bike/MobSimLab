@@ -7,8 +7,7 @@ export const fitJa = {
   "fit.intro":
     "完全なシミュレーションの平日乗車数を観測値と比べます。GEH が 5 未満なら良い一致です。GEH は時間交通量向けのため、平日の値を {hours} 時間に割り振ります。",
   "fit.noRun": "比較するには、Sim Lab で利用者数を有効にした完全なシミュレーションを実行してください。",
-  "fit.nothing":
-    "観測データがまだありません。観測カウントをアップロードするか、下で停留所ごとの乗車数を入力してください。",
+  "fit.nothing": "観測データがまだありません。下で停留所ごとの乗車数を入力してください。",
   "fit.counts": "観測カウント",
   "fit.stations": "入力した乗車数",
   "fit.col.set": "観測",
@@ -33,8 +32,6 @@ export const fitJa = {
   "fit.mode.walk": "徒歩",
   "fit.mode.cycle": "自転車",
   "fit.carKm": "自動車の平均トリップ",
-  "fit.upload": "カウントをアップロード",
-  "fit.uploadHelp":
-    "列は kind（line または stop）、id（ID または名前）、平日乗車数です。以前に保存したカウントを置き換え、Sim Lab の実行はこれに合わせて校正されます。",
+  "fit.typedHelp": "Sim Lab の実行は、停留所ごとに入力した乗車数に合わせて校正されます。",
   "fit.remove": "カウントを削除",
 } satisfies FitMessages;

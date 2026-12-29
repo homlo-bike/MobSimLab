@@ -7,8 +7,7 @@ export const fitUz = {
   "fit.intro":
     "To'liq simulyatsiyaning ish kunidagi chiqishlarini kuzatilganlar bilan solishtiradi. 5 dan past GEH yaxshi moslik; GEH soatlik oqimlar uchun bo'lgani sababli kunlik qiymatlar {hours} soatga taqsimlanadi.",
   "fit.noRun": "Solishtirish uchun Sim Lab'da yo'lovchilar bilan to'liq simulyatsiyani ishga tushiring.",
-  "fit.nothing":
-    "Hali hech narsa kuzatilmagan. Kuzatilgan sanoqlarni yuklang yoki quyida bekatlar bo'yicha chiqishlarni kiriting.",
+  "fit.nothing": "Hozircha hech narsa kuzatilmagan. Quyida har bir bekat bo‘yicha chiqishlarni kiriting.",
   "fit.counts": "Kuzatilgan sanoqlar",
   "fit.stations": "Kiritilgan chiqishlar",
   "fit.col.set": "Kuzatuvlar",
@@ -33,8 +32,6 @@ export const fitUz = {
   "fit.mode.walk": "Piyoda",
   "fit.mode.cycle": "Velosiped",
   "fit.carKm": "O'rtacha avtomobil safari",
-  "fit.upload": "Sanoqlarni yuklash CSV",
-  "fit.uploadHelp":
-    "Ustunlar kind (line yoki stop), id (identifikator yoki nom) va ish kunidagi chiqishlar. Avval saqlangan sanoqlar o'rnini egallaydi, Sim Lab hisoblari esa ularga kalibrlanadi.",
+  "fit.typedHelp": "Sim Lab hisoblari har bir bekat uchun kiritilgan chiqishlarga kalibrlanadi.",
   "fit.remove": "Sanoqlarni o'chirish",
 } satisfies FitMessages;

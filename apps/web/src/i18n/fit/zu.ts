@@ -7,8 +7,7 @@ export const fitZu = {
   "fit.intro":
     "Iqhathanisa abagibelayo bosuku lomsebenzi besifaniso esigcwele nalabo ababonwe. I-GEH engaphansi kuka-5 ikufana okuhle; izibalo zosuku zihlukaniswa ngamahora angu-{hours}, ngoba i-GEH yenzelwe ukugeleza kwehora.",
   "fit.noRun": "Qhuba isifaniso esigcwele esine-Bagibeli ku-Sim Lab ukuze uqhathanise.",
-  "fit.nothing":
-    "Akukho okubonwe okwamanje. Layisha izibalo ezibonwe noma ubhale abagibelayo esitobhini ngasinye ngezansi.",
+  "fit.nothing": "Akukho okubonwe okwamanje. Bhala abagibelayo esitobhini ngasinye ngezansi.",
   "fit.counts": "Izibalo ezibonwe",
   "fit.stations": "Abagibeli ababhaliwe",
   "fit.col.set": "Okubonwe",
@@ -33,8 +32,6 @@ export const fitZu = {
   "fit.mode.walk": "Ukuhamba ngezinyawo",
   "fit.mode.cycle": "Ibhayisikili",
   "fit.carKm": "Uhambo lwemoto olumaphakathi",
-  "fit.upload": "Layisha izibalo CSV",
-  "fit.uploadHelp":
-    "Amakholomu kind (line noma stop), id (inombolo noma igama) nabagibelayo bosuku lomsebenzi. Ithatha indawo yezibalo ezigcinwe ngaphambili, futhi ukuqhuba kwe-Sim Lab kulinganiswa ngazo.",
+  "fit.typedHelp": "Ukusebenza kwe-Sim Lab kulinganiswa nabagibelayo ababhalwe esitobhini ngasinye.",
   "fit.remove": "Susa izibalo",
 } satisfies FitMessages;

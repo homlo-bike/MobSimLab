@@ -7,8 +7,7 @@ export const fitIg = {
   "fit.intro":
     "Na-atụnyere ndị na-abanye n'ụbọchị ọrụ nke ịme ihe atụ zuru ezu na ndị a hụrụ. GEH n'okpuru 5 bụ nkwekọ dị mma; a na-ekesa ọnụọgụ ụbọchị n'ime awa {hours}, n'ihi na GEH bụ maka nsị kwa awa.",
   "fit.noRun": "Mee ịme ihe atụ zuru ezu nwere Ndị njem na Sim Lab iji tụnyere.",
-  "fit.nothing":
-    "Ọ dịghị ihe a hụrụ ugbu a. Bulite ọnụọgụ a hụrụ ma ọ bụ dee ndị na-abanye n'ọdụ ọ bụla n'okpuru.",
+  "fit.nothing": "Ọ dịghị ihe a hụrụ ugbu a. Dee ndị na-abanye n'ọdụ ọ bụla n'okpuru.",
   "fit.counts": "Ọnụọgụ a hụrụ",
   "fit.stations": "Ndị abanye e dere",
   "fit.col.set": "Ihe a hụrụ",
@@ -33,8 +32,6 @@ export const fitIg = {
   "fit.mode.walk": "Ije ụkwụ",
   "fit.mode.cycle": "Igwe kwụ otu ebe",
   "fit.carKm": "Nkezi njem ụgbọala",
-  "fit.upload": "Bulite ọnụọgụ CSV",
-  "fit.uploadHelp":
-    "Kọlụm kind (line ma ọ bụ stop), id (njirimara ma ọ bụ aha) na ndị na-abanye n'ụbọchị ọrụ. Ọ na-anọchi ọnụọgụ e chekwara na mbụ, ọsọ Sim Lab na-edozi onwe ha na ha.",
+  "fit.typedHelp": "Ọsọ Sim Lab na-edozi onwe ha na ndị na-abanye e dere n'ọdụ ọ bụla.",
   "fit.remove": "Wepụ ọnụọgụ",
 } satisfies FitMessages;

@@ -7,7 +7,7 @@ export const fitPl = {
   "fit.intro":
     "Porównuje wsiadających w dzień roboczy z pełnej symulacji z obserwacjami. GEH poniżej 5 to dobre dopasowanie; wartości dobowe rozkłada się na {hours} godzin, bo GEH dotyczy przepływów godzinowych.",
   "fit.noRun": "Uruchom w Sim Lab pełną symulację z Pasażerami, aby porównać.",
-  "fit.nothing": "Brak obserwacji. Wgraj obserwowane pomiary lub wpisz poniżej wsiadających na przystankach.",
+  "fit.nothing": "Brak obserwacji. Wpisz poniżej wsiadających na przystankach.",
   "fit.counts": "Obserwowane pomiary",
   "fit.stations": "Wpisani wsiadający",
   "fit.col.set": "Obserwacje",
@@ -32,8 +32,6 @@ export const fitPl = {
   "fit.mode.walk": "Pieszo",
   "fit.mode.cycle": "Rower",
   "fit.carKm": "Średnia podróż autem",
-  "fit.upload": "Wgraj pomiary CSV",
-  "fit.uploadHelp":
-    "Kolumny kind (line lub stop), id (identyfikator lub nazwa) i wsiadający w dzień roboczy. Zastępuje wcześniej zapisane pomiary, a przebiegi w Sim Lab kalibrują się do nich.",
+  "fit.typedHelp": "Przebiegi Sim Lab kalibrują się do wsiadających wpisanych dla przystanków.",
   "fit.remove": "Usuń pomiary",
 } satisfies FitMessages;

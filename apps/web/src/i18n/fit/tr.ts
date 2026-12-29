@@ -7,7 +7,7 @@ export const fitTr = {
   "fit.intro":
     "Tam simülasyonun hafta içi binişlerini gözlenenlerle karşılaştırır. 5'in altındaki GEH iyi bir uyumdur; GEH saatlik akımlar için olduğundan günlük değerler {hours} saate yayılır.",
   "fit.noRun": "Karşılaştırmak için Sim Lab'de Yolcu sayısı ile tam bir simülasyon çalıştırın.",
-  "fit.nothing": "Henüz gözlem yok. Gözlenen sayımları yükleyin veya aşağıya durak başına binişleri yazın.",
+  "fit.nothing": "Henüz gözlem yok. Aşağıya durak başına binişleri yazın.",
   "fit.counts": "Gözlenen sayımlar",
   "fit.stations": "Yazılan binişler",
   "fit.col.set": "Gözlemler",
@@ -32,8 +32,6 @@ export const fitTr = {
   "fit.mode.walk": "Yürüme",
   "fit.mode.cycle": "Bisiklet",
   "fit.carKm": "Ortalama araç yolculuğu",
-  "fit.upload": "Sayımları yükle (CSV)",
-  "fit.uploadHelp":
-    "kind (line veya stop), id (kimlik veya ad) ve hafta içi biniş sütunları. Önce kaydedilen sayımların yerini alır ve Sim Lab çalıştırmaları bunlara göre kalibre edilir.",
+  "fit.typedHelp": "Sim Lab çalıştırmaları durak başına yazılan binişlere göre kalibre edilir.",
   "fit.remove": "Sayımları kaldır",
 } satisfies FitMessages;

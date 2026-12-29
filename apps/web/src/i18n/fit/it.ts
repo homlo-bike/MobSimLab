@@ -7,8 +7,7 @@ export const fitIt = {
   "fit.intro":
     "Confronta le salite feriali della simulazione completa con quelle osservate. Un GEH sotto 5 è una buona corrispondenza; i valori feriali sono distribuiti su {hours} ore, perché il GEH è pensato per flussi orari.",
   "fit.noRun": "Esegui in Sim Lab una simulazione completa con Passeggeri per confrontare.",
-  "fit.nothing":
-    "Ancora nessuna osservazione. Carica conteggi osservati o inserisci sotto le salite per fermata.",
+  "fit.nothing": "Ancora nessuna osservazione. Inserisci sotto le salite per fermata.",
   "fit.counts": "Conteggi osservati",
   "fit.stations": "Salite inserite",
   "fit.col.set": "Osservazioni",
@@ -33,8 +32,6 @@ export const fitIt = {
   "fit.mode.walk": "A piedi",
   "fit.mode.cycle": "Bicicletta",
   "fit.carKm": "Viaggio medio in auto",
-  "fit.upload": "Carica conteggi CSV",
-  "fit.uploadHelp":
-    "Colonne kind (line o stop), id (un id o un nome) e salite feriali. Sostituisce i conteggi salvati prima, e le esecuzioni di Sim Lab si calibrano su di essi.",
+  "fit.typedHelp": "Le esecuzioni di Sim Lab si calibrano sulle salite inserite per fermata.",
   "fit.remove": "Rimuovi conteggi",
 } satisfies FitMessages;
