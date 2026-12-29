@@ -134,6 +134,38 @@ describe("joining track ends that meet", () => {
     expect(all.doc.tracks).toHaveLength(1);
   });
 
+  it("shortens switches made in the same change to fit a branch turnout, not the drawing's own (SYR-B9)", async () => {
+    const base = net([track(1, [0, 0], [3000, 0]), track(2, [4800, -400], [1200, 0])]);
+    const view = e.build(base, null);
+    const longest = [...(view.modes[base.mode]?.turnouts ?? view.turnouts)]
+      .filter((o) => (o.total_length_m ?? 0) > 0)
+      .sort((a, b) => b.total_length_m! - a.total_length_m!)[0]!;
+    // A long turnout 10 m before where the branch will leave track 1.
+    const doc: Network = {
+      ...base,
+      switches: [
+        {
+          id: 10,
+          kind: "turnout",
+          track: 1,
+          s: 1190,
+          element: longest.id,
+          side: 1,
+          direction: 1,
+          flip: false,
+        },
+      ],
+    };
+    const element = async (fresh: number[]) => {
+      const r = await joinEnds(doc, e, [2], null, fresh);
+      expect(r.made).toEqual({ joined: 0, switches: 1 });
+      return r.doc.switches.find((w) => w.id === 10)!.element;
+    };
+    // Drawn by the planner: kept. Made by the same take-over (its OSM switches): shortened.
+    expect(await element([])).toBe(longest.id);
+    expect(await element([10])).not.toBe(longest.id);
+  });
+
   it("changes nothing where no end meets another track", async () => {
     const doc = net([track(1, [0, 0], [1000, 0]), track(2, [0, 500], [1000, 500])]);
     const r = await joinEnds(doc, e);

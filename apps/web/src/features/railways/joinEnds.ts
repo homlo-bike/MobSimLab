@@ -207,22 +207,26 @@ interface Branch {
 }
 
 /**
- * Purpose: join the track ends that meet into one network. Two free ends on one spot (the same OSM node, or within
- * 0.5 m) of tracks of the same kind become one track; where three or more meet, the straightest two become one
- * track and the others leave it by a turnout (a double junction for double track off double track); a free end on
- * another track, at one of its OSM nodes or within 1 m of it, leaves that track by a turnout there. Turnouts are the
- * mode's default, shortened where they would overlap ({@link fitTurnouts}); switches already drawn keep theirs. Two at
- * one place are marked for the planner to check, as an OSM three-way switch is. Ends of different kinds that meet stay as they are (the engine
- * runs trains through ends that meet in line).
- * Inputs: the drawing, the engine (builds the drawing; its turnouts are the design's), the tracks whose ends to join
- * (null: all), and the engine's last full build of this drawing when the caller has it (null: it is built). Output, once built: the new drawing, the ids that replaced the tracks given (a joined track keeps one id), and
- * what was made.
+ * Purpose: join the track ends that meet into one network. Two free ends on one spot (the same OSM node, or
+ * within 0.5 m) of tracks of the same kind become one track; where three or more meet, the straightest two
+ * become one track and the others leave it by a turnout (a double junction for double track off double
+ * track); a free end on another track, at one of its OSM nodes or within 1 m of it, leaves that track by a
+ * turnout there. Turnouts are the mode's default, shortened where they would overlap ({@link fitTurnouts}),
+ * as are the switches made in the same change; the planner's switches already drawn keep their turnout
+ * (SYR-B9). Two at one place are marked for the planner to check, as an OSM three-way switch is. Ends of
+ * different kinds that meet stay as they are (the engine runs trains through ends that meet in line).
+ * Inputs: the drawing, the engine (builds the drawing; its turnouts are the design's), the tracks whose ends
+ * to join (null: all), the engine's last full build of this drawing when the caller has it (null: it is
+ * built), and the ids of the switches made in the same change (a take-over's OSM switches), which may be
+ * shortened too. Output, once built: the new drawing, the ids that replaced the tracks given (a joined track
+ * keeps one id), and what was made.
  */
 export async function joinEnds(
   doc: Network,
   e: JoinEngine,
   tracks: readonly number[] | null = null,
   known: RailView | null = null,
+  fresh: readonly number[] = [],
 ): Promise<{ doc: Network; made: JoinMade; ids: number[] }> {
   const wanted = tracks ? new Set(tracks) : null;
   let d = doc;
@@ -479,11 +483,11 @@ export async function joinEnds(
     anchored.set(`${t.id}:${end}`, { type: "switch", switch: w.id, leg: 0 });
   }
   const modeOf = (w: Switch) => byId(w.track)?.mode ?? d.mode;
-  // Only the turnouts placed here are fitted: the drawing's switches keep the turnout they have (SYR-B9).
+  // Only the turnouts placed here or in the same change are fitted: the planner's switches keep theirs (SYR-B9).
   const fitted = fitTurnouts(
     [...d.switches, ...added],
     (w) => turnoutsFor(modeOf(w)),
-    new Set(added.map((w) => w.id)),
+    new Set([...fresh, ...added.map((w) => w.id)]),
   );
   d = {
     ...d,
