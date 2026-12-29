@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, Optional } from "@nestjs/common";
 import { DATABASE, type Database } from "../db/database";
 import { BenefitsService } from "../benefits/benefits.service";
-import { EconomyService, namesCountry, type PlaceCountry } from "../economy/economy.service";
+import { EconomyService, economyChecked, namesCountry, type PlaceCountry } from "../economy/economy.service";
 import { NagerClient } from "../gateway/nager.client";
 import { OpenMeteoClient } from "../gateway/openmeteo.client";
 import { factKey, ProjectDataCache } from "./data-cache";
@@ -387,8 +387,12 @@ export class AreaFactsService {
         this.kept.through(projectId, "facts", factKey.economyCountries, async () =>
           JSON.stringify(await this.economy!.countries()),
         ),
-        this.kept.through(projectId, "facts", factKey.economy(code, PRICE_BASE_YEAR), async () =>
-          JSON.stringify(await this.economy!.economy(code, PRICE_BASE_YEAR)),
+        this.kept.through(
+          projectId,
+          "facts",
+          factKey.economy(code, PRICE_BASE_YEAR),
+          async () => JSON.stringify(await this.economy!.economy(code, PRICE_BASE_YEAR)),
+          economyChecked,
         ),
       );
     if (this.benefits)

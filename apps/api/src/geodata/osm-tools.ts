@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { availableParallelism, setPriority } from "node:os";
+import { availableParallelism, setPriority, tmpdir } from "node:os";
 import { createHash } from "node:crypto";
-import { rename, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 
 /**
@@ -327,6 +327,43 @@ export class OsmTools {
       { timeoutMs: this.timeoutMs, maxOutput: maxBytes },
     );
     return xml.toString("utf8");
+  }
+
+  /**
+   * Purpose: `filteredXml` for many boxes at once, in one osmium run that reads the filtered extract once and
+   * writes every box. Cutting each tile in a run of its own read the whole filtered extract again each time (0.1 to
+   * 2.4 s a tile on Syria's roads), so a railway check could load only part of its 2,585 tiles in its 60 s (SYR-B8).
+   * Inputs: the project's extract, the boxes, the filters, the largest one box's XML may be. Output: the OSM XML of
+   * each box, in their order. Throws when osmium fails or a box's XML is larger than `maxBytes`.
+   * Side effects: writes the boxes to a folder of its own in the temporary folder, removed after.
+   */
+  async filteredXmlMany(input: string, boxes: Box[], filters: string[], maxBytes: number): Promise<string[]> {
+    if (!boxes.length) return [];
+    const only = await this.filteredExtract(input, filters);
+    const dir = await mkdtemp(join(tmpdir(), "msl-tiles-"));
+    try {
+      const config = join(dir, "extracts.json");
+      await writeFile(
+        config,
+        JSON.stringify({
+          directory: dir,
+          extracts: boxes.map((b, i) => ({ output: `t${i}.osm`, output_format: "osm", bbox: [...b] })),
+        }),
+      );
+      await runTool("osmium", ["extract", "--overwrite", "-s", "complete_ways", "-c", config, only], {
+        timeoutMs: this.timeoutMs,
+      });
+      const out: string[] = [];
+      for (let i = 0; i < boxes.length; i++) {
+        const file = join(dir, `t${i}.osm`);
+        if ((await stat(file)).size > maxBytes)
+          throw new ToolError(`osmium wrote more than ${maxBytes} bytes`);
+        out.push(await readFile(file, "utf8"));
+      }
+      return out;
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   }
 
   /**

@@ -5,7 +5,7 @@ import { ProjectDataCache } from "../projects/data-cache";
 import { type DemTile, decodeValuesAsync, sample, tileBounds } from "./dem-tiles";
 import { boxMeetsPolygons } from "../projects/area-polygons";
 import { GeodataService, importPolygons, type ImportRun } from "./geodata.service";
-import type { Box } from "./osm-tools";
+import { type Box, ToolError } from "./osm-tools";
 
 /** At most this many railway ways go into one overview answer. */
 const RAIL_LINES_MAX = 50_000;
@@ -219,6 +219,40 @@ export const TILE_FILTERS = {
 } as const;
 
 const TILE_MAX_BYTES = 256 * 1024 * 1024;
+/** How long `tileXml` gathers the tiles asked for before reading and cutting them together, ms. */
+const TILE_GATHER_MS = 20;
+/** Most tiles cut in one osmium run (each one an output file osmium keeps open). */
+const TILE_CUT_BATCH = 100;
+/** Most osmium tile runs over one extract at a time (a check used to run up to 6). */
+const CUTS_AT_ONCE = 2;
+
+/** One tile asked for: its key in the project's data cache, its box, and who waits for it. */
+interface TileAsk {
+  key: string;
+  box: Box;
+  resolve: (xml: string) => void;
+  reject: (e: unknown) => void;
+}
+
+/** Tiles of one kind asked for from one project's import while `tileXml` gathers them. */
+interface TileGroup {
+  projectId: string;
+  run: ImportRun;
+  kind: keyof typeof TILE_FILTERS;
+  items: TileAsk[];
+}
+
+/**
+ * Purpose: the key a tile cut from an import is kept under: the import, the version of its extract (when it
+ * changed when it followed the project area: `stats.extractAt`, osm-tiles.ts, else `stats.followedAt` for imports
+ * that followed before `extractAt` was kept) and the tile. Keys that only named the import gave
+ * back tiles cut from the extract before it changed (SYR-B8).
+ */
+export function tileKey(run: Pick<ImportRun, "id" | "stats">, kind: string, box: readonly number[]): string {
+  // Imports that followed their area before `extractAt` was kept have only `followedAt`.
+  const version = run.stats?.extractAt ?? run.stats?.followedAt;
+  return `import:${run.id}${typeof version === "string" ? `@${version}` : ""}:${kind}:${box.join(",")}`;
+}
 /**
  * Most heights kept unpacked in memory, bytes (4 per height): about 1,000 tiles of 256 × 256. Only 64 tiles were
  * kept before, so the heights of a long railway were read from the database and unpacked again and again (Webtop,
@@ -320,6 +354,10 @@ export class GeodataReader {
   /** The size of each kept grid's heights, bytes, for DEM_CACHE_BYTES. */
   private readonly demBytes = new Map<string, number>();
   private readonly osmRun = new Map<string, Promise<ImportRun | null>>();
+  /** Tiles asked for and not yet answered, by project, import and kind (`tileXml`). */
+  private readonly tileQueue = new Map<string, TileGroup>();
+  /** The osmium tile runs under way over each extract (`cutTurn`). */
+  private readonly cutRuns = new Map<string, Promise<void>[]>();
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -380,19 +418,101 @@ export class GeodataReader {
     const { run, box } = hit;
     const polygons = importPolygons(run);
     if (kind === "rail" && polygons.length && !boxMeetsPolygons(wanted, polygons)) return null;
-    // Cutting a tile runs osmium twice over the whole extract (seconds on a city): a tile cut once is kept with
-    // the project, by its import, so opening a tool again reads it instead of cutting it again (bug 14).
-    const key = `import:${run.id}:${kind}:${box.join(",")}`;
-    const kept = await this.kept?.get(projectId, "osm", key);
-    if (kept != null) return kept;
-    const xml = await this.imports.osmTools.filteredXml(
-      this.imports.extractPath(projectId, run.id),
-      box,
-      [...TILE_FILTERS[kind]],
-      TILE_MAX_BYTES,
+    // A tile cut once is kept with the project, by its import and the version of its extract, so opening a tool
+    // again reads it instead of cutting it again (bug 14), and a tile cut from an extract that has since followed
+    // the project area is never taken again (SYR-B8). Tiles asked for together are read and cut together.
+    return new Promise<string>((resolve, reject) => {
+      const group = `${projectId}\n${run.id}\n${kind}`;
+      let q = this.tileQueue.get(group);
+      if (!q) {
+        q = { projectId, run, kind, items: [] };
+        this.tileQueue.set(group, q);
+        setTimeout(() => {
+          this.tileQueue.delete(group);
+          void this.cutTiles(q!);
+        }, TILE_GATHER_MS);
+      }
+      q.items.push({ key: tileKey(run, kind, box), box, resolve, reject });
+    });
+  }
+
+  /**
+   * Purpose: answer the tiles asked for together: those kept with the project in one read, the rest cut from the
+   * extract in one osmium run per `TILE_CUT_BATCH` and kept in one write each. Asked for one at a time, each tile
+   * took up to three statements, and the pointers written for six tiles at a time queued on the project's one
+   * counter row (100 to 320 ms each; SYR-B8). Side effects: may run osmium; keeps the cut tiles.
+   */
+  private async cutTiles(q: TileGroup): Promise<void> {
+    const byKey = new Map<string, TileAsk[]>();
+    for (const it of q.items) byKey.set(it.key, [...(byKey.get(it.key) ?? []), it]);
+    const answer = (key: string, xml: string) => byKey.get(key)?.forEach((it) => it.resolve(xml));
+    const fail = (key: string, e: unknown) => byKey.get(key)?.forEach((it) => it.reject(e));
+    let kept = new Map<string, string>();
+    try {
+      kept = (await this.kept?.getMany(q.projectId, "osm", [...byKey.keys()])) ?? kept;
+    } catch {
+      // A cache that cannot be read is a miss.
+    }
+    const cut: string[] = [];
+    for (const key of byKey.keys()) {
+      const xml = kept.get(key);
+      if (xml != null) answer(key, xml);
+      else cut.push(key);
+    }
+    const extract = this.imports.extractPath(q.projectId, q.run.id);
+    const cutKeep = async (keys: string[]) => {
+      const xml = await this.cutTurn(extract, () =>
+        this.imports.osmTools.filteredXmlMany(
+          extract,
+          keys.map((k) => byKey.get(k)![0]!.box),
+          [...TILE_FILTERS[q.kind]],
+          TILE_MAX_BYTES,
+        ),
+      );
+      await this.kept?.putMany(
+        q.projectId,
+        "osm",
+        keys.map((k, j) => [k, xml[j]!]),
+      );
+      keys.forEach((k, j) => answer(k, xml[j]!));
+    };
+    for (let i = 0; i < cut.length; i += TILE_CUT_BATCH) {
+      const keys = cut.slice(i, i + TILE_CUT_BATCH);
+      try {
+        await cutKeep(keys);
+      } catch (e) {
+        // One tile too large fails the run: the others are cut one by one, so only that tile fails. Any other
+        // failure (a timeout, no extract, no osmium) would fail each of them again: they fail now.
+        const tooLarge = e instanceof ToolError && /wrote more than/.test(e.message);
+        if (keys.length === 1 || !tooLarge) keys.forEach((k) => fail(k, e));
+        else for (const k of keys) await cutKeep([k]).catch((err: unknown) => fail(k, err));
+      }
+    }
+  }
+
+  /**
+   * Purpose: run `fn`, an osmium run over the extract, when fewer than `CUTS_AT_ONCE` runs over it are under way,
+   * so tiles asked for over several gathering windows do not start a run each at the same time.
+   */
+  private async cutTurn<T>(extract: string, fn: () => Promise<T>): Promise<T> {
+    const runs = () => {
+      let r = this.cutRuns.get(extract);
+      if (!r) this.cutRuns.set(extract, (r = []));
+      return r;
+    };
+    while (runs().length >= CUTS_AT_ONCE) await Promise.race(runs());
+    const list = runs();
+    const p = fn();
+    const done = p.then(
+      () => undefined,
+      () => undefined,
     );
-    await this.kept?.put(projectId, "osm", key, xml);
-    return xml;
+    list.push(done);
+    void done.then(() => {
+      list.splice(list.indexOf(done), 1);
+      if (!list.length && this.cutRuns.get(extract) === list) this.cutRuns.delete(extract);
+    });
+    return p;
   }
 
   /**

@@ -17,11 +17,27 @@ export const INDICATORS = {
   fx: "PA.NUS.FCRF",
   /** GDP deflator (base year varies by country); the US series scales base-year dollars to today. */
   deflator: "NY.GDP.DEFL.ZS",
+  /** GDP in current local currency units: with `gdpUsd`, the World Bank's own conversion of the national accounts. */
+  gdpLcu: "NY.GDP.MKTP.CN",
+  /** GDP in current US$. */
+  gdpUsd: "NY.GDP.MKTP.CD",
 } as const;
+
+/** Years looked back over for a year that has both the PPP factor and the exchange rate. */
+const PRICE_YEARS = 25;
+
+/**
+ * Most the official exchange rate may differ from the World Bank's own conversion of the country's GDP (`gdpLcu`
+ * over `gdpUsd`, same year) before it is taken as not matching the PPP factor. Across the World Bank's countries
+ * the two agree within 25 % except where the exchange rate is in another currency unit (Syria's pound before the
+ * 2026 redenomination, Bulgaria's lev beside euro national accounts, Venezuela's bolivar) or national accounts in
+ * US dollars (Liberia, Somalia), or the official rate is not the one the economy trades at (Iran, Burundi).
+ */
+const FX_TOLERANCE = 1.25;
 
 export const ECONOMY_SOURCE = {
   name: "World Bank World Development Indicators",
-  note: "PPP conversion factor (PA.NUS.PPP), official exchange rate (PA.NUS.FCRF) and the US GDP deflator (NY.GDP.DEFL.ZS), latest year available.",
+  note: "PPP conversion factor (PA.NUS.PPP) and official exchange rate (PA.NUS.FCRF) of the latest year that has both, checked against GDP in local currency and in US$ (NY.GDP.MKTP.CN, NY.GDP.MKTP.CD) so both are in the same currency unit, and the US GDP deflator (NY.GDP.DEFL.ZS), latest year available.",
   licence: "CC BY 4.0",
   url: "https://data.worldbank.org/",
 } as const;
@@ -102,6 +118,16 @@ export interface CountryEconomy {
   country: WbCountry;
   ppp: IndicatorValue | null;
   fx: IndicatorValue | null;
+  /**
+   * Set when `ppp` or `fx` is not the World Bank's series as published, so both are in the same currency unit:
+   * what was changed and why (`consistentPrices`).
+   */
+  adjusted?: string;
+  /**
+   * True when `ppp` and `fx` were made consistent (`consistentPrices`). Figures a project kept before that are
+   * read again (`economyChecked`): they could be in two currency units (SYR-B7).
+   */
+  consistent?: true;
   /** US GDP deflator in the price base year and in the latest year available. */
   usDeflator: { base: IndicatorValue | null; latest: IndicatorValue | null };
   source: typeof ECONOMY_SOURCE;
@@ -149,6 +175,69 @@ export function namesCountry(body: string): boolean {
   }
 }
 
+/**
+ * Purpose: whether kept country figures (JSON of `CountryEconomy`) were made consistent, so they may be used as
+ * kept; figures kept before SYR-B7 was fixed are read again.
+ */
+export function economyChecked(body: string): boolean {
+  try {
+    return (JSON.parse(body) as { consistent?: unknown }).consistent === true;
+  } catch {
+    return false;
+  }
+}
+
+const sig = (v: number) => Number(v.toPrecision(4));
+
+/**
+ * Purpose: a PPP factor and an exchange rate that can be divided by each other: of the same year, and in the same
+ * currency unit. The World Bank takes the PPP factor from the national accounts and the official exchange rate
+ * from the IMF, and the two do not always follow a change of currency at the same time: for Syria the PPP factor
+ * is in the new pound of 2026 (8.08 per international $ in 2022) and the exchange rate still in the old one
+ * (2,505.7 per US$), which put the price level at 0.003 instead of about 0.2 and every locally priced cost about
+ * 100 times too low (SYR-B7). The latest year of each also differed by up to ten years (Yemen, Venezuela), across
+ * devaluations (Sudan's price level came out at 2.2).
+ * Inputs: the yearly values of the PPP factor, the official exchange rate and GDP in local currency and in US$.
+ * Output: the PPP factor and exchange rate of the latest year that has both (each one's latest when none does),
+ * and, when they were changed, why. Where the official rate differs from the World Bank's own conversion of the
+ * national accounts by more than `FX_TOLERANCE`, that conversion is used: it is in the PPP factor's currency
+ * unit, and at the rate the World Bank itself takes for the country. Where the national accounts are in US$
+ * (Liberia, Somalia), the PPP factor is turned into the exchange rate's currency instead.
+ */
+export function consistentPrices(
+  ppp: IndicatorValue[],
+  fx: IndicatorValue[],
+  gdpLcu: IndicatorValue[],
+  gdpUsd: IndicatorValue[],
+): { ppp: IndicatorValue | null; fx: IndicatorValue | null; adjusted?: string } {
+  const latest = (rows: IndicatorValue[]) =>
+    rows.reduce<IndicatorValue | null>((a, r) => (!a || r.year > a.year ? r : a), null);
+  const at = (rows: IndicatorValue[], year: number) => rows.find((r) => r.year === year)?.value;
+  const years = new Set(fx.filter((r) => r.value > 0).map((r) => r.year));
+  const year = latest(ppp.filter((r) => r.value > 0 && years.has(r.year)))?.year;
+  if (year === undefined) return { ppp: latest(ppp), fx: latest(fx) };
+  const p = at(ppp, year)!;
+  const f = at(fx, year)!;
+  const lcu = at(gdpLcu, year);
+  const usd = at(gdpUsd, year);
+  if (!lcu || !usd || lcu <= 0 || usd <= 0) return { ppp: { year, value: p }, fx: { year, value: f } };
+  const own = lcu / usd;
+  const ratio = f / own;
+  if (ratio <= FX_TOLERANCE && ratio >= 1 / FX_TOLERANCE)
+    return { ppp: { year, value: p }, fx: { year, value: f } };
+  if (Math.abs(own - 1) < 1e-6)
+    return {
+      ppp: { year, value: p * f },
+      fx: { year, value: f },
+      adjusted: `The World Bank keeps this country's national accounts and PPP factor in US$; the PPP factor (${sig(p)} US$ per international $, ${year}) is turned into local currency at the official exchange rate (${sig(f)}).`,
+    };
+  return {
+    ppp: { year, value: p },
+    fx: { year, value: own },
+    adjusted: `The official exchange rate (${sig(f)} per US$, ${year}) is ${sig(ratio)} times the World Bank's own conversion of the country's GDP (${sig(own)}), which is in the PPP factor's currency unit: a change of currency (a redenomination) or an official rate the economy does not trade at. That conversion is used.`,
+  };
+}
+
 @Injectable()
 export class EconomyService {
   constructor(
@@ -173,8 +262,8 @@ export class EconomyService {
   }
 
   /**
-   * Purpose: a country's PPP conversion factor and exchange rate, latest year, and the US GDP deflator in
-   * the price base year and the latest year.
+   * Purpose: a country's PPP conversion factor and exchange rate, of the same year and in the same currency unit
+   * (`consistentPrices`), and the US GDP deflator in the price base year and the latest year.
    * Inputs: ISO 3166-1 alpha-2 or alpha-3 code; price base year of the unit costs.
    */
   async economy(code: string, baseYear: number): Promise<CountryEconomy> {
@@ -183,16 +272,26 @@ export class EconomyService {
     const country = all.find((x) => x.iso3 === c || x.iso2 === c);
     if (!country) throw new WorldBankError("The World Bank has no data for this country", 404);
     const thisYear = new Date().getUTCFullYear();
-    const [ppp, fx, deflator] = await Promise.all([
-      this.worldBank.latest(country.iso3, INDICATORS.ppp),
-      this.worldBank.latest(country.iso3, INDICATORS.fx),
+    const from = thisYear - PRICE_YEARS;
+    const iso = country.iso3;
+    // GDP in both currencies only checks the other two: without it they are taken as published.
+    const soft = (p: Promise<IndicatorValue[]>) => p.catch(() => [] as IndicatorValue[]);
+    const [pppRows, fxRows, lcuRows, usdRows, deflator] = await Promise.all([
+      this.worldBank.range(iso, INDICATORS.ppp, from, thisYear),
+      this.worldBank.range(iso, INDICATORS.fx, from, thisYear),
+      soft(this.worldBank.range(iso, INDICATORS.gdpLcu, from, thisYear)),
+      soft(this.worldBank.range(iso, INDICATORS.gdpUsd, from, thisYear)),
       this.worldBank.range("USA", INDICATORS.deflator, baseYear, thisYear),
     ]);
+    // The United States has no official exchange rate in WDI: 1 US$ per US$.
+    const fxOf = fxRows.length || iso !== "USA" ? fxRows : pppRows.map((r) => ({ year: r.year, value: 1 }));
+    const { ppp, fx, adjusted } = consistentPrices(pppRows, fxOf, lcuRows, usdRows);
     return {
       country,
       ppp,
-      // The United States has no official exchange rate in WDI: 1 US$ per US$.
-      fx: fx ?? (country.iso3 === "USA" ? { year: ppp?.year ?? thisYear, value: 1 } : null),
+      fx: fx ?? (iso === "USA" ? { year: ppp?.year ?? thisYear, value: 1 } : null),
+      ...(adjusted ? { adjusted } : {}),
+      consistent: true,
       usDeflator: {
         base: deflator.find((d) => d.year === baseYear) ?? null,
         latest: deflator[deflator.length - 1] ?? null,

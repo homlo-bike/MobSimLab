@@ -24,7 +24,8 @@ import {
   tileBounds,
 } from "../src/geodata/dem-tiles";
 import { DemUploadError, resampleDem } from "../src/geodata/dem-upload";
-import { clipTo, GeodataReader, holds, railKind, toElement } from "../src/geodata/geodata-reader";
+import { ToolError } from "../src/geodata/osm-tools";
+import { clipTo, GeodataReader, holds, railKind, tileKey, toElement } from "../src/geodata/geodata-reader";
 import type { ProjectDataCache } from "../src/projects/data-cache";
 import type { Database } from "../src/db/database";
 import { bufferReader } from "../src/population/geotiff";
@@ -909,34 +910,170 @@ describe("cancelling an import's download", () => {
 });
 
 describe("street tiles cut from a project's import", () => {
+  /** A project data cache in memory, counting its reads and writes. */
+  const memoryKept = () => {
+    const store = new Map<string, string>();
+    const calls = { reads: 0, writes: 0 };
+    const kept = {
+      getMany: async (_p: string, _k: string, keys: readonly string[]) => {
+        calls.reads++;
+        return new Map(keys.flatMap((k) => (store.has(k) ? [[k, store.get(k)!] as const] : [])));
+      },
+      putMany: async (_p: string, _k: string, entries: readonly [string, string][]) => {
+        calls.writes++;
+        for (const [k, v] of entries) store.set(k, v);
+      },
+    } as unknown as ProjectDataCache;
+    return { store, calls, kept };
+  };
+  const cutter = () =>
+    vi.fn(async (_in: string, boxes: number[][]) => boxes.map((b) => `<osm box="${b.join(",")}"/>`));
+
   it("cuts a tile once and reads it from the project's data cache afterwards, also after a restart", async () => {
-    const filteredXml = vi.fn(async () => "<osm>streets</osm>");
+    const filteredXmlMany = cutter();
     const imports = {
       onChange: () => undefined,
       current: async () => ({ id: "run-1", bbox: [36, 33, 37, 34] }),
-      osmTools: { filteredXml },
+      osmTools: { filteredXmlMany },
       extractPath: () => "/data/extract.osm.pbf",
     } as unknown as GeodataService;
-    const store = new Map<string, string>();
-    const kept = {
-      get: async (_p: string, _k: string, key: string) => store.get(key) ?? null,
-      put: async (_p: string, _k: string, key: string, body: string) => void store.set(key, body),
-    } as unknown as ProjectDataCache;
+    const { kept } = memoryKept();
     const box: [number, number, number, number] = [36.2, 33.5, 36.22, 33.52];
+    const xml = `<osm box="${box.join(",")}"/>`;
     const one = new GeodataReader({} as Database, imports, kept);
-    expect(await one.tileXml("p1", "road", box)).toBe("<osm>streets</osm>");
-    expect(await one.tileXml("p1", "road", box)).toBe("<osm>streets</osm>");
+    expect(await one.tileXml("p1", "road", box)).toBe(xml);
+    expect(await one.tileXml("p1", "road", box)).toBe(xml);
     // The API started again: the tile is still kept with the project.
     const two = new GeodataReader({} as Database, imports, kept);
-    expect(await two.tileXml("p1", "road", box)).toBe("<osm>streets</osm>");
-    expect(filteredXml).toHaveBeenCalledTimes(1);
+    expect(await two.tileXml("p1", "road", box)).toBe(xml);
+    expect(filteredXmlMany).toHaveBeenCalledTimes(1);
     // Another kind of way in the same box is cut on its own.
     await two.tileXml("p1", "walk", box);
-    expect(filteredXml).toHaveBeenCalledTimes(2);
+    expect(filteredXmlMany).toHaveBeenCalledTimes(2);
+  });
+
+  it("reads and cuts tiles asked for together in one go each (SYR-B8)", async () => {
+    const filteredXmlMany = cutter();
+    const imports = {
+      onChange: () => undefined,
+      current: async () => ({ id: "run-1", bbox: [36, 33, 37, 34] }),
+      osmTools: { filteredXmlMany },
+      extractPath: () => "/data/extract.osm.pbf",
+    } as unknown as GeodataService;
+    const { kept, calls } = memoryKept();
+    const reader = new GeodataReader({} as Database, imports, kept);
+    const boxes = Array.from({ length: 250 }, (_, i): [number, number, number, number] => [
+      36 + i * 0.002,
+      33.5,
+      36.002 + i * 0.002,
+      33.502,
+    ]);
+    // 250 tiles, one of them twice: one read, three osmium runs of at most 100 tiles, one write each.
+    const got = await Promise.all([...boxes, boxes[0]!].map((b) => reader.tileXml("p1", "road", b)));
+    expect(got[0]).toBe(`<osm box="${boxes[0]!.join(",")}"/>`);
+    expect(got[250]).toBe(got[0]);
+    expect(got[249]).toBe(`<osm box="${boxes[249]!.join(",")}"/>`);
+    expect(filteredXmlMany.mock.calls.map((c) => c[1].length)).toEqual([100, 100, 50]);
+    expect(calls).toEqual({ reads: 1, writes: 3 });
+    // Asked for again: one read, nothing cut.
+    await Promise.all(boxes.map((b) => reader.tileXml("p1", "road", b)));
+    expect(calls).toEqual({ reads: 2, writes: 3 });
+    expect(filteredXmlMany).toHaveBeenCalledTimes(3);
+  });
+
+  it("fails only the tiles of an osmium run that failed", async () => {
+    const filteredXmlMany = vi.fn(async () => {
+      throw new Error("osmium failed");
+    });
+    const imports = {
+      onChange: () => undefined,
+      current: async () => ({ id: "run-1", bbox: [36, 33, 37, 34] }),
+      osmTools: { filteredXmlMany },
+      extractPath: () => "/data/extract.osm.pbf",
+    } as unknown as GeodataService;
+    const reader = new GeodataReader({} as Database, imports, memoryKept().kept);
+    await expect(reader.tileXml("p1", "road", [36.2, 33.5, 36.22, 33.52])).rejects.toThrow("osmium failed");
+  });
+
+  it("cuts the other tiles of a failed run one by one, and runs at most two cuts over an extract at once", async () => {
+    let running = 0;
+    let most = 0;
+    const filteredXmlMany = vi.fn(async (_in: string, boxes: number[][]) => {
+      running++;
+      most = Math.max(most, running);
+      await new Promise((r) => setTimeout(r, 30));
+      running--;
+      if (boxes.some((b) => b[0] === 36.5)) throw new ToolError("osmium wrote more than 268435456 bytes");
+      if (boxes.some((b) => b[0] === 36.9)) throw new ToolError("osmium took longer than 10 min");
+      return boxes.map((b) => `<osm box="${b.join(",")}"/>`);
+    });
+    const imports = {
+      onChange: () => undefined,
+      current: async () => ({ id: "run-1", bbox: [36, 33, 37, 34] }),
+      osmTools: { filteredXmlMany },
+      extractPath: () => "/data/extract.osm.pbf",
+    } as unknown as GeodataService;
+    const reader = new GeodataReader({} as Database, imports, memoryKept().kept);
+    const big: [number, number, number, number] = [36.5, 33.5, 36.52, 33.52];
+    const small: [number, number, number, number] = [36.2, 33.5, 36.22, 33.52];
+    const [a, b] = await Promise.allSettled([
+      reader.tileXml("p1", "road", big),
+      reader.tileXml("p1", "road", small),
+    ]);
+    expect(a.status).toBe("rejected");
+    expect(b).toEqual({ status: "fulfilled", value: `<osm box="${small.join(",")}"/>` });
+    // A failure the tiles share fails them all, without cutting each again.
+    const calls = filteredXmlMany.mock.calls.length;
+    const slow: [number, number, number, number] = [36.9, 33.5, 36.92, 33.52];
+    const other: [number, number, number, number] = [36.3, 33.5, 36.32, 33.52];
+    const both = await Promise.allSettled([
+      reader.tileXml("p1", "road", slow),
+      reader.tileXml("p1", "road", other),
+    ]);
+    expect(both.map((r) => r.status)).toEqual(["rejected", "rejected"]);
+    expect(filteredXmlMany.mock.calls.length).toBe(calls + 1);
+    // Tiles asked for over several gathering windows: never more than two runs at once.
+    const boxes = Array.from({ length: 8 }, (_, i): [number, number, number, number] => [
+      36.6 + i * 0.01,
+      33.5,
+      36.61 + i * 0.01,
+      33.51,
+    ]);
+    most = 0;
+    await Promise.all(
+      boxes.map(async (bx, i) => {
+        await new Promise((r) => setTimeout(r, i * 25));
+        return reader.tileXml("p1", "road", bx);
+      }),
+    );
+    expect(most).toBeLessThanOrEqual(2);
+  });
+
+  it("keeps a tile under its extract's version, so a tile of an extract that changed is cut again (SYR-B8)", () => {
+    const box = [36.2, 33.5, 36.22, 33.52];
+    expect(tileKey({ id: "run-1", stats: {} }, "road", box)).toBe("import:run-1:road:36.2,33.5,36.22,33.52");
+    // An import that followed its area before extractAt was kept: its follow time.
+    expect(tileKey({ id: "run-1", stats: { followedAt: "2026-12-29T15:00:00.000Z" } }, "road", box)).toBe(
+      "import:run-1@2026-12-29T15:00:00.000Z:road:36.2,33.5,36.22,33.52",
+    );
+    // A follow that left the extract as it was keeps the tiles: extractAt stays.
+    expect(
+      tileKey(
+        {
+          id: "run-1",
+          stats: { followedAt: "2026-12-29T16:00:00.000Z", extractAt: "2026-12-29T14:46:11.000Z" },
+        },
+        "road",
+        box,
+      ),
+    ).toBe("import:run-1@2026-12-29T14:46:11.000Z:road:36.2,33.5,36.22,33.52");
+    expect(tileKey({ id: "run-1", stats: { extractAt: "2026-12-29T14:46:11.000Z" } }, "road", box)).toBe(
+      "import:run-1@2026-12-29T14:46:11.000Z:road:36.2,33.5,36.22,33.52",
+    );
   });
 
   it("leaves railways outside the import's polygons to the live source, and streets as imported", async () => {
-    const filteredXml = vi.fn(async () => "<osm/>");
+    const filteredXmlMany = vi.fn(async (_in: string, boxes: number[][]) => boxes.map(() => "<osm/>"));
     // Two city polygons far apart: the import's bounds span the country between them.
     const square = (w: number, s: number) => ({
       id: `a${w}`,
@@ -957,7 +1094,7 @@ describe("street tiles cut from a project's import", () => {
         bbox: [36, 33, 38.2, 36.2],
         options: { area: [square(36, 33), square(38, 36)] },
       }),
-      osmTools: { filteredXml },
+      osmTools: { filteredXmlMany },
       extractPath: () => "/data/extract.osm.pbf",
     } as unknown as GeodataService;
     const reader = new GeodataReader({} as Database, imports);

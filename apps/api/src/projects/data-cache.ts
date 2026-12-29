@@ -247,7 +247,9 @@ async function otherCountryCode(
  * the code asked with. The project's area look-up keeps a country's figures under its alpha-3 code while a tool
  * may ask with the alpha-2 one (Calendar and years), and the other way round: without this, a project opened
  * from a `.mslab` file asked the provider again for figures it already held, and showed US$ when the World Bank
- * could not be reached (MSL-1). Inputs: the project (null: read live), the code, the key of a code, the live read.
+ * could not be reached (MSL-1). Inputs: the project (null: read live), the code, the key of a code, the live read,
+ * and whether a kept answer is still usable (one that is not is read live again and replaced; it is used only
+ * when the live read fails).
  */
 export async function keptCountryFact<T>(
   kept: ProjectDataCache | undefined,
@@ -255,13 +257,27 @@ export async function keptCountryFact<T>(
   code: string,
   keyOf: (code: string) => string,
   live: () => Promise<T>,
+  usable: (body: string) => boolean = () => true,
 ): Promise<T> {
   if (!projectId || !kept) return live();
   const own = await kept.get(projectId, "facts", keyOf(code));
-  if (own !== null) return JSON.parse(own) as T;
+  if (own !== null && usable(own)) return JSON.parse(own) as T;
   const other = await otherCountryCode(kept, projectId, code);
   const theirs = other ? await kept.get(projectId, "facts", keyOf(other)) : null;
-  if (theirs !== null) return JSON.parse(theirs) as T;
-  const r = await kept.through(projectId, "facts", keyOf(code), async () => JSON.stringify(await live()));
-  return JSON.parse(r.body) as T;
+  if (theirs !== null && usable(theirs)) return JSON.parse(theirs) as T;
+  const stale = own ?? theirs;
+  try {
+    const r = await kept.through(
+      projectId,
+      "facts",
+      keyOf(code),
+      async () => JSON.stringify(await live()),
+      usable,
+    );
+    return JSON.parse(r.body) as T;
+  } catch (e) {
+    // Offline, the figures kept before are better than none.
+    if (stale !== null) return JSON.parse(stale) as T;
+    throw e;
+  }
 }
