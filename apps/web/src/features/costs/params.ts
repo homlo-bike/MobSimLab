@@ -65,8 +65,3 @@ function pick(prefs: PreferencesDoc["values"] | undefined, id: string): number |
   const v = prefs?.[id];
   return typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : undefined;
 }
-
-/** Purpose: the modes a parameter has its own library value for (besides "*"). */
-export function paramModes(key: string): string[] {
-  return Object.keys(PARAMS[key]?.values ?? {}).filter((m) => m !== "*");
-}

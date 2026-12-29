@@ -82,7 +82,6 @@ export const serviceSchema = z.object({
       ["16:00", "19:00"],
     ]),
 });
-export type Service = z.infer<typeof serviceSchema>;
 
 export const lineSchema = z.object({
   id,

@@ -6,8 +6,6 @@ import type { Bundle } from "./bundle";
 export type Mode = "car" | "transit" | "walk" | "cycle";
 export const MODES: Mode[] = ["transit", "car", "walk", "cycle"];
 export type Purpose = "hbw" | "hbe" | "hbo" | "nhb";
-export const PURPOSES: Purpose[] = ["hbw", "hbe", "hbo", "nhb"];
-export type Period = "am" | "md" | "pm" | "ev" | "nt";
 
 /** What the worker reports while a demand run goes (worker `demand/model.py` `Reporter`). */
 export interface DemandStep {

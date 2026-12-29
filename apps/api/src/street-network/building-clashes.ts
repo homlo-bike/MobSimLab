@@ -39,7 +39,6 @@ export const clashBody = z.strictObject({
   items: z.array(clashItem).max(5_000),
   near_m: z.number().min(0).max(50).optional(),
 });
-export type ClashBody = z.infer<typeof clashBody>;
 
 /** Metres per degree of latitude (WGS 84 mean). */
 const M_PER_DEG = 111_320;

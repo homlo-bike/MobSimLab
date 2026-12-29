@@ -30,7 +30,7 @@ import { engineLines } from "../railways/serviceLines";
 import type { Network } from "../railways/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { demandValue } from "./params";
-import { type DemandZone, type ZoneField, type ZoneValues, zoneCentre, zoneKm2 } from "./zones";
+import { type DemandZone, type ZoneField, zoneCentre, zoneKm2 } from "./zones";
 
 export type PeriodId = "am" | "md" | "pm" | "ev";
 export const PERIOD_IDS: PeriodId[] = ["am", "md", "pm", "ev"];
@@ -491,12 +491,6 @@ export function estimateZones(input: EstimateInput): Estimated {
   if (uncovered) notes.push({ key: "dem.note.uncovered", vars: { count: uncovered } });
   if (noPeople) notes.push({ key: "dem.note.noPeople", vars: { count: noPeople } });
   return { zones: out, sources, notes };
-}
-
-/** Purpose: whether a value is the planner's own (a number given for a zone). */
-export function ownValue(v: ZoneValues, key: ZoneField): boolean {
-  const n = v[key];
-  return typeof n === "number" && Number.isFinite(n);
 }
 
 /** The country's money figures for the demand model. */

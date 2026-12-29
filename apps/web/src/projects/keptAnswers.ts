@@ -6,7 +6,6 @@
  * network on every visit (bug 14). A calculation whose inputs changed has another fingerprint and is worked out
  * again (then kept and saved for the next time).
  */
-import { useEffect, useState } from "react";
 import type { ResultsApi } from "./results";
 
 /** Most characters of answers kept in memory (about 128 MB in the browser's UTF-16 strings). */
@@ -220,20 +219,6 @@ export function answersReady(): Promise<void> {
       p.done = true;
     });
   return p.ready;
-}
-
-/** Purpose: whether the open project's saved answers were read (they are read when first asked for). */
-export function useAnswersReady(): boolean {
-  const [ready, setReady] = useState(() => !open || open.done);
-  useEffect(() => {
-    if (ready) return;
-    let live = true;
-    void answersReady().then(() => live && setReady(true));
-    return () => {
-      live = false;
-    };
-  }, [ready]);
-  return ready;
 }
 
 /** Purpose: forget every kept answer and the open project (tests). */
