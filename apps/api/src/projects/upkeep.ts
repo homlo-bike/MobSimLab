@@ -38,7 +38,9 @@ export async function purgeBinnedProjects(
   for (;;) {
     const { rows } = await sql<{ id: string }>`
       DELETE FROM project.project
-      WHERE id IN (
+      -- Checked again on the row itself: a project restored (ProjectsService.restore) while this statement waited
+      -- for its row lock is left alone, which the subquery's earlier snapshot alone would not do.
+      WHERE deleted_at IS NOT NULL AND deleted_at < now() - make_interval(days => ${days}) AND id IN (
         SELECT id FROM project.project
         WHERE deleted_at IS NOT NULL AND deleted_at < now() - make_interval(days => ${days})
         ORDER BY deleted_at

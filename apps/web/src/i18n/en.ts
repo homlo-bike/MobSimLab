@@ -194,6 +194,11 @@ export const en = {
   "home.copyFailed": "Could not copy {name}: {reason}",
   "home.archivedNotice": "Archived {name}. Find it under Archived.",
   "home.deletedNotice": "Moved {name} to the bin.",
+  "home.bin": "Bin",
+  "home.binNote": "Projects you own and delete stay here for 30 days. Then they are removed for good.",
+  "home.binUntil": "Removed for good on {date}.",
+  "home.restore": "Restore",
+  "home.restoredNotice": "Restored {name}.",
 
   "menu.open": "Open",
   "menu.rename": "Rename",

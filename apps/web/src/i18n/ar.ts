@@ -192,6 +192,11 @@ export const ar: Messages = {
   "home.copyFailed": "تعذّر نسخ {name}: {reason}",
   "home.archivedNotice": "تمت أرشفة {name}. تجده ضمن المؤرشفة.",
   "home.deletedNotice": "تم نقل {name} إلى سلة المهملات.",
+  "home.bin": "سلة المهملات",
+  "home.binNote": "تبقى المشاريع التي تملكها وتحذفها هنا لمدة 30 يومًا، ثم تُزال نهائيًا.",
+  "home.binUntil": "تُزال نهائيًا في {date}.",
+  "home.restore": "استعادة",
+  "home.restoredNotice": "تمت استعادة {name}.",
 
   "menu.open": "فتح",
   "menu.rename": "إعادة تسمية",

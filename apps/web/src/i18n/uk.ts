@@ -196,6 +196,11 @@ export const uk: Messages = {
   "home.copyFailed": "Не вдалося скопіювати {name}: {reason}",
   "home.archivedNotice": "Заархівовано: {name}. Шукайте в розділі «В архіві».",
   "home.deletedNotice": "Переміщено до кошика: {name}.",
+  "home.bin": "Кошик",
+  "home.binNote": "Ваші проєкти, які ви видалили, зберігаються тут 30 днів. Потім їх буде видалено назавжди.",
+  "home.binUntil": "Буде видалено назавжди {date}.",
+  "home.restore": "Відновити",
+  "home.restoredNotice": "Відновлено: {name}.",
 
   "menu.open": "Відкрити",
   "menu.rename": "Перейменувати",

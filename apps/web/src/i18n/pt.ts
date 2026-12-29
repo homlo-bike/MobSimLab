@@ -196,6 +196,12 @@ export const pt: Messages = {
   "home.copyFailed": "Não foi possível copiar {name}: {reason}",
   "home.archivedNotice": "{name} foi arquivado. Ele está em Arquivados.",
   "home.deletedNotice": "{name} foi movido para a lixeira.",
+  "home.bin": "Lixeira",
+  "home.binNote":
+    "Os projetos que são seus e que você exclui ficam aqui por 30 dias. Depois disso, são removidos para sempre.",
+  "home.binUntil": "Será removido para sempre em {date}.",
+  "home.restore": "Restaurar",
+  "home.restoredNotice": "{name} foi restaurado.",
 
   "menu.open": "Abrir",
   "menu.rename": "Renomear",

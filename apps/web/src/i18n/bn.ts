@@ -196,6 +196,12 @@ export const bn: Messages = {
   "home.copyFailed": "{name} অনুলিপি করা যায়নি: {reason}",
   "home.archivedNotice": "{name} আর্কাইভ করা হয়েছে। আর্কাইভ করা-তে খুঁজুন।",
   "home.deletedNotice": "{name} রিসাইকেল বিনে সরানো হয়েছে।",
+  "home.bin": "রিসাইকেল বিন",
+  "home.binNote":
+    "আপনার মালিকানাধীন যে প্রকল্পগুলি আপনি মুছে ফেলেন সেগুলি এখানে ৩০ দিন থাকে। তারপর সেগুলি স্থায়ীভাবে সরিয়ে ফেলা হয়।",
+  "home.binUntil": "{date} তারিখে স্থায়ীভাবে সরানো হবে।",
+  "home.restore": "পুনরুদ্ধার করুন",
+  "home.restoredNotice": "{name} পুনরুদ্ধার করা হয়েছে।",
 
   "menu.open": "খুলুন",
   "menu.rename": "নাম বদলান",

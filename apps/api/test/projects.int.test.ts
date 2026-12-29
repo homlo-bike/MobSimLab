@@ -1,7 +1,9 @@
+import { randomUUID } from "node:crypto";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AppConfig } from "../src/config/env";
+import { BIN_DAYS } from "../src/projects/upkeep";
 import { MAX_OPEN_RUNS_PER_USER } from "../src/simulation/runs.service";
 import { readZip } from "../src/tool-runner/zip.mts";
 import { createApp, testConfig } from "./support/app";
@@ -696,6 +698,46 @@ describe("projects", () => {
       "project.unarchived",
       "project.deleted",
     ]);
+    expect(verify.rows[0]?.broken).toBeNull();
+  });
+
+  it("keeps a deleted project in its Owner's bin and lets the Owner bring it back", async () => {
+    const binIds = async (who: string) =>
+      (await as(who).get("/api/projects?bin=true")).body.projects.map((p: { id: string }) => p.id);
+    const bin = (await as("alice").get("/api/projects?bin=true")).body.projects;
+    // Newest deletion first: Lakeside, then any project an earlier test deleted.
+    expect(bin[0]).toMatchObject({ id: lakeside, name: "Lakeside 2030", myRole: "owner" });
+    // The date the delete dialog promises: BIN_DAYS after the deletion, when the upkeep removes it for good.
+    expect((Date.parse(bin[0].purgeAt) - Date.parse(bin[0].deletedAt)) / 86_400_000).toBe(BIN_DAYS);
+    // Only the Owner sees it there and brings it back: a member gets 403, someone without access 404, even though
+    // the project is public (left public by the visibility test), so its being in the bin does not show.
+    expect(await binIds("bob")).not.toContain(lakeside);
+    expect((await as("bob").post(`/api/projects/${lakeside}/restore`)).status).toBe(403);
+    expect((await as("carol").post(`/api/projects/${lakeside}/restore`)).status).toBe(404);
+    expect((await as("alice").get(`/api/projects/${lakeside}`)).status).toBe(404);
+
+    const back = await as("alice").post(`/api/projects/${lakeside}/restore`);
+    expect(back.status).toBe(200);
+    expect(back.body.project).toMatchObject({ id: lakeside, name: "Lakeside 2030", archivedAt: null });
+    expect(await binIds("alice")).not.toContain(lakeside);
+    expect((await as("bob").get(`/api/projects/${lakeside}`)).status).toBe(200);
+    expect((await as("bob").get("/api/projects")).body.projects.map((p: { id: string }) => p.id)).toContain(
+      lakeside,
+    );
+    // A project that is not in the bin, and one that does not exist.
+    expect((await as("alice").post(`/api/projects/${lakeside}/restore`)).status).toBe(409);
+    expect((await as("alice").post(`/api/projects/${randomUUID()}/restore`)).status).toBe(404);
+
+    const sql = await db.superuser();
+    const { rows } = await sql.query<{ action: string }>(
+      "SELECT action FROM audit.record WHERE chain = $1 ORDER BY seq DESC LIMIT 2",
+      [`project:${lakeside}`],
+    );
+    const verify = await sql.query<{ broken: string | null }>("SELECT audit.verify($1) AS broken", [
+      `project:${lakeside}`,
+    ]);
+    await sql.end();
+    expect(rows.map((r) => r.action)).toEqual(["project.restored", "project.deleted"]);
     expect(verify.rows[0]?.broken).toBeNull();
   });
 

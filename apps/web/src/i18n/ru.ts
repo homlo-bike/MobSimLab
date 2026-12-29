@@ -195,6 +195,11 @@ export const ru: Messages = {
   "home.copyFailed": "Не удалось скопировать {name}: {reason}",
   "home.archivedNotice": "«{name}» перемещён в архив. Он находится в разделе «В архиве».",
   "home.deletedNotice": "«{name}» перемещён в корзину.",
+  "home.bin": "Корзина",
+  "home.binNote": "Ваши проекты, которые вы удалили, хранятся здесь 30 дней. Затем они удаляются навсегда.",
+  "home.binUntil": "Будет удалён навсегда {date}.",
+  "home.restore": "Восстановить",
+  "home.restoredNotice": "«{name}» восстановлен.",
 
   "menu.open": "Открыть",
   "menu.rename": "Переименовать",

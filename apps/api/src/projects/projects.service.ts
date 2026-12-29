@@ -41,6 +41,7 @@ import { OTHER_PROJECTS_KIND, otherProjectsAsSeen } from "./other-projects-acces
 import type { VersionStats } from "./drawing-versions";
 import type { ValueState } from "./value-history";
 import { checkTokenProject, grantTokenProject, narrowToToken } from "../iam/api-tokens";
+import { BIN_DAYS } from "./upkeep";
 
 /** Who is acting, with what they need for the audit record. */
 export interface ProjectActor {
@@ -95,6 +96,14 @@ export interface ProjectSummary {
    * Schematic tab has drawn lines.
    */
   thumb: SchematicThumb | null;
+}
+
+/** A project in the bin, as its Owner sees it on the projects home's Bin. */
+export interface BinnedProject extends ProjectSummary {
+  /** When the project was moved to the bin. */
+  deletedAt: string;
+  /** When the hourly upkeep removes it for good (BIN_DAYS after deletedAt), unless it is restored first. */
+  purgeAt: string;
 }
 
 /** A small picture of the schematic network: its lines as polylines in a `w` × `h` box. */
@@ -719,8 +728,78 @@ export class ProjectsService {
   }
 
   /**
+   * Purpose: the projects in the bin that the caller may bring back: the ones they own, newest deletion first.
+   * Output: each with when it was deleted and when it is removed for good (upkeep.ts, BIN_DAYS).
+   */
+  async listBin(actor: ProjectActor): Promise<BinnedProject[]> {
+    // Held to the agent's and token's projects in the query, before the limit, as in `list`.
+    const seen = narrowToToken(agentProjectFilter());
+    const rows = await this.baseQuery(this.db, true)
+      .innerJoin("project.member as me", (j) =>
+        j.onRef("me.project_id", "=", "p.id").on("me.user_id", "=", actor.userId).on("me.role", "=", "owner"),
+      )
+      .select(["me.role as my_role", "p.deleted_at"])
+      .$if(seen !== null && "only" in seen, (q) =>
+        q.where("p.id", "in", [...(seen as { only: string[] }).only, NO_PROJECT]),
+      )
+      .$if(seen !== null && "except" in seen, (q) =>
+        q.where("p.id", "not in", (seen as { except: string[] }).except),
+      )
+      .orderBy("p.deleted_at", "desc")
+      .limit(500)
+      .execute();
+    return rows.flatMap((r) => {
+      const role = effectiveRole(actor.role, r.my_role);
+      if (!role || !allows(role, "manage") || !r.deleted_at) return [];
+      const purgeAt = new Date(r.deleted_at.getTime() + BIN_DAYS * 24 * 3600 * 1000);
+      return [
+        {
+          ...this.summary(r, role, false, actor.role),
+          deletedAt: r.deleted_at.toISOString(),
+          purgeAt: purgeAt.toISOString(),
+        },
+      ];
+    });
+  }
+
+  /**
+   * Purpose: bring a project back from the bin, as it was when it was deleted (still archived if it was). Owners
+   * only, as for deleting. 404 when the project is gone (or the caller may not read it), 409 when it is not in the
+   * bin. Side effects: clears deleted_at; audit `project.restored`.
+   */
+  async restore(actor: ProjectActor, id: string): Promise<ProjectSummary> {
+    await this.db.transaction().execute(async (tx) => {
+      // A binned project is a 404 to anyone who is not a member: once out of the bin, a public one would give them
+      // viewer access and a 403, which would tell them the id is a project in the bin.
+      const binned = await tx
+        .selectFrom("project.project as p")
+        .leftJoin("project.member as me", (j) =>
+          j.onRef("me.project_id", "=", "p.id").on("me.user_id", "=", actor.userId),
+        )
+        .select(["p.deleted_at", "me.role"])
+        .where("p.id", "=", id)
+        .executeTakeFirst();
+      if (binned?.deleted_at && !binned.role) throw new NotFoundException("project not found");
+      // Taken out of the bin first, so `load` (which never sees binned projects) checks the caller's role; a
+      // refusal rolls the change back. The row lock also holds off the upkeep's purge until this commits.
+      const back = await tx
+        .updateTable("project.project")
+        .set({ deleted_at: null })
+        .where("id", "=", id)
+        .where("deleted_at", "is not", null)
+        .returning("name")
+        .executeTakeFirst();
+      await this.load(actor, id, "manage", tx, true);
+      if (!back) throw new ConflictException("project is not in the bin");
+      await this.log(actor, id, "project.restored", null, { name: back.name }, tx);
+    });
+    await this.listsChanged(id);
+    return this.get(actor, id);
+  }
+
+  /**
    * Purpose: move a project to the bin, for everyone. Owners only; the caller must type the project name.
-   * Side effects: sets deleted_at (a purge job removes binned projects after 30 days); audit `project.deleted`.
+   * Side effects: sets deleted_at (upkeep.ts removes binned projects after BIN_DAYS; `restore` brings one back); audit `project.deleted`.
    */
   async remove(actor: ProjectActor, id: string, confirmName: string): Promise<void> {
     await this.db.transaction().execute(async (tx) => {
@@ -1016,7 +1095,8 @@ export class ProjectsService {
     return this.proposalService.agentProposalPart(actor, id, proposalId, kind);
   }
 
-  private baseQuery(db: Database = this.db) {
+  /** The projects with their owner and card fields; `binned` selects the ones in the bin instead of the others. */
+  private baseQuery(db: Database = this.db, binned = false) {
     return db
       .selectFrom("project.project as p")
       .innerJoin("project.member as o", (j) =>
@@ -1046,7 +1126,7 @@ export class ProjectsService {
           "thumb",
         ),
       ])
-      .where("p.deleted_at", "is", null);
+      .where("p.deleted_at", binned ? "is not" : "is", null);
   }
 
   /**

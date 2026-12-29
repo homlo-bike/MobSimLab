@@ -197,6 +197,12 @@ export const fr: Messages = {
   "home.copyFailed": "Impossible de copier {name} : {reason}",
   "home.archivedNotice": "{name} archivé. Vous le trouverez dans Archivés.",
   "home.deletedNotice": "{name} placé dans la corbeille.",
+  "home.bin": "Corbeille",
+  "home.binNote":
+    "Les projets dont vous êtes propriétaire et que vous supprimez restent ici 30 jours. Ils sont ensuite supprimés définitivement.",
+  "home.binUntil": "Supprimé définitivement le {date}.",
+  "home.restore": "Restaurer",
+  "home.restoredNotice": "{name} restauré.",
 
   "menu.open": "Ouvrir",
   "menu.rename": "Renommer",

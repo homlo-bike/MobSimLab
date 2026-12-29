@@ -196,6 +196,12 @@ export const hi: Messages = {
   "home.copyFailed": "{name} की प्रति नहीं बन सकी: {reason}",
   "home.archivedNotice": "{name} संग्रहीत किया गया। इसे संग्रहीत में देखें।",
   "home.deletedNotice": "{name} को रीसायकल बिन में भेजा गया।",
+  "home.bin": "रीसायकल बिन",
+  "home.binNote":
+    "आपके स्वामित्व वाले जिन प्रोजेक्ट को आप हटाते हैं, वे यहाँ 30 दिन तक रहते हैं। फिर वे हमेशा के लिए हटा दिए जाते हैं।",
+  "home.binUntil": "{date} को हमेशा के लिए हटाया जाएगा।",
+  "home.restore": "पुनर्स्थापित करें",
+  "home.restoredNotice": "{name} पुनर्स्थापित किया गया।",
 
   "menu.open": "खोलें",
   "menu.rename": "नाम बदलें",

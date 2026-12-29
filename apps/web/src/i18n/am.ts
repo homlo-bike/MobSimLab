@@ -192,6 +192,11 @@ export const am: Messages = {
   "home.copyFailed": "{name} መቅዳት አልተቻለም፦ {reason}",
   "home.archivedNotice": "{name} በማህደር ተቀምጧል። በማህደር የተቀመጡ ስር ያግኙት።",
   "home.deletedNotice": "{name} ወደ መጣያ ተወስዷል።",
+  "home.bin": "መጣያ",
+  "home.binNote": "የእርስዎ የሆኑና የሰረዟቸው ፕሮጀክቶች እዚህ ለ30 ቀናት ይቆያሉ። ከዚያም ለዘለቄታው ይወገዳሉ።",
+  "home.binUntil": "በ{date} ለዘለቄታው ይወገዳል።",
+  "home.restore": "መልስ",
+  "home.restoredNotice": "{name} ተመልሷል።",
 
   "menu.open": "ክፈት",
   "menu.rename": "እንደገና ሰይም",

@@ -105,6 +105,12 @@ export interface ValueHistoryEntry {
   fromFile?: boolean;
 }
 
+/** A project in the bin, as its Owner sees it: when it was deleted and when it is removed for good. */
+export interface BinnedProject extends Project {
+  deletedAt: string;
+  purgeAt: string;
+}
+
 /** Where a project shows on the projects home. */
 export type Shelf = "mine" | "shared" | "viewOnly" | "public";
 
@@ -242,6 +248,11 @@ export function projectsApi(csrf: string) {
         (r) => r.project,
       ),
     remove: (id: string, confirmName: string) => send<{ ok: true }>("DELETE", one(id), csrf, { confirmName }),
+    /** The projects in the bin the caller owns, newest deletion first. */
+    listBin: () => get<{ projects: BinnedProject[] }>(`${base}?bin=true`).then((r) => r.projects),
+    /** Bring a project back from the bin (Owners only). */
+    restore: (id: string) =>
+      send<{ project: Project }>("POST", `${one(id)}/restore`, csrf).then((r) => r.project),
     members: (id: string) => get<{ members: Member[] }>(`${one(id)}/members`).then((r) => r.members),
     /** People of this instance to suggest while the Owner types (at least 2 characters), at most 8. */
     memberSuggestions: (id: string, q: string) =>

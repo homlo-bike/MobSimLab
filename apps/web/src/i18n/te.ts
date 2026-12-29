@@ -196,6 +196,12 @@ export const te: Messages = {
   "home.copyFailed": "{name} కాపీ చేయలేకపోయాం: {reason}",
   "home.archivedNotice": "{name} ఆర్కైవ్ చేయబడింది. దాన్ని ఆర్కైవ్ చేసినవిలో కనుగొనండి.",
   "home.deletedNotice": "{name} చెత్తబుట్టకు తరలించబడింది.",
+  "home.bin": "చెత్తబుట్ట",
+  "home.binNote":
+    "మీకు చెందిన, మీరు తొలగించిన ప్రాజెక్టులు ఇక్కడ 30 రోజులు ఉంటాయి. ఆ తర్వాత అవి శాశ్వతంగా తొలగించబడతాయి.",
+  "home.binUntil": "{date}న శాశ్వతంగా తొలగించబడుతుంది.",
+  "home.restore": "పునరుద్ధరించు",
+  "home.restoredNotice": "{name} పునరుద్ధరించబడింది.",
 
   "menu.open": "తెరవండి",
   "menu.rename": "పేరు మార్చండి",

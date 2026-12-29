@@ -195,6 +195,12 @@ export const kk: Messages = {
   "home.copyFailed": "{name} көшірілмеді: {reason}",
   "home.archivedNotice": "{name} мұрағатталды. Оны Мұрағатталған бөлімінен табыңыз.",
   "home.deletedNotice": "{name} себетке жылжытылды.",
+  "home.bin": "Себет",
+  "home.binNote":
+    "Сізге тиесілі және сіз жойған жобалар мұнда 30 күн сақталады. Содан кейін біржола жойылады.",
+  "home.binUntil": "{date} күні біржола жойылады.",
+  "home.restore": "Қалпына келтіру",
+  "home.restoredNotice": "{name} қалпына келтірілді.",
 
   "menu.open": "Ашу",
   "menu.rename": "Атын өзгерту",

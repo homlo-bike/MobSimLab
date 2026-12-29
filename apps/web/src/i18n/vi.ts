@@ -195,6 +195,11 @@ export const vi: Messages = {
   "home.copyFailed": "Không thể sao chép {name}: {reason}",
   "home.archivedNotice": "Đã lưu trữ {name}. Tìm trong mục Đã lưu trữ.",
   "home.deletedNotice": "Đã chuyển {name} vào thùng rác.",
+  "home.bin": "Thùng rác",
+  "home.binNote": "Các dự án của bạn mà bạn xóa được giữ ở đây 30 ngày. Sau đó chúng bị xóa vĩnh viễn.",
+  "home.binUntil": "Bị xóa vĩnh viễn vào {date}.",
+  "home.restore": "Khôi phục",
+  "home.restoredNotice": "Đã khôi phục {name}.",
 
   "menu.open": "Mở",
   "menu.rename": "Đổi tên",

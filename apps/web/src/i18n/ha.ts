@@ -195,6 +195,12 @@ export const ha: Messages = {
   "home.copyFailed": "An kasa kwafin {name}: {reason}",
   "home.archivedNotice": "An ajiye {name}. Nemo shi ƙarƙashin An ajiye.",
   "home.deletedNotice": "An mayar da {name} cikin kwandon shara.",
+  "home.bin": "Kwandon shara",
+  "home.binNote":
+    "Ayyukan da kake da su kuma ka share suna zama a nan na kwanaki 30. Sannan a cire su gaba ɗaya.",
+  "home.binUntil": "Za a cire shi gaba ɗaya a {date}.",
+  "home.restore": "Dawo da shi",
+  "home.restoredNotice": "An dawo da {name}.",
 
   "menu.open": "Buɗe",
   "menu.rename": "Sake suna",
