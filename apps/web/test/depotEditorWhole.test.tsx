@@ -635,6 +635,35 @@ describe("Depot editor, whole panel", () => {
     await waitFor(() => expect(layout).toHaveProperty("disabled", false));
   });
 
+  it("keeps a failed job's error when the check of an earlier change ends just after it", async () => {
+    const seen: string[] = [];
+    function Errors() {
+      for (const e of useConsoleEntries())
+        if (e.kind === "error" && !seen.includes(e.text)) seen.push(e.text);
+      return null;
+    }
+    const engine = fakeEngine();
+    vi.mocked(engine.generate).mockImplementation(() => {
+      throw new Error("layout broke");
+    });
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <Errors />
+        <Harness engine={engine} map={fakeMap().map} docs={[]} start={[depot()]} />
+      </MessageConsoleProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /North/ }));
+    const layout = screen.getByRole("button", { name: /Lay out again/ });
+    await waitFor(() => expect(layout).toHaveProperty("disabled", false));
+    // A change starts the check, which waits a moment; the layout starts right after it and fails.
+    fireEvent.click(screen.getByRole("checkbox", { name: "BRT" }));
+    fireEvent.click(layout);
+    // Hold the page as a busy machine does, so the check (which works) ends in the same turn as the failed layout.
+    const until = Date.now() + 400;
+    while (Date.now() < until);
+    await waitFor(() => expect(seen).toContain("Depot layout failed: layout broke"));
+  });
+
   it("says so when the depot layout module does not load", async () => {
     const seen: string[] = [];
     function Errors() {

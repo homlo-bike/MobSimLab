@@ -117,8 +117,11 @@ export function DepotEditor({
   const [tool, setTool] = useState<Tool>({ kind: "idle" });
   const [laneId, setLaneId] = useState<string | null>(null);
   const [engine, setEngine] = useState<DepotEngine | null>(null);
-  // What failed, as the console message naming it, and the engine's words.
-  const [error, setError] = useState<{ key: MessageKey; text: string } | null>(null);
+  // What failed, as the console message naming it, and the engine's words: the check that runs after each change
+  // and the job the planner started (or loading the module) apart, so that one ending well does not hide the
+  // other's failure. The check runs on a timer of its own and can end just after a job has failed.
+  const [checkError, setCheckError] = useState<{ key: MessageKey; text: string } | null>(null);
+  const [jobError, setJobError] = useState<{ key: MessageKey; text: string } | null>(null);
   const [report, setReport] = useState<Report | null>(null);
   const [layoutIssues, setLayoutIssues] = useState<Issue[]>([]);
   const [sizing, setSizing] = useState<Sizing | null>(null);
@@ -140,7 +143,7 @@ export function DepotEditor({
     let alive = true;
     loadEngine()
       .then((e) => alive && setEngine(e))
-      .catch((err) => alive && setError({ key: "depot.failed.load", text: engineErrorText(err) }));
+      .catch((err) => alive && setJobError({ key: "depot.failed.load", text: engineErrorText(err) }));
     return () => {
       alive = false;
     };
@@ -175,9 +178,9 @@ export function DepotEditor({
           (r) => {
             if (!live) return;
             setReport(r);
-            setError(null);
+            setCheckError(null);
           },
-          (err: unknown) => live && setError({ key: "depot.failed", text: engineErrorText(err) }),
+          (err: unknown) => live && setCheckError({ key: "depot.failed", text: engineErrorText(err) }),
         );
     }, 250);
     return () => {
@@ -259,9 +262,9 @@ export function DepotEditor({
     setTimeout(async () => {
       try {
         await job();
-        setError(null);
+        setJobError(null);
       } catch (err) {
-        setError({ key: failed, text: engineErrorText(err) });
+        setJobError({ key: failed, text: engineErrorText(err) });
       }
       setBusy(null);
     }, 20);
@@ -409,7 +412,8 @@ export function DepotEditor({
                 : null;
   useConsoleMessage("tool", source, hint);
   useConsoleMessage("system", source, busy ? t(busy) : null);
-  useConsoleMessage("error", source, error ? t(error.key, { error: error.text }) : null);
+  useConsoleMessage("error", source, checkError ? t(checkError.key, { error: checkError.text }) : null);
+  useConsoleMessage("error", source, jobError ? t(jobError.key, { error: jobError.text }) : null);
   const laneCheck = lane && report?.lanes.find((c) => c.lane === lane.id);
   const laneReach = lane && report?.reach.find((r) => r.lane === lane.id);
 
