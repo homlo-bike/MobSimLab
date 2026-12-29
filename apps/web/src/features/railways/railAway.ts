@@ -48,7 +48,11 @@ export async function withBuiltAway<T>(
         started = engine;
         try {
           if (stopped) throw new CalculationCancelled("the calculation was cancelled");
-          return { engine, ...(await buildWithTerrainAway(engine, railway, fetchHeights)) };
+          const built = await buildWithTerrainAway(engine, railway, fetchHeights);
+          // Cancelled while it built (the heights loading): answers kept from earlier can finish a build
+          // without the closed engine, and the work must not go on with it.
+          if (stopped) throw new CalculationCancelled("the calculation was cancelled");
+          return { engine, ...built };
         } catch (e) {
           engine.dispose();
           throw e;
