@@ -24,6 +24,7 @@ import { isXyzTemplate, MAX_ZOOM } from "./ogc";
 import { keyInQuery, serviceUrlAllowed } from "./ogc.client";
 import { parse } from "../http/parse";
 import { ApiDoc, ApiTag } from "../openapi/doc";
+import { MapRateLimit } from "../iam/rate-limit.service";
 
 /** A secret is one line: no line breaks or other control characters. */
 const secret = z
@@ -224,6 +225,7 @@ export class MapLayersController {
     response: "tile",
   })
   @Requires("instance.read")
+  @MapRateLimit()
   async tile(
     @Param("service") service: string,
     @Param("index") index: string,

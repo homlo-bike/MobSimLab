@@ -132,7 +132,7 @@ describe("loadConfig", () => {
   it("reads trusted proxies and rate limits with safe defaults", () => {
     const d = loadConfig(env, reader);
     expect(d.trustedProxies).toBeUndefined();
-    expect(d.rateLimits).toEqual({ authPerMinute: 10, writesPerMinute: 120 });
+    expect(d.rateLimits).toEqual({ authPerMinute: 10, writesPerMinute: 120, mapPerMinute: 3000 });
     expect(d.developmentMode).toBe(false);
     const c = loadConfig(
       { ...env, MOBSIMLAB_TRUSTED_PROXIES: "loopback, 172.16.0.0/12", MOBSIMLAB_RATE_LIMIT_AUTH: "20" },

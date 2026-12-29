@@ -19,7 +19,8 @@ jobs:
     runs-on: ubuntu-24.04
     services:
       postgres:
-        image: imresamu/postgis:17-3.5-bullseye
+        # Pinned by digest, the same image as compose.yaml: update both together.
+        image: imresamu/postgis:17-3.5-bullseye@sha256:a3d4005d657e4c226e2614325f3ea2b232739125df4ebab159d77a9ed90d98ca
         env:
           POSTGRES_PASSWORD: ci-only-throwaway-${{ github.run_id }}
         ports: ["5432:5432"]

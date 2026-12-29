@@ -27,6 +27,7 @@ import { type Bbox, MAX_WATER_SPAN_DEG } from "./water";
 import { type ClashItem, clashBody, MAX_TILES, NEAR_M, TOUCH_M, tilesFor } from "./building-clashes";
 import { type ClashAnswer, ClashStoppedError, clashKey, startClashThread } from "./clash-runs";
 import { ApiDoc, ApiTag } from "../openapi/doc";
+import { MapRateLimit } from "../iam/rate-limit.service";
 
 /**
  * Street tiles for the map editor. Read-only public OSM data, but members only: each uncached tile
@@ -41,6 +42,7 @@ const STREET_OVERVIEW_SPAN_DEG = 1;
 @ApiTag("Map data", "Streets, railways, buildings, places and water from OpenStreetMap.")
 @Controller("api/street-network")
 @UseInterceptors(NoStoreOnError)
+@MapRateLimit()
 export class StreetNetworkController {
   constructor(
     private readonly streets: StreetNetworkService,
