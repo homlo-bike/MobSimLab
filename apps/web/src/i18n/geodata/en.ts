@@ -14,6 +14,8 @@ export const geodataEn = {
   "data.imported": "Imported {date}",
   "data.dataDate": "data of {date}",
   "data.outside": "The drawing now reaches outside the imported area. Refresh to import the new area.",
+  "data.tiles":
+    "Downloaded for {held} of the area's {needed} map tiles. The rest is read online until it is fetched.",
   "data.mainRoadsOnly":
     "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "Get the data from",

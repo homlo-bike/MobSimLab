@@ -13,6 +13,8 @@ export const geodataDe = {
   "data.dataDate": "Datenstand {date}",
   "data.outside":
     "Die Zeichnung reicht jetzt über das importierte Gebiet hinaus. Aktualisieren Sie, um das neue Gebiet zu importieren.",
+  "data.tiles":
+    "Heruntergeladen für {held} der {needed} Kartenkacheln des Gebiets. Der Rest wird online gelesen, bis er geholt ist.",
   "data.mainRoadsOnly":
     "In {n} Teilen des Gebiets mit voller Detailtiefe enthalten die importierten Kartendaten nur Hauptstraßen: {list}. Importieren Sie dort eine vollständigere Datei.",
   "data.method": "Daten holen von",

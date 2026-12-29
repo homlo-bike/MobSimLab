@@ -12,6 +12,8 @@ export const geodataTr = {
   "data.imported": "İçe aktarıldı: {date}",
   "data.dataDate": "{date} tarihli veri",
   "data.outside": "Çizim artık içe aktarılan alanın dışına taşıyor. Yeni alanı içe aktarmak için yenileyin.",
+  "data.tiles":
+    "Alanın {needed} harita karosundan {held} tanesi indirildi. Geri kalanı indirilene kadar çevrimiçi okunur.",
   "data.mainRoadsOnly":
     "Tam ayrıntılı alanın {n} parçasında içe aktarılan harita verilerinde yalnızca ana yollar var: {list}. Orada daha eksiksiz bir dosya içe aktarın.",
   "data.method": "Verileri şuradan al",
