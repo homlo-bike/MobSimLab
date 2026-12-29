@@ -68,7 +68,7 @@ A count from a file goes on the nearest street within 60 m that cars may use, in
 
 ## The street layout on every map tab
 
-The **Simulator**, **Create** and **GIS** tabs, and the map tabs of plugins, draw the streets the same way, with your setups applied. Only the GIS tab's street setup changes them; the other tabs only show them.
+The **Sim Lab**, **Create** and **GIS** tabs, and the map tabs of plugins, draw the streets the same way, with your setups applied. Only the GIS tab's street setup changes them; the other tabs only show them.
 
 | Zoom | What the map shows |
 | --- | --- |

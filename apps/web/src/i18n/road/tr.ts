@@ -107,12 +107,12 @@ export const roadTr = {
   "road.failed": "Simülasyon başarısız oldu: {error}",
   "prefs.roadTitle": "Karayolu simülasyonu",
   "prefs.roadIntro":
-    "Karayolu simülasyonlarındaki arka plan araç trafiği (Simülatör → Karayolu simülasyonu).",
+    "Karayolu simülasyonlarındaki arka plan araç trafiği (Sim Lab → Sokak yoğunluklarını simüle et).",
   "prefs.offPeakTraffic": "Sabah ve akşam zirveleri dışındaki trafik, her sokağın zirvesinin payı olarak",
   "prefs.groupVisuals": "Görünüm",
   "visuals.vehiclesTitle": "Simülasyondaki araçlar",
   "visuals.vehiclesIntro":
-    "Yol simülasyonu tekrarında araçların renkleri (Simülatör → Yol simülasyonu). Bir araç ilk durağından son durağı terk edene kadar seferdedir; erken gitmek zamanında sayılır.",
+    "Yol simülasyonu tekrarında araçların renkleri (Sim Lab → Tekrar oynatma). Bir araç ilk durağından son durağı terk edene kadar seferdedir; erken gitmek zamanında sayılır.",
   "visuals.onTimeUpTo": "Zamanında: en fazla (dakika gecikme)",
   "visuals.lateUpTo": "Gecikmeli: en fazla (dakika gecikme); fazlası çok gecikmeli",
   "visuals.noLate": "“Gecikmeli” sınırı “Zamanında” sınırından büyük değil; hiçbir araç gecikmeli görünmez.",

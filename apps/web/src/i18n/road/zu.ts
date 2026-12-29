@@ -108,13 +108,13 @@ export const roadZu = {
   "road.failed": "Ukulingisa kuhlulekile: {error}",
   "prefs.roadTitle": "Ukulingisa komgwaqo",
   "prefs.roadIntro":
-    "Ithrafikhi yezimoto zangemuva ekulingiseni komgwaqo (Isilingisi → Ukulingisa komgwaqo).",
+    "Ithrafikhi yezimoto zangemuva ekulingiseni komgwaqo (Sim Lab → Lingisa izikhathi eziphezulu zomgwaqo).",
   "prefs.offPeakTraffic":
     "Ithrafikhi ngaphandle kweziqongo zasekuseni nakusihlwa, njengengxenye yesiqongo somgwaqo ngamunye",
   "prefs.groupVisuals": "Ukubukeka",
   "visuals.vehiclesTitle": "Izimoto ekulingiseni",
   "visuals.vehiclesIntro":
-    "Imibala yezimoto ekudlalweni kabusha kokulingisa umgwaqo (Isilingisi → Ukulingisa umgwaqo). Imoto isemsebenzini kusukela esitobhini sayo sokuqala ize ishiye esokugcina; ukuhamba kusenesikhathi kubalwa njengokufika ngesikhathi.",
+    "Imibala yezimoto ekudlalweni kabusha kokulingisa umgwaqo (Sim Lab → Ukudlala futhi). Imoto isemsebenzini kusukela esitobhini sayo sokuqala ize ishiye esokugcina; ukuhamba kusenesikhathi kubalwa njengokufika ngesikhathi.",
   "visuals.onTimeUpTo": "Ngesikhathi kuze kufike (amaminithi okubambezeleka)",
   "visuals.lateUpTo": "Ibambezelekile kuze kufike (amaminithi); ngaphezulu ibambezeleke kakhulu",
   "visuals.noLate":

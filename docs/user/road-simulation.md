@@ -1,16 +1,16 @@
-# Simulator: road simulation
+# Sim Lab: street lines in traffic
 
 See how your street lines run in traffic: every bus, BRT vehicle and trolleybus leaves its depot slot, drives its trips through the street network with the cars and the traffic lights, stops at each stop for as long as its passengers take to get off and on, and goes back to its depot. The run uses [Eclipse SUMO](https://eclipse.dev/sumo/) on the server's background worker and is saved with the project, with a replay you can play on the map. This is Phase 5 of the [implementation plan](../architecture/12-implementation-plan.md).
 
 ## Start
 
-1. Open a project and click **Simulator** in the top bar, then **Road simulation**.
-2. Pick a **period**: morning peak 07:00–09:00, midday 11:00–13:00, evening peak 16:00–18:00, evening 20:00–22:00, **Morning and evening peaks** (07:00–09:00 and 16:00–18:00 in one run, see [Both peaks in one run](#both-peaks-in-one-run)), or **Other** to type the times (at most 12 hours).
-3. **Service before the period** (30 minutes by default, at most 120) runs the lines before the period starts, so the vehicles are spread along the lines when it does. Measures count the period only.
-4. **Random seed** (1 by default): the same seed, project and period give the same run.
-5. Owners and Editors click **Run on the server and save**. Viewers can open saved runs.
+1. Open a project and click **Sim Lab** in the top bar. In **Test the system**, choose **Full simulation**.
+2. Leave **Simulate street peaks** ticked (it is on by default). The street peaks run only in a full simulation, not in a one-period test.
+3. Owners and Editors press **Run simulation** ([What Run does](simulator.md#what-run-does)). Viewers can open saved simulations.
 
-The panel lists what will run: every routed [street line](street-line-tool.md) with at least two stops and a departure in the period. A line that is not routed or has no departures is left out, with the reason. A line whose depot has no layout yet (see the depot tool) runs too, but its vehicles start and end on the street next to the first stop.
+The street lines then run in traffic in the morning peak (07:00–09:00) and the evening peak (16:00–18:00), each as a step of the simulation (**Street peak, morning peak** in the message console). Each peak starts with 30 minutes of service before it, so the vehicles are spread along the lines when it does; measures count the peak only. The seed is 1, so the same project gives the same run.
+
+The run takes every routed [street line](street-line-tool.md) with at least two stops and a departure in the period. A line that is not routed or has no departures is left out, with the reason. A line whose depot has no layout yet (see the depot tool) runs too, but its vehicles start and end on the street next to the first stop.
 
 Saved runs work as in [Saved simulations](simulator.md#saved-simulations): they keep running when you close the tab, every project member can open them, and Owners and Editors can **Stop**, **Run again** and **Delete** them. While a run goes, the panel shows the step: building the street network, planning the vehicles, adding the background traffic, and the simulated time.
 
