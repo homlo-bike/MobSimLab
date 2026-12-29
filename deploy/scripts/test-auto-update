@@ -1,0 +1,220 @@
+#!/usr/bin/env bash
+# Tests deploy/scripts/auto-update: one check at a time (MOBSIMLAB_AUTO_UPDATE_ONCE=1) against a throwaway git
+# origin, a stand-in for docker on PATH and a stand-in for deploy/scripts/update. Needs only bash, git and flock.
+#   deploy/scripts/test-auto-update
+set -euo pipefail
+
+script="$(cd "$(dirname "$0")" && pwd)/auto-update"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+fails=0
+
+# The origin with two commits on main, and the instance's checkout of it, whose deploy/scripts/update only notes
+# that it ran.
+git init -q -b main "$tmp/work"
+(
+  cd "$tmp/work"
+  git config user.email test@example.invalid
+  git config user.name test
+  mkdir -p deploy/scripts
+  cat >deploy/scripts/update <<'EOF'
+#!/usr/bin/env bash
+echo "update hold-for-runs=${MOBSIMLAB_UPDATE_HOLD_FOR_RUNS:-}" >>"$STUB/calls"
+if [ -f "$STUB/update-holds" ]; then echo "held: 1 runs, 0 imports and 0 background jobs open" >data/updates/status
+else echo "finished main" >data/updates/status; fi
+EOF
+  chmod +x deploy/scripts/update
+  git add -A && git commit -qm one
+  echo two >two && git add -A && git commit -qm two
+)
+git clone -q --bare "$tmp/work" "$tmp/origin.git"
+git clone -q "$tmp/origin.git" "$tmp/root"
+old=$(git -C "$tmp/root" rev-parse HEAD~1)
+new=$(git -C "$tmp/root" rev-parse HEAD)
+
+# docker: answers from files in $STUB and notes each call in $STUB/calls.
+mkdir -p "$tmp/bin"
+cat >"$tmp/bin/docker" <<'EOF'
+#!/usr/bin/env bash
+echo "docker $*" >>"$STUB/calls"
+case "$1 $2" in
+  "compose ps") echo cid1 ;;
+  "compose exec")
+    cat >>"$STUB/calls"
+    n=$(($(cat "$STUB/psql-count" 2>/dev/null || echo 0) + 1)); echo "$n" >"$STUB/psql-count"
+    f="$STUB/psql.$n"; [ -f "$f" ] || f="$STUB/psql"
+    [ -f "$f" ] || { echo "could not connect" >&2; exit 2; }
+    [ -f "$STUB/psql-warns" ] && echo "WARNING:  database has a collation version mismatch" >&2
+    cat "$f" ;;
+  "image inspect") exit 1 ;;
+  "inspect -f")
+    case "$3" in
+      *revision*) cat "$STUB/revision" ;;
+      *) echo mobsimlab:main-1234567 ;;
+    esac ;;
+  build*) [ -f "$STUB/build-fails" ] && exit 1; exit 0 ;;
+  logs*) echo "container log" ;;
+esac
+EOF
+chmod +x "$tmp/bin/docker"
+# timeout: notes its time limit, then runs the real one.
+real_timeout=$(command -v timeout)
+printf '#!/usr/bin/env bash\necho "timeout $1" >>"$STUB/calls"\nexec %q "$@"\n' "$real_timeout" >"$tmp/bin/timeout"
+chmod +x "$tmp/bin/timeout"
+
+export STUB="$tmp/stub"
+export PATH="$tmp/bin:$PATH"
+export MOBSIMLAB_UPDATE_ROOT="$tmp/root" MOBSIMLAB_AUTO_UPDATE_ONCE=1
+
+# Runs one check. $1: the commit the container runs; $2: the database's answer (projects saved, people active,
+# agents, open runs, open imports, active background jobs), or "fail".
+run_check() {
+  rm -rf "$STUB" "$tmp/root/data"
+  mkdir -p "$STUB" "$tmp/root/data/updates"
+  echo "$1" >"$STUB/revision"
+  [ "$2" = fail ] || echo "$2" >"$STUB/psql"
+}
+go() { bash "$script"; }
+held_for_hours() { echo $(($(date +%s) - $1 * 3600)) >"$tmp/root/data/updates/held-since"; }
+
+ok() { echo "ok   $1"; }
+bad() { echo "FAIL $1"; fails=$((fails + 1)); }
+expect_log() { grep -q -- "$2" "$tmp/root/data/updates/auto-update.log" && ok "$1" || { bad "$1: log has no '$2'"; cat "$tmp/root/data/updates/auto-update.log"; }; }
+expect_call() { grep -q -- "$2" "$STUB/calls" && ok "$1" || bad "$1: no call '$2'"; }
+expect_no_call() { if grep -q -- "$2" "$STUB/calls" 2>/dev/null; then bad "$1: unexpected call '$2'"; else ok "$1"; fi; }
+expect_held() { [ -s "$tmp/root/data/updates/held-since" ] && ok "$1" || bad "$1: held-since missing"; }
+expect_not_held() { [ ! -e "$tmp/root/data/updates/held-since" ] && ok "$1" || bad "$1: held-since left behind"; }
+
+echo "# up to date"
+run_check "v2026.1.0-1-g${new:0:7}" "0 0 0 0 0 0"; held_for_hours 3; go
+expect_log "up to date by the git describe label" "up to date (${new:0:7})"
+expect_no_call "no update when up to date" "^update"
+expect_not_held "up to date clears the hold"
+
+echo "# a bare commit as the label"
+run_check "$new" "0 0 0 0 0 0"; go
+expect_log "up to date by a bare commit" "up to date"
+
+echo "# behind and quiet"
+run_check "$old" "0 0 0 0 0 0"; held_for_hours 2; go
+expect_call "builds before the switch" "docker build --network host"
+expect_call "runs the update" "^update"
+expect_call "saves the old container's log" "docker logs cid1"
+expect_log "logs how the update ended" "update ended: finished main"
+expect_not_held "the update clears the hold"
+ls "$tmp/root/data/logs"/container-mobsimlab-main-1234567-*.log >/dev/null 2>&1 && ok "old log saved" || bad "old log not saved"
+
+echo "# an open run holds with no limit"
+run_check "$old" "0 0 0 1 0 0"; held_for_hours 100; go
+expect_log "says a run is open" "a run, import or job is open"
+expect_no_call "no build while a run is open" "docker build"
+expect_no_call "no update while a run is open" "^update"
+expect_held "keeps the hold start"
+
+echo "# a failed database check holds"
+run_check "$old" fail; held_for_hours 100; go
+expect_log "says the check failed" "busy check failed"
+expect_no_call "no update when the check fails" "^update"
+
+echo "# busy, within the limit"
+run_check "$old" "1 0 0 0 0 0"; go
+expect_log "says someone is working" "someone is working"
+expect_held "starts the hold"
+expect_no_call "no update while busy" "^update"
+
+echo "# busy past the limit"
+run_check "$old" "0 2 1 0 0 0"; held_for_hours 7; go
+expect_log "goes ahead although busy" "going ahead although busy"
+expect_call "builds first" "docker build"
+expect_log "updates although busy" "updating to ${new:0:7} although busy"
+expect_call "runs the update" "^update"
+
+echo "# busy past the limit, and a run opens during the build"
+run_check "$old" "0 2 1 0 0 0"; held_for_hours 7; echo "0 2 1 1 0 0" >"$STUB/psql.2"; go
+expect_log "holds the switch" "opened during the build"
+expect_no_call "no update" "^update"
+
+echo "# an import or a background job holds with no limit"
+run_check "$old" "0 0 0 0 1 0"; held_for_hours 100; go
+expect_log "an import holds" "a run, import or job is open"
+expect_no_call "no update while an import is open" "^update"
+run_check "$old" "0 0 0 0 0 2"; held_for_hours 100; go
+expect_log "a background job holds" "2 background jobs open"
+expect_no_call "no update while a job is active" "^update"
+
+echo "# the update asks for the check before its switch"
+run_check "$old" "0 0 0 0 0 0"; go
+expect_call "with MOBSIMLAB_UPDATE_HOLD_FOR_RUNS=1" "^update hold-for-runs=1"
+
+echo "# the update holds its switch for a run that opened meanwhile"
+run_check "$old" "0 0 0 0 0 0"; touch "$STUB/update-holds"; go
+expect_log "logs the hold" "update ended: held"
+expect_held "keeps a hold start"
+
+echo "# MOBSIMLAB_UPDATE_MAX_WAIT_HOURS"
+run_check "$old" "1 0 0 0 0 0"; held_for_hours 7; MOBSIMLAB_UPDATE_MAX_WAIT_HOURS=8 go
+expect_no_call "a longer limit keeps holding" "^update"
+
+echo "# PAUSE"
+run_check "$old" "0 0 0 0 0 0"; touch "$tmp/root/data/updates/PAUSE"; go
+expect_log "says paused" "paused (data/updates/PAUSE)"
+expect_no_call "no update when paused" "^update"
+
+echo "# someone starts working during the build"
+run_check "$old" "0 0 0 0 0 0"; echo "0 1 0 0 0 0" >"$STUB/psql.2"; go
+expect_call "built" "docker build"
+expect_log "holds the switch" "holding the switch"
+expect_no_call "no update" "^update"
+expect_held "starts the hold"
+
+echo "# the build fails"
+run_check "$old" "0 0 0 0 0 0"; touch "$STUB/build-fails"; go
+expect_log "says the build failed" "building ${new:0:7} failed"
+expect_no_call "no update" "^update"
+
+echo "# an update is already running"
+run_check "$old" "0 0 0 0 0 0"; echo "running main" >"$tmp/root/data/updates/status"
+exec 8>"$tmp/root/data/updates/.lock"; flock 8; go; exec 8>&-
+expect_log "skips" "already running, skipped"
+expect_no_call "no second update" "^update"
+
+echo "# a status left on running by a killed update does not block"
+run_check "$old" "0 0 0 0 0 0"; echo "running main" >"$tmp/root/data/updates/status"; go
+expect_call "updates" "^update"
+
+echo "# a psql warning on stderr"
+run_check "$old" "0 0 0 0 0 0"; touch "$STUB/psql-warns"; go
+expect_log "is not taken for busy" "still quiet after the build"
+expect_call "updates" "^update"
+
+echo "# a held-since that is not a number"
+run_check "$old" "1 0 0 0 0 0"; echo "abc def" >"$tmp/root/data/updates/held-since"; go
+expect_log "starts the hold again" "held 0 h of 6"
+expect_no_call "no update" "^update"
+grep -qE '^[0-9]+$' "$tmp/root/data/updates/held-since" && ok "rewritten as a time" || bad "held-since not rewritten"
+
+echo "# zero intervals and build limit fall back to the defaults"
+run_check "$old" "0 0 0 0 0 0"; MOBSIMLAB_UPDATE_BUILD_MINUTES=0 go
+expect_call "the default build limit" "^timeout 120m"
+
+echo "# a second auto-update ends at once"
+run_check "$new" "0 0 0 0 0 0"
+exec 7>"$tmp/root/data/updates/.auto-update.lock"; flock 7; go; exec 7>&-
+expect_log "says so" "another auto-update is running"
+expect_no_call "makes no check" "compose exec"
+
+echo "# settings that are not whole numbers fall back to the defaults"
+run_check "$new" "0 0 0 0 0 0"; MOBSIMLAB_AUTO_UPDATE_QUIET_MINUTES="5 minutes'; drop table x; --" go
+expect_call "the default quiet time goes into the query" "interval '30 minutes'"
+expect_no_call "nothing else does" "drop table"
+run_check "$new" "0 0 0 0 0 0"; MOBSIMLAB_AUTO_UPDATE_QUIET_MINUTES=45 go
+expect_call "a whole number is used" "interval '45 minutes'"
+
+echo "# git fetch fails"
+run_check "$old" "0 0 0 0 0 0"; git -C "$tmp/root" remote set-url origin "$tmp/missing.git"; go
+git -C "$tmp/root" remote set-url origin "$tmp/origin.git"
+expect_log "says the fetch failed" "git fetch failed"
+expect_no_call "no update" "^update"
+
+if [ "$fails" != 0 ]; then echo "$fails failed"; exit 1; fi
+echo "all passed"
