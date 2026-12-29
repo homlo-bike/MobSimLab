@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { format, resolveConfig } from "prettier";
 import { describe, expect, it, vi } from "vitest";
 import { OTHER_PROJECT } from "../src/agents/agent-call";
