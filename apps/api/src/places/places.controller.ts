@@ -4,6 +4,7 @@ import { GeocoderError, PhotonClient } from "../gateway/photon.client";
 import { Waiting } from "../gateway/waiting";
 import { Requires } from "../iam/requires";
 import { ApiDoc, ApiTag } from "../openapi/doc";
+import { MapRateLimit } from "../iam/rate-limit.service";
 
 /** Where the place names come from, shown under the results (C-09). */
 export const PLACES_SOURCE = {
@@ -62,6 +63,7 @@ export class PlacesController {
     query: searchQuery,
   })
   @Requires("instance.read")
+  @MapRateLimit()
   async search(@Query() query: unknown) {
     const r = searchQuery.safeParse(query);
     if (!r.success) throw new BadRequestException(z.prettifyError(r.error));
