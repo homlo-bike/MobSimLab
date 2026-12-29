@@ -326,6 +326,33 @@ describe("population layers", () => {
     });
     expect(z.body.layer.coverage).toEqual([6.1, 49.6, 6.12, 49.61]);
     zones = z.body.layer.id;
+    // The layer keeps the size of its features, so the project's contents need not measure them again (0066),
+    // and the features are analysed for the planner after the import.
+    const su = await db.superuser();
+    try {
+      const kept = await su.query(
+        `SELECT l.feature_bytes::bigint AS kept,
+                (SELECT sum(pg_column_size(geom) + 16) FROM geo.population_feature WHERE layer_id = l.id)::bigint AS now
+         FROM geo.population_layer l WHERE l.id = $1`,
+        [zones],
+      );
+      expect(Number(kept.rows[0].kept)).toBeGreaterThan(0);
+      expect(kept.rows[0].kept).toBe(kept.rows[0].now);
+      await expect
+        .poll(
+          async () =>
+            (
+              await su.query(
+                `SELECT coalesce(last_analyze, last_autoanalyze) IS NOT NULL AS done FROM pg_stat_user_tables
+                 WHERE schemaname = 'geo' AND relname = 'population_feature'`,
+              )
+            ).rows[0].done,
+          { timeout: 10_000 },
+        )
+        .toBe(true);
+    } finally {
+      await su.end();
+    }
 
     const joined = await as("alice").upload(
       `${base()}/uploads`,
