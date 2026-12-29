@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { Client } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startDatabase, type TestDatabase } from "./support/database";
@@ -16,10 +17,11 @@ const OSM_TABLES = [
 ];
 
 /**
- * Integration: a read of one import's OpenStreetMap rows in a box (geodata-reader.ts) uses the index on import and
- * location together, so other imports of the same area are never visited (bug-log API-SQ2, migration 0068).
+ * Integration: a read of one import's OpenStreetMap rows in a box (geodata-reader.ts) uses the index on location and
+ * import together, so the rows of other imports of the same area are never read (bug-log API-SQ2, migrations
+ * 0068–0070).
  */
-describe("OpenStreetMap rows indexed by import and location", () => {
+describe("OpenStreetMap rows indexed by location and import", () => {
   let tdb: TestDatabase;
   let db: Client;
 
@@ -40,20 +42,34 @@ describe("OpenStreetMap rows indexed by import and location", () => {
     );
     for (const t of OSM_TABLES) {
       const names = rows.filter((r) => r.t === t).map((r) => r.i);
-      expect(names).toContain(`${t}_import_geom_idx`);
+      expect(names).toContain(`${t}_geom_import_idx`);
       expect(names).not.toContain(`${t}_geom_idx`);
     }
   });
 
-  it("answers a read of one import in a box from the combined index", async () => {
-    await db.query("SET enable_seqscan = off");
-    for (const t of OSM_TABLES) {
-      const { rows } = await db.query<{ "QUERY PLAN": string }>(
-        `EXPLAIN SELECT osm_id FROM geo.${t}
-         WHERE import_id = '00000000-0000-0000-0000-000000000001'::uuid
-           AND geom && ST_MakeEnvelope(36.30, 33.50, 36.31, 33.51, 4326)`,
-      );
-      expect(rows.map((r) => r["QUERY PLAN"]).join("\n")).toContain(`${t}_import_geom_idx`);
-    }
+  it("reads one import's buildings in a box from the combined index, leaving the other copies out", async () => {
+    // 20 copies of the same 2,000 buildings, as projects copied from one another hold them. Foreign keys are not
+    // checked for this setup (replica role), so no projects or imports need to exist.
+    const imports = Array.from({ length: 20 }, () => randomUUID());
+    await db.query("SET session_replication_role = replica");
+    await db.query(
+      `INSERT INTO geo.osm_building (project_id, import_id, osm_type, osm_id, geom)
+       SELECT i, i, 'w', n, ST_Multi(ST_MakeEnvelope(36.2 + (n % 50) * 0.004, 33.5 + (n / 50) * 0.004,
+                                                     36.2 + (n % 50) * 0.004 + 0.0001, 33.5 + (n / 50) * 0.004 + 0.0001, 4326))
+       FROM unnest($1::uuid[]) AS i, generate_series(0, 1999) AS n`,
+      [imports],
+    );
+    await db.query("SET session_replication_role = DEFAULT");
+    await db.query("ANALYZE geo.osm_building");
+    const { rows } = await db.query<{ "QUERY PLAN": string }>(
+      `EXPLAIN (ANALYZE, COSTS OFF) SELECT osm_id FROM geo.osm_building
+       WHERE import_id = $1 AND geom && ST_MakeEnvelope(36.2, 33.5, 36.22, 33.52, 4326)
+         AND ST_Intersects(geom, ST_MakeEnvelope(36.2, 33.5, 36.22, 33.52, 4326))`,
+      [imports[0]],
+    );
+    const plan = rows.map((r) => r["QUERY PLAN"]).join("\n");
+    expect(plan).toContain("osm_building_geom_import_idx");
+    // The 19 other copies in the box are left out by the index, not read from the table and thrown away.
+    expect(plan).not.toMatch(/Rows Removed by (Index Recheck|Filter): [1-9]/);
   });
 });
