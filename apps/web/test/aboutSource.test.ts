@@ -12,6 +12,7 @@ describe("sourceUrl", () => {
   it("links a tag build to its tag", () => {
     expect(sourceUrl("", "v2026.12.28")).toBe(`${GITHUB_URL}/tree/v2026.12.28`);
     expect(sourceUrl("", "v2026.11.1-alpha")).toBe(`${GITHUB_URL}/tree/v2026.11.1-alpha`);
+    expect(sourceUrl("", "v2026.12.28-dirty")).toBe(`${GITHUB_URL}/tree/v2026.12.28`);
     expect(sourceUrl("", "v2026.11.1-alpha-dirty")).toBe(`${GITHUB_URL}/tree/v2026.11.1-alpha`);
   });
   it("falls back to the release tag, then to the repository", () => {

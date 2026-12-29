@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-MobSimLab is in pre-release development. Releases are tagged by date (for example `v2026.12.28`) and published as
+MobSimLab is in pre-release development. Releases are tagged by date (for example `v2026.12.29`) and published as
 pre-releases with the ready-made image `ghcr.io/homlo-bike/mobsimlab:<version>` and the desktop installers.
 
 | Version | Security fixes |

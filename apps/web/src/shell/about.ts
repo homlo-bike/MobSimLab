@@ -16,10 +16,11 @@ export const APP_BUILD: string = __APP_BUILD__;
  * `v2026.12.28-3-gabc1234` or `v2026.12.28-dirty`). Output: a GitHub URL. Side effects: none.
  */
 export function sourceUrl(version: string, build: string): string {
-  const described = build.match(/-g([0-9a-f]{7,40})(-dirty)?$/);
+  build = build.replace(/-dirty$/, "");
+  const described = build.match(/-g([0-9a-f]{7,40})$/);
   if (described) return `${GITHUB_URL}/tree/${described[1]}`;
   if (/^[0-9a-f]{7,40}$/.test(build)) return `${GITHUB_URL}/tree/${build}`;
-  const tag = build.match(/^(v\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+?)?)(?:-dirty)?$/);
+  const tag = build.match(/^(v\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)$/);
   if (tag) return `${GITHUB_URL}/tree/${tag[1]}`;
   if (/^v?20\d\d\.\d+\.\d+(-[0-9A-Za-z.]+)?$/.test(version))
     return `${GITHUB_URL}/tree/v${version.replace(/^v/, "")}`;
