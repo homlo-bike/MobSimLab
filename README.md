@@ -104,27 +104,10 @@ Lost the Owner account? Run `docker compose exec mobsimlab /app/bin/mobsimlab ad
 
 ## Documentation
 
-**Using MobSimLab**
-
-- Drawing: [street lines](docs/user/street-line-tool.md), [railways](docs/user/railway-tool.md), [vehicles and fleet](docs/user/vehicles-and-fleet.md), [other projects as map layers](docs/user/other-projects.md)
-- Testing: [Sim Lab](docs/user/simulator.md), [road simulation](docs/user/road-simulation.md), [journey planner](docs/user/journey-planner.md), [demand model](docs/user/demand-model.md)
-- Analysing: [schematic](docs/user/schematic.md), GIS ([map data](docs/user/gis-map-data.md), [streets](docs/user/gis-streets.md), [walk](docs/user/gis-walk.md), [access](docs/user/gis-access.md), [population](docs/user/gis-population.md), [regions](docs/user/gis-regions.md)), tables ([network](docs/user/network-tables.md), [costs](docs/user/cost-tables.md), [benefits](docs/user/benefit-tables.md), [fares](docs/user/fare-revenue.md)) and [appraisal](docs/user/appraisal.md)
-- Sharing: [project files](docs/user/project-files.md), [story map](docs/user/story-map.md), [static viewer](docs/user/static-viewer.md), [AI agents](docs/user/ai-agents.md), [desktop app](docs/user/desktop.md)
-
-**Running an instance**
-
-- [Reverse proxy and TLS](docs/user/reverse-proxy.md), [automatic updates of a test instance](docs/user/auto-update.md) and [database maintenance](docs/user/database-maintenance.md)
-- Every setting, with its default, is explained in [`.env.example`](.env.example); the services are in [`compose.yaml`](compose.yaml)
-- [Checklist before deploying a release](docs/releases/deploy-checklist.md) and [release notes](docs/releases/README.md)
-- [API reference](docs/api/README.md) for scripts and other apps, with API tokens
-
-**Extending and developing**
-
-- [Bundled plugins](plugins/README.md) and [writing plugins](docs/plugins/README.md)
-- [Architecture](docs/architecture/README.md), [challenged assumptions](docs/architecture/00-challenged-assumptions.md) and [Architecture Decision Records](docs/adr/README.md)
-- [UI and text standard](docs/ui-standard.md), [visual review](docs/testing/visual-review.md) and [run benchmark](docs/testing/run-benchmark.md)
-- Security: [policy](SECURITY.md), [threat model](docs/security/threat-model.md) and [alpha release review](docs/security/alpha-release-review.md)
-- Spike reports: [S1 co-simulation](docs/spikes/s1-cosimulation.md), [S2 rail kernel performance](docs/spikes/s2-rail-kernel-performance.md), [S3 OSM import](docs/spikes/s3-osm-import.md)
+- **User guides** for each tool are in [docs/user](docs/user) and linked from the list above.
+- **Running a server**: [reverse proxy](docs/user/reverse-proxy.md), [automatic updates](docs/user/auto-update.md), [database maintenance](docs/user/database-maintenance.md) and [deploy checklist](docs/releases/deploy-checklist.md). Every setting is explained in [.env.example](.env.example).
+- **API** for scripts and other apps: [API reference](docs/api/README.md).
+- **How it is built**: [architecture](docs/architecture/README.md) and [decision records](docs/adr/README.md).
 
 ## Contributing
 
@@ -132,6 +115,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and follow the [code of conduct](
 
 ## Licence
 
-The code is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE). If you run a changed version for others over a network, offer them its source code (AGPL section 13). The vehicle catalogue, the assumption library and the documentation are licensed under CC BY 4.0.
-
-MobSimLab uses open-source components and open data under their own licences; the [licence compliance report](docs/compliance/license-compliance-report.md) lists them, and every dependency is checked against an allowed list in CI (`tools/license-gate`). The map credits the data it shows, such as © OpenStreetMap contributors (ODbL).
+The code is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE). The vehicle catalogue, the assumption library and the documentation are licensed under CC BY 4.0. The open-source parts and data MobSimLab uses, and their licences, are listed in the [licence report](docs/compliance/license-compliance-report.md).
