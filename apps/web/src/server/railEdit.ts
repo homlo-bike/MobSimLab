@@ -255,6 +255,13 @@ export type RailBatchAsk = Extract<RailEditAsk, { action: (typeof BATCH_ACTIONS)
 /** Most changes one batch makes. */
 export const MAX_BATCH = 50;
 
+/**
+ * How long a batch's changes may take, ms, before it stops: the build of the whole call is stopped at 5 minutes
+ * (the API's BUILD_TIMEOUT_MS), and the final build with the terrain and the save need the rest. A batch that runs
+ * out says how many changes fitted, so the agent sends smaller batches instead of the same one again.
+ */
+export const BATCH_BUDGET_MS = 150_000;
+
 /** What one change of a batch made: the id of the element placed (null for a change of one), as its own tool says. */
 export interface RailBatchMade {
   action: RailBatchAsk["action"];
@@ -491,7 +498,9 @@ export async function railwayChange(
   ask: RailEditAsk,
   heights: HeightsSource,
   railArea?: () => Promise<RailArea | null>,
+  clock: () => number = Date.now,
 ): Promise<RailEditDone> {
+  const began = clock();
   const e = naming(await loadRailEngine());
   try {
     // Taking existing railways over reads the project's OSM import first.
@@ -543,6 +552,12 @@ export async function railwayChange(
     if (ask.action === "batch") {
       items = [];
       for (const [i, one] of ask.changes.entries()) {
+        if (i > 0 && clock() - began > BATCH_BUDGET_MS)
+          throw new Error(
+            `change ${i + 1} of ${ask.changes.length} (${one.action}): the batch stopped, because this railway is ` +
+              `too large to make all its changes in one call (${i} took ${Math.round((clock() - began) / 1000)} s). ` +
+              `Nothing was saved: send at most ${Math.max(1, i - 1)} changes per batch`,
+          );
         // Switches an earlier change placed stay where they were when a later one reshapes their track, as
         // between two calls.
         if (i > 0 && needsPins(ch.doc)) ch.doc = pinSwitches(ch.doc, e.build(ch.doc, null));

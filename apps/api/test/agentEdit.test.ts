@@ -102,6 +102,10 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
           message: "someone else saved this drawing since you opened it",
           current: 5,
         });
+      if (ask.action === "batch" && (ask as unknown as { changes: unknown[] }).changes.length === 2)
+        throw new BadRequestException(
+          "the railway could not be changed: change 2 of 2 (add_switch): no track within 30 m. Nothing was saved",
+        );
       if (ask.action === "remove")
         throw new BadRequestException(
           "the railway could not be changed: the railway has no station, track, switch, signal or changeover point 99",
@@ -1327,6 +1331,16 @@ describe("railway tools", () => {
       changes: [{ tool: "add_rail_signal", near: [36.3, 33.5] }],
     });
     expect(stale.isError).toBe(true);
+    // A change that fails is named by the tool the agent sent.
+    const failed = await call("apply_rail_changes", {
+      ...base,
+      changes: [
+        { tool: "add_rail_signal", near: [36.3, 33.5] },
+        { tool: "add_rail_switch", kind: "turnout", near: [36.3, 33.6] },
+      ],
+    });
+    expect(failed.isError).toBe(true);
+    expect(failed.text).toContain("change 2 of 2 (add_rail_switch): no track within 30 m");
     const read = await connect(["project:read"], { listing: true });
     expect((await read.client.listTools()).tools.map((t) => t.name)).not.toContain("apply_rail_changes");
   });

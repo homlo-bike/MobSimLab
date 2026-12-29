@@ -1,4 +1,4 @@
-import { ConflictException } from "@nestjs/common";
+import { BadRequestException, ConflictException } from "@nestjs/common";
 import { z } from "zod";
 import type { ProjectActor } from "../projects/projects.service";
 import type { ProjectRunsService, RailwayChecked } from "../simulation/project-runs";
@@ -753,6 +753,14 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     } catch (e) {
       const stale = staleBaseText("railway", a.base_version, e);
       if (stale) throw new RailToolError(stale);
+      // A batch names its failed change by the tool the agent sent, not the bundle's action.
+      if (ask.action === "batch" && e instanceof BadRequestException)
+        throw new RailToolError(
+          e.message.replace(
+            /^(.*?change \d+(?: of \d+)? \()(\w+)\)/,
+            (_m, head: string, action: string) => `${head}${TOOL_OF_ACTION[action] ?? action})`,
+          ),
+        );
       throw e;
     }
     return {
@@ -1618,7 +1626,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "add_rail_signal, change_rail_signal, accept_rail_finding. The changes are made in order, each on the " +
         "railway as the ones before left it, exactly as their own tools make them, and the railway is checked once " +
         "at the end. All or nothing: when one change cannot be made, nothing is saved and the answer names that " +
-        "change (change n of m) and why. changes in the answer gives each change's made id in order. A change " +
+        "change (change n of m) and why. On a very large railway a batch that would take too long stops the same " +
+        "way and says how many changes to send at once. changes in the answer gives each change's made id in order. A change " +
         "cannot name an element an earlier change of the same batch makes: use two batches. Owners and Editors.",
       inputSchema: {
         project_id: projectId,
