@@ -28,8 +28,9 @@ steps, or inside a step where the engine asks (the rail kernel between its runs,
 capacity step cut short keeps what it found so far (``partial``) and goes on from its next sweep point on
 resume, and a calendar step goes on with the days it had not finished (``days_done``). A movement step is
 one kernel replay that cannot stop part way; on resume, a day type with the same lines and service day as one
-done before the pause reads that one's saved movement instead of running it again. Any other step cut short
-(Ridership, a street peak, ferries) is run again. How long each finished step took is kept in ``timings``.
+done before the pause reads that one's saved movement instead of running it again. A street peak goes on from
+its last checkpoint (``checkpoints``, ``road/checkpoint.py``). Any other step cut short (Ridership, ferries)
+is run again. How long each finished step took is kept in ``timings``.
 
 A step that fails raises ``StepFailed``, which carries the result with every step finished before it and
 the failed step's key (``failed_step``), so the run keeps them, and a message that names the step.
