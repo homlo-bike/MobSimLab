@@ -54,8 +54,8 @@ export function registerProjectEditTools(
         "project open. If someone saved the part since base_version, nothing is saved: read it again and redo the " +
         "change. Owners and Editors of the project only. Keep the document's own fields and ids; give new objects " +
         "ids not used yet in the document. For the railway prefer its own tools (add_rail_station, " +
-        "change_rail_track…): stations and tracks added or changed here get their checks, and a station with a " +
-        "field the format does not have is refused.",
+        "change_rail_track…): stations and tracks added or changed here get their checks, and a station, track, " +
+        "switch or railway field the format does not have is refused.",
       inputSchema: {
         project_id: projectId,
         kind: z.enum(drawingKinds).describe("the part to change"),

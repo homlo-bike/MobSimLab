@@ -620,6 +620,126 @@ const STATION_KEYS = Object.keys(docStation.shape);
 const xy = z.looseObject({ x: z.number().finite(), y: z.number().finite() });
 
 /**
+ * The fields of a track, a switch and the railway itself as the document keeps them (the web app's `Track`,
+ * `Switch` and `Network` in features/railways/types.ts, with `scenarios`, the project scenarios an object belongs
+ * to). A raw edit that adds any other field is refused: the editor and the rail engine would drop it, so the save
+ * would change nothing (SYR-B5: construction "keep" patched onto tracks, whose field is existing_track).
+ */
+const TRACK_KEYS = [
+  "id",
+  "name",
+  "start",
+  "end",
+  "points",
+  "tracks",
+  "level",
+  "power",
+  "use",
+  "bed",
+  "tunnel",
+  "structure",
+  "existing",
+  "land",
+  "lead_start_m",
+  "lead_end_m",
+  "radius_start_m",
+  "radius_end_m",
+  "station_curve_start_m",
+  "station_curve_end_m",
+  "directions",
+  "mode",
+  "storage_role",
+  "renews_existing",
+  "osm_ways",
+  "osm_source",
+  "existing_track",
+  "single",
+  "structures",
+  "design_profile",
+  "note",
+  "scenarios",
+];
+const SWITCH_KEYS = [
+  "id",
+  "kind",
+  "track",
+  "s",
+  "element",
+  "side",
+  "direction",
+  "flip",
+  "osm_three_way",
+  "note",
+  "pin",
+  "scenarios",
+];
+const RAILWAY_KEYS = [
+  "origin",
+  "mode",
+  "params",
+  "train_length_m",
+  "station_train_m",
+  "stations",
+  "tracks",
+  "switches",
+  "signals",
+  "signals_removed",
+  "slips",
+  "yards",
+  "lines",
+  "accepted",
+  "changeovers",
+  "last_id",
+];
+/** What the railway tools call a track field that the document keeps under another name. */
+const TRACK_FIELD_NAMES: Record<string, string> = {
+  construction:
+    'existing_track ("keep", "renew", "upgrade" or "abandoned"; leave it out for new construction)',
+  via: "points ({x, y} m from the railway's origin)",
+  corners: "points (radius_m and level on each point)",
+};
+/** The values a track's fields with a fixed set of values may take (the rail engine reads no other). */
+const docTrackValues = z.looseObject({
+  tracks: z.union([z.literal(1), z.literal(2)]).optional(),
+  level: level.optional(),
+  power: z.enum(["auto", "overhead", "third_rail", "none"]).optional(),
+  use: z.enum(["running", "storage"]).optional(),
+  bed: z.enum(["auto", "ballast", "embedded"]).optional(),
+  tunnel: z.enum(["auto", "cut_and_cover", "tbm"]).optional(),
+  structure: z.enum(["auto", "elevated", "viaduct", "bridge"]).optional(),
+  existing_track: z.enum(["keep", "renew", "upgrade", "abandoned"]).optional(),
+  storage_role: z.enum(["layover", "overnight", "both"]).nullable().optional(),
+  mode: mode.nullable().optional(),
+  existing: z.boolean().optional(),
+  land: z.boolean().optional(),
+  renews_existing: z.boolean().optional(),
+});
+
+/**
+ * Purpose: the fields of `now` that its kind of object does not have and that `was` (the same object before the
+ * change, if any) did not have either, so a railway saved with an odd field before can still be changed.
+ */
+function newUnknownKeys(now: Record<string, unknown>, was: unknown, known: readonly string[]): string[] {
+  const old = was && typeof was === "object" ? (was as Record<string, unknown>) : {};
+  return Object.keys(now).filter((k) => !known.includes(k) && !Object.hasOwn(old, k));
+}
+
+/** Purpose: the refusal of fields an object does not have, with the right name for those the tools name otherwise. */
+function unknownFieldsText(
+  what: string,
+  extra: string[],
+  known: readonly string[],
+  names = {} as Record<string, string>,
+): string {
+  const hints = extra.filter((k) => names[k]).map((k) => `for ${k} use ${names[k]}`);
+  return (
+    `${what} has fields the format does not have: ${extra.join(", ")}` +
+    (hints.length ? ` (${hints.join("; ")})` : "") +
+    `; it has ${known.join(", ")}, and the editor and the rail engine ignore any other, so it would change nothing`
+  );
+}
+
+/**
  * Purpose: the checks of a railway an agent writes whole or patches (edit_project_data), for the stations and
  * tracks it adds or changes, so that a raw edit does not save what the railway tool's own tools would refuse or
  * the rail engine cannot read: stations with fields the station format does not have, or without their position
@@ -640,6 +760,7 @@ export function railwayDocProblems(
     const old = was(key);
     return list(next, key).filter((o) => old.get(o.id) !== JSON.stringify(o));
   };
+  const byId = (key: string) => new Map(list(before, key).map((o) => [o.id, o]));
   const name = (what: string, o: Record<string, unknown>) =>
     `${what} ${String(o.id)}${typeof o.name === "string" && o.name ? ` "${o.name}"` : ""}`;
   const refused: string[] = [];
@@ -665,8 +786,29 @@ export function railwayDocProblems(
             .join("; "),
       );
   }
+  const top = next && typeof next === "object" ? (next as Record<string, unknown>) : {};
+  const topExtra = newUnknownKeys(top, before, RAILWAY_KEYS);
+  if (topExtra.length) refused.push(unknownFieldsText("the railway", topExtra, RAILWAY_KEYS));
   const tracks = list(next, "tracks");
+  const oldTracks = byId("tracks");
   for (const t of changed("tracks")) {
+    const extra = newUnknownKeys(t, oldTracks.get(t.id), TRACK_KEYS);
+    if (extra.length) refused.push(unknownFieldsText(name("track", t), extra, TRACK_KEYS, TRACK_FIELD_NAMES));
+    // Only the values this change sets: a value saved before stays the editor's business.
+    const prior = oldTracks.get(t.id) ?? {};
+    const values = docTrackValues.safeParse(
+      Object.fromEntries(
+        Object.entries(t).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(prior[k])),
+      ),
+    );
+    if (!values.success)
+      refused.push(
+        `${name("track", t)}: ` +
+          values.error.issues
+            .slice(0, 5)
+            .map((i) => `${i.path.join(".")}: ${i.message}`)
+            .join("; "),
+      );
     const problems: string[] = [];
     const points = Array.isArray(t.points) ? (t.points as unknown[]) : [];
     points.forEach((p, i) => {
@@ -681,6 +823,11 @@ export function railwayDocProblems(
         problems.push(`${end} is at station ${String(a.station)}, which the railway does not have`);
     }
     if (problems.length) refused.push(`${name("track", t)}: ${problems.slice(0, 5).join("; ")}`);
+  }
+  const oldSwitches = byId("switches");
+  for (const sw of changed("switches")) {
+    const extra = newUnknownKeys(sw, oldSwitches.get(sw.id), SWITCH_KEYS);
+    if (extra.length) refused.push(unknownFieldsText(name("switch", sw), extra, SWITCH_KEYS));
   }
   // A station new in the railway that no track reaches: add_rail_station leaves it so too, but says to join it.
   const reached = new Set(

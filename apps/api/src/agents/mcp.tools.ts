@@ -36,9 +36,10 @@ import {
 } from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 import { QUICK_READS, WAITING_TOOLS, agentReadSlots, agentToolSlots } from "./tool-slots";
+import { strictToolInput } from "./strict-args";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.70.0";
+export const TOOLS_VERSION = "0.71.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -256,6 +257,21 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       },
     },
   );
+  // Every tool refuses arguments and fields it does not have, instead of dropping them unseen (strict-args.ts).
+  {
+    const inner = server.registerTool.bind(server) as (...a: unknown[]) => unknown;
+    (server as unknown as { registerTool: (...a: unknown[]) => unknown }).registerTool = (
+      ...a: unknown[]
+    ) => {
+      const config = a.length > 2 ? (a[1] as { inputSchema?: unknown } | undefined) : undefined;
+      if (!config?.inputSchema) return inner(...a);
+      return inner(
+        a[0],
+        { ...config, inputSchema: strictToolInput(a[0] as string, config.inputSchema) },
+        ...a.slice(2),
+      );
+    };
+  }
   // A tool needs one scope, or any one of several (a tool both kinds of connection use, like list_projects).
   const has = (s: Scope | readonly Scope[]) =>
     (typeof s === "string" ? [s] : s).some((x) => p.scopes.includes(x));
