@@ -6,6 +6,7 @@ import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { AppConfig } from "../src/config/env";
 import { FREED_GRACE_MS } from "../src/geodata/area-tiles";
+import { OverpassClient } from "../src/gateway/overpass.client";
 import { GeodataService } from "../src/geodata/geodata.service";
 import { OsmTools } from "../src/geodata/osm-tools";
 import { createApp, testConfig } from "./support/app";
@@ -65,6 +66,8 @@ describe("OpenStreetMap following the project area", () => {
   let cookie = "";
   let csrf = "";
   const queries: string[] = [];
+  /** When set, Overpass answers 503 for boxes whose middle is east of this longitude. */
+  let downEastOf: number | null = null;
 
   const server = () => app.getHttpServer();
   const geodata = () => app.get(GeodataService);
@@ -107,9 +110,13 @@ describe("OpenStreetMap following the project area", () => {
     const realFetch = globalThis.fetch;
     vi.stubGlobal("fetch", async (url: string | URL | Request, init?: RequestInit) => {
       const u = String(url);
-      if (u.startsWith("https://overpass-api.de/")) {
+      // Every Overpass server (the main one and its mirrors) is the fake.
+      if (u.endsWith("/api/interpreter")) {
         const q = new URLSearchParams(String(init?.body)).get("data") ?? "";
         queries.push(q);
+        const m = /node\((-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)\)/.exec(q);
+        if (downEastOf !== null && m && (Number(m[2]) + Number(m[4])) / 2 > downEastOf)
+          return new Response("busy", { status: 503 });
         return new Response(overpassAnswer(q), { status: 200 });
       }
       return realFetch(url, init);
@@ -153,6 +160,27 @@ describe("OpenStreetMap following the project area", () => {
     const out = await geodata().followArea(project);
     expect(out).toMatchObject({ fetched: 0, freed: 0, dropped: 0 });
     expect(queries).toEqual([]);
+  });
+
+  it("keeps nothing of an added part Overpass does not give, and asks for it again next time", async () => {
+    const before = await roads();
+    await setArea(square("a1", A), square("a2", B));
+    downEastOf = 36.4;
+    // Overpass is asked once per box, without waiting to ask again.
+    const service = geodata() as unknown as { overpass: OverpassClient };
+    const patient = service.overpass;
+    service.overpass = new OverpassClient({ backoffMs: [], minIntervalMs: 0, retryTimeouts: false });
+    try {
+      await expect(geodata().followArea(project)).rejects.toThrow(/Overpass/);
+    } finally {
+      downEastOf = null;
+      service.overpass = patient;
+    }
+    expect(await roads()).toEqual(before);
+    const run = (await geodata().current(project, "osm"))!;
+    expect(run.progress).toEqual({});
+    await setArea(square("a1", A));
+    expect(await geodata().followArea(project)).toMatchObject({ fetched: 0, freed: 0 });
   });
 
   it("fetches only the tiles a grown area adds", async () => {

@@ -15,6 +15,7 @@ import {
 import { type TileChange, applyTileChange, heldTiles, tileChange, tilesChange } from "./area-tiles";
 import type { ImportRun } from "./geodata.service";
 import { OSM_TABLES, check, importPolygons, mark } from "./import-rows";
+import { OverpassError } from "../gateway/overpass.client";
 import { type OsmImportHost, cutToArea, loadIntoDatabase, overpassExtract } from "./osm-import";
 import { SharedDataStore } from "./shared-data";
 import { regionsFor, type ImportStartHost } from "./start";
@@ -107,7 +108,15 @@ async function fetchPolygons(
   const small = !largest || largest.km2 <= host.settings.overpass.maxAreaKm2;
   if (run.method !== "geofabrik" && small) {
     const box = polygonsBox(polygons)!;
-    await overpassExtract(host, { ...run, bbox: box }, [...polygons], work, out, {});
+    const stats: { missing?: { name: string }[] } = {};
+    await overpassExtract(host, { ...run, bbox: box }, [...polygons], work, out, stats);
+    // A box Overpass did not give would leave a hole the tiles' record hides: nothing is kept, and the next try
+    // asks for the same tiles.
+    if (stats.missing?.length)
+      throw new OverpassError(
+        `Overpass did not give ${stats.missing.length} of the boxes the area adds (${stats.missing.map((m) => m.name).join("; ")})`,
+        502,
+      );
     return [];
   }
   const held: string[] = [];
@@ -134,6 +143,28 @@ async function rowCounts(host: OsmTilesHost, importId: string): Promise<Record<s
     rows[table] = Number(r[0]?.n ?? 0);
   }
   return rows;
+}
+
+/** Projects whose map data is following their area in this process: one follow per project at a time. */
+const following = new Set<string>();
+
+/** Purpose: the tiles an import holds once a change is applied: dropped ones gone, demoted ones at main detail. */
+function heldAfter(held: readonly AreaTile[], change: TileChange): AreaTile[] {
+  const gone = new Set(change.drop.map((t) => `${t.x}/${t.y}`));
+  const demoted = new Set(change.demote.map((t) => `${t.x}/${t.y}`));
+  const out = new Map<string, AreaTile>();
+  for (const t of held)
+    if (!gone.has(`${t.x}/${t.y}`))
+      out.set(`${t.x}/${t.y}`, { x: t.x, y: t.y, detail: demoted.has(`${t.x}/${t.y}`) ? "main" : t.detail });
+  for (const t of change.fetch) out.set(`${t.x}/${t.y}`, { x: t.x, y: t.y, detail: t.detail });
+  return [...out.values()];
+}
+
+/** Purpose: remove the filtered copies of an extract (`OsmTools.filteredExtract`), made from it before it changed. */
+async function dropFilteredCopies(extract: string): Promise<void> {
+  const stem = basename(extract).replace(/\.osm\.pbf$/, "");
+  for (const f of await readdir(dirname(extract)).catch(() => [] as string[]))
+    if (f.startsWith(`${stem}.only-`)) await rm(join(dirname(extract), f), { force: true });
 }
 
 /**
@@ -165,12 +196,16 @@ export async function followArea(
     nextDropAt: change.nextDropAt,
   };
   if (!tilesChange(change)) return outcome;
+  if (following.has(projectId))
+    throw new Error(`The map data of project ${projectId} is already following its area`);
+  following.add(projectId);
   const extract = host.extractPath(projectId, run.id);
   const work = join(host.dirs.work, `${run.id}-follow`);
-  await rm(work, { recursive: true, force: true });
-  await mkdir(work, { recursive: true });
   const regionFiles: string[] = [];
+  let extractChanged = false;
   try {
+    await rm(work, { recursive: true, force: true });
+    await mkdir(work, { recursive: true });
     if (change.fetch.length) {
       const part = join(work, "added.osm.pbf");
       regionFiles.push(
@@ -186,16 +221,18 @@ export async function followArea(
       await host.tools.removeIds(extract, part, rest);
       await host.tools.merge([rest, part], join(work, "merged.osm.pbf"));
       await rename(join(work, "merged.osm.pbf"), extract);
+      extractChanged = true;
     }
-    outcome.removed = await applyTileChange(host.db, run.id, change, now);
+    // The extract is cut before the tiles' record changes, so a cut that fails is made again on the next try.
     if (change.drop.length || change.demote.length) {
-      const still = await heldTiles(host.db, run.id, []);
       const cut = join(work, "cut.osm.pbf");
-      await cutToArea(host, extract, heldPolygons(still), work, cut);
+      await cutToArea(host, extract, heldPolygons(heldAfter(held, change)), work, cut);
       await rename(cut, extract);
+      extractChanged = true;
     }
-    const tiles = await heldTiles(host.db, run.id, []);
-    const box = polygonsBox(heldPolygons(tiles)) ?? run.bbox;
+    if (extractChanged) await dropFilteredCopies(extract);
+    outcome.removed = await applyTileChange(host.db, run.id, change, now);
+    const box = polygonsBox(heldPolygons(heldAfter(held, change))) ?? run.bbox;
     const stats = {
       ...run.stats,
       rows: await rowCounts(host, run.id),
@@ -205,20 +242,23 @@ export async function followArea(
     await sql`
       UPDATE geo.import SET bbox = ${sql.raw(`ARRAY[${box.map(Number).join(",")}]::double precision[]`)},
         options = jsonb_set(options, '{area}', ${JSON.stringify(polygons)}::jsonb),
-        stats = ${JSON.stringify(stats)}::jsonb, progress = '{}'::jsonb
+        stats = ${JSON.stringify(stats)}::jsonb
       WHERE id = ${run.id}`.execute(host.db);
-    // The filtered copies of the old extract go (`OsmTools.filteredExtract` names new ones after the new extract).
-    const stem = basename(extract).replace(/\.osm\.pbf$/, "");
-    for (const f of await readdir(dirname(extract)).catch(() => [] as string[]))
-      if (f.startsWith(`${stem}.only-`)) await rm(join(dirname(extract), f), { force: true });
-    // Tiles cut from the old extract are kept with the project by their import: cut them again from the new one.
-    const store = new SharedDataStore(host.db);
-    const stale = await store.keysMatching(projectId, "osm", `^import:${run.id}:`);
-    if (stale.length) await store.forget(projectId, "osm", stale);
+    if (extractChanged) {
+      // Tiles cut from the old extract are kept with the project by their import: cut them again from the new one.
+      const store = new SharedDataStore(host.db);
+      const stale = await store.keysMatching(projectId, "osm", `^import:${run.id}:`);
+      if (stale.length) await store.forget(projectId, "osm", stale);
+    }
     host.changed(projectId);
     return outcome;
   } finally {
+    following.delete(projectId);
     for (const f of regionFiles) host.geofabrik.release(f);
+    // The import is done whatever happened: its record shows no step under way.
+    await sql`UPDATE geo.import SET progress = '{}'::jsonb WHERE id = ${run.id}`
+      .execute(host.db)
+      .catch(() => undefined);
     await rm(work, { recursive: true, force: true });
   }
 }

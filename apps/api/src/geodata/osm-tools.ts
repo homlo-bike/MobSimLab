@@ -252,6 +252,8 @@ export class OsmTools {
       .slice(0, 12);
     const path = `${input.replace(/\.osm\.pbf$/, "")}.only-${hash}.osm.pbf`;
     let p = this.filtered.get(path);
+    // A copy removed since it was made (`osm-tiles.ts` removes the copies of an extract that changed) is made again.
+    if (p && !existsSync(path)) p = undefined;
     if (!p) {
       p = (async () => {
         if (existsSync(path)) return path;
