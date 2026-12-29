@@ -13,9 +13,8 @@ import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
 type LonLat = [number, number];
 type Box = [number, number, number, number];
 
-/** A square polygon of about 1.5 km round a point, at full detail. */
-const square = (id: string, [lon, lat]: LonLat) => {
-  const d = 0.007;
+/** A square polygon round a point, about 1.5 km wide unless `d` says otherwise, at full detail. */
+const square = (id: string, [lon, lat]: LonLat, d = 0.007) => {
   return {
     id,
     name: id,
@@ -73,15 +72,20 @@ describe("Heights following the project area", () => {
     ]);
     await su.end();
   }
-  /** The import's tiles: their west edges and whether they are freed. */
-  async function tiles(): Promise<{ west: number; freed: boolean }[]> {
+  /** The import's tiles: their boxes and whether they are freed. */
+  async function tiles(): Promise<{ west: number; box: Box; freed: boolean }[]> {
     const su = await db.superuser();
     const r = await su.query(
-      `SELECT ST_XMin(envelope) AS w, freed_at IS NOT NULL AS freed FROM geo.dem_tile WHERE project_id = $1`,
+      `SELECT ST_XMin(envelope) AS w, ST_YMin(envelope) AS s, ST_XMax(envelope) AS e, ST_YMax(envelope) AS n,
+         freed_at IS NOT NULL AS freed FROM geo.dem_tile WHERE project_id = $1`,
       [project],
     );
     await su.end();
-    return r.rows.map((x) => ({ west: Number(x.w), freed: x.freed as boolean }));
+    return r.rows.map((x) => ({
+      west: Number(x.w),
+      box: [Number(x.w), Number(x.s), Number(x.e), Number(x.n)] as Box,
+      freed: x.freed as boolean,
+    }));
   }
   const near = <T extends { west: number }>(ts: T[], [lon]: LonLat): T[] =>
     ts.filter((t) => Math.abs(t.west - lon) < 0.02);
@@ -168,5 +172,27 @@ describe("Heights following the project area", () => {
     expect(gone.removed).toBe(freed.freed);
     expect(near(await tiles(), B)).toEqual([]);
     expect(near(await tiles(), A).length).toBeGreaterThan(0);
+  });
+
+  it("fetches nothing again inside an area grown on all sides", async () => {
+    // About 0.2° wide round A, a few tiles across; then about 0.4°: the held tiles become a hole in the part no tile
+    // covers, and no tile is fetched inside it.
+    await setArea(square("a1", A, 0.1));
+    await geodata().followHeights(project);
+    const before = await tiles();
+    const held: Box = [
+      Math.min(...before.map((t) => t.box[0])),
+      Math.min(...before.map((t) => t.box[1])),
+      Math.max(...before.map((t) => t.box[2])),
+      Math.max(...before.map((t) => t.box[3])),
+    ];
+    expect(held[2] - held[0]).toBeGreaterThan(0.15);
+    await setArea(square("a1", A, 0.2));
+    const out = (await geodata().followHeights(project))!;
+    expect(out.added).toBeGreaterThan(0);
+    const added = (await tiles()).filter((t) => !before.some((o) => o.box.every((v, i) => v === t.box[i])));
+    expect(added.length).toBe(out.added);
+    const inside = (b: Box) => b[0] >= held[0] && b[1] >= held[1] && b[2] <= held[2] && b[3] <= held[3];
+    expect(added.filter((t) => inside(t.box))).toEqual([]);
   });
 });

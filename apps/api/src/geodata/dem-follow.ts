@@ -41,6 +41,27 @@ function boxPolygon([w, s, e, n]: Box): Polygon {
   ];
 }
 
+/** Purpose: the box `[west, south, east, north]` round some rings. */
+function ringsBox(rings: readonly (readonly (readonly number[])[])[]): Box {
+  const b: Box = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const r of rings)
+    for (const [x, y] of r) {
+      b[0] = Math.min(b[0], x!);
+      b[1] = Math.min(b[1], y!);
+      b[2] = Math.max(b[2], x!);
+      b[3] = Math.max(b[3], y!);
+    }
+  return b;
+}
+
+/** Purpose: record the import's elevation tile count, which `checkData` compares with the table. */
+async function recordTileCount(host: DemImportHost, importId: string): Promise<void> {
+  await sql`
+    UPDATE geo.import SET stats = jsonb_set(coalesce(stats, '{}'::jsonb), '{tiles}',
+      to_jsonb((SELECT count(*)::int FROM geo.dem_tile WHERE import_id = ${importId})))
+    WHERE id = ${importId}`.execute(host.db);
+}
+
 /** Purpose: the parts of the area's polygons outside some boxes: what no tile covers yet. */
 export function uncovered(polygons: readonly AreaPolygon[], boxes: readonly Box[]): MultiPolygon {
   if (!polygons.length) return [];
@@ -54,8 +75,9 @@ export function uncovered(polygons: readonly AreaPolygon[], boxes: readonly Box[
  * Purpose: bring a project's current GLO-30 elevation import to the area's polygons: fetch heights for the parts no
  * tile covers, start the grace of tiles the area no longer touches, keep the ones it touches again, and remove the
  * ones past their grace. Inputs: the import, the project, the area's polygons, the time (tests). Output: what was
- * done. Side effects: downloads, writes and removes the import's tiles, records the area on the import. Throws when
- * a cell cannot be read: nothing is added then, and the next try fetches it again.
+ * done. Side effects: downloads, writes and removes the import's tiles, records the area and the tile count on the
+ * import. Throws when a cell cannot be read: the cells read before it keep their tiles, the area is not recorded,
+ * and the next try fetches only what is still uncovered.
  */
 export async function followHeights(
   host: DemImportHost,
@@ -93,37 +115,51 @@ export async function followHeights(
     if (!out.nextDropAt || end < out.nextDropAt) out.nextDropAt = end;
   }
 
-  // The parts of the area no tile covers (freed tiles within their grace still cover theirs).
-  const missing = uncovered(polygons, rows.filter((r) => !expired.includes(r)).map(box));
-  // Slivers thinner than two pixels along tile edges are rounding, not area without heights.
+  // The parts of the area no tile covers (freed tiles within their grace still cover theirs). Only tiles that meet
+  // the area's box can cover any of it, so only those are joined.
+  const areaBox = polygonsBox(polygons);
+  const near = (b: Box) =>
+    !!areaBox && b[0] <= areaBox[2] && b[2] >= areaBox[0] && b[1] <= areaBox[3] && b[3] >= areaBox[1];
+  const missing = uncovered(
+    polygons,
+    rows
+      .filter((r) => !expired.includes(r))
+      .map(box)
+      .filter(near),
+  );
+  // Slivers thinner than two pixels along tile edges are rounding, not area without heights. A part keeps its
+  // holes: the area grown on all sides leaves the tiles already held as a hole, and those are not fetched again.
   const sliver = 2 / 3600;
-  const parts: AreaPolygon[] = missing
-    .filter((p) => {
-      const xs = p[0]!.map((c) => c[0]);
-      const ys = p[0]!.map((c) => c[1]);
-      return Math.max(...xs) - Math.min(...xs) > sliver && Math.max(...ys) - Math.min(...ys) > sliver;
-    })
-    .map((p, i) => ({
-      id: `u${i}`,
-      name: "Uncovered",
-      detail: "full",
-      ring: p[0]!.map(([x, y]) => [x, y] as [number, number]),
-    }));
-  if (parts.length) {
-    const [w, s, e, n] = polygonsBox(parts)!;
-    for (let lat = Math.floor(s); lat <= Math.floor(n - 1e-12); lat++)
-      for (let lon = Math.floor(w); lon <= Math.floor(e - 1e-12); lon++) {
-        const cell: Box = [lon, lat, lon + 1, lat + 1];
-        if (!boxMeetsPolygons(cell, parts)) continue;
-        const inCell: Box = [Math.max(w, lon), Math.max(s, lat), Math.min(e, lon + 1), Math.min(n, lat + 1)];
-        // GLO-30 only, no fallback: the import keeps one source. A cell GLO-30 cannot read now fails the follow;
-        // the next one tries again. A cell it has no file for (open sea) has no heights.
-        const win = await host.dem.window(cellName(lon + 0.5, lat + 0.5), inCell);
-        if (!win) continue;
-        const cut = cutTiles(win).filter((t) => boxMeetsPolygons(tileBounds(t), parts));
-        await writeTiles(host, run.id, projectId, 0, cut);
-        out.added += cut.length;
-      }
+  const wide = (rings: Polygon | MultiPolygon[number]) => {
+    const b = ringsBox(rings);
+    return b[2] - b[0] > sliver && b[3] - b[1] > sliver;
+  };
+  const parts = missing.filter(wide);
+  try {
+    if (parts.length) {
+      const [w, s, e, n] = ringsBox(parts.flat());
+      for (let lat = Math.floor(s); lat <= Math.floor(n - 1e-12); lat++)
+        for (let lon = Math.floor(w); lon <= Math.floor(e - 1e-12); lon++) {
+          // The parts within this 1° cell, and the window round them alone.
+          const inCell = polygonClipping
+            .intersection(parts, boxPolygon([lon, lat, lon + 1, lat + 1]))
+            .filter(wide);
+          if (!inCell.length) continue;
+          // GLO-30 only, no fallback: the import keeps one source. A cell GLO-30 cannot read now fails the
+          // follow; the next one tries again. A cell it has no file for (open sea) has no heights.
+          const win = await host.dem.window(cellName(lon + 0.5, lat + 0.5), ringsBox(inCell.flat()));
+          if (!win) continue;
+          // A tile is kept when it covers some of the parts, holes included: one wholly inside a hole is held.
+          const cut = cutTiles(win).filter(
+            (t) => polygonClipping.intersection(inCell, boxPolygon(tileBounds(t))).filter(wide).length > 0,
+          );
+          await writeTiles(host, run.id, projectId, 0, cut);
+          out.added += cut.length;
+        }
+    }
+  } finally {
+    // The tile count `checkData` compares with the table follows what was written, also when a later cell failed.
+    if (out.added) await recordTileCount(host, run.id);
   }
   const ids = (rs: typeof rows) => rs.map((r) => r.id);
   if (free.length)
@@ -137,15 +173,12 @@ export async function followHeights(
   if (expired.length)
     await sql`DELETE FROM geo.dem_tile WHERE id = ANY(${ids(expired)}::bigint[])`.execute(host.db);
   Object.assign(out, { freed: free.length, kept: keep.length, removed: expired.length });
-  const area = polygonsBox(polygons);
-  // The tile count `checkData` compares with the table, the polygons the import now holds, and their box.
+  // The polygons the import now holds, their box, and the tile count.
   await sql`
-    UPDATE geo.import SET
-      options = jsonb_set(options, '{area}', ${JSON.stringify(polygons)}::jsonb),
-      stats = jsonb_set(coalesce(stats, '{}'::jsonb), '{tiles}',
-        to_jsonb((SELECT count(*)::int FROM geo.dem_tile WHERE import_id = ${run.id})))
-      ${area ? sql`, bbox = ${sql.raw(`ARRAY[${area.map(Number).join(",")}]::double precision[]`)}` : sql``}
+    UPDATE geo.import SET options = jsonb_set(options, '{area}', ${JSON.stringify(polygons)}::jsonb)
+      ${areaBox ? sql`, bbox = ${sql.raw(`ARRAY[${areaBox.map(Number).join(",")}]::double precision[]`)}` : sql``}
     WHERE id = ${run.id}`.execute(host.db);
+  await recordTileCount(host, run.id);
   if (out.added || out.removed) host.changed(projectId);
   return out;
 }
