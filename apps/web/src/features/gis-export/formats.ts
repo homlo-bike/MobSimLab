@@ -1,58 +1,10 @@
 /**
- * The network layers as GeoJSON (RFC 7946), KML 2.3 and ESRI Shapefile, and zips of several files. All in
- * WGS 84 longitude and latitude, which is what the three formats use by default.
+ * The network layers as GeoJSON (RFC 7946), KML 2.3 and ESRI Shapefile (zipped with `writeZip` in gtfs/zip). All
+ * in WGS 84 longitude and latitude, which is what the three formats use by default.
  */
-import { crc32 } from "../gtfs/zip";
 import { layerBox, type Layer, type LonLat } from "./layers";
 
 const encoder = new TextEncoder();
-
-/** Purpose: a zip of files, stored without compression. Output: the zip's bytes. */
-export function zipFiles(files: Record<string, Uint8Array | string>): Uint8Array {
-  const entries = Object.entries(files).map(([name, content]) => {
-    const data = typeof content === "string" ? encoder.encode(content) : content;
-    return { n: encoder.encode(name), data, crc: crc32(data) };
-  });
-  const localSize = entries.reduce((s, e) => s + 30 + e.n.length + e.data.length, 0);
-  const dirSize = entries.reduce((s, e) => s + 46 + e.n.length, 0);
-  const out = new Uint8Array(localSize + dirSize + 22);
-  const v = new DataView(out.buffer);
-  let p = 0;
-  const offsets: number[] = [];
-  for (const e of entries) {
-    offsets.push(p);
-    v.setUint32(p, 0x04034b50, true);
-    v.setUint16(p + 4, 20, true);
-    v.setUint16(p + 6, 0x0800, true); // names in UTF-8
-    v.setUint32(p + 14, e.crc, true);
-    v.setUint32(p + 18, e.data.length, true);
-    v.setUint32(p + 22, e.data.length, true);
-    v.setUint16(p + 26, e.n.length, true);
-    out.set(e.n, p + 30);
-    out.set(e.data, p + 30 + e.n.length);
-    p += 30 + e.n.length + e.data.length;
-  }
-  const dir = p;
-  entries.forEach((e, i) => {
-    v.setUint32(p, 0x02014b50, true);
-    v.setUint16(p + 4, 20, true);
-    v.setUint16(p + 6, 20, true);
-    v.setUint16(p + 8, 0x0800, true);
-    v.setUint32(p + 16, e.crc, true);
-    v.setUint32(p + 20, e.data.length, true);
-    v.setUint32(p + 24, e.data.length, true);
-    v.setUint16(p + 28, e.n.length, true);
-    v.setUint32(p + 42, offsets[i]!, true);
-    out.set(e.n, p + 46);
-    p += 46 + e.n.length;
-  });
-  v.setUint32(p, 0x06054b50, true);
-  v.setUint16(p + 8, entries.length, true);
-  v.setUint16(p + 10, entries.length, true);
-  v.setUint32(p + 12, p - dir, true);
-  v.setUint32(p + 16, dir, true);
-  return out;
-}
 
 /** Purpose: one layer as a GeoJSON FeatureCollection (text). Polygons have their outer ring only. */
 export function geoJson(layer: Layer): string {
