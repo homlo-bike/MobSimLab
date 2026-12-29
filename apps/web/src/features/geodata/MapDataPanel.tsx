@@ -413,10 +413,18 @@ export function MapDataPanel({
           ) : (
             <p className="mt-1 text-sm text-slate-600">{t("data.notImported")}</p>
           )}
-          {osm?.current && osm.coversDrawing === false && (
-            <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
-              {t("data.outside")}
+          {osm?.current && osm.tiles && osm.tiles.held < osm.tiles.needed ? (
+            // The downloaded data follows the area tile by tile; until the new tiles are fetched they are read online.
+            <p className="mt-2 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700">
+              {t("data.tiles", { held: num(osm.tiles.held), needed: num(osm.tiles.needed) })}
             </p>
+          ) : (
+            osm?.current &&
+            osm.coversDrawing === false && (
+              <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                {t("data.outside")}
+              </p>
+            )
           )}
           {missingLine("osm", osm?.current ?? null)}
           {!!osm?.current?.stats.mainRoadsOnly?.length && (

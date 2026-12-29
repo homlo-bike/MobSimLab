@@ -12,6 +12,7 @@ export const geodataId = {
   "data.imported": "Diimpor {date}",
   "data.dataDate": "data per {date}",
   "data.outside": "Gambar kini melewati area yang diimpor. Segarkan untuk mengimpor area baru.",
+  "data.tiles": "Terunduh untuk {held} dari {needed} ubin peta area. Sisanya dibaca daring sampai diunduh.",
   "data.mainRoadsOnly":
     "Di {n} bagian area detail penuh, data peta yang diimpor hanya memuat jalan utama: {list}. Impor berkas yang lebih lengkap di sana.",
   "data.method": "Ambil data dari",

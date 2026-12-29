@@ -2,7 +2,14 @@ import { stat } from "node:fs/promises";
 import { join } from "node:path";
 import { sql } from "kysely";
 import { dataLimits } from "../config/data-limits";
-import { largestPolygon, polygonsCover, polygonsKm2 } from "../projects/area-polygons";
+import {
+  type AreaDetail,
+  type AreaPolygon,
+  areaTiles,
+  largestPolygon,
+  polygonsCover,
+  polygonsKm2,
+} from "../projects/area-polygons";
 import { projectArea } from "../projects/project-area";
 import type { ProjectActor } from "../projects/projects.service";
 import type { DataProblem, GeodataService, ImportKind, ImportRun, MissingPiece } from "./geodata.service";
@@ -37,6 +44,7 @@ export async function status(host: ImportStatusHost, actor: ProjectActor, projec
   // made smaller.
   const matches = (r: ImportRun | null) => covers(r) && polygonsCover(area!.polygons, importPolygons(r!));
   const osm = of("osm");
+  const tiles = area && osm.current ? await osmTiles(host, osm.current, area.polygons) : null;
   const dem = of("dem");
   const demUpload = of("dem_upload");
   const areaKm2 = area ? Math.round(polygonsKm2(area.polygons) * 10) / 10 : null;
@@ -45,7 +53,7 @@ export async function status(host: ImportStatusHost, actor: ProjectActor, projec
   return {
     canImport: role === "owner" || role === "editor",
     area: area ? { ...area, areaKm2, largestKm2 } : null,
-    osm: { ...osm, coversDrawing: covers(osm.current), matchesDrawing: matches(osm.current) },
+    osm: { ...osm, coversDrawing: covers(osm.current), matchesDrawing: matches(osm.current), tiles },
     dem: { ...dem, coversDrawing: covers(dem.current), matchesDrawing: matches(dem.current) },
     demUpload,
     // Overpass reads each polygon's tiles: it is the size of the largest polygon that counts, not the total.
@@ -59,6 +67,29 @@ export async function status(host: ImportStatusHost, actor: ProjectActor, projec
       demUploadMaxMb: dataLimits().demUploadMaxMb,
     },
   };
+}
+
+/**
+ * Purpose: how many of the map tiles the area needs the OpenStreetMap import holds at the detail needed, for Map
+ * data's "downloaded for N of M tiles" (the rest is read online). An import from before tile bookkeeping holds the
+ * tiles of its polygons. Output: `{ held, needed }`.
+ */
+async function osmTiles(
+  host: ImportStatusHost,
+  run: ImportRun,
+  polygons: readonly AreaPolygon[],
+): Promise<{ held: number; needed: number }> {
+  const needed = areaTiles(polygons);
+  const { rows } = await sql<{ x: number; y: number; detail: AreaDetail }>`
+    SELECT x, y, detail FROM geo.osm_tile WHERE import_id = ${run.id}`.execute(host.db);
+  const have = new Map(
+    (rows.length ? rows : areaTiles(importPolygons(run))).map((t) => [`${t.x}/${t.y}`, t.detail]),
+  );
+  const held = needed.filter((t) => {
+    const d = have.get(`${t.x}/${t.y}`);
+    return d === "full" || (d === "main" && t.detail === "main");
+  }).length;
+  return { held, needed: needed.length };
 }
 
 /** Purpose: the project's current import of a kind, or null. */
