@@ -28,4 +28,10 @@ describe("fitTurnouts (O24)", () => {
     ]);
     expect(fitTurnouts([sw(1, 0), sw(2, 10)], () => catalogue)[0]!.element).toBe("190-1:7.5");
   });
+
+  it("changes only the switches it is given, fitting them around the others (SYR-B9)", () => {
+    // 1 and 2 overlap, as the planner drew them: they keep their turnouts. 3 is new and would overlap 2 at 33 m.
+    const out = fitTurnouts([sw(1, 0), sw(2, 25), sw(3, 85, -1)], () => catalogue, new Set([3]));
+    expect(out.map((w) => w.element)).toEqual(["300-1:9", "300-1:9", "190-1:9"]);
+  });
 });

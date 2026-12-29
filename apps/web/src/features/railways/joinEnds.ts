@@ -211,8 +211,8 @@ interface Branch {
  * 0.5 m) of tracks of the same kind become one track; where three or more meet, the straightest two become one
  * track and the others leave it by a turnout (a double junction for double track off double track); a free end on
  * another track, at one of its OSM nodes or within 1 m of it, leaves that track by a turnout there. Turnouts are the
- * mode's default, shortened where they would overlap ({@link fitTurnouts}); two at one place are marked for the
- * planner to check, as an OSM three-way switch is. Ends of different kinds that meet stay as they are (the engine
+ * mode's default, shortened where they would overlap ({@link fitTurnouts}); switches already drawn keep theirs. Two at
+ * one place are marked for the planner to check, as an OSM three-way switch is. Ends of different kinds that meet stay as they are (the engine
  * runs trains through ends that meet in line).
  * Inputs: the drawing, the engine (builds the drawing; its turnouts are the design's), the tracks whose ends to join
  * (null: all), and the engine's last full build of this drawing when the caller has it (null: it is built). Output, once built: the new drawing, the ids that replaced the tracks given (a joined track keeps one id), and
@@ -479,7 +479,12 @@ export async function joinEnds(
     anchored.set(`${t.id}:${end}`, { type: "switch", switch: w.id, leg: 0 });
   }
   const modeOf = (w: Switch) => byId(w.track)?.mode ?? d.mode;
-  const fitted = fitTurnouts([...d.switches, ...added], (w) => turnoutsFor(modeOf(w)));
+  // Only the turnouts placed here are fitted: the drawing's switches keep the turnout they have (SYR-B9).
+  const fitted = fitTurnouts(
+    [...d.switches, ...added],
+    (w) => turnoutsFor(modeOf(w)),
+    new Set(added.map((w) => w.id)),
+  );
   d = {
     ...d,
     switches: fitted,
