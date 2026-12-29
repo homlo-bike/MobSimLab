@@ -24,4 +24,12 @@ export const scenariosUiDe: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "Kennzahlen je Szenario. Szenarien verwalten Sie in den Projekteinstellungen.",
   "scn2.shownTag": "Auf der Karte",
   "scn2.vsShown": "{change} ggü. {name}",
+  "scn2.runRow": "Vollsimulation",
+  "scn2.runOf": "Letzter Lauf: {when}",
+  "scn2.runOlder": "Gewählter Lauf: {when}",
+  "scn2.noRun": "Noch kein Lauf",
+  "scn2.runStale": "Lauf veraltet",
+  "scn2.run": "Ausführen",
+  "scn2.runName": "{name} ausführen",
+  "scn2.runNote": "Ausführen öffnet Sim Lab mit diesem Szenario auf der Karte.",
 };

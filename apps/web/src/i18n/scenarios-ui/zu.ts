@@ -24,4 +24,12 @@ export const scenariosUiZu: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "Izinombolo zesimo ngasinye. Phatha izimo kokuthandwayo kwephrojekthi.",
   "scn2.shownTag": "Emephini",
   "scn2.vsShown": "{change} uma kuqhathaniswa ne-{name}",
+  "scn2.runRow": "Ukulingisa okuphelele",
+  "scn2.runOf": "Ukusebenza kokugcina: {when}",
+  "scn2.runOlder": "Ukusebenza okukhethiwe: {when}",
+  "scn2.noRun": "Akukabi khona",
+  "scn2.runStale": "Ukusebenza kudala",
+  "scn2.run": "Qalisa",
+  "scn2.runName": "Qalisa {name}",
+  "scn2.runNote": "Qalisa ivula i-Sim Lab nalesi simo emephini.",
 };

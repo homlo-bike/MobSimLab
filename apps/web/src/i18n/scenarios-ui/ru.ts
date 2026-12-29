@@ -24,4 +24,12 @@ export const scenariosUiRu: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "Показатели каждого сценария. Сценарии настраиваются в параметрах проекта.",
   "scn2.shownTag": "На карте",
   "scn2.vsShown": "{change} к {name}",
+  "scn2.runRow": "Полная симуляция",
+  "scn2.runOf": "Последний запуск: {when}",
+  "scn2.runOlder": "Выбранный запуск: {when}",
+  "scn2.noRun": "Запусков пока нет",
+  "scn2.runStale": "Запуск устарел",
+  "scn2.run": "Запустить",
+  "scn2.runName": "Запустить {name}",
+  "scn2.runNote": "«Запустить» открывает Sim Lab с этим сценарием на карте.",
 };
