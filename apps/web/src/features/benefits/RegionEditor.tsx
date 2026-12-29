@@ -319,6 +319,17 @@ export function RegionEditor({
   }, [map, mode, lookUp]);
 
   const region = regions.find((r) => r.id === selected) ?? null;
+  // The list comes back in place of a closed region's form: focus that region in it, so the keyboard is not lost.
+  const refocus = useRef<string | null>(null);
+  const listBox = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const id = refocus.current;
+    if (region || id === null) return;
+    refocus.current = null;
+    [...(listBox.current?.querySelectorAll<HTMLElement>("[data-region-id]") ?? [])]
+      .find((b) => b.dataset.regionId === id)
+      ?.focus();
+  }, [region]);
   const update = (id: string, patch: Partial<Region>) =>
     onChange(regions.map((r) => (r.id === id ? { ...r, ...patch } : r)));
   const add = (r: Region) => {
@@ -667,39 +678,47 @@ export function RegionEditor({
             onChange(regions.filter((r) => r.id !== region.id));
             setSelected(null);
           }}
-          onClose={() => setSelected(null)}
+          onClose={() => {
+            refocus.current = region.id;
+            setSelected(null);
+          }}
         />
       )}
-      <section aria-label={t("reg.inProject")}>
-        <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-          {t("reg.count", { count: regions.length })}
-        </h3>
-        {listed.length === 0 ? (
-          <p className="mt-1 text-sm text-slate-600">{t("reg.none")}</p>
-        ) : (
-          <ul className="mt-1 flex flex-col">
-            {listed.map((r) => (
-              <li key={r.id}>
-                <button
-                  type="button"
-                  onClick={() => show(r)}
-                  aria-current={r.id === selected ? "true" : undefined}
-                  className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left hover:bg-slate-100 aria-[current=true]:bg-amber-50"
-                >
-                  <span className="bidi-name min-w-0 flex-1 truncate font-medium">{r.name}</span>
-                  <span className="shrink-0 text-xs text-slate-500">
-                    {tn(
-                      "reg.values",
-                      Object.values(r.values).filter((v) => v !== undefined && v !== null && v !== "").length,
-                    )}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="mt-2 text-xs text-slate-500">{t("reg.saved")}</p>
-      </section>
+      {/* The list only while no region is open: the open region's form takes its place until it is closed. */}
+      {!(region && mode.kind === "idle") && (
+        <section aria-label={t("reg.inProject")}>
+          <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            {t("reg.count", { count: regions.length })}
+          </h3>
+          {listed.length === 0 ? (
+            <p className="mt-1 text-sm text-slate-600">{t("reg.none")}</p>
+          ) : (
+            <ul ref={listBox} className="mt-1 flex flex-col">
+              {listed.map((r) => (
+                <li key={r.id}>
+                  <button
+                    type="button"
+                    onClick={() => show(r)}
+                    data-region-id={r.id}
+                    aria-current={r.id === selected ? "true" : undefined}
+                    className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left hover:bg-slate-100 aria-[current=true]:bg-amber-50"
+                  >
+                    <span className="bidi-name min-w-0 flex-1 truncate font-medium">{r.name}</span>
+                    <span className="shrink-0 text-xs text-slate-500">
+                      {tn(
+                        "reg.values",
+                        Object.values(r.values).filter((v) => v !== undefined && v !== null && v !== "")
+                          .length,
+                      )}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-2 text-xs text-slate-500">{t("reg.saved")}</p>
+        </section>
+      )}
     </div>
   );
   return (
@@ -733,10 +752,18 @@ function RegionForm({
   };
   const { t } = useI18n();
   const km2 = ringAreaM2(region.ring) / 1e6;
+  // Opened from the list, the button pressed goes away with the list: bring the focus to the form instead.
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (document.activeElement === document.body || document.activeElement === null)
+      box.current?.focus({ preventScroll: true });
+  }, []);
   return (
     <section
+      ref={box}
+      tabIndex={-1}
       aria-label={t("reg.named", { name: region.name })}
-      className="rounded-xl border border-slate-200 p-3"
+      className="rounded-xl border border-slate-200 p-3 focus:outline-none"
     >
       <div className="flex items-start gap-2">
         <label className="min-w-0 flex-1 text-sm">

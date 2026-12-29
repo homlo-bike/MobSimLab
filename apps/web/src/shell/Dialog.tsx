@@ -75,17 +75,24 @@ export function Dialog({
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center md:items-start md:p-6 md:pt-[8vh]">
+    // The window's height comes from the screen's visible height (dvh), not vh: on an iPhone vh counts the
+    // height without Safari's toolbars, so a window sized in vh ran under the toolbar and its end could not be
+    // reached. The window is at most as tall as this box, gaps included, so it never runs off the bottom. A browser
+    // without dvh drops that height and keeps inset-0, the whole screen.
+    <div className="fixed inset-0 z-50 flex h-dvh items-end justify-center pt-4 md:items-start md:p-6 md:pt-[8dvh]">
       <div className="absolute inset-0 bg-scrim/45" onClick={onClose} aria-hidden="true" />
       <div
         ref={box}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`${id}-t`}
-        className={`relative flex max-h-[92vh] w-full ${width} flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl md:rounded-2xl`}
+        className={`relative flex max-h-full w-full ${width} flex-col overflow-hidden rounded-t-2xl bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl md:rounded-2xl md:pb-0`}
       >
-        <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-slate-300 md:hidden" aria-hidden="true" />
-        <div className="flex items-start gap-3 px-5 pt-4 md:px-7 md:pt-6">
+        <div
+          className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-slate-300 md:hidden"
+          aria-hidden="true"
+        />
+        <div className="flex shrink-0 items-start gap-3 px-5 pt-4 md:px-7 md:pt-6">
           <div className="min-w-0 flex-1">
             <h2 id={`${id}-t`} className="text-xl font-semibold tracking-tight">
               {title}
@@ -102,9 +109,13 @@ export function Dialog({
             <CloseIcon />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-3 pb-5 md:px-7">{children}</div>
+        {/* flex-auto, not flex-1: Safari sizes a 0% basis in a column with only a max height to its content,
+            which cut the end of a long window off instead of letting it scroll. */}
+        <div className="min-h-0 flex-auto overflow-y-auto overscroll-contain px-5 pt-3 pb-5 md:px-7">
+          {children}
+        </div>
         {footer && (
-          <div className="flex flex-wrap justify-end gap-2 border-t border-slate-200 px-5 py-3 md:px-7">
+          <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-slate-200 px-5 py-3 md:px-7">
             {footer}
           </div>
         )}

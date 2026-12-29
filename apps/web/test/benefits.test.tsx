@@ -982,6 +982,39 @@ describe("region editor", () => {
     expect(regions[0]!.values.landUse).toBe("mixed");
   });
 
+  it("hides the list of regions while a region is open, and brings it back on close", async () => {
+    const { map } = fakeMap();
+    const region = (id: string, name: string, x: number): Region => ({
+      id,
+      name,
+      ring: [at(x, 0), at(x + 500, 0), at(x + 500, 500), at(x, 0)],
+      source: "drawn",
+      values: {},
+    });
+    render(
+      <RegionEditor
+        map={map as never}
+        panel={null}
+        regions={[region("a", "Old town", 0), region("b", "Harbour", 1000)]}
+        onChange={vi.fn()}
+        editable
+        api={fakeApi()}
+      />,
+    );
+    const list = () => screen.queryByRole("region", { name: "Regions in this project" });
+    expect(list()).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Old town/ }));
+    expect(screen.getByRole("region", { name: "Region Old town" })).toBeTruthy();
+    expect(list()).toBeNull();
+    expect(screen.queryByRole("button", { name: /Harbour/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(list()).not.toBeNull();
+    // The keyboard comes back to the region just closed, not to the page.
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole("button", { name: /Old town/ })),
+    );
+  });
+
   it("imports a neighbourhood from OpenStreetMap", async () => {
     const { map, click } = fakeMap();
     const area: OsmArea = {
