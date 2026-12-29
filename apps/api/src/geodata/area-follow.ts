@@ -1,4 +1,7 @@
 import { sql } from "kysely";
+import { dataLimits } from "../config/data-limits";
+import { polygonsKm2 } from "../projects/area-polygons";
+import { projectArea } from "../projects/project-area";
 import { inBackground } from "../logging/activity";
 import type { JobQueueSpec } from "../jobs/job-queue";
 import { FREED_GRACE_MS } from "./area-tiles";
@@ -47,7 +50,8 @@ export async function planFollow(
     if (!rows[0]?.has) return;
     const delay = Math.max(0, inMs);
     if (host.jobs?.queued) {
-      if (await host.jobs.pending(FOLLOW_QUEUE, projectId)) return;
+      // A follow that runs does not count: a change made meanwhile, or the end of a grace it planned, needs another.
+      if (await host.jobs.waiting(FOLLOW_QUEUE, projectId)) return;
       await host.jobs.send(
         FOLLOW_QUEUE,
         { projectId },
@@ -100,10 +104,14 @@ export async function projectsToFollow(host: AreaFollowHost, now = new Date()): 
   return [...new Set(rows.map((r) => r.id))];
 }
 
-/** Purpose: plan a follow for every project `projectsToFollow` finds. Never throws. */
+/** Purpose: plan a follow for every project `projectsToFollow` finds, but areas larger than an import takes. Never throws. */
 export async function sweepFollows(host: AreaFollowHost): Promise<void> {
   try {
-    for (const id of await projectsToFollow(host)) await host.planFollow(id, 0);
+    for (const id of await projectsToFollow(host)) {
+      const area = await projectArea(host.db, id);
+      if (area && polygonsKm2(area.polygons) > dataLimits().osmMaxAreaKm2) continue;
+      await host.planFollow(id, 0);
+    }
   } catch (e) {
     host.log.warn(`Could not look for map data to follow its area: ${String(e)}`);
   }

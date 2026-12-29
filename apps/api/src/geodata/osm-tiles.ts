@@ -214,7 +214,14 @@ async function followHeld(
     removed: {},
     nextDropAt: change.nextDropAt,
   };
-  if (!tilesChange(change)) return outcome;
+  if (!tilesChange(change)) {
+    // An edit inside the tiles held: the import still records the area it follows, as status and the sweep read it.
+    if (JSON.stringify(importPolygons(run)) !== JSON.stringify(polygons))
+      await sql`
+        UPDATE geo.import SET options = jsonb_set(options, '{area}', ${JSON.stringify(polygons)}::jsonb)
+        WHERE id = ${run.id}`.execute(host.db);
+    return outcome;
+  }
   const extract = host.extractPath(projectId, run.id);
   const work = join(host.dirs.work, `${run.id}-follow`);
   const regionFiles: string[] = [];

@@ -223,6 +223,13 @@ describe("OpenStreetMap following the project area", () => {
     svc.followTimers.clear();
     await setArea(square("a1", A), square("a2", B));
     expect(await projectsToFollow(svc)).toEqual([]);
+    // An edit inside the tiles held: nothing is fetched, and the import records the area it now follows.
+    await setArea(square("a1", [A[0] + 0.0002, A[1]]), square("a2", B));
+    expect(await projectsToFollow(svc)).toEqual([project]);
+    expect(await svc.followArea(project)).toMatchObject({ fetched: 0, freed: 0 });
+    expect(await projectsToFollow(svc)).toEqual([]);
+    await setArea(square("a1", A), square("a2", B));
+    await svc.followArea(project);
   });
 
   it("keeps a shrunk area's freed tiles for 24 hours, then removes their rows and extract", async () => {

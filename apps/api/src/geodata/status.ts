@@ -44,7 +44,11 @@ export async function status(host: ImportStatusHost, actor: ProjectActor, projec
   // made smaller.
   const matches = (r: ImportRun | null) => covers(r) && polygonsCover(area!.polygons, importPolygons(r!));
   const osm = of("osm");
-  const tiles = area && osm.current ? await osmTiles(host, osm.current, area.polygons) : null;
+  // Past the size an import takes the data does not follow the area: no count of tiles still to fetch then.
+  const tiles =
+    area && osm.current && polygonsKm2(area.polygons) <= dataLimits().osmMaxAreaKm2
+      ? await osmTiles(host, osm.current, area.polygons)
+      : null;
   const dem = of("dem");
   const demUpload = of("dem_upload");
   const areaKm2 = area ? Math.round(polygonsKm2(area.polygons) * 10) / 10 : null;
