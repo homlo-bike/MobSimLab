@@ -29,10 +29,10 @@ export interface TerrainTileAsk {
 
 /**
  * Ground heights of whole terrain tiles, from a source that keeps them between builds (the API, for the agents'
- * railway tools): a tile's heights in the order of its points, or null for a tile asked without its points that
- * the source does not hold.
+ * railway tools): a tile's heights in the order of its points (a list, or the API's kept `Float64Array` with NaN
+ * where it has no data), or null for a tile asked without its points that the source does not hold.
  */
-export type TileHeightsFetcher = (tiles: TerrainTileAsk[]) => Promise<((number | null)[] | null)[]>;
+export type TileHeightsFetcher = (tiles: TerrainTileAsk[]) => Promise<(ArrayLike<number | null> | null)[]>;
 
 /**
  * Where a build's terrain heights come from: heights at points, or whole tiles kept between builds, with the keys
@@ -102,7 +102,7 @@ export async function loadTerrainTiles(
   if (typeof source !== "function") {
     // Tiles the source kept from an earlier build need neither their points nor a read: a large railway has
     // thousands, and reading all of them again made every change of the Syria railway slower (log, 15 Dec 2026).
-    let kept: ((number | null)[] | null)[] = [];
+    let kept: (ArrayLike<number | null> | null)[] = [];
     try {
       kept = await source.tiles(tiles.map((t) => ({ key: tileKey(t) })));
     } catch {
@@ -118,12 +118,12 @@ export async function loadTerrainTiles(
     });
     tiles = rest;
   }
-  const read = async (b: [number, number][], pts: LonLat[][]): Promise<(number | null)[][]> => {
+  const read = async (b: [number, number][], pts: LonLat[][]): Promise<ArrayLike<number | null>[]> => {
     if (typeof source !== "function") {
       const got = await source.tiles(b.map((t, i) => ({ key: tileKey(t), points: pts[i] })));
       if (got.length !== b.length || got.some((h, i) => h?.length !== pts[i]!.length))
         throw new Error("Terrain heights did not load.");
-      return got as (number | null)[][];
+      return got as ArrayLike<number | null>[];
     }
     const heights = await source(pts.flat());
     let k = 0;

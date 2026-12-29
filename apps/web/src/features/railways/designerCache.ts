@@ -11,6 +11,8 @@ import {
  */
 export interface Designer {
   build(doc: string, draft: number): string;
+  /** `build` with only the map layers of the checks (the engine's `build_checks`). */
+  build_checks?(doc: string, draft: number): string;
   publish_lines(lines: string, serviceId: string): string;
   publish_lines_with(lines: string, serviceId: string, options: string): string;
   missing_terrain_tiles(): string;
@@ -77,6 +79,24 @@ export function terrainToken(x: number, y: number, heights: string) {
   return `terrain\u0000${x}\u0000${y}\u0000${heights}`;
 }
 
+/**
+ * Purpose: what adding a terrain tile given as numbers is known by in an engine's fingerprint: the fingerprint of
+ * the numbers' bits, not of their JSON text, which took seconds to write and hash for the thousands of tiles of a
+ * national railway on every server change (SYR-B10).
+ */
+export function terrainValuesToken(x: number, y: number, heights: Float64Array) {
+  const w = new Uint32Array(heights.buffer, heights.byteOffset, heights.length * 2);
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < w.length; i++) {
+    h1 = Math.imul(h1 ^ w[i]!, 0x01000193);
+    h2 = Math.imul(h2 ^ w[i]!, 0x5bd1e995);
+    h2 ^= h2 >>> 15;
+  }
+  const hex = (n: number) => (n >>> 0).toString(16).padStart(8, "0");
+  return `terrain-values\u0000${x}\u0000${y}\u0000${heights.length}\u0000${hex(h1)}${hex(h2)}`;
+}
+
 /** Purpose: forget every kept answer (tests). */
 export function forgetDesignerAnswers() {
   forgetAnswers();
@@ -128,15 +148,22 @@ export class CachedDesigner<D extends Designer> {
     else run(this.engine);
   }
 
-  build(doc: string, draft: number): string {
-    const key = hashText(`${this.inputs}\u0000build\u0000${draft}\u0000${doc}`);
+  /**
+   * Purpose: build, or answer from the kept answers. With `checksOnly`, the view has only the map layers of the
+   * checks (the engine's `build_checks`), for a caller that draws no map; its answers are kept apart.
+   */
+  build(doc: string, draft: number, checksOnly = false): string {
+    const lean = checksOnly && !!this.engine.build_checks;
+    const run = (d: D) => (lean ? d.build_checks!(doc, draft) : d.build(doc, draft));
+    const kind = lean ? "build-checks" : "build";
+    const key = hashText(`${this.inputs}\u0000${kind}\u0000${draft}\u0000${doc}`);
     const v = recall(key);
     if (v !== undefined) {
-      this.behind.push(() => this.engine.build(doc, draft));
+      this.behind.push(() => run(this.engine));
       this.built = key;
       return v;
     }
-    const out = this.catchUp().build(doc, draft);
+    const out = run(this.catchUp());
     this.built = key;
     remember(key, out);
     return out;

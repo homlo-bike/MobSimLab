@@ -9,7 +9,7 @@ import { tNow } from "../i18n/i18n";
 import { engineTextNow, type EngineText } from "../i18n/engine";
 import { emptyNetwork, rememberIds } from "../features/railways/doc";
 import type { JoinMade } from "../features/railways/joinEnds";
-import { loadRailEngine } from "../features/railways/engine";
+import { loadRailEngine, loadRailEngineUnmapped } from "../features/railways/engine";
 import { trainsFor } from "../features/railways/serviceLines";
 import type { NightBand } from "../features/street-lines/serviceBands";
 import type { HeightsSource } from "../features/railways/terrainTiles";
@@ -462,7 +462,8 @@ export async function railwayChange(
   clock: () => number = Date.now,
 ): Promise<RailEditDone> {
   const began = clock();
-  const e = naming(await loadRailEngine());
+  // Its builds draw no map: the change reads the view's lists and findings only (SYR-B10).
+  const e = naming(await loadRailEngineUnmapped());
   try {
     // Taking existing railways over reads the project's OSM import first.
     let osm: RailArea | null = null;
@@ -832,7 +833,7 @@ export async function railwayPinned(
   streetTile?: StreetTileFetcher,
 ): Promise<Network | null> {
   if (!railway || !needsPins(railway)) return null;
-  const e = naming(await loadRailEngine());
+  const e = naming(await loadRailEngineUnmapped());
   try {
     const pinned = pinSwitches(railway, (await buildIt(e, railway, heights, streetTile)).view);
     return pinned === railway ? null : pinned;

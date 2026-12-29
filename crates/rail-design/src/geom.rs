@@ -48,7 +48,7 @@ impl P2 {
     }
     /// Purpose: length.
     pub fn len(self) -> f64 {
-        self.x.hypot(self.y)
+        (self.x * self.x + self.y * self.y).sqrt()
     }
     /// Purpose: distance to another point.
     pub fn dist(self, o: P2) -> f64 {
@@ -533,6 +533,24 @@ mod tests {
         .unwrap();
         assert!((h.p.x - 5.0).abs() < 1e-9 && h.p.y.abs() < 1e-9);
         assert!((h.angle - PI / 2.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn length_matches_hypot_over_a_national_drawing() {
+        // `len` squares and takes the root instead of `hypot`, a slow software routine in WebAssembly (SYR-B10):
+        // the same to well under a micrometre for every length a drawing has, from a millimetre to 2,000 km.
+        for (x, y) in [
+            (0.0, 0.0),
+            (0.001, -0.002),
+            (3.0, 4.0),
+            (-1234.5678, 98765.4321),
+            (1.5e6, -2.0e6),
+            (-2.0e6, 1e-3),
+        ] {
+            let l = P2::new(x, y).len();
+            assert!((l - f64::hypot(x, y)).abs() <= 1e-9 * l.max(1.0), "{x} {y}");
+        }
+        assert_eq!(P2::new(3.0, 4.0).dist(P2::new(0.0, 0.0)), 5.0);
     }
 
     #[test]

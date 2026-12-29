@@ -24,7 +24,7 @@ import { withProject } from "../../geodata/projectData";
 import { CalculationCancelled } from "../../projects/cancelled";
 import { hashText } from "../../projects/inputKey";
 import { timeEngine } from "../../logging/timing";
-import { type AwayCall, CachedDesigner, CachedDesignerAway, terrainToken } from "./designerCache";
+import { type AwayCall, CachedDesigner, CachedDesignerAway, terrainValuesToken } from "./designerCache";
 import { answersReady, codeVersion } from "../../projects/keptAnswers";
 import { projectRailRules } from "./projectRules";
 
@@ -74,13 +74,23 @@ export const nextTask = () => new Promise<void>((r) => setTimeout(r, 0));
  * Output: the engine; every edit sends the whole document to `build`.
  * Dependencies: apps/web/src/wasm/rail-design, built by tools/wasm/build-rail-design.sh.
  */
-export const loadRailEngine: RailEngineLoader = async () => {
+export const loadRailEngine: RailEngineLoader = () => startRailEngine(true);
+
+/**
+ * Purpose: {@link loadRailEngine} for a caller that reads a build's lists and findings and draws no map (the
+ * server's railway changes for agents): its builds give only the map layers of the checks. Each build of the
+ * Syria railway made and read about 50 MB of map layers no one used, seconds a build (SYR-B10).
+ */
+export const loadRailEngineUnmapped: RailEngineLoader = () => startRailEngine(false);
+
+/** Purpose: {@link loadRailEngine}, with every map layer (`mapped`) or only those of the checks. */
+async function startRailEngine(mapped: boolean): Promise<RailEngine> {
   const [wasm] = await Promise.all([initWasm(), answersReady()]);
   const c = new CachedDesigner(new wasm.RailDesigner(), ENGINE_VERSION);
   // Calls that read the last build run once the engine has caught up with the answers kept from memory.
   const d = () => c.catchUp();
   const engine: RailEngine = {
-    build: (doc, draft) => JSON.parse(c.build(JSON.stringify(doc), draft ?? 0)) as RailView,
+    build: (doc, draft) => JSON.parse(c.build(JSON.stringify(doc), draft ?? 0, !mapped)) as RailView,
     nearestTrack: ([lon, lat], maxM) => JSON.parse(d().nearest_track(lon, lat, maxM)),
     nearestAbandoned: ([lon, lat], maxM) => JSON.parse(d().nearest_abandoned(lon, lat, maxM)),
     chainage: (track, [lon, lat]) => d().chainage(track, lon, lat),
@@ -110,8 +120,9 @@ export const loadRailEngine: RailEngineLoader = async () => {
     missingTerrainTiles: () => JSON.parse(c.missingTerrainTiles()),
     terrainTilePoints: (x, y) => wasmTilePoints(x, y, (a, b) => wasm.RailDesigner.terrain_tile_points(a, b)),
     addTerrainTile: (x, y, heights) => {
-      const h = JSON.stringify(heights);
-      c.change(terrainToken(x, y, h), (e) => e.add_terrain_tile(x, y, h));
+      // As numbers (NaN without data), not JSON text: thousands of tiles on each server change (SYR-B10).
+      const h = heights instanceof Float64Array ? heights : Float64Array.from(heights, (v) => v ?? NaN);
+      c.change(terrainValuesToken(x, y, h), (e) => e.add_terrain_tile_values(x, y, h));
     },
     existingSnap: ([lon, lat], maxM) => JSON.parse(d().existing_snap(lon, lat, maxM)),
     takeoverLines: ([lon, lat], area, filter) =>
@@ -170,7 +181,7 @@ export const loadRailEngine: RailEngineLoader = async () => {
         ),
       );
   return engine;
-};
+}
 
 /**
  * Purpose: plan and publish one day type's service lines in a Web Worker (railPublish.worker.ts), so the page
