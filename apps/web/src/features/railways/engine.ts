@@ -21,6 +21,7 @@ import type {
 } from "./types";
 import { fetchTileWithRetry } from "../../geodata/tileFetch";
 import { withProject } from "../../geodata/projectData";
+import { CalculationCancelled } from "../../projects/cancelled";
 import { hashText } from "../../projects/inputKey";
 import { timeEngine } from "../../logging/timing";
 import { type AwayCall, CachedDesigner, CachedDesignerAway, terrainToken } from "./designerCache";
@@ -194,7 +195,7 @@ function publishInWorkerOnce(
     // The engine that asked may be closed meanwhile (a cancelled calculation): the planner ends with it.
     const stop = () => {
       worker.terminate();
-      reject(new Error("the rail planner was stopped"));
+      reject(new CalculationCancelled("the rail planner was stopped"));
     };
     stops?.add(stop);
     worker.onmessage = (e: MessageEvent<{ out: string } | { error: string; msg?: EngineMsg }>) => {
@@ -399,7 +400,7 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
       planners.clear();
       worker?.terminate();
       worker = null;
-      fail(new Error("the rail engine was closed"));
+      fail(new CalculationCancelled("the rail engine was closed"));
     },
   };
 }

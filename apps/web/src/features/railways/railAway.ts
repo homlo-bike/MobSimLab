@@ -3,6 +3,7 @@
  * railway at the same time (the network tables, the timetables, the costs, the scenarios, the map exports):
  * each used to start an engine of its own and build the Damascus network again, 14 s each.
  */
+import { CalculationCancelled } from "../../projects/cancelled";
 import { trackStep } from "../../projects/calcProgress";
 import { loadRailEngineAway, type RailEngineAway } from "./engine";
 import { buildWithTerrainAway, type HeightsFetcher } from "./terrainTiles";
@@ -46,7 +47,7 @@ export async function withBuiltAway<T>(
       ready: loadRailEngineAway().then(async (engine) => {
         started = engine;
         try {
-          if (stopped) throw new Error("the calculation was cancelled");
+          if (stopped) throw new CalculationCancelled("the calculation was cancelled");
           return { engine, ...(await buildWithTerrainAway(engine, railway, fetchHeights)) };
         } catch (e) {
           engine.dispose();
