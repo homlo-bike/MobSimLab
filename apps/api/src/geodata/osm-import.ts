@@ -388,7 +388,9 @@ export function overpassCanTake(
 
 /**
  * Purpose: run osm2pgsql into the staging schema and copy the rows into the project's tables.
- * Output: rows per table. Side effects: replaces nothing yet; the earlier import is dropped by `finish`.
+ * Inputs: `replaceHeld` when the rows join an import that already holds rows (tiles the area adds, `osm-tiles.ts`):
+ * an object the import holds is replaced by the new copy, so each object is kept once.
+ * Output: rows per table. Side effects: replaces nothing else; the earlier import is dropped by `finish`.
  */
 export async function loadIntoDatabase(
   host: OsmImportHost,
@@ -396,6 +398,7 @@ export async function loadIntoDatabase(
   projectId: string,
   file: string,
   planned: boolean,
+  o: { replaceHeld?: boolean } = {},
 ): Promise<Record<string, number>> {
   const rows: Record<string, number> = {};
   await host.db.connection().execute(async (conn) => {
@@ -416,6 +419,13 @@ export async function loadIntoDatabase(
       await conn.transaction().execute(async (tx) => {
         for (const [table, cols] of Object.entries(OSM_TABLES)) {
           const list = ["osm_type", "osm_id", "tags", ...cols, "geom"].map((c) => sql.id(c));
+          if (o.replaceHeld)
+            await sql`
+              DELETE FROM ${sql.table(`geo.${table}`)} h
+              USING (SELECT DISTINCT osm_type, osm_id FROM ${sql.table(`${STAGE}.${table}`)}) s
+              WHERE h.import_id = ${run.id}::uuid AND h.osm_type = s.osm_type AND h.osm_id = s.osm_id`.execute(
+              tx,
+            );
           const res = await sql`
             INSERT INTO ${sql.table(`geo.${table}`)} (project_id, import_id, ${sql.join(list)})
             SELECT ${projectId}::uuid, ${run.id}::uuid, ${sql.join(list)}

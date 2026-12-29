@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { availableParallelism, setPriority } from "node:os";
 import { createHash } from "node:crypto";
 import { rename, rm, writeFile } from "node:fs/promises";
@@ -141,6 +141,16 @@ export class OsmTools {
   }
 
   /**
+   * Purpose: copy an OSM file without the objects another OSM file holds (`osmium removeid`), so that merging the
+   * two afterwards keeps the other file's copy of each object, not both versions.
+   */
+  async removeIds(input: string, idsFrom: string, output: string): Promise<void> {
+    await runTool("osmium", ["removeid", "--overwrite", "-I", idsFrom, "-o", output, input], {
+      timeoutMs: this.timeoutMs,
+    });
+  }
+
+  /**
    * Purpose: keep only the objects matching osmium tag filters (such as `w/highway=motorway`) and the nodes and
    * members they reference.
    */
@@ -232,9 +242,18 @@ export class OsmTools {
    * Output: the path of the filtered file. Side effects: writes it beside the extract (kept with the import).
    */
   filteredExtract(input: string, filters: string[]): Promise<string> {
-    const hash = createHash("sha256").update(filters.join("\n")).digest("hex").slice(0, 12);
+    // The extract's time and size are in the name: an extract that followed the project area (`osm-tiles.ts`) gets
+    // new copies, never the ones made from it before.
+    const st = statSync(input, { throwIfNoEntry: false });
+    const made = st ? `${Math.round(st.mtimeMs)}:${st.size}` : "";
+    const hash = createHash("sha256")
+      .update(`${filters.join("\n")}\n${made}`)
+      .digest("hex")
+      .slice(0, 12);
     const path = `${input.replace(/\.osm\.pbf$/, "")}.only-${hash}.osm.pbf`;
     let p = this.filtered.get(path);
+    // A copy removed since it was made (`osm-tiles.ts` removes the copies of an extract that changed) is made again.
+    if (p && !existsSync(path)) p = undefined;
     if (!p) {
       p = (async () => {
         if (existsSync(path)) return path;
