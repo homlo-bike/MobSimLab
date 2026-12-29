@@ -32,7 +32,7 @@ import structlog
 
 from mobsim_worker.jobs.road.network import RoadNet, Stopped, _nodes_by_osm, run_tool, sumo_binary, sumo_tool
 from mobsim_worker.jobs.road.osm import way_of_edge
-from mobsim_worker.jobs.road.traffic import ROUTING_THREADS, Traffic, landmarks
+from mobsim_worker.jobs.road.traffic import ROUTING_THREADS, Traffic, landmarks, release_memory
 
 log = structlog.get_logger("mobsim_worker")
 
@@ -334,6 +334,7 @@ def route(
     ]
     if landmark_file:
         args += ["--astar.landmark-distances", landmark_file]
+    release_memory()  # duarouter needs gigabytes for a city (MEM-1).
     run_tool(args, cwd, should_stop=should_stop)
     out: list[tuple[float, list[str]]] = []
     for v in ET.parse(os.path.join(cwd, "matrix.rou.xml")).getroot().iter("vehicle"):  # noqa: S314

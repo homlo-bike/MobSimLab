@@ -21,6 +21,8 @@ A street's own counts from the GIS tab are kept as the planner set them.
 
 from __future__ import annotations
 
+import ctypes
+import gc
 import math
 import os
 import random
@@ -34,7 +36,7 @@ from typing import Any
 import structlog
 
 from mobsim_worker.jobs.road.crossings import is_crossing_light
-from mobsim_worker.jobs.road.network import RoadNet, Stopped, run_tool, sumo_tool
+from mobsim_worker.jobs.road.network import RoadNet, Stopped, run_tool, sumo_binary, sumo_tool
 from mobsim_worker.jobs.road.osm import Way, way_of_edge
 
 log = structlog.get_logger("mobsim_worker")
@@ -340,6 +342,11 @@ def candidates(
     set serves every interval of the run. Trips with no route are left out by ``duarouter`` itself, so the
     trips are not validated first (that routed them all twice or more); ``duarouter`` routes with A* on
     several threads.
+
+    ``duarouter`` runs on its own once ``randomTrips.py`` has ended, not called by it: ``randomTrips.py``
+    holds the whole network in Python while it waits (0.9 GB for Damascus), on top of ``duarouter``'s
+    3.1 GB and the run's own memory, so a Damascus street peak came within 0.1 GB of the app's 8 GB (MEM-1).
+    The run gives the memory it no longer uses back first (``release_memory``).
     """
     n = max(50, min(MAX_CANDIDATES, wanted * CANDIDATES_PER_CAR))
     span = 3600.0
@@ -361,20 +368,35 @@ def candidates(
         "--vclass",
         "passenger",
         "--no-validate",
-        "--threads",
-        str(ROUTING_THREADS),
-        "--duarouter-routing-algorithm",
-        "astar",
         "--seed",
         str(seed),
         "-o",
         "candidates.trips.xml",
+    ]
+    run_tool(args, cwd, should_stop=should_stop)
+    release_memory()
+    # As randomTrips.py would call it with ``-r``.
+    route = [
+        sumo_binary("duarouter"),
+        "--alternatives-output",
+        "NUL",
+        "-n",
+        net_file,
         "-r",
+        "candidates.trips.xml",
+        "--ignore-errors",
+        "--no-step-log",
+        "--routing-threads",
+        str(ROUTING_THREADS),
+        "--routing-algorithm",
+        "astar",
+        "-o",
         "candidates.rou.xml",
+        "--no-warnings",
     ]
     if landmark_file:
-        args += ["--duarouter-astar.landmark-distances", landmark_file]
-    run_tool(args, cwd, should_stop=should_stop)
+        route += ["--astar.landmark-distances", landmark_file]
+    run_tool(route, cwd, should_stop=should_stop)
     root = ET.parse(os.path.join(cwd, "candidates.rou.xml")).getroot()  # noqa: S314
     routes: list[list[str]] = []
     for v in root.iter("vehicle"):
@@ -382,6 +404,19 @@ def candidates(
         if r is not None and r.get("edges"):
             routes.append(r.get("edges", "").split())
     return routes
+
+
+def release_memory() -> None:
+    """Give the memory Python has freed back to the system, before a program that needs a lot of it runs.
+
+    Python keeps freed memory for its own later use; after the network is built and read, the road run held
+    0.45 GB of it (Damascus).
+    """
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass  # Not glibc (macOS, musl): nothing to trim.
 
 
 def sample(
