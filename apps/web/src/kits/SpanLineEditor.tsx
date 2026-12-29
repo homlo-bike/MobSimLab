@@ -25,15 +25,8 @@ import { fmtDec, fmtDur, fmtInt, fmtLen } from "./format";
 import { LinePicker, type LineList, sharedStop } from "./LinePicker";
 import { spanIssueFixes } from "./kitFixes";
 import { Issues, Stat } from "./Issues";
-import {
-  drawKit,
-  ensureKitLayers,
-  loadLocal,
-  removeKitLayers,
-  saveLocal,
-  setKitColor,
-  stationElement,
-} from "./mapLayers";
+import { drawKit, loadLocal, stationElement } from "./mapLayers";
+import { useKitLayers, useLocalCopy, useUnchangedSinceOpenedEmpty } from "./hooks";
 import { fetchProfiles, type TerrainProfiles } from "../terrain/terrain";
 import { ProfileView } from "./ProfileView";
 import type { SavedPluginLine } from "./saved";
@@ -159,9 +152,7 @@ export function SpanLineEditor({
   }, [load, tool]);
 
   const saving = !!onSave;
-  useEffect(() => {
-    if (!saving) saveLocal(storageKey, doc);
-  }, [storageKey, doc, saving]);
+  useLocalCopy(storageKey, doc, !saving);
 
   const found = findMode(doc.mode) ?? findMode(tool.modes[0] ?? "");
   const m = found?.mode;
@@ -242,31 +233,19 @@ export function SpanLineEditor({
   changed.current = onLineChange;
   const save = useRef(onSave);
   save.current = onSave;
-  // A line opened with nothing drawn is saved only once the planner changes it: opening the tool's tab saved an
-  // empty line (Webtop retest 14 Dec: "Cable car 1").
-  const openedEmpty = useRef(doc.stations.length === 0 ? JSON.stringify(doc) : null);
+  // A line opened with nothing drawn is saved only once the planner changes it.
+  const unchangedSinceOpenedEmpty = useUnchangedSinceOpenedEmpty(doc, doc.stations.length === 0);
   useEffect(() => {
     // Until the kit is loaded there is nothing new to say about the line.
     if (!view) return;
-    if (openedEmpty.current !== null) {
-      if (JSON.stringify(doc) === openedEmpty.current) return;
-      openedEmpty.current = null;
-    }
+    if (unchangedSinceOpenedEmpty(doc)) return;
     const saved = spanSaved(doc, view, system, color, lineId ?? tool.id);
     changed.current?.(saved.line);
     save.current?.(saved);
-  }, [view, doc, color, tool.id, lineId, system]);
+  }, [view, doc, color, tool.id, lineId, system, unchangedSinceOpenedEmpty]);
 
   // Map layers.
-  useEffect(() => {
-    if (!map) return;
-    ensureKitLayers(map, PREFIX, color);
-    return () => removeKitLayers(map, PREFIX);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the layers are made once per map; setKitColor follows the colour
-  }, [map]);
-  useEffect(() => {
-    if (map) setKitColor(map, PREFIX, color);
-  }, [map, color]);
+  useKitLayers(map, PREFIX, color);
   useEffect(() => {
     if (!map) return;
     const bad = new Set((view?.issues ?? []).filter((i) => i.level === "error").map((i) => i.section));

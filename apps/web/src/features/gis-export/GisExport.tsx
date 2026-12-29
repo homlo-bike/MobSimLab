@@ -8,7 +8,8 @@ import type { LinePaths } from "../railways/linePaths";
 import type { Network, RailEngineLoader, RailView } from "../railways/types";
 import { download, fileName } from "../schematic/export";
 import type { StreetLinesDoc } from "../street-lines/saved";
-import { geoJson, kml, shapefile, zipFiles } from "./formats";
+import { writeZip } from "../gtfs/zip";
+import { geoJson, kml, shapefile } from "./formats";
 import { geoPackage } from "./geopackage";
 import { projectLayers, type Layer } from "./layers";
 import { ConsoleLine } from "../../shell/messageConsole";
@@ -42,7 +43,7 @@ export function exportFile(
     if (format === "geojson") files[`${l.name}.geojson`] = geoJson(l);
     else for (const [ext, data] of Object.entries(shapefile(l))) files[`${l.name}.${ext}`] = data;
   }
-  return { data: zipFiles(files), ext: "zip", type: "application/zip" };
+  return { data: writeZip(files), ext: "zip", type: "application/zip" };
 }
 
 interface Props {

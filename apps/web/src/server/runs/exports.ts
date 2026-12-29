@@ -30,7 +30,6 @@ import { zonesToGeoJson } from "../../features/demand/zones";
 import { roadTables } from "../../features/road-sim/export";
 import { parquetFile } from "../../features/road-sim/parquet";
 import type { Replay, RoadResult } from "../../features/road-sim/types";
-import { zipFiles } from "../../features/gis-export/formats";
 import { clock } from "../../features/journey-planner/format";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -373,7 +372,7 @@ export function roadParquet(
   return {
     name: fileName(`road-run-${clock(period.from_s)}-${clock(period.to_s)}-parquet`, "zip"),
     type: "application/zip",
-    data: zipFiles(files),
+    data: writeZip(files),
     note,
   };
 }

@@ -1,8 +1,8 @@
-import { createHash } from "node:crypto";
 import { posix } from "node:path";
 import { Logger } from "@nestjs/common";
 import { ToolError } from "../../tool-runner/errors.mts";
 import { ToolFailedError, ToolInputError, type ToolRunner } from "../../tool-runner/runner";
+import { sha256 } from "../signature";
 import type { CodeItem, PluginEntry } from "../validate";
 import { checkGlue } from "./compile.mts";
 import { pack } from "./frame.mts";
@@ -37,8 +37,6 @@ export const UI_MEDIA_TYPES: Record<string, string> = {
   ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
 };
-
-const sha256 = (b: Buffer) => createHash("sha256").update(b).digest("hex");
 
 /** Purpose: the components of an entry with the world each one targets. Problems for a component used twice. */
 export function components(entry: PluginEntry): { components: Map<string, World>; problems: string[] } {

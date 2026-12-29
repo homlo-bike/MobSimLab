@@ -115,6 +115,53 @@ jobs:
             apps/web/e2e/__screenshots__/
           retention-days: 14
 
+  e2e:
+    name: End-to-end test of the one-Run workflow (Playwright)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with: { toolchain: 1.101.0, targets: wasm32-unknown-unknown }
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # v2
+        with: { tool: wasm-bindgen@0.2.129 }
+      - name: The WebAssembly modules (browser and API)
+        run: tools/wasm/build-street-routing.sh && tools/wasm/build-street-geometry.sh && tools/wasm/build-rail-design.sh && tools/wasm/build-rail-sim.sh && tools/wasm/build-journey-planner.sh && tools/wasm/build-mode-kits.sh && tools/wasm/build-noise.sh && tools/wasm/build-energy.sh && tools/wasm/build-gtfs.sh && tools/wasm/build-cargo-bike.sh && tools/wasm/build-depot-layout.sh && tools/wasm/build-api.sh
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with: { python-version: "3.12" }
+      - name: Python worker with the Rust kernels
+        working-directory: worker
+        run: |
+          uv sync --frozen --no-dev
+          uv pip install "maturin>=1.9,<2"
+          uv run --no-sync maturin develop --release -m ../crates/mobsim-py/Cargo.toml
+      - name: The API and the web app, with the server bundles the API runs
+        run: |
+          pnpm --filter @mobsimlab/web build:server
+          pnpm --filter @mobsimlab/web build:compute
+          pnpm --filter @mobsimlab/web build:report
+          pnpm --filter @mobsimlab/web build:runs
+          pnpm -r build
+      - name: Chromium for Playwright
+        run: pnpm --filter @mobsimlab/web exec playwright install --with-deps chromium
+      - name: End-to-end test (apps/web/e2e-app/README.md)
+        run: pnpm --filter @mobsimlab/web test:app
+        env: { CI: "true" }
+      - name: Logs and the screenshot of a failed step
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: end-to-end
+          path: |
+            apps/web/playwright-report/
+            apps/web/test-results/
+          retention-days: 14
+
   python:
     name: Worker (ruff, mypy, pytest)
     runs-on: ubuntu-24.04

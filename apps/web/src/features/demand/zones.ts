@@ -30,23 +30,6 @@ export interface ZoneValues {
 
 export type ZoneField = Exclude<keyof ZoneValues, "cbd">;
 
-/** The numbers a zone can hold, in the order the tables show them. */
-export const ZONE_FIELDS: { key: ZoneField; label: string; unit: string }[] = [
-  { key: "population", label: "People", unit: "residents" },
-  { key: "workers", label: "Workers", unit: "employed residents" },
-  { key: "children", label: "Children", unit: "residents under 15" },
-  { key: "retail_jobs", label: "Retail jobs", unit: "jobs" },
-  { key: "other_jobs", label: "Other jobs", unit: "jobs" },
-  { key: "schools", label: "Schools", unit: "schools" },
-  { key: "universities", label: "Universities", unit: "universities and colleges" },
-  { key: "hospitals", label: "Hospitals", unit: "hospitals" },
-  { key: "clinics", label: "Clinics", unit: "clinics and doctors" },
-  { key: "tourism", label: "Attractions", unit: "tourist attractions and museums" },
-  { key: "pupils", label: "Pupils and students", unit: "enrolled" },
-  { key: "visits", label: "Visits", unit: "visitor trips a weekday" },
-  { key: "parking_cost", label: "Parking", unit: "per trip end" },
-];
-
 export interface DemandZone {
   id: string;
   name: string;
