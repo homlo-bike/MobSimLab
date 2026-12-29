@@ -134,7 +134,7 @@ async function fetchPolygons(
     if (stamp) stamps.set(part, stamp);
   }
   if (parts.length === 1) await rename(parts[0]!, out);
-  else await host.tools.merge(oldestFirst(parts, stamps), out);
+  else await host.tools.mergeNewest(oldestFirst(parts, stamps), out);
   return held;
 }
 
@@ -244,7 +244,7 @@ async function followHeld(
         replaceHeld: true,
       });
       // The extract takes the added data; an object in both keeps the added (newer) copy.
-      await host.tools.merge([extract, part], join(work, "merged.osm.pbf"));
+      await host.tools.mergeNewest([extract, part], join(work, "merged.osm.pbf"));
       await rename(join(work, "merged.osm.pbf"), extract);
       extractChanged = true;
     }

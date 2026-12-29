@@ -193,6 +193,10 @@ function service(o: Setup = {}) {
       await call("osmium.merge", [inputs, output]);
       write(output, `merged ${inputs.length}`);
     },
+    mergeNewest: async (inputs: string[], output: string) => {
+      await call("osmium.mergeNewest", [inputs, output]);
+      write(output, `merged ${inputs.length}`);
+    },
     tagsFilter: async (input: string, filters: string[], output: string) => {
       await call("osmium.tagsFilter", [input, filters, output]);
       write(output, `filtered ${input}`);

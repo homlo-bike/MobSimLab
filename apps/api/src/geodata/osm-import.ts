@@ -220,7 +220,7 @@ export async function osmJob(
         if (missingRegions.length)
           stats.missing = missingRegions.map((r) => ({ piece: "osm_region", name: r }));
         if (parts.length === 1) await rename(parts[0]!, area);
-        else await host.tools.merge(oldestFirst(parts, partStamps), area);
+        else await host.tools.mergeNewest(oldestFirst(parts, partStamps), area);
         stamps.sort();
         dataTimestamp = stamps[0] ?? null;
         via = extractVia(

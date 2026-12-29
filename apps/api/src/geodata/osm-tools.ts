@@ -146,21 +146,26 @@ export class OsmTools {
   }
 
   /**
-   * Purpose: merge sorted OSM files into one; an object found in several files is written once, from the last
-   * file that holds it. Inputs: the files, oldest data first, so the newest copy of a shared object is kept.
-   * `osmium merge` alone drops only copies of the same version: two Geofabrik country files cut on different days
-   * hold different versions of a relation both reach (a border or a timezone), both versions stayed, and
-   * osm2pgsql stopped with "relation id … appears more than once" (SYR-B6). So each file but the last first loses
-   * the objects any later file holds (`osmium removeid`).
-   * Side effects: writes and removes `.merge-<i>-` files beside `output`.
+   * Purpose: merge sorted OSM files cut from the same source (Overpass tiles, the cuts of one file) into one; an
+   * object found in several files is written once. Files from different sources go through `mergeNewest`.
    */
   async merge(inputs: string[], output: string): Promise<void> {
-    if (inputs.length < 2) {
-      await runTool("osmium", ["merge", "--overwrite", "-o", output, ...inputs], {
-        timeoutMs: this.timeoutMs,
-      });
-      return;
-    }
+    await runTool("osmium", ["merge", "--overwrite", "-o", output, ...inputs], { timeoutMs: this.timeoutMs });
+  }
+
+  /**
+   * Purpose: merge sorted OSM files from different sources (Geofabrik country files, an extract and data added
+   * later) into one; an object found in several files is written once, from the last file that holds it.
+   * Inputs: the files, oldest data first (`oldestFirst`), so the newest copy of a shared object is kept.
+   * `osmium merge` alone drops only copies of the same version: two country files cut on different days hold
+   * different versions of a relation both reach (a border or a timezone), both versions stayed, and osm2pgsql
+   * stopped with "relation id … appears more than once" (SYR-B6). So each file but the last first loses the
+   * objects any later file holds (`osmium removeid`). Each file is read once per earlier file, so this is for a
+   * few files, not for many tiles.
+   * Side effects: writes and removes `.merge-<i>-` files beside `output`.
+   */
+  async mergeNewest(inputs: string[], output: string): Promise<void> {
+    if (inputs.length < 2) return this.merge(inputs, output);
     const trimmed = inputs
       .slice(0, -1)
       .map((_, i) => join(dirname(output), `.merge-${i}-${basename(output)}`));

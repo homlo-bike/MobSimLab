@@ -101,7 +101,7 @@ describe.skipIf(!hasOsmium)(
 
     it("writes each object once, the last file's copy, and leaves no work files", async () => {
       const out = join(dir, "merged.osm.pbf");
-      await new OsmTools(60_000).merge([older, newer], out);
+      await new OsmTools(60_000).mergeNewest([older, newer], out);
       expect(objects(out)).toEqual(["node 1 v1", "node 2 v3", "node 3 v1", "relation 9 v5"]);
       // osm2pgsql's own check: every object once, in order.
       execFileSync("osmium", ["fileinfo", "-e", out]);
@@ -119,7 +119,7 @@ describe.skipIf(!hasOsmium)(
         [newer, "2026-12-24T21:00:00Z"],
       ]);
       const out = join(dir, "three.osm.pbf");
-      await new OsmTools(60_000).merge(oldestFirst([newest, older, newer], stamps), out);
+      await new OsmTools(60_000).mergeNewest(oldestFirst([newest, older, newer], stamps), out);
       expect(objects(out)).toEqual(["node 1 v1", "node 2 v3", "node 3 v1", "relation 9 v6"]);
     });
   },
