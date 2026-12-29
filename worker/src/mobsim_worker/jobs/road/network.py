@@ -760,6 +760,8 @@ class RoadNet:
                 grid.setdefault((int(x // cell), int(y // cell)), []).append(n)
             self._junctions = grid
         x, y = self.xy(p)
+        if not (math.isfinite(x) and math.isfinite(y)):
+            return None  # A point with no place (a conflict SUMO could not place): no junction near it.
         best: tuple[float, Any] | None = None
         cx, cy = int(x // cell), int(y // cell)
         for i in (cx - 1, cx, cx + 1):

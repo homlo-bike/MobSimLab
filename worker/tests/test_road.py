@@ -5,6 +5,9 @@ from __future__ import annotations
 import gzip
 import json
 import math
+import os
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -868,6 +871,80 @@ def test_conflicts_are_counted_once_by_kind_and_place(tmp_path: Path) -> None:
     trams = {"car4": "T1", "car2": "T2", "car3": "T2"}
     got = sim.read_conflicts(str(out), sim.ConflictLimits(1.5, 3.4, 2.0), locate, {"0v0": 0}, None, trams)
     assert got is not None and got["by_tram_line"] == {"T1": 1, "T2": 1}
+
+
+def test_a_conflict_sumo_could_not_place_is_counted_but_shown_nowhere(tmp_path: Path) -> None:
+    # SUMO writes a measure's position as nan or inf when it has none. Such a conflict still counts, and is
+    # not passed on to be placed (where finding the junction near it failed on the NaN).
+    out = tmp_path / "ssm.xml"
+    out.write_text(
+        "<SSMLog>"
+        '<conflict begin="10.00" end="15.00" ego="car1" foe="0v0">'
+        '<minTTC time="11" position="nan,nan" type="2" value="1.0" speed="5"/></conflict>'
+        '<conflict begin="20.00" end="25.00" ego="car2" foe="car3">'
+        '<PET time="21" position="-inf,inf" type="10" value="0.5" speed="7"/></conflict>'
+        '<conflict begin="30.00" end="35.00" ego="car4" foe="car5">'
+        '<minTTC time="31" position="8.6,nan" type="6" value="1.0" speed="9"/></conflict>'
+        "</SSMLog>"
+    )
+
+    def locate(lon: float, lat: float) -> sim.ConflictPlace | None:
+        assert math.isfinite(lon) and math.isfinite(lat), (lon, lat)
+        return None
+
+    got = sim.read_conflicts(str(out), sim.ConflictLimits(1.5, 3.4, 2.0), locate, {"0v0": 0})
+    assert got is not None
+    assert got["total"] == 3 and got["with_lines"] == 1
+    assert got["by_kind"] == {"rear_end": 1, "merging": 1, "crossing": 1, "other": 0}
+    assert got["places"] == []
+
+
+def test_there_is_no_junction_near_a_point_with_no_place(tmp_path: Path) -> None:
+    pytest.importorskip("sumolib")
+    from mobsim_worker.jobs.road import osm  # noqa: PLC0415 (needs SUMO)
+    from mobsim_worker.jobs.road.network import RoadNet, netconvert  # noqa: PLC0415 (needs SUMO)
+
+    data = osm.merge_tiles(tiles())
+    osm.write(data, str(tmp_path / "streets.osm"))
+    netconvert(str(tmp_path / "streets.osm"), str(tmp_path / "net.net.xml"), str(tmp_path), False, [])
+    net = RoadNet(str(tmp_path / "net.net.xml"))
+    assert net.junction_near(lonlat(1, 1)) is not None
+    for p in [(math.nan, math.nan), (math.inf, 47.0), (8.5, -math.inf)]:
+        assert net.junction_near(p) is None
+
+
+def test_trams_of_two_lines_in_one_conflict_are_counted_in_the_same_order_in_every_process(
+    tmp_path: Path,
+) -> None:
+    # The keys of by_tram_line follow the conflicts, ego's line first, whatever the process's hash seed.
+    out = tmp_path / "ssm.xml"
+    out.write_text(
+        "<SSMLog>"
+        + "".join(
+            f'<conflict begin="{10 * k}.00" end="{10 * k + 5}.00" ego="{e}" foe="{f}">'
+            f'<minTTC time="{10 * k + 1}" position="8.5,47.1" type="2" value="1.0" speed="5"/></conflict>'
+            for k, (e, f) in enumerate([("tB", "tA"), ("tC", "tD")], start=1)
+        )
+        + "</SSMLog>"
+    )
+    trams = {"tA": "Alder", "tB": "Birch", "tC": "Cedar", "tD": "Dogwood"}
+    code = (
+        "import json, sys; from mobsim_worker.jobs.road import sim; "
+        "got = sim.read_conflicts(sys.argv[1], sim.ConflictLimits(1.5, 3.4, 2.0), "
+        "lambda lon, lat: sim.ConflictPlace('street', 'High Street', 'High Street', (lon, lat)), "
+        "{}, None, json.loads(sys.argv[2])); print(json.dumps(list(got['by_tram_line'])))"
+    )
+    for seed in ("0", "1", "2", "3", "4", "5", "6", "7"):
+        ran = subprocess.run(  # noqa: S603 (this interpreter, fixed arguments)
+            [sys.executable, "-c", code, str(out), json.dumps(trams)],
+            capture_output=True,
+            text=True,
+            env={**os.environ, "PYTHONHASHSEED": seed},
+            check=False,
+            timeout=120,
+        )
+        assert ran.returncode == 0, ran.stderr[-2000:]
+        assert json.loads(ran.stdout) == ["Birch", "Alder", "Cedar", "Dogwood"], f"hash seed {seed}"
 
 
 def test_a_run_gives_the_cars_exhaust_and_counts_conflicts_only_when_asked(tmp_path: Path) -> None:
