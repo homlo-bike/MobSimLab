@@ -117,3 +117,42 @@ export function stageResult(
     ...(versions?.length ? { versions } : {}),
   };
 }
+
+/** What one change of a batch made (`railEdit.ts` `RailBatchMade`). */
+export interface StageItem {
+  made: number | string | null;
+  made_ids?: number[];
+}
+
+/**
+ * Purpose: the whole railway after a batch of changes, with the scenarios applied as {@link stageResult} applies
+ * them to one change's, and each change's made ids as the stage's merge numbers them (a new version takes a new
+ * id). Every change's elements are new or changed in the stage; none takes `scenarios` as a change of one object.
+ */
+export function stageBatch<T extends StageItem>(
+  full: Network | null,
+  start: Network | null,
+  done: { doc: Network; items: T[] },
+  where: { base: string; stage: string | null; later: string[] },
+  scenarios: string[] | undefined,
+): StageDone & { items: T[] } {
+  const ids = done.items.flatMap((it) => [
+    ...(typeof it.made === "number" ? [it.made] : []),
+    ...(it.made_ids ?? []),
+  ]);
+  const { made_ids: moved = ids, ...staged } = stageResult(
+    full,
+    start,
+    { doc: done.doc, made: null, made_ids: ids },
+    where,
+    scenarios,
+    false,
+  );
+  let at = 0;
+  const items = done.items.map((it) => {
+    const made = typeof it.made === "number" ? moved[at++]! : it.made;
+    const madeIds = it.made_ids?.map(() => moved[at++]!);
+    return { ...it, made, ...(madeIds ? { made_ids: madeIds } : {}) };
+  });
+  return { ...staged, items };
+}

@@ -81,6 +81,7 @@ import {
   type StageAsk,
   type StageDone,
   stageOf,
+  stageBatch,
   stageResult,
 } from "../railStages";
 import type { RunTimetable } from "../../features/timetables/runTimetable";
@@ -147,6 +148,8 @@ export async function railwayEdit(
     ),
   );
   if (!where.stage && !scenarios) return done;
+  if (done.items)
+    return { ...done, ...stageBatch(full, start, { ...done, items: done.items }, where, scenarios) };
   const changesOne = change.action.startsWith("change_") || change.action === "set_yard";
   return { ...done, ...stageResult(full, start, done, where, scenarios, changesOne) };
 }
