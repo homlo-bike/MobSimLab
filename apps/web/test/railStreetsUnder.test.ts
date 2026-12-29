@@ -102,12 +102,46 @@ describe("streets under a railway built away from the editor", () => {
         return s.fetch(x, y);
       };
       const r = await addStreetsUnder(e, view, slow, 15_000, () => t);
-      // The first batch was asked for, then none.
-      expect(r.added).toBe(6);
+      // Two tiles were asked for before the clock passed 15 s, then none.
+      expect(r.added).toBe(2);
       const total = s.asked.length + Number(/^(\d+) of/.exec(r.failed ?? "")?.[1]);
-      expect(r.failed).toBe(`${total - 6} of ${total} street tiles did not load within 15 s`);
+      expect(r.failed).toBe(`${total - 2} of ${total} street tiles did not load within 15 s`);
       const rest = await addStreetsUnder(e, view, s.fetch);
-      expect(rest).toEqual({ added: total - 6, failed: null });
+      expect(rest).toEqual({ added: total - 2, failed: null });
+    } finally {
+      e.dispose();
+    }
+  });
+
+  it("asks for many tiles at once, and stops waiting for slow ones when the budget is spent (SYR-B8)", async () => {
+    const e = await loadRailEngine();
+    try {
+      const long: Network = {
+        ...lineAcross(),
+        tracks: [{ ...lineAcross().tracks[0]!, end: { type: "free", x: 20_000, y: 0 } }],
+      };
+      const view = e.build(long, null);
+      const s = source();
+      let inFlight = 0;
+      let most = 0;
+      // Every tile answers at once but the first, which never does (an Overpass call that hangs).
+      const fetch = async (x: number, y: number) => {
+        if (s.asked.length === 0) {
+          s.asked.push(`${x}/${y}`);
+          return new Promise<string>(() => {});
+        }
+        inFlight++;
+        most = Math.max(most, inFlight);
+        await new Promise((r) => setTimeout(r, 5));
+        inFlight--;
+        return s.fetch(x, y);
+      };
+      const started = Date.now();
+      const r = await addStreetsUnder(e, view, fetch, 300);
+      expect(Date.now() - started).toBeLessThan(2_000);
+      expect(most).toBeGreaterThan(6);
+      expect(r.added).toBe(s.asked.length - 1);
+      expect(r.failed).toBe(`1 of ${s.asked.length} street tiles did not load within 0 s`);
     } finally {
       e.dispose();
     }
