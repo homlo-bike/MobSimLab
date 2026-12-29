@@ -11,7 +11,9 @@ name: mobsimlab
 
 services:
   mobsimlab:
-    image: ${MOBSIMLAB_IMAGE:-ghcr.io/homlo-bike/mobsimlab:${MOBSIMLAB_VERSION:-latest}}
+    # No default version: releases have no `latest` tag, so a missing MOBSIMLAB_VERSION stops here with a clear message
+    # instead of a failed pull (security review L5).
+    image: ${MOBSIMLAB_IMAGE:-ghcr.io/homlo-bike/mobsimlab:${MOBSIMLAB_VERSION:?set MOBSIMLAB_VERSION in .env (the release to run, for example 2026.11.1-alpha)}}
     # Running a build of this checkout instead of a release? Use deploy/scripts/update: it builds the image with its
     # version and commit, backs up the database, switches to it and checks it. It keeps MOBSIMLAB_IMAGE in .env.
     # A build without MOBSIMLAB_BUILD stops at once (deploy/Dockerfile), so About never shows a wrong version.
