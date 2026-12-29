@@ -33,6 +33,9 @@
 #                                   first (default 10; 0 keeps all). An hourly update otherwise fills the disk.
 #   MOBSIMLAB_KEEP_IMAGES           how many images this script built (mobsimlab:<branch or tag>-<commit>) to keep,
 #                                   newest first, besides the one running (default 5; 0 keeps all)
+#   MOBSIMLAB_UPDATE_HOLD_FOR_RUNS  1: right before step 4, end without switching (status "held: ...") while a
+#                                   simulation run, an OSM or DEM import or a background job is open, or when that
+#                                   cannot be checked. deploy/scripts/auto-update sets it.
 # Every step that waits on something else (git, the build, the backup, Docker) has a time limit, so a step that
 # hangs ends the update with a reason instead of holding it, and the next update, for good.
 set -euo pipefail
@@ -198,6 +201,22 @@ main() {
     BACKUP="$backup"
   fi
 
+  # deploy/scripts/auto-update asks for this: the build and backup above can take hours, and a simulation run,
+  # import or background job started meanwhile would be stopped by the switch. Checked right before it, and a
+  # check that fails counts as open work. Nothing has changed yet, so the update ends here with status "held".
+  if [ "${MOBSIMLAB_UPDATE_HOLD_FOR_RUNS:-}" = 1 ]; then
+    step "Checking for open runs, imports and jobs"
+    local open
+    open="$(open_work)" || open="the check failed"
+    if [ "$open" != "none" ]; then
+      echo "Not switching: $open. The new image $image stays built for the next try."
+      DONE=1
+      status "held: $open ($(date -u +%H:%MZ), log $LOG)"
+      exit 0
+    fi
+    echo "None open."
+  fi
+
   step "Switching to $image"
   local cid prev
   cid="$(docker compose ps -q mobsimlab)"
@@ -347,6 +366,25 @@ wait_healthy() {
     sleep 10
   done
   return 1
+}
+
+# "none" when no simulation run is queued or running, no OSM or DEM import is queued or running and no pg-boss job
+# is active; otherwise how many of each. Fails when the database cannot be read. deploy/scripts/auto-update asks the
+# same question; keep the two in step.
+open_work() {
+  local out
+  out="$(run_timeout 1 docker compose exec -T postgres \
+    sh -c 'psql -Atq -v ON_ERROR_STOP=1 -F " " -U "$POSTGRES_USER" -d mobsimlab' 2>/dev/null <<'SQL'
+select (select count(*) from simulation.run where status in ('queued', 'running')),
+       (select count(*) from geo.import where status in ('queued', 'running')),
+       case when to_regclass('pgboss.job') is null then 0 else
+         (xpath('/row/n/text()', query_to_xml('select count(*) as n from pgboss.job where state = ''active''',
+                                             false, true, '')))[1]::text::int end;
+SQL
+  )" || return 1
+  [[ "$out" =~ ^([0-9]+)\ ([0-9]+)\ ([0-9]+)$ ]] || return 1
+  if [ "$out" = "0 0 0" ]; then echo none; return; fi
+  echo "${BASH_REMATCH[1]} runs, ${BASH_REMATCH[2]} imports and ${BASH_REMATCH[3]} background jobs open"
 }
 
 # Why to back up before installing commit `sha`, or nothing when no backup is needed: the commit brings migrations
