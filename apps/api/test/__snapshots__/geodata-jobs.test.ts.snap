@@ -756,7 +756,7 @@ exports[`OpenStreetMap import job (osmJob) > does not list a region whose downlo
 ]
 `;
 
-exports[`OpenStreetMap import job (osmJob) > downloads one Geofabrik region, cuts it to full and main-roads polygons in one read, and loads it > log 1`] = `
+exports[`OpenStreetMap import job (osmJob) > downloads one Geofabrik region, cuts it to main-roads and full polygons one after the other, and loads it > log 1`] = `
 [
   {
     "params": [
@@ -798,19 +798,18 @@ exports[`OpenStreetMap import job (osmJob) > downloads one Geofabrik region, cut
   {
     "args": [
       "<data>/case/geodata/geofabrik/rheinland-pfalz.osm.pbf",
-      [
-        {
-          "output": "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main-raw.osm.pbf",
-          "polygons": "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7.1,50.1],[7.119999999999999,50.1],[7.119999999999999,50.120000000000005],[7.1,50.120000000000005],[7.1,50.1]]]]}}]}",
-        },
-        {
-          "output": "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/full.osm.pbf",
-          "polygons": "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
-        },
-      ],
-      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/cuts.json",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7.1,50.1],[7.119999999999999,50.1],[7.119999999999999,50.120000000000005],[7.1,50.120000000000005],[7.1,50.1]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/main-raw.osm.pbf",
     ],
-    "call": "osmium.extractPolygonsTogether",
+    "call": "osmium.extractPolygons",
+  },
+  {
+    "args": [
+      "<data>/case/geodata/geofabrik/rheinland-pfalz.osm.pbf",
+      "{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[7,50],[7.02,50],[7.02,50.02],[7,50.02],[7,50]]]]}}]}",
+      "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/full.osm.pbf",
+    ],
+    "call": "osmium.extractPolygons",
   },
   {
     "args": [

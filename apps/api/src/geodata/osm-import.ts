@@ -107,21 +107,11 @@ export async function cutToArea(
     await rm(mainRaw, { force: true });
     return rename(mainPart, output);
   }
-  // Both kinds: one read of the source file makes both cuts (a country's file takes minutes to read).
-  const mainRaw = join(work, "main-raw.osm.pbf");
-  const fullPart = join(work, "full.osm.pbf");
-  const mainFile = join(work, "main-raw.geojson");
-  const fullFile = join(work, "full.geojson");
-  await writeFile(mainFile, polygonsGeoJson(main));
-  await writeFile(fullFile, polygonsGeoJson(full));
-  await host.tools.extractPolygonsTogether(
-    input,
-    [
-      { polygonFile: mainFile, output: mainRaw },
-      { polygonFile: fullFile, output: fullPart },
-    ],
-    join(work, "cuts.json"),
-  );
+  // Both kinds: one cut after the other. osmium keeps id sets as large as the file's highest ids for each cut it
+  // makes at once, so cutting both in one read took twice the memory: up to 3.4 GB next to the API in its 8 GB
+  // container (Webtop, 29 Dec). A second read of the file costs less than that.
+  const mainRaw = await cut(main, "main-raw");
+  const fullPart = await cut(full, "full");
   await host.tools.tagsFilter(mainRaw, [...MAIN_FILTERS], mainPart);
   await rm(mainRaw, { force: true });
   await host.tools.merge([fullPart, mainPart], output);

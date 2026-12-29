@@ -22,6 +22,7 @@ import {
 } from "../src/gateway/terrain-tiles.client";
 import {
   HEIGHTS_AT_ONCE,
+  MAX_KEPT_TILES,
   TerrainService,
   Turns,
   distanceM,
@@ -551,6 +552,32 @@ describe("terrain tiles kept between the agents' railway changes (Syria take-ove
     expect(await terrain.tileHeights("q", [{ key: "1/1" }])).toEqual([null]);
     change("p");
     expect(await terrain.tileHeights("p", [{ key: "1/1" }])).toEqual([null]);
+  });
+
+  it("keeps a railway's tiles beyond the limit before other projects' tiles, and never pushes out its own for more", async () => {
+    const { terrain, reads } = setup();
+    const keys = (from: number, n: number) => Array.from({ length: n }, (_, i) => `${from + i}/1`);
+    const ask = (project: string, ks: string[], points = true) =>
+      terrain.tileHeights(
+        project,
+        ks.map((key) => (points ? { key, points: tile(1) } : { key })),
+      );
+    await ask("q", keys(0, 100));
+    // A railway with more tiles than are kept: the others' tiles make room, then its own first ones stay.
+    const all = keys(0, MAX_KEPT_TILES + 50);
+    await ask("p", all);
+    const kept = await ask("p", all, false);
+    expect(kept.slice(0, MAX_KEPT_TILES).every((h) => h !== null)).toBe(true);
+    expect(kept.slice(MAX_KEPT_TILES).every((h) => h === null)).toBe(true);
+    expect((await ask("q", keys(0, 100), false)).every((h) => h === null)).toBe(true);
+    // Listed for the next build to start with.
+    expect(terrain.keptTileKeys("p")).toEqual(all.slice(0, MAX_KEPT_TILES));
+    expect(terrain.keptTileKeys("q")).toEqual([]);
+    // Asked again, the same railway finds what it kept and reads only the rest.
+    const before = reads();
+    await ask("p", all.slice(MAX_KEPT_TILES));
+    expect(reads() - before).toBe(50 * 4);
+    expect((await ask("p", all.slice(0, 10), false)).every((h) => h !== null)).toBe(true);
   });
 
   it("does not keep heights from a fallback source", async () => {

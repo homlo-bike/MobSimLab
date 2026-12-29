@@ -109,6 +109,11 @@ export class ProjectRunsData {
           if (!terrain) throw new Error("terrain heights are not available");
           return terrain.tileHeights(projectId, args[0] as { key: string; points?: [number, number][] }[]);
         }
+        case "terrainTilesKept": {
+          // The keys of the tiles kept above, so the build gets them before it first builds.
+          const terrain = this.terrain;
+          return terrain ? terrain.keptTileKeys(projectId) : [];
+        }
         case "water": {
           const [w, so, e, n] = (args[0] as number[]).map(Number);
           return JSON.parse(await this.streets.water([w!, so!, e!, n!], projectId)) as unknown;
