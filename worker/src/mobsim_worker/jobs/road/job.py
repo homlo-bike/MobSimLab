@@ -31,14 +31,15 @@ from typing import Any, Literal, Protocol
 import structlog
 
 from mobsim_worker.jobs.road import (
-    crossings as level_crossings,
-)
-from mobsim_worker.jobs.road import (
+    checkpoint,
     osm,
     period_results,
     period_setup,
     sim,
     trams,
+)
+from mobsim_worker.jobs.road import (
+    crossings as level_crossings,
 )
 from mobsim_worker.jobs.road.messages import note
 from mobsim_worker.jobs.road.network import (
@@ -111,7 +112,9 @@ def run_road(
     """Run the road simulation.
 
     Args:
-        settings: ``params``: ``from_s``, ``to_s``, ``warmup_s``, ``seed``, ``step_s``.
+        settings: ``params``: ``from_s``, ``to_s``, ``warmup_s``, ``seed``, ``step_s``, and ``checkpoints``:
+            the folder where the run keeps checkpoints and goes on from them when it was stopped
+            (``checkpoint.py``; removed when the run is done), or none.
         scenario: The street lines, depots, street setup and traffic values (built by the simulator panel).
         tiles: The street tiles (OSM XML) covering the lines and depots.
         reporter: Gets progress and says when to stop.
@@ -123,6 +126,26 @@ def run_road(
     if workdir is None:
         with tempfile.TemporaryDirectory(prefix="mobsim-road-") as tmp:
             return run_road(settings, scenario, tiles, reporter, tmp)
+    folder = dict(settings.get("params", {})).get("checkpoints")
+    try:
+        return _run_road(settings, scenario, tiles, reporter, workdir)
+    except checkpoint.CheckpointUnusable:
+        # A checkpoint that could not be put back leaves the run's trackers half restored: the run starts
+        # over, in a fresh folder, without it.
+        checkpoint.Store(str(folder)).clear()
+        again = os.path.join(workdir, "again")
+        os.makedirs(again, exist_ok=True)
+        return _run_road(settings, scenario, tiles, reporter, again)
+
+
+def _run_road(
+    settings: Mapping[str, Any],
+    scenario: Mapping[str, Any],
+    tiles: list[str],
+    reporter: Reporter,
+    workdir: str,
+) -> tuple[Outcome, dict[str, Any], bytes | None]:
+    """``run_road`` in ``workdir``."""
     p = dict(settings.get("params", {}))
     from_s = float(p["from_s"])
     to_s = float(p["to_s"])
@@ -298,7 +321,19 @@ def run_road(
             )
         )
 
-    built = _Built(net, net_file, data, depot_ways, wired, crossings, started, level, make_trams)
+    folder = p.get("checkpoints")
+    built = _Built(
+        net,
+        net_file,
+        data,
+        depot_ways,
+        wired,
+        crossings,
+        started,
+        level,
+        make_trams,
+        str(folder) if folder else None,
+    )
     outcome, replay = _run_period(
         built, scenario, lines_of(scenario), p, from_s, to_s, workdir, reporter, result
     )
@@ -323,7 +358,33 @@ def run_road(
             top=result,
             period=2,
         )
+    if outcome == "done" and built.resumed:
+        # Homlo's choice (RUN-2): a resumed peak is a valid run, but SUMO does not go on exactly as it would
+        # have (its vehicles act on a 1 s step from where they were saved), so the result says so.
+        result["notes"].append(
+            note(
+                "Resumed: this peak was paused and went on from its last saved point, so its numbers can "
+                "differ slightly from a run that was not paused.",
+                "road.note.resumed",
+            )
+        )
+    if outcome == "done" and built.checkpoints:
+        checkpoint.Store(built.checkpoints).clear()
     return outcome, result, replay
+
+
+def _outputs(
+    files: Mapping[str, str], w: period_setup.Watching, bg: period_setup.Background, workdir: str
+) -> list[str]:
+    """The files SUMO writes in a period's run: its outputs and its measures' (for checkpoints)."""
+    out = [files["stops"], files["tripinfo"], w.emissions_file]
+    if files.get("ssm"):
+        out.append(files["ssm"])
+    if w.lane_data:
+        out += [os.path.join(workdir, "junctions_all.xml"), os.path.join(workdir, "junctions_bus.xml")]
+    if bg.count_measures:
+        out.append(os.path.join(workdir, "counted.xml"))
+    return out
 
 
 def lines_of(s: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -345,6 +406,16 @@ class _Built:
     level_crossings: list[level_crossings.Crossing] = field(default_factory=list)
     #: A fresh rail kernel with its trams for each run (None: no trams in the run).
     make_trams: Callable[[float, tuple[float, float]], trams.Trams] | None = None
+    #: Where the run keeps its checkpoints (``checkpoint.py``); None: it keeps none.
+    checkpoints: str | None = None
+
+    #: Whether a period went on from a checkpoint (the result says so).
+    resumed: bool = False
+
+    @property
+    def every_s(self) -> float:
+        """Simulated seconds between checkpoints; 0 when the run keeps none."""
+        return checkpoint.EVERY_S if self.checkpoints else 0.0
 
 
 def _tram_streets(
@@ -493,7 +564,7 @@ def _run_period(
     if step("traffic"):
         return "stopped", None
     bg = period_setup.plan_traffic(
-        built, scenario, workdir, reporter, result, begin, to_s, last_planned, seed
+        built, scenario, workdir, reporter, result, begin, to_s, last_planned, seed, from_s
     )
     if bg is None:
         return "stopped", None
@@ -503,7 +574,7 @@ def _run_period(
         extra = {"period": period} if period > 1 else {}
         reporter.report({"step": "simulating", **extra, "t": t, "begin": begin, "end": until}, shown)
 
-    w = period_setup.watch(net, scenario, runnable, workdir, from_s, to_s, result)
+    w = period_setup.watch(net, scenario, runnable, workdir, from_s, to_s, result, built.every_s)
     hk = period_setup.hooks_for(built, scenario, lines, planned, w, from_s, to_s)
     street_trams, hooks = hk.street_trams, hk.hooks
 
@@ -519,37 +590,98 @@ def _run_period(
         cars=tr.cars,
         vehicles=sum(len(pl.vehicles) for pl in runnable),
     )
-    out = sim.run_sumo(
-        files=files,
-        plans=runnable,
-        begin=begin,
-        end=end,
-        step_s=step_s,
-        seed=seed,
-        report=progress,
-        should_stop=reporter.should_stop,
-        conflicts=limits,
-        each_step=each_step if hooks else None,
-        period=(from_s, to_s),
-    )
-    stops, by_index, full_report = period_results.fill_results(
-        scenario,
-        lines,
-        workdir,
-        net,
-        planned,
-        bg,
-        w,
-        hk,
-        files,
-        limits,
-        out,
-        from_s,
-        to_s,
-        seed,
-        step_s,
-        result,
-    )
+    store: checkpoint.Store | None = None
+    shared = checkpoint.Shared(runnable, net)
+    keep = {
+        name: obj
+        for name, obj in (
+            ("trams", street_trams),
+            ("depot_runs", hk.depot_runs),
+            ("barriers", hk.barriers),
+            ("sampler", w.sampler),
+            ("prio", hk.prio),
+            ("paths", w.paths),
+        )
+        if obj is not None
+    }
+    if built.checkpoints:
+        store = checkpoint.Store(os.path.join(built.checkpoints, f"period{period}"))
+        given = [files["net"], *routes.split(","), *[f for f in files.get("additional", "").split(",") if f]]
+        try:
+            if store.check(
+                checkpoint.fingerprint(given, workdir, (seed, step_s, begin, end, from_s, to_s, limits))
+            ):
+                log.info("road checkpoint found", period=period)
+        except OSError as e:
+            # A folder that cannot be written (a full disk): the run goes on without checkpoints.
+            log.warning("road checkpoints off", period=period, error=str(e) or type(e).__name__)
+            store = None
+    finished = store.get("run", "finished", shared) if store is not None else None
+    if finished is None:
+        stage = None
+        if store is not None:
+            if street_trams is not None:
+                street_trams.record(os.path.join(store.folder, "run.kernel.log.gz"))
+            stage = checkpoint.Stage(
+                store, "run", shared, keep, _outputs(files, w, bg, workdir), from_s, workdir
+            )
+        out = sim.run_sumo(
+            files=files,
+            plans=runnable,
+            begin=begin,
+            end=end,
+            step_s=step_s,
+            seed=seed,
+            report=progress,
+            should_stop=reporter.should_stop,
+            conflicts=limits,
+            each_step=each_step if hooks else None,
+            period=(from_s, to_s),
+            checkpoint=stage,
+        )
+        stops, by_index, full_report = period_results.fill_results(
+            scenario,
+            lines,
+            workdir,
+            net,
+            planned,
+            bg,
+            w,
+            hk,
+            files,
+            limits,
+            out,
+            from_s,
+            to_s,
+            seed,
+            step_s,
+            result,
+        )
+        if store is not None and not out.stopped:
+            # What the runs without priority and the replay need of this run, so a stop in one of them
+            # does not run this one again.
+            store.put(
+                "run",
+                "finished",
+                {
+                    "out": out,
+                    "result": result,
+                    "stops": stops,
+                    "by_index": by_index,
+                    "full_report": full_report,
+                    "hooks": {k: checkpoint.state_of(o) for k, o in keep.items()},
+                },
+                shared,
+            )
+            store.drop("run")
+    else:
+        log.info("road run went on after its finished SUMO run", period=period)
+        out = finished["out"]
+        result.clear()
+        result.update(finished["result"])
+        stops, by_index, full_report = finished["stops"], finished["by_index"], finished["full_report"]
+        for k, obj in keep.items():
+            checkpoint.restore(obj, finished["hooks"][k])
     if not period_results.compare_runs(
         built,
         scenario,
@@ -569,8 +701,11 @@ def _run_period(
         shown,
         period,
         result,
+        store,
     ):
         return "stopped", None
+    if store is not None and store.resumed:
+        built.resumed = True
     replay = sim.pack_replay(
         runnable,
         out,

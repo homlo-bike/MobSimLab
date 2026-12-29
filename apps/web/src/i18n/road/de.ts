@@ -306,6 +306,8 @@ export const roadDe = {
     "Straßenbahnen: die Bahn konnte nicht weiterfahren ({why}); der Lauf ging ohne sie weiter.",
   "road.note.tramsRestarted":
     "Straßenbahnen: die Bahn war vor dieser Spitze blockiert ({why}); ihre Straßenbahnen begannen neu mit dem eigenen Angebot der Spitze, wie ein Kapazitätszeitraum.",
+  "road.note.resumed":
+    "Fortgesetzt: diese Spitze wurde pausiert und ging vom letzten gespeicherten Stand weiter, daher können ihre Zahlen leicht von einem Lauf ohne Pause abweichen.",
   "road.replay.pick.vehicle": "Fahrzeug",
   "road.replay.pick.station": "Station",
   "road.replay.pick.choose": "Welches?",

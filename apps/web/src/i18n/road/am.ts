@@ -284,6 +284,7 @@ export const roadAm = {
   "road.note.tramsStopped": "ትራሞች፦ ባቡሩ መቀጠል አልቻለም ({why})፤ ሩጫው ያለ እነሱ ቀጠለ።",
   "road.note.tramsRestarted":
     "ትራሞች፦ ባቡሩ ከዚህ ከፍተኛ ሰዓት በፊት ተቆልፏል ({why})፤ ትራሞቹ በከፍተኛው ሰዓት አገልግሎት ብቻ እንደ አቅም ጊዜ እንደገና ጀመሩ።",
+  "road.note.resumed": "ቀጥሏል፦ ይህ ከፍተኛ ሰዓት ቆሞ ከመጨረሻው የተቀመጠ ነጥብ ቀጥሏል፤ ስለዚህ ቁጥሮቹ ካልቆመ ሩጫ በጥቂቱ ሊለዩ ይችላሉ።",
   "road.replay.pick.vehicle": "ተሽከርካሪ",
   "road.replay.pick.station": "ጣቢያ",
   "road.replay.pick.choose": "የትኛው?",

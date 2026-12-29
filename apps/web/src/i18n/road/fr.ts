@@ -304,6 +304,8 @@ export const roadFr = {
     "Tramways : le réseau ferré n'a pas pu continuer ({why}) ; la simulation a continué sans eux.",
   "road.note.tramsRestarted":
     "Tramways : le réseau ferré s'est bloqué avant cette pointe ({why}) ; ses tramways ont redémarré avec le seul service de la pointe, comme une période de capacité.",
+  "road.note.resumed":
+    "Repris : cette pointe a été mise en pause puis a repris depuis son dernier point enregistré, ses chiffres peuvent donc différer légèrement d'un calcul sans pause.",
   "road.replay.pick.vehicle": "Véhicule",
   "road.replay.pick.station": "Station",
   "road.replay.pick.choose": "Lequel ?",

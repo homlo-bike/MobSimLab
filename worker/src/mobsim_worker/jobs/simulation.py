@@ -28,8 +28,9 @@ steps, or inside a step where the engine asks (the rail kernel between its runs,
 capacity step cut short keeps what it found so far (``partial``) and goes on from its next sweep point on
 resume, and a calendar step goes on with the days it had not finished (``days_done``). A movement step is
 one kernel replay that cannot stop part way; on resume, a day type with the same lines and service day as one
-done before the pause reads that one's saved movement instead of running it again. Any other step cut short
-(Ridership, a street peak, ferries) is run again. How long each finished step took is kept in ``timings``.
+done before the pause reads that one's saved movement instead of running it again. A street peak goes on from
+its last checkpoint (``checkpoints``, ``road/checkpoint.py``). Any other step cut short (Ridership, ferries)
+is run again. How long each finished step took is kept in ``timings``.
 
 A step that fails raises ``StepFailed``, which carries the result with every step finished before it and
 the failed step's key (``failed_step``), so the run keeps them, and a message that names the step.
@@ -39,6 +40,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 import re
 import time
 from collections.abc import Callable, Mapping
@@ -256,6 +258,7 @@ def run_simulation(
     ridership: RidershipRunner | None = None,
     load_part: LoadPart | None = None,
     rail_lines: Callable[[], str] | None = None,
+    checkpoints: str | None = None,
 ) -> tuple[Outcome, dict[str, Any]]:
     """Run a simulation, or go on with a paused one.
 
@@ -280,6 +283,8 @@ def run_simulation(
             the trams of a street peak: a scenario's ``trams`` of ``{"from_rail": true}`` becomes this run's
             railway (``network``, these lines and ``params``), so the street peaks' trams run the same
             timetable as the rail steps. Without rail, the trams are left out.
+        checkpoints: The run's folder for the street peaks' checkpoints (a folder per peak), so a peak cut
+            short goes on from its last one when the run is resumed (``road/checkpoint.py``); None: none kept.
 
     Returns:
         ``"done"`` or ``"stopped"``, with the result: ``steps`` (every step, in order), ``steps_done`` (their
@@ -466,6 +471,10 @@ def run_simulation(
             road_settings = {
                 "params": {**dict(settings.get("road") or {}), "from_s": step["from_s"], "to_s": step["to_s"]}
             }
+            if checkpoints:
+                road_settings["params"]["checkpoints"] = os.path.join(
+                    checkpoints, step["key"].replace(":", "-")
+                )
             if road is None:  # steps_of leaves road steps out without a road simulator
                 return False
             ended, found, replay = road(road_settings, wanted, list(tiles or []), inner)

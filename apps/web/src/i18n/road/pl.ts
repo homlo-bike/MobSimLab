@@ -302,6 +302,8 @@ export const roadPl = {
   "road.note.tramsStopped": "Tramwaje: kolej nie mogła jechać dalej ({why}); przebieg trwał bez nich.",
   "road.note.tramsRestarted":
     "Tramwaje: kolej zablokowała się przed tym szczytem ({why}); jego tramwaje ruszyły od nowa tylko z kursami szczytu, jak okres przepustowości.",
+  "road.note.resumed":
+    "Wznowiono: ten szczyt został wstrzymany i ruszył dalej od ostatniego zapisanego punktu, więc jego liczby mogą się nieco różnić od przebiegu bez pauzy.",
   "road.replay.pick.vehicle": "Pojazd",
   "road.replay.pick.station": "Stacja",
   "road.replay.pick.choose": "Który?",

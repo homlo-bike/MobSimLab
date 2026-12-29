@@ -295,6 +295,8 @@ export const roadUr = {
   "road.note.tramsStopped": "ٹرام: ریلوے آگے نہ چل سکی ({why})؛ رن ان کے بغیر جاری رہا۔",
   "road.note.tramsRestarted":
     "ٹرام: اس پیک سے پہلے ریلوے رک گئی ({why})؛ اس کی ٹرامیں گنجائش کی مدت کی طرح صرف پیک کی اپنی سروس کے ساتھ نئے سرے سے شروع ہوئیں۔",
+  "road.note.resumed":
+    "دوبارہ شروع: یہ پیک روکا گیا اور آخری محفوظ نقطے سے آگے چلا، اس لیے اس کے اعداد بغیر رکے چلنے سے تھوڑے مختلف ہو سکتے ہیں۔",
   "road.replay.pick.vehicle": "گاڑی",
   "road.replay.pick.station": "اسٹیشن",
   "road.replay.pick.choose": "کون سا؟",

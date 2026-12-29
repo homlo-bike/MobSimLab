@@ -32,6 +32,7 @@ shorter or longer: each stretch converts between the two by the ratio of its two
 
 from __future__ import annotations
 
+import contextlib
 import json
 import math
 import os
@@ -43,6 +44,7 @@ from typing import Any
 from xml.sax.saxutils import quoteattr
 
 from mobsim_worker.jobs.road import network, sim
+from mobsim_worker.jobs.road.checkpoint import KernelLog
 
 LonLat = tuple[float, float]
 
@@ -647,6 +649,29 @@ class Trams:
     _types: set[str] = field(default_factory=set)
     _n: int = 0
     _next_frame: float | None = None
+
+    #: Not saved in a checkpoint: the kernel is made again and its calls played back (``KernelLog``).
+    NOT_SAVED = ("kernel", "afresh")
+
+    def record(self, path: str) -> None:
+        """Record the calls that change the kernel from here on to ``path``, for checkpoints."""
+        if self.error is None and not isinstance(self.kernel, KernelLog):
+            with contextlib.suppress(FileNotFoundError):
+                os.remove(path)
+            self.kernel = KernelLog(self.kernel, path)
+
+    def checkpoint_save(self, folder: str) -> None:
+        """Put the kernel's calls so far in the checkpoint's folder."""
+        if isinstance(self.kernel, KernelLog):
+            self.kernel.sync()
+            if os.path.exists(self.kernel.path):
+                shutil.copyfile(self.kernel.path, os.path.join(folder, "kernel.log.gz"))
+
+    def checkpoint_load(self, folder: str) -> None:
+        """Bring the kernel (made afresh and run to the start) to the checkpoint: play its calls again."""
+        saved = os.path.join(folder, "kernel.log.gz")
+        if isinstance(self.kernel, KernelLog) and os.path.exists(saved):
+            self.kernel.replay(saved)
 
     def start(self) -> None:
         """Run the kernel alone until the road run starts.

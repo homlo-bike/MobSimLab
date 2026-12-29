@@ -11,9 +11,10 @@ import math
 import os
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from mobsim_worker.jobs.road import (
+    checkpoint,
     corridor,
     depot_routes,
     junctions,
@@ -263,7 +264,7 @@ def fill_results(
         result["counts"] = matrix.count_report(
             counts,
             tr.placed,
-            matrix.read_counted(os.path.join(workdir, "counted.xml")),
+            matrix.read_counted(os.path.join(workdir, "counted.xml"), [(c.from_s, c.to_s) for c in counts]),
             float(tv.get("geh_ok", 5.0)),
         )
     full_report: list[dict[str, Any]] | None = None
@@ -361,10 +362,12 @@ def compare_runs(
     shown: dict[str, Any],
     period: int,
     result: dict[str, Any],
+    store: checkpoint.Store | None = None,
 ) -> bool:
     """Run the period once more without priority, and without the corridor plans, when it has them.
 
-    Adds ``priority`` and ``corridors`` to ``result``; False when the run was stopped.
+    Adds ``priority`` and ``corridors`` to ``result``; False when the run was stopped. With ``store``, each
+    of these runs saves checkpoints and goes on from them, and keeps its result once it is done.
     """
     net, net_file = built.net, built.net_file
     runnable, depot_yard, begin, end, additional = (
@@ -388,6 +391,11 @@ def compare_runs(
 
         With or without signal priority; None when it was stopped.
         """
+        shared = checkpoint.Shared(runnable, net)
+        if store is not None:
+            kept = store.get(tag, "finished", shared)
+            if kept is not None:
+                return cast(_Comparison, kept)
         base_dir = os.path.join(workdir, tag)
         os.makedirs(base_dir, exist_ok=True)
         base_sampler = junctions.Sampler(report_junctions, from_s, to_s)
@@ -401,6 +409,7 @@ def compare_runs(
                 from_s,
                 to_s,
                 [f"line{pl.index}" for pl in runnable],
+                built.every_s,
             )
         base_files = {
             "net": net_file,
@@ -451,6 +460,29 @@ def compare_runs(
                 {"step": "simulating", **extra, flag: True, "t": t, "begin": begin, "end": until}, shown
             )
 
+        stage = None
+        if store is not None:
+            keep = {
+                name: obj
+                for name, obj in (
+                    ("trams", base_trams),
+                    ("depot_runs", base_depot_runs),
+                    ("barriers", base_barriers),
+                    ("sampler", base_sampler),
+                    ("prio", base_prio),
+                    ("paths", base_paths),
+                )
+                if obj is not None
+            }
+            if base_trams is not None:
+                base_trams.record(os.path.join(store.folder, f"{tag}.kernel.log.gz"))
+            outputs = [base_files["stops"], base_files["tripinfo"]]
+            if base_lane:
+                outputs += [
+                    os.path.join(base_dir, "junctions_all.xml"),
+                    os.path.join(base_dir, "junctions_bus.xml"),
+                ]
+            stage = checkpoint.Stage(store, tag, shared, keep, outputs, from_s, workdir)
         base = sim.run_sumo(
             files=base_files,
             plans=runnable,
@@ -461,6 +493,7 @@ def compare_runs(
             report=progress_without,
             should_stop=reporter.should_stop,
             each_step=base_step if base_hooks else None,
+            checkpoint=stage,
         )
         if base.stopped:
             return None
@@ -477,7 +510,11 @@ def compare_runs(
             if report_junctions
             else None
         )
-        return _Comparison(base_lines, base_report, base_paths)
+        found = _Comparison(base_lines, base_report, base_paths)
+        if store is not None:
+            store.put(tag, "finished", found, shared)
+            store.drop(tag)
+        return found
 
     if prio.for_lines and not out.stopped:
         # The same run without priority (with the corridor plans), for the time it saves the lines and costs
