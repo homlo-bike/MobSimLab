@@ -96,6 +96,45 @@ describe("the console's Agents tab", () => {
     await waitFor(() => expect(send).toHaveBeenCalledWith("Move them apart", null, undefined));
   });
 
+  it("gives the chat room for its messages and the box to write on a phone", () => {
+    const width = window.innerWidth;
+    const room = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(600);
+    window.innerWidth = 390;
+    try {
+      const chat: AgentChat = {
+        ...base,
+        messages: [],
+        unseen: 0,
+        send: vi.fn(async () => {}),
+        setOpen: vi.fn(),
+      };
+      localStorage.setItem("mobsimlab.console.open", "1");
+      render(
+        <MessageConsoleProvider on kinds={undefined} agents={false}>
+          <div>
+            <MessageConsole agentChat={chat} />
+          </div>
+        </MessageConsoleProvider>,
+      );
+      const box = screen.getByTestId("message-console");
+      const edge = screen.getByTestId("console-resize");
+      // The messages keep to 40% of the room, so the map keeps most of the screen.
+      fireEvent.keyDown(edge, { key: "End" });
+      expect(edge.getAttribute("aria-valuenow")).toBe("240");
+      expect(box.className).toContain("max-h-[40%]");
+      // The chat may take 75%, and opens at least 24rem tall (or that share), however short it was left.
+      fireEvent.click(screen.getByTestId("console-agents-tab"));
+      fireEvent.keyDown(edge, { key: "End" });
+      expect(edge.getAttribute("aria-valuenow")).toBe("450");
+      expect(box.className).toContain("max-h-[75%]");
+      expect(box.className).toContain("min-h-[min(24rem,75%)]");
+      expect(screen.getByRole("textbox", { name: "Write to your agents in this project" })).toBeTruthy();
+    } finally {
+      window.innerWidth = width;
+      room.mockRestore();
+    }
+  });
+
   it("has no tab without a chat", () => {
     render(
       <MessageConsoleProvider on kinds={undefined} agents={false}>

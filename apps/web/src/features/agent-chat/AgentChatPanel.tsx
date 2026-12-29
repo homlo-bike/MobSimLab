@@ -136,7 +136,7 @@ function SummaryCard({
     <section
       data-testid="agent-chat-summary"
       aria-label={title}
-      className="shrink-0 border-b border-slate-200 px-3 py-1 text-[13px]"
+      className="min-h-0 shrink overflow-y-auto border-b border-slate-200 px-3 py-1 text-[13px]"
     >
       <div className="flex items-center gap-2">
         <span className="font-medium text-slate-900">{title}</span>
@@ -152,7 +152,9 @@ function SummaryCard({
         )}
       </div>
       {draft === null ? (
-        <p className="m-0 max-h-24 overflow-y-auto whitespace-pre-wrap text-slate-800">{summary.text}</p>
+        <p className="m-0 max-h-12 overflow-y-auto whitespace-pre-wrap text-slate-800 sm:max-h-24">
+          {summary.text}
+        </p>
       ) : (
         <div className="space-y-2 pb-1">
           <textarea
@@ -295,9 +297,14 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
       ? t("agentChat.placeholderShared")
       : t("agentChat.placeholder");
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-slate-200 px-3 py-1.5">
-        <div role="tablist" aria-label={t("agentChat.tab")} className="seg max-w-full overflow-x-auto">
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+      {/* One row on a phone, so the messages and the box to write keep the console's little height. */}
+      <div className="flex shrink-0 items-center gap-2 border-b border-slate-200 px-3 py-1.5 sm:flex-wrap">
+        <div
+          role="tablist"
+          aria-label={t("agentChat.tab")}
+          className="seg max-w-full min-w-0 flex-1 overflow-x-auto sm:flex-none"
+        >
           <button
             type="button"
             role="tab"
@@ -314,7 +321,8 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
               type="button"
               role="tab"
               aria-selected={channel === a.id}
-              className="flex-none"
+              className="max-w-48 flex-none truncate"
+              title={a.name}
               onClick={() => setChannel(a.id)}
               data-testid="agent-chat-agent"
             >
@@ -322,9 +330,9 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
             </button>
           ))}
         </div>
-        <span className="flex-1" />
+        <span className="hidden flex-1 sm:block" />
         <select
-          className="input"
+          className="input max-w-32 shrink-0 sm:max-w-none"
           aria-label={t("agentChat.filter")}
           value={filter}
           onChange={(e) => setFilter(e.target.value as Filter)}
@@ -338,7 +346,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
         </select>
         <input
           type="search"
-          className="input w-48"
+          className="input w-24 min-w-0 shrink sm:w-48"
           aria-label={t("agentChat.search")}
           placeholder={t("agentChat.search")}
           value={query}

@@ -503,11 +503,18 @@ const MAX_SHARE = 0.85;
  * sheet, so the console keeps to the share it had before it could be resized and the map keeps most of the screen.
  */
 const PHONE_MAX_SHARE = 0.4;
+/**
+ * The most on a phone with the Agents tab open: the chat needs its filter, a few messages and the box to write,
+ * which do not fit in the share above, so the map keeps a quarter while the person chats, and the console is at
+ * least 24rem tall (or that share) however short it was left.
+ */
+const PHONE_CHAT_MAX_SHARE = 0.75;
 const PHONE_WIDTH = 640;
 
-/** Purpose: the most of the space above it the console can take on this screen. */
-function maxShare(): number {
-  return typeof window !== "undefined" && window.innerWidth < PHONE_WIDTH ? PHONE_MAX_SHARE : MAX_SHARE;
+/** Purpose: the most of the space above it the console can take on this screen, with the Agents tab open or not. */
+function maxShare(chat: boolean): number {
+  if (typeof window === "undefined" || window.innerWidth >= PHONE_WIDTH) return MAX_SHARE;
+  return chat ? PHONE_CHAT_MAX_SHARE : PHONE_MAX_SHARE;
 }
 /** How far one press of an arrow key moves the console's edge, px. */
 const HEIGHT_STEP = 24;
@@ -610,7 +617,7 @@ export function MessageConsole({
   // The most the console can be: a share of the space it and what is above it have.
   const tallest = () => {
     const room = box.current?.parentElement?.clientHeight ?? 0;
-    return room > 0 ? Math.max(MIN_HEIGHT, Math.floor(room * maxShare())) : Number.POSITIVE_INFINITY;
+    return room > 0 ? Math.max(MIN_HEIGHT, Math.floor(room * maxShare(chatOpen))) : Number.POSITIVE_INFINITY;
   };
   const resize = (h: number) => {
     const next = Math.round(Math.min(tallest(), Math.max(MIN_HEIGHT, h)));
@@ -661,7 +668,7 @@ export function MessageConsole({
       ref={box}
       aria-label={t("console.title")}
       data-testid="message-console"
-      className={`relative flex shrink-0 flex-col border-t border-slate-300 bg-white ${open ? "max-h-[40%] sm:max-h-[85%]" : ""}`}
+      className={`relative flex shrink-0 flex-col border-t border-slate-300 bg-white ${!open ? "" : chatOpen ? "max-h-[75%] min-h-[min(24rem,75%)] sm:max-h-[85%] sm:min-h-0" : "max-h-[40%] sm:max-h-[85%]"}`}
       style={open ? { height } : undefined}
     >
       {open && (
