@@ -125,6 +125,16 @@ export type Box = [number, number, number, number];
 
 const boxArg = (b: Box) => b.map((v) => v.toFixed(7)).join(",");
 
+/**
+ * Purpose: OSM files in the order `OsmTools.merge` wants them, oldest data first, so the newest copy of an object
+ * several files hold is the one kept. Inputs: the files and their data dates (ISO 8601, `dataTimestamp`); a file
+ * without a date counts as oldest. Files of the same date keep their order.
+ */
+export function oldestFirst(files: readonly string[], stamps: ReadonlyMap<string, string>): string[] {
+  const at = (f: string) => stamps.get(f) ?? "";
+  return [...files].sort((a, b) => (at(a) < at(b) ? -1 : at(a) > at(b) ? 1 : 0));
+}
+
 export class OsmTools {
   private osm2pgsqlVersion: Promise<[number, number]> | null = null;
 
@@ -135,19 +145,38 @@ export class OsmTools {
     await runTool("osmium", ["sort", "--overwrite", "-o", output, input], { timeoutMs: this.timeoutMs });
   }
 
-  /** Purpose: merge sorted OSM files into one; an object found in several files is written once. */
-  async merge(inputs: string[], output: string): Promise<void> {
-    await runTool("osmium", ["merge", "--overwrite", "-o", output, ...inputs], { timeoutMs: this.timeoutMs });
-  }
-
   /**
-   * Purpose: copy an OSM file without the objects another OSM file holds (`osmium removeid`), so that merging the
-   * two afterwards keeps the other file's copy of each object, not both versions.
+   * Purpose: merge sorted OSM files into one; an object found in several files is written once, from the last
+   * file that holds it. Inputs: the files, oldest data first, so the newest copy of a shared object is kept.
+   * `osmium merge` alone drops only copies of the same version: two Geofabrik country files cut on different days
+   * hold different versions of a relation both reach (a border or a timezone), both versions stayed, and
+   * osm2pgsql stopped with "relation id … appears more than once" (SYR-B6). So each file but the last first loses
+   * the objects any later file holds (`osmium removeid`).
+   * Side effects: writes and removes `.merge-<i>-` files beside `output`.
    */
-  async removeIds(input: string, idsFrom: string, output: string): Promise<void> {
-    await runTool("osmium", ["removeid", "--overwrite", "-I", idsFrom, "-o", output, input], {
-      timeoutMs: this.timeoutMs,
-    });
+  async merge(inputs: string[], output: string): Promise<void> {
+    if (inputs.length < 2) {
+      await runTool("osmium", ["merge", "--overwrite", "-o", output, ...inputs], {
+        timeoutMs: this.timeoutMs,
+      });
+      return;
+    }
+    const trimmed = inputs
+      .slice(0, -1)
+      .map((_, i) => join(dirname(output), `.merge-${i}-${basename(output)}`));
+    try {
+      for (const [i, input] of inputs.slice(0, -1).entries()) {
+        const later = inputs.slice(i + 1).flatMap((f) => ["-I", f]);
+        await runTool("osmium", ["removeid", "--overwrite", ...later, "-o", trimmed[i]!, input], {
+          timeoutMs: this.timeoutMs,
+        });
+      }
+      await runTool("osmium", ["merge", "--overwrite", "-o", output, ...trimmed, inputs.at(-1)!], {
+        timeoutMs: this.timeoutMs,
+      });
+    } finally {
+      for (const f of trimmed) await rm(f, { force: true });
+    }
   }
 
   /**
