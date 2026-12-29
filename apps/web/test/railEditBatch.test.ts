@@ -4,7 +4,13 @@ import { beforeAll, describe, expect, it } from "vitest";
 import * as wasm from "../src/wasm/rail-design/rail_design_wasm.js";
 import { emptyNetwork, newTrack } from "../src/features/railways/doc";
 import { scenarioView } from "../src/features/scenarios/model";
-import { checkBatch, MAX_BATCH, type RailBatchAsk, railwayChange } from "../src/server/railEdit";
+import {
+  BATCH_BUDGET_MS,
+  checkBatch,
+  MAX_BATCH,
+  type RailBatchAsk,
+  railwayChange,
+} from "../src/server/railEdit";
 import { stageBatch, stageOf } from "../src/server/railStages";
 import type { Network } from "../src/features/railways/types";
 
@@ -98,6 +104,40 @@ describe("an agent's batch of railway changes", () => {
     expect(err.message).toContain("Nothing was saved");
     // The railway it was given is left as it was.
     expect(start).toEqual(before);
+  });
+
+  it("stops a batch that takes too long for the railway, says how many changes fit, and makes nothing", async () => {
+    const changes: RailBatchAsk[] = [
+      { action: "add_signal", near: deg(500, -3) },
+      { action: "add_signal", near: deg(1000, -3) },
+      { action: "add_signal", near: deg(1500, -3) },
+      { action: "add_signal", near: deg(2000, -3) },
+    ];
+    // Each look at the clock is a minute later than the one before.
+    let t = 0;
+    const clock = () => (t += 60_000);
+    const err = await railwayChange(
+      twoTracks(),
+      null,
+      { action: "batch", changes },
+      heights,
+      undefined,
+      clock,
+    ).catch((e) => e);
+    expect(err).toBeInstanceOf(Error);
+    expect(err.message).toMatch(/^change 4 of 4 \(add_signal\): the batch stopped/);
+    expect(err.message).toContain("Nothing was saved: send at most 2 changes per batch");
+    // Within the time, the same batch goes through.
+    const ok = await railwayChange(
+      twoTracks(),
+      null,
+      { action: "batch", changes },
+      heights,
+      undefined,
+      () => 0,
+    );
+    expect(ok.items).toHaveLength(4);
+    expect(BATCH_BUDGET_MS).toBeLessThan(5 * 60_000);
   });
 
   it("refuses an empty batch, one too long and a change a batch does not take", async () => {
