@@ -818,7 +818,7 @@
             "scenarios": null
           },
           ["cable-car"],
-          { "scenario": "stage-2", "findings": { "from": 0, "count": 10 } }
+          { "scenario": "stage-2" }
         ]
       }
     ],

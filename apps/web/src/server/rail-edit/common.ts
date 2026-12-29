@@ -36,9 +36,10 @@ import type {
   TakeoverAsk,
   TrackProps,
 } from "../railEdit";
+import { MAX_FINDINGS } from "@shared/railFindings";
 
 /** Most findings given back. */
-export const MAX_FINDINGS = 60;
+export { MAX_FINDINGS };
 
 /**
  * A new station this close to a drawn track's centre line goes on it, m: about the editor's 10 px snap, and inside
@@ -79,6 +80,13 @@ export function railFindings(view: RailView, max = MAX_FINDINGS): RailFinding[] 
 export const round = (v: number, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
 
 /**
+ * Longest a build on the server keeps asking for the street tiles under the railway, ms. A railway check waited
+ * up to 40 s for each few tiles OpenStreetMap's Overpass was slow to give, and ran into the 300 s limit (SYR-B1);
+ * the tiles left out are named in the answer and asked for again on the next build.
+ */
+export const STREETS_BUDGET_MS = 60_000;
+
+/**
  * Purpose: build a railway with its terrain heights, as the editor does, and with `streets` the streets under it
  * for its level crossings. Output: the view, why the heights did not load (null when they did; the build is then
  * without them) and why some street tiles did not load (null when they all did).
@@ -91,7 +99,9 @@ export async function buildIt(
 ): Promise<{ view: RailView; terrain: string | null; streets: string | null }> {
   let failed: string | null = null;
   try {
-    const under = streets ? { fetch: streets, failed: (why: string) => (failed = why) } : undefined;
+    const under = streets
+      ? { fetch: streets, budgetMs: STREETS_BUDGET_MS, failed: (why: string) => (failed = why) }
+      : undefined;
     return { view: await buildWithTerrain(e, doc, heights, under), terrain: null, streets: failed };
   } catch (err) {
     return {

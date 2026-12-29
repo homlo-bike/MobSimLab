@@ -85,6 +85,34 @@ describe("streets under a railway built away from the editor", () => {
     }
   });
 
+  it("stops asking for tiles past the budget, says how many are left, and asks for them next time (SYR-B1)", async () => {
+    const e = await loadRailEngine();
+    try {
+      // 20 km of track: more tiles than one batch.
+      const long: Network = {
+        ...lineAcross(),
+        tracks: [{ ...lineAcross().tracks[0]!, end: { type: "free", x: 20_000, y: 0 } }],
+      };
+      const view = e.build(long, null);
+      // Each tile takes 10 s of the clock.
+      let t = 0;
+      const s = source();
+      const slow = async (x: number, y: number) => {
+        t += 10_000;
+        return s.fetch(x, y);
+      };
+      const r = await addStreetsUnder(e, view, slow, 15_000, () => t);
+      // The first batch was asked for, then none.
+      expect(r.added).toBe(6);
+      const total = s.asked.length + Number(/^(\d+) of/.exec(r.failed ?? "")?.[1]);
+      expect(r.failed).toBe(`${total - 6} of ${total} street tiles did not load within 15 s`);
+      const rest = await addStreetsUnder(e, view, s.fetch);
+      expect(rest).toEqual({ added: total - 6, failed: null });
+    } finally {
+      e.dispose();
+    }
+  });
+
   it("builds with terrain and the streets, and without them as before", async () => {
     const e = await loadRailEngine();
     try {

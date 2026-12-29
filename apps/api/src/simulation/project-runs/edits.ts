@@ -11,7 +11,8 @@ import { mainRoadsOnlyIn } from "../../geodata/main-roads";
 import { type ProjectActor, ProjectsService, savedSince } from "../../projects/projects.service";
 import { PluginsService } from "../../plugins/plugins.service";
 import { sameJson } from "../../agents/merge";
-import { CallerGoneError } from "../../agents/agent-call";
+import { CallerGoneError, callerGoneSignal } from "../../agents/agent-call";
+import { type FindingsPage, MAX_FINDINGS, pageFindings } from "../../shared/railFindings";
 import { RunsService } from "../runs.service";
 import { ProjectResultsService } from "../../projects/results";
 import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES } from "../../projects/drawings";
@@ -134,14 +135,8 @@ export type RailwayChecked = Omit<RailwayDone, "doc" | "made"> & {
   version?: number | null;
 };
 
-/** Which of the railway's findings to give (apps/web/src/server/railEdit.ts `FindingsPage`). */
-export interface RailFindingsPage {
-  from?: number;
-  count?: number;
-  elements?: number[];
-  severity?: string[];
-  within?: [number, number, number, number];
-}
+/** Which of the railway's findings to give. */
+export type RailFindingsPage = FindingsPage;
 
 /** What publishing the railway's timetable gives (apps/web/src/server/railEdit.ts `RailPublishDone`). */
 export interface RailwayPublishDone {
@@ -187,6 +182,108 @@ export interface StreetLayoutChange {
 
 /** What a railway edit reads: the railway with the rules, vehicles and plugins of the project. */
 const RAIL_DOCS = ["railway", "preferences", "fleet", "scenarios"] as const;
+
+/** How long the checks of a saved railway are kept after they are built, ms: long enough to read them in pieces. */
+export const CHECKS_KEPT_MS = 5 * 60_000;
+
+/**
+ * How long checks built without some street tiles or terrain heights are kept, ms: the pieces of one answer still
+ * come from them, and a look a little later builds again for what was missing.
+ */
+export const PARTIAL_CHECKS_KEPT_MS = 30_000;
+
+/** Most builds a waiting caller starts again after the callers they were started for hung up. */
+const CHECKS_RESTARTS = 3;
+
+/** Most railways whose checks are kept at once. */
+const CHECKS_KEPT = 16;
+
+/**
+ * The railways' checks being built or kept, by {@link checksKey}, oldest first: until when they are kept (Infinity
+ * while they are built).
+ */
+const checksKept = new Map<string, { until: number; checks: Promise<RailwayChecked | null> }>();
+
+/**
+ * Purpose: what one railway's checks are of: the project, the scenario, the version of each drawing the build reads
+ * (and the proposal it comes from: a proposing agent reads its draft, whose version can be the live one's next) and
+ * the project's plugins. A save of any of them gives another key, so checks are never of an older railway.
+ */
+export function checksKey(
+  projectId: string,
+  scenario: string | undefined,
+  all: Partial<Record<string, { version: number; proposal?: { id: string } } | null>>,
+  plugins: unknown,
+): string {
+  const versions = RAIL_DOCS.map((k) => `${all[k]?.version ?? "-"}:${all[k]?.proposal?.id ?? ""}`).join(",");
+  return JSON.stringify([projectId, scenario ?? null, versions, plugins]);
+}
+
+/**
+ * Purpose: the checks kept under `key`, else the ones being built for it, else a new build kept under it, for
+ * {@link CHECKS_KEPT_MS} from when it is done ({@link PARTIAL_CHECKS_KEPT_MS} when streets or heights were missing).
+ * A failed build is not kept. A build stopped because the agent it was started for hung up is started again for a
+ * caller still waiting. Output: the checks. Throws: the build's error.
+ */
+export async function keptChecks(
+  key: string,
+  build: () => Promise<RailwayChecked | null>,
+  now = Date.now,
+): Promise<RailwayChecked | null> {
+  for (const [k, v] of checksKept) if (now() > v.until) checksKept.delete(k);
+  for (let attempt = 0; ; attempt++) {
+    let kept = checksKept.get(key);
+    if (!kept) {
+      const checks = build();
+      const entry = { until: Infinity, checks };
+      kept = entry;
+      checksKept.set(key, entry);
+      while (checksKept.size > CHECKS_KEPT) checksKept.delete(checksKept.keys().next().value!);
+      checks.then(
+        (r) => {
+          entry.until = now() + (r && (r.streets || r.terrain) ? PARTIAL_CHECKS_KEPT_MS : CHECKS_KEPT_MS);
+        },
+        () => {
+          if (checksKept.get(key) === entry) checksKept.delete(key);
+        },
+      );
+    }
+    try {
+      return await kept.checks;
+    } catch (e) {
+      if (e instanceof CallerGoneError && attempt < CHECKS_RESTARTS && !callerGoneSignal()?.aborted) continue;
+      throw e;
+    }
+  }
+}
+
+/** Purpose: forget every railway's kept checks (tests). */
+export function forgetKeptChecks(): void {
+  checksKept.clear();
+}
+
+/**
+ * Purpose: the checks with the findings asked for: without `page` the first {@link MAX_FINDINGS} (truncated when
+ * there are more), with it the piece it names ({@link pageFindings}) and where it is.
+ */
+export function checksPiece(r: RailwayChecked, page?: RailFindingsPage): RailwayChecked {
+  if (!Array.isArray(r.findings)) return r;
+  const out: RailwayChecked = { ...r };
+  delete out.truncated;
+  if (!page) {
+    out.findings = r.findings.slice(0, MAX_FINDINGS);
+    if (r.findings.length > MAX_FINDINGS) out.truncated = true;
+    return out;
+  }
+  const p = pageFindings(r.findings, page);
+  out.findings = p.findings;
+  out.findings_page = {
+    total: p.total,
+    from: p.from,
+    ...(p.next_from !== undefined ? { next_from: p.next_from } : {}),
+  };
+  return out;
+}
 
 /** What the agent's design checks read: the drawings the Checks panel checks, with their settings. */
 const CHECK_DOCS = ["railway", "street-lines", "depots", "street-setups", "preferences", "fleet"] as const;
@@ -865,7 +962,11 @@ export class ProjectRunsEdits {
   }
 
   /**
-   * Purpose: the railway tool's checks of the project's saved railway (built with its terrain heights).
+   * Purpose: the railway tool's checks of the project's saved railway (built with its terrain heights and the
+   * streets under it), with the findings asked for. The checks of one saved railway are built once and kept for
+   * {@link CHECKS_KEPT_MS}: the pieces of a long answer and a second look come from them, and calls that come
+   * while it is built wait for the same build (SYR-B1: each piece built the whole Syrian railway again, up to the
+   * 300 s limit, while other agents waited for the line).
    * Output: the findings and the service lines that cannot run yet; null without a railway.
    * Throws: the projects service's refusal; 400 when the build failed; 503 when the bundle is missing.
    */
@@ -878,19 +979,23 @@ export class ProjectRunsEdits {
     const all = await this.projects.drawings(actor, projectId);
     const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
-    try {
-      const r = await buildInThread<RailwayChecked | null>(
+    const key = checksKey(projectId, scenario, all, plugins);
+    const build = () =>
+      buildInThread<RailwayChecked | null>(
         "railwayChecks",
-        [docs, plugins, { ...(scenario ? { scenario } : {}), ...(findings ? { findings } : {}) }],
+        [docs, plugins, scenario ? { scenario } : {}],
         this.data(projectId),
       );
-      return r && { ...r, version: all.railway?.version ?? null };
+    let r: RailwayChecked | null;
+    try {
+      r = await keptChecks(key, build);
     } catch (e) {
       if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the railway could not be checked: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
+    return r && { ...checksPiece(r, findings), version: all.railway?.version ?? null };
   }
 
   /**

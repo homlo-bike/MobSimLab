@@ -27,7 +27,8 @@ const held = new WeakMap<object, Set<string>>();
 /**
  * Purpose: read the street tiles under a built drawing into its engine, so the next build finds the level
  * crossings with them.
- * Inputs: the engine (anything with `addStreetTile`), the last build of the drawing and the tile source.
+ * Inputs: the engine (anything with `addStreetTile`), the last build of the drawing, the tile source and, for a
+ * build on the server, how long to keep asking for tiles, ms (none: until each tile has answered).
  * Output: how many tiles were read, and why some did not load. A tile that did not load is tried again on the
  * next call. Side effects: fetches tiles; adds them to the engine.
  */
@@ -35,13 +36,23 @@ export async function addStreetsUnder(
   engine: { addStreetTile(xml: string): unknown },
   view: Pick<RailView, "tracks">,
   fetchTile: StreetTileFetcher,
+  budgetMs?: number,
+  now: () => number = Date.now,
 ): Promise<StreetsLoaded> {
   let have = held.get(engine);
   if (!have) held.set(engine, (have = new Set()));
   const want = drawingTiles(view).filter((k) => !have.has(k));
   let added = 0;
   let failed: string | null = null;
+  const until = budgetMs === undefined ? Infinity : now() + budgetMs;
   for (let i = 0; i < want.length; i += TILES_AT_ONCE) {
+    // Past the budget no more tiles are asked for: tiles OpenStreetMap is slow to give held a server check of
+    // the Syrian railway for minutes, each time (SYR-B1). The ones left are asked for on the next build.
+    if (now() >= until) {
+      const left = want.length - i;
+      failed ??= `${left} of ${want.length} street tiles did not load within ${Math.round(budgetMs! / 1000)} s`;
+      break;
+    }
     const batch = want.slice(i, i + TILES_AT_ONCE);
     const got = await Promise.allSettled(
       batch.map((k) => {
