@@ -311,6 +311,9 @@ export const canBuildAway = () => typeof Worker !== "undefined";
 export async function loadRailEngineAway(): Promise<RailEngineAway> {
   const [wasm] = await Promise.all([initWasm(), answersReady()]);
   let worker: WorkerLike | null = null;
+  // Closed (`dispose`): a call still to come is refused, not answered by a new worker that was never told the
+  // project's rules or the build, which let a cancelled calculation go on and finish (review of #1131).
+  let closed = false;
   let next = 0;
   const waiting = new Map<number, { resolve: (out: string) => void; reject: (e: Error) => void }>();
   const fail = (e: Error) => {
@@ -322,6 +325,7 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
       "railBuild",
       call.method,
       new Promise<string>((resolve, reject) => {
+        if (closed) return reject(new CalculationCancelled("the rail engine was closed"));
         if (!worker) {
           // On the server (shell/serverWorker.ts); in the page only in the static viewer.
           worker = startEngine(
@@ -379,6 +383,7 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
     addTerrainTile: (x, y, heights) => c.addTerrainTile(x, y, JSON.stringify(heights)),
     topology: () => c.topology(),
     publishLines: (lines, serviceId, options) => {
+      if (closed) return Promise.reject(new CalculationCancelled("the rail engine was closed"));
       const l = JSON.stringify(lines);
       const o = options ? JSON.stringify(options) : undefined;
       const key = `${serviceId}\u0000${o ?? ""}\u0000${l}`;
@@ -396,6 +401,7 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
       return p;
     },
     dispose: () => {
+      closed = true;
       for (const stop of [...planners]) stop();
       planners.clear();
       worker?.terminate();
