@@ -9,7 +9,8 @@ import { dispatchRules, loadKits, zoneSystem } from "./engine";
 import { fmtInt } from "./format";
 import { zoneIssueFixes } from "./kitFixes";
 import { Issues, Stat } from "./Issues";
-import { drawKit, ensureKitLayers, loadLocal, removeKitLayers, saveLocal, setKitColor } from "./mapLayers";
+import { drawKit, loadLocal } from "./mapLayers";
+import { useKitLayers, useLocalCopy } from "./hooks";
 import type { DispatchResult, Kits, KitsLoader, LonLat, ZoneView } from "./types";
 import { engineErrorText } from "../i18n/engine";
 import { MAP_CURSOR, useMapCursor } from "../map/mapCursor";
@@ -102,7 +103,7 @@ export function ZoneEditor({
       alive = false;
     };
   }, [load]);
-  useEffect(() => saveLocal(storageKey, doc), [storageKey, doc]);
+  useLocalCopy(storageKey, doc);
 
   const found = findMode(doc.mode) ?? findMode(tool.modes[0] ?? "");
   const color = found?.mode.colour ?? "#9333ea";
@@ -178,15 +179,7 @@ export function ZoneEditor({
     });
   }, [view, day, doc.name, doc.ring, color, tool.id]);
 
-  useEffect(() => {
-    if (!map) return;
-    ensureKitLayers(map, PREFIX, color);
-    return () => removeKitLayers(map, PREFIX);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the layers are made once per map; setKitColor follows the colour
-  }, [map]);
-  useEffect(() => {
-    if (map) setKitColor(map, PREFIX, color);
-  }, [map, color]);
+  useKitLayers(map, PREFIX, color);
   useEffect(() => {
     if (!map) return;
     const ring = doc.ring;
