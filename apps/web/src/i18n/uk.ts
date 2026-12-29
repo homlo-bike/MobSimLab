@@ -420,6 +420,10 @@ export const uk: Messages = {
     "Попередній курс проєкту {value} {code} за US$ більше не використовується: для {code} діє обмінний курс вище.",
   "prefs.currencyOldRateMove": "Перенести вище",
   "prefs.currencyOldRateRemove": "Видалити",
+  "prefs.worldBankAdjusted": "Світовий банк, виправлено ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Зараз використовується: {value} {code} за US$. Перевірте одиницю (наприклад, новий фунт), перш ніж переносити старий курс.",
+  "prefs.valueInvalid": "Введіть число більше 0.",
   "prefs.currencyMissing":
     "Світовий банк не має обмінного курсу для {code}. Введіть курс для перерахунку; доти кожен інструмент показує валюту країни.",
   "prefs.currencyHow":

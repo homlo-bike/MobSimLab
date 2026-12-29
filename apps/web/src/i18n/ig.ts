@@ -416,6 +416,10 @@ export const ig: Messages = {
     "A naghị eji ọnụego mbụ nke ọrụ a nke {value} {code} kwa US$ ọzọ: ọnụego mgbanwe dị n'elu bụ nke {code}.",
   "prefs.currencyOldRateMove": "Jiri ya n'elu",
   "prefs.currencyOldRateRemove": "Wepụ ya",
+  "prefs.worldBankAdjusted": "Ụlọ akụ Ụwa, emeziri ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Nke a na-eji ugbu a: {value} {code} kwa US$. Lelee nkeji (dịka paụnd ọhụrụ) tupu i bugharịa ọnụego ochie.",
+  "prefs.valueInvalid": "Tinye nọmba karịrị 0.",
   "prefs.currencyMissing":
     "Ụlọ akụ Ụwa enweghị ọnụego mgbanwe maka {code}. Tinye otu iji gbanwee; ruo mgbe ahụ, ngwá ọrụ ọ bụla na-egosi ego obodo ahụ.",
   "prefs.currencyHow":

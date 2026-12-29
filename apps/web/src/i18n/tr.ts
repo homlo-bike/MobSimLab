@@ -417,6 +417,10 @@ export const tr: Messages = {
     "Projenin önceki US$ başına {value} {code} kuru artık kullanılmıyor: {code} için yukarıdaki döviz kuru geçerli.",
   "prefs.currencyOldRateMove": "Yukarıda kullan",
   "prefs.currencyOldRateRemove": "Kaldır",
+  "prefs.worldBankAdjusted": "Dünya Bankası, düzeltilmiş ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Şu an kullanılan: US$ başına {value} {code}. Eski kuru taşımadan önce birimi (örneğin yeni pound) kontrol edin.",
+  "prefs.valueInvalid": "0'dan büyük bir sayı girin.",
   "prefs.currencyMissing":
     "Dünya Bankası'nın {code} için döviz kuru yok. Dönüştürmek için bir kur girin; o zamana kadar her araç ülkenin para birimini gösterir.",
   "prefs.currencyHow":

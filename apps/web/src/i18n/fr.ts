@@ -421,6 +421,10 @@ export const fr: Messages = {
     "L’ancien taux du projet de {value} {code} par US$ n’est plus utilisé : le taux de change ci-dessus s’applique à {code}.",
   "prefs.currencyOldRateMove": "L’utiliser ci-dessus",
   "prefs.currencyOldRateRemove": "Le supprimer",
+  "prefs.worldBankAdjusted": "Banque mondiale, corrigé ({year}) : {value}",
+  "prefs.currencyOldRateNow":
+    "Utilisé maintenant : {value} {code} par US$. Vérifiez l’unité (par exemple une nouvelle livre) avant de reprendre l’ancien taux.",
+  "prefs.valueInvalid": "Saisissez un nombre supérieur à 0.",
   "prefs.currencyMissing":
     "La Banque mondiale n'a pas de taux de change pour {code}. Saisissez-en un pour convertir ; d'ici là, chaque outil affiche la devise du pays.",
   "prefs.currencyHow":

@@ -409,6 +409,10 @@ export const en = {
     "The project's earlier rate of {value} {code} per US$ is no longer used: the exchange rate above serves {code}.",
   "prefs.currencyOldRateMove": "Use it above",
   "prefs.currencyOldRateRemove": "Remove it",
+  "prefs.worldBankAdjusted": "World Bank {year}, corrected: {value}",
+  "prefs.currencyOldRateNow":
+    "In use now: {value} {code} per US$. Check the unit (for example a new pound) before you move the old rate.",
+  "prefs.valueInvalid": "Enter a number above 0.",
   "prefs.currencyMissing":
     "The World Bank has no exchange rate for {code}. Enter one to convert; until then each tool shows the country's own currency.",
   "prefs.currencyHow":

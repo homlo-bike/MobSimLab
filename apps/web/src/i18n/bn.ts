@@ -416,6 +416,10 @@ export const bn: Messages = {
     "প্রকল্পের আগের হার প্রতি US$-এ {value} {code} আর ব্যবহার হয় না: {code}-এর জন্য উপরের বিনিময় হার প্রযোজ্য।",
   "prefs.currencyOldRateMove": "উপরে ব্যবহার করুন",
   "prefs.currencyOldRateRemove": "সরান",
+  "prefs.worldBankAdjusted": "বিশ্বব্যাংক, সংশোধিত ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "এখন ব্যবহৃত: প্রতি US$-এ {value} {code}। পুরোনো হার সরানোর আগে একক (যেমন নতুন পাউন্ড) দেখে নিন।",
+  "prefs.valueInvalid": "0-এর বেশি একটি সংখ্যা দিন।",
   "prefs.currencyMissing":
     "বিশ্বব্যাংকের কাছে {code}-এর বিনিময় হার নেই। রূপান্তর করতে একটি হার দিন; ততক্ষণ প্রতিটি টুল দেশের মুদ্রা দেখায়।",
   "prefs.currencyHow":

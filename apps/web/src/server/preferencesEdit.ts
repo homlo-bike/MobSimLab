@@ -99,6 +99,11 @@ const PRICE_IDS = {
   currency_rate: RATE_PREF,
 } as const;
 
+/** Why a currency_rate may do nothing: the country's own currency takes the exchange rate. */
+const CURRENCY_RATE_NOTE =
+  "currency_rate is used only while the project's currency is not the currency of the country the costs are " +
+  "priced in; for that currency every amount uses exchange_rate (or the World Bank's), and currency_rate is ignored";
+
 /** One parameter as the agent reads it. */
 export interface ParamRead {
   key: string;
@@ -119,6 +124,8 @@ export interface ParamRead {
 
 export interface PreferencesDone {
   doc: PreferencesDoc | null;
+  /** What the agent should know about the change. */
+  notes?: string[];
   params?: ParamRead[];
   groups?: string[];
   /** The other sections as they are now. */
@@ -184,7 +191,11 @@ function settingsOf(doc: PreferencesDoc | null): Record<string, unknown> {
   }
   return {
     currency: doc?.currency ?? null,
-    prices: Object.keys(priceReasons).length ? { ...prices, reasons: priceReasons } : prices,
+    prices: {
+      ...prices,
+      ...(Object.keys(priceReasons).length ? { reasons: priceReasons } : {}),
+      ...(prices.currency_rate !== null ? { currency_rate_note: CURRENCY_RATE_NOTE } : {}),
+    },
     vehicles_off: doc?.vehiclesOff ?? [],
     switches: doc?.switches ?? {},
     calendar: cal
@@ -448,6 +459,7 @@ export function preferencesChange(saved: PreferencesDoc | null, ask: Preferences
   return {
     doc,
     changed,
+    ...(typeof ask.prices?.currency_rate === "number" ? { notes: [CURRENCY_RATE_NOTE] } : {}),
     params: keys.map((k) => readParam(BY_KEY.get(k)!, doc)),
     settings: settingsOf(doc),
   };

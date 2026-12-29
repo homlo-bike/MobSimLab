@@ -282,7 +282,14 @@ export async function projectCurrency(
   if (!chosen) return null;
   if (chosen === "USD") return { code: "USD", perUsd: 1, year: null, own: false };
   const ofCountry = countryRate(chosen, local);
-  if (ofCountry) return ofCountry;
+  if (ofCountry) {
+    const old = prefs?.values?.[RATE_PREF];
+    if (typeof old === "number" && old > 0)
+      notes.push(
+        `the project's own rate of ${old} ${chosen} per US$ (currency.per_usd) is not used: ${chosen} is the currency of the country the costs are priced in, so its exchange rate of Country and prices (${ofCountry.perUsd} per US$) converts every amount`,
+      );
+    return ofCountry;
+  }
   const ownRaw = prefs?.values?.[RATE_PREF];
   if (typeof ownRaw === "number" && Number.isFinite(ownRaw) && ownRaw > 0)
     return { code: chosen, perUsd: ownRaw, year: null, own: true };

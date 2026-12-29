@@ -417,6 +417,10 @@ export const pl: Messages = {
     "Wcześniejszy kurs projektu {value} {code} za US$ nie jest już używany: dla {code} obowiązuje kurs wymiany powyżej.",
   "prefs.currencyOldRateMove": "Użyj powyżej",
   "prefs.currencyOldRateRemove": "Usuń",
+  "prefs.worldBankAdjusted": "Bank Światowy, poprawione ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Używany teraz: {value} {code} za US$. Sprawdź jednostkę (np. nowy funt), zanim przeniesiesz stary kurs.",
+  "prefs.valueInvalid": "Wpisz liczbę większą od 0.",
   "prefs.currencyMissing":
     "Bank Światowy nie ma kursu wymiany dla {code}. Wpisz kurs, aby przeliczyć; do tego czasu każde narzędzie pokazuje walutę kraju.",
   "prefs.currencyHow":

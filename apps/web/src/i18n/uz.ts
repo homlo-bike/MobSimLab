@@ -422,6 +422,10 @@ export const uz: Messages = {
     "Loyihaning avvalgi 1 US$ uchun {value} {code} kursi endi ishlatilmaydi: {code} uchun yuqoridagi almashuv kursi amal qiladi.",
   "prefs.currencyOldRateMove": "Yuqorida ishlatish",
   "prefs.currencyOldRateRemove": "Olib tashlash",
+  "prefs.worldBankAdjusted": "Jahon banki, tuzatilgan ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Hozir ishlatilmoqda: 1 US$ uchun {value} {code}. Eski kursni ko'chirishdan oldin birlikni (masalan, yangi funt) tekshiring.",
+  "prefs.valueInvalid": "0 dan katta son kiriting.",
   "prefs.currencyMissing":
     "Jahon bankida {code} uchun almashuv kursi yo‘q. Aylantirish uchun kurs kiriting; ungacha har bir vosita mamlakat valyutasini ko‘rsatadi.",
   "prefs.currencyHow":

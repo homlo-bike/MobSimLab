@@ -103,11 +103,16 @@ describe("Project preferences: Country and prices", () => {
     fireEvent.change(fx, { target: { value: "130,5" } });
     fireEvent.keyDown(fx, { key: "Enter" });
     expect(saved.at(-1)?.values["cost.country.fx"]).toBe(130.5);
-    // Nonsense is not saved.
+    // Nonsense is not saved, and the field says why.
     const before = saved.length;
     fireEvent.change(fx, { target: { value: "-3" } });
     fireEvent.blur(fx);
     expect(saved).toHaveLength(before);
+    expect(screen.getByRole("alert").textContent).toBe("Enter a number above 0.");
+    expect(fx.getAttribute("aria-invalid")).toBe("true");
+    expect(fx.value).toBe("-3");
+    fireEvent.change(fx, { target: { value: "120" } });
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("goes back to the World Bank's value", () => {
@@ -162,8 +167,23 @@ describe("Project preferences: Country and prices", () => {
         "The project's earlier rate of 13000 SYP per US$ is no longer used: the exchange rate above serves SYP.",
       ),
     ).toBeTruthy();
+    expect(screen.getByText(/^In use now: 25.06 SYP per US\$\./)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Use it above" }));
     expect(saved.at(-1)?.values).toEqual({ "cost.country.fx": 13000 });
+  });
+
+  it("labels a World Bank value the server corrected, and says why", async () => {
+    const econ = economy();
+    const adjusted = {
+      ...SYRIA,
+      adjusted:
+        "The official exchange rate (2,505.7 per US$, 2022) is 100 times the World Bank's own conversion.",
+    };
+    econ.indicators = async () => adjusted;
+    open({ econ });
+    expect(await screen.findByText("World Bank 2022, corrected: 25.06")).toBeTruthy();
+    expect(screen.getByText("World Bank (2022): 0.81")).toBeTruthy();
+    expect(screen.getByText(/is 100 times the World Bank's own conversion/)).toBeTruthy();
   });
 
   it("saves nothing when a field is left unchanged", () => {

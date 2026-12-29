@@ -405,6 +405,10 @@ export const am: Messages = {
     "የፕሮጀክቱ ቀድሞ የነበረው በአንድ US$ {value} {code} ተመን ከአሁን በኋላ አያገለግልም፤ ለ{code} ከላይ ያለው የምንዛሪ ተመን ያገለግላል።",
   "prefs.currencyOldRateMove": "ከላይ ተጠቀም",
   "prefs.currencyOldRateRemove": "አስወግድ",
+  "prefs.worldBankAdjusted": "የዓለም ባንክ፣ የተስተካከለ ({year})፦ {value}",
+  "prefs.currencyOldRateNow":
+    "አሁን በጥቅም ላይ፦ በአንድ US$ {value} {code}። የቀድሞውን ተመን ከማዛወርዎ በፊት አሃዱን (ለምሳሌ አዲስ ፓውንድ) ያረጋግጡ።",
+  "prefs.valueInvalid": "ከ0 በላይ የሆነ ቁጥር ያስገቡ።",
   "prefs.currencyMissing":
     "የዓለም ባንክ ለ{code} የምንዛሪ ተመን የለውም። ለመቀየር ተመን ያስገቡ፤ እስከዚያ እያንዳንዱ መሣሪያ የአገሩን ምንዛሪ ያሳያል።",
   "prefs.currencyHow": "መጠኖች በአሜሪካ ዶላር በኩል፣ በእያንዳንዱ አገር የዓለም ባንክ ይፋዊ የምንዛሪ ተመን ይቀየራሉ።",

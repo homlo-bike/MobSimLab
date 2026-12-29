@@ -414,6 +414,10 @@ export const vi: Messages = {
     "Tỷ giá trước đây của dự án {value} {code} mỗi US$ không còn được dùng: {code} dùng tỷ giá ở trên.",
   "prefs.currencyOldRateMove": "Dùng ở trên",
   "prefs.currencyOldRateRemove": "Xóa",
+  "prefs.worldBankAdjusted": "Ngân hàng Thế giới, đã hiệu chỉnh ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Đang dùng: {value} {code} mỗi US$. Kiểm tra đơn vị (ví dụ bảng mới) trước khi chuyển tỷ giá cũ.",
+  "prefs.valueInvalid": "Nhập một số lớn hơn 0.",
   "prefs.currencyMissing":
     "Ngân hàng Thế giới không có tỷ giá cho {code}. Hãy nhập một tỷ giá để quy đổi; cho đến lúc đó mỗi công cụ hiển thị tiền tệ của quốc gia.",
   "prefs.currencyHow":

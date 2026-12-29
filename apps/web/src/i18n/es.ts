@@ -421,6 +421,10 @@ export const es: Messages = {
     "El tipo anterior del proyecto de {value} {code} por US$ ya no se usa: para {code} vale el tipo de cambio de arriba.",
   "prefs.currencyOldRateMove": "Usarlo arriba",
   "prefs.currencyOldRateRemove": "Quitarlo",
+  "prefs.worldBankAdjusted": "Banco Mundial, corregido ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "En uso ahora: {value} {code} por US$. Comprueba la unidad (por ejemplo, una libra nueva) antes de mover el tipo anterior.",
+  "prefs.valueInvalid": "Introduce un número mayor que 0.",
   "prefs.currencyMissing":
     "El Banco Mundial no tiene tipo de cambio para {code}. Introduzca uno para convertir; mientras tanto, cada herramienta muestra la moneda del país.",
   "prefs.currencyHow":

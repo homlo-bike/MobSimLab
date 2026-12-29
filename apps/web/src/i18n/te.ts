@@ -417,6 +417,10 @@ export const te: Messages = {
     "ప్రాజెక్టు పాత రేటు US$కి {value} {code} ఇక ఉపయోగించబడదు: {code}కి పైన ఉన్న మారకపు రేటే వర్తిస్తుంది.",
   "prefs.currencyOldRateMove": "పైన ఉపయోగించండి",
   "prefs.currencyOldRateRemove": "తీసివేయండి",
+  "prefs.worldBankAdjusted": "ప్రపంచ బ్యాంకు, సవరించినది ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "ఇప్పుడు వాడుతున్నది: US$కి {value} {code}. పాత రేటును తరలించే ముందు యూనిట్‌ను (ఉదా. కొత్త పౌండ్) తనిఖీ చేయండి.",
+  "prefs.valueInvalid": "0 కంటే ఎక్కువ సంఖ్యను నమోదు చేయండి.",
   "prefs.currencyMissing":
     "ప్రపంచ బ్యాంకు వద్ద {code} మారకపు రేటు లేదు. మార్చడానికి ఒక రేటు నమోదు చేయండి; అప్పటి వరకు ప్రతి సాధనం దేశపు కరెన్సీని చూపుతుంది.",
   "prefs.currencyHow":

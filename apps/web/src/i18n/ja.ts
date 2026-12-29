@@ -416,6 +416,10 @@ export const ja: Messages = {
     "プロジェクトの以前のレート {value} {code}/US$ は使われなくなりました。{code} には上の為替レートを使います。",
   "prefs.currencyOldRateMove": "上で使う",
   "prefs.currencyOldRateRemove": "削除",
+  "prefs.worldBankAdjusted": "世界銀行（補正済み、{year}）：{value}",
+  "prefs.currencyOldRateNow":
+    "現在使用中：{value} {code}/US$。古いレートを移す前に単位（例：新ポンド）を確認してください。",
+  "prefs.valueInvalid": "0 より大きい数を入力してください。",
   "prefs.currencyMissing":
     "世界銀行には {code} の為替レートがありません。換算するにはレートを入力してください。それまでは各ツールがその国の通貨で表示します。",
   "prefs.currencyHow": "金額は米ドルを介して、各国の世界銀行公式為替レートで換算されます。",

@@ -416,6 +416,10 @@ export const ur: Messages = {
     "منصوبے کی پچھلی شرح {value} {code} فی US$ اب استعمال نہیں ہوتی: {code} کے لیے اوپر والی شرحِ تبادلہ لاگو ہے۔",
   "prefs.currencyOldRateMove": "اوپر استعمال کریں",
   "prefs.currencyOldRateRemove": "ہٹائیں",
+  "prefs.worldBankAdjusted": "عالمی بینک، درست کردہ ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "اب استعمال میں: {value} {code} فی US$۔ پرانی شرح منتقل کرنے سے پہلے اکائی (مثلاً نیا پاؤنڈ) جانچ لیں۔",
+  "prefs.valueInvalid": "0 سے بڑا عدد درج کریں۔",
   "prefs.currencyMissing":
     "عالمی بینک کے پاس {code} کی شرحِ تبادلہ نہیں ہے۔ تبدیل کرنے کے لیے شرح درج کریں؛ تب تک ہر ٹول ملک کی کرنسی دکھاتا ہے۔",
   "prefs.currencyHow":

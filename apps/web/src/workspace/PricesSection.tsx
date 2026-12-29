@@ -49,6 +49,11 @@ export function PricesSection({
   const setPref = (id: string, v: number | null) => onPreferences(withPref(preferences, id, v));
   const wbText = (v: IndicatorValue | null | undefined) =>
     v ? t("prefs.worldBankValue", { year: v.year, value: sig(v.value) }) : t("prefs.worldBankNone");
+  // The World Bank's PPP or exchange rate made consistent by the server (SYR-B7): which row, and why (in English).
+  const adjusted = econ?.adjusted;
+  const adjustedRow = !adjusted ? null : adjusted.startsWith("The official exchange rate") ? "fx" : "ppp";
+  const wbAdjusted = (v: IndicatorValue | null | undefined) =>
+    v ? t("prefs.worldBankAdjusted", { year: v.year, value: sig(v.value) }) : t("prefs.worldBankNone");
   const base = econ?.usDeflator.base;
   const latest = econ?.usDeflator.latest;
   const rise = base && latest ? { year: latest.year, value: latest.value / base.value } : null;
@@ -112,7 +117,7 @@ export function PricesSection({
           label={t("cost.pppRow", { currency: cur })}
           own={prefValue(preferences, PRICE_PREFS.ppp)}
           inUse={prices.ppp}
-          worldBank={wbText(econ?.ppp)}
+          worldBank={adjustedRow === "ppp" ? wbAdjusted(econ?.ppp) : wbText(econ?.ppp)}
           editable={editable}
           onCommit={(v) => setPref(PRICE_PREFS.ppp, v)}
         />
@@ -120,7 +125,7 @@ export function PricesSection({
           label={t("cost.fxRow", { currency: cur })}
           own={prefValue(preferences, PRICE_PREFS.fx)}
           inUse={prices.fx}
-          worldBank={wbText(econ?.fx)}
+          worldBank={adjustedRow === "fx" ? wbAdjusted(econ?.fx) : wbText(econ?.fx)}
           editable={editable}
           onCommit={(v) => setPref(PRICE_PREFS.fx, v)}
         />
@@ -137,6 +142,11 @@ export function PricesSection({
           onCommit={(v) => setPref(PRICE_PREFS.escalation, v)}
         />
       </div>
+      {adjusted && (
+        <p lang="en" className="mt-3 text-sm text-slate-500">
+          {adjusted}
+        </p>
+      )}
       <p className="mt-3 text-sm text-slate-500">
         {withNodes(t("cost.source"), {
           link: (
@@ -176,6 +186,7 @@ export function PricesSection({
           className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-slate-700"
         >
           <p className="m-0">{t("prefs.currencyOldRate", { code: chosen, value: sig(oldRate) })}</p>
+          <p className="m-0">{t("prefs.currencyOldRateNow", { code: chosen, value: sig(prices.fx) })}</p>
           {editable && (
             <div className="mt-1 flex flex-wrap gap-x-4">
               <button
@@ -270,14 +281,23 @@ function ValueRow({
   const { t } = useI18n();
   const id = useId();
   const [text, setText] = useState<string | null>(null);
+  // What was typed is not a number above 0: it stays in the field with a message, and nothing is saved.
+  const [invalid, setInvalid] = useState(false);
   const commit = (raw: string) => {
-    setText(null);
     if (raw.trim() === "") {
+      setText(null);
+      setInvalid(false);
       if (own !== undefined) onCommit(null);
       return;
     }
-    const n = Number(raw.replace(",", "."));
-    if (Number.isFinite(n) && n > 0 && n !== own) onCommit(n);
+    const n = Number(raw.trim().replace(",", "."));
+    if (!Number.isFinite(n) || n <= 0) {
+      setInvalid(true);
+      return;
+    }
+    setText(null);
+    setInvalid(false);
+    if (n !== own) onCommit(n);
   };
   return (
     <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-100 pt-3">
@@ -291,10 +311,14 @@ function ValueRow({
           inputMode="decimal"
           autoComplete="off"
           readOnly={!editable}
-          aria-describedby={`${id}-wb`}
+          aria-invalid={invalid || undefined}
+          aria-describedby={invalid ? `${id}-error ${id}-wb` : `${id}-wb`}
           placeholder={own === undefined && inUse !== null ? sig(inUse) : undefined}
           value={text ?? (own === undefined ? "" : sig(own))}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value);
+            setInvalid(false);
+          }}
           onBlur={(e) => {
             // Only what was typed: the shown value is rounded and must not replace the stored one.
             if (text !== null) commit(e.target.value);
@@ -305,6 +329,11 @@ function ValueRow({
           className="text-end"
         />
       </div>
+      {invalid && (
+        <p id={`${id}-error`} role="alert" className="m-0 w-full text-sm text-red-700">
+          {t("prefs.valueInvalid")}
+        </p>
+      )}
       <div className="flex min-h-10 w-full flex-wrap items-center gap-x-2 text-sm text-slate-500">
         <span id={`${id}-wb`}>{worldBank}</span>
         {editable && own !== undefined && (
@@ -313,6 +342,7 @@ function ValueRow({
             className="min-h-10 text-blue-700 underline"
             onClick={() => {
               setText(null);
+              setInvalid(false);
               onCommit(null);
             }}
           >

@@ -416,6 +416,10 @@ export const hi: Messages = {
     "प्रोजेक्ट की पिछली दर {value} {code} प्रति US$ अब इस्तेमाल नहीं होती: {code} के लिए ऊपर की विनिमय दर लागू है।",
   "prefs.currencyOldRateMove": "ऊपर इस्तेमाल करें",
   "prefs.currencyOldRateRemove": "हटाएँ",
+  "prefs.worldBankAdjusted": "विश्व बैंक, सुधारा गया ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "अभी इस्तेमाल में: {value} {code} प्रति US$। पुरानी दर ले जाने से पहले इकाई (जैसे नया पाउंड) जाँच लें।",
+  "prefs.valueInvalid": "0 से बड़ी संख्या डालें।",
   "prefs.currencyMissing":
     "विश्व बैंक के पास {code} की विनिमय दर नहीं है। बदलने के लिए एक दर डालें; तब तक हर टूल देश की मुद्रा दिखाता है।",
   "prefs.currencyHow":

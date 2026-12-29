@@ -420,6 +420,10 @@ export const nl: Messages = {
     "De eerdere koers van het project van {value} {code} per US$ wordt niet meer gebruikt: voor {code} geldt de wisselkoers hierboven.",
   "prefs.currencyOldRateMove": "Hierboven gebruiken",
   "prefs.currencyOldRateRemove": "Verwijderen",
+  "prefs.worldBankAdjusted": "Wereldbank, gecorrigeerd ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Nu in gebruik: {value} {code} per US$. Controleer de eenheid (bijvoorbeeld een nieuw pond) voordat u de oude koers overneemt.",
+  "prefs.valueInvalid": "Voer een getal boven 0 in.",
   "prefs.currencyMissing":
     "De Wereldbank heeft geen wisselkoers voor {code}. Vul er een in om om te rekenen; tot dan toont elk hulpmiddel de valuta van het land.",
   "prefs.currencyHow":

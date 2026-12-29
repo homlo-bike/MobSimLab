@@ -414,6 +414,10 @@ export const fa: Messages = {
     "نرخ قبلی پروژه یعنی {value} {code} برای هر US$ دیگر استفاده نمی‌شود: برای {code} نرخ ارز بالا به کار می‌رود.",
   "prefs.currencyOldRateMove": "استفاده در بالا",
   "prefs.currencyOldRateRemove": "حذف",
+  "prefs.worldBankAdjusted": "بانک جهانی، اصلاح‌شده ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "در حال استفاده: {value} {code} برای هر US$. پیش از انتقال نرخ قدیمی، واحد (مثلاً پوند جدید) را بررسی کنید.",
+  "prefs.valueInvalid": "عددی بزرگ‌تر از 0 وارد کنید.",
   "prefs.currencyMissing":
     "بانک جهانی نرخ ارزی برای {code} ندارد. برای تبدیل یک نرخ وارد کنید؛ تا آن زمان هر ابزار واحد پول کشور را نشان می‌دهد.",
   "prefs.currencyHow": "مبالغ از طریق دلار آمریکا و با نرخ رسمی ارز بانک جهانی برای هر کشور تبدیل می‌شوند.",

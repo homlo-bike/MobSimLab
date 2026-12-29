@@ -412,6 +412,10 @@ export const ko: Messages = {
     "프로젝트의 이전 환율 {value} {code}/US$는 더 이상 쓰이지 않습니다. {code}에는 위의 환율이 적용됩니다.",
   "prefs.currencyOldRateMove": "위에서 사용",
   "prefs.currencyOldRateRemove": "삭제",
+  "prefs.worldBankAdjusted": "세계은행, 보정됨({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "현재 사용 중: {value} {code}/US$. 이전 환율을 옮기기 전에 단위(예: 새 파운드)를 확인하세요.",
+  "prefs.valueInvalid": "0보다 큰 수를 입력하세요.",
   "prefs.currencyMissing":
     "세계은행에 {code} 환율이 없습니다. 환산하려면 환율을 입력하세요. 그때까지 각 도구는 해당 국가의 통화로 표시합니다.",
   "prefs.currencyHow": "금액은 각 국가의 세계은행 공식 환율로 미국 달러를 거쳐 환산됩니다.",

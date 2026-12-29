@@ -408,6 +408,10 @@ export const ar: Messages = {
     "لم يعد يُستخدم سعر المشروع السابق البالغ {value} {code} لكل دولار أمريكي: سعر الصرف أعلاه هو المعتمد لـ {code}.",
   "prefs.currencyOldRateMove": "استخدمه أعلاه",
   "prefs.currencyOldRateRemove": "احذفه",
+  "prefs.worldBankAdjusted": "البنك الدولي، مصحَّح ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "المستخدم الآن: {value} {code} لكل دولار أمريكي. تحقّق من الوحدة (مثل جنيه جديد) قبل نقل السعر القديم.",
+  "prefs.valueInvalid": "أدخل رقمًا أكبر من 0.",
   "prefs.currencyMissing":
     "لا يملك البنك الدولي سعر صرف لـ {code}. أدخل سعرًا للتحويل؛ وحتى ذلك الحين تعرض كل أداة عملة البلد.",
   "prefs.currencyHow": "تُحوَّل المبالغ عبر الدولار الأمريكي، بسعر الصرف الرسمي للبنك الدولي لكل بلد.",

@@ -424,6 +424,10 @@ export const zu: Messages = {
     "Izinga langaphambili lephrojekthi elingu-{value} {code} nge-US$ ngalinye alisasetshenziswa: izinga lokushintshisana elingenhla yilo eliyi-{code}.",
   "prefs.currencyOldRateMove": "Lisebenzise ngenhla",
   "prefs.currencyOldRateRemove": "Lisuse",
+  "prefs.worldBankAdjusted": "IBhange Lomhlaba, kulungisiwe ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Okusetshenziswayo manje: {value} {code} nge-US$. Hlola iyunithi (isibonelo iphawundi elisha) ngaphambi kokuhambisa izinga elidala.",
+  "prefs.valueInvalid": "Faka inombolo engaphezu kuka-0.",
   "prefs.currencyMissing":
     "IBhange Lomhlaba alinalo izinga lokushintshisana le-{code}. Faka elilodwa ukuze uguqule; kuze kube yilapho ithuluzi ngalinye libonisa imali yezwe.",
   "prefs.currencyHow":

@@ -417,6 +417,10 @@ export const ha: Messages = {
     "Ba a ƙara amfani da farashin musayar aikin na da na {value} {code} a kowace US$: farashin musayar da ke sama ne na {code}.",
   "prefs.currencyOldRateMove": "Yi amfani da shi a sama",
   "prefs.currencyOldRateRemove": "Cire shi",
+  "prefs.worldBankAdjusted": "Bankin Duniya, an gyara ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Ana amfani yanzu: {value} {code} a kowace US$. Duba ma'auni (misali sabon fam) kafin ka matsar da tsohon farashi.",
+  "prefs.valueInvalid": "Shigar da lamba sama da 0.",
   "prefs.currencyMissing":
     "Bankin Duniya ba shi da farashin musaya na {code}. Shigar da ɗaya don canzawa; har zuwa lokacin kowane kayan aiki yana nuna kuɗin ƙasar.",
   "prefs.currencyHow":

@@ -32,7 +32,12 @@ describe("one exchange rate for the country's own currency", () => {
     const api = { economy: async () => SYRIA } as unknown as Parameters<typeof projectCurrency>[1];
     const prefs = { values: { "currency.per_usd": 2500, "cost.country.fx": 130 }, currency: "SYP" };
     const local = pricesFrom(SYRIA, prefs.values);
-    expect((await projectCurrency(prefs, api, [], local))?.perUsd).toBe(130);
+    const notes: string[] = [];
+    expect((await projectCurrency(prefs, api, notes, local))?.perUsd).toBe(130);
+    // The old rate is not dropped without a word.
+    expect(notes).toEqual([
+      expect.stringContaining("own rate of 2500 SYP per US$ (currency.per_usd) is not used"),
+    ]);
     // Another currency keeps its own rate.
     const eur = { values: { "currency.per_usd": 0.9 }, currency: "EUR" };
     expect((await projectCurrency(eur, api, [], local))?.perUsd).toBe(0.9);
@@ -69,6 +74,9 @@ describe("set_project_values: the price conversion (SYR-G2)", () => {
     expect((read.settings?.prices as Record<string, unknown>).ppp).toBe(40);
     const rate = preferencesChange(null, { action: "set", prices: { currency_rate: 0.92 } });
     expect(rate.doc?.values["currency.per_usd"]).toBe(0.92);
+    // It says when the rate is used, as the read does.
+    expect(rate.notes).toEqual([expect.stringContaining("currency_rate is used only while")]);
+    expect((rate.settings?.prices as Record<string, unknown>).currency_rate_note).toMatch(/is ignored/);
   });
 
   it("refuses a value of 0 or below", () => {

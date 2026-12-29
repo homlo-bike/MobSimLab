@@ -415,6 +415,10 @@ export const sw: Messages = {
     "Kiwango cha awali cha mradi cha {value} {code} kwa US$ hakitumiki tena: kiwango cha ubadilishaji kilicho juu ndicho cha {code}.",
   "prefs.currencyOldRateMove": "Kitumie juu",
   "prefs.currencyOldRateRemove": "Kiondoe",
+  "prefs.worldBankAdjusted": "Benki ya Dunia, imesahihishwa ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Kinachotumika sasa: {value} {code} kwa US$. Angalia kipimo (kwa mfano pauni mpya) kabla ya kuhamisha kiwango cha zamani.",
+  "prefs.valueInvalid": "Weka namba iliyo juu ya 0.",
   "prefs.currencyMissing":
     "Benki ya Dunia haina kiwango cha ubadilishaji kwa {code}. Weka kiwango ili kubadilisha; hadi hapo kila zana inaonyesha sarafu ya nchi.",
   "prefs.currencyHow":

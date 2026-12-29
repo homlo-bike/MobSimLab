@@ -417,6 +417,10 @@ export const yo: Messages = {
     "A kò lo òṣùwọ̀n àtijọ́ iṣẹ́ àkànṣe ti {value} {code} fún US$ kan mọ́: òṣùwọ̀n pàṣípààrọ̀ tó wà lókè ló ń ṣiṣẹ́ fún {code}.",
   "prefs.currencyOldRateMove": "Lò ó lókè",
   "prefs.currencyOldRateRemove": "Yọ ọ́ kúrò",
+  "prefs.worldBankAdjusted": "Báǹkì Àgbáyé, a ti ṣàtúnṣe ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Èyí tí a ń lò báyìí: {value} {code} fún US$ kan. Ṣàyẹ̀wò ẹ̀ka owó (bíi pọ́n̄ tuntun) kí o tó gbé òṣùwọ̀n àtijọ́ lọ.",
+  "prefs.valueInvalid": "Tẹ nọ́mbà tó ju 0 lọ.",
   "prefs.currencyMissing":
     "Báǹkì Àgbáyé kò ní òṣùwọ̀n pàṣípààrọ̀ fún {code}. Tẹ ọ̀kan sí i láti yí i padà; títí di ìgbà náà, irinṣẹ́ kọ̀ọ̀kan ń fi owó orílẹ̀-èdè náà hàn.",
   "prefs.currencyHow":

@@ -418,6 +418,10 @@ export const id: Messages = {
     "Kurs proyek sebelumnya {value} {code} per US$ tidak lagi dipakai: untuk {code} berlaku kurs di atas.",
   "prefs.currencyOldRateMove": "Pakai di atas",
   "prefs.currencyOldRateRemove": "Hapus",
+  "prefs.worldBankAdjusted": "Bank Dunia, dikoreksi ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Dipakai sekarang: {value} {code} per US$. Periksa satuannya (misalnya pound baru) sebelum memindahkan kurs lama.",
+  "prefs.valueInvalid": "Masukkan angka di atas 0.",
   "prefs.currencyMissing":
     "Bank Dunia tidak punya kurs untuk {code}. Masukkan kurs untuk mengonversi; sampai saat itu setiap alat menampilkan mata uang negara.",
   "prefs.currencyHow":

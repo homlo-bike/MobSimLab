@@ -424,6 +424,10 @@ export const ta: Messages = {
     "திட்டத்தின் முந்தைய விகிதமான ஒரு US$-க்கு {value} {code} இனி பயன்படுத்தப்படாது: {code}-க்கு மேலே உள்ள மாற்று விகிதமே பொருந்தும்.",
   "prefs.currencyOldRateMove": "மேலே பயன்படுத்து",
   "prefs.currencyOldRateRemove": "நீக்கு",
+  "prefs.worldBankAdjusted": "உலக வங்கி, திருத்தப்பட்டது ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "இப்போது பயன்பாட்டில்: ஒரு US$-க்கு {value} {code}. பழைய விகிதத்தை நகர்த்தும் முன் அலகைச் (எ.கா. புதிய பவுண்டு) சரிபார்க்கவும்.",
+  "prefs.valueInvalid": "0-ஐ விடப் பெரிய எண்ணை உள்ளிடவும்.",
   "prefs.currencyMissing":
     "உலக வங்கியிடம் {code}க்கு மாற்று விகிதம் இல்லை. மாற்ற ஒரு விகிதத்தை உள்ளிடவும்; அதுவரை ஒவ்வொரு கருவியும் நாட்டின் நாணயத்தைக் காட்டும்.",
   "prefs.currencyHow":

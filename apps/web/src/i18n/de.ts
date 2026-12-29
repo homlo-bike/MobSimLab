@@ -427,6 +427,10 @@ export const de: Messages = {
     "Der frühere Kurs des Projekts von {value} {code} je US$ wird nicht mehr verwendet: für {code} gilt der Wechselkurs oben.",
   "prefs.currencyOldRateMove": "Oben verwenden",
   "prefs.currencyOldRateRemove": "Entfernen",
+  "prefs.worldBankAdjusted": "Weltbank, berichtigt ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Jetzt verwendet: {value} {code} je US$. Prüfen Sie die Einheit (etwa ein neues Pfund), bevor Sie den alten Kurs übernehmen.",
+  "prefs.valueInvalid": "Geben Sie eine Zahl über 0 ein.",
   "prefs.currencyMissing":
     "Die Weltbank hat keinen Wechselkurs für {code}. Geben Sie einen ein, um umzurechnen; bis dahin zeigt jedes Werkzeug die Währung des Landes.",
   "prefs.currencyHow":

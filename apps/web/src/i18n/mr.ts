@@ -414,6 +414,10 @@ export const mr: Messages = {
     "प्रकल्पाचा आधीचा {value} {code} प्रति US$ दर आता वापरला जात नाही: {code} साठी वरचा विनिमय दर लागू आहे.",
   "prefs.currencyOldRateMove": "वर वापरा",
   "prefs.currencyOldRateRemove": "काढा",
+  "prefs.worldBankAdjusted": "जागतिक बँक, दुरुस्त केलेले ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "सध्या वापरात: {value} {code} प्रति US$. जुना दर हलवण्याआधी एकक (उदा. नवीन पाउंड) तपासा.",
+  "prefs.valueInvalid": "0 पेक्षा मोठी संख्या टाका.",
   "prefs.currencyMissing":
     "जागतिक बँकेकडे {code} साठी विनिमय दर नाही. रूपांतरासाठी दर लिहा; तोपर्यंत प्रत्येक साधन देशाचे चलन दाखवते.",
   "prefs.currencyHow":

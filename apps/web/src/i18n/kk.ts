@@ -416,6 +416,10 @@ export const kk: Messages = {
     "Жобаның бұрынғы 1 US$ үшін {value} {code} бағамы енді қолданылмайды: {code} үшін жоғарыдағы айырбас бағамы қолданылады.",
   "prefs.currencyOldRateMove": "Жоғарыда қолдану",
   "prefs.currencyOldRateRemove": "Жою",
+  "prefs.worldBankAdjusted": "Дүниежүзілік банк, түзетілген ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Қазір қолданылады: 1 US$ үшін {value} {code}. Ескі бағамды көшірмес бұрын бірлікті (мысалы, жаңа фунт) тексеріңіз.",
+  "prefs.valueInvalid": "0-ден үлкен сан енгізіңіз.",
   "prefs.currencyMissing":
     "Дүниежүзілік банкте {code} үшін айырбас бағамы жоқ. Айырбастау үшін бағам енгізіңіз; оған дейін әр құрал елдің валютасын көрсетеді.",
   "prefs.currencyHow":

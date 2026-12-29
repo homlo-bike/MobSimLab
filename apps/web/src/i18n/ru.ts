@@ -420,6 +420,10 @@ export const ru: Messages = {
     "Прежний курс проекта {value} {code} за US$ больше не используется: для {code} действует обменный курс выше.",
   "prefs.currencyOldRateMove": "Перенести выше",
   "prefs.currencyOldRateRemove": "Удалить",
+  "prefs.worldBankAdjusted": "Всемирный банк, исправлено ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Сейчас используется: {value} {code} за US$. Проверьте единицу (например, новый фунт), прежде чем переносить старый курс.",
+  "prefs.valueInvalid": "Введите число больше 0.",
   "prefs.currencyMissing":
     "У Всемирного банка нет обменного курса для {code}. Введите курс для пересчёта; до тех пор каждый инструмент показывает валюту страны.",
   "prefs.currencyHow":

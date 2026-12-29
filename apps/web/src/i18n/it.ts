@@ -420,6 +420,10 @@ export const it: Messages = {
     "Il tasso precedente del progetto di {value} {code} per US$ non è più usato: per {code} vale il tasso di cambio qui sopra.",
   "prefs.currencyOldRateMove": "Usalo sopra",
   "prefs.currencyOldRateRemove": "Rimuovilo",
+  "prefs.worldBankAdjusted": "Banca Mondiale, corretto ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "In uso ora: {value} {code} per US$. Controlla l’unità (per esempio una nuova sterlina) prima di spostare il tasso precedente.",
+  "prefs.valueInvalid": "Inserisci un numero maggiore di 0.",
   "prefs.currencyMissing":
     "La Banca Mondiale non ha un tasso di cambio per {code}. Inseriscine uno per convertire; fino ad allora ogni strumento mostra la valuta del paese.",
   "prefs.currencyHow":
