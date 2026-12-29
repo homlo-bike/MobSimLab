@@ -5,7 +5,7 @@
 
 use crate::check::{back_in, back_out, drive_in, drive_out, near, AisleGeo, Around, LaneGeo};
 use crate::geom::{
-    bbox, boxes_near, clean_ring, contains, inside_margin, line_span, rect, ring_distance, V2,
+    bbox, boxes_near, clean_ring, closer_than, contains, line_span, margin_below, rect, V2,
 };
 use crate::model::{
     bearing_deg, heading_rad, Aisle, DeadEnd, DepotInput, FleetGroup, Lane, Layout, Proj, Rules,
@@ -211,9 +211,44 @@ pub fn lane_geo(entry: V2, exit: V2, p: &Pattern, v: &VehicleSpec) -> LaneGeo {
     }
 }
 
+/// Most narrowest-aisle answers kept (each a few bytes; a depot read asks a few dozen).
+const MIN_AISLE_KEPT: usize = 4096;
+
+thread_local! {
+    /// Narrowest aisles already found, by everything that decides them (see [`min_aisle`]).
+    static MIN_AISLES: std::cell::RefCell<HashMap<String, Option<f64>>> =
+        std::cell::RefCell::new(HashMap::new());
+}
+
 /// Purpose: the narrowest aisle (to 0.25 m) in which the vehicle can drive into and out of a lane between
-/// full lanes, or None if 40 m is not enough.
+/// full lanes, or None if 40 m is not enough. It depends on nothing but its inputs and takes hundreds of
+/// swept paths to find, so each answer is kept: a depot's layout asks it per zone and vehicles per lane, its
+/// sizing per lane angle, and every depot of a project with the same vehicle and rules asks the same.
 pub fn min_aisle(
+    v: &VehicleSpec,
+    b: &Body,
+    angle_deg: f64,
+    per_lane: u32,
+    rules: &Rules,
+) -> Option<f64> {
+    // Debug output writes every number exactly (shortest round-trip form), so equal keys mean equal inputs.
+    let key = format!("{v:?}|{b:?}|{angle_deg:?}|{per_lane}|{rules:?}");
+    if let Some(known) = MIN_AISLES.with(|m| m.borrow().get(&key).copied()) {
+        return known;
+    }
+    let found = find_min_aisle(v, b, angle_deg, per_lane, rules);
+    MIN_AISLES.with(|m| {
+        let mut m = m.borrow_mut();
+        if m.len() >= MIN_AISLE_KEPT {
+            m.clear();
+        }
+        m.insert(key, found);
+    });
+    found
+}
+
+/// Purpose: [`min_aisle`], found by halving the range of widths.
+fn find_min_aisle(
     v: &VehicleSpec,
     b: &Body,
     angle_deg: f64,
@@ -367,11 +402,11 @@ fn place(
             if outline_l.iter().all(|q| contains(&local, *q)) && (open_in || open_out) {
                 let outline: Vec<V2> = outline_l.iter().map(|q| from_frame(*q)).collect();
                 let ob = bbox(&outline);
-                if inside_margin(&outline, boundary) >= clearance.min(0.05)
+                if !margin_below(&outline, boundary, clearance.min(0.05))
                     && !taken
                         .iter()
                         .zip(&taken_boxes)
-                        .any(|(t, tb)| boxes_near(ob, *tb, 0.1) && ring_distance(&outline, t) < 0.1)
+                        .any(|(t, tb)| boxes_near(ob, *tb, 0.1) && closer_than(&outline, t, 0.1))
                 {
                     out.push(Placed {
                         entry: from_frame(entry_l),
