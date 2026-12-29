@@ -26,7 +26,10 @@ Each finished step is listed in the result (``steps_done``) with what it found, 
 started again goes on with the next step instead of starting over. Pausing and stopping take effect between
 steps, or inside a step where the engine asks (the rail kernel between its runs, SUMO as it simulates). A
 capacity step cut short keeps what it found so far (``partial``) and goes on from its next sweep point on
-resume; any other step cut short is run again. How long each finished step took is kept in ``timings``.
+resume, and a calendar step goes on with the days it had not finished (``days_done``). A movement step is
+one kernel replay that cannot stop part way; on resume, a day type with the same lines and service day as one
+done before the pause reads that one's saved movement instead of running it again. Any other step cut short
+(Ridership, a street peak, ferries) is run again. How long each finished step took is kept in ``timings``.
 
 A step that fails raises ``StepFailed``, which carries the result with every step finished before it and
 the failed step's key (``failed_step``), so the run keeps them, and a message that names the step.
@@ -295,6 +298,7 @@ def run_simulation(
     has_road = road is not None and scenario is not None and bool(tiles)
     steps = steps_of(settings, has_rail, has_road, ridership is not None)
     prior = dict(before or {})
+    prior_done = set(prior.get("steps_done") or [])
     result: dict[str, Any] = {
         "steps": [{k: v for k, v in s.items() if k != "key"} | {"key": s["key"]} for s in steps],
         "steps_done": list(prior.get("steps_done") or []),
@@ -346,6 +350,32 @@ def run_simulation(
         saved = load_part(CARS_PART)
         cars = json.loads(gzip.decompress(saved)) if saved else None
 
+    def movement_of(step: Mapping[str, Any]) -> tuple[str | None, float, float]:
+        """What a movement step runs: its day type's own lines (or None) and its service day."""
+        own = None
+        if step["key"] != "movement:test":
+            own = settings["plan"]["day_types"].get(step["day_type"], {}).get("lines")
+        return own, step["from_s"], step["to_s"]
+
+    def movement_part(step: Mapping[str, Any]) -> str:
+        return f"movement-{step['day_type']}" if step["key"] != "movement:test" else "movement-test"
+
+    def saved_movement(same: tuple[str | None, float, float]) -> bytes | None:
+        """The movement a step done before the pause saved for the same lines and service day, if any."""
+        if load_part is None:
+            return None
+        for s in steps:
+            if s["kind"] != "movement" or s["key"] not in prior_done or movement_of(s) != same:
+                continue
+            name = movement_part(s)
+            if name not in result["parts"]:
+                continue
+            data = load_part(name)
+            if data:
+                movements[same] = data
+                return data
+        return None
+
     def run_step(step: dict[str, Any], inner: _StepReporter) -> bool:
         """Run one step; True when it was stopped before it finished."""
         nonlocal cars
@@ -374,33 +404,39 @@ def run_simulation(
                     if CARS_PART not in result["parts"]:
                         result["parts"].append(CARS_PART)
         elif kind == "calendar":
+            partial = result.get("partial") or {}
+            kept = partial.get("found") if partial.get("key") == step["key"] else None
             outcome, cal = run_calendar(
                 calendar_kernel if has_rail else None,
                 {"params": params, "plan": settings["plan"]},
                 inner,
                 network if has_rail else None,
+                days_done=(kept or {}).get("days_done"),
             )
             if outcome != "done":
                 return True
             result["calendar"] = cal
+            result.pop("partial", None)
         elif kind == "movement":
-            own = None
-            if step["key"] != "movement:test":
-                own = settings["plan"]["day_types"].get(step["day_type"], {}).get("lines")
+            own = movement_of(step)[0]
             # Day types with the same service lines over the same service day move the same way: the replay
             # of the first is saved for the others too, instead of running the day again (each took 25 s on
             # the Damascus example, tools/sim-benchmark).
             same = (own, step["from_s"], step["to_s"])
             data = movements.get(same)
             if data is None:
+                # A resumed run: a day type done before the pause with the same lines and day saved it.
+                data = saved_movement(same)
+            if data is None:
                 text = kernel(own).replay(
                     json.dumps({**params, "from_s": step["from_s"], "to_s": step["to_s"]}), frame_s
                 )
                 data = gzip.compress(text.encode())
                 movements[same] = data
-            name = f"movement-{step['day_type']}" if step["key"] != "movement:test" else "movement-test"
+            name = movement_part(step)
             save_part(name, data)
-            result["parts"].append(name)
+            if name not in result["parts"]:
+                result["parts"].append(name)
         elif kind == "capacity":
             sweep = bool(checks.get("max_capacity"))
             partial = result.get("partial") or {}
@@ -462,7 +498,7 @@ def run_simulation(
             return "stopped", result
         shown = {"step": step["kind"], "key": step["key"], "n": n, "total": total}
         reporter.report(shown, result)
-        keep = step["key"] if step["kind"] == "capacity" else None
+        keep = step["key"] if step["kind"] in ("capacity", "calendar") else None
         inner = _StepReporter(reporter, shown, result, keep)
         started = time.monotonic()
         try:
