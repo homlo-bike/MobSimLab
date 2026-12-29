@@ -119,17 +119,29 @@ describe("stations", () => {
     expect(r.terrain).toBeNull();
   });
 
-  it("add_station names a station it is not given a name for, and gives one asked for no platforms a side platform", async () => {
+  it("add_station names a station it is not given a name for, and refuses one asked for no platforms", async () => {
     const r = await change(line2.doc, { action: "add_station", lonlat: deg(1000, 500) });
     const st = r.doc.stations.find((s) => s.id === r.made)!;
     expect(st.name.trim()).not.toBe("");
     expect(st).toMatchObject({ side_platforms: 0, island_platforms: 1 });
-    const none = await change(line2.doc, {
+    await expect(
+      change(line2.doc, { action: "add_station", lonlat: deg(1000, 500), island_platforms: 0 }),
+    ).rejects.toThrow(/at least one platform/);
+    await expect(
+      change(line2.doc, {
+        action: "add_station",
+        lonlat: deg(1000, 500),
+        side_platforms: 0,
+        island_platforms: 0,
+      }),
+    ).rejects.toThrow(/at least one platform/);
+    const side = await change(line2.doc, {
       action: "add_station",
       lonlat: deg(1000, 500),
+      side_platforms: 1,
       island_platforms: 0,
     });
-    expect(none.doc.stations.find((s) => s.id === none.made)).toMatchObject({
+    expect(side.doc.stations.find((s) => s.id === side.made)).toMatchObject({
       side_platforms: 1,
       island_platforms: 0,
     });

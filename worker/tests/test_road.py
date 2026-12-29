@@ -1073,6 +1073,32 @@ def test_a_conflict_sumo_could_not_place_is_counted_but_shown_nowhere(tmp_path: 
     assert got["places"] == []
 
 
+def test_a_conflict_is_placed_at_a_later_measure_when_the_first_has_no_position(tmp_path: Path) -> None:
+    # The first measure that passed (minTTC) has no position, a later one (maxDRAC) has: the conflict keeps
+    # the first measure's kind and is shown at the later measure's place (review of PR 1128).
+    out = tmp_path / "ssm.xml"
+    out.write_text(
+        "<SSMLog>"
+        '<conflict begin="10.00" end="15.00" ego="car1" foe="car2">'
+        '<minTTC time="11" position="nan,nan" type="2" value="1.0" speed="5"/>'
+        '<maxDRAC time="11" position="8.6,47.2" type="6" value="4.0" speed="5"/></conflict>'
+        "</SSMLog>"
+    )
+    asked: list[tuple[float, float]] = []
+
+    def locate(lon: float, lat: float) -> sim.ConflictPlace | None:
+        asked.append((lon, lat))
+        return sim.ConflictPlace("street", "High Street", "High Street", (lon, lat))
+
+    got = sim.read_conflicts(str(out), sim.ConflictLimits(1.5, 3.4, 2.0), locate, {})
+    assert got is not None
+    assert got["total"] == 1
+    assert got["by_kind"] == {"rear_end": 1, "merging": 0, "crossing": 0, "other": 0}
+    assert asked == [(8.6, 47.2)]
+    (place,) = got["places"]
+    assert place["kind"] == "street" and place["lonlat"] == [8.6, 47.2] and place["rear_end"] == 1
+
+
 def test_there_is_no_junction_near_a_point_with_no_place(tmp_path: Path) -> None:
     pytest.importorskip("sumolib")
     from mobsim_worker.jobs.road import osm  # noqa: PLC0415 (needs SUMO)
