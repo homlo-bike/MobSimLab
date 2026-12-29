@@ -5,10 +5,11 @@ import {
   APP_VERSION,
   COMPONENTS,
   DOCS_URL,
-  GITHUB_URL,
   ISSUES_URL,
   LICENCE_URL,
   SECURITY_URL,
+  SOURCE_URL,
+  THIRD_PARTY_URL,
 } from "./about";
 import { Dialog } from "./Dialog";
 import { DocIcon, GithubIcon, InfoIcon, ShieldIcon } from "./icons";
@@ -71,7 +72,7 @@ export function AboutDialog({ instanceName, onClose }: { instanceName: string; o
         </div>
       </dl>
       <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <a className={link} href={GITHUB_URL} target="_blank" rel="noreferrer">
+        <a className={link} href={SOURCE_URL} target="_blank" rel="noreferrer">
           <GithubIcon />
           {t("about.source")}
         </a>
@@ -90,7 +91,10 @@ export function AboutDialog({ instanceName, onClose }: { instanceName: string; o
       </div>
       <div className="caps mt-5 mb-2">{t("about.components")}</div>
       <p className="text-xs leading-relaxed text-slate-700">
-        {COMPONENTS.map(([n, l]) => `${n} (${l})`).join(" · ")} · {t("about.andOthers")}
+        {COMPONENTS.map(([n, l]) => `${n} (${l})`).join(" · ")} ·{" "}
+        <a href={THIRD_PARTY_URL} target="_blank" rel="noreferrer" className="text-blue-700 underline">
+          {t("about.andOthers")}
+        </a>
       </p>
     </Dialog>
   );

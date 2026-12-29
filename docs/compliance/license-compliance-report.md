@@ -14,13 +14,16 @@
 - AequilibraE's attribution clause is met: the demand model's result carries its citation and the Demand section shows it (ADR-0019).
 - The About dialog names the licence, links to the source code and credits OpenStreetMap; the image ships `LICENSE` at `/app/LICENSE` and LOOM's licence at `/usr/share/doc/loom/LICENSE`.
 
-**Gaps, to decide**
+**Gaps found, and fixed on 2026-12-29 (Homlo)**
 
-1. **CC BY 4.0 text is not in the repository.** The README and CONTRIBUTING say the vehicle catalogue, the assumption library and the documentation are under CC BY 4.0, but no file holds that licence or marks those folders. Planned in section 7 as `LICENSES/` (REUSE layout).
-2. **No `NOTICE`, `THIRD_PARTY_LICENSES.md` or `ATTRIBUTION` file yet** (section 7). Apache-2.0 dependencies that ship a NOTICE file need it reproduced in what is distributed: the container image, the desktop installers and the static viewer. Whether the bundled web app keeps the licence comments of its dependencies has not been checked.
-3. **The About dialog's component list** names six components; PostGIS is shown as `GPL-2.0` where it is `GPL-2.0-or-later`, and Eclipse SUMO (`EPL-2.0 OR GPL-2.0-or-later`) and AequilibraE are not named.
-4. **AGPL section 13.** The About dialog links to the GitHub repository's `main`, not to the source of the version that runs. That is enough for an unchanged release, but whoever runs a changed build for others must point that link at their own source. Linking to the exact commit or tag the instance was built from would make this hold for every build.
-5. **Data sources added since 2026-10-27 were not listed** in section 6; they are added below, with **Verify** where the terms have not been confirmed. Older **Verify** items (Copernicus DEM wording, OpenFreeMap styles, Elevation-API.eu, Mobility Database, Transit Costs Project, OC4IDS) are still open.
+1. **CC BY 4.0 text was not in the repository.** Now in `LICENSES/CC-BY-4.0.txt`, with `LICENSES/README.md` saying which folders it covers and how to credit them.
+2. **No third-party licence texts were shipped.** `tools/license-gate/third-party.mjs` now collects the licence and NOTICE files of every npm package, Rust crate and (in the image) Python package, and writes them once each into `THIRD_PARTY_LICENSES.txt`. The image keeps it at `/app/THIRD_PARTY_LICENSES.txt`; the image, the desktop app and the static viewer serve it as `/third-party-licenses.txt`, which About links to. The CI licence gate job builds it on every pull request. The desktop app's Python packages keep their own licence files in its bundled Python.
+3. **The About dialog's component list** showed PostGIS as `GPL-2.0` and left out Eclipse SUMO and AequilibraE. Fixed: PostGIS `GPL-2.0-or-later`, SUMO `EPL-2.0 OR GPL-2.0-or-later`, AequilibraE `MIT with attribution`.
+4. **AGPL section 13.** About linked to the repository's `main`. It now links to the commit or tag of the running build (`sourceUrl` in `apps/web/src/shell/about.ts`). Whoever runs a changed build for others must still publish that source.
+
+**Still open**
+
+**Data sources added since 2026-10-27 were not listed** in section 6; they are added below, with **Verify** where the terms have not been confirmed. Older **Verify** items (Copernicus DEM wording, OpenFreeMap styles, Elevation-API.eu, Mobility Database, Transit Costs Project, OC4IDS) are still open.
 
 ## 1. Compatibility rules used
 

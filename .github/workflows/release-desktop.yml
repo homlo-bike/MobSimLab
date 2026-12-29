@@ -75,6 +75,7 @@ jobs:
           rm -rf out/app/api/dist out/app/api/wasm
           cp -r apps/api/dist apps/api/wasm out/app/api/
           cp -r apps/web/dist out/app/web
+          tools/license-gate/third-party.sh out/app/web/third-party-licenses.txt
           cp -r db/migrations out/app/migrations
           mkdir -p out/app/osm && cp tools/osm/mobsimlab-flex.lua tools/osm/tag_mapping.lua out/app/osm/
           du -sh out/app/*

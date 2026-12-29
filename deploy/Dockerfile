@@ -86,15 +86,25 @@ RUN MOBSIMLAB_VERSION="${MOBSIMLAB_VERSION}" MOBSIMLAB_BUILD="${MOBSIMLAB_BUILD}
  && cp -r apps/api/dist /out/api/dist \
  && rm -rf /out/api/wasm && cp -r apps/api/wasm /out/api/wasm \
  && cp -r apps/web/dist /out/web
+# The licence and notice texts of the npm packages the API and the web app ship (tools/license-gate/third-party.mjs).
+COPY tools/license-gate/third-party.mjs tools/license-gate/
+RUN pnpm licenses list --prod --json > /tmp/npm-licenses.json \
+ && mkdir -p /out/licences && node tools/license-gate/third-party.mjs npm /tmp/npm-licenses.json /out/licences/npm.json
 
 # ---- 2. Rust kernels as a Python wheel --------------------------------------
 FROM rust:${RUST_VERSION}-slim-bookworm@${RUST_DIGEST} AS rust-build
-RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv libstdc++6 && rm -rf /var/lib/apt/lists/*
 RUN python3 -m venv /opt/maturin && /opt/maturin/bin/pip install --no-cache-dir "maturin>=1.9,<2"
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY crates crates
 RUN /opt/maturin/bin/maturin build --release -m crates/mobsim-py/Cargo.toml -o /wheels
+# The licence and notice texts of the Rust crates built into the kernels and the WebAssembly modules (Node from the
+# build-info stage, which needs nothing else built first).
+COPY --from=build-info /usr/local/bin/node /usr/local/bin/node
+COPY tools/license-gate/third-party.mjs tools/license-gate/
+RUN cargo metadata --format-version 1 --locked > /tmp/cargo-metadata.json \
+ && mkdir -p /licences && node tools/license-gate/third-party.mjs cargo /tmp/cargo-metadata.json /licences/cargo.json
 
 # ---- 3. Python worker virtualenv --------------------------------------------
 FROM python:${PYTHON_VERSION}-slim-bookworm@${PYTHON_DIGEST} AS py-build
@@ -166,6 +176,16 @@ COPY tools/osm/mobsimlab-flex.lua tools/osm/tag_mapping.lua /app/osm/
 COPY deploy/bin /app/bin
 COPY deploy/s6/s6-rc.d /etc/s6-overlay/s6-rc.d
 COPY LICENSE /app/LICENSE
+COPY LICENSES /app/LICENSES
+# THIRD_PARTY_LICENSES.txt: every third-party package's licence and notice texts (npm, Rust, Python), also served
+# to the browser as /third-party-licenses.txt, which the About dialog links to.
+COPY tools/license-gate/third-party.mjs /tmp/third-party.mjs
+COPY --from=node-build /out/licences/npm.json /tmp/licences/npm.json
+COPY --from=rust-build /licences/cargo.json /tmp/licences/cargo.json
+RUN node /tmp/third-party.mjs python "$(echo /app/venv/lib/python3*/site-packages)" /tmp/licences/python.json \
+ && node /tmp/third-party.mjs render /app/THIRD_PARTY_LICENSES.txt /tmp/licences/npm.json /tmp/licences/cargo.json /tmp/licences/python.json \
+ && cp /app/THIRD_PARTY_LICENSES.txt /app/web/third-party-licenses.txt \
+ && rm -rf /tmp/licences /tmp/third-party.mjs
 
 RUN groupadd --system --gid 10001 mobsimlab \
  && useradd --system --uid 10001 --gid mobsimlab --home-dir /data --shell /usr/sbin/nologin mobsimlab \
