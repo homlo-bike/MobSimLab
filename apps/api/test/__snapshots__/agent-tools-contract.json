@@ -4567,11 +4567,11 @@
                     "tool": { "type": "string", "const": "add_rail_station" },
                     "lonlat": {
                       "type": "array",
-                      "items": [
+                      "prefixItems": [
                         { "type": "number", "minimum": -180, "maximum": 180 },
                         { "type": "number", "minimum": -90, "maximum": 90 }
                       ],
-                      "additionalItems": false,
+                      "items": false,
                       "minItems": 2,
                       "maxItems": 2,
                       "description": "[longitude, latitude]"
@@ -4611,7 +4611,7 @@
                     "ends": {
                       "description": "the ends behind and ahead of rotation_deg. A tapered end brings the tracks round an island platform together to the normal track spacing, so a double track joins without spreading; the narrowed platform tip is not for boarding. Only stations with an island platform can taper",
                       "type": "array",
-                      "items": [
+                      "prefixItems": [
                         {
                           "type": "object",
                           "properties": {
@@ -4641,7 +4641,7 @@
                           "additionalProperties": false
                         }
                       ],
-                      "additionalItems": false,
+                      "items": false,
                       "minItems": 2,
                       "maxItems": 2
                     },
@@ -4712,11 +4712,11 @@
                     },
                     "lonlat": {
                       "type": "array",
-                      "items": [
+                      "prefixItems": [
                         { "type": "number", "minimum": -180, "maximum": 180 },
                         { "type": "number", "minimum": -90, "maximum": 90 }
                       ],
-                      "additionalItems": false,
+                      "items": false,
                       "minItems": 2,
                       "maxItems": 2,
                       "description": "[longitude, latitude]"
@@ -4743,7 +4743,7 @@
                     "ends": {
                       "description": "the ends behind and ahead of rotation_deg. A tapered end brings the tracks round an island platform together to the normal track spacing, so a double track joins without spreading; the narrowed platform tip is not for boarding. Only stations with an island platform can taper",
                       "type": "array",
-                      "items": [
+                      "prefixItems": [
                         {
                           "type": "object",
                           "properties": {
@@ -4773,7 +4773,7 @@
                           "additionalProperties": false
                         }
                       ],
-                      "additionalItems": false,
+                      "items": false,
                       "minItems": 2,
                       "maxItems": 2
                     },
@@ -4858,11 +4858,11 @@
                           "properties": {
                             "lonlat": {
                               "type": "array",
-                              "items": [
+                              "prefixItems": [
                                 { "type": "number", "minimum": -180, "maximum": 180 },
                                 { "type": "number", "minimum": -90, "maximum": 90 }
                               ],
-                              "additionalItems": false,
+                              "items": false,
                               "minItems": 2,
                               "maxItems": 2,
                               "description": "[longitude, latitude]"
@@ -4926,11 +4926,11 @@
                           "properties": {
                             "lonlat": {
                               "type": "array",
-                              "items": [
+                              "prefixItems": [
                                 { "type": "number", "minimum": -180, "maximum": 180 },
                                 { "type": "number", "minimum": -90, "maximum": 90 }
                               ],
-                              "additionalItems": false,
+                              "items": false,
                               "minItems": 2,
                               "maxItems": 2,
                               "description": "[longitude, latitude]"
@@ -4977,11 +4977,11 @@
                       "type": "array",
                       "items": {
                         "type": "array",
-                        "items": [
+                        "prefixItems": [
                           { "type": "number", "minimum": -180, "maximum": 180 },
                           { "type": "number", "minimum": -90, "maximum": 90 }
                         ],
-                        "additionalItems": false,
+                        "items": false,
                         "minItems": 2,
                         "maxItems": 2,
                         "description": "[longitude, latitude]"
@@ -5088,11 +5088,11 @@
                       "type": "array",
                       "items": {
                         "type": "array",
-                        "items": [
+                        "prefixItems": [
                           { "type": "number", "minimum": 0 },
                           { "type": "number", "minimum": 0 }
                         ],
-                        "additionalItems": false,
+                        "items": false,
                         "minItems": 2,
                         "maxItems": 2
                       }
@@ -5142,11 +5142,11 @@
                       "type": "array",
                       "items": {
                         "type": "array",
-                        "items": [
+                        "prefixItems": [
                           { "type": "number", "minimum": -180, "maximum": 180 },
                           { "type": "number", "minimum": -90, "maximum": 90 }
                         ],
-                        "additionalItems": false,
+                        "items": false,
                         "minItems": 2,
                         "maxItems": 2,
                         "description": "[longitude, latitude]"
@@ -5161,11 +5161,11 @@
                         "properties": {
                           "lonlat": {
                             "type": "array",
-                            "items": [
+                            "prefixItems": [
                               { "type": "number", "minimum": -180, "maximum": 180 },
                               { "type": "number", "minimum": -90, "maximum": 90 }
                             ],
-                            "additionalItems": false,
+                            "items": false,
                             "minItems": 2,
                             "maxItems": 2,
                             "description": "[longitude, latitude]"
@@ -5319,11 +5319,11 @@
                       "type": "array",
                       "items": {
                         "type": "array",
-                        "items": [
+                        "prefixItems": [
                           { "type": "number", "minimum": 0 },
                           { "type": "number", "minimum": 0 }
                         ],
-                        "additionalItems": false,
+                        "items": false,
                         "minItems": 2,
                         "maxItems": 2
                       }
@@ -5368,11 +5368,11 @@
                     },
                     "near": {
                       "type": "array",
-                      "items": [
+                      "prefixItems": [
                         { "type": "number", "minimum": -180, "maximum": 180 },
                         { "type": "number", "minimum": -90, "maximum": 90 }
                       ],
-                      "additionalItems": false,
+                      "items": false,
                       "minItems": 2,
                       "maxItems": 2,
                       "description": "a point on the track, [longitude, latitude]"
@@ -5408,11 +5408,11 @@
                       "type": "array",
                       "items": {
                         "type": "array",
-                        "items": [
+                        "prefixItems": [
                           { "type": "number", "minimum": -180, "maximum": 180 },
                           { "type": "number", "minimum": -90, "maximum": 90 }
                         ],
-                        "additionalItems": false,
+                        "items": false,
                         "minItems": 2,
                         "maxItems": 2,
                         "description": "[longitude, latitude]"
@@ -5479,11 +5479,11 @@
                     "tool": { "type": "string", "const": "add_rail_signal" },
                     "near": {
                       "type": "array",
-                      "items": [
+                      "prefixItems": [
                         { "type": "number", "minimum": -180, "maximum": 180 },
                         { "type": "number", "minimum": -90, "maximum": 90 }
                       ],
-                      "additionalItems": false,
+                      "items": false,
                       "minItems": 2,
                       "maxItems": 2,
                       "description": "a point by the track, [longitude, latitude]"
@@ -5521,11 +5521,11 @@
                     },
                     "near": {
                       "type": "array",
-                      "items": [
+                      "prefixItems": [
                         { "type": "number", "minimum": -180, "maximum": 180 },
                         { "type": "number", "minimum": -90, "maximum": 90 }
                       ],
-                      "additionalItems": false,
+                      "items": false,
                       "minItems": 2,
                       "maxItems": 2,
                       "description": "[longitude, latitude]"
@@ -5581,15 +5581,14 @@
           }
         },
         "required": ["project_id", "base_version", "changes"],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
       },
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false
-      },
-      "execution": { "taskSupport": "forbidden" }
+      }
     },
     {
       "name": "withdraw_rail_finding",
