@@ -16,7 +16,9 @@ import {
   largestPolygon,
   polygonsBox,
   polygonsCover,
+  polygonsKm2,
 } from "./area-polygons";
+import { dataLimits } from "../config/data-limits";
 import { areaPolygonsOf, type Bbox, projectArea } from "./project-area";
 import { AreaDetailService } from "../geodata/area-detail";
 import { AreaKeeper } from "./area-keeper";
@@ -391,9 +393,12 @@ export class ProjectAreaService {
     );
     // The WorldPop layer downloaded for the area follows it cell by cell (population/population-follow.ts): a new
     // import would download the whole area again, beside it.
-    const follows = ready.some(
-      (l) => l.source === "worldpop" && l.options.auto === true && Array.isArray(l.options.polygons),
-    );
+    // Past the population import's limit it does not follow, and a new import says why.
+    const follows =
+      polygonsKm2(area.polygons) <= dataLimits().populationMaxAreaKm2 &&
+      ready.some(
+        (l) => l.source === "worldpop" && l.options.auto === true && Array.isArray(l.options.polygons),
+      );
     if (
       layers.some((l) => l.status === "importing") ||
       (!again && (follows || (!larger && ready.some(holds))))
