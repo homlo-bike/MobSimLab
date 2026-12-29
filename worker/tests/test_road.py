@@ -545,6 +545,120 @@ def test_a_break_in_a_matched_route_is_closed_with_a_bus_path(tmp_path: Path) ->
     assert all(net.follows(a, b) for a, b in zip(route, route[1:], strict=False))
 
 
+# Damascus, Hujeira roundabout, from OpenStreetMap (lon, lat): the two one-way carriageways of the road a few
+# metres apart, the two short links between them, and the side road that comes in where the first link starts.
+_SOUTHBOUND = [
+    (36.3369798, 33.4504),
+    (36.3370058, 33.4495213),
+    (36.3370517, 33.4491199),
+    (36.3371134, 33.4483968),
+    (36.3371179, 33.4483129),
+    (36.3371272, 33.4482495),
+    (36.3371411, 33.448181),
+    (36.33715, 33.4481225),
+    (36.3371334, 33.4480626),
+    (36.3371319, 33.4480167),
+    (36.337143, 33.4480046),
+    (36.3371605, 33.4479804),
+    (36.337262, 33.4478187),
+    (36.3373589, 33.4476708),
+    (36.3376048, 33.4473079),
+    (36.3383658, 33.4465162),
+    (36.3385684, 33.4462473),
+]
+_NORTHBOUND = [
+    (36.3384695, 33.4465367),
+    (36.3384623, 33.4465431),
+    (36.3376976, 33.4473739),
+    (36.3374535, 33.4477198),
+    (36.3373694, 33.4478635),
+    (36.3372723, 33.4480321),
+    (36.3372559, 33.4480873),
+    (36.3372332, 33.4481547),
+    (36.3371156, 33.4497249),
+]
+_TO_SOUTHBOUND = [
+    (36.3372332, 33.4481547),
+    (36.3372108, 33.4481509),
+    (36.3371852, 33.4481394),
+    (36.3371708, 33.4481349),
+    (36.33715, 33.4481225),
+]
+_TO_NORTHBOUND = [
+    (36.3371605, 33.4479804),
+    (36.3371956, 33.447986),
+    (36.3372287, 33.4479973),
+    (36.3372584, 33.4480139),
+    (36.3372723, 33.4480321),
+]
+_SIDE_ROAD = [
+    (36.3393611, 33.4486961),
+    (36.3390122, 33.4486153),
+    (36.3386447, 33.4485302),
+    (36.3381039, 33.448405),
+    (36.3378552, 33.4483305),
+    (36.3375983, 33.4482536),
+    (36.3372332, 33.4481547),
+]
+_B1_NORTH = [
+    (36.337598, 33.447515),
+    (36.337454, 33.44772),
+    (36.337369, 33.447863),
+    (36.337272, 33.448032),
+    (36.337256, 33.448087),
+    (36.337233, 33.448155),
+    (36.337116, 33.449725),
+    (36.337018, 33.451436),
+    (36.337011, 33.451508),
+]
+
+
+def test_a_matched_route_does_not_go_round_the_links_between_two_carriageways(tmp_path: Path) -> None:
+    # Damascus, 29 Dec: B1's drawn route north stays on the northbound carriageway, but mapTrace hopped to the
+    # southbound one 9 m away and back by the two links, a loop of 14 m. Two buses going round it from both
+    # sides locked there for the rest of the run.
+    pytest.importorskip("sumolib")
+    from mobsim_worker.jobs.road.network import RoadNet, netconvert  # noqa: PLC0415
+
+    ways: dict[int, tuple[list[tuple[float, float]], dict[str, str]]] = {
+        172039458: (_SOUTHBOUND, {"highway": "primary", "oneway": "yes"}),
+        168146278: (_NORTHBOUND, {"highway": "primary", "oneway": "yes"}),
+        782573474: (_TO_SOUTHBOUND, {"highway": "primary_link", "oneway": "yes"}),
+        1349767982: (_TO_NORTHBOUND, {"highway": "primary_link", "oneway": "yes"}),
+        77840484: (_SIDE_ROAD, {"highway": "tertiary"}),
+        1: ([_NORTHBOUND[-1], _SOUTHBOUND[0]], {"highway": "primary", "oneway": "yes"}),
+        2: ([_SOUTHBOUND[-1], _NORTHBOUND[0]], {"highway": "primary", "oneway": "yes"}),
+    }
+    ids: dict[tuple[float, float], int] = {}
+    for pts, _ in ways.values():
+        for p in pts:
+            ids.setdefault(p, len(ids) + 1)
+    lines = ['<?xml version="1.0"?>', '<osm version="0.6">']
+    lines += [f'<node id="{i}" lat="{p[1]}" lon="{p[0]}" version="1"/>' for p, i in ids.items()]
+    for way, (pts, tags) in ways.items():
+        nds = "".join(f'<nd ref="{ids[p]}"/>' for p in pts)
+        kv = "".join(f'<tag k="{k}" v="{v}"/>' for k, v in tags.items())
+        lines.append(f'<way id="{way}" version="1">{nds}{kv}</way>')
+    lines.append("</osm>")
+    (tmp_path / "streets.osm").write_text("\n".join(lines))
+    netconvert(str(tmp_path / "streets.osm"), str(tmp_path / "net.net.xml"), str(tmp_path), False)
+    net = RoadNet(str(tmp_path / "net.net.xml"))
+    route = net.match(_B1_NORTH)
+    assert len(route) == len(set(route)), route
+    assert not {"782573474", "1349767982"} & set(route)
+    assert all(net.follows(a, b) for a, b in zip(route, route[1:], strict=False))
+
+
+def test_only_short_loops_are_left_out_of_a_route() -> None:
+    from mobsim_worker.jobs.road.network import without_short_loops  # noqa: PLC0415
+
+    lengths = {"a": 50.0, "x": 10.0, "y": 20.0, "b": 50.0, "c": 300.0}
+    # a, round x and y back to a (80 m), then b: the loop goes.
+    assert without_short_loops(["a", "x", "y", "a", "b"], lengths.__getitem__) == ["a", "b"]
+    # Round a block of 350 m back to a: a way the drawn route takes on purpose, kept.
+    assert without_short_loops(["a", "c", "a", "b"], lengths.__getitem__) == ["a", "c", "a", "b"]
+
+
 def test_a_street_edge_of_no_length_does_not_stop_matching(tmp_path: Path) -> None:
     # Damascus run, 24 Dec 2026: netconvert left an edge whose shape is one point, sumolib's search index
     # refused it with a bare AssertionError, and no bus line of the street peak could be matched.

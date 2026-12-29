@@ -34,7 +34,34 @@ MATCH_M = 30.0
 #: How far a stop may lie behind the stop before it on the same edge and still count as at the same place, m.
 BEHIND_M = 1.0
 
+#: A matched route that comes back to an edge within this many metres went round a loop the drawn route does
+#: not take, and the loop is left out, m. Where a road's two one-way carriageways run a few metres apart,
+#: ``mapTrace`` can hop to the other one and back by the short links between them (Damascus, Hujeira
+#: roundabout: a loop of 14 m, where two buses going round it from both sides locked for the rest of the run).
+SHORT_LOOP_M = 100.0
+
 LonLat = tuple[float, float]
+
+
+def without_short_loops(edges: Sequence[str], length: Callable[[str], float]) -> list[str]:
+    """Leave out of a route every loop shorter than ``SHORT_LOOP_M`` that comes back to the same edge.
+
+    Args:
+        edges: The route's edges, in order, each following the one before.
+        length: An edge's length, m.
+
+    Returns:
+        The route without them: from the edge's first time to after its second, as if it never went round.
+    """
+    out: list[str] = []
+    for e in edges:
+        if e in out:
+            i = len(out) - 1 - out[::-1].index(e)
+            if sum(length(x) for x in out[i:]) < SHORT_LOOP_M:
+                del out[i + 1 :]
+                continue
+        out.append(e)
+    return out
 
 
 def sumo_home() -> str:
@@ -708,7 +735,11 @@ class RoadNet:
         edges = self._sumolib.route.mapTrace(
             trace, self.net, MATCH_M, fillGaps=2000, gapPenalty=5000, vClass="bus", direction=True
         )
-        return self.connect([e.getID() for e in edges])
+        return without_short_loops(self.connect([e.getID() for e in edges]), self.length)
+
+    def length(self, edge_id: str) -> float:
+        """Return an edge's length, m."""
+        return float(self.edge(edge_id).getLength())
 
     def connect(self, edges: Sequence[str]) -> list[str]:
         """Return the edges with every break between two of them closed by the shortest bus path.
