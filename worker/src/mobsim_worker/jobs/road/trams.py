@@ -62,6 +62,10 @@ KERNEL_STEP_S = 0.5
 MATCH_TOLERANCE = 0.35
 #: Spacing of the centre line's points before matching, m.
 SAMPLE_M = 10.0
+#: A matched path's first or last edge with less of the stretch on it than this is left out, m: the
+#: stretch ends at the junction before it (Damascus: a stretch ending at a junction took 0.2 m of a side
+#: street, and its trams turned across the junction there to reach it).
+STUB_M = 3.0
 
 EARTH_RADIUS_M = 6_371_008.8
 
@@ -275,6 +279,7 @@ def match(net: Any, streets: Sequence[Street]) -> None:
                 to_pos=max(0.0, min(float(p1), last.getLength())),
                 lengths=[float(e.getLength()) for e in edges],
             )
+            path = _trimmed(path)
             centre = sum(math.dist(a, b) for a, b in zip(trace, trace[1:], strict=False))
             if path.length_m <= 0 or abs(path.length_m - centre) > MATCH_TOLERANCE * centre + 20.0:
                 continue
@@ -282,6 +287,29 @@ def match(net: Any, streets: Sequence[Street]) -> None:
         for end in (0, 1):
             if end not in st.paths and 1 - end in st.paths:
                 st.paths[end] = against(net, st.paths[1 - end])
+
+
+def _trimmed(path: Path) -> Path:
+    """Return the path without a first or last edge that has less than ``STUB_M`` of the stretch on it.
+
+    The matcher takes the edge nearest the end of the centre line, and at a junction that can be a side
+    street the stretch only touches: its trams would turn into it across the junction to end the stretch
+    there, and wait in the junction behind the cars queued in it (Damascus: 30 minutes at a level crossing
+    just past the junction).
+    """
+    edges, lengths = list(path.edges), list(path.lengths)
+    from_pos, to_pos = path.from_pos, path.to_pos
+    while len(edges) > 1 and to_pos < STUB_M:
+        edges.pop()
+        lengths.pop()
+        to_pos = lengths[-1]
+    while len(edges) > 1 and lengths[0] - from_pos < STUB_M:
+        edges.pop(0)
+        lengths.pop(0)
+        from_pos = 0.0
+    if len(edges) == len(path.edges):
+        return path
+    return Path(edges=edges, from_pos=from_pos, to_pos=to_pos, lengths=lengths)
 
 
 #: Suffix of an edge added for trams only against a one-way street.
