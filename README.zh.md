@@ -86,7 +86,7 @@ MobSimLab 没有本地密码；用户通过 OpenID Connect 提供方登录（Key
 
 1. 在你的提供方处将 MobSimLab 注册为 Web 应用。重定向 URI：`<MOBSIMLAB_PUBLIC_URL>/api/auth/callback`。登出后重定向 URI：`<MOBSIMLAB_PUBLIC_URL>/`。
 2. 在 `.env` 中填写签发者 URL 和客户端 ID（`MOBSIMLAB_OIDC_ISSUER`、`MOBSIMLAB_OIDC_CLIENT_ID`）。如果提供方给了客户端密钥，请粘贴到 `deploy/secrets/oidc_client_secret`。
-3. 启动服务。实例以**设置模式**启动：第一个登录的人成为 **Owner**，在 Owner 点击 **Finish setup** 之前，其他人都会被拒绝。要指定这第一个人，请设置 `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL`（经提供方验证的电子邮件）或 `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT`。
+3. 在 `.env` 中指定第一个 Owner：`MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL`（经提供方验证的电子邮件）或 `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT`（提供方的用户 ID）。启动服务。实例以**设置模式**启动：只有这个人可以登录并成为 **Owner**，在 Owner 点击 **Finish setup** 之前，其他人都会被拒绝。如果两个设置都没有，MobSimLab 在没有 Owner 时会拒绝启动（日志会说明缺少哪个设置），因此提供方的其他人无法抢先占有实例。桌面应用除外：它的本地 Owner 无需提供方即可登录。
 4. 设置完成后，新用户需等待审批（默认关闭自动注册）。Owner 和 Admin 在账户菜单的 **Administration** 中处理：批准或拒绝用户、更改角色（Restricted 会停用账户但不删除）、设置注册规则（自动注册、允许的邮件域名和 IdP 组），以及将 IdP 组映射到角色。只有 Owner 能创建 Owner 或 Admin，最后一个 Owner 不能被移除。
 5. 如果部署在 TLS 反向代理之后，请将 `MOBSIMLAB_TRUSTED_PROXIES` 设为代理地址，以便登录频率限制（默认每个客户端每分钟 10 次）和审计记录获取真实的客户端地址。
 
@@ -94,7 +94,7 @@ MobSimLab 没有本地密码；用户通过 OpenID Connect 提供方登录（Key
 
 **静态查看器：** `pnpm build:static` 用于构建只读网站。参见 [docs/user/static-viewer.md](docs/user/static-viewer.md)。
 
-Owner 账户丢失？运行 `docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner`。该命令会将当前 Owner 降为 Admin、将其登出、使实例回到设置模式，并在审计日志中记录此操作。
+Owner 账户丢失？运行 `docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner`。该命令会将当前 Owner 降为 Admin、将其登出、使实例回到设置模式，并在审计日志中记录此操作。之后只有 `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` 或 `_SUBJECT` 指定的人才能认领，Restricted 账户永远不能。
 
 ## 文档
 

@@ -86,7 +86,7 @@ MobSimLab no tiene contraseñas locales; las personas inician sesión con un pro
 
 1. Registre MobSimLab en su proveedor como aplicación web. URI de redirección: `<MOBSIMLAB_PUBLIC_URL>/api/auth/callback`. URI de redirección tras cerrar sesión: `<MOBSIMLAB_PUBLIC_URL>/`.
 2. Ponga la URL del emisor y el ID de cliente en `.env` (`MOBSIMLAB_OIDC_ISSUER`, `MOBSIMLAB_OIDC_CLIENT_ID`). Si el proveedor le dio un secreto de cliente, péguelo en `deploy/secrets/oidc_client_secret`.
-3. Inicie los contenedores. La instancia arranca en **modo de configuración**: la primera persona que inicia sesión pasa a ser **Owner**, y todas las demás quedan rechazadas hasta que el Owner pulsa **Finish setup**. Para decidir quién es esa primera persona, defina `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` (un correo verificado por el proveedor) o `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT`.
+3. Indique el primer Owner en `.env`: `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` (un correo verificado por el proveedor) o `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT` (el ID de usuario del proveedor). Inicie los contenedores. La instancia arranca en **modo de configuración**: solo esa persona puede iniciar sesión y pasa a ser **Owner**; todas las demás quedan rechazadas hasta que el Owner pulsa **Finish setup**. Sin ninguno de los dos ajustes, MobSimLab no arranca mientras no tenga Owner (el registro indica qué ajuste falta), así que nadie más en el proveedor puede adueñarse de la instancia. La aplicación de escritorio es la excepción: su Owner local inicia sesión sin proveedor.
 4. Tras la configuración, los usuarios nuevos esperan aprobación (el registro automático está desactivado por defecto). Los Owners y Admins lo gestionan en **Administration**, en el menú de la cuenta: aprobar o rechazar personas, cambiar roles (Restricted suspende una cuenta sin borrarla), fijar reglas de alta (registro automático, dominios de correo y grupos del IdP permitidos) y asignar grupos del IdP a roles. Solo un Owner puede crear Owners o Admins, y el último Owner no se puede eliminar.
 5. Detrás de un proxy inverso TLS, defina `MOBSIMLAB_TRUSTED_PROXIES` con la dirección del proxy para que los límites de inicio de sesión (10 por minuto y cliente por defecto) y los registros de auditoría vean la dirección real del cliente.
 
@@ -94,7 +94,7 @@ MobSimLab no tiene contraseñas locales; las personas inician sesión con un pro
 
 **Visor estático:** `pnpm build:static` construye el sitio web de solo lectura. Consulte [docs/user/static-viewer.md](docs/user/static-viewer.md).
 
-¿Ha perdido la cuenta de Owner? Ejecute `docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner`. Esto degrada al Owner actual a Admin, cierra su sesión, devuelve la instancia al modo de configuración y registra la acción en el registro de auditoría.
+¿Ha perdido la cuenta de Owner? Ejecute `docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner`. Esto degrada al Owner actual a Admin, cierra su sesión, devuelve la instancia al modo de configuración y registra la acción en el registro de auditoría. Después, solo la persona indicada en `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` o `_SUBJECT` puede reclamarla, y nunca una cuenta Restricted.
 
 ## Documentación
 

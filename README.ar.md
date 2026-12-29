@@ -92,7 +92,7 @@ open http://localhost:8080
 
 1. سجّل MobSimLab لدى مزوّدك كتطبيق ويب. عنوان إعادة التوجيه: `<MOBSIMLAB_PUBLIC_URL>/api/auth/callback`. عنوان إعادة التوجيه بعد الخروج: `<MOBSIMLAB_PUBLIC_URL>/`.
 2. ضع عنوان المُصدِر ومعرّف العميل في `.env` (`MOBSIMLAB_OIDC_ISSUER`، `MOBSIMLAB_OIDC_CLIENT_ID`). إذا أعطاك المزوّد سرّ عميل، فالصقه في `deploy/secrets/oidc_client_secret`.
-3. شغّل الحاويات. تبدأ النسخة في **وضع الإعداد**: أول شخص يسجّل الدخول يصبح **Owner**، ويُرفض الجميع حتى يضغط الـ Owner على **Finish setup**. لتحديد هذا الشخص الأول، اضبط `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` (بريد إلكتروني تحقق منه المزوّد) أو `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT`.
+3. حدّد الـ Owner الأول في `.env`: `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` (بريد إلكتروني تحقق منه المزوّد) أو `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT` (معرّف المستخدم لدى المزوّد). شغّل الحاويات. تبدأ النسخة في **وضع الإعداد**: لا يستطيع تسجيل الدخول إلا هذا الشخص، فيصبح **Owner**، ويُرفض الجميع حتى يضغط الـ Owner على **Finish setup**. إذا لم يُضبط أيٌّ من الإعدادين، يرفض MobSimLab البدء ما دام بلا Owner (ويذكر السجل الإعداد الناقص)، فلا يستطيع أي شخص آخر لدى المزوّد الاستيلاء على النسخة. يُستثنى تطبيق سطح المكتب: يسجّل الـ Owner المحلي فيه الدخول دون مزوّد.
 4. بعد الإعداد ينتظر المستخدمون الجدد الموافقة (التسجيل التلقائي معطّل افتراضيًا). يتولى الـ Owners والـ Admins ذلك من **Administration** في قائمة الحساب: قبول الأشخاص أو رفضهم، وتغيير الأدوار (Restricted يعلّق الحساب دون حذفه)، وضبط قواعد التسجيل (التسجيل التلقائي ونطاقات البريد ومجموعات IdP المسموح بها)، وربط مجموعات IdP بالأدوار. لا يستطيع إنشاء Owners أو Admins إلا Owner، ولا يمكن إزالة آخر Owner.
 5. خلف وكيل عكسي يستخدم TLS، اضبط `MOBSIMLAB_TRUSTED_PROXIES` على عنوان الوكيل كي ترى حدود محاولات تسجيل الدخول (10 في الدقيقة لكل عميل افتراضيًا) وسجلات التدقيق عنوان العميل الحقيقي.
 
@@ -100,7 +100,7 @@ open http://localhost:8080
 
 **العارض الثابت:** يبني `pnpm build:static` موقع القراءة فقط. راجع [docs/user/static-viewer.md](docs/user/static-viewer.md).
 
-فقدت حساب الـ Owner؟ شغّل `docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner`. يخفّض هذا الأمر الـ Owner الحالي إلى Admin، ويسجّل خروجه، ويعيد النسخة إلى وضع الإعداد، ويسجّل العملية في سجل التدقيق.
+فقدت حساب الـ Owner؟ شغّل `docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner`. يخفّض هذا الأمر الـ Owner الحالي إلى Admin، ويسجّل خروجه، ويعيد النسخة إلى وضع الإعداد، ويسجّل العملية في سجل التدقيق. بعد ذلك لا يستطيع المطالبة بها إلا الشخص المحدد في `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` أو `_SUBJECT`، ولا يستطيع ذلك أبداً حساب Restricted.
 
 ## الوثائق
 
