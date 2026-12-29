@@ -532,6 +532,52 @@ def _town_net(tmp: Path) -> Any:
     return RoadNet(str(tmp / "net.net.xml"))
 
 
+def test_a_stop_far_along_the_route_after_via_points_only_is_found(tmp_path: Path) -> None:
+    # Damascus, B2: after its first stop the drawn route ran 25 km with via points only, to the airport. The
+    # stop there was looked for only 60 edges past the one before, and the line could not run.
+    from road_fixture import lonlat  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.service import Matched, match_circuit  # noqa: PLC0415
+
+    net = _town_net(tmp_path)
+
+    def mid(a: tuple[int, int], b: tuple[int, int]) -> list[float]:
+        pa, pb = lonlat(*a), lonlat(*b)
+        return [(pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2]
+
+    first, far = mid((0, 0), (1, 0)), mid((2, 1), (2, 2))
+    corners = [(4, 0), (4, 4), (0, 4), (0, 0)]
+    points = [{"name": "First", "kind": "stop", "lonlat": first}]
+    legs = []
+    here = first
+    # Five times round the town's edge (16 edges a lap), each corner a via point.
+    for _ in range(5):
+        for c in corners:
+            legs.append({"coords": [here, list(lonlat(*c))], "time_s": 60.0})
+            here = list(lonlat(*c))
+            points.append({"name": "via", "kind": "via", "lonlat": here})
+    legs.append(
+        {"coords": [here, list(lonlat(1, 0)), list(lonlat(2, 0)), list(lonlat(2, 1)), far], "time_s": 60.0}
+    )
+    points.append({"name": "Far", "kind": "stop", "lonlat": far})
+    legs.append(
+        {
+            "coords": [
+                far,
+                list(lonlat(2, 2)),
+                list(lonlat(1, 2)),
+                list(lonlat(1, 1)),
+                list(lonlat(1, 0)),
+                first,
+            ]
+        }
+    )
+    m = match_circuit(net, {"points": points, "legs": legs})
+    assert isinstance(m, Matched), m
+    i_far = len(points) - 1
+    assert m.at[i_far][0] - m.at[0][0] > 60
+
+
 def test_a_break_in_a_matched_route_is_closed_with_a_bus_path(tmp_path: Path) -> None:
     from road_fixture import lonlat  # noqa: PLC0415
 
