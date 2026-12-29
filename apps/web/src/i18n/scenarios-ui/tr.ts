@@ -24,4 +24,12 @@ export const scenariosUiTr: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "Her senaryonun rakamları. Senaryoları proje tercihlerinde yönetin.",
   "scn2.shownTag": "Haritada",
   "scn2.vsShown": "{name} ile kıyasla: {change}",
+  "scn2.runRow": "Tam simülasyon",
+  "scn2.runOf": "Son çalıştırma: {when}",
+  "scn2.runOlder": "Seçilen çalıştırma: {when}",
+  "scn2.noRun": "Henüz çalıştırma yok",
+  "scn2.runStale": "Çalıştırma eski",
+  "scn2.run": "Çalıştır",
+  "scn2.runName": "{name} çalıştır",
+  "scn2.runNote": "Çalıştır, Sim Lab'i bu senaryo haritadayken açar.",
 };

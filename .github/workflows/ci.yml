@@ -337,6 +337,10 @@ jobs:
           docker exec -w /app/api mobsimlab node -e "import('./wasm/project-runs/project-runs.mjs').then((m) => { if (typeof m.roadRun !== 'function' || typeof m.costTables !== 'function' || typeof m.benefitTables !== 'function' || typeof m.networkTables !== 'function' || typeof m.fareTables !== 'function' || typeof m.appraisalTables !== 'function' || typeof m.gisExport !== 'function' || typeof m.alignmentExport !== 'function' || typeof m.timetableExport !== 'function' || typeof m.demandZonesExport !== 'function' || typeof m.roadParquet !== 'function' || typeof m.schematicMap !== 'function' || typeof m.streetLineChange !== 'function' || typeof m.railwayEdit !== 'function' || typeof m.railwayChecks !== 'function' || typeof m.railwayPublish !== 'function' || typeof m.fileImport !== 'function' || typeof m.streetLayout !== 'function' || typeof m.mapView !== 'function' || typeof m.depotEdit !== 'function' || typeof m.signalCorridors !== 'function' || typeof m.projectPreferences !== 'function' || typeof m.fleetEdit !== 'function' || typeof m.designChecks !== 'function' || typeof m.schematicEdit !== 'function' || typeof m.tableSettings !== 'function' || typeof m.otherProjectSnapshot !== 'function' || typeof m.pluginLineEdit !== 'function' || typeof m.noiseMap !== 'function' || typeof m.calendarRun !== 'function' || typeof m.demandRun !== 'function') process.exit(1) })"
       - name: Logs on failure
         if: failure()
+        # The same settings as the step above: without them Compose cannot read compose.yaml and shows no logs.
+        env:
+          MOBSIMLAB_IMAGE: mobsimlab:ci
+          MOBSIMLAB_PUBLIC_URL: http://localhost:8080
         run: docker compose logs --no-color
       - name: SBOM (CycloneDX)
         uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0

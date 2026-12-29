@@ -7,6 +7,7 @@ import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
 import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResults";
 import { useScenarioRiders } from "./useScenarioRiders";
+import { useScenarioRuns } from "../features/tables/scenarioRuns";
 import { useNetworkData } from "./useNetworkData";
 import { useLiveProject } from "./useLiveProject";
 import { useWorkspaceTabs } from "./useWorkspaceTabs";
@@ -312,6 +313,14 @@ export function Workspace({
     chosen: ridersChosen,
   } = useScenarioRiders(simulationList, scenarios.shown, simulations, shownScenario?.source);
   const runRidership = shownSimRiders?.ridership ?? null;
+  // Compare scenarios (Tables) says which full simulation each scenario reads and whether it is out of date; the
+  // run records are only read while the Tables tab is open.
+  const scenarioRuns = useScenarioRuns(
+    simulationList,
+    scenarios.list,
+    tab === "tables" ? simulations : null,
+    (kind) => allDrawings.versionOf(kind as Parameters<typeof allDrawings.versionOf>[0]),
+  );
   const changeSetups = (next: StreetSetup[]) => drawings.set("street-setups", next);
   // Junction setups from the GIS tab: traffic lights given to or taken from junctions, for the road run.
   const junctionSetups = drawings.doc<JunctionSetup[]>("junction-setups") ?? NO_JUNCTIONS;
@@ -889,6 +898,15 @@ export function Workspace({
             drawings={drawings}
             editable={editable}
             calculated={calculated}
+            scenarioRuns={scenarioRuns}
+            onRunScenario={
+              editable
+                ? (id) => {
+                    scenarios.choose(id);
+                    onTab("simulator");
+                  }
+                : undefined
+            }
             tablesView={tablesView}
             tablesParts={tablesParts}
             setTablesView={setTablesView}

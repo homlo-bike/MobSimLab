@@ -23,4 +23,12 @@ export const scenariosUiIg: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "Ọnụọgụ nke ọnọdụ ọ bụla. Jikwaa ọnọdụ na mmasị ọrụ.",
   "scn2.shownTag": "Na maapụ",
   "scn2.vsShown": "{change} ma e jiri ya tụnyere {name}",
+  "scn2.runRow": "Ịme ihe atụ zuru ezu",
+  "scn2.runOf": "Ọsọ ikpeazụ: {when}",
+  "scn2.runOlder": "Ọsọ ahọpụtara: {when}",
+  "scn2.noRun": "Enweghị ọsọ",
+  "scn2.runStale": "Ọsọ agadịla",
+  "scn2.run": "Gbaa",
+  "scn2.runName": "Gbaa {name}",
+  "scn2.runNote": "Gbaa na-emepe Sim Lab na ọnọdụ ahụ na maapụ.",
 };

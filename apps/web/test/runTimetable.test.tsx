@@ -24,6 +24,7 @@ const {
 const { baseTimetable, WHOLE_RAILWAY } = await import("../src/features/timetables/scenarioTimetables");
 const { cancelCalculations, forgetCalcProgress, trackStep } = await import("../src/projects/calcProgress");
 const { useRunTimetable } = await import("../src/workspace/useRunTimetable");
+const { CalculationCancelled } = await import("../src/projects/cancelled");
 
 afterEach(() => {
   setRunFailure(null);
@@ -166,7 +167,7 @@ describe("the timetable Run saves", () => {
     let fail: (e: unknown) => void = () => {};
     plan.mockReturnValue(new Promise((_, r) => (fail = r)));
     void trackStep("results.step.railway", new Promise(() => {}), undefined, () =>
-      fail(new Error("stopped")),
+      fail(new CalculationCancelled("the rail engine was closed")),
     );
     const h = renderHook(() =>
       useRunTimetable({
@@ -182,6 +183,30 @@ describe("the timetable Run saves", () => {
     cancelCalculations();
     await new Promise((r) => setTimeout(r, 0));
     expect(post).not.toHaveBeenCalled();
+  });
+
+  it("still says why a later Run failed after a cancelled calculation", async () => {
+    void trackStep("results.step.railway", new Promise(() => {}), undefined, () => undefined);
+    cancelCalculations();
+    plan.mockRejectedValue(new Error("terrain source offline"));
+    const h = renderHook(() =>
+      useRunTimetable({
+        railway: RAILWAY,
+        preferences: null,
+        editable: true,
+        saved: null,
+        save: vi.fn(),
+        ...SCN,
+      }),
+    );
+    h.result.current();
+    await waitFor(() =>
+      expect(post).toHaveBeenCalledWith(
+        "error",
+        "Service lines",
+        expect.stringMatching(/terrain source offline/),
+      ),
+    );
   });
 });
 

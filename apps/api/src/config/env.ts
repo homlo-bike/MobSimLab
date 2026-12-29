@@ -91,7 +91,7 @@ export interface AppConfig {
   /** Logging (ADR-0022). Absent: INFO to the console, no file. */
   logging?: LoggingConfig;
   /** Token-bucket limits (05 §3.5), in requests per minute. */
-  rateLimits: { authPerMinute: number; writesPerMinute: number };
+  rateLimits: { authPerMinute: number; writesPerMinute: number; mapPerMinute: number };
   /**
    * master_key is absent unless the operator provided it (then the API makes one in `credentialKeyFile`);
    * session_secret is random per start if not provided.
@@ -158,6 +158,7 @@ const envSchema = z.object({
   MOBSIMLAB_JOBS: z.enum(["here", "queue"]).default("here"),
   MOBSIMLAB_RATE_LIMIT_AUTH: z.coerce.number().int().min(1).max(10_000).default(10),
   MOBSIMLAB_RATE_LIMIT_WRITES: z.coerce.number().int().min(1).max(100_000).default(120),
+  MOBSIMLAB_RATE_LIMIT_MAP: z.coerce.number().int().min(60).max(1_000_000).default(3000),
   MOBSIMLAB_LOG_LEVEL: z.preprocess(
     (v) => (typeof v === "string" && v ? v.toLowerCase() : undefined),
     z.enum(LOG_LEVELS).default("info"),
@@ -304,6 +305,7 @@ export function loadConfig(
     rateLimits: {
       authPerMinute: d.MOBSIMLAB_RATE_LIMIT_AUTH,
       writesPerMinute: d.MOBSIMLAB_RATE_LIMIT_WRITES,
+      mapPerMinute: d.MOBSIMLAB_RATE_LIMIT_MAP,
     },
     secrets: {
       db_app_password: secrets.db_app_password ?? "",

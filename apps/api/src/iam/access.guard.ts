@@ -19,7 +19,7 @@ import type { AppConfig } from "../config/env";
 import { ApiTokenService } from "./api-token.service";
 import { bearerApiToken, setApiTokenCall, tokenAllows } from "./api-tokens";
 import { type Action, can } from "./policy";
-import { RATE_LIMIT_KEY, RateLimitService } from "./rate-limit.service";
+import { MemoryBuckets, RATE_LIMIT_KEY, RateLimitService } from "./rate-limit.service";
 import { BEARER_KEY, CROSS_ORIGIN_KEY, PUBLIC_KEY, REQUIRES_KEY } from "./requires";
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
@@ -32,7 +32,8 @@ const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
  *    `X-CSRF-Token`;
  * 4. enforces `@Requires(action)` through the policy table. Routes with neither `@Requires` nor `@Public`
  *    are refused (and a test fails the build);
- * 5. applies the per-user write rate limit to state-changing requests.
+ * 5. applies the per-user write rate limit to state-changing requests, and the per-user map-data limit to routes
+ *    marked `@MapRateLimit`.
  *
  * A request with an API token (`Authorization: Bearer msl_api_…`, docs/api/README.md) is not a browser's: its
  * cookies are ignored, so neither the origin check nor the CSRF token applies. It acts as the token's maker,
@@ -42,6 +43,8 @@ const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 export class AccessGuard implements CanActivate {
   /** Refused requests that may be an attack (WARN, so they are also kept in the database for 30 days). */
   private readonly security = new Logger("security");
+  /** The per-user map-data buckets (`@MapRateLimit`), in memory: they are checked on every tile. */
+  private readonly mapBuckets = new MemoryBuckets();
 
   constructor(
     private readonly reflector: Reflector,
@@ -106,6 +109,7 @@ export class AccessGuard implements CanActivate {
         this.config.rateLimits.writesPerMinute,
       );
     }
+    if (bucket === "map") this.limitMap(ctx, req.session.actor.userId);
     return true;
   }
 
@@ -141,20 +145,32 @@ export class AccessGuard implements CanActivate {
       this.refused(req, `API token ${t.call.id} lacks ${action}`);
       throw new ForbiddenException("this API token does not have the permission this needs");
     }
+    const bucket = this.reflector.getAllAndOverride<string>(RATE_LIMIT_KEY, targets);
     if (!SAFE_METHODS.has(req.method)) {
-      const bucket = this.reflector.getAllAndOverride<string>(RATE_LIMIT_KEY, targets);
       await this.limit(
         ctx,
         `${writeBucket(bucket)}:${t.actor.userId}`,
         this.config.rateLimits.writesPerMinute,
       );
     }
+    if (bucket === "map") this.limitMap(ctx, t.actor.userId);
     return true;
   }
 
   /** Purpose: refuse with 429 and a Retry-After header when the bucket is empty. */
   private async limit(ctx: ExecutionContext, key: string, perMinute: number): Promise<void> {
     if (await this.limits.take(key, perMinute)) return;
+    this.tooMany(ctx, key, perMinute);
+  }
+
+  /** Purpose: the per-user map-data limit (security review L2); the same 429 as the other limits. */
+  private limitMap(ctx: ExecutionContext, userId: string): void {
+    const perMinute = this.config.rateLimits.mapPerMinute;
+    const key = `map:${userId}`;
+    if (!this.mapBuckets.take(key, perMinute)) this.tooMany(ctx, key, perMinute);
+  }
+
+  private tooMany(ctx: ExecutionContext, key: string, perMinute: number): never {
     this.refused(ctx.switchToHttp().getRequest<MslRequest>(), `rate limit ${key.split(":")[0]} exceeded`);
     ctx
       .switchToHttp()

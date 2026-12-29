@@ -23,4 +23,12 @@ export const scenariosUiAr: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "أرقام كل سيناريو. أدِر السيناريوهات في تفضيلات المشروع.",
   "scn2.shownTag": "على الخريطة",
   "scn2.vsShown": "{change} مقارنة بـ {name}",
+  "scn2.runRow": "المحاكاة الكاملة",
+  "scn2.runOf": "آخر تشغيل: {when}",
+  "scn2.runOlder": "التشغيل المختار: {when}",
+  "scn2.noRun": "لا تشغيل بعد",
+  "scn2.runStale": "التشغيل قديم",
+  "scn2.run": "تشغيل",
+  "scn2.runName": "تشغيل {name}",
+  "scn2.runNote": "يفتح «تشغيل» Sim Lab وهذا السيناريو على الخريطة.",
 };

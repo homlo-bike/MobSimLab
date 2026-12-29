@@ -26,4 +26,12 @@ export const scenariosUiEn = {
   "scn2.compareIntro": "Figures for each scenario. Manage scenarios in Project preferences.",
   "scn2.shownTag": "On map",
   "scn2.vsShown": "{change} vs {name}",
+  "scn2.runRow": "Full simulation",
+  "scn2.runOf": "Last run: {when}",
+  "scn2.runOlder": "Chosen run: {when}",
+  "scn2.noRun": "No run yet",
+  "scn2.runStale": "Outdated run",
+  "scn2.run": "Run",
+  "scn2.runName": "Run {name}",
+  "scn2.runNote": "Run opens Sim Lab with that scenario on the map.",
 };

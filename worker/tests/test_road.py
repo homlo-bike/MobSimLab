@@ -5,13 +5,16 @@ from __future__ import annotations
 import gzip
 import json
 import math
+import os
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
 import pytest
 import structlog.testing
 from movement import collisions, jumps_and_speeds, off_path
-from road_fixture import N, depot, depot_network, line, lonlat, tiles
+from road_fixture import DLON, N, depot, depot_network, line, lonlat, tiles
 
 from mobsim_worker.jobs.road import sim
 from mobsim_worker.jobs.road.osm import (
@@ -388,6 +391,66 @@ def test_a_line_runs_out_of_its_depot_and_back_in_traffic(tmp_path: Path) -> Non
         assert st[4] == st[-1] and stops[st[4]]["id"] == "road:0:0"
 
 
+def _packed_depot(slots: int, apart_m: float) -> dict[str, Any]:
+    """The test depot with one lane of ``slots`` 12 m slots ``apart_m`` apart, one per vehicle.
+
+    The lane is just as long as its slots, as the depot tool draws them; in SUMO the junctions at its ends
+    take a few metres of it.
+    """
+    d = depot()
+    net = d["network"]
+    a = net["nodes"][2]["lonlat"]
+    per_m = DLON / 200.0
+    lane_m = (slots - 1) * apart_m + 12.0
+    b = [a[0] + lane_m * per_m, a[1]]
+    net["nodes"][3]["lonlat"] = b
+    for e in net["edges"]:
+        if e["id"] == "e2":
+            e["coords"], e["length_m"] = [a, b], lane_m
+        if e["id"] == "e3":
+            e["coords"] = [b, e["coords"][1]]
+    d["lanes"] = [
+        {
+            "id": "L1",
+            "slots": [
+                {
+                    "id": f"s{k}",
+                    "center": [a[0] + (lane_m - 6.0 - k * apart_m) * per_m, a[1]],
+                    "heading_deg": 90.0,
+                    "length_m": 12.0,
+                    "width_m": 3.2,
+                    "charger": False,
+                }
+                for k in range(slots)
+            ],
+        }
+    ]
+    d["assignments"] = [
+        {"line": "street:0", "vehicle": k + 1, "lane": "L1", "slot": f"s{k}", "charger": False}
+        for k in range(slots)
+    ]
+    return d
+
+
+def test_every_bus_gets_back_into_a_depot_lane_whose_slots_are_closer_than_a_bus_and_its_gap(
+    tmp_path: Path,
+) -> None:
+    # Damascus: 12 m buses in slots 11.7 m apart. SUMO keeps 2.5 m between standing vehicles, so the buses
+    # back first filled the lane, the next stuck out of its start and closed the junction, and the ones after
+    # it queued at the depot until the end of the run (2 of these 7 before the fix).
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    ln = line(0, "battery")
+    ln["departures"] = [7 * H + k * 60.0 for k in range(8)]
+    scenario = {**SCENARIO, "lines": [ln], "depots": [_packed_depot(7, 11.7)]}
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done"
+    assert result["run"]["vehicles"] == 7 and result["run"]["back_in_depot"] == 7
+    assert not [e for e in result["events"] if e["kind"] in ("not_back", "gridlock")]
+
+
 def test_buses_stay_on_the_streets_at_their_speed_without_jumps_or_collisions(tmp_path: Path) -> None:
     """What the map shows of a road run: every bus on a street or in its depot, between frames too."""
     _, _, replay, _ = _run(tmp_path / "a")
@@ -480,6 +543,120 @@ def test_a_break_in_a_matched_route_is_closed_with_a_bus_path(tmp_path: Path) ->
     route = net.connect(east + west)
     assert route[: len(east)] == east and route[-len(west) :] == west
     assert all(net.follows(a, b) for a, b in zip(route, route[1:], strict=False))
+
+
+# Damascus, Hujeira roundabout, from OpenStreetMap (lon, lat): the two one-way carriageways of the road a few
+# metres apart, the two short links between them, and the side road that comes in where the first link starts.
+_SOUTHBOUND = [
+    (36.3369798, 33.4504),
+    (36.3370058, 33.4495213),
+    (36.3370517, 33.4491199),
+    (36.3371134, 33.4483968),
+    (36.3371179, 33.4483129),
+    (36.3371272, 33.4482495),
+    (36.3371411, 33.448181),
+    (36.33715, 33.4481225),
+    (36.3371334, 33.4480626),
+    (36.3371319, 33.4480167),
+    (36.337143, 33.4480046),
+    (36.3371605, 33.4479804),
+    (36.337262, 33.4478187),
+    (36.3373589, 33.4476708),
+    (36.3376048, 33.4473079),
+    (36.3383658, 33.4465162),
+    (36.3385684, 33.4462473),
+]
+_NORTHBOUND = [
+    (36.3384695, 33.4465367),
+    (36.3384623, 33.4465431),
+    (36.3376976, 33.4473739),
+    (36.3374535, 33.4477198),
+    (36.3373694, 33.4478635),
+    (36.3372723, 33.4480321),
+    (36.3372559, 33.4480873),
+    (36.3372332, 33.4481547),
+    (36.3371156, 33.4497249),
+]
+_TO_SOUTHBOUND = [
+    (36.3372332, 33.4481547),
+    (36.3372108, 33.4481509),
+    (36.3371852, 33.4481394),
+    (36.3371708, 33.4481349),
+    (36.33715, 33.4481225),
+]
+_TO_NORTHBOUND = [
+    (36.3371605, 33.4479804),
+    (36.3371956, 33.447986),
+    (36.3372287, 33.4479973),
+    (36.3372584, 33.4480139),
+    (36.3372723, 33.4480321),
+]
+_SIDE_ROAD = [
+    (36.3393611, 33.4486961),
+    (36.3390122, 33.4486153),
+    (36.3386447, 33.4485302),
+    (36.3381039, 33.448405),
+    (36.3378552, 33.4483305),
+    (36.3375983, 33.4482536),
+    (36.3372332, 33.4481547),
+]
+_B1_NORTH = [
+    (36.337598, 33.447515),
+    (36.337454, 33.44772),
+    (36.337369, 33.447863),
+    (36.337272, 33.448032),
+    (36.337256, 33.448087),
+    (36.337233, 33.448155),
+    (36.337116, 33.449725),
+    (36.337018, 33.451436),
+    (36.337011, 33.451508),
+]
+
+
+def test_a_matched_route_does_not_go_round_the_links_between_two_carriageways(tmp_path: Path) -> None:
+    # Damascus, 29 Dec: B1's drawn route north stays on the northbound carriageway, but mapTrace hopped to the
+    # southbound one 9 m away and back by the two links, a loop of 14 m. Two buses going round it from both
+    # sides locked there for the rest of the run.
+    pytest.importorskip("sumolib")
+    from mobsim_worker.jobs.road.network import RoadNet, netconvert  # noqa: PLC0415
+
+    ways: dict[int, tuple[list[tuple[float, float]], dict[str, str]]] = {
+        172039458: (_SOUTHBOUND, {"highway": "primary", "oneway": "yes"}),
+        168146278: (_NORTHBOUND, {"highway": "primary", "oneway": "yes"}),
+        782573474: (_TO_SOUTHBOUND, {"highway": "primary_link", "oneway": "yes"}),
+        1349767982: (_TO_NORTHBOUND, {"highway": "primary_link", "oneway": "yes"}),
+        77840484: (_SIDE_ROAD, {"highway": "tertiary"}),
+        1: ([_NORTHBOUND[-1], _SOUTHBOUND[0]], {"highway": "primary", "oneway": "yes"}),
+        2: ([_SOUTHBOUND[-1], _NORTHBOUND[0]], {"highway": "primary", "oneway": "yes"}),
+    }
+    ids: dict[tuple[float, float], int] = {}
+    for pts, _ in ways.values():
+        for p in pts:
+            ids.setdefault(p, len(ids) + 1)
+    lines = ['<?xml version="1.0"?>', '<osm version="0.6">']
+    lines += [f'<node id="{i}" lat="{p[1]}" lon="{p[0]}" version="1"/>' for p, i in ids.items()]
+    for way, (pts, tags) in ways.items():
+        nds = "".join(f'<nd ref="{ids[p]}"/>' for p in pts)
+        kv = "".join(f'<tag k="{k}" v="{v}"/>' for k, v in tags.items())
+        lines.append(f'<way id="{way}" version="1">{nds}{kv}</way>')
+    lines.append("</osm>")
+    (tmp_path / "streets.osm").write_text("\n".join(lines))
+    netconvert(str(tmp_path / "streets.osm"), str(tmp_path / "net.net.xml"), str(tmp_path), False)
+    net = RoadNet(str(tmp_path / "net.net.xml"))
+    route = net.match(_B1_NORTH)
+    assert len(route) == len(set(route)), route
+    assert not {"782573474", "1349767982"} & set(route)
+    assert all(net.follows(a, b) for a, b in zip(route, route[1:], strict=False))
+
+
+def test_only_short_loops_are_left_out_of_a_route() -> None:
+    from mobsim_worker.jobs.road.network import without_short_loops  # noqa: PLC0415
+
+    lengths = {"a": 50.0, "x": 10.0, "y": 20.0, "b": 50.0, "c": 300.0}
+    # a, round x and y back to a (80 m), then b: the loop goes.
+    assert without_short_loops(["a", "x", "y", "a", "b"], lengths.__getitem__) == ["a", "b"]
+    # Round a block of 350 m back to a: a way the drawn route takes on purpose, kept.
+    assert without_short_loops(["a", "c", "a", "b"], lengths.__getitem__) == ["a", "c", "a", "b"]
 
 
 def test_a_street_edge_of_no_length_does_not_stop_matching(tmp_path: Path) -> None:
@@ -868,6 +1045,80 @@ def test_conflicts_are_counted_once_by_kind_and_place(tmp_path: Path) -> None:
     trams = {"car4": "T1", "car2": "T2", "car3": "T2"}
     got = sim.read_conflicts(str(out), sim.ConflictLimits(1.5, 3.4, 2.0), locate, {"0v0": 0}, None, trams)
     assert got is not None and got["by_tram_line"] == {"T1": 1, "T2": 1}
+
+
+def test_a_conflict_sumo_could_not_place_is_counted_but_shown_nowhere(tmp_path: Path) -> None:
+    # SUMO writes a measure's position as nan or inf when it has none. Such a conflict still counts, and is
+    # not passed on to be placed (where finding the junction near it failed on the NaN).
+    out = tmp_path / "ssm.xml"
+    out.write_text(
+        "<SSMLog>"
+        '<conflict begin="10.00" end="15.00" ego="car1" foe="0v0">'
+        '<minTTC time="11" position="nan,nan" type="2" value="1.0" speed="5"/></conflict>'
+        '<conflict begin="20.00" end="25.00" ego="car2" foe="car3">'
+        '<PET time="21" position="-inf,inf" type="10" value="0.5" speed="7"/></conflict>'
+        '<conflict begin="30.00" end="35.00" ego="car4" foe="car5">'
+        '<minTTC time="31" position="8.6,nan" type="6" value="1.0" speed="9"/></conflict>'
+        "</SSMLog>"
+    )
+
+    def locate(lon: float, lat: float) -> sim.ConflictPlace | None:
+        assert math.isfinite(lon) and math.isfinite(lat), (lon, lat)
+        return None
+
+    got = sim.read_conflicts(str(out), sim.ConflictLimits(1.5, 3.4, 2.0), locate, {"0v0": 0})
+    assert got is not None
+    assert got["total"] == 3 and got["with_lines"] == 1
+    assert got["by_kind"] == {"rear_end": 1, "merging": 1, "crossing": 1, "other": 0}
+    assert got["places"] == []
+
+
+def test_there_is_no_junction_near_a_point_with_no_place(tmp_path: Path) -> None:
+    pytest.importorskip("sumolib")
+    from mobsim_worker.jobs.road import osm  # noqa: PLC0415 (needs SUMO)
+    from mobsim_worker.jobs.road.network import RoadNet, netconvert  # noqa: PLC0415 (needs SUMO)
+
+    data = osm.merge_tiles(tiles())
+    osm.write(data, str(tmp_path / "streets.osm"))
+    netconvert(str(tmp_path / "streets.osm"), str(tmp_path / "net.net.xml"), str(tmp_path), False, [])
+    net = RoadNet(str(tmp_path / "net.net.xml"))
+    assert net.junction_near(lonlat(1, 1)) is not None
+    for p in [(math.nan, math.nan), (math.inf, 47.0), (8.5, -math.inf)]:
+        assert net.junction_near(p) is None
+
+
+def test_trams_of_two_lines_in_one_conflict_are_counted_in_the_same_order_in_every_process(
+    tmp_path: Path,
+) -> None:
+    # The keys of by_tram_line follow the conflicts, ego's line first, whatever the process's hash seed.
+    out = tmp_path / "ssm.xml"
+    out.write_text(
+        "<SSMLog>"
+        + "".join(
+            f'<conflict begin="{10 * k}.00" end="{10 * k + 5}.00" ego="{e}" foe="{f}">'
+            f'<minTTC time="{10 * k + 1}" position="8.5,47.1" type="2" value="1.0" speed="5"/></conflict>'
+            for k, (e, f) in enumerate([("tB", "tA"), ("tC", "tD")], start=1)
+        )
+        + "</SSMLog>"
+    )
+    trams = {"tA": "Alder", "tB": "Birch", "tC": "Cedar", "tD": "Dogwood"}
+    code = (
+        "import json, sys; from mobsim_worker.jobs.road import sim; "
+        "got = sim.read_conflicts(sys.argv[1], sim.ConflictLimits(1.5, 3.4, 2.0), "
+        "lambda lon, lat: sim.ConflictPlace('street', 'High Street', 'High Street', (lon, lat)), "
+        "{}, None, json.loads(sys.argv[2])); print(json.dumps(list(got['by_tram_line'])))"
+    )
+    for seed in ("0", "1", "2", "3", "4", "5", "6", "7"):
+        ran = subprocess.run(  # noqa: S603 (this interpreter, fixed arguments)
+            [sys.executable, "-c", code, str(out), json.dumps(trams)],
+            capture_output=True,
+            text=True,
+            env={**os.environ, "PYTHONHASHSEED": seed},
+            check=False,
+            timeout=120,
+        )
+        assert ran.returncode == 0, ran.stderr[-2000:]
+        assert json.loads(ran.stdout) == ["Birch", "Alder", "Cedar", "Dogwood"], f"hash seed {seed}"
 
 
 def test_a_run_gives_the_cars_exhaust_and_counts_conflicts_only_when_asked(tmp_path: Path) -> None:

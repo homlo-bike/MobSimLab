@@ -24,4 +24,12 @@ export const scenariosUiHi: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "हर परिदृश्य के आँकड़े। परिदृश्य प्रोजेक्ट वरीयताओं में संभालें।",
   "scn2.shownTag": "नक्शे पर",
   "scn2.vsShown": "{name} की तुलना में {change}",
+  "scn2.runRow": "पूर्ण सिमुलेशन",
+  "scn2.runOf": "अंतिम रन: {when}",
+  "scn2.runOlder": "चुना गया रन: {when}",
+  "scn2.noRun": "अभी कोई रन नहीं",
+  "scn2.runStale": "रन पुराना",
+  "scn2.run": "चलाएँ",
+  "scn2.runName": "{name} चलाएँ",
+  "scn2.runNote": "“चलाएँ” Sim Lab को इस परिदृश्य के साथ नक्शे पर खोलता है।",
 };

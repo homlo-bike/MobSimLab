@@ -33,7 +33,13 @@ from typing import Any
 
 import structlog
 
-from mobsim_worker.jobs.road.depot_parking import arrange_slots, depot_stop, lane_edge, through_edges
+from mobsim_worker.jobs.road.depot_parking import (
+    MIN_GAP_M,
+    arrange_slots,
+    depot_stop,
+    lane_edge,
+    through_edges,
+)
 from mobsim_worker.jobs.road.messages import Msg, Note, msg, note
 from mobsim_worker.jobs.road.network import NoBusLink, RoadNet
 from mobsim_worker.jobs.road.osm import DepotWays
@@ -942,7 +948,7 @@ def vtype(root: ET.Element, line: Mapping[str, Any]) -> str:
         "width": f"{float(v.get('width_m', 2.55)):.2f}",
         "maxSpeed": f"{max_speed:.2f}",
         **driving_attrs(v, max_speed),
-        "minGap": "2.5",
+        "minGap": f"{MIN_GAP_M}",
         "guiShape": "bus/trolley"
         if energy == "trolleybus"
         else ("bus/flexible" if length > ARTICULATED_M else "bus"),
