@@ -22,11 +22,20 @@ import {
  * and on a drawn track it is placed on, turned along it. Side effects: sets the change's railway and what it made.
  */
 export function addStationChange(ch: Change, ask: Extract<RailEditAsk, { action: "add_station" }>): void {
+  const sides = ask.side_platforms ?? 0;
+  const islands = ask.island_platforms ?? 1;
+  // addStation gives a station with no platforms a side platform, as the editor's Station tool does. An agent
+  // that asked for none is refused instead, as change_station refuses it, so it is never given one it did not
+  // ask for without being told.
+  if ((Math.round(sides) || 0) <= 0 && (Math.round(islands) || 0) <= 0)
+    throw new Error(
+      "a station needs at least one platform: give it side_platforms (1 or 2) or island_platforms (1 or more)",
+    );
   const view = ch.e.build(ch.doc, null);
   const [d, id] = addStation(ch.doc, local(ch, ask.lonlat), {
     level: ask.level ?? "street",
-    sides: ask.side_platforms ?? 0,
-    islands: ask.island_platforms ?? 1,
+    sides,
+    islands,
     platformLength: ask.platform_length_m ?? view.params.platform_length_m ?? 120,
     name: ask.name?.trim() || fallbackStationName(ch.doc),
   });

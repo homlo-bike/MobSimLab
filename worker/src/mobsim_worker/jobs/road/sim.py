@@ -748,8 +748,9 @@ def read_conflicts(
 
     A conflict is an encounter of two vehicles in which the time to collision fell below, the deceleration
     needed to avoid a crash rose above, or the post-encroachment time fell below its limit. It is counted
-    once, at the place of the first measure that passed its limit, as rear-end (one vehicle behind the
-    other), merging (lane change or merge), crossing, or other (oncoming, collision, unknown).
+    once, as the kind of the first measure that passed its limit, as rear-end (one vehicle behind the
+    other), merging (lane change or merge), crossing, or other (oncoming, collision, unknown). It is placed
+    at the first measure that passed its limit and has a position.
 
     Args:
         path: The SSM output file.
@@ -803,15 +804,24 @@ def read_conflicts(
                 at_s = math.nan
             if math.isfinite(at_s) and (parked(ego, at_s) or parked(foe, at_s)):
                 continue
-        hit = (
-            passed(c.find("minTTC"), True, limits.ttc_s)
-            or passed(c.find("maxDRAC"), False, limits.drac_mps2)
-            or passed(c.find("PET"), True, limits.pet_s)
-        )
-        if hit is None:
+        hits = [
+            h
+            for h in (
+                passed(c.find("minTTC"), True, limits.ttc_s),
+                passed(c.find("maxDRAC"), False, limits.drac_mps2),
+                passed(c.find("PET"), True, limits.pet_s),
+            )
+            if h is not None
+        ]
+        if not hits:
             continue
         seen.add(pair)
-        lon, lat, code = hit
+        code = hits[0][2]
+        # Placed at the first measure that passed with a position: SUMO can leave the first one without
+        # one (nan) while a later one has it (review of PR 1128).
+        lon, lat = next(
+            ((h[0], h[1]) for h in hits if math.isfinite(h[0]) and math.isfinite(h[1])), (math.nan, math.nan)
+        )
         kind = _CONFLICT_KINDS.get(code, "other")
         kind = kind if kind in CONFLICT_KINDS else "other"
         total += 1
