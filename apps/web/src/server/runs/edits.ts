@@ -61,9 +61,6 @@ import {
   type StreetLayoutRead,
 } from "../streetLayout";
 import {
-  type FindingsPage,
-  MAX_FINDINGS,
-  pageFindings,
   type RailArea,
   type RailEditAsk,
   type RailEditDone,
@@ -223,43 +220,30 @@ export async function depotEdit(
 
 /**
  * Purpose: the railway tool's checks of the project's saved railway, for an agent, built with the streets under
- * it as the railway tool builds it, so its level crossings are there. Output: null without a railway.
+ * it as the railway tool builds it, so its level crossings are there. Every finding comes back: the API keeps the
+ * checks of a saved railway for a while and gives them in pieces (SYR-B1). Output: null without a railway.
  * Throws when the rail engine was not loaded.
  */
 export async function railwayChecks(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
-  ask: Pick<StageAsk, "scenario"> & { findings?: FindingsPage },
+  ask: Pick<StageAsk, "scenario">,
   api: Pick<CostApi, "heights"> & Partial<TerrainTilesApi> & Partial<Pick<StreetTileApi, "streetTile">>,
 ): Promise<RailwayChecksDone> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   const where = stageOf(docs.scenarios, { scenario: ask.scenario });
-  const r = await withRailRules(docs, () =>
+  return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
       railwayCheck(
         railwayIn((docs.railway ?? null) as Network | null, where.stage, where.base),
         prefs,
         railHeights(api),
-        // Asked for in pieces or filtered: every finding, so the piece and the totals are of all of them.
-        ask.findings ? Infinity : MAX_FINDINGS,
+        Infinity,
         api.streetTile ? (x, y) => api.streetTile!(x, y) : undefined,
       ),
     ),
   );
-  if (!r || !ask.findings) return r;
-  const page = pageFindings(r.findings, ask.findings);
-  const rest = { ...r };
-  delete rest.truncated;
-  return {
-    ...rest,
-    findings: page.findings,
-    findings_page: {
-      total: page.total,
-      from: page.from,
-      ...(page.next_from !== undefined ? { next_from: page.next_from } : {}),
-    },
-  };
 }
 
 /**
@@ -287,12 +271,8 @@ export async function railwayPins(
   );
 }
 
-/** The railway's checks for an agent, with where its findings' piece is when they were asked for in pieces. */
-export type RailwayChecksDone =
-  | (NonNullable<Awaited<ReturnType<typeof railwayCheck>>> & {
-      findings_page?: { total: number; from: number; next_from?: number };
-    })
-  | null;
+/** The railway's checks for an agent, with every finding. */
+export type RailwayChecksDone = Awaited<ReturnType<typeof railwayCheck>>;
 
 /**
  * Purpose: publish the railway's timetable as the railway tool's Publish does, for an agent (`railEdit.ts`), with

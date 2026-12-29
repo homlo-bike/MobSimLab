@@ -197,7 +197,7 @@ export async function buildWithTerrain(
   if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
   if (streets) {
     // The streets under the drawing, for its level crossings, as the railway editor loads them.
-    const r = await addStreetsUnder(engine, view, streets.fetch);
+    const r = await addStreetsUnder(engine, view, streets.fetch, streets.budgetMs);
     if (r.added) view = engine.build(railway, null);
     if (r.failed) streets.failed?.(r.failed);
   }
@@ -207,6 +207,8 @@ export async function buildWithTerrain(
 /** The streets to build a railway with, for its level crossings (streetsUnder.ts). */
 export interface StreetsUnder {
   fetch: StreetTileFetcher;
+  /** How long to keep asking for tiles, ms (none: until each tile has answered). */
+  budgetMs?: number;
   /** Told why some street tiles did not load: the build then has no level crossings there. */
   failed?: (reason: string) => void;
 }
