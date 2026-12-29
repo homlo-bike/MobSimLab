@@ -1,5 +1,5 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { groupsOnMap, OVERLAY_GROUPS, type OverlayGroup } from "./mapLayers";
+import { groupsOnMap, OVERLAY_GROUPS } from "./mapLayers";
 
 /**
  * The map's layer list (Map layers panel): every layer the map can show, one row each, in the order they are
@@ -104,10 +104,6 @@ function streetKindOf(layerId: string): StreetRow | null {
 export const HELPERS = ["buildings", "streets"] as const;
 export type Helper = (typeof HELPERS)[number];
 
-/** The tools' groups that are rows (errors and warnings are marks, not rows of their own). */
-export const TOOL_ROWS = OVERLAY_GROUPS.map((g) => g.id).filter(
-  (g): g is Exclude<OverlayGroup, "errors" | "warnings"> => g !== "errors" && g !== "warnings",
-);
 export const MARKS = ["errors", "warnings"] as const;
 
 /**

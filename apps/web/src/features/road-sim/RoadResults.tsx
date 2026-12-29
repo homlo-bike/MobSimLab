@@ -28,7 +28,7 @@ import { CorridorReport } from "./CorridorReport";
 import { CountReport } from "./CountReport";
 import { roadTables } from "./export";
 import { parquetFile } from "./parquet";
-import { zipFiles } from "../gis-export/formats";
+import { writeZip } from "../gtfs/zip";
 import { download, fileName } from "../schematic/export";
 import { engineErrorText } from "../../i18n/engine";
 import { withUnit } from "../../i18n/units";
@@ -65,7 +65,7 @@ export function ParquetDownload({
       for (const table of roadTables(result, replay))
         files[`${table.name}.parquet`] = parquetFile(table.columns);
       save(
-        new Blob([zipFiles(files) as BlobPart], { type: "application/zip" }),
+        new Blob([writeZip(files) as BlobPart], { type: "application/zip" }),
         fileName(`${name}-parquet`, "zip"),
       );
     } catch (err) {

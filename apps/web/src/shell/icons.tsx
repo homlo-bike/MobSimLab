@@ -92,11 +92,6 @@ export const UserIcon = (p: P) => (
     <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
   </Icon>
 );
-export const SlidersIcon = (p: P) => (
-  <Icon {...p}>
-    <path d="M4 6h16M4 12h16M4 18h10" />
-  </Icon>
-);
 export const AgentIcon = (p: P) => (
   <Icon {...p}>
     <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4" />
@@ -216,12 +211,6 @@ export const CargoBikeIcon = (p: P) => (
     <circle cx="5" cy="17.5" r="2.5" />
     <circle cx="19" cy="17.5" r="2.5" />
     <path d="M10.5 14h4l4.5 3.5M14.5 14l-1.5-6h2.5M13 8l-1.5-2.5" />
-  </Icon>
-);
-export const BellIcon = (p: P) => (
-  <Icon {...p}>
-    <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" />
-    <path d="M10 20.5a2 2 0 0 0 4 0" />
   </Icon>
 );
 export const UndoIcon = (p: P) => (

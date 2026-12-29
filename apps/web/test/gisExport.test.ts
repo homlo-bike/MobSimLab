@@ -3,7 +3,8 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { geoJson, kml, shapefile, zipFiles } from "../src/features/gis-export/formats";
+import { geoJson, kml, shapefile } from "../src/features/gis-export/formats";
+import { writeZip } from "../src/features/gtfs/zip";
 import { geoPackage } from "../src/features/gis-export/geopackage";
 import { lineLengthM, projectLayers, type Layer, type LonLat } from "../src/features/gis-export/layers";
 import { record, sqliteFile, varint } from "../src/features/gis-export/sqlite";
@@ -256,7 +257,7 @@ describe("GeoJSON, KML and Shapefile", () => {
   });
 
   it("zips binary and text files so they read back", async () => {
-    const zip = zipFiles({ "a.txt": "héllo", "b.bin": new Uint8Array([1, 2, 3]) });
+    const zip = writeZip({ "a.txt": "héllo", "b.bin": new Uint8Array([1, 2, 3]) });
     const back = await readZip(zip, () => true);
     expect(back["a.txt"]).toBe("héllo");
     expect(back["b.bin"]).toHaveLength(3);

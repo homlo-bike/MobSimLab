@@ -373,7 +373,7 @@ export function StripMap({
   // Gradient labels at the middle of each section, moved to a second row where they would overlap.
   const gradRow: number[] = [];
   const lastEnd: number[] = [-Infinity, -Infinity];
-  chart?.gradients.forEach((g, k) => {
+  chart?.gradients.forEach((_, k) => {
     const mid = px((profile!.stationD[k]! + profile!.stationD[k + 1]!) / 2);
     const row = mid - 30 >= lastEnd[0]! ? 0 : mid - 30 >= lastEnd[1]! ? 1 : 0;
     lastEnd[row] = mid + 30;
