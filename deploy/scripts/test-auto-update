@@ -63,11 +63,11 @@ real_timeout=$(command -v timeout)
 printf '#!/usr/bin/env bash\necho "timeout $1" >>"$STUB/calls"\nexec %q "$@"\n' "$real_timeout" >"$tmp/bin/timeout"
 chmod +x "$tmp/bin/timeout"
 # sleep: notes the call and ends the agent turns named in $STUB/turns-end, instead of waiting. The minute between two
-# touches of UPDATING is waited for real.
+# touches of UPDATING becomes one real second.
 real_sleep=$(command -v sleep)
 cat >"$tmp/bin/sleep" <<EOF
 #!/usr/bin/env bash
-[ "\$1" = 60 ] && exec "$real_sleep" 60
+[ "\$1" = 60 ] && exec "$real_sleep" 1
 EOF
 cat >>"$tmp/bin/sleep" <<'EOF'
 echo "sleep $1" >>"$STUB/calls"
@@ -265,6 +265,17 @@ run_check "$old" "0 0 0 0 0 0"; mkdir -p "$tmp/root/-agents/editor-c"; touch "$t
 echo "$tmp/root/-agents/editor-c/turn-running" >"$STUB/turns-end"; MOBSIMLAB_AUTO_UPDATE_TURNS_DIR=-agents go
 expect_call "is read as a folder" "^sleep 20"
 rm -rf "$tmp/root/-agents"
+
+echo "# auto-update killed with SIGKILL during the drain"
+run_check "$old" "0 0 0 0 0 0"; touch "$tmp/root/agents/editor-b/turn-running"
+bash "$script" & pid=$!
+for _ in $(seq 50); do [ -e "$tmp/root/data/updates/UPDATING" ] && break; "$real_sleep" 0.1; done
+[ -e "$tmp/root/data/updates/UPDATING" ] && ok "drains with UPDATING" || bad "no UPDATING during the drain"
+kill -9 "$pid"; wait "$pid" 2>/dev/null || true
+flock -n "$tmp/root/data/updates/.auto-update.lock" true && ok "the lock is free at once" || bad "the lock is still held"
+"$real_sleep" 2.5; rm -f "$tmp/root/data/updates/UPDATING"; "$real_sleep" 2.5
+[ ! -e "$tmp/root/data/updates/UPDATING" ] && ok "the keeper of UPDATING has ended" || bad "UPDATING is still touched"
+rm -f "$tmp/root/agents/editor-b/turn-running"
 
 echo "# MOBSIMLAB_UPDATE_DRAIN_MINUTES=0 and MOBSIMLAB_AUTO_UPDATE_TURNS_DIR"
 run_check "$old" "0 0 0 0 0 0"; touch "$tmp/root/agents/editor-b/turn-running"; MOBSIMLAB_UPDATE_DRAIN_MINUTES=0 go
