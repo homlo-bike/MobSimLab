@@ -75,9 +75,11 @@ export function addTrackChange(ch: Change, ask: Extract<RailEditAsk, { action: "
       const meeting = tracksMeetingAt(ch.doc, end.track, end.end);
       if (meeting.length)
         throw new Error(
-          `the ${end.end} of track ${end.track} is not a free end: track ${meeting.join(" and track ")} already ` +
-            "meets it there. To carry the line on, start from the other end of that track; to branch off, put a " +
-            "switch on a track (add_rail_switch) and start from its free leg",
+          `the ${end.end} of track ${end.track} is not a free end: ` +
+            (meeting.length === 1
+              ? `track ${meeting[0]} already meets it there. To carry the line on, start from the other end of that track`
+              : `tracks ${meeting.join(" and ")} already meet it there. To carry the line on, start from the other end of one of them`) +
+            "; to branch off, put a switch on a track (add_rail_switch) and start from its free leg",
         );
       throw new Error(
         `the ${end.end} of track ${end.track} is not a free end: it is joined to a station, switch or merge`,
