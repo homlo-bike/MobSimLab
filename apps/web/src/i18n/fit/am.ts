@@ -34,4 +34,5 @@ export const fitAm = {
   "fit.carKm": "አማካይ የመኪና ጉዞ",
   "fit.typedHelp": "የSim Lab ሂደቶች በእያንዳንዱ ማቆሚያ በተጻፉት ተሳፋሪዎች ይስተካከላሉ።",
   "fit.remove": "ቆጠራዎችን አስወግድ",
+  "fit.removeConfirm": "ሁሉንም {count} የገቡ ቆጠራዎች ይወገዱ? እንደገና ሊያስገባቸው የሚችለው የAI ወኪል ብቻ ነው።",
 } satisfies FitMessages;

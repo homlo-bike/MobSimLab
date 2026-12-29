@@ -34,4 +34,6 @@ export const fitJa = {
   "fit.carKm": "自動車の平均トリップ",
   "fit.typedHelp": "Sim Lab の実行は、停留所ごとに入力した乗車数に合わせて校正されます。",
   "fit.remove": "カウントを削除",
+  "fit.removeConfirm":
+    "インポートしたカウント {count} 件をすべて削除しますか？再インポートできるのは AI エージェントだけです。",
 } satisfies FitMessages;

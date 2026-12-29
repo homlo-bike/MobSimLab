@@ -356,6 +356,7 @@ export const economicsHa = {
   "dem.csv.badMore":
     "An tsallake layuka {rows} da wasu {more}: kowanne yana buƙatar layi ko tasha, id ko suna, da hawa.",
   "dem.csv.capped": "Ƙididdiga {max} na farko kawai ake adanawa.",
+  "dem.typedCapped": "Gudu yana daidaita da ƙididdiga {max} kawai; an bar masu hawa {count} da aka rubuta.",
   "dem.countsRead": "An karanta ƙididdiga {count} daga {file}.",
   "dem.remove": "Cire",
   "dzone.defaultName": "Yanki {n}",

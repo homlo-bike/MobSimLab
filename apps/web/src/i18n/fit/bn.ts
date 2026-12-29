@@ -34,4 +34,6 @@ export const fitBn = {
   "fit.carKm": "গড় গাড়ি যাত্রা",
   "fit.typedHelp": "Sim Lab-এর রান প্রতিটি স্টপে লেখা ওঠাতে ক্যালিব্রেট হয়।",
   "fit.remove": "গণনা সরান",
+  "fit.removeConfirm":
+    "আমদানি করা সব {count}টি গণনা সরাবেন? শুধু একটি AI এজেন্ট এগুলো আবার আমদানি করতে পারে।",
 } satisfies FitMessages;

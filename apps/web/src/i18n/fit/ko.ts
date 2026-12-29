@@ -34,4 +34,6 @@ export const fitKo = {
   "fit.carKm": "승용차 평균 통행",
   "fit.typedHelp": "Sim Lab 실행은 정류장별로 입력한 승차 인원에 맞춰 보정됩니다.",
   "fit.remove": "계수 삭제",
+  "fit.removeConfirm":
+    "가져온 계수 {count}개를 모두 삭제할까요? 다시 가져올 수 있는 것은 AI 에이전트뿐입니다.",
 } satisfies FitMessages;

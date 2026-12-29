@@ -359,6 +359,7 @@ export const economicsNl = {
   "dem.csv.badMore":
     "Rijen {rows} en {more} meer overgeslagen: elke rij heeft lijn of halte, id of naam en instappers nodig.",
   "dem.csv.capped": "Alleen de eerste {max} tellingen worden bewaard.",
+  "dem.typedCapped": "Runs kalibreren op hoogstens {max} tellingen; {count} ingevulde instappers vallen weg.",
   "dem.countsRead": "{count} tellingen gelezen uit {file}.",
   "dem.remove": "Verwijderen",
   "dzone.defaultName": "Zone {n}",

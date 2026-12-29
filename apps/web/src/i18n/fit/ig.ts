@@ -34,4 +34,6 @@ export const fitIg = {
   "fit.carKm": "Nkezi njem ụgbọala",
   "fit.typedHelp": "Ọsọ Sim Lab na-edozi onwe ha na ndị na-abanye e dere n'ọdụ ọ bụla.",
   "fit.remove": "Wepụ ọnụọgụ",
+  "fit.removeConfirm":
+    "Wepụ ọnụọgụ {count} niile e bubatara? Ọ bụ naanị onye nnọchi AI nwere ike ibubata ha ọzọ.",
 } satisfies FitMessages;

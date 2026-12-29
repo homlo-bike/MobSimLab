@@ -359,6 +359,7 @@ export const economicsEn = {
   "dem.csv.badMore":
     "Rows {rows} and {more} more skipped: each needs line or stop, id or name, and boardings.",
   "dem.csv.capped": "Only the first {max} counts are kept.",
+  "dem.typedCapped": "Runs calibrate to {max} counts at most; {count} typed boardings are left out.",
   "dem.countsRead": "{count} counts read from {file}.",
   "dem.remove": "Remove",
   "dzone.defaultName": "Zone {n}",

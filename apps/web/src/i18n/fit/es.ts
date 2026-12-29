@@ -34,4 +34,6 @@ export const fitEs = {
   "fit.carKm": "Viaje medio en coche",
   "fit.typedHelp": "Las ejecuciones de Sim Lab se calibran con las subidas escritas por parada.",
   "fit.remove": "Quitar conteos",
+  "fit.removeConfirm":
+    "¿Quitar los {count} conteos importados? Solo un agente de IA puede volver a importarlos.",
 } satisfies FitMessages;

@@ -34,4 +34,5 @@ export const fitVi = {
   "fit.carKm": "Chuyến ô tô trung bình",
   "fit.typedHelp": "Các lần chạy Sim Lab hiệu chỉnh theo lượt lên xe đã nhập cho từng điểm dừng.",
   "fit.remove": "Xóa số đếm",
+  "fit.removeConfirm": "Xóa tất cả {count} số đếm đã nhập? Chỉ tác tử AI mới có thể nhập lại chúng.",
 } satisfies FitMessages;

@@ -34,4 +34,6 @@ export const fitYo = {
   "fit.carKm": "Àpapọ̀ ìrìn ọkọ̀",
   "fit.typedHelp": "Àwọn ìṣiṣẹ́ Sim Lab ń ṣàtúnṣe sí àwọn tí ń wọlé tí a kọ fún ibùdó kọ̀ọ̀kan.",
   "fit.remove": "Yọ àwọn ìkàyè kúrò",
+  "fit.removeConfirm":
+    "Ṣé kí a yọ gbogbo ìkà {count} tí a kó wọlé kúrò? Aṣojú AI nìkan ló lè kó wọn wọlé padà.",
 } satisfies FitMessages;

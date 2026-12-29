@@ -34,4 +34,6 @@ export const fitUk = {
   "fit.carKm": "Середня поїздка авто",
   "fit.typedHelp": "Розрахунки Sim Lab калібруються за посадками, введеними для зупинок.",
   "fit.remove": "Видалити підрахунки",
+  "fit.removeConfirm":
+    "Видалити всі імпортовані підрахунки ({count})? Знову імпортувати їх може лише ШІ-агент.",
 } satisfies FitMessages;

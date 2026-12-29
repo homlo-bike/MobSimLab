@@ -18,7 +18,7 @@ import {
 } from "../src/features/demand/bundle";
 import type { Estimate } from "../src/features/benefits/model";
 import { DemandSection } from "../src/features/demand/DemandSection";
-import { observedForRun, parseCountsCsv } from "../src/features/demand/Calibration";
+import { observedForRun, parseCountsCsv, typedStopCounts } from "../src/features/demand/Calibration";
 import {
   demandRidership,
   demandStopBoardings,
@@ -889,5 +889,18 @@ describe("demand model calibration", () => {
         { kind: "stop", id: "Harbour", value: 120 },
       ],
     });
+    // A stop counted by its id, or by its name in other case and spacing, keeps the count.
+    expect(
+      typedStopCounts(
+        {
+          counts: [
+            { kind: "stop", id: "S123", value: 250 },
+            { kind: "stop", id: "old  town", value: 80 },
+          ],
+        },
+        { Central: 300, "Old Town": 90, Harbour: 120 },
+        { S123: "Central" },
+      ),
+    ).toEqual([{ kind: "stop", id: "Harbour", value: 120 }]);
   });
 });

@@ -363,6 +363,8 @@ export const economicsIt = {
   "dem.csv.badMore":
     "Righe {rows} e altre {more} saltate: ognuna richiede linea o fermata, id o nome, e salite.",
   "dem.csv.capped": "Vengono mantenuti solo i primi {max} conteggi.",
+  "dem.typedCapped":
+    "Le esecuzioni si calibrano su {max} conteggi al massimo; {count} salite inserite restano fuori.",
   "dem.countsRead": "{count} conteggi letti da {file}.",
   "dem.remove": "Rimuovi",
   "dzone.defaultName": "Zona {n}",

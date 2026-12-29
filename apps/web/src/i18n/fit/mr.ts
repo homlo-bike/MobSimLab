@@ -34,4 +34,6 @@ export const fitMr = {
   "fit.carKm": "सरासरी कार प्रवास",
   "fit.typedHelp": "Sim Lab चे रन प्रत्येक थांब्यासाठी लिहिलेल्या चढणाऱ्यांवर कॅलिब्रेट होतात.",
   "fit.remove": "मोजण्या काढा",
+  "fit.removeConfirm":
+    "आयात केलेल्या सर्व {count} मोजण्या काढायच्या? फक्त AI एजंट त्या पुन्हा आयात करू शकतो.",
 } satisfies FitMessages;

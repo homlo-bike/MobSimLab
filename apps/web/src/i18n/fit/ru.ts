@@ -34,4 +34,6 @@ export const fitRu = {
   "fit.carKm": "Средняя поездка на авто",
   "fit.typedHelp": "Расчёты Sim Lab калибруются по посадкам, введённым для остановок.",
   "fit.remove": "Удалить подсчёты",
+  "fit.removeConfirm":
+    "Удалить все импортированные подсчёты ({count})? Снова импортировать их может только ИИ-агент.",
 } satisfies FitMessages;

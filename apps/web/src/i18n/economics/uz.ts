@@ -358,6 +358,8 @@ export const economicsUz = {
   "dem.csv.badMore":
     "{rows} qatorlar va yana {more} ta o‘tkazib yuborildi: har biriga liniya yoki bekat, id yoki nom va chiqishlar kerak.",
   "dem.csv.capped": "Faqat dastlabki {max} ta hisob saqlanadi.",
+  "dem.typedCapped":
+    "Hisoblar ko‘pi bilan {max} ta sanoqqa kalibrlanadi; kiritilgan {count} ta chiqish chetda qoldi.",
   "dem.countsRead": "{file} dan {count} ta hisob o‘qildi.",
   "dem.remove": "Olib tashlash",
   "dzone.defaultName": "Zona {n}",

@@ -364,6 +364,8 @@ export const economicsDe = {
   "dem.csv.badMore":
     "Zeilen {rows} und {more} weitere übersprungen: Jede braucht Linie oder Haltestelle, ID oder Name und Einstiege.",
   "dem.csv.capped": "Nur die ersten {max} Zählungen werden behalten.",
+  "dem.typedCapped":
+    "Läufe kalibrieren auf höchstens {max} Zählungen; {count} eingetragene Einstiege bleiben unberücksichtigt.",
   "dem.countsRead": "{count} Zählungen aus {file} gelesen.",
   "dem.remove": "Entfernen",
   "dzone.defaultName": "Zone {n}",

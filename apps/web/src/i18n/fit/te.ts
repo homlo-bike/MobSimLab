@@ -34,4 +34,6 @@ export const fitTe = {
   "fit.carKm": "సగటు కారు ప్రయాణం",
   "fit.typedHelp": "Sim Lab రన్‌లు ప్రతి స్టాప్‌కు రాసిన ఎక్కేవారికి క్యాలిబ్రేట్ అవుతాయి.",
   "fit.remove": "లెక్కలు తొలగించు",
+  "fit.removeConfirm":
+    "దిగుమతి చేసిన మొత్తం {count} గణనలను తీసివేయాలా? AI ఏజెంట్ మాత్రమే వాటిని మళ్లీ దిగుమతి చేయగలదు.",
 } satisfies FitMessages;

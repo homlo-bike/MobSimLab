@@ -246,7 +246,10 @@ export function FitSection({
           <button
             type="button"
             className="btn min-h-11"
-            onClick={() => saveCounts({ ...(demand?.observed ?? {}), counts: [] })}
+            onClick={() => {
+              if (window.confirm(t("fit.removeConfirm", { count: counts.length })))
+                saveCounts({ ...(demand?.observed ?? {}), counts: [] });
+            }}
           >
             {t("fit.remove")}
           </button>

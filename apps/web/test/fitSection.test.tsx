@@ -70,8 +70,13 @@ describe("the fit report in the Tables tab", () => {
     expect(container.querySelector("input[type=file]")).toBeNull();
     expect(screen.queryByText(/CSV/)).toBeNull();
     expect(screen.getByText(/calibrate to the boardings typed per stop/)).toBeTruthy();
+    const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+    fireEvent.click(screen.getByRole("button", { name: "Remove counts" }));
+    expect(confirm.mock.calls[0]![0]).toContain("Remove all 1 imported counts?");
+    expect(onDemand).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Remove counts" }));
     expect(onDemand.mock.calls[0]![0].observed).toEqual({ meanCarKm: 8, counts: [] });
+    confirm.mockRestore();
   });
 
   it("offers no Remove counts button without saved counts", () => {

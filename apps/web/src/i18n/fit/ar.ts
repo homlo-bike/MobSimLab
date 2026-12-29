@@ -34,4 +34,6 @@ export const fitAr = {
   "fit.carKm": "متوسط رحلة السيارة",
   "fit.typedHelp": "تُعايَر تشغيلات Sim Lab على الصعود المكتوب لكل محطة.",
   "fit.remove": "إزالة العدّات",
+  "fit.removeConfirm":
+    "إزالة كل العدّات المستوردة ({count})؟ لا يستطيع استيرادها من جديد إلا وكيل ذكاء اصطناعي.",
 } satisfies FitMessages;

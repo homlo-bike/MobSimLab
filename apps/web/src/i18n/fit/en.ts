@@ -35,6 +35,7 @@ export const fitEn = {
   "fit.carKm": "Mean car trip",
   "fit.typedHelp": "Sim Lab's runs calibrate to the boardings typed per stop.",
   "fit.remove": "Remove counts",
+  "fit.removeConfirm": "Remove all {count} imported counts? Only an AI agent can import them again.",
 };
 
 /** A language's fit report messages: every key of the English ones. */

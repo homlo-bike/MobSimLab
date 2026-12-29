@@ -342,6 +342,7 @@ export const economicsAm = {
   "dem.csv.badMore":
     "ረድፎች {rows} እና ሌሎች {more} ተዘለዋል፦ እያንዳንዱ መስመር ወይም ማቆሚያ፣ መታወቂያ ወይም ስም፣ እና ተሳፋሪዎች ያስፈልገዋል።",
   "dem.csv.capped": "የመጀመሪያዎቹ {max} ቆጠራዎች ብቻ ይቀመጣሉ።",
+  "dem.typedCapped": "ሂደቶች ቢበዛ በ{max} ቆጠራዎች ይስተካከላሉ፤ {count} የተጻፉ ተሳፋሪዎች ቀርተዋል።",
   "dem.countsRead": "{count} ቆጠራዎች ከ{file} ተነብበዋል።",
   "dem.remove": "አስወግድ",
   "dzone.defaultName": "ዞን {n}",

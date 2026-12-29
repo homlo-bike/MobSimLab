@@ -34,4 +34,6 @@ export const fitTr = {
   "fit.carKm": "Ortalama araç yolculuğu",
   "fit.typedHelp": "Sim Lab çalıştırmaları durak başına yazılan binişlere göre kalibre edilir.",
   "fit.remove": "Sayımları kaldır",
+  "fit.removeConfirm":
+    "İçe aktarılan {count} sayımın tümü kaldırılsın mı? Onları yeniden yalnızca bir yapay zekâ ajanı içe aktarabilir.",
 } satisfies FitMessages;

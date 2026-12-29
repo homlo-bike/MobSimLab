@@ -354,6 +354,7 @@ export const economicsIg = {
   "dem.csv.badMore":
     "Agafere ahịrị {rows} na {more} ndị ọzọ: nke ọ bụla chọrọ ahịrị ma ọ bụ ebe nkwụsị, id ma ọ bụ aha, na ịbanye.",
   "dem.csv.capped": "Ọ bụ naanị ọnụ ọgụgụ {max} mbụ ka a na-echekwa.",
+  "dem.typedCapped": "Ọsọ na-edozi onwe ha na ọnụọgụ {max} kachasị; a hapụrụ ndị na-abanye {count} e dere.",
   "dem.countsRead": "Agụrụ ọnụ ọgụgụ {count} site na {file}.",
   "dem.remove": "Wepụ",
   "dzone.defaultName": "Mpaghara {n}",

@@ -363,6 +363,8 @@ export const economicsUk = {
   "dem.csv.badMore":
     "Пропущено рядки {rows} і ще {more}: кожному потрібні лінія або зупинка, id або назва й посадки.",
   "dem.csv.capped": "Зберігаються лише перші {max} підрахунків.",
+  "dem.typedCapped":
+    "Розрахунки калібруються щонайбільше за {max} підрахунками; {count} введених посадок не враховано.",
   "dem.countsRead": "Прочитано підрахунків із {file}: {count}.",
   "dem.remove": "Видалити",
   "dzone.defaultName": "Зона {n}",

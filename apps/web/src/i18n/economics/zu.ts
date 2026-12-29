@@ -362,6 +362,8 @@ export const economicsZu = {
   "dem.csv.badMore":
     "Imigqa {rows} nemigqa eyengeziwe engu-{more} iweqiwe: ngamunye udinga umzila noma isiteshi, i-id noma igama, nokugibela.",
   "dem.csv.capped": "Kugcinwa izibalo ezingu-{max} zokuqala kuphela.",
+  "dem.typedCapped":
+    "Ukusebenza kulinganiswa nezibalo ezingu-{max} kuphela; abagibelayo abangu-{count} ababhaliwe bashiywe ngaphandle.",
   "dem.countsRead": "Izibalo ezingu-{count} zifundwe kusuka ku-{file}.",
   "dem.remove": "Susa",
   "dzone.defaultName": "Indawo {n}",

@@ -34,4 +34,6 @@ export const fitZu = {
   "fit.carKm": "Uhambo lwemoto olumaphakathi",
   "fit.typedHelp": "Ukusebenza kwe-Sim Lab kulinganiswa nabagibelayo ababhalwe esitobhini ngasinye.",
   "fit.remove": "Susa izibalo",
+  "fit.removeConfirm":
+    "Susa zonke izibalo ezingu-{count} ezingenisiwe? Umenzeli we-AI kuphela ongaphinde azingenise.",
 } satisfies FitMessages;

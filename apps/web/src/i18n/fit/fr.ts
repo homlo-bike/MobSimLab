@@ -34,4 +34,6 @@ export const fitFr = {
   "fit.carKm": "Trajet moyen en voiture",
   "fit.typedHelp": "Les calculs de Sim Lab se calibrent sur les montées saisies par arrêt.",
   "fit.remove": "Retirer les comptages",
+  "fit.removeConfirm":
+    "Retirer les {count} comptages importés ? Seul un agent IA peut les importer à nouveau.",
 } satisfies FitMessages;

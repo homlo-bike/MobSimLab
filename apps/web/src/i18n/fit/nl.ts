@@ -34,4 +34,6 @@ export const fitNl = {
   "fit.carKm": "Gemiddelde autorit",
   "fit.typedHelp": "Runs in Sim Lab kalibreren op de ingevulde instappers per halte.",
   "fit.remove": "Tellingen verwijderen",
+  "fit.removeConfirm":
+    "Alle {count} geïmporteerde tellingen verwijderen? Alleen een AI-agent kan ze opnieuw importeren.",
 } satisfies FitMessages;

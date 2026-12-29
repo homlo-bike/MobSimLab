@@ -34,4 +34,6 @@ export const fitUz = {
   "fit.carKm": "O'rtacha avtomobil safari",
   "fit.typedHelp": "Sim Lab hisoblari har bir bekat uchun kiritilgan chiqishlarga kalibrlanadi.",
   "fit.remove": "Sanoqlarni o'chirish",
+  "fit.removeConfirm":
+    "Import qilingan barcha {count} ta sanoq o‘chirilsinmi? Ularni qayta faqat AI agent import qila oladi.",
 } satisfies FitMessages;

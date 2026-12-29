@@ -35,4 +35,6 @@ export const fitDe = {
   "fit.carKm": "Mittlere Autofahrt",
   "fit.typedHelp": "Die Läufe in Sim Lab kalibrieren auf die je Haltestelle eingetragenen Einstiege.",
   "fit.remove": "Zählungen entfernen",
+  "fit.removeConfirm":
+    "Alle {count} importierten Zählungen entfernen? Nur ein KI-Agent kann sie erneut importieren.",
 } satisfies FitMessages;

@@ -357,6 +357,8 @@ export const economicsVi = {
   "dem.csv.badMore":
     "Đã bỏ qua các hàng {rows} và {more} hàng nữa: mỗi hàng cần tuyến hoặc điểm dừng, id hoặc tên, và lượt lên.",
   "dem.csv.capped": "Chỉ giữ {max} số đếm đầu tiên.",
+  "dem.typedCapped":
+    "Các lần chạy hiệu chỉnh theo tối đa {max} số đếm; {count} lượt lên xe đã nhập bị bỏ qua.",
   "dem.countsRead": "Đã đọc {count} số đếm từ {file}.",
   "dem.remove": "Xóa",
   "dzone.defaultName": "Vùng {n}",

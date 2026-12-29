@@ -34,4 +34,6 @@ export const fitSw = {
   "fit.carKm": "Wastani wa safari ya gari",
   "fit.typedHelp": "Mizunguko ya Sim Lab hurekebishwa kwa wanaopanda walioandikwa kwa kila kituo.",
   "fit.remove": "Ondoa hesabu",
+  "fit.removeConfirm":
+    "Ondoa hesabu zote {count} zilizoingizwa? Ni wakala wa AI pekee anayeweza kuziingiza tena.",
 } satisfies FitMessages;

@@ -34,4 +34,6 @@ export const fitUr = {
   "fit.carKm": "کار کا اوسط سفر",
   "fit.typedHelp": "Sim Lab کے رن ہر اسٹاپ کے لکھے گئے سوار ہونے والوں پر کیلیبریٹ ہوتے ہیں۔",
   "fit.remove": "گنتیاں ہٹائیں",
+  "fit.removeConfirm":
+    "درآمد کی گئی تمام {count} گنتیاں ہٹائیں؟ صرف ایک AI ایجنٹ انہیں دوبارہ درآمد کر سکتا ہے۔",
 } satisfies FitMessages;

@@ -349,6 +349,8 @@ export const economicsJa = {
   "dem.csv.badMore":
     "{rows}行と他{more}行をスキップしました。各行に路線または停留所、IDまたは名前、乗車数が必要です。",
   "dem.csv.capped": "最初の {max} 件の計数のみ保持します。",
+  "dem.typedCapped":
+    "実行の校正に使えるカウントは最大 {max} 件です。入力した乗車数のうち {count} 件は使われません。",
   "dem.countsRead": "{file} から {count} 件の計数を読み込みました。",
   "dem.remove": "削除",
   "dzone.defaultName": "ゾーン {n}",

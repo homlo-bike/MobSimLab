@@ -34,4 +34,6 @@ export const fitPt = {
   "fit.carKm": "Viagem média de carro",
   "fit.typedHelp": "As execuções do Sim Lab são calibradas pelos embarques digitados por paragem.",
   "fit.remove": "Remover contagens",
+  "fit.removeConfirm":
+    "Remover todas as {count} contagens importadas? Só um agente de IA pode importá-las de novo.",
 } satisfies FitMessages;

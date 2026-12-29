@@ -34,4 +34,6 @@ export const fitPl = {
   "fit.carKm": "Średnia podróż autem",
   "fit.typedHelp": "Przebiegi Sim Lab kalibrują się do wsiadających wpisanych dla przystanków.",
   "fit.remove": "Usuń pomiary",
+  "fit.removeConfirm":
+    "Usunąć wszystkie {count} zaimportowane pomiary? Tylko agent AI może je zaimportować ponownie.",
 } satisfies FitMessages;

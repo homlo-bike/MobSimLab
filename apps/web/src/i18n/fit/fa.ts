@@ -34,4 +34,6 @@ export const fitFa = {
   "fit.carKm": "میانگین سفر خودرو",
   "fit.typedHelp": "اجراهای Sim Lab بر سوار شدن‌های واردشده برای هر ایستگاه کالیبره می‌شوند.",
   "fit.remove": "حذف شمارش‌ها",
+  "fit.removeConfirm":
+    "همه {count} شمارش واردشده حذف شوند؟ فقط یک عامل هوش مصنوعی می‌تواند دوباره آن‌ها را وارد کند.",
 } satisfies FitMessages;

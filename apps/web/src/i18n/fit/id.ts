@@ -34,4 +34,6 @@ export const fitId = {
   "fit.carKm": "Rata-rata perjalanan mobil",
   "fit.typedHelp": "Proses Sim Lab dikalibrasi terhadap naik penumpang yang diisi per halte.",
   "fit.remove": "Hapus hitungan",
+  "fit.removeConfirm":
+    "Hapus semua {count} hitungan yang diimpor? Hanya agen AI yang dapat mengimpornya lagi.",
 } satisfies FitMessages;

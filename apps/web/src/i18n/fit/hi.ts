@@ -34,4 +34,6 @@ export const fitHi = {
   "fit.carKm": "औसत कार यात्रा",
   "fit.typedHelp": "Sim Lab के रन हर स्टॉप की लिखी गई चढ़ाई पर कैलिब्रेट होते हैं।",
   "fit.remove": "गिनतियाँ हटाएँ",
+  "fit.removeConfirm":
+    "सभी {count} आयात की गई गिनतियाँ हटाएँ? केवल एक AI एजेंट इन्हें फिर से आयात कर सकता है।",
 } satisfies FitMessages;

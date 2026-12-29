@@ -34,4 +34,6 @@ export const fitHa = {
   "fit.carKm": "Matsakaicin tafiyar mota",
   "fit.typedHelp": "Gudun Sim Lab yana daidaita da masu hawa da aka rubuta a kowace tasha.",
   "fit.remove": "Cire ƙididdiga",
+  "fit.removeConfirm":
+    "A cire duk ƙididdiga {count} da aka shigo da su? Wakilin AI ne kawai zai iya sake shigo da su.",
 } satisfies FitMessages;

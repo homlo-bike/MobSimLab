@@ -34,4 +34,6 @@ export const fitIt = {
   "fit.carKm": "Viaggio medio in auto",
   "fit.typedHelp": "Le esecuzioni di Sim Lab si calibrano sulle salite inserite per fermata.",
   "fit.remove": "Rimuovi conteggi",
+  "fit.removeConfirm":
+    "Rimuovere tutti i {count} conteggi importati? Solo un agente IA può importarli di nuovo.",
 } satisfies FitMessages;

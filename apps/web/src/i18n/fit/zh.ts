@@ -34,4 +34,5 @@ export const fitZh = {
   "fit.carKm": "平均汽车出行距离",
   "fit.typedHelp": "Sim Lab 的运行会按各站点填写的上车人数校准。",
   "fit.remove": "删除计数",
+  "fit.removeConfirm": "要删除全部 {count} 个导入的计数吗？只有 AI 智能体可以再次导入它们。",
 } satisfies FitMessages;
