@@ -107,6 +107,7 @@ function service(jobs: unknown, answer: (sql: string) => unknown[] = () => []) {
     finished: new Map(),
     sweep: null,
     followSweep: { timer: null },
+    followers: new Map(),
     followTimers: new Map(),
     dirs: { uploads: join(tmpdir(), "msl-no-uploads") },
     db: fakeDb(answer),

@@ -22,6 +22,7 @@ export type AreaFollowHost = Pick<
   | "jobs"
   | "followArea"
   | "followHeights"
+  | "followers"
   | "planFollow"
   | "followTimers"
   | "followSweep"
@@ -58,7 +59,9 @@ export async function planFollow(
   try {
     const { rows } = await sql<{ has: boolean }>`
       SELECT EXISTS (SELECT 1 FROM geo.import WHERE project_id = ${projectId} AND kind IN ('osm', 'dem')
-        AND status = 'done') AS has`.execute(host.db);
+        AND status = 'done')
+        OR EXISTS (SELECT 1 FROM geo.population_layer WHERE project_id = ${projectId} AND source = 'worldpop'
+          AND status = 'ready') AS has`.execute(host.db);
     if (!rows[0]?.has) return;
     const delay = Math.max(0, inMs);
     // A follow planned soon (an area change, the sweep) takes the place of one planned later (the end of a grace):
@@ -98,13 +101,18 @@ export async function planFollow(
  * again. Throws only on the queue (it tries once more).
  */
 export async function follow(host: AreaFollowHost, projectId: string, rethrow = false): Promise<void> {
-  // Streets and heights follow apart: one that fails leaves the other done.
+  // Streets, heights and the other followers (population) follow apart: one that fails leaves the others done.
   let failed: unknown = null;
   let next: Date | null = null;
-  for (const [what, run] of [
+  const runs: [string, () => Promise<{ nextDropAt: Date | null } | null>][] = [
     ["streets", () => host.followArea(projectId)],
     ["heights", () => host.followHeights(projectId)],
-  ] as const) {
+    ...[...host.followers].map(([what, f]): [string, () => ReturnType<typeof f>] => [
+      what,
+      () => f(projectId),
+    ]),
+  ];
+  for (const [what, run] of runs) {
     try {
       const at = (await run())?.nextDropAt ?? null;
       if (at && (!next || at < next)) next = at;
@@ -126,8 +134,12 @@ export async function projectsToFollow(host: AreaFollowHost, now = new Date()): 
 }
 
 /** Purpose: the imports `projectsToFollow` finds, as their project and kind. */
-async function followsDue(host: AreaFollowHost, now: Date): Promise<{ id: string; kind: "osm" | "dem" }[]> {
-  const { rows } = await sql<{ id: string; kind: "osm" | "dem" }>`
+async function followsDue(
+  host: AreaFollowHost,
+  now: Date,
+): Promise<{ id: string; kind: "osm" | "dem" | "population" }[]> {
+  const graceStart = new Date(now.getTime() - FREED_GRACE_MS);
+  const { rows } = await sql<{ id: string; kind: "osm" | "dem" | "population" }>`
     SELECT i.project_id AS id, i.kind
     FROM geo.import i JOIN project.project p ON p.id = i.project_id
     WHERE i.kind IN ('osm', 'dem') AND i.status = 'done' AND p.deleted_at IS NULL
@@ -137,9 +149,22 @@ async function followsDue(host: AreaFollowHost, now: Date): Promise<{ id: string
         (i.options -> 'area') IS DISTINCT FROM
           (CASE WHEN p.area_mode = 'auto' THEN p.auto_area_polygons ELSE p.area_polygons END)
         OR EXISTS (SELECT 1 FROM geo.osm_tile t WHERE t.import_id = i.id
-          AND t.freed_at <= ${new Date(now.getTime() - FREED_GRACE_MS)})
+          AND t.freed_at <= ${graceStart})
         OR EXISTS (SELECT 1 FROM geo.dem_tile t WHERE t.import_id = i.id
-          AND t.freed_at <= ${new Date(now.getTime() - FREED_GRACE_MS)}))`.execute(host.db);
+          AND t.freed_at <= ${graceStart}))
+    UNION ALL
+    -- The WorldPop layers downloaded for the area (population/population-follow.ts), with no import running.
+    SELECT l.project_id AS id, 'population' AS kind
+    FROM geo.population_layer l JOIN project.project p ON p.id = l.project_id
+    WHERE l.source = 'worldpop' AND l.kind = 'grid' AND l.status = 'ready' AND (l.options ->> 'auto') = 'true'
+      AND p.deleted_at IS NULL
+      AND NOT EXISTS (SELECT 1 FROM geo.population_layer b WHERE b.project_id = l.project_id
+        AND b.status = 'importing')
+      AND (
+        (l.options -> 'area') IS DISTINCT FROM
+          (CASE WHEN p.area_mode = 'auto' THEN p.auto_area_polygons ELSE p.area_polygons END)
+        OR EXISTS (SELECT 1 FROM jsonb_array_elements(coalesce(l.options -> 'polygons', '[]'::jsonb)) h
+          WHERE (h ->> 'freedAt')::timestamptz <= ${graceStart}))`.execute(host.db);
   return rows;
 }
 
@@ -150,7 +175,11 @@ async function followsDue(host: AreaFollowHost, now: Date): Promise<{ id: string
  */
 export async function sweepFollows(host: AreaFollowHost): Promise<void> {
   try {
-    const limit = { osm: dataLimits().osmMaxAreaKm2, dem: dataLimits().demMaxAreaKm2 };
+    const limit = {
+      osm: dataLimits().osmMaxAreaKm2,
+      dem: dataLimits().demMaxAreaKm2,
+      population: dataLimits().populationMaxAreaKm2,
+    };
     const planned = new Set<string>();
     for (const { id, kind } of await followsDue(host, new Date())) {
       if (planned.has(id)) continue;
