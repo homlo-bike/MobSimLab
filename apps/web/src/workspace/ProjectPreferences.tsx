@@ -18,7 +18,8 @@ import { calendarFrom, withCalendar, withCountryMoved } from "./calendar";
 import { DELAY_PREFS, MAX_DELAY_SHARE, type PreferencesDoc, prefValue, withPref } from "./preferences";
 import { can, type Project, type ProjectsApi } from "../projects/api";
 import { ModePicker } from "../projects/ProjectDialogs";
-import { lastSection } from "./prefsSection";
+import { focusWhenShown } from "./linkFocus";
+import { focusOnShow, lastSection } from "./prefsSection";
 import { ReasonField } from "./ReasonField";
 import { CustomRulesSection, DesignRulesSection } from "./DesignRules";
 import { ScenariosSection } from "../features/scenarios/ScenariosSection";
@@ -649,6 +650,23 @@ function PreferencesLayout({
     const first = groupSections(g)[0];
     if (first) choose(first.id);
   };
+  // Opened from a link in another tab: the section it names takes keyboard focus, at its heading when it has one.
+  // The section's box is scrolled to (its scroll margin keeps it clear of the sticky navigation on phones).
+  const shownId = useRef(current?.id);
+  shownId.current = current?.id;
+  useEffect(() => {
+    if (!focusOnShow.has(projectId)) return;
+    return focusWhenShown(
+      () => {
+        const body = shownId.current ? bodies.current.get(shownId.current) : undefined;
+        if (!body) return null;
+        const scroll = body.parentElement ?? body;
+        return { focus: body.querySelector<HTMLElement>("h2, h3") ?? body, scroll };
+      },
+      undefined,
+      () => focusOnShow.delete(projectId),
+    );
+  }, [projectId]);
   useEffect(() => {
     if (!showSection) return;
     showSection.current = (id: string) => {

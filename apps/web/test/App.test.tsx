@@ -57,6 +57,7 @@ import type { Me } from "../src/session/api";
 import { APP_BUILD, APP_VERSION } from "../src/shell/about";
 import { parseRoute, routePath } from "../src/shell/route";
 import { resetStaleToken, watchStaleToken } from "../src/session/staleToken";
+import { wantPopulation } from "../src/workspace/linkFocus";
 
 const signedOut: Me = { instance: { mode: "open", name: "MobSimLab" }, signInAvailable: true };
 const owner: Me = {
@@ -624,6 +625,8 @@ describe("projects home", () => {
         "Project area",
       ),
     );
+    // Keyboard focus moves to the section's heading, not left on the button that is gone.
+    await waitFor(() => expect(document.activeElement?.id).toBe("pp-area"));
   });
 
   it("keeps Viewers from creating projects", async () => {
@@ -1386,6 +1389,34 @@ describe("project workspace, as a whole", () => {
     window.history.replaceState(null, "", `/projects/${NEW}/create`);
     render(<App />);
     expect(await screen.findByRole("complementary", { name: "Depots" }, { timeout: 5000 })).toBeTruthy();
+  });
+
+  it("brings the Population panel into view with focus when a link asked for it", async () => {
+    stubApi(owner, {
+      [`GET /api/projects/${P1}/drawings`]: { drawings: {} },
+      [`GET /api/projects/${P1}/population`]: {
+        area: null,
+        areaKm2: null,
+        layers: [],
+        choices: {
+          worldpopYears: { first: 2015, last: 2030 },
+          ghslEpochs: [2020],
+          ghslResolutions: ["3ss"],
+          maxUploadMb: 50,
+          maxAreaKm2: 10_000,
+          maxFeatures: 100_000,
+        },
+      },
+    });
+    window.history.replaceState(null, "", `/projects/${P1}/gis`);
+    render(<App />);
+    const regions = await screen.findByRole("tab", { name: "Regions" }, { timeout: 5000 });
+    // What "Open GIS › Population" in Suggest lines does before it shows the Regions view.
+    wantPopulation();
+    fireEvent.click(regions);
+    await waitFor(() => expect(document.activeElement?.textContent).toBe("Population used by the project"), {
+      timeout: 5000,
+    });
   });
 
   it("suggests placing a depot once a street line is saved and the project has none", async () => {
