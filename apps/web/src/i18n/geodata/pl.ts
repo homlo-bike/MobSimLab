@@ -12,6 +12,8 @@ export const geodataPl = {
   "data.imported": "Zaimportowano {date}",
   "data.dataDate": "dane z {date}",
   "data.outside": "Rysunek wychodzi teraz poza zaimportowany obszar. Odśwież, aby zaimportować nowy obszar.",
+  "data.tiles":
+    "Pobrano {held} z {needed} kafelków mapy obszaru. Reszta jest czytana online, dopóki nie zostanie pobrana.",
   "data.mainRoadsOnly":
     "W {n} częściach obszaru o pełnej szczegółowości zaimportowane dane mapy mają tylko drogi główne: {list}. Zaimportuj tam pełniejszy plik.",
   "data.method": "Pobierz dane z",

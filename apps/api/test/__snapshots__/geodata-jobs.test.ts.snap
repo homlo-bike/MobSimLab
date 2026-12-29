@@ -3956,6 +3956,7 @@ exports[`import panel status (status) > answers a project with no area > status 
       "status": "done",
     },
     "matchesDrawing": false,
+    "tiles": null,
   },
   "suggestedMethod": "overpass",
 }
@@ -3974,6 +3975,12 @@ exports[`import panel status (status) > gives the current and latest import of e
       "11111111-1111-4111-8111-111111111111",
     ],
     "sql": "SELECT * FROM geo.import WHERE project_id = $1 ORDER BY created_at DESC LIMIT 30",
+  },
+  {
+    "params": [
+      "osm-done",
+    ],
+    "sql": "SELECT x, y, detail FROM geo.osm_tile WHERE import_id = $1",
   },
 ]
 `;
@@ -4329,6 +4336,10 @@ exports[`import panel status (status) > gives the current and latest import of e
       "status": "running",
     },
     "matchesDrawing": false,
+    "tiles": {
+      "held": 4,
+      "needed": 4,
+    },
   },
   "suggestedMethod": "overpass",
 }
@@ -4409,6 +4420,7 @@ exports[`import panel status (status) > suggests Geofabrik when the largest poly
       "current": null,
       "latest": null,
       "matchesDrawing": false,
+      "tiles": null,
     },
     "suggestedMethod": "geofabrik",
   },
@@ -4485,6 +4497,7 @@ exports[`import panel status (status) > suggests Geofabrik when the largest poly
       "current": null,
       "latest": null,
       "matchesDrawing": false,
+      "tiles": null,
     },
     "suggestedMethod": "overpass",
   },
@@ -4561,6 +4574,7 @@ exports[`import panel status (status) > suggests Geofabrik when the largest poly
       "current": null,
       "latest": null,
       "matchesDrawing": false,
+      "tiles": null,
     },
     "suggestedMethod": "overpass",
   },

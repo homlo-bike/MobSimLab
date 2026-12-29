@@ -13,6 +13,8 @@ export const geodataIg = {
   "data.dataDate": "data nke {date}",
   "data.outside":
     "Ihe osise ahụ agafeela mpaghara ebubatara ugbu a. Mee ka ọ dị ọhụrụ iji bubata mpaghara ọhụrụ.",
+  "data.tiles":
+    "Ebudatara {held} n'ime taịl maapụ {needed} nke mpaghara ahụ. A na-agụ ndị fọdụrụ n'ịntanetị ruo mgbe ebudatara ha.",
   "data.mainRoadsOnly":
     "N’akụkụ {n} nke mpaghara zuru ezu, data maapụ ebubatara nwere naanị okporo ụzọ ndị bụ isi: {list}. Bubata faịlụ zuru ezu karị ebe ahụ.",
   "data.method": "Nweta data site na",

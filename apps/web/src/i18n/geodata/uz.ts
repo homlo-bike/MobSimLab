@@ -13,6 +13,8 @@ export const geodataUz = {
   "data.dataDate": "{date} holatidagi maʼlumot",
   "data.outside":
     "Chizma endi import qilingan hududdan chiqib ketmoqda. Yangi hududni import qilish uchun yangilang.",
+  "data.tiles":
+    "Hududning {needed} ta xarita plitkasidan {held} tasi yuklab olindi. Qolgani yuklab olinguncha onlayn o‘qiladi.",
   "data.mainRoadsOnly":
     "To‘liq tafsilotli hududning {n} qismida import qilingan xarita ma’lumotlarida faqat asosiy yo‘llar bor: {list}. U yerda to‘liqroq faylni import qiling.",
   "data.method": "Maʼlumotni qayerdan olish",

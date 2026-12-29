@@ -12,6 +12,8 @@ export const geodataEs = {
   "data.imported": "Importado {date}",
   "data.dataDate": "datos del {date}",
   "data.outside": "El dibujo ya sale de la zona importada. Actualiza para importar la zona nueva.",
+  "data.tiles":
+    "Descargado para {held} de las {needed} teselas de mapa de la zona. El resto se lee en línea hasta descargarlo.",
   "data.mainRoadsOnly":
     "En {n} partes del área con detalle completo, los datos de mapa importados solo tienen carreteras principales: {list}. Importe allí un archivo más completo.",
   "data.method": "Obtener los datos de",

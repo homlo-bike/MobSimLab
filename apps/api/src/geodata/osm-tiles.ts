@@ -183,6 +183,25 @@ export async function followArea(
   polygons: readonly AreaPolygon[],
   now = new Date(),
 ): Promise<FollowOutcome> {
+  // Taken before the tiles are read, so a follow never works from the tiles another is changing.
+  if (following.has(projectId))
+    throw new Error(`The map data of project ${projectId} is already following its area`);
+  following.add(projectId);
+  try {
+    return await followHeld(host, run, projectId, polygons, now);
+  } finally {
+    following.delete(projectId);
+  }
+}
+
+/** Purpose: `followArea` once its project is taken. */
+async function followHeld(
+  host: OsmTilesHost,
+  run: ImportRun,
+  projectId: string,
+  polygons: readonly AreaPolygon[],
+  now: Date,
+): Promise<FollowOutcome> {
   const held = await heldTiles(host.db, run.id, importPolygons(run));
   const change: TileChange = tileChange(held, areaTiles(polygons), now);
   const outcome: FollowOutcome = {
@@ -195,10 +214,14 @@ export async function followArea(
     removed: {},
     nextDropAt: change.nextDropAt,
   };
-  if (!tilesChange(change)) return outcome;
-  if (following.has(projectId))
-    throw new Error(`The map data of project ${projectId} is already following its area`);
-  following.add(projectId);
+  if (!tilesChange(change)) {
+    // An edit inside the tiles held: the import still records the area it follows, as status and the sweep read it.
+    if (JSON.stringify(importPolygons(run)) !== JSON.stringify(polygons))
+      await sql`
+        UPDATE geo.import SET options = jsonb_set(options, '{area}', ${JSON.stringify(polygons)}::jsonb)
+        WHERE id = ${run.id}`.execute(host.db);
+    return outcome;
+  }
   const extract = host.extractPath(projectId, run.id);
   const work = join(host.dirs.work, `${run.id}-follow`);
   const regionFiles: string[] = [];
@@ -253,7 +276,6 @@ export async function followArea(
     host.changed(projectId);
     return outcome;
   } finally {
-    following.delete(projectId);
     for (const f of regionFiles) host.geofabrik.release(f);
     // The import is done whatever happened: its record shows no step under way.
     await sql`UPDATE geo.import SET progress = '{}'::jsonb WHERE id = ${run.id}`

@@ -13,6 +13,8 @@ export const geodataNl = {
   "data.dataDate": "gegevens van {date}",
   "data.outside":
     "De tekening reikt nu buiten het geïmporteerde gebied. Vernieuw om het nieuwe gebied te importeren.",
+  "data.tiles":
+    "Gedownload voor {held} van de {needed} kaarttegels van het gebied. De rest wordt online gelezen tot die is opgehaald.",
   "data.mainRoadsOnly":
     "In {n} delen van het gebied met volledig detail hebben de geïmporteerde kaartgegevens alleen hoofdwegen: {list}. Importeer daar een completer bestand.",
   "data.method": "Gegevens ophalen uit",

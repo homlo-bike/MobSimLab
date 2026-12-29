@@ -56,6 +56,8 @@ export interface ImportPair {
   current: ImportRun | null;
   latest: ImportRun | null;
   coversDrawing?: boolean;
+  /** OpenStreetMap: how many of the map tiles the area needs the import holds (it follows the area tile by tile). */
+  tiles?: { held: number; needed: number } | null;
 }
 
 /** What `GET /api/projects/:id/geodata` answers. */
