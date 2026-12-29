@@ -42,7 +42,7 @@ while true; do
   rm -f "$mark"
   sleep 20
 done
-(while sleep 60; do touch "$mark" 2>/dev/null || exit; done) & keeper=$!
+(while sleep 60 && kill -0 $$ 2>/dev/null; do touch "$mark" 2>/dev/null || exit; done) & keeper=$!
 # ... run the turn ...
 kill "$keeper"
 rm -f "$mark"

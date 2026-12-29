@@ -101,7 +101,7 @@ log() {
 
 wait_minutes() {
   [ "$once" = 1 ] && exit 0
-  sleep "$(($1 * 60))"
+  sleep "$(($1 * 60))" 7>&-
 }
 
 # Sets busy (a number, 0 = quiet), runs (open simulation runs, imports and background jobs) and busy_why (what was
@@ -143,7 +143,7 @@ prebuild() {
   src=$(mktemp -d)
   git archive "$sha" | tar -x -C "$src" \
     && timeout "${build_min}m" docker build --network host -f "$src/deploy/Dockerfile" \
-         --build-arg MOBSIMLAB_BUILD="$described" -t "$image" "$src" >"data/updates/prebuild-$short.log" 2>&1 && ok=0
+         --build-arg MOBSIMLAB_BUILD="$described" -t "$image" "$src" >"data/updates/prebuild-$short.log" 2>&1 7>&- && ok=0
   rm -rf "$src"
   return $ok
 }
@@ -191,8 +191,11 @@ turns_running() {
 start_updating() {
   touch "$UPDATING"
   (
+    # Not holding this script's lock, and ending within a minute of this script (inside the subshell $$ is still
+    # the script's own number), also when it is killed with SIGKILL and its EXIT trap cannot run.
+    exec 7>&-
     trap 'kill "$s" 2>/dev/null; exit 0' TERM
-    while touch "$UPDATING" 2>/dev/null; do sleep 60 & s=$!; wait "$s"; done
+    while kill -0 "$$" 2>/dev/null && touch "$UPDATING" 2>/dev/null; do sleep 60 & s=$!; wait "$s"; done
   ) </dev/null >/dev/null 2>&1 &
   updating_pid=$!
   trap 'stop_updating' EXIT
@@ -209,7 +212,7 @@ drain_turns() {
   local t0 n
   t0=$(date +%s)
   while n=$(turns_running) && [ "$n" != 0 ] && [ $(($(date +%s) - t0)) -lt $((drain_min * 60)) ]; do
-    sleep 20
+    sleep 20 7>&-
   done
   log "checkpoint: $n agent turns still running after $(($(date +%s) - t0)) s; switching"
 }
@@ -226,7 +229,7 @@ run_update() {
     start_updating
     drain_turns
   fi
-  MOBSIMLAB_UPDATE_HOLD_FOR_RUNS=1 deploy/scripts/update >/dev/null 2>&1
+  MOBSIMLAB_UPDATE_HOLD_FOR_RUNS=1 deploy/scripts/update >/dev/null 2>&1 7>&-
   stop_updating
   trap - EXIT
   log "update ended: $(head -1 data/updates/status 2>/dev/null)"
