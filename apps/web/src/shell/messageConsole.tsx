@@ -506,7 +506,7 @@ const PHONE_MAX_SHARE = 0.4;
 /**
  * The most on a phone with the Agents tab open: the chat needs its filter, a few messages and the box to write,
  * which do not fit in the share above, so the map keeps a quarter while the person chats, and the console is at
- * least 24rem tall (or that share) however short it was left.
+ * least 24rem tall (or that share) however short it was left; on wider screens at least 16rem (or 85%).
  */
 const PHONE_CHAT_MAX_SHARE = 0.75;
 const PHONE_WIDTH = 640;
@@ -668,7 +668,7 @@ export function MessageConsole({
       ref={box}
       aria-label={t("console.title")}
       data-testid="message-console"
-      className={`relative flex shrink-0 flex-col border-t border-slate-300 bg-white ${!open ? "" : chatOpen ? "max-h-[75%] min-h-[min(24rem,75%)] sm:max-h-[85%] sm:min-h-0" : "max-h-[40%] sm:max-h-[85%]"}`}
+      className={`relative flex shrink-0 flex-col border-t border-slate-300 bg-white ${!open ? "" : chatOpen ? "max-h-[75%] min-h-[min(24rem,75%)] sm:max-h-[85%] sm:min-h-[min(16rem,85%)]" : "max-h-[40%] sm:max-h-[85%]"}`}
       style={open ? { height } : undefined}
     >
       {open && (

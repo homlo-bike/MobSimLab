@@ -321,7 +321,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
               type="button"
               role="tab"
               aria-selected={channel === a.id}
-              className="max-w-48 flex-none truncate"
+              className="bidi-name max-w-48 flex-none truncate sm:max-w-none"
               title={a.name}
               onClick={() => setChannel(a.id)}
               data-testid="agent-chat-agent"
@@ -370,7 +370,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
         aria-live="polite"
         aria-label={current ? current.name : t("agentChat.all")}
         data-testid="agent-chat"
-        className="m-0 min-h-0 flex-1 list-none overflow-y-auto p-0 text-[13px]"
+        className="m-0 min-h-16 flex-1 list-none overflow-y-auto p-0 text-[13px]"
       >
         {chat.hasOlder && (
           <li className="px-3 py-1 text-center">
