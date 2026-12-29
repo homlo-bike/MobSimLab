@@ -9,7 +9,8 @@ import { pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
 import { ServiceUnavailableException } from "@nestjs/common";
 import { wasmDir } from "../../agents/wasm";
-import { CallerGoneError, callerGoneSignal } from "../../agents/agent-call";
+import { agentCall, CallerGoneError, callerGoneSignal } from "../../agents/agent-call";
+import { cpuBudget } from "../../geodata/osm-tools";
 
 /**
  * The Simulator tab's runs and the Tables tab's calculations as the page makes them, made on the server for agents
@@ -129,7 +130,7 @@ export function projectRunsBuilt(): boolean {
  * Output: what it returns. Throws when the bundle is missing, the build failed or took too long, or
  * {@link CallerGoneError} when the agent the build is for hung up (the thread is stopped).
  */
-export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): Promise<T> {
+export async function buildInThread<T>(fn: string, args: unknown[], data: DataCall): Promise<T> {
   const dir = projectRunsDir();
   const bundle = join(dir, BUNDLE);
   if (!existsSync(bundle))
@@ -138,7 +139,92 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
     );
   // An agent that hung up waits for nothing: no build starts for it, and one running stops with its change.
   const gone = callerGoneSignal();
-  if (gone?.aborted) return Promise.reject(new CallerGoneError());
+  if (gone?.aborted) throw new CallerGoneError();
+  const release = await buildTurn(agentCall()?.connectionId ?? "", gone);
+  try {
+    return await runBuild<T>(bundle, dir, fn, args, data, gone);
+  } finally {
+    release();
+  }
+}
+
+/**
+ * How many builds run at once: one core fewer than the server has, at least 2. Each build is a thread that keeps a
+ * core busy for seconds to minutes; nine agents' builds at once (Syria, 29 Dec: 200 to 570% CPU) left the API and
+ * every page waiting, and each build slower. `MOBSIMLAB_AGENT_BUILDS` sets another number; tests set `slots`.
+ */
+export const buildSlots = {
+  slots:
+    Number(process.env.MOBSIMLAB_AGENT_BUILDS) > 0
+      ? Number(process.env.MOBSIMLAB_AGENT_BUILDS)
+      : Math.max(2, cpuBudget() - 1),
+};
+
+/** Builds running now, and the builds waiting for a turn by whose they are (agent connection, or "" for others). */
+let running = 0;
+const waiting = new Map<string, (() => void)[]>();
+
+/**
+ * Purpose: wait for a turn to build. Turns go round the agents that wait, one build each, so an agent that asks for
+ * many builds at once waits behind its own and not in front of the others'.
+ * Inputs: whose build it is; the signal that its agent hung up (it then stops waiting). Output: the function that
+ * gives the turn back, called once the build ended. Throws {@link CallerGoneError} when the agent hung up first.
+ */
+export function buildTurn(owner: string, gone: AbortSignal | undefined): Promise<() => void> {
+  let given = false;
+  const release = () => {
+    if (given) return;
+    given = true;
+    running -= 1;
+    next();
+  };
+  if (running < buildSlots.slots && waiting.size === 0) {
+    running += 1;
+    return Promise.resolve(release);
+  }
+  return new Promise((resolve, reject) => {
+    const start = () => {
+      gone?.removeEventListener("abort", hungUp);
+      running += 1;
+      resolve(release);
+    };
+    const hungUp = () => {
+      const queue = waiting.get(owner);
+      const at = queue?.indexOf(start) ?? -1;
+      if (queue && at >= 0) {
+        queue.splice(at, 1);
+        if (!queue.length) waiting.delete(owner);
+      }
+      reject(new CallerGoneError());
+    };
+    gone?.addEventListener("abort", hungUp, { once: true });
+    const queue = waiting.get(owner);
+    if (queue) queue.push(start);
+    else waiting.set(owner, [start]);
+  });
+}
+
+/** Purpose: give free turns to the builds that wait: the first of the agent waiting longest, which then goes last. */
+function next(): void {
+  while (running < buildSlots.slots && waiting.size) {
+    const [owner, queue] = waiting.entries().next().value as [string, (() => void)[]];
+    const start = queue.shift()!;
+    waiting.delete(owner);
+    // Back at the end of the round with what it still has waiting.
+    if (queue.length) waiting.set(owner, queue);
+    start();
+  }
+}
+
+/** Purpose: the build itself, in a thread of its own (see {@link buildInThread}). */
+function runBuild<T>(
+  bundle: string,
+  dir: string,
+  fn: string,
+  args: unknown[],
+  data: DataCall,
+  gone: AbortSignal | undefined,
+): Promise<T> {
   const t = new Worker(THREAD, {
     eval: true,
     workerData: {
