@@ -198,7 +198,7 @@ export const ha: Messages = {
   "home.bin": "Kwandon shara",
   "home.binNote":
     "Ayyukan da kake da su kuma ka share suna zama a nan na kwanaki 30. Sannan a cire su gaba ɗaya.",
-  "home.binUntil": "Za a cire shi gaba ɗaya a {date}",
+  "home.binUntil": "Za a cire shi gaba ɗaya a {date}.",
   "home.restore": "Dawo da shi",
   "home.restoredNotice": "An dawo da {name}.",
 

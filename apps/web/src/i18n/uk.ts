@@ -198,7 +198,7 @@ export const uk: Messages = {
   "home.deletedNotice": "Переміщено до кошика: {name}.",
   "home.bin": "Кошик",
   "home.binNote": "Ваші проєкти, які ви видалили, зберігаються тут 30 днів. Потім їх буде видалено назавжди.",
-  "home.binUntil": "Буде видалено назавжди {date}",
+  "home.binUntil": "Буде видалено назавжди {date}.",
   "home.restore": "Відновити",
   "home.restoredNotice": "Відновлено: {name}.",
 

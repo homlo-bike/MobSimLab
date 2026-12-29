@@ -199,7 +199,7 @@ export const ig: Messages = {
   "home.bin": "Ihe mkpofu",
   "home.binNote":
     "Ọrụ ndị bụ nke gị nke ị hichapụrụ na-anọ ebe a ụbọchị 30. Mgbe ahụ, a na-ewepụ ha kpamkpam.",
-  "home.binUntil": "A ga-ewepụ ya kpamkpam na {date}",
+  "home.binUntil": "A ga-ewepụ ya kpamkpam na {date}.",
   "home.restore": "Weghachi",
   "home.restoredNotice": "E weghachiri {name}.",
 

@@ -199,7 +199,7 @@ export const mr: Messages = {
   "home.bin": "कचरापेटी",
   "home.binNote":
     "तुमच्या मालकीचे जे प्रकल्प तुम्ही हटवता ते येथे 30 दिवस राहतात. त्यानंतर ते कायमचे काढले जातात.",
-  "home.binUntil": "{date} रोजी कायमचा काढला जाईल",
+  "home.binUntil": "{date} रोजी कायमचा काढला जाईल।",
   "home.restore": "पुनर्संचयित करा",
   "home.restoredNotice": "{name} पुनर्संचयित केला.",
 

@@ -199,7 +199,7 @@ export const nl: Messages = {
   "home.bin": "Prullenbak",
   "home.binNote":
     "Projecten van jou die je verwijdert, blijven hier 30 dagen. Daarna worden ze definitief verwijderd.",
-  "home.binUntil": "Wordt op {date} definitief verwijderd",
+  "home.binUntil": "Wordt op {date} definitief verwijderd.",
   "home.restore": "Herstellen",
   "home.restoredNotice": "{name} hersteld.",
 

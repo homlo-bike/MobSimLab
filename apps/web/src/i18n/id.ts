@@ -198,7 +198,7 @@ export const id: Messages = {
   "home.bin": "Tempat sampah",
   "home.binNote":
     "Proyek milik Anda yang Anda hapus tetap di sini selama 30 hari. Setelah itu proyek dihapus permanen.",
-  "home.binUntil": "Dihapus permanen pada {date}",
+  "home.binUntil": "Dihapus permanen pada {date}.",
   "home.restore": "Pulihkan",
   "home.restoredNotice": "{name} dipulihkan.",
 

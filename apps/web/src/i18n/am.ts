@@ -194,7 +194,7 @@ export const am: Messages = {
   "home.deletedNotice": "{name} ወደ መጣያ ተወስዷል።",
   "home.bin": "መጣያ",
   "home.binNote": "የእርስዎ የሆኑና የሰረዟቸው ፕሮጀክቶች እዚህ ለ30 ቀናት ይቆያሉ። ከዚያም ለዘለቄታው ይወገዳሉ።",
-  "home.binUntil": "በ{date} ለዘለቄታው ይወገዳል",
+  "home.binUntil": "በ{date} ለዘለቄታው ይወገዳል።",
   "home.restore": "መልስ",
   "home.restoredNotice": "{name} ተመልሷል።",
 

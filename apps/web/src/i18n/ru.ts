@@ -197,7 +197,7 @@ export const ru: Messages = {
   "home.deletedNotice": "«{name}» перемещён в корзину.",
   "home.bin": "Корзина",
   "home.binNote": "Ваши проекты, которые вы удалили, хранятся здесь 30 дней. Затем они удаляются навсегда.",
-  "home.binUntil": "Будет удалён навсегда {date}",
+  "home.binUntil": "Будет удалён навсегда {date}.",
   "home.restore": "Восстановить",
   "home.restoredNotice": "«{name}» восстановлен.",
 

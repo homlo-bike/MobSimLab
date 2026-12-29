@@ -196,7 +196,7 @@ export const fa: Messages = {
   "home.bin": "سطل زباله",
   "home.binNote":
     "پروژه‌هایی که مالک آن‌ها هستید و حذفشان می‌کنید 30 روز اینجا می‌مانند و سپس برای همیشه پاک می‌شوند.",
-  "home.binUntil": "در {date} برای همیشه پاک می‌شود",
+  "home.binUntil": "در {date} برای همیشه پاک می‌شود.",
   "home.restore": "بازگرداندن",
   "home.restoredNotice": "{name} بازگردانده شد.",
 

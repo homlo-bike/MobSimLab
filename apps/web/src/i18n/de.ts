@@ -203,7 +203,7 @@ export const de: Messages = {
   "home.bin": "Papierkorb",
   "home.binNote":
     "Projekte, die Ihnen gehören und die Sie löschen, bleiben 30 Tage hier. Danach werden sie endgültig entfernt.",
-  "home.binUntil": "Wird am {date} endgültig entfernt",
+  "home.binUntil": "Wird am {date} endgültig entfernt.",
   "home.restore": "Wiederherstellen",
   "home.restoredNotice": "{name} wiederhergestellt.",
 

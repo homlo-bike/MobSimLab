@@ -194,7 +194,7 @@ export const ar: Messages = {
   "home.deletedNotice": "تم نقل {name} إلى سلة المهملات.",
   "home.bin": "سلة المهملات",
   "home.binNote": "تبقى المشاريع التي تملكها وتحذفها هنا لمدة 30 يومًا، ثم تُزال نهائيًا.",
-  "home.binUntil": "تُزال نهائيًا في {date}",
+  "home.binUntil": "تُزال نهائيًا في {date}.",
   "home.restore": "استعادة",
   "home.restoredNotice": "تمت استعادة {name}.",
 

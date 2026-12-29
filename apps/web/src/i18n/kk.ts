@@ -198,7 +198,7 @@ export const kk: Messages = {
   "home.bin": "Себет",
   "home.binNote":
     "Сізге тиесілі және сіз жойған жобалар мұнда 30 күн сақталады. Содан кейін біржола жойылады.",
-  "home.binUntil": "{date} күні біржола жойылады",
+  "home.binUntil": "{date} күні біржола жойылады.",
   "home.restore": "Қалпына келтіру",
   "home.restoredNotice": "{name} қалпына келтірілді.",
 

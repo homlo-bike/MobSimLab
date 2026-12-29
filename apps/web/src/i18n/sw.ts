@@ -197,7 +197,7 @@ export const sw: Messages = {
   "home.deletedNotice": "{name} imehamishiwa kwenye pipa.",
   "home.bin": "Pipa",
   "home.binNote": "Miradi yako unayoifuta hukaa hapa kwa siku 30. Kisha huondolewa kabisa.",
-  "home.binUntil": "Itaondolewa kabisa tarehe {date}",
+  "home.binUntil": "Itaondolewa kabisa tarehe {date}.",
   "home.restore": "Rejesha",
   "home.restoredNotice": "{name} imerejeshwa.",
 

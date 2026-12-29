@@ -200,7 +200,7 @@ export const uz: Messages = {
   "home.bin": "Savat",
   "home.binNote":
     "Sizga tegishli va siz oʻchirgan loyihalar bu yerda 30 kun saqlanadi. Keyin butunlay oʻchiriladi.",
-  "home.binUntil": "{date} kuni butunlay oʻchiriladi",
+  "home.binUntil": "{date} kuni butunlay oʻchiriladi.",
   "home.restore": "Tiklash",
   "home.restoredNotice": "{name} tiklandi.",
 

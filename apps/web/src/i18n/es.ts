@@ -200,7 +200,7 @@ export const es: Messages = {
   "home.bin": "Papelera",
   "home.binNote":
     "Los proyectos que son tuyos y eliminas se quedan aquí 30 días. Después se eliminan definitivamente.",
-  "home.binUntil": "Se elimina definitivamente el {date}",
+  "home.binUntil": "Se elimina definitivamente el {date}.",
   "home.restore": "Restaurar",
   "home.restoredNotice": "{name} se restauró.",
 

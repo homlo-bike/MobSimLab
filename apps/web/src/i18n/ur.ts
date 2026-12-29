@@ -199,7 +199,7 @@ export const ur: Messages = {
   "home.bin": "کوڑے دان",
   "home.binNote":
     "آپ کے اپنے جو منصوبے آپ حذف کرتے ہیں وہ یہاں 30 دن رہتے ہیں۔ پھر انہیں ہمیشہ کے لیے ہٹا دیا جاتا ہے۔",
-  "home.binUntil": "{date} کو ہمیشہ کے لیے ہٹا دیا جائے گا",
+  "home.binUntil": "{date} کو ہمیشہ کے لیے ہٹا دیا جائے گا۔",
   "home.restore": "بحال کریں",
   "home.restoredNotice": "{name} بحال کر دیا گیا۔",
 

@@ -199,7 +199,7 @@ export const pt: Messages = {
   "home.bin": "Lixeira",
   "home.binNote":
     "Os projetos que são seus e que você exclui ficam aqui por 30 dias. Depois disso, são removidos para sempre.",
-  "home.binUntil": "Será removido para sempre em {date}",
+  "home.binUntil": "Será removido para sempre em {date}.",
   "home.restore": "Restaurar",
   "home.restoredNotice": "{name} foi restaurado.",
 

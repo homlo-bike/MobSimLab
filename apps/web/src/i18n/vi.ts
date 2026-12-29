@@ -197,7 +197,7 @@ export const vi: Messages = {
   "home.deletedNotice": "Đã chuyển {name} vào thùng rác.",
   "home.bin": "Thùng rác",
   "home.binNote": "Các dự án của bạn mà bạn xóa được giữ ở đây 30 ngày. Sau đó chúng bị xóa vĩnh viễn.",
-  "home.binUntil": "Bị xóa vĩnh viễn vào {date}",
+  "home.binUntil": "Bị xóa vĩnh viễn vào {date}.",
   "home.restore": "Khôi phục",
   "home.restoredNotice": "Đã khôi phục {name}.",
 

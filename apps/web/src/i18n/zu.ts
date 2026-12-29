@@ -198,7 +198,7 @@ export const zu: Messages = {
   "home.deletedNotice": "I-{name} iyiswe kumgqomo.",
   "home.bin": "Umgqomo",
   "home.binNote": "Amaphrojekthi akho owasusayo ahlala lapha izinsuku ezingu-30. Bese esuswa unomphela.",
-  "home.binUntil": "Izosuswa unomphela ngo-{date}",
+  "home.binUntil": "Izosuswa unomphela ngo-{date}.",
   "home.restore": "Buyisela",
   "home.restoredNotice": "I-{name} ibuyiselwe.",
 

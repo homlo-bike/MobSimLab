@@ -197,7 +197,7 @@ export const yo: Messages = {
   "home.bin": "Àpò ìdọ̀tí",
   "home.binNote":
     "Àwọn iṣẹ́ àkànṣe tí ó jẹ́ tìrẹ tí o pa rẹ́ máa wà níbí fún ọjọ́ 30. Lẹ́yìn náà a ó yọ wọ́n kúrò pátápátá.",
-  "home.binUntil": "A ó yọ ọ́ kúrò pátápátá ní {date}",
+  "home.binUntil": "A ó yọ ọ́ kúrò pátápátá ní {date}.",
   "home.restore": "Dá padà",
   "home.restoredNotice": "A ti dá {name} padà.",
 

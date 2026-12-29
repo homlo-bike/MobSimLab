@@ -196,7 +196,7 @@ export const en = {
   "home.deletedNotice": "Moved {name} to the bin.",
   "home.bin": "Bin",
   "home.binNote": "Projects you own and delete stay here for 30 days. Then they are removed for good.",
-  "home.binUntil": "Removed for good on {date}",
+  "home.binUntil": "Removed for good on {date}.",
   "home.restore": "Restore",
   "home.restoredNotice": "Restored {name}.",
 

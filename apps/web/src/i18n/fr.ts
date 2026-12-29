@@ -200,7 +200,7 @@ export const fr: Messages = {
   "home.bin": "Corbeille",
   "home.binNote":
     "Les projets dont vous êtes propriétaire et que vous supprimez restent ici 30 jours. Ils sont ensuite supprimés définitivement.",
-  "home.binUntil": "Supprimé définitivement le {date}",
+  "home.binUntil": "Supprimé définitivement le {date}.",
   "home.restore": "Restaurer",
   "home.restoredNotice": "{name} restauré.",
 
