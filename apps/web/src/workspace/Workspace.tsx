@@ -5,7 +5,7 @@ import { useLiveDataNote } from "./useLiveDataNote";
 import { useProjectPlugins } from "./useProjectPlugins";
 import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
-import { runNeedsCalculation, useCalculatedResults } from "./useCalculatedResults";
+import { useCalculatedResults, useRunCalculation } from "./useCalculatedResults";
 import { useScenarioRiders } from "./useScenarioRiders";
 import { useNetworkData } from "./useNetworkData";
 import { useLiveProject } from "./useLiveProject";
@@ -379,6 +379,12 @@ export function Workspace({
     scenario: scenarios.shown,
     baseScenario: scenarios.base,
   });
+  // Run works the results of the scenario shown out when they need it, or once they can be (useRunCalculation).
+  const calculateForRun = useRunCalculation(
+    { ready: calculated.ready, pending: calculated.pending, stale: resultsStale, busy: calcBusy },
+    `${projectId}\u0000${scenarios.shown}`,
+    startCalculation,
+  );
   // Run works the results out (Sim Lab); while it does, its progress, with Cancel.
   const calcBar = calcBusy ? (
     <div className="flex flex-col gap-2">
@@ -966,8 +972,7 @@ export function Workspace({
             usedRidership={usedRidership}
             onCalculate={() => {
               saveRunTimetable();
-              const now = { ready: calculated.ready, pending: calculated.pending, stale: resultsStale };
-              if (runNeedsCalculation({ ...now, busy: calcBusy })) startCalculation();
+              calculateForRun();
             }}
             calcProgress={
               calcBusy ? <CalcProgressBar projectId={projectId} onCancel={cancelCalculation} /> : null
