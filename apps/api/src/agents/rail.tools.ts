@@ -397,7 +397,7 @@ const corners = z
   );
 const findingAt = z
   .strictObject({
-    kind: z.enum(["curve", "gradient", "station_tracks"]),
+    kind: z.enum(["curve", "gradient", "station_tracks", "switch"]),
     track: elementId,
     x: z.number(),
     y: z.number(),
@@ -1711,7 +1711,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       title: "Accept rail finding",
       description:
         "Accept a finding of the railway tool with a reason, as its Checks' Accept does: a tight curve, a stretch " +
-        "steeper than the maximum gradient, or a bay or loop station track. Only findings with an accept field can " +
+        "steeper than the maximum gradient, a bay or loop station track, or a turnout kept on a tight curve. Only " +
+        "findings with an accept field can " +
         "be accepted; pass it as it is. The finding then no longer shows. Owners and Editors.",
       inputSchema: {
         project_id: projectId,
@@ -1733,7 +1734,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       description:
         "Accept many findings of the railway tool at once, each with its reason, as accept_rail_finding does one by " +
         "one, and save the railway once (one new version for all of them). Pass each finding's accept field with " +
-        "its reason. A finding already accepted takes the new reason. Nothing is saved when a track is not there. " +
+        "its reason. A finding already accepted takes the new reason. Nothing is saved when a track or switch is " +
+        "not there. " +
         "Owners and Editors.",
       inputSchema: {
         project_id: projectId,

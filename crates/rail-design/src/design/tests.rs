@@ -646,17 +646,61 @@ fn a_turnout_on_a_gentle_curve_is_a_warning_and_on_a_tight_one_an_error() {
             flip: false,
             pin: None,
         });
-        build(&net, None)
+        let found = build(&net, None)
             .issues
             .into_iter()
-            .find(|i| i.ref_id == Some(2) && i.msg.key.starts_with("rail.switch.on_"))
+            .find(|i| i.ref_id == Some(2) && i.msg.key.starts_with("rail.switch.on_"));
+        (net, found)
     };
-    let gentle = issue(limit * 2.0).expect("a curved turnout is reported");
+    let gentle = issue(limit * 2.0).1.expect("a curved turnout is reported");
     assert_eq!(gentle.msg.key, "rail.switch.on_gentle_curve");
     assert_eq!(gentle.severity, Severity::Warning);
-    let tight = issue(limit * 0.7).expect("a turnout on a tight curve is reported");
+    let (mut net, tight) = issue(limit * 0.7);
+    let tight = tight.expect("a turnout on a tight curve is reported");
     assert_eq!(tight.msg.key, "rail.switch.on_curve");
     assert_eq!(tight.severity, Severity::Error);
+    // A junction kept on the curve by decision (Syria, 29 Dec 2026): accepted with a reason, it is
+    // information, found again by its switch wherever it moved to.
+    use crate::model::{AcceptKind, Accepted};
+    assert_eq!(tight.accept, Some(AcceptKind::Switch));
+    assert!(
+        gentle.accept.is_none(),
+        "a warning on a gentle curve is not accepted"
+    );
+    let place = tight.at.unwrap();
+    let on_curve = |net: &Network| {
+        build(net, None)
+            .issues
+            .into_iter()
+            .find(|i| i.ref_id == Some(2) && i.msg.key == "rail.switch.on_curve")
+            .unwrap()
+    };
+    let accepted = |track: u32, dx: f64| Accepted {
+        kind: AcceptKind::Switch,
+        track,
+        x: place.x + dx,
+        y: place.y,
+        reason: "No straight track near the junction; reduced diverging speed".into(),
+    };
+    net.accepted.push(accepted(2, 0.0));
+    let kept = on_curve(&net);
+    assert_eq!(kept.severity, Severity::Info);
+    assert_eq!(
+        kept.accepted.as_deref(),
+        Some("No straight track near the junction; reduced diverging speed")
+    );
+    net.accepted = vec![accepted(2, 50.0)];
+    assert_eq!(on_curve(&net).severity, Severity::Info);
+    // Another switch's acceptance or the track's does not count.
+    for other in [accepted(3, 0.0), accepted(1, 0.0)] {
+        net.accepted = vec![other];
+        assert_eq!(on_curve(&net).severity, Severity::Error);
+    }
+    net.accepted = vec![Accepted {
+        kind: AcceptKind::Curve,
+        ..accepted(2, 0.0)
+    }];
+    assert_eq!(on_curve(&net).severity, Severity::Error);
 }
 
 #[test]

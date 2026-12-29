@@ -1,3 +1,4 @@
+import { AcceptFindings } from "./AcceptFindings";
 import { useState } from "react";
 import { cleanFeatures, STATION_FEATURES, SymbolPicker } from "../stations/features";
 import { useEngineText } from "../../i18n/engine";
@@ -370,6 +371,12 @@ export function SwitchInspector({ sw, doc, view, actions: a }: Props & { sw: Swi
           </div>
         </>
       )}
+      <AcceptFindings
+        key={`accept-${sw.id}`}
+        doc={doc}
+        issues={view.issues.filter((i) => i.ref_id === sw.id)}
+        setDoc={a.setDoc}
+      />
       <Notes key={sw.id} value={sw.note} onChange={(note) => set((x) => ({ ...x, note }))} />
       <Remove what={t("rail.deleteSwitch")} onClick={() => a.remove(sw.id)} />
     </Section>

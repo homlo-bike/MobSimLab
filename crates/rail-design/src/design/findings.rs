@@ -46,8 +46,12 @@ const ACCEPTED_GRADIENT_M: f64 = 100.0;
 /// moved to another connection point: those are a track spacing apart).
 const ACCEPTED_STATION_TRACKS_M: f64 = 1.0;
 
-/// Purpose: mark the findings a planner may accept (tight curves, steep stretches and track ends on
-/// station tracks nothing leaves at the other end), and turn
+/// The same for a turnout on a curve, m: any place, as the switch's id names the finding. A change to
+/// its track's curves before it can move an unpinned switch by more than any fixed distance.
+const ACCEPTED_SWITCH_M: f64 = f64::INFINITY;
+
+/// Purpose: mark the findings a planner may accept (tight curves, steep stretches, track ends on
+/// station tracks nothing leaves at the other end and turnouts on tight curves), and turn
 /// those they accepted into information carrying their reason.
 /// Side effects: changes `dz.issues`.
 fn apply_accepted(dz: &mut Design) {
@@ -76,6 +80,7 @@ fn apply_accepted(dz: &mut Design) {
         AcceptKind::Curve => 0u8,
         AcceptKind::Gradient => 1,
         AcceptKind::StationTracks => 2,
+        AcceptKind::Switch => 3,
     };
     // The accepted findings by kind and track, in the order they were accepted, each curve with its track's
     // bend nearest to it, found once. Looking that bend up again for every finding and every accepted curve
@@ -98,6 +103,7 @@ fn apply_accepted(dz: &mut Design) {
             | "rail.alignment.radius_below_recommended" => AcceptKind::Curve,
             "rail.terrain.track_climbs" | "rail.terrain.track_falls" => AcceptKind::Gradient,
             "rail.track.station_tracks_end" => AcceptKind::StationTracks,
+            "rail.switch.on_curve" => AcceptKind::Switch,
             _ => continue,
         };
         let (Some(at), Some(id)) = (i.at, i.ref_id) else {
@@ -108,6 +114,7 @@ fn apply_accepted(dz: &mut Design) {
             AcceptKind::Curve => ACCEPTED_CURVE_M,
             AcceptKind::Gradient => ACCEPTED_GRADIENT_M,
             AcceptKind::StationTracks => ACCEPTED_STATION_TRACKS_M,
+            AcceptKind::Switch => ACCEPTED_SWITCH_M,
         };
         let same = |(a, bend): &&Candidate| {
             at.dist(P2::new(a.x, a.y)) <= within

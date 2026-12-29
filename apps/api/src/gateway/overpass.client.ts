@@ -237,11 +237,17 @@ export function overpassPageError(html: string): string {
 }
 
 /** One Overpass server: its queue, retries, deadline and health. */
+/** Failures counted across all servers, so their order is known even within one millisecond. */
+let failures = 0;
+
 class OverpassServer {
   private readonly o: OverpassOptions;
   /** Until when this server is not asked while others may answer: it failed a request a moment ago. */
   private failingUntil = 0;
-  /** When it last failed a request (0: never). */
+  /**
+   * The place of its last failed request among all failures (0: never). Not a time: several servers failing within
+   * one millisecond took the same time, and the one that failed longest ago was then not the one tried (SYR-B3).
+   */
   failingSince = 0;
   /** The requests waiting for their turn, per person ("" for work outside a person's request). */
   private readonly lines = new Map<string, (() => Promise<void>)[]>();
@@ -445,8 +451,8 @@ class OverpassServer {
 
   /** Purpose: note that the server failed a request: others are asked instead for a minute. */
   failed(): void {
-    this.failingSince = Date.now();
-    this.failingUntil = this.failingSince + UNREACHABLE_FOR_MS;
+    this.failingSince = ++failures;
+    this.failingUntil = Date.now() + UNREACHABLE_FOR_MS;
   }
 
   /** Purpose: note that the server answered: it is asked in its place again. */

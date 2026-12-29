@@ -579,6 +579,15 @@ describe("findings", () => {
     await expect(
       change(tight(), {
         action: "accept_findings",
+        findings: [
+          { kind: "curve", track: 9, x: 0, y: 0, reason: "r" },
+          { kind: "switch", track: 1, x: 0, y: 0, reason: "r" },
+        ],
+      }),
+    ).rejects.toThrow(/no track 9 or switch 1; nothing was accepted/);
+    await expect(
+      change(tight(), {
+        action: "accept_findings",
         findings: [{ kind: "curve", track: 1, x: 100, y: 0, reason: " " }],
       }),
     ).rejects.toThrow(/a reason is empty/);

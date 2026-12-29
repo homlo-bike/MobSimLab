@@ -123,6 +123,60 @@ describe("accepting many findings in one change", () => {
     expect(r.summary.errors).toBeLessThan(before!.summary.errors);
   });
 
+  it("accepts a turnout kept on a tight curve, so it counts as information (Syria, SYR-G1)", async () => {
+    // A regional line bending through 300 m, and a junction placed in the middle of the curve.
+    const doc: Network = {
+      origin: ORIGIN,
+      mode: "regional_rail",
+      stations: [],
+      tracks: [
+        {
+          id: 1,
+          name: "",
+          start: { type: "free", x: 0, y: 0 },
+          end: { type: "free", x: 4000, y: 0 },
+          points: [{ x: 2000, y: 400, radius_m: 300 }],
+          tracks: 1,
+          level: "street",
+        } as unknown as Track,
+      ],
+      switches: [],
+    };
+    const placed = await railwayChange(
+      doc,
+      null,
+      { action: "add_switch", kind: "turnout", near: deg(2000, 394) },
+      heights,
+    );
+    const onCurve = (r: { findings: readonly RailFinding[] }) =>
+      r.findings.filter((f) => f.accept?.kind === "switch");
+    const found = onCurve(placed);
+    expect(found).toHaveLength(1);
+    expect(found[0]!.severity).toBe("error");
+    expect(found[0]!.accept).toMatchObject({ kind: "switch", track: placed.made });
+    const r = await railwayChange(
+      placed.doc,
+      null,
+      {
+        action: "accept_findings",
+        findings: [{ ...found[0]!.accept!, reason: "junction kept at 40 km/h" }],
+      },
+      heights,
+    );
+    expect(r.doc.accepted).toEqual([expect.objectContaining({ kind: "switch", track: placed.made })]);
+    expect(onCurve(r)).toEqual([]);
+    expect(r.summary.errors).toBe(placed.summary.errors - 1);
+    // A switch that is not there is named as one.
+    await expect(
+      railwayChange(
+        placed.doc,
+        null,
+        { action: "accept_findings", findings: [{ kind: "switch", track: 99, x: 0, y: 0, reason: "r" }] },
+        heights,
+      ),
+    ).rejects.toThrow("the railway has no switch 99; nothing was accepted");
+  });
+
   it("refuses the whole change when a track is not there or a reason is empty", async () => {
     await expect(
       railwayChange(

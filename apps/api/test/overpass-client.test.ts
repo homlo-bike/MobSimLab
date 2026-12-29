@@ -264,6 +264,8 @@ describe("Overpass servers (B093)", () => {
       asked.push(new URL(url).host);
       return up && url === C ? new Response("ok", { status: 200 }) : new Response("busy", { status: 502 });
     }) as unknown as typeof fetch;
+    // Every failure within one millisecond, as on a fast CI runner: the order they failed in still counts.
+    const now = vi.spyOn(Date, "now").mockReturnValue(Date.now());
     const c = new OverpassClient({ endpoints: [A, B, C], fetchImpl, minIntervalMs: 0, backoffMs: [1] });
     await expect(c.run("Q")).rejects.toThrow(/No OpenStreetMap Overpass server answered/);
     expect(asked).toEqual(["a.test", "b.test", "c.test", "c.test"]);
@@ -276,6 +278,7 @@ describe("Overpass servers (B093)", () => {
     await expect(c.run("Q")).rejects.toThrow();
     expect(await c.run("Q")).toBe("ok");
     expect(asked).toEqual(["b.test", "b.test", "c.test"]);
+    now.mockRestore();
   });
 
   it("still tries a server that failed a moment ago, last, when the others fail now", async () => {

@@ -66,6 +66,25 @@ describe("accepting findings one by one", () => {
     expect(next.accepted?.map((a) => a.reason)).toEqual(["terrain beside a cutting", "new"]);
   });
 
+  it("keeps a switch's acceptance while the switch is drawn, and forgets it once it is gone", () => {
+    const junction = { kind: "switch", track: 5, x: 50, y: 0 } as const;
+    const withSwitch: Network = {
+      ...tight(),
+      switches: [
+        { id: 5, kind: "turnout", track: 1, s: 50, element: "e", side: 1, direction: 1, flip: false },
+      ],
+    };
+    const doc = acceptFinding(withSwitch, junction, "kept on the curve");
+    // Not a track id, yet kept; the same switch found again takes the new reason.
+    const again = acceptFinding(doc, { ...junction, x: 90 }, "again");
+    expect(again.accepted?.map((a) => a.reason)).toEqual(["again"]);
+    // A curve finding of track 5 is not the switch's.
+    expect(acceptFinding(doc, { ...junction, kind: "curve", track: 1 }, "curve").accepted).toHaveLength(2);
+    // Once the switch is deleted, the next acceptance drops it.
+    const gone = acceptFinding({ ...doc, switches: [] }, { kind: "curve", track: 1, x: 0, y: 0 }, "c");
+    expect(gone.accepted?.map((a) => a.kind)).toEqual(["curve"]);
+  });
+
   it("keeps a bay track's acceptance apart from the next connection point's", () => {
     const bay = { kind: "station_tracks", track: 1, x: 0, y: 0 } as const;
     const doc = acceptFinding(tight(), bay, "bay platform");

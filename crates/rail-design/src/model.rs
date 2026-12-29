@@ -170,6 +170,9 @@ pub enum AcceptKind {
     /// A running track on station tracks no track leaves at the other end: a bay or loop track
     /// the planner meant.
     StationTracks,
+    /// A turnout on a curve tighter than its turnout allows, kept there by decision at the speed it
+    /// allows (Syria, 29 Dec 2026: junctions on curves with no straight track near them).
+    Switch,
 }
 
 /// A finding the planner accepted, found again by its track and place.
@@ -177,7 +180,7 @@ pub enum AcceptKind {
 pub struct Accepted {
     /// Kind of finding.
     pub kind: AcceptKind,
-    /// The track it is about.
+    /// The track it is about; for a switch finding, the switch.
     pub track: u32,
     /// Where the finding was, local metres east.
     pub x: f64,
