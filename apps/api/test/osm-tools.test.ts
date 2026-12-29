@@ -3,7 +3,14 @@ import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "nod
 import { availableParallelism, tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { OsmTools, TOOL_NICE, cpuBudget, osm2pgsqlProcesses, runTool } from "../src/geodata/osm-tools";
+import {
+  OsmTools,
+  TOOL_NICE,
+  cpuBudget,
+  oldestFirst,
+  osm2pgsqlProcesses,
+  runTool,
+} from "../src/geodata/osm-tools";
 
 const hasOsmium = (() => {
   try {
@@ -52,6 +59,85 @@ describe.skipIf(!hasOsmium)("street tiles cut from a project's extract", () => {
     expect(copies).toHaveLength(1);
     expect(copies[0]!.endsWith(".osm.pbf")).toBe(true);
     expect(existsSync(join(dir, copies[0]!))).toBe(true);
+  });
+});
+
+describe.skipIf(!hasOsmium)(
+  "merging country files that hold different versions of an object (SYR-B6)",
+  () => {
+    const dir = mkdtempSync(join(tmpdir(), "msl-osm-merge-"));
+    afterAll(() => rmSync(dir, { recursive: true, force: true }));
+    // Two countries cut on different days: both reach node 2 (same version) and relation 9, a timezone boundary,
+    // which was edited in between.
+    const country = (name: string, body: string) => {
+      const xml = join(dir, `${name}.osm`);
+      writeFileSync(xml, `<?xml version="1.0"?><osm version="0.6" generator="test">${body}</osm>`);
+      const pbf = join(dir, `${name}.osm.pbf`);
+      execFileSync("osmium", ["cat", "--overwrite", "-o", pbf, xml]);
+      return pbf;
+    };
+    const older = country(
+      "older",
+      `<node id="1" version="1" lat="33.5" lon="36.3"/><node id="2" version="3" lat="33.6" lon="36.4"/>
+     <relation id="9" version="4"><member type="node" ref="1" role=""/><tag k="name" v="old"/></relation>`,
+    );
+    const newer = country(
+      "newer",
+      `<node id="2" version="3" lat="33.6" lon="36.4"/><node id="3" version="1" lat="34.4" lon="40.9"/>
+     <relation id="9" version="5"><member type="node" ref="3" role=""/><tag k="name" v="new"/></relation>`,
+    );
+    const objects = (file: string) =>
+      [
+        ...execFileSync("osmium", ["cat", "-f", "osm", "-o", "-", file])
+          .toString()
+          .matchAll(/<(node|way|relation) id="(\d+)" version="(\d+)"/g),
+      ].map((m) => `${m[1]} ${m[2]} v${m[3]}`);
+
+    it("osmium merge alone keeps both versions, so osm2pgsql would refuse the file", () => {
+      const out = join(dir, "plain.osm.pbf");
+      execFileSync("osmium", ["merge", "--overwrite", "-o", out, older, newer]);
+      expect(objects(out).filter((o) => o.startsWith("relation 9"))).toHaveLength(2);
+    });
+
+    it("writes each object once, the last file's copy, and leaves no work files", async () => {
+      const out = join(dir, "merged.osm.pbf");
+      await new OsmTools(60_000).mergeNewest([older, newer], out);
+      expect(objects(out)).toEqual(["node 1 v1", "node 2 v3", "node 3 v1", "relation 9 v5"]);
+      // osm2pgsql's own check: every object once, in order.
+      execFileSync("osmium", ["fileinfo", "-e", out]);
+      expect(readdirSync(dir).filter((f) => f.startsWith(".merge-"))).toEqual([]);
+    });
+
+    it("keeps the newest copy across three files given oldest first", async () => {
+      const newest = country(
+        "newest",
+        `<relation id="9" version="6"><member type="node" ref="3" role=""/><tag k="name" v="newest"/></relation>`,
+      );
+      const stamps = new Map([
+        [older, "2026-12-20T21:00:00Z"],
+        [newest, "2026-12-28T21:00:00Z"],
+        [newer, "2026-12-24T21:00:00Z"],
+      ]);
+      const out = join(dir, "three.osm.pbf");
+      await new OsmTools(60_000).mergeNewest(oldestFirst([newest, older, newer], stamps), out);
+      expect(objects(out)).toEqual(["node 1 v1", "node 2 v3", "node 3 v1", "relation 9 v6"]);
+    });
+  },
+);
+
+describe("ordering files for a merge", () => {
+  it("puts the oldest data first, files without a date before any, and keeps the order of equal dates", () => {
+    const stamps = new Map([
+      ["syria", "2026-12-28T21:00:00Z"],
+      ["iraq", "2026-12-27T21:00:00Z"],
+      ["jordan", "2026-12-28T21:00:00Z"],
+    ]);
+    expect(oldestFirst(["syria", "upload", "iraq", "jordan"], stamps)).toEqual([
+      "upload",
+      "iraq",
+      "syria",
+      "jordan",
+    ]);
   });
 });
 

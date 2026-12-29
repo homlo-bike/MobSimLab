@@ -18,6 +18,7 @@ import { OSM_TABLES, check, importPolygons, mark } from "./import-rows";
 import { OverpassError } from "../gateway/overpass.client";
 import { type OsmImportHost, cutToArea, loadIntoDatabase, overpassExtract } from "./osm-import";
 import { SharedDataStore } from "./shared-data";
+import { oldestFirst } from "./osm-tools";
 import { regionsFor, type ImportStartHost } from "./start";
 
 /**
@@ -121,6 +122,7 @@ async function fetchPolygons(
   }
   const held: string[] = [];
   const parts: string[] = [];
+  const stamps = new Map<string, string>();
   for (const [i, region] of (await regionsFor(host as unknown as ImportStartHost, [...polygons])).entries()) {
     check(host, run.id);
     const got = await host.geofabrik.download(region, () => undefined, host.aborts.get(run.id)?.signal);
@@ -128,9 +130,11 @@ async function fetchPolygons(
     const part = join(work, `region-${i}.osm.pbf`);
     await cutToArea(host, got.path, polygons, work, part);
     parts.push(part);
+    const stamp = await host.tools.dataTimestamp(got.path);
+    if (stamp) stamps.set(part, stamp);
   }
   if (parts.length === 1) await rename(parts[0]!, out);
-  else await host.tools.merge(parts, out);
+  else await host.tools.mergeNewest(oldestFirst(parts, stamps), out);
   return held;
 }
 
@@ -239,10 +243,8 @@ async function followHeld(
       outcome.added = await loadIntoDatabase(host, run, projectId, part, run.options.planned === true, {
         replaceHeld: true,
       });
-      // The extract takes the added data; an object in both keeps the newer copy.
-      const rest = join(work, "rest.osm.pbf");
-      await host.tools.removeIds(extract, part, rest);
-      await host.tools.merge([rest, part], join(work, "merged.osm.pbf"));
+      // The extract takes the added data; an object in both keeps the added (newer) copy.
+      await host.tools.mergeNewest([extract, part], join(work, "merged.osm.pbf"));
       await rename(join(work, "merged.osm.pbf"), extract);
       extractChanged = true;
     }

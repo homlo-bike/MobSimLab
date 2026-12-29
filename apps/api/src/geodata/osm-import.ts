@@ -14,6 +14,7 @@ import type { GeodataService, ImportRun } from "./geodata.service";
 import { type ImportRowsHost, OSM_TABLES, check, finish, importPolygons, mark } from "./import-rows";
 import { mainRoadsOnlyTiles } from "./main-roads";
 import { fetchArea } from "./overpass-import";
+import { oldestFirst } from "./osm-tools";
 
 /**
  * The OpenStreetMap import (GeodataService): an Overpass read of the area tile by tile, the Geofabrik regions it
@@ -157,6 +158,8 @@ export async function osmJob(
       // One download per region (a project across a border needs one per country), each cut to the polygons.
       const parts: string[] = [];
       const stamps: string[] = [];
+      // The data date of each part, by its path: the parts are merged oldest first, so newest copies win.
+      const partStamps = new Map<string, string>();
       const from: string[] = [];
       const missingRegions: string[] = [];
       let fellBack = false;
@@ -202,7 +205,10 @@ export async function osmJob(
         await cutToArea(host, source, polygons, work, part);
         parts.push(part);
         const stamp = await host.tools.dataTimestamp(source);
-        if (stamp) stamps.push(stamp);
+        if (stamp) {
+          stamps.push(stamp);
+          partStamps.set(part, stamp);
+        }
       }
       if (!fellBack) {
         if (!parts.length)
@@ -214,7 +220,7 @@ export async function osmJob(
         if (missingRegions.length)
           stats.missing = missingRegions.map((r) => ({ piece: "osm_region", name: r }));
         if (parts.length === 1) await rename(parts[0]!, area);
-        else await host.tools.merge(parts, area);
+        else await host.tools.mergeNewest(oldestFirst(parts, partStamps), area);
         stamps.sort();
         dataTimestamp = stamps[0] ?? null;
         via = extractVia(

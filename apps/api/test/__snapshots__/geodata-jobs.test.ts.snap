@@ -2399,12 +2399,12 @@ exports[`OpenStreetMap import job (osmJob) > merges two regions, names each serv
   {
     "args": [
       [
-        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/part-0.osm.pbf",
         "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/part-1.osm.pbf",
+        "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/part-0.osm.pbf",
       ],
       "<data>/case/geodata/work/22222222-2222-4222-8222-222222222222/area.osm.pbf",
     ],
-    "call": "osmium.merge",
+    "call": "osmium.mergeNewest",
   },
   {
     "params": [
