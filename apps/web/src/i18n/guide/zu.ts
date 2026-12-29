@@ -54,7 +54,7 @@ export const guideZu: Guide = [
     body: [
       "Khetha **Umzila kajantshi** ukudweba imizila yomahamba-phambili, ujantshi olula, isitimela sangaphansi komhlaba, sasemakhaya, sezifunda, sasemadolobheni nesisheshayo kakhulu ngesilinganiso: iziteshi, izitimela, izishintshi nezindawo zokuweqa.",
       "Qala ngokukhetha indlela yokuthutha: ububanzi bethrekhi, ibanga phakathi kwamathrekhi, ibanga lokugoba, izimambuka, isivinini namapulatifomu kuphuma lapho. Dweba iziteshi, bese ojantshi phakathi kwazo, uphinde wengeze izishintshi lapho imizila ihlangana khona. Umhleli ucwaninga umdwebo ngemithetho yokuklama yendlela yokuthutha ngenkathi usebenza futhi ukhombisa ubude nomthambeka eduze kwesitimela.",
-      "Imizila yesevisi ihamba phezu komzila wesitimela: nika ngamunye izitobhi, isitimela nesikhawu, bese ucindezela **Qalisa ukulingisa** ku-Sim Lab, ehlela isimiso sayo. Isilingisi, Uhlelo namaThebula kufunda imizila ehleliwe.",
+      "Imizila yesevisi ihamba phezu komzila wesitimela: nika ngamunye izitobhi, isitimela nesikhawu, bese ucindezela **Qalisa ukulingisa** ku-Sim Lab, ehlela isimiso sayo. I-Sim Lab, Uhlelo namaThebula kufunda imizila ehleliwe.",
       "Amanye amathuluzi ezengezo zephrojekthi, njengesikebhe somshini wentambo, isikebhe noma ibhayisikili lempahla, avela eduze kwe-Umzila womgwaqo ne-Umzila kajantshi.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideZu: Guide = [
       "**Hlola uhlelo** iqhuba iphrojekthi kuseva: **Ukulingisa okuphelele** kuyo yonke iminyaka yokulingisa, noma **Isikhathi esisodwa** losuku. Maka okufanele kubalwe: **Thola umthamo omkhulu**, **Ukulinganisa kwabagibeli**, **Lingisa izikhathi eziphezulu zomgwaqo** (imigqa yasemigwaqweni ethrafikini, isuka emadepho futhi ibuyele) kanye no-**Bala ukungqubuzana kwezimoto**.",
       "Ikhonsoli yemilayezo ibonisa isinyathelo ngasinye njengoba siqhuba; bese ubuka ukudlalwa kabusha ebalazweni. Iminyaka yokulingisa isethwa ku-**Okuthandwayo**, **Ikhalenda neminyaka**.",
       "**Isikhathi sohambo A → B** ihlela uhambo olusuka emnyango kuya emnyango kunethiwekhi yakho ngemva kokuthi ukulingisa okugcwele sekuqhubile: chofoza u-A, bese u-B, ukhethe **Suka ngo-** noma **Fika ngaphambi kuka-**.",
-      "Ukuqhuba kugcinwa ngaphansi kwe-**Ukulingisa okugciniwe** kanye nesimo esikuqhubile, ukuze abanye bakuvule. AmaThebula athatha inani labagibeli ekulingiseni okugcwele kokugcina okune-**Ukulinganisa kwabagibeli**.",
+      "Ukuqhuba kugcinwa ngaphansi kwe-**Ukulingisa okugciniwe** kanye nesimo esikuqhubile, ukuze abanye bakuvule. AmaThebula athatha inani labagibeli ekulingiseni okugcwele kokugcina okune-**Ukulinganisa kwabagibeli**. Ukuze usebenzise okudala, cindezela **Bonisa kumaThebula** ngaphansi kwakho.",
     ],
   },
   {

@@ -306,8 +306,9 @@ export const editorsJa = {
   "rail.netcheck.failed": "ネットワーク検査に失敗しました：{error}",
   "rail.netcheck.layer2": "系統の運行",
   "rail.netcheck.layer3": "容量",
-  "rail.line.published": "前回の実行のダイヤ：{lines} · {trips}。シミュレーター → 経路検索で乗車できます。",
-  "rail.run.saved": "ダイヤを保存しました：{trips}。シミュレーター → 経路検索で乗車できます。",
+  "rail.line.published":
+    "前回の実行のダイヤ：{lines} · {trips}。Sim Lab の「所要時間 A → B」で乗車できます。",
+  "rail.run.saved": "ダイヤを保存しました：{trips}。Sim Lab の「所要時間 A → B」で乗車できます。",
   "rail.run.savedLost":
     "ダイヤを保存しました：{trips}、{lost} 本は運行できませんでした。鉄道ツールの系統を確認してください。",
   "rail.run.failed": "ダイヤを計画できませんでした：{error}。",

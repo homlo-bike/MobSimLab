@@ -321,8 +321,9 @@ export const editorsUr = {
   "rail.netcheck.failed": "نیٹ ورک جانچ ناکام: {error}",
   "rail.netcheck.layer2": "لائن آپریشن",
   "rail.netcheck.layer3": "گنجائش",
-  "rail.line.published": "آخری رن کا ٹائم ٹیبل: {lines} · {trips}۔ سمیولیٹر → سفر منصوبہ ساز میں سفر کریں۔",
-  "rail.run.saved": "ٹائم ٹیبل محفوظ ہوا: {trips}۔ سمیولیٹر → سفر منصوبہ ساز میں سفر کریں۔",
+  "rail.line.published":
+    "آخری رن کا ٹائم ٹیبل: {lines} · {trips}۔ Sim Lab میں «سفر کا وقت A → B» میں سفر کریں۔",
+  "rail.run.saved": "ٹائم ٹیبل محفوظ ہوا: {trips}۔ Sim Lab میں «سفر کا وقت A → B» میں سفر کریں۔",
   "rail.run.savedLost": "ٹائم ٹیبل محفوظ ہوا: {trips}، {lost} نہیں چل سکے۔ ریل ٹول میں لائنیں دیکھیں۔",
   "rail.run.failed": "ٹائم ٹیبل نہیں بن سکا: {error}۔",
   "rail.run.dropped":

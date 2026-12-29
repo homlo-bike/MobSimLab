@@ -54,7 +54,7 @@ export const guideDe: Guide = [
     body: [
       "Wählen Sie **Schienenlinie**, um Straßenbahn-, Stadtbahn-, U-Bahn-, S-Bahn-, Regional-, Fernverkehrs- und Hochgeschwindigkeitsstrecken maßstabsgetreu zu entwerfen: Stationen, Gleise, Weichen und Kreuzungen.",
       "Wählen Sie zuerst das Verkehrsmittel: Spurweite, Gleisabstand, Kurvenradien, Neigungen, Geschwindigkeiten und Bahnsteige ergeben sich daraus. Zeichnen Sie Stationen, dann Gleise dazwischen, und setzen Sie Weichen, wo sich Linien treffen. Der Editor prüft die Zeichnung beim Arbeiten an den Entwurfsregeln des Verkehrsmittels und zeigt Höhen und Neigungen entlang des Gleises.",
-      "Linien fahren über die Gleise: Geben Sie jeder Halte, Zug und Takt, dann drücken Sie **Simulation starten** in Sim Lab, das ihren Fahrplan plant. Die geplanten Linien lesen Simulator, Schema und Tabellen.",
+      "Linien fahren über die Gleise: Geben Sie jeder Halte, Zug und Takt, dann drücken Sie **Simulation starten** in Sim Lab, das ihren Fahrplan plant. Die geplanten Linien lesen Sim Lab, Schema und Tabellen.",
       "Weitere Werkzeuge der Plugins des Projekts, etwa für Seilbahnen, Fähren oder Lastenräder, erscheinen neben Straßenlinie und Schienenlinie.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideDe: Guide = [
       "**System testen** rechnet das Projekt auf dem Server: eine **Volle Simulation** über die Simulationsjahre oder **Ein Zeitraum** eines Tages. Kreuzen Sie an, was ermittelt werden soll: **Maximale Kapazität ermitteln**, **Fahrgastschätzungen**, **Straßenspitzen simulieren** (Straßenlinien im Verkehr, vom Betriebshof und zurück) und **Fahrzeugkonflikte zählen**.",
       "Die Meldungskonsole zeigt jeden Schritt, während er läuft; danach sehen Sie die Wiedergabe auf der Karte. Die Simulationsjahre legen Sie unter **Einstellungen**, **Kalender und Jahre** fest.",
       "**Reisezeit A → B** plant Reisen von Tür zu Tür über Ihr Netz, sobald eine volle Simulation gelaufen ist: Klicken Sie A, dann B, und wählen Sie **Abfahrt um** oder **Ankunft bis**.",
-      "Läufe bleiben unter **Gespeicherte Simulationen** mit dem Szenario, das sie gerechnet haben, sodass andere sie öffnen können. Die Tabellen nehmen die Fahrgastzahlen aus der letzten vollen Simulation mit **Fahrgastschätzungen**.",
+      "Läufe bleiben unter **Gespeicherte Simulationen** mit dem Szenario, das sie gerechnet haben, sodass andere sie öffnen können. Die Tabellen nehmen die Fahrgastzahlen aus der letzten vollen Simulation mit **Fahrgastschätzungen**. Für eine ältere drücken Sie darunter **In Tabellen zeigen**.",
     ],
   },
   {

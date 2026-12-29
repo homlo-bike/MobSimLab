@@ -54,7 +54,7 @@ export const guideId: Guide = [
     body: [
       "Pilih **Jalur rel** untuk merancang jalur trem, kereta ringan, metro, komuter, regional, antarkota, dan kecepatan tinggi sesuai skala: stasiun, rel, wesel, dan perlintasan.",
       "Pilih moda lebih dulu: lebar sepur, jarak antarrel, jari-jari lengkung, kelandaian, kecepatan, dan peron berasal darinya. Gambar stasiun, lalu rel di antaranya, dan tambahkan wesel di tempat jalur bertemu. Editor memeriksa gambar terhadap aturan desain moda saat Anda bekerja dan menampilkan ketinggian serta kelandaian di sepanjang rel.",
-      "Jalur layanan berjalan di atas rel: beri tiap jalur halte, kereta, dan selang waktunya, lalu tekan **Jalankan simulasi** di Sim Lab, yang merencanakan jadwalnya. Simulator, Skema, dan Tabel membaca jalur yang direncanakan.",
+      "Jalur layanan berjalan di atas rel: beri tiap jalur halte, kereta, dan selang waktunya, lalu tekan **Jalankan simulasi** di Sim Lab, yang merencanakan jadwalnya. Sim Lab, Skema, dan Tabel membaca jalur yang direncanakan.",
       "Alat lain dari plugin proyek, seperti kereta gantung, kapal feri, atau sepeda kargo, muncul di samping Jalur jalan dan Jalur rel.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideId: Guide = [
       "**Uji sistem** menjalankan proyek di server: **Simulasi penuh** sepanjang tahun simulasi, atau **Satu periode** dalam sehari. Centang apa yang harus dihitung: **Cari kapasitas maksimum**, **Perkiraan penumpang**, **Simulasikan puncak jalan** (jalur jalan dalam lalu lintas, dari depo dan kembali) dan **Hitung konflik kendaraan**.",
       "Konsol pesan menampilkan setiap langkah saat berjalan; lalu tonton tayangan ulang di peta. Tahun simulasi diatur di **Preferensi**, **Kalender dan tahun**.",
       "**Waktu perjalanan A → B** merencanakan perjalanan dari pintu ke pintu di jaringan Anda setelah simulasi penuh dijalankan: klik A, lalu B, dan pilih **Berangkat pukul** atau **Tiba sebelum**.",
-      "Hasil jalan disimpan di **Simulasi tersimpan** bersama skenario yang dijalankan, sehingga orang lain dapat membukanya. Tabel mengambil jumlah penumpang dari simulasi penuh terakhir dengan **Perkiraan penumpang**.",
+      "Hasil jalan disimpan di **Simulasi tersimpan** bersama skenario yang dijalankan, sehingga orang lain dapat membukanya. Tabel mengambil jumlah penumpang dari simulasi penuh terakhir dengan **Perkiraan penumpang**. Untuk memakai yang lebih lama, tekan **Tampilkan di Tabel** di bawahnya.",
     ],
   },
   {

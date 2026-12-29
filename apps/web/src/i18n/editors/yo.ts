@@ -305,8 +305,8 @@ export const editorsYo = {
   "rail.netcheck.layer2": "Iṣẹ́ ìlà",
   "rail.netcheck.layer3": "Agbára",
   "rail.line.published":
-    "Àkókò ìgbà tí a ṣe é kẹ́yìn: {lines} · {trips}. Wọ̀ wọ́n nínú Afarawé → Olùṣètò ìrìn-àjò.",
-  "rail.run.saved": "A ti fi àkókò pamọ́: {trips}. Wọ̀ wọ́n nínú Afarawé → Olùṣètò ìrìn-àjò.",
+    "Àkókò ìgbà tí a ṣe é kẹ́yìn: {lines} · {trips}. Wọ̀ wọ́n nínú Sim Lab, ní “Àkókò ìrìn-àjò A → B”.",
+  "rail.run.saved": "A ti fi àkókò pamọ́: {trips}. Wọ̀ wọ́n nínú Sim Lab, ní “Àkókò ìrìn-àjò A → B”.",
   "rail.run.savedLost": "A ti fi àkókò pamọ́: {trips}, {lost} kò lè lọ. Wo Àwọn ìlà nínú irinṣẹ́ ojú irin.",
   "rail.run.failed": "A kò lè ṣètò àkókò náà: {error}.",
   "rail.run.dropped":

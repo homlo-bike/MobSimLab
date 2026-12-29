@@ -54,7 +54,7 @@ export const guideYo: Guide = [
     body: [
       "Yan **Ọ̀nà ojú irin** láti ṣe àwòrán àwọn ọ̀nà tírámù, ọkọ̀ ojú irin kékeré, mẹ́tírò, ìgbèríko, agbègbè, láàárín ìlú àti ọ̀nà tó yára gan-an ní ìwọ̀n: àwọn ibùdókọ̀, àwọn ojú irin, àwọn ayípadà àti àwọn ìkọjá.",
       "Yan ọ̀nà ìrìnnà ná: ìbú ojú irin, àlàfo ojú irin, ìlà ìkọ̀, àwọn ìtẹ̀sí, ìyára àti àwọn pẹpẹ ń wá láti ibẹ̀. Fa àwọn ibùdókọ̀, lẹ́yìn náà àwọn ojú irin láàárín wọn, kí o sì fi àwọn ayípadà kún ibi tí àwọn ọ̀nà bá ti pàdé. Olóòtú náà ń ṣàyẹ̀wò àwòrán náà pẹ̀lú àwọn òfin àwòrán ọ̀nà ìrìnnà náà bí o ṣe ń ṣiṣẹ́, ó sì ń fi gíga àti ìtẹ̀sí hàn lẹ́gbẹ̀ẹ́ ojú irin.",
-      "Àwọn ìlà iṣẹ́ ń sáré lórí ojú irin: fún ọ̀kọ̀ọ̀kan ní àwọn ìdúró, ọkọ̀ àti àlàfo àkókò, lẹ́yìn náà tẹ **Ṣiṣẹ́ ìṣàfarawé** nínú Sim Lab, tó ń ṣètò àkókò wọn. Afarawé, Àwòrán ètò àti Tábìlì ń ka àwọn ìlà tí a ṣètò.",
+      "Àwọn ìlà iṣẹ́ ń sáré lórí ojú irin: fún ọ̀kọ̀ọ̀kan ní àwọn ìdúró, ọkọ̀ àti àlàfo àkókò, lẹ́yìn náà tẹ **Ṣiṣẹ́ ìṣàfarawé** nínú Sim Lab, tó ń ṣètò àkókò wọn. Sim Lab, Àwòrán ètò àti Tábìlì ń ka àwọn ìlà tí a ṣètò.",
       "Àwọn irinṣẹ́ mìíràn ti àwọn afikún iṣẹ́ àkànṣe, bíi ọkọ̀ okùn, ọkọ̀ ojú omi tàbí kẹ̀kẹ́ ẹrù, ń hàn lẹ́gbẹ̀ẹ́ Ọ̀nà òpópónà àti Ọ̀nà ojú irin.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideYo: Guide = [
       "**Dán ètò náà wò** ń ṣiṣẹ́ iṣẹ́ náà lórí olupin: **Ìṣàfarawé kíkún** jákèjádò àwọn ọdún àfarawé, tàbí **Àkókò kan** ti ọjọ́ kan. Fi àmì sí ohun tí ó yẹ kí ó ṣírò: **Wá agbára gbígbà tó ga jù**, **Ìṣirò àwọn èrò**, **Ṣàfarawé ìgbà ìkún òpópónà** (àwọn ìlà òpópónà nínú ọkọ̀ tí ń lọ, láti ibùdó wọn àti padà) àti **Ka ìjàmbá àwọn ọkọ̀**.",
       "Àpótí ìfiránṣẹ́ ń fi ìgbésẹ̀ kọ̀ọ̀kan hàn bí ó ṣe ń ṣiṣẹ́; lẹ́yìn náà wo àtúnṣe lórí máàpù. A ń ṣètò àwọn ọdún àfarawé ní **Àwọn àyànfẹ́**, **Kàlẹ́ńdà àti ọdún**.",
       "**Àkókò ìrìn-àjò A → B** ń ṣètò ìrìn-àjò láti ilẹ̀kùn dé ilẹ̀kùn lórí nẹ́tíwọ̀ọ̀kì rẹ lẹ́yìn tí àfarawé kíkún bá ti ṣiṣẹ́: tẹ A, lẹ́yìn náà B, kí o yan **Gbéra ní** tàbí **Dé kí ó tó**.",
-      "A ń pa àwọn ìṣiṣẹ́ mọ́ sí **Àwọn ìṣàfarawé tí a tọ́jú** pẹ̀lú ìṣẹ̀lẹ̀ tí wọ́n ṣiṣẹ́, kí àwọn mìíràn lè ṣí wọn. Àwọn Tábìlì ń mú iye èrò láti inú àfarawé kíkún tó kẹ́yìn tí ó ní **Ìṣirò àwọn èrò**.",
+      "A ń pa àwọn ìṣiṣẹ́ mọ́ sí **Àwọn ìṣàfarawé tí a tọ́jú** pẹ̀lú ìṣẹ̀lẹ̀ tí wọ́n ṣiṣẹ́, kí àwọn mìíràn lè ṣí wọn. Àwọn Tábìlì ń mú iye èrò láti inú àfarawé kíkún tó kẹ́yìn tí ó ní **Ìṣirò àwọn èrò**. Láti lo èyí tó ti pẹ́ jù, tẹ **Fihàn nínú Tábìlì** lábẹ́ rẹ̀.",
     ],
   },
   {

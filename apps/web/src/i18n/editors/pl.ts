@@ -364,8 +364,8 @@ export const editorsPl = {
   "rail.netcheck.layer2": "Ruch na liniach",
   "rail.netcheck.layer3": "Przepustowość",
   "rail.line.published":
-    "Rozkład z ostatniego przebiegu: {lines} · {trips}. Jedź nimi w Symulator → Planer podróży.",
-  "rail.run.saved": "Rozkład zapisany: {trips}. Jedź nimi w Symulator → Planer podróży.",
+    "Rozkład z ostatniego przebiegu: {lines} · {trips}. Jedź nimi w Sim Lab, w „Czas podróży A → B”.",
+  "rail.run.saved": "Rozkład zapisany: {trips}. Jedź nimi w Sim Lab, w „Czas podróży A → B”.",
   "rail.run.savedLost":
     "Rozkład zapisany: {trips}, {lost} nie mogło pojechać. Zobacz Linie w narzędziu kolejowym.",
   "rail.run.failed": "Nie udało się zaplanować rozkładu: {error}.",

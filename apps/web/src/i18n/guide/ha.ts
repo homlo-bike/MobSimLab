@@ -54,7 +54,7 @@ export const guideHa: Guide = [
     body: [
       "Zaɓi **Hanyar dogo** don tsara layukan tram, ƙaramin dogo, metro, na kewayen gari, na yanki, na tsakanin birane da na gudu mai tsanani bisa ma'auni: tashoshi, dogayen dogo, masu sauya hanya da mahaɗa.",
       "Da farko zaɓi hanyar sufuri: faɗin dogo, tazarar dogayen dogo, radiyon lanƙwasa, gangara, gudu da dandamali duk suna fitowa daga gare ta. Zana tashoshi, sannan dogayen dogo a tsakaninsu, ka ƙara masu sauya hanya a inda layuka ke haɗuwa. Mai gyara yana duba zanen bisa dokokin ƙira na hanyar sufurin yayin da kake aiki kuma yana nuna tsayi da gangara tare da dogon.",
-      "Layukan sabis suna tafiya a kan dogo: ba kowanne tashoshi, jirgi da tazara, sannan danna **Gudanar da kwaikwayo** a Sim Lab, wanda ke tsara jadawalinsu. Mai kwaikwayo, Zane da Teburori suna karanta layukan da aka tsara.",
+      "Layukan sabis suna tafiya a kan dogo: ba kowanne tashoshi, jirgi da tazara, sannan danna **Gudanar da kwaikwayo** a Sim Lab, wanda ke tsara jadawalinsu. Sim Lab, Zane da Teburori suna karanta layukan da aka tsara.",
       "Sauran kayan aikin ƙarin manhajojin aikin, kamar motocin igiya, jiragen ruwa ko kekunan ɗaukar kaya, suna bayyana kusa da Hanyar titi da Hanyar dogo.",
     ],
   },
@@ -65,7 +65,7 @@ export const guideHa: Guide = [
       "**Gwada tsarin** yana gudanar da aikin a kan sabar: **Cikakken kwaikwayo** a tsawon shekarun kwaikwayo, ko **Lokaci ɗaya** na rana ɗaya. Yi alama kan abin da za a lissafa: **Nemo mafi girman iya ɗauka**, **Kiyasin fasinjoji**, **Kwaikwayon kololuwar titi** (layukan titi cikin cunkoso, daga ma'ajiyarsu da komawa) da **Ƙidaya karo na ababen hawa**.",
       "Allon saƙonni yana nuna kowane mataki yayin da yake gudana; sannan ka kalli maimaitawar a taswira. Ana saita shekarun kwaikwayo a **Zaɓuɓɓuka**, **Kalanda da shekaru**.",
       "**Lokacin tafiya A → B** yana tsara tafiye-tafiye daga ƙofa zuwa ƙofa a kan hanyar sadarwarka bayan an gudanar da cikakken kwaikwayo: danna A, sannan B, ka zaɓi **Tashi a** ko **Isa kafin**.",
-      "Ana adana gudanarwa a **Kwaikwayon da aka adana** tare da yanayin da suka gudanar, don wasu su iya buɗe su. Teburori suna ɗaukar adadin fasinjoji daga cikakken kwaikwayo na ƙarshe mai **Kiyasin fasinjoji**.",
+      "Ana adana gudanarwa a **Kwaikwayon da aka adana** tare da yanayin da suka gudanar, don wasu su iya buɗe su. Teburori suna ɗaukar adadin fasinjoji daga cikakken kwaikwayo na ƙarshe mai **Kiyasin fasinjoji**. Don amfani da wani na baya, danna **Nuna a Teburori** a ƙarƙashinsa.",
     ],
   },
   {

@@ -54,7 +54,7 @@ export const guidePl: Guide = [
     body: [
       "Wybierz **Linie szynowe**, aby w skali projektować linie tramwajowe, szybkiego tramwaju, metra, podmiejskie, regionalne, międzymiastowe i dużych prędkości: stacje, tory, rozjazdy i skrzyżowania.",
       "Najpierw wybierz rodzaj transportu: rozstaw szyn, odstęp między torami, promienie łuków, nachylenia, prędkości i perony wynikają z niego. Rysuj stacje, potem tory między nimi, i dodawaj rozjazdy tam, gdzie linie się spotykają. Edytor na bieżąco sprawdza rysunek według zasad projektowych rodzaju transportu i pokazuje wysokości i nachylenia wzdłuż toru.",
-      "Linie kursują po torach: nadaj każdej przystanki, pociąg i takt, a potem naciśnij **Uruchom symulację** w Sim Lab, który planuje ich rozkład. Symulator, Schemat i Tabele czytają zaplanowane linie.",
+      "Linie kursują po torach: nadaj każdej przystanki, pociąg i takt, a potem naciśnij **Uruchom symulację** w Sim Lab, który planuje ich rozkład. Sim Lab, Schemat i Tabele czytają zaplanowane linie.",
       "Inne narzędzia z wtyczek projektu, takie jak kolejki linowe, promy czy rowery towarowe, pojawiają się obok Linii drogowych i Linii szynowych.",
     ],
   },
@@ -65,7 +65,7 @@ export const guidePl: Guide = [
       "**Testuj system** uruchamia projekt na serwerze: **Pełna symulacja** dla lat symulacji albo **Jeden okres** jednego dnia. Zaznacz, co ma zostać obliczone: **Znajdź maksymalną pojemność**, **Szacunki liczby pasażerów**, **Symuluj szczyty uliczne** (linie uliczne w ruchu, z zajezdni i z powrotem) oraz **Zlicz konflikty pojazdów**.",
       "Konsola komunikatów pokazuje każdy krok w trakcie; potem obejrzyj odtworzenie na mapie. Lata symulacji ustawia się w **Preferencje**, **Kalendarz i lata**.",
       "**Czas podróży A → B** planuje podróże od drzwi do drzwi w Twojej sieci, gdy pełna symulacja już się odbyła: kliknij A, potem B, i wybierz **Odjazd o** lub **Przyjazd do**.",
-      "Przebiegi są przechowywane w **Zapisane symulacje** razem ze scenariuszem, który symulowały, więc inni mogą je otworzyć. Tabele biorą liczbę pasażerów z ostatniej pełnej symulacji z opcją **Szacunki liczby pasażerów**.",
+      "Przebiegi są przechowywane w **Zapisane symulacje** razem ze scenariuszem, który symulowały, więc inni mogą je otworzyć. Tabele biorą liczbę pasażerów z ostatniej pełnej symulacji z opcją **Szacunki liczby pasażerów**. Aby użyć starszej, naciśnij pod nią **Pokaż w Tabelach**.",
     ],
   },
   {

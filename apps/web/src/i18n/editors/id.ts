@@ -325,8 +325,9 @@ export const editorsId = {
   "rail.netcheck.failed": "Pemeriksaan jaringan gagal: {error}",
   "rail.netcheck.layer2": "Operasi jalur",
   "rail.netcheck.layer3": "Kapasitas",
-  "rail.line.published": "Jadwal run terakhir: {lines} · {trips}. Naiki di Simulator → Perencana perjalanan.",
-  "rail.run.saved": "Jadwal disimpan: {trips}. Naiki di Simulator → Perencana perjalanan.",
+  "rail.line.published":
+    "Jadwal run terakhir: {lines} · {trips}. Naiki di Sim Lab, pada “Waktu perjalanan A → B”.",
+  "rail.run.saved": "Jadwal disimpan: {trips}. Naiki di Sim Lab, pada “Waktu perjalanan A → B”.",
   "rail.run.savedLost": "Jadwal disimpan: {trips}, {lost} tidak dapat berjalan. Lihat Jalur di alat rel.",
   "rail.run.failed": "Jadwal tidak dapat direncanakan: {error}.",
   "rail.run.dropped":
