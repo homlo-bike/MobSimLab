@@ -31,3 +31,7 @@ Simple first run. Documentation must state clearly that the instance should not 
 ## Implementation status (2026-11-23)
 
 The wizard has three steps: the instance name; who may sign up (auto-registration, default role, allowed e-mail domains and groups, IdP group-to-role mappings, the same form as Administration → Sign-up rules); and the basemaps that need an Admin (Esri World Imagery's key and WMS, WMTS and XYZ map layers, the same windows as Administration → Plugins). Then **Finish setup**. Not in the wizard: the public URL and the sign-in provider (both from the environment; further providers are not supported yet), units and locale (each user's own settings) and default Project Preferences.
+
+## Amendment (2026-12-29): the first Owner must be named
+
+Before the first public release the product owner decided that a fresh install must name its first Owner (security review M1). `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` or `_SUBJECT` is now required: setup mode refuses every sign-in without one, a Restricted account can never claim Owner, and the API refuses to start (exit code 78) while the instance is in setup mode with no active Owner and neither setting is given, including after `reset-owner`. The desktop app's local mode is exempt, since its single local Owner signs in without a provider. This replaces "Optional … Off by default" and "the first user to complete an OIDC login becomes Owner" above.
