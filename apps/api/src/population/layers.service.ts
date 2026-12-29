@@ -40,6 +40,8 @@ import {
 } from "../gateway/worldpop.client";
 import { AreaIndex, type AreaPolygon, polygonsKm2 } from "../projects/area-polygons";
 import { CellCollector } from "./coarsen";
+import { GeodataService } from "../geodata/geodata.service";
+import { followPopulation, type HeldPolygon } from "./population-follow";
 import { giveWay } from "../give-way";
 import { type Bbox, type ProjectArea, projectArea } from "../projects/project-area";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
@@ -419,7 +421,11 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     private readonly ghsl: GhslClient,
     @Optional() private readonly kept?: ProjectDataCache,
     @Optional() private readonly jobs?: JobQueue,
-  ) {}
+    @Optional() geodata?: GeodataService,
+  ) {
+    // The area WorldPop layers follow the project area with the map data (geodata/area-follow.ts).
+    geodata?.followers.set("population", (projectId) => this.followArea(projectId));
+  }
 
   /**
    * Imports run in this process do not survive a restart: mark those left unfinished as failed. Imports on the
@@ -1405,6 +1411,66 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         entries[0]!.year !== year ? [`WorldPop has no ${year}; ${entries[0]!.year} was used.`] : [];
       await this.finish(tx, id, { countries: entries.map((e) => e.iso3) }, notes);
     });
+  }
+
+  /**
+   * Purpose: bring the project's area WorldPop layers to the project area cell by cell (`population-follow.ts`):
+   * read WorldPop only for the part a layer does not hold, and remove the cells of a part the area freed once its
+   * 24 hours are over. Layers the planner imported or uploaded, those GHSL filled, and area downloads from before
+   * layers recorded their polygons are not followed. Inputs:
+   * the project, the time (tests). Output: when the next freed part's 24 hours end, or null; null too when there is
+   * nothing to follow (no area, an area over the import limit, or an import running). Throws when WorldPop cannot
+   * give a grid; the next follow tries again.
+   */
+  async followArea(projectId: string, now?: Date): Promise<{ nextDropAt: Date | null } | null> {
+    const area = await projectArea(this.db, projectId);
+    if (!area || polygonsKm2(area.polygons) > populationSettings().maxAreaKm2) return null;
+    const layers = await this.list(projectId);
+    if (layers.some((l) => l.status === "importing")) return null;
+    let next: Date | null = null;
+    for (const l of layers) {
+      // Only a layer downloaded for the area that recorded the polygons it holds (imports from before then kept a box
+      // alone, and a planner's own import of the same name is not one).
+      if (l.status !== "ready" || l.kind !== "grid" || l.source !== "worldpop") continue;
+      if (l.options.auto !== true || !Array.isArray(l.options.polygons)) continue;
+      // The year asked of WorldPop, not the reference year the planner may have edited.
+      const year = typeof l.options.year === "number" ? l.options.year : l.referenceYear;
+      if (year === null) continue;
+      const out = await followPopulation(
+        {
+          db: this.db,
+          grid: (pid, bbox, y) => this.worldPopGrid(pid, area.bbox, bbox, y),
+          maxFeatures: this.settings.maxFeatures,
+          tooMany: () => this.tooManyCells(),
+        },
+        {
+          id: l.id,
+          projectId,
+          year,
+          held: l.options.polygons as HeldPolygon[],
+        },
+        area.polygons,
+        now,
+      );
+      if (out.nextDropAt && (!next || out.nextDropAt < next)) next = out.nextDropAt;
+    }
+    return { nextDropAt: next };
+  }
+
+  /**
+   * Purpose: the WorldPop grid of a box within the area for a year, from the area's countries (those the project
+   * keeps for its area, so Overpass is rarely asked); null when WorldPop has none.
+   */
+  private async worldPopGrid(projectId: string, areaBox: Bbox, bbox: Bbox, year: number) {
+    const codes = await this.countriesFor(projectId, areaBox);
+    const entries = (await Promise.all(codes.map((c) => this.worldpop.entry(c, year)))).filter(
+      (e): e is WorldPopEntry => !!e,
+    );
+    if (!entries.length) return null;
+    const files = await Promise.all(entries.map((e) => this.worldpop.file(e)));
+    const grid = emptyGrid(bbox);
+    for (const f of files) await this.worldpop.addTo(grid, f);
+    return grid;
   }
 
   /** Purpose: the error of an import whose area has more cells to store than the limit. */
