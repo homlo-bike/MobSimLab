@@ -34,8 +34,11 @@ export interface TerrainTileAsk {
  */
 export type TileHeightsFetcher = (tiles: TerrainTileAsk[]) => Promise<((number | null)[] | null)[]>;
 
-/** Where a build's terrain heights come from: heights at points, or whole tiles kept between builds. */
-export type HeightsSource = HeightsFetcher | { tiles: TileHeightsFetcher };
+/**
+ * Where a build's terrain heights come from: heights at points, or whole tiles kept between builds, with the keys
+ * of the tiles the source keeps when it can list them (`kept`).
+ */
+export type HeightsSource = HeightsFetcher | { tiles: TileHeightsFetcher; kept?: () => Promise<string[]> };
 
 /**
  * Height requests under way at once, over every build of the page. A large railway needs hundreds of them
@@ -192,6 +195,7 @@ export async function buildWithTerrain(
 ): Promise<RailView> {
   // Platforms checked against the trains of the service lines, as in the editor.
   railway = withLineTrains(railway);
+  await addKeptTiles(engine, fetchHeights);
   let view = engine.build(railway, null);
   const { failed } = await loadAllTerrain(engine, () => (view = engine.build(railway, null)), fetchHeights);
   if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
@@ -202,6 +206,32 @@ export async function buildWithTerrain(
     if (r.failed) streets.failed?.(r.failed);
   }
   return view;
+}
+
+/**
+ * Purpose: give the engine, before its first build, the tiles the source kept from earlier builds. Built without
+ * them, a railway was built twice on every change, the first time only to learn which tiles it needs: about 30 of
+ * the 57 s an accept_rail_findings of the Syria railway took (29 Dec). A tile kept that the railway no longer needs
+ * is never read by the build. Side effects: adds tiles to the engine; nothing when the source keeps no tiles or
+ * cannot list them, or the listing fails (the tiles are then asked for after the first build, as before).
+ */
+export async function addKeptTiles(
+  e: Pick<RailEngine, "addTerrainTile">,
+  source: HeightsSource,
+): Promise<void> {
+  if (typeof source === "function" || !source.kept || !e.addTerrainTile) return;
+  try {
+    const keys = await source.kept();
+    if (!keys.length) return;
+    const heights = await source.tiles(keys.map((key) => ({ key })));
+    keys.forEach((key, i) => {
+      const h = heights[i];
+      const [x, y] = key.split("/").map(Number);
+      if (h && Number.isInteger(x) && Number.isInteger(y)) e.addTerrainTile!(x!, y!, h);
+    });
+  } catch {
+    // Asked for after the first build instead.
+  }
 }
 
 /** The streets to build a railway with, for its level crossings (streetsUnder.ts). */

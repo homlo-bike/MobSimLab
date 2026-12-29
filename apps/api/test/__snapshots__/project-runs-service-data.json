@@ -6,6 +6,7 @@
     { "name": "appraisal", "answer": { "grid": null } },
     { "name": "heights", "answer": [700, 700] },
     { "name": "terrainTiles", "answer": [{ "key": "t", "heights": [1] }] },
+    { "name": "terrainTilesKept", "answer": ["700/5090"] },
     { "name": "water", "answer": { "areas": [] } },
     { "name": "waterCrossings", "answer": { "crossings": [] } },
     {
@@ -51,6 +52,7 @@
       "p1"
     ],
     ["terrain.tileHeights", "p1", [{ "key": "t" }]],
+    ["terrain.keptTileKeys", "p1"],
     ["streets.water", [36.2, 33.4, 36.3, 33.5], "p1"],
     ["streets.waterCrossings", [36.2, 33.4, 36.3, 33.5]],
     [

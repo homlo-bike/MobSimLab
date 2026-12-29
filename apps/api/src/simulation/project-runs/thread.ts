@@ -81,6 +81,7 @@ const api = {
   economy: call("economy"),
   heights: call("heights"),
   terrainTiles: call("terrainTiles"),
+  terrainTilesKept: call("terrainTilesKept"),
   appraisal: call("appraisal"),
   water: call("water"),
   waterCrossings: call("waterCrossings"),

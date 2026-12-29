@@ -192,6 +192,7 @@ function fakes() {
   const terrain = {
     points: note("terrain.points", async (pts: unknown) => (pts as unknown[]).map(() => 700)),
     tileHeights: note("terrain.tileHeights", async () => [{ key: "t", heights: [1] }]),
+    keptTileKeys: note("terrain.keptTileKeys", () => ["700/5090"]),
     profilesWithSources: note("terrain.profilesWithSources", async () => ({
       profiles: [[{ distM: 0 }, { distM: 120 }]],
     })),
@@ -444,6 +445,7 @@ describe("the project runs service's contract with the bundle", () => {
         ],
       ],
       ["terrainTiles", [[{ key: "t" }]]],
+      ["terrainTilesKept", []],
       ["water", [[36.2, 33.4, 36.3, 33.5]]],
       ["waterCrossings", [[36.2, 33.4, 36.3, 33.5]]],
       [

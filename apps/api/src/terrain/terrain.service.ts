@@ -40,9 +40,11 @@ const LIVE_BATCH = 500;
 export const HEIGHTS_AT_ONCE = 8;
 /**
  * Rail engine terrain tiles whose heights are kept in memory between the agents' railway changes, over every
- * project (1,089 heights, about 9 KB, each; Syria's 950 km railway needs about 1,600).
+ * project (1,089 heights, about 9 KB, each: about 105 MB in all). Syria's 950 km railway needed about 1,600 on
+ * 7 Dec; its drawing was ten times as large on 29 Dec, about 9,000 tiles, more than the 4,000 kept then, so each
+ * change pushed out the tiles the next one needed and read all their heights again (`tileHeights`).
  */
-export const MAX_KEPT_TILES = 4_000;
+export const MAX_KEPT_TILES = 12_000;
 
 /** Runs at most `max` tasks at once; the others start in the order they came as earlier ones end. */
 export class Turns {
@@ -854,20 +856,52 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
       if (h.sources.some((s) => s === TERRAIN_TILES_SOURCE || s === OPEN_ELEVATION_SOURCE)) keep = false;
     }
     let k = 0;
-    for (const i of read) {
-      const h = values.slice(k, (k += asks[i]!.points!.length));
-      out[i] = h;
-      if (!keep) continue;
+    for (const i of read) out[i] = values.slice(k, (k += asks[i]!.points!.length));
+    if (keep)
+      this.keepRailTiles(
+        projectId,
+        read.map((i) => [asks[i]!.key, out[i]!] as const),
+      );
+    return out;
+  }
+
+  /** Purpose: the keys of the rail engine terrain tiles kept in memory for a project (`tileHeights`). */
+  keptTileKeys(projectId: string): string[] {
+    const own = `${projectId}\u0000`;
+    const out: string[] = [];
+    for (const id of this.keptTiles.keys()) if (id.startsWith(own)) out.push(id.slice(own.length));
+    return out;
+  }
+
+  /**
+   * Purpose: keep tiles of a project in memory for `tileHeights`, making room from the other projects' tiles,
+   * least recently used first. A project's own tiles are never pushed out for more of its own: a railway with more
+   * tiles than {@link MAX_KEPT_TILES} keeps those it has and reads the rest each time. Pushed out in turn, as
+   * before, each change of the Syria railway (about 9,000 tiles, 29 Dec) pushed out the tiles it would ask for
+   * next, so none were ever found and every change read all its heights again on the API's thread.
+   * Inputs: the project, and the tiles by key with their heights (null where no source has data).
+   * Side effects: changes `keptTiles`.
+   */
+  private keepRailTiles(
+    projectId: string,
+    tiles: readonly (readonly [string, readonly (number | null)[]])[],
+  ): void {
+    const own = `${projectId}\u0000`;
+    const fresh = tiles.filter(([key]) => !this.keptTiles.has(own + key)).length;
+    if (this.keptTiles.size + fresh > MAX_KEPT_TILES)
+      for (const old of this.keptTiles.keys()) {
+        if (this.keptTiles.size + fresh <= MAX_KEPT_TILES) break;
+        if (!old.startsWith(own)) this.keptTiles.delete(old);
+      }
+    for (const [key, h] of tiles) {
+      const id = own + key;
+      if (!this.keptTiles.has(id) && this.keptTiles.size >= MAX_KEPT_TILES) continue;
+      this.keptTiles.delete(id);
       this.keptTiles.set(
-        `${projectId}\u0000${asks[i]!.key}`,
+        id,
         Float64Array.from(h, (v) => v ?? NaN),
       );
-      for (const old of this.keptTiles.keys()) {
-        if (this.keptTiles.size <= MAX_KEPT_TILES) break;
-        this.keptTiles.delete(old);
-      }
     }
-    return out;
   }
 
   /** Purpose: heights at the given points, in order; null where the DEM has no data. */

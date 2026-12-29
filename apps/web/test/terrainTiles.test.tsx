@@ -97,6 +97,55 @@ describe("building a railway with its terrain heights", () => {
     e.dispose();
   });
 
+  it("builds once when the source lists the tiles it keeps, as when it reads them after a first build", async () => {
+    const net = metro();
+    const byPoints = await loadRailEngine();
+    const want = await buildWithTerrain(byPoints, net, steep);
+    byPoints.dispose();
+    // Kept by an earlier build, with one tile the railway does not need.
+    const kept = new Map<string, (number | null)[]>();
+    const keeping = {
+      tiles: async (asks: TerrainTileAsk[]) =>
+        Promise.all(
+          asks.map(async (a) => {
+            if (!a.points) return kept.get(a.key) ?? null;
+            const h = await steep(a.points);
+            kept.set(a.key, h);
+            return h;
+          }),
+        ),
+    };
+    const first = await loadRailEngine();
+    await buildWithTerrain(first, net, keeping);
+    first.dispose();
+    kept.set(
+      "1/1",
+      Array.from({ length: 33 * 33 }, () => 5_000),
+    );
+    const asked: number[] = [];
+    const listed = {
+      tiles: async (asks: TerrainTileAsk[]) => {
+        asked.push(asks.length);
+        return keeping.tiles(asks);
+      },
+      kept: async () => [...kept.keys()],
+    };
+    const e = await loadRailEngine();
+    const build = vi.spyOn(e, "build");
+    expect(await buildWithTerrain(e, net, listed)).toEqual(want);
+    expect(build).toHaveBeenCalledTimes(1);
+    expect(asked).toEqual([kept.size]);
+    e.dispose();
+
+    // A listing that fails costs nothing but the first build, as before.
+    const failing = { ...listed, kept: () => Promise.reject(new Error("gone")) };
+    const again = await loadRailEngine();
+    const builds = vi.spyOn(again, "build");
+    expect(await buildWithTerrain(again, net, failing)).toEqual(want);
+    expect(builds).toHaveBeenCalledTimes(2);
+    again.dispose();
+  });
+
   it("names the stall in the capacity run and on the noise map", async () => {
     const net = metro();
     const drawn = await buildDrawnNetwork(net, loadRailEngine, steep);

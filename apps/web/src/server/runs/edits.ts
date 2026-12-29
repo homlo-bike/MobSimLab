@@ -154,6 +154,8 @@ export async function railwayEdit(
 /** The data call for whole terrain tiles, which the API keeps between the agents' railway changes. */
 export interface TerrainTilesApi {
   terrainTiles: TileHeightsFetcher;
+  /** The keys of the tiles the API keeps for the project, to give the engine before its first build. */
+  terrainTilesKept?: () => Promise<string[]>;
 }
 
 /**
@@ -161,7 +163,9 @@ export interface TerrainTilesApi {
  * calls when it answers them, so a change of a large railway does not read every height of it again.
  */
 export function railHeights(api: Pick<CostApi, "heights"> & Partial<TerrainTilesApi>): HeightsSource {
-  return api.terrainTiles ? { tiles: (t) => api.terrainTiles!(t) } : (points) => api.heights(points);
+  if (!api.terrainTiles) return (points) => api.heights(points);
+  const kept = api.terrainTilesKept;
+  return { tiles: (t) => api.terrainTiles!(t), ...(kept ? { kept: () => kept() } : {}) };
 }
 
 /** The page's data call for the railways of the project's OSM import (the API answers it in the thread). */
