@@ -769,6 +769,17 @@ export class ProjectsService {
    */
   async restore(actor: ProjectActor, id: string): Promise<ProjectSummary> {
     await this.db.transaction().execute(async (tx) => {
+      // A binned project is a 404 to anyone who is not a member: once out of the bin, a public one would give them
+      // viewer access and a 403, which would tell them the id is a project in the bin.
+      const binned = await tx
+        .selectFrom("project.project as p")
+        .leftJoin("project.member as me", (j) =>
+          j.onRef("me.project_id", "=", "p.id").on("me.user_id", "=", actor.userId),
+        )
+        .select(["p.deleted_at", "me.role"])
+        .where("p.id", "=", id)
+        .executeTakeFirst();
+      if (binned?.deleted_at && !binned.role) throw new NotFoundException("project not found");
       // Taken out of the bin first, so `load` (which never sees binned projects) checks the caller's role; a
       // refusal rolls the change back. The row lock also holds off the upkeep's purge until this commits.
       const back = await tx

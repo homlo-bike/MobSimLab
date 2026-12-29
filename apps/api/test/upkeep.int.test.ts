@@ -101,18 +101,21 @@ describe("storage upkeep", () => {
     const purging = purgeBinnedProjects(app.get<Database>(DATABASE), (id) => join(dir, id));
     // Wait until the purge is blocked on that row, so it read the project as binned before the restore committed.
     const watch = await db.superuser();
+    let waited = false;
     try {
-      for (let i = 0; i < 100; i++) {
+      for (let i = 0; i < 100 && !waited; i++) {
         const { rows } = await watch.query<{ n: number }>(
           "SELECT count(*)::int AS n FROM pg_stat_activity WHERE wait_event_type = 'Lock' AND query LIKE '%DELETE FROM project.project%'",
         );
-        if (rows[0]?.n) break;
-        await new Promise((r) => setTimeout(r, 50));
+        waited = Boolean(rows[0]?.n);
+        if (!waited) await new Promise((r) => setTimeout(r, 50));
       }
     } finally {
       await watch.end();
     }
     await su.query("COMMIT");
+    // The purge did read the project as binned and wait for it, so this proves the check on the row itself.
+    expect(waited).toBe(true);
     expect((await purging).removed).toEqual([]);
     expect((await su.query("SELECT 1 FROM project.project WHERE id = $1", [back])).rowCount).toBe(1);
     expect(existsSync(join(dir, back, "area-x.osm.pbf"))).toBe(true);

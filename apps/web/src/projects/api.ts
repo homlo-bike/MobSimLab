@@ -105,13 +105,13 @@ export interface ValueHistoryEntry {
   fromFile?: boolean;
 }
 
-/** Where a project shows on the projects home. */
 /** A project in the bin, as its Owner sees it: when it was deleted and when it is removed for good. */
 export interface BinnedProject extends Project {
   deletedAt: string;
   purgeAt: string;
 }
 
+/** Where a project shows on the projects home. */
 export type Shelf = "mine" | "shared" | "viewOnly" | "public";
 
 /**

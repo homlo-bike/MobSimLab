@@ -706,7 +706,8 @@ describe("projects", () => {
     expect(bin[0]).toMatchObject({ name: "Lakeside 2030", myRole: "owner" });
     // The date the delete dialog promises: BIN_DAYS after the deletion, when the upkeep removes it for good.
     expect((Date.parse(bin[0].purgeAt) - Date.parse(bin[0].deletedAt)) / 86_400_000).toBe(BIN_DAYS);
-    // Only the Owner sees it there and brings it back: a member gets 403, someone without access 404.
+    // Only the Owner sees it there and brings it back: a member gets 403, someone without access 404, even though
+    // the project is public (left public by the visibility test), so its being in the bin does not show.
     expect((await as("bob").get("/api/projects?bin=true")).body.projects).toEqual([]);
     expect((await as("bob").post(`/api/projects/${lakeside}/restore`)).status).toBe(403);
     expect((await as("carol").post(`/api/projects/${lakeside}/restore`)).status).toBe(404);
