@@ -738,6 +738,51 @@ describe("the project runs service's contract with the bundle", () => {
     }
   });
 
+  it("refuses a second railway change or publication of a project at once with 429, before it loads anything", async () => {
+    const f = fakes();
+    let release!: () => void;
+    const held = new Promise<void>((r) => (release = r));
+    script = async (fn, args) => {
+      if (fn === "railwayEdit") await held;
+      return answer(fn, args);
+    };
+    threads.length = 0;
+    const first = service(f).railwayEdit(ACTOR, P, { action: "accept_findings" }, VERSION("railway"));
+    // The first has the project's railway once its access check passed.
+    await vi.waitFor(() => expect(threads.map((t) => t.fn)).toEqual(["railwayEdit"]));
+    const reads = f.log.filter(([n]) => n === "projects.drawings").length;
+    for (const second of [
+      () => service(f).railwayEdit(ACTOR, P, { action: "accept_findings" }, VERSION("railway")),
+      () => service(f).railwayPublish(ACTOR, P, VERSION("railway")),
+    ]) {
+      const e = await second().then(
+        () => null,
+        (x: { status?: number; message?: string }) => x,
+      );
+      expect(e).toMatchObject({ status: 429 });
+      expect(e?.message).toMatch(
+        /^nothing was done: a railway change of this project's railway started \d+ s ago/,
+      );
+    }
+    // Neither loaded the railway nor built it.
+    expect(f.log.filter(([n]) => n === "projects.drawings").length).toBe(reads);
+    expect(threads.map((t) => t.fn)).toEqual(["railwayEdit"]);
+    release();
+    await expect(first).resolves.toMatchObject({ version: expect.any(Number) });
+    // Once the first has answered, the project's railway is free again, also after a refused or failed write.
+    await expect(service(f).railwayPublish(ACTOR, P, VERSION("railway"))).resolves.toBeDefined();
+    script = () => {
+      throw new Error("no lines to run");
+    };
+    await expect(service(f).railwayEdit(ACTOR, P, { action: "x" }, VERSION("railway"))).rejects.toThrow(
+      "the railway could not be changed",
+    );
+    script = answer;
+    await expect(
+      service(f).railwayEdit(ACTOR, P, { action: "add" }, VERSION("railway")),
+    ).resolves.toBeDefined();
+  });
+
   it("asks for edit access before a change, and not for a read", async () => {
     const f = fakes();
     await service(f).fleetEdit(ACTOR, P, { action: "read" }, null);

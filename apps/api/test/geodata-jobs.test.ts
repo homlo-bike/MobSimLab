@@ -415,7 +415,7 @@ describe("OpenStreetMap import job (osmJob)", () => {
     expect(log).toMatchSnapshot("log");
   });
 
-  it("downloads one Geofabrik region, cuts it to full and main-roads polygons in one read, and loads it", async () => {
+  it("downloads one Geofabrik region, cuts it to main-roads and full polygons one after the other, and loads it", async () => {
     const { x, log } = service({ answer: copies });
     const polygons = [square("a1", 7.0, 50.0), square("a2", 7.1, 50.1, 0.02, "main")];
     await x.osmJob(run({ method: "geofabrik", polygons }), PROJECT, {

@@ -18,6 +18,7 @@ import { ProjectResultsService } from "../../projects/results";
 import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES } from "../../projects/drawings";
 import { type DataCall, buildInThread } from "./thread";
 import { MAX_ARCHIVE_TEXT } from "./tables";
+import { oneRailwayWrite } from "./railway-turn";
 
 /** A street line change (apps/web/src/server/projectRuns.ts `StreetLineAsk`). */
 export interface StreetLineAsk {
@@ -846,7 +847,8 @@ export class ProjectRunsEdits {
    * of the railway the caller read (null when none was saved).
    * Output: the saved version, the id made and the railway tool's findings.
    * Throws: the projects service's refusal (404, 403, 409 when someone saved first); 400 when the change could
-   * not be made; 503 when the bundle is missing.
+   * not be made; 429 when another railway change or publication of the project runs (railway-turn.ts); 503 when
+   * the bundle is missing.
    */
   async railwayEdit(
     actor: ProjectActor,
@@ -855,6 +857,18 @@ export class ProjectRunsEdits {
     baseVersion: number | null,
   ): Promise<RailwaySaved> {
     await this.projects.access(actor, projectId, "edit");
+    return oneRailwayWrite(projectId, "a railway change", () =>
+      this.railwayEditNow(actor, projectId, ask, baseVersion),
+    );
+  }
+
+  /** Purpose: {@link railwayEdit} once it has the project's railway to itself (railway-turn.ts). */
+  private async railwayEditNow(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { action: string },
+    baseVersion: number | null,
+  ): Promise<RailwaySaved> {
     const all = await this.projects.drawings(actor, projectId, undefined, {
       kind: "railway",
       version: baseVersion,
@@ -1062,7 +1076,8 @@ export class ProjectRunsEdits {
    * Output: the saved timetable's version and size, the line reports and the findings; version null when
    * publishing failed (with why), and nothing is saved then.
    * Throws: the projects service's refusal (404, 403, 409 when someone saved the railway or the timetable first);
-   * 400 when there is nothing to publish; 503 when the bundle is missing.
+   * 400 when there is nothing to publish; 429 when another railway change or publication of the project runs
+   * (railway-turn.ts); 503 when the bundle is missing.
    */
   async railwayPublish(
     actor: ProjectActor,
@@ -1071,6 +1086,18 @@ export class ProjectRunsEdits {
     scenario?: string,
   ): Promise<RailwayPublished> {
     await this.projects.access(actor, projectId, "edit");
+    return oneRailwayWrite(projectId, "a timetable publication", () =>
+      this.railwayPublishNow(actor, projectId, baseVersion, scenario),
+    );
+  }
+
+  /** Purpose: {@link railwayPublish} once it has the project's railway to itself (railway-turn.ts). */
+  private async railwayPublishNow(
+    actor: ProjectActor,
+    projectId: string,
+    baseVersion: number | null,
+    scenario?: string,
+  ): Promise<RailwayPublished> {
     const all = await this.projects.drawings(actor, projectId, undefined, {
       kind: "railway",
       version: baseVersion,
