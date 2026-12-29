@@ -77,8 +77,9 @@ export function Dialog({
   return (
     // The window's height comes from the screen's visible height (dvh), not vh: on an iPhone vh counts the
     // height without Safari's toolbars, so a window sized in vh ran under the toolbar and its end could not be
-    // reached. The window is at most as tall as this box, gaps included, so it never runs off the bottom.
-    <div className="fixed inset-x-0 top-0 z-50 flex h-dvh items-end justify-center pt-4 md:items-start md:p-6 md:pt-[8dvh]">
+    // reached. The window is at most as tall as this box, gaps included, so it never runs off the bottom. A browser
+    // without dvh drops that height and keeps inset-0, the whole screen.
+    <div className="fixed inset-0 z-50 flex h-dvh items-end justify-center pt-4 md:items-start md:p-6 md:pt-[8dvh]">
       <div className="absolute inset-0 bg-scrim/45" onClick={onClose} aria-hidden="true" />
       <div
         ref={box}
