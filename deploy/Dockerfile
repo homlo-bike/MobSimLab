@@ -1,5 +1,6 @@
 # syntax=docker/dockerfile:1.7
-# MobSimLab application image: API + SPA + simulation worker, supervised by s6-overlay (ADR-0003).
+# MobSimLab application image: API + SPA + simulation worker, supervised by s6-overlay (ADR-0003). compose.yaml runs
+# it twice: mobsimlab (API, SPA, jobs; MOBSIMLAB_RUN_WORKER=false) and mobsimlab-worker (the worker alone).
 # To build and switch a running instance to it, use deploy/scripts/update. To build only, from the repository root:
 #   docker build -f deploy/Dockerfile --build-arg MOBSIMLAB_BUILD="$(git describe --tags --always --match 'v*')" -t mobsimlab .
 # A build without MOBSIMLAB_BUILD stops in its first seconds: the About dialog would not know its version.

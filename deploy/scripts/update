@@ -7,8 +7,10 @@
 #      (pg_dump, checked that it can be read back) when the commit brings new migrations or the newest backup is older
 #      than MOBSIMLAB_BACKUP_EVERY_HOURS
 #   4. switch the mobsimlab container to the new image and keep that choice in .env (MOBSIMLAB_IMAGE), so a later
-#      `docker compose up -d` stays on it
-#   5. wait until it is healthy and check that it runs the new commit and reports the right version
+#      `docker compose up -d` stays on it. The simulation worker's container (mobsimlab-worker) is stopped first and
+#      started on the new image once mobsimlab is healthy, so no run is taken while the migrations are applied.
+#   5. wait until it is healthy and check that it runs the new commit and reports the right version, and that the
+#      worker keeps running
 #   6. once the new image runs, delete the oldest database backups and MobSimLab images beyond the newest few
 #      (see MOBSIMLAB_KEEP_BACKUPS and MOBSIMLAB_KEEP_IMAGES)
 # If step 4 or 5 fails, the previous image is put back and the script says so, and nothing is deleted.
@@ -226,10 +228,13 @@ main() {
   if [ "$ref" = "origin/$(git branch --show-current)" ]; then
     git merge --ff-only "$sha" || echo "Note: this checkout has commits or changes of its own, so it stays as it is."
   fi
+  # Read after the merge above: the checkout's compose.yaml says whether simulations run in a container of their own.
+  if has_worker; then WORKER=1; fi
   PREV_IMAGE="$prev"
   PREV_ENV="$(env_value MOBSIMLAB_IMAGE)"
   SWITCHED=1
   set_env MOBSIMLAB_IMAGE "$image"
+  if [ -n "${WORKER:-}" ]; then run_timeout 3 docker compose stop mobsimlab-worker; fi
   MOBSIMLAB_IMAGE="$image" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab
 
   step "Waiting for $image to be healthy"
@@ -237,6 +242,11 @@ main() {
   cid="$(docker compose ps -q mobsimlab)"
   check_build_info "$(docker exec "$cid" cat /app/api/build-info.json)" "$described" \
     || fail "the running container does not report build $described"
+  if [ -n "${WORKER:-}" ]; then
+    step "Starting the simulation worker on $image"
+    MOBSIMLAB_IMAGE="$image" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab-worker
+    wait_worker "$image" 5 || fail "the simulation worker did not keep running (docker compose logs mobsimlab-worker)"
+  fi
   SWITCHED=""
   DONE=1
 
@@ -281,6 +291,11 @@ roll_back() {
   fi
   echo "Going back to $PREV_IMAGE" >&2
   if MOBSIMLAB_IMAGE="$PREV_IMAGE" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab && wait_healthy "$PREV_IMAGE" 10; then
+    # An image from before the worker had a container of its own runs it in mobsimlab as well: two workers share the
+    # run queue safely, each run going to one of them.
+    if [ -n "${WORKER:-}" ] && ! MOBSIMLAB_IMAGE="$PREV_IMAGE" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab-worker; then
+      echo "The simulation worker did not start again: see docker compose logs mobsimlab-worker." >&2
+    fi
     if [ -n "${BACKUP:-}" ]; then
       echo "MobSimLab runs $PREV_IMAGE again. If the new version changed the database, the backup taken before the switch is $BACKUP." >&2
     else
@@ -348,6 +363,49 @@ check_build_info() {
   printf '%s' "$1" | grep -q "\"build\":\"$2\"" && return 0
   echo "build-info.json says: $1" >&2
   return 1
+}
+
+# True when compose.yaml has a container of its own for the simulation worker (ADR-0003).
+# Fails the update when compose.yaml cannot be read: the answer decides whether the worker is stopped and moved.
+has_worker() {
+  local services
+  services="$(run_timeout 1 docker compose config --services)" || fail "docker compose config failed (see above)"
+  grep -qx mobsimlab-worker <<<"$services"
+}
+
+# Waits until the mobsimlab-worker container runs the given image, has kept running without a restart for 30 s, and
+# is connected to the database. It has no health check (the image's asks the API): a worker with wrong settings
+# stops and Docker starts it again (a count of restarts that grows), and one that cannot sign in to the database
+# keeps running and trying again, so only its session in pg_stat_activity shows that it works.
+wait_worker() {
+  local image="$1" minutes="$2" want_id deadline cid id state restarts since="" seen=""
+  want_id="$(docker image inspect -f '{{.Id}}' "$image")"
+  deadline=$(( $(date +%s) + minutes * 60 ))
+  while [ "$(date +%s)" -lt "$deadline" ]; do
+    cid="$(docker compose ps -aq mobsimlab-worker)"
+    if [ -n "$cid" ]; then
+      id="$(docker inspect -f '{{.Image}}' "$cid" 2>/dev/null || true)"
+      state="$(docker inspect -f '{{.State.Status}} {{.RestartCount}}' "$cid" 2>/dev/null || true)"
+      restarts="${state#* }"; state="${state%% *}"
+      if [ "$id" = "$want_id" ] && [ "$state" = running ]; then
+        if [ "$restarts" != "$seen" ]; then seen="$restarts"; since="$(date +%s)"; fi
+        if [ $(( $(date +%s) - since )) -ge 30 ] && worker_connected; then echo "Running."; return 0; fi
+      else
+        since="$(date +%s)"
+      fi
+      echo "  $(date -u +%H:%M:%S) ${state:-starting}"
+    fi
+    sleep 5
+  done
+  return 1
+}
+
+# True when the simulation worker has a database session (main.py names it mobsimlab-worker).
+worker_connected() {
+  local n
+  n="$(run_timeout 1 docker compose exec -T postgres psql -Atq -U postgres -d mobsimlab -c \
+    "SELECT count(*) FROM pg_stat_activity WHERE application_name = 'mobsimlab-worker'" < /dev/null 2>/dev/null || true)"
+  [ "${n:-0}" -gt 0 ] 2>/dev/null
 }
 
 # Waits until the mobsimlab container runs the given image and its health check passes.

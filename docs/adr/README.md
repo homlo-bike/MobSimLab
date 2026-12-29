@@ -6,7 +6,7 @@ ADRs 0001 to 0030 were accepted on 2026-10-27; each later ADR gives its own date
 |-----|-------|--------|
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
 | [0002](0002-license-agpl.md) | Licence MobSimLab under AGPL-3.0-or-later | Accepted |
-| [0003](0003-deployment-topology.md) | Exactly two containers; simulation runs as supervised processes inside `mobsimlab` | Accepted |
+| [0003](0003-deployment-topology.md) | Exactly two containers; simulation runs as supervised processes inside `mobsimlab` (amended 2026-12-29: the simulation worker has a container of its own) | Accepted |
 | [0004](0004-polyglot-runtime.md) | NestJS for the API, Python for the simulation worker, Rust for compute kernels | Accepted |
 | [0005](0005-sumo-road-engine.md) | Eclipse SUMO via libsumo is the road traffic engine | Accepted |
 | [0006](0006-rail-operations-kernel.md) | Custom rail operations kernel in Rust, with OSRD as reference and validation oracle | Accepted |

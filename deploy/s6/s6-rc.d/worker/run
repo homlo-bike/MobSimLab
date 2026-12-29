@@ -1,4 +1,7 @@
-#!/command/execlineb -P
-with-contenv
-nice -n 10
-/app/venv/bin/mobsim-worker
+#!/command/with-contenv sh
+# The simulation worker. compose.yaml runs it in a container of its own, mobsimlab-worker (ADR-0003), and sets
+# MOBSIMLAB_RUN_WORKER=false here, so this container runs no simulations: the service then only waits, so s6 sees
+# it up and does not start it again. Without compose.yaml's setting (an image run on its own, an older compose.yaml)
+# the worker runs here as before. /app/bin/migrate refuses a value other than true or false.
+if [ "${MOBSIMLAB_RUN_WORKER:-true}" = false ]; then exec sleep infinity; fi
+exec nice -n 10 /app/venv/bin/mobsim-worker

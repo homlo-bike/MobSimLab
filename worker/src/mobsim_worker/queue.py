@@ -21,6 +21,16 @@ SELECT CASE WHEN to_regnamespace('pgboss') IS NULL OR NOT has_schema_privilege('
             ELSE has_table_privilege(to_regclass('pgboss.job'), 'UPDATE') END
 """
 
+# Whether the worker may read the list of applied migrations (granted in 0071). Asked apart from the count
+# below: PostgreSQL checks a table's privileges before it runs a statement, so one statement cannot ask both.
+CAN_READ_MIGRATIONS = """
+SELECT CASE WHEN to_regnamespace('meta') IS NULL OR NOT has_schema_privilege('meta', 'USAGE') THEN false
+            WHEN to_regclass('meta.migration') IS NULL THEN false
+            ELSE has_table_privilege(to_regclass('meta.migration'), 'SELECT') END
+"""
+
+MIGRATIONS_IN = "SELECT count(*) FROM meta.migration WHERE name = ANY(%(names)s)"
+
 #: Queue name, as in apps/api/src/simulation/queue.ts (the schema there is ``pgboss``).
 RUN_QUEUE = "simulation-run"
 
@@ -108,6 +118,25 @@ class Queue:
         """
         self.conn = conn
         self.name = name
+
+    def migrated(self, names: list[str]) -> bool:
+        """Whether every one of these migrations is applied.
+
+        The worker has a container of its own (ADR-0003): after an update it can start before the app has
+        applied the new migrations, and must not take a run until they are in.
+
+        Args:
+            names: File names of the migrations the worker's image comes with.
+
+        Returns:
+            True when all of them are in ``meta.migration``; False while any is missing, or while the worker
+            may not read the list yet (an older database, before migration 0071).
+        """
+        row = self.conn.execute(CAN_READ_MIGRATIONS).fetchone()
+        if not (row and row[0]):
+            return False
+        row = self.conn.execute(MIGRATIONS_IN, {"names": names}).fetchone()
+        return bool(row) and int(row[0]) == len(set(names))
 
     def ready(self) -> bool:
         """Whether the API has set up pg-boss and granted the worker its table.

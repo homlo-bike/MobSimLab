@@ -29,8 +29,8 @@ Python worker through pg-boss (ADR-0023). Background jobs are the part left on t
 ## Decision
 
 1. **A jobs process.** A second Node.js process, `jobs`, runs in the `mobsimlab` container as an s6 service, beside
-   `api` and `worker`. There are still exactly two containers (ADR-0003). It is the same build as the API
-   (`node dist/jobs.js`): a Nest application context with the services the jobs need and no HTTP server.
+   `api` (and, before 2026-12-29, `worker`, which now has a container of its own; ADR-0003). It adds no container.
+   It is the same build as the API (`node dist/jobs.js`): a Nest application context with the services the jobs need and no HTTP server.
 2. **pg-boss queues.** The API puts a job on a queue and returns at once. The job names only its row
    (`geo.import`, `geo.population_layer`, and so on), and the row stays the source of truth for status and
    progress, as it is now. Queues and their limits:

@@ -3,6 +3,10 @@
 set -eu
 [ -s /run/secrets/db_migrator_password ] || [ -s /run/secrets/db_password ] \
   || { echo "secret db_password is missing" >&2; exit 78; }
+case "${MOBSIMLAB_RUN_WORKER:-true}" in
+  true | false) ;;
+  *) echo "MOBSIMLAB_RUN_WORKER must be true or false, not \"$MOBSIMLAB_RUN_WORKER\"" >&2; exit 78 ;;
+esac
 [ -n "${MOBSIMLAB_DB_HOST:-}" ] || { echo "MOBSIMLAB_DB_HOST is not set (compose.yaml sets it under mobsimlab: environment)" >&2; exit 78; }
 # The data folder (logs, caches, uploads) must be writable by the container's user. A named volume is; a folder of
 # the host mounted at /data keeps the host's owner, so say how to fix it instead of letting the API crash later.

@@ -30,6 +30,8 @@ class WorkerConfig:
         data_dir: Writable directory for run inputs and outputs.
         sim_nice: How much the worker lowers its own CPU priority (``nice``, 0 to 19), so a run may use every
             core while the API, the database and the page still get the CPU first.
+        migrations_dir: The database migrations this worker's image comes with: it takes no run until all of
+            them are applied. None, or a folder that does not exist (development, tests): no such wait.
     """
 
     db_host: str
@@ -39,6 +41,7 @@ class WorkerConfig:
     db_name: str = "mobsimlab"
     sim_workers: int = 1
     sim_nice: int = 10
+    migrations_dir: Path | None = None
 
 
 def secret_problem(name: str, value: str, min_len: int = 24) -> str | None:
@@ -124,4 +127,5 @@ def load_config(env: dict[str, str] | None = None) -> WorkerConfig:
         db_name=db_name,
         sim_workers=sim_workers,
         sim_nice=sim_nice,
+        migrations_dir=Path(env.get("MOBSIMLAB_MIGRATIONS_DIR") or "/app/db/migrations"),
     )

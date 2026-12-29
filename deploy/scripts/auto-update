@@ -220,11 +220,14 @@ drain_turns() {
 # Runs deploy/scripts/update, which checks for open runs again just before its switch. Sets next_wait when that
 # check held the switch.
 run_update() {
-  local cid old
+  local cid wcid old
   cid=$(docker compose ps -q mobsimlab 2>/dev/null)
   old=$([ -n "$cid" ] && docker inspect -f '{{.Config.Image}}' "$cid" 2>/dev/null | tr ':/' '--')
   mkdir -p data/logs
   [ -n "$cid" ] && (umask 077 && docker logs "$cid" >"data/logs/container-${old:-unknown}-$(date -u +%Y%m%dT%H%M%SZ).log" 2>&1)
+  # The simulation worker's container (ADR-0003) is recreated by the update too.
+  wcid=$(docker compose ps -q mobsimlab-worker 2>/dev/null)
+  [ -n "$wcid" ] && (umask 077 && docker logs "$wcid" >"data/logs/worker-${old:-unknown}-$(date -u +%Y%m%dT%H%M%SZ).log" 2>&1)
   if [ "$drain_min" -gt 0 ]; then
     start_updating
     drain_turns
