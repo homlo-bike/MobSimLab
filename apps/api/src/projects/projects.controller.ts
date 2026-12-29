@@ -63,6 +63,7 @@ const memberRole = z.enum(["editor", "commenter", "viewer"]);
 const listQuery = z.strictObject({
   archived: z.enum(["true", "false"]).optional(),
   public: z.enum(["true", "false"]).optional(),
+  bin: z.enum(["true", "false"]).optional(),
 });
 const createBody = z.strictObject({
   name,
@@ -161,19 +162,20 @@ export class ProjectsController {
 
   /**
    * Purpose: the caller's projects. Query: `archived=true` lists archived projects instead; `public=true` lists
-   * the public projects the caller is not a member of.
+   * the public projects the caller is not a member of; `bin=true` lists the projects in the bin the caller owns.
    */
   @Get()
   @ApiDoc({
     summary: "The caller's projects",
     description:
-      "Query: `archived=true` lists archived projects instead; `public=true` lists the public projects the caller is not a member of.",
+      "Query: `archived=true` lists archived projects instead; `public=true` lists the public projects the caller is not a member of; `bin=true` lists the projects in the bin the caller owns, with `deletedAt` and `purgeAt`.",
     query: listQuery,
   })
   @Requires("projects.read")
   async list(@Query() query: unknown, @Req() req: MslRequest) {
     const q = parse(listQuery, query);
     if (q.public === "true") return { projects: await this.projects.listPublic(this.actor(req)) };
+    if (q.bin === "true") return { projects: await this.projects.listBin(this.actor(req)) };
     return { projects: await this.projects.list(this.actor(req), q.archived === "true") };
   }
 
@@ -300,6 +302,15 @@ export class ProjectsController {
   @Requires("projects.read")
   async unarchive(@Param("id") id: string, @Req() req: MslRequest) {
     return { project: await this.projects.setArchived(this.actor(req), parse(uuid, id), false) };
+  }
+
+  /** Purpose: bring a project back from the bin (Owners only). */
+  @Post(":id/restore")
+  @ApiDoc({ summary: "Bring a project back from the bin" })
+  @HttpCode(200)
+  @Requires("projects.read")
+  async restore(@Param("id") id: string, @Req() req: MslRequest) {
+    return { project: await this.projects.restore(this.actor(req), parse(uuid, id)) };
   }
 
   /** Purpose: move to the bin. Body: `{ confirmName }`, the project name typed by the person. */

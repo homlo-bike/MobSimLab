@@ -196,6 +196,12 @@ export const ja: Messages = {
   "home.copyFailed": "{name} をコピーできませんでした: {reason}",
   "home.archivedNotice": "{name}をアーカイブしました。「アーカイブ済み」で確認できます。",
   "home.deletedNotice": "{name}をごみ箱に移動しました。",
+  "home.bin": "ごみ箱",
+  "home.binNote":
+    "自分が所有していて削除したプロジェクトは、ここに30日間残ります。その後、完全に削除されます。",
+  "home.binUntil": "{date}に完全に削除されます",
+  "home.restore": "復元",
+  "home.restoredNotice": "{name}を復元しました。",
 
   "menu.open": "開く",
   "menu.rename": "名前を変更",

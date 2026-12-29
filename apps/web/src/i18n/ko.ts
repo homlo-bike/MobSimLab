@@ -194,6 +194,11 @@ export const ko: Messages = {
   "home.copyFailed": "{name}을(를) 복사하지 못했습니다: {reason}",
   "home.archivedNotice": "{name}을(를) 보관했습니다. '보관됨'에서 찾을 수 있습니다.",
   "home.deletedNotice": "{name}을(를) 휴지통으로 옮겼습니다.",
+  "home.bin": "휴지통",
+  "home.binNote": "내가 소유하고 삭제한 프로젝트는 여기에 30일 동안 보관된 뒤 영구 삭제됩니다.",
+  "home.binUntil": "{date}에 영구 삭제됨",
+  "home.restore": "복원",
+  "home.restoredNotice": "{name}을(를) 복원했습니다.",
 
   "menu.open": "열기",
   "menu.rename": "이름 바꾸기",

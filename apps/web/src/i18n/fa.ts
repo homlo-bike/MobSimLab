@@ -193,6 +193,12 @@ export const fa: Messages = {
   "home.copyFailed": "کپی {name} ممکن نشد: {reason}",
   "home.archivedNotice": "{name} بایگانی شد. آن را در بایگانی‌شده پیدا کنید.",
   "home.deletedNotice": "{name} به سطل زباله منتقل شد.",
+  "home.bin": "سطل زباله",
+  "home.binNote":
+    "پروژه‌هایی که مالک آن‌ها هستید و حذفشان می‌کنید 30 روز اینجا می‌مانند و سپس برای همیشه پاک می‌شوند.",
+  "home.binUntil": "در {date} برای همیشه پاک می‌شود",
+  "home.restore": "بازگرداندن",
+  "home.restoredNotice": "{name} بازگردانده شد.",
 
   "menu.open": "باز کردن",
   "menu.rename": "تغییر نام",

@@ -7,7 +7,8 @@ import { HomeHeader } from "./HomeHeader";
 import { CopyProgress, type CopyTask } from "./CopyProgress";
 import { anchorOf, Popover } from "../shell/Popover";
 import { initials } from "../shell/UserMenu";
-import { can, type Project, type ProjectsApi, type Shelf, shelfOf } from "./api";
+import { type BinnedProject, can, type Project, type ProjectsApi, type Shelf, shelfOf } from "./api";
+import { ProjectBin } from "./ProjectBin";
 import {
   DeleteDialog,
   MissingDataDialog,
@@ -23,7 +24,7 @@ import { engineErrorText } from "../i18n/engine";
 import { useProjectsFeed } from "../collab/live";
 import { STATIC_VIEWER } from "../static/mode";
 
-type Filter = "all" | Shelf | "archived";
+type Filter = "all" | Shelf | "archived" | "bin";
 type Dialogs =
   | { kind: "new" }
   | { kind: "rename" | "delete" | "mslab"; project: Project }
@@ -126,6 +127,9 @@ export function ProjectsHome({
   const [mine, setProjects] = useState<Project[] | null>(null);
   const [publicProjects, setPublic] = useState<Project[]>([]);
   const [archived, setArchived] = useState<Project[] | null>(null);
+  /** The projects the person owns in the bin, which they can bring back for 30 days. */
+  const [binned, setBinned] = useState<BinnedProject[]>([]);
+  const [restoring, setRestoring] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [q, setQ] = useState("");
@@ -203,6 +207,7 @@ export function ProjectsHome({
   const reload = useCallback(() => {
     api.list(false).then(setProjects, (e: unknown) => setError(String(e)));
     api.list(true).then(setArchived, () => setArchived([]));
+    api.listBin().then(setBinned, () => setBinned([]));
     api.listPublic().then(
       (ps) => setPublic(ps ?? []),
       () => setPublic([]),
@@ -295,7 +300,21 @@ export function ProjectsHome({
     { id: "viewOnly", label: `${t("home.viewOnly")} · ${counts.viewOnly}` },
     { id: "public", label: `${t("home.public")} · ${counts.public}` },
     { id: "archived", label: t("home.archived") },
+    { id: "bin", label: t("home.bin") },
   ];
+
+  /** Purpose: bring a project back from the bin; it shows again where it was (Archived if it was archived). */
+  const restore = (p: BinnedProject) =>
+    void act(async () => {
+      setRestoring(p.id);
+      try {
+        await api.restore(p.id);
+        setNotice(t("home.restoredNotice", { name: p.name }));
+        reload();
+      } finally {
+        setRestoring(null);
+      }
+    });
 
   const actions = (p: Project) => {
     const close = () => setMenu(null);
@@ -396,7 +415,7 @@ export function ProjectsHome({
   };
 
   const loaded = projects !== null;
-  const empty = loaded && projects.length === 0 && filter !== "archived";
+  const empty = loaded && projects.length === 0 && filter !== "archived" && filter !== "bin";
 
   return (
     <div className="relative h-full overflow-y-auto bg-slate-50">
@@ -488,8 +507,12 @@ export function ProjectsHome({
             )}
           </div>
         )}
+        {loaded && filter === "bin" && (
+          <ProjectBin items={binned.filter(matches)} restoring={restoring} onRestore={restore} />
+        )}
         {loaded &&
           !empty &&
+          filter !== "bin" &&
           shelves.map(({ shelf, title, items }) => {
             const showNew = shelf === "mine" && canCreate && !needle;
             if (items.length === 0 && !showNew && filter === "all") return null;

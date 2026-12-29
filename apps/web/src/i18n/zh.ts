@@ -192,6 +192,11 @@ export const zh: Messages = {
   "home.copyFailed": "无法复制 {name}：{reason}",
   "home.archivedNotice": "已归档 {name}。可在“已归档”中找到。",
   "home.deletedNotice": "已将 {name} 移至回收站。",
+  "home.bin": "回收站",
+  "home.binNote": "你拥有并删除的项目会在这里保留 30 天，之后将被永久删除。",
+  "home.binUntil": "将于 {date} 永久删除",
+  "home.restore": "恢复",
+  "home.restoredNotice": "已恢复 {name}。",
 
   "menu.open": "打开",
   "menu.rename": "重命名",

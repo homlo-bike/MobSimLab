@@ -195,6 +195,12 @@ export const id: Messages = {
   "home.copyFailed": "Tidak dapat menyalin {name}: {reason}",
   "home.archivedNotice": "{name} diarsipkan. Temukan di Diarsipkan.",
   "home.deletedNotice": "{name} dipindahkan ke tempat sampah.",
+  "home.bin": "Tempat sampah",
+  "home.binNote":
+    "Proyek milik Anda yang Anda hapus tetap di sini selama 30 hari. Setelah itu proyek dihapus permanen.",
+  "home.binUntil": "Dihapus permanen pada {date}",
+  "home.restore": "Pulihkan",
+  "home.restoredNotice": "{name} dipulihkan.",
 
   "menu.open": "Buka",
   "menu.rename": "Ganti nama",

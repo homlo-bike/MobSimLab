@@ -196,6 +196,12 @@ export const tr: Messages = {
   "home.copyFailed": "{name} kopyalanamadı: {reason}",
   "home.archivedNotice": "{name} arşivlendi. Arşivlenenler'de bulabilirsiniz.",
   "home.deletedNotice": "{name} çöp kutusuna taşındı.",
+  "home.bin": "Çöp kutusu",
+  "home.binNote":
+    "Sahibi olduğunuz ve sildiğiniz projeler burada 30 gün kalır. Ardından kalıcı olarak kaldırılır.",
+  "home.binUntil": "{date} tarihinde kalıcı olarak kaldırılacak",
+  "home.restore": "Geri yükle",
+  "home.restoredNotice": "{name} geri yüklendi.",
 
   "menu.open": "Aç",
   "menu.rename": "Yeniden adlandır",

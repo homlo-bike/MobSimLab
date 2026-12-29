@@ -196,6 +196,12 @@ export const nl: Messages = {
   "home.copyFailed": "{name} kon niet worden gekopieerd: {reason}",
   "home.archivedNotice": "{name} gearchiveerd. Je vindt het onder Gearchiveerd.",
   "home.deletedNotice": "{name} naar de prullenbak verplaatst.",
+  "home.bin": "Prullenbak",
+  "home.binNote":
+    "Projecten van jou die je verwijdert, blijven hier 30 dagen. Daarna worden ze definitief verwijderd.",
+  "home.binUntil": "Wordt op {date} definitief verwijderd",
+  "home.restore": "Herstellen",
+  "home.restoredNotice": "{name} hersteld.",
 
   "menu.open": "Openen",
   "menu.rename": "Naam wijzigen",

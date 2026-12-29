@@ -197,6 +197,12 @@ export const es: Messages = {
   "home.copyFailed": "No se pudo copiar {name}: {reason}",
   "home.archivedNotice": "{name} archivado. Lo encontrarás en Archivados.",
   "home.deletedNotice": "{name} se movió a la papelera.",
+  "home.bin": "Papelera",
+  "home.binNote":
+    "Los proyectos que son tuyos y eliminas se quedan aquí 30 días. Después se eliminan definitivamente.",
+  "home.binUntil": "Se elimina definitivamente el {date}",
+  "home.restore": "Restaurar",
+  "home.restoredNotice": "{name} se restauró.",
 
   "menu.open": "Abrir",
   "menu.rename": "Cambiar nombre",

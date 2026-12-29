@@ -196,6 +196,12 @@ export const ig: Messages = {
   "home.copyFailed": "Enweghị ike ime mbipụta {name}: {reason}",
   "home.archivedNotice": "E debere {name} n'ebe nchekwa. Chọta ya n'okpuru Edebere n'ebe nchekwa.",
   "home.deletedNotice": "E bugara {name} n'ime ihe mkpofu.",
+  "home.bin": "Ihe mkpofu",
+  "home.binNote":
+    "Ọrụ ndị bụ nke gị nke ị hichapụrụ na-anọ ebe a ụbọchị 30. Mgbe ahụ, a na-ewepụ ha kpamkpam.",
+  "home.binUntil": "A ga-ewepụ ya kpamkpam na {date}",
+  "home.restore": "Weghachi",
+  "home.restoredNotice": "E weghachiri {name}.",
 
   "menu.open": "Mepee",
   "menu.rename": "Gbanwee aha",

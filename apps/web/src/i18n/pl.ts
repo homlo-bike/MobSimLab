@@ -196,6 +196,11 @@ export const pl: Messages = {
   "home.copyFailed": "Nie udało się skopiować {name}: {reason}",
   "home.archivedNotice": "Zarchiwizowano: {name}. Znajdziesz go w Zarchiwizowanych.",
   "home.deletedNotice": "Przeniesiono do kosza: {name}.",
+  "home.bin": "Kosz",
+  "home.binNote": "Twoje projekty, które usuniesz, zostają tu przez 30 dni. Potem są usuwane na stałe.",
+  "home.binUntil": "Zostanie usunięty na stałe {date}",
+  "home.restore": "Przywróć",
+  "home.restoredNotice": "Przywrócono: {name}.",
 
   "menu.open": "Otwórz",
   "menu.rename": "Zmień nazwę",

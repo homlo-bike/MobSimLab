@@ -196,6 +196,12 @@ export const ur: Messages = {
   "home.copyFailed": "{name} کی نقل نہیں بن سکی: {reason}",
   "home.archivedNotice": "{name} محفوظ کر دیا گیا۔ اسے محفوظ شدہ میں تلاش کریں۔",
   "home.deletedNotice": "{name} کوڑے دان میں منتقل کر دیا گیا۔",
+  "home.bin": "کوڑے دان",
+  "home.binNote":
+    "آپ کے اپنے جو منصوبے آپ حذف کرتے ہیں وہ یہاں 30 دن رہتے ہیں۔ پھر انہیں ہمیشہ کے لیے ہٹا دیا جاتا ہے۔",
+  "home.binUntil": "{date} کو ہمیشہ کے لیے ہٹا دیا جائے گا",
+  "home.restore": "بحال کریں",
+  "home.restoredNotice": "{name} بحال کر دیا گیا۔",
 
   "menu.open": "کھولیں",
   "menu.rename": "نام بدلیں",

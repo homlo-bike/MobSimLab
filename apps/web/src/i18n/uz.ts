@@ -197,6 +197,12 @@ export const uz: Messages = {
   "home.copyFailed": "{name} nusxalanmadi: {reason}",
   "home.archivedNotice": "{name} arxivlandi. Uni Arxivlangan boʻlimida toping.",
   "home.deletedNotice": "{name} savatga koʻchirildi.",
+  "home.bin": "Savat",
+  "home.binNote":
+    "Sizga tegishli va siz oʻchirgan loyihalar bu yerda 30 kun saqlanadi. Keyin butunlay oʻchiriladi.",
+  "home.binUntil": "{date} kuni butunlay oʻchiriladi",
+  "home.restore": "Tiklash",
+  "home.restoredNotice": "{name} tiklandi.",
 
   "menu.open": "Ochish",
   "menu.rename": "Nomini oʻzgartirish",

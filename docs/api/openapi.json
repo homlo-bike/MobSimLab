@@ -5937,7 +5937,7 @@
           "Projects"
         ],
         "summary": "The caller's projects",
-        "description": "Query: `archived=true` lists archived projects instead; `public=true` lists the public projects the caller is not a member of.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "description": "Query: `archived=true` lists archived projects instead; `public=true` lists the public projects the caller is not a member of; `bin=true` lists the projects in the bin the caller owns, with `deletedAt` and `purgeAt`.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
         "x-mobsimlab-action": "projects.read",
         "parameters": [
           {
@@ -5954,6 +5954,18 @@
           },
           {
             "name": "public",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "bin",
             "in": "query",
             "required": false,
             "schema": {
@@ -11228,6 +11240,55 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/restore": {
+      "post": {
+        "operationId": "Projects_restore",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Bring a project back from the bin",
+        "description": "Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"

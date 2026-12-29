@@ -2568,7 +2568,7 @@ Projects, their members, sharing, saved drawings and value history.
 
 The caller's projects
 
-Query: `archived=true` lists archived projects instead; `public=true` lists the public projects the caller is not a member of.
+Query: `archived=true` lists archived projects instead; `public=true` lists the public projects the caller is not a member of; `bin=true` lists the projects in the bin the caller owns, with `deletedAt` and `purgeAt`.
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 
@@ -2576,6 +2576,7 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 | --- | --- | --- | --- | --- |
 | `archived` | query | "true" \\| "false" | no |  |
 | `public` | query | "true" \\| "false" | no |  |
+| `bin` | query | "true" \\| "false" | no |  |
 
 Answer `200` (application/json): OK.
 
@@ -2909,6 +2910,18 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 | `userId` | path | string | yes |  |
 
 Answer `200` (image/*): The image.
+
+### `POST /api/projects/{id}/restore`
+
+Bring a project back from the bin
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
 
 ### `POST /api/projects/{id}/unarchive`
 

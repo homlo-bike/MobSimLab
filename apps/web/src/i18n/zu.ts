@@ -196,6 +196,11 @@ export const zu: Messages = {
   "home.archivedNotice":
     "I-{name} igcinwe kungobo yomlando. Yithole ngaphansi kokuthi Kugcinwe kungobo yomlando.",
   "home.deletedNotice": "I-{name} iyiswe kumgqomo.",
+  "home.bin": "Umgqomo",
+  "home.binNote": "Amaphrojekthi akho owasusayo ahlala lapha izinsuku ezingu-30. Bese esuswa unomphela.",
+  "home.binUntil": "Izosuswa unomphela ngo-{date}",
+  "home.restore": "Buyisela",
+  "home.restoredNotice": "I-{name} ibuyiselwe.",
 
   "menu.open": "Vula",
   "menu.rename": "Qamba kabusha",
