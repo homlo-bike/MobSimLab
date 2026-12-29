@@ -1,4 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BenefitTables, stationRows } from "../src/features/benefits/BenefitTables";
 import type { AreaPolygon, AreaView } from "../src/features/area/api";
@@ -1012,6 +1013,39 @@ describe("region editor", () => {
     // The keyboard comes back to the region just closed, not to the page.
     await waitFor(() =>
       expect(document.activeElement).toBe(screen.getByRole("button", { name: /Old town/ })),
+    );
+  });
+
+  it("gives the focus to the list of regions after a region is deleted", async () => {
+    const { map } = fakeMap();
+    const start: Region[] = [
+      {
+        id: "a",
+        name: "Old town",
+        ring: [at(0, 0), at(500, 0), at(500, 500), at(0, 0)],
+        source: "drawn",
+        values: {},
+      },
+    ];
+    // Like the GIS tab: the regions live in the parent's state, so a delete and the closed form render together.
+    function Parent() {
+      const [regions, setRegions] = useState(start);
+      return (
+        <RegionEditor
+          map={map as never}
+          panel={null}
+          regions={regions}
+          onChange={setRegions}
+          editable
+          api={fakeApi()}
+        />
+      );
+    }
+    render(<Parent />);
+    fireEvent.click(screen.getByRole("button", { name: /Old town/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete region" }));
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Regions · 0" })),
     );
   });
 

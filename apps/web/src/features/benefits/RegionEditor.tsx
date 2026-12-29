@@ -322,13 +322,17 @@ export function RegionEditor({
   // The list comes back in place of a closed region's form: focus that region in it, so the keyboard is not lost.
   const refocus = useRef<string | null>(null);
   const listBox = useRef<HTMLUListElement>(null);
+  const listHeading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const id = refocus.current;
     if (region || id === null) return;
     refocus.current = null;
-    [...(listBox.current?.querySelectorAll<HTMLElement>("[data-region-id]") ?? [])]
-      .find((b) => b.dataset.regionId === id)
-      ?.focus();
+    // A deleted region is no longer listed: the list's heading takes the focus instead.
+    (
+      [...(listBox.current?.querySelectorAll<HTMLElement>("[data-region-id]") ?? [])].find(
+        (b) => b.dataset.regionId === id,
+      ) ?? listHeading.current
+    )?.focus();
   }, [region]);
   const update = (id: string, patch: Partial<Region>) =>
     onChange(regions.map((r) => (r.id === id ? { ...r, ...patch } : r)));
@@ -675,6 +679,7 @@ export function RegionEditor({
           currency={currency ?? null}
           onPatch={(p) => update(region.id, p)}
           onDelete={() => {
+            refocus.current = region.id;
             onChange(regions.filter((r) => r.id !== region.id));
             setSelected(null);
           }}
@@ -687,7 +692,11 @@ export function RegionEditor({
       {/* The list only while no region is open: the open region's form takes its place until it is closed. */}
       {!(region && mode.kind === "idle") && (
         <section aria-label={t("reg.inProject")}>
-          <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          <h3
+            ref={listHeading}
+            tabIndex={-1}
+            className="text-xs font-semibold tracking-wider text-slate-500 uppercase focus:outline-none"
+          >
             {t("reg.count", { count: regions.length })}
           </h3>
           {listed.length === 0 ? (

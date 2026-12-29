@@ -448,7 +448,7 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
               key={m.id}
               className="flex min-h-12 items-center gap-2 border-b border-slate-200 bg-white px-4 last:border-b-0"
             >
-              <span className="font-mono">{m.group}</span> →{" "}
+              <span className="min-w-0 font-mono break-all">{m.group}</span> →{" "}
               <span className="flex-1">{roleName(m.role)}</span>
               {(offered.includes("admin") || m.role !== "admin") && (
                 <button
@@ -468,7 +468,11 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
             </li>
           ))}
         </ul>
-        <form onSubmit={addMapping} className="flex items-end gap-2" aria-label={t("admin.addMapping")}>
+        <form
+          onSubmit={addMapping}
+          className="flex flex-wrap items-end gap-2"
+          aria-label={t("admin.addMapping")}
+        >
           <label className="flex flex-col gap-1">
             {t("admin.group")}
             <input
