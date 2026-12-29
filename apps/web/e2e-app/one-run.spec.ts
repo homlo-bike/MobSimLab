@@ -80,9 +80,16 @@ async function openServiceTable(page: Page) {
 async function serviceLines(page: Page): Promise<Record<string, string>> {
   const rows: Record<string, string> = {};
   const table = page.getByRole("region", { name: "Service and fleet per line" });
+  // The columns are found by their headings, so a column added or moved does not shift what is read.
+  const heads = (await table.locator("thead th").allInnerTexts()).map((h) => h.trim());
+  const line = heads.findIndex((h) => /^Line\b/.test(h));
+  const trips = heads.findIndex((h) => /^Trips\b/.test(h));
+  expect(line, `columns: ${heads.join(" | ")}`).toBeGreaterThanOrEqual(0);
+  expect(trips, `columns: ${heads.join(" | ")}`).toBeGreaterThanOrEqual(0);
   for (const row of await table.locator("tbody tr").all()) {
     const cells = await row.locator("td").allInnerTexts();
-    if (cells.length > 6) rows[cells[0]!.split("\n")[0]!.trim()] = cells[6]!.split("\n")[0]!.trim();
+    if (cells.length > Math.max(line, trips))
+      rows[cells[line]!.split("\n")[0]!.trim()] = cells[trips]!.split("\n")[0]!.trim();
   }
   return rows;
 }

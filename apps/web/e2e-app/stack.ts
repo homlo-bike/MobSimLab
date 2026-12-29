@@ -67,18 +67,23 @@ export default async function startStack(): Promise<() => Promise<void>> {
     writeFileSync(join(secrets, name), value, { mode: 0o600 });
 
   const container = `mobsimlab-e2e-${process.pid}`;
-  execFileSync("docker", [
-    "run",
-    "-d",
-    "--rm",
-    "--name",
-    container,
-    "-e",
-    `POSTGRES_PASSWORD=${admin}`,
-    "-p",
-    "127.0.0.1::5432",
-    POSTGIS,
-  ]);
+  execFileSync(
+    "docker",
+    [
+      "run",
+      "-d",
+      "--rm",
+      "--name",
+      container,
+      // By name only: the value goes through docker's environment, so a failed command does not print it.
+      "-e",
+      "POSTGRES_PASSWORD",
+      "-p",
+      "127.0.0.1::5432",
+      POSTGIS,
+    ],
+    { env: { ...process.env, POSTGRES_PASSWORD: admin } },
+  );
   const children: ChildProcess[] = [];
   const stop = async () => {
     for (const c of children) if (c.exitCode === null) c.kill("SIGTERM");

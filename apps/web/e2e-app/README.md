@@ -28,6 +28,17 @@ E2E_RECORD=1 pnpm --filter @mobsimlab/web test:app record
 Drawing the network by mouse is not part of this test: the drawing tools have their own tests, and clicks on a
 map make an end-to-end test slow and fragile.
 
+## Sources of the kept data
+
+`fetched/` holds data from these sources, under their terms:
+
+- Streets, places and buildings: © OpenStreetMap contributors, under the Open Database Licence (ODbL 1.0),
+  https://www.openstreetmap.org/copyright.
+- Heights: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided
+  under COPERNICUS by the European Union and ESA.
+- Country figures: World Bank World Development Indicators (CC BY 4.0) and Our World in Data, energy dataset
+  (Ember; Energy Institute; CC BY 4.0). Climate: Open-Meteo (CC BY 4.0). Public holidays: Nager.Date.
+
 ## What it does not cover
 
 Nothing comes from the internet: the basemap, OpenStreetMap, population maps, elevation and World Bank figures
