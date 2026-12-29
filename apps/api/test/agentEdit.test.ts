@@ -581,6 +581,79 @@ describe("edit_project_data", () => {
     ]);
   });
 
+  it("refuses track, switch and railway fields the format does not have (SYR-B5)", async () => {
+    const { call, projects, store } = await connect(["project:write"]);
+    // construction is change_rail_track's name; the saved track keeps existing_track. Saving it would change
+    // nothing, so it is refused, with the right name.
+    const stray = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "add", path: "/tracks/0/construction", value: "keep" }],
+    });
+    expect(stray.isError).toBe(true);
+    expect(stray.text).toContain(
+      "track 1 has fields the format does not have: construction (for construction use existing_track",
+    );
+    expect(stray.text).toContain("it would change nothing");
+    // A value the field does not have is refused too.
+    const value = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "add", path: "/tracks/0/existing_track", value: "kept" }],
+    });
+    expect(value.isError).toBe(true);
+    expect(value.text).toContain("track 1: existing_track: ");
+    const sw = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [
+        {
+          op: "add",
+          path: "/switches/-",
+          value: {
+            id: 9,
+            kind: "turnout",
+            track: 1,
+            s: 10,
+            element: "t",
+            side: 1,
+            direction: 1,
+            flip: false,
+            speed: 40,
+          },
+        },
+      ],
+    });
+    expect(sw.text).toContain("switch 9 has fields the format does not have: speed");
+    const top = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "add", path: "/notes", value: "x" }],
+    });
+    expect(top.text).toContain("the railway has fields the format does not have: notes");
+    expect(projects.saveDrawing).not.toHaveBeenCalled();
+    // The right field is saved; a field the track had before (from and to here) does not stop a change.
+    const good = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [
+        { op: "add", path: "/tracks/0/existing_track", value: "keep" },
+        { op: "add", path: "/tracks/0/name", value: "Border" },
+      ],
+    });
+    expect(good.isError).toBe(false);
+    expect((store.railway!.doc as { tracks: Record<string, unknown>[] }).tracks[0]).toMatchObject({
+      existing_track: "keep",
+      name: "Border",
+      from: 1,
+    });
+  });
+
   it("refuses a patch that cannot be applied and a document that does not fit its outline", async () => {
     const { call, projects } = await connect(["project:write"]);
     const bad = await call("edit_project_data", {
@@ -609,7 +682,7 @@ describe("edit_project_data", () => {
       project_id: PROJECT,
       kind: "railway",
       base_version: 7,
-      doc: { ...RAILWAY, note: "x".repeat(MAX_DRAWING_BYTES) },
+      doc: { ...RAILWAY, tracks: [{ ...RAILWAY.tracks[0], note: "x".repeat(MAX_DRAWING_BYTES) }] },
     });
     expect(big.isError).toBe(true);
     expect(big.text).toMatch(
@@ -643,6 +716,45 @@ describe("edit_project_data", () => {
       patch: [{ op: "replace", path: "/mode", value: "tram" }],
     });
     expect(other.text).toContain("Project not found");
+  });
+});
+
+describe("tool arguments", () => {
+  it("refuses an argument or a field a tool does not have, instead of dropping it (SYR-B5)", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    const r = await call("change_rail_track", {
+      project_id: PROJECT,
+      base_version: 5,
+      track: 3,
+      existing_track: "keep",
+    });
+    expect(r.isError).toBe(true);
+    expect(r.text).toContain('change_rail_track has no argument "existing_track", so nothing was done');
+    expect(r.text).toContain("its arguments are project_id, base_version, scenario, scenarios, track,");
+    // Inside an argument too.
+    const nested = await call("change_rail_track", {
+      project_id: PROJECT,
+      base_version: 5,
+      track: 3,
+      structures: [{ from_m: 0, to_m: 100, kind: "bridge", height_m: 12 }],
+    });
+    expect(nested.isError).toBe(true);
+    expect(nested.text).toContain(
+      'structures.0: unknown field "height_m", so nothing was done; the fields here are from_m, to_m, kind, rail_m',
+    );
+    expect(projectRuns.railwayEdit).not.toHaveBeenCalled();
+    // A read tool says so as well.
+    const read = await call("read_project_data", { project_id: PROJECT, kind: "railway", full: true });
+    expect(read.isError).toBe(true);
+    expect(read.text).toContain('read_project_data has no argument "full"');
+    // The arguments a tool has still work.
+    const ok = await call("change_rail_track", {
+      project_id: PROJECT,
+      base_version: 5,
+      track: 3,
+      construction: "keep",
+    });
+    expect(ok.isError).toBe(false);
   });
 });
 
