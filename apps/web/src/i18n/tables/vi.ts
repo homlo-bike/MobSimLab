@@ -180,10 +180,9 @@ export const tablesVi = {
   "nrg.useLibrary": "Dùng thư viện ({value})",
   "cost.title": "Chi phí",
   "cost.intro":
-    "Ước tính có cơ sở để đặt dự án vào bối cảnh: khối lượng từ thiết kế đường sắt và các tuyến đường phố, đơn giá từ thư viện giả định (thấp, trung bình, cao), quy đổi sang {country} và giá hiện nay bằng dữ liệu của Ngân hàng Thế giới. Bạn có thể đổi bất kỳ đơn giá nào hoặc cách quy đổi bên dưới.",
+    "Ước tính có cơ sở để đặt dự án vào bối cảnh: khối lượng từ thiết kế đường sắt và các tuyến đường phố, đơn giá từ thư viện giả định (thấp, trung bình, cao), quy đổi sang {country} và giá hiện nay bằng dữ liệu của Ngân hàng Thế giới. Bạn có thể đổi bất kỳ đơn giá nào bên dưới; quốc gia và cách quy đổi nằm trong tùy chọn dự án.",
   "cost.projectCountry": "quốc gia của dự án",
   "cost.pricesIn": "giá năm {year}, bằng {currency}",
-  "cost.changeCurrency": "Đổi tiền tệ",
   "cost.pricesConverted": "{year} {currency} theo {rate} mỗi {from}",
   "cost.localCurrency": "nội tệ",
   "cost.localCurrencyUnit": "đơn vị nội tệ",
@@ -213,22 +212,16 @@ export const tablesVi = {
   "cost.prices": "Quốc gia và giá",
   "cost.pricesIntro":
     "Đơn giá tính bằng đô la quốc tế năm {year} (ngang giá sức mua), theo báo cáo của Transit Costs Project; xe tính bằng đô la Mỹ năm {year}. Chúng được quy về hiện tại bằng chỉ số giảm phát GDP của Mỹ và quy đổi bằng hệ số PPP của quốc gia, hoặc tỷ giá hối đoái đối với xe.",
-  "cost.country": "Quốc gia",
   "cost.fromLocation": "Từ vị trí",
   "cost.foundAtLocation": "tìm thấy tại vị trí",
   "cost.wbError":
     "Không tải được dữ liệu Ngân hàng Thế giới ({error}). Các bảng dùng đô la quốc tế năm {year} cho đến khi tải xong hoặc bạn nhập các giá trị bên dưới.",
   "cost.noPlace":
     "Hãy vẽ gì đó trên bản đồ hoặc chọn một quốc gia để quy đổi chi phí; đến lúc đó chúng tính bằng đô la quốc tế năm {year}.",
-  "cost.value": "Giá trị",
-  "cost.worldBank": "Ngân hàng Thế giới",
   "cost.pppRow": "{currency} mỗi $ quốc tế (PPP, xây dựng và vận hành)",
-  "cost.pppLabel": "Hệ số quy đổi PPP",
   "cost.fxRow": "{currency} mỗi US$ (tỷ giá hối đoái, xe)",
-  "cost.fxLabel": "Tỷ giá hối đoái",
   "cost.riseRow": "Mức tăng giá từ năm {year} (hệ số, chỉ số giảm phát GDP Mỹ)",
   "cost.riseRowTo": "Mức tăng giá từ năm {year} (hệ số, chỉ số giảm phát GDP Mỹ đến năm {latest})",
-  "cost.riseLabel": "Hệ số tăng giá",
   "cost.source":
     "Nguồn: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Để trống một ô để dùng giá trị của Ngân hàng Thế giới.",
   "cost.wdi": "WDI của Ngân hàng Thế giới",

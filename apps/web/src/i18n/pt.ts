@@ -382,7 +382,7 @@ export const pt: Messages = {
   "tables.sec.overview": "Visão geral",
   "tables.sec.blocks": "Blocos de veículos",
   "tables.sec.departures": "Partidas",
-  "tables.sec.prices": "Preços e custos unitários",
+  "tables.sec.prices": "Custos unitários",
 
   "prefs.title": "Preferências do projeto",
   "prefs.intro": "Detalhes e configurações que valem para todo o projeto.",
@@ -405,15 +405,27 @@ export const pt: Messages = {
     "Paradas com o mesmo nome dentro desta distância contam como uma só estação no mapa esquemático, no planejador de viagens e nas tabelas de benefícios e de passageiros.",
   "prefs.libraryM": "Biblioteca de premissas: {value} m",
   "prefs.currencyTitle": "Moeda",
+  "prefs.pricesCountry": "País cujos preços os custos usam",
   "prefs.currencyIntro":
     "Todo o dinheiro do projeto é mostrado nesta moeda: tabelas de custos, benefícios, cenários e poupanças da bicicleta de carga.",
   "prefs.currencyLabel": "Mostrar dinheiro em",
   "prefs.currencyCountry": "A moeda do próprio país",
   "prefs.currencyRate": "{code} por US$",
   "prefs.currencyWorldBank": "Taxa de câmbio oficial do Banco Mundial ({year}): {value}",
+  "prefs.worldBankValue": "Banco Mundial ({year}): {value}",
+  "prefs.worldBankNone": "Sem valor do Banco Mundial",
+  "prefs.useWorldBank": "Usar o valor do Banco Mundial",
+  "prefs.currencySame": "{code} é a moeda do próprio país, por isso os valores usam a taxa de câmbio acima.",
+  "prefs.currencyOldRate":
+    "A taxa anterior do projeto de {value} {code} por US$ já não é usada: para {code} vale a taxa de câmbio acima.",
+  "prefs.currencyOldRateMove": "Usar acima",
+  "prefs.currencyOldRateRemove": "Remover",
+  "prefs.worldBankAdjusted": "Banco Mundial, corrigido ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Em uso agora: {value} {code} por US$. Verifique a unidade (por exemplo, uma libra nova) antes de mover a taxa antiga.",
+  "prefs.valueInvalid": "Introduza um número acima de 0.",
   "prefs.currencyMissing":
     "O Banco Mundial não tem taxa de câmbio para {code}. Introduza uma para converter; até lá, cada ferramenta mostra a moeda do país.",
-  "prefs.currencyReset": "Usar a taxa do Banco Mundial",
   "prefs.currencyHow":
     "Os valores são convertidos através do dólar americano, com a taxa de câmbio oficial do Banco Mundial de cada país.",
   "prefs.moreTitle": "Regras, veículos e premissas",

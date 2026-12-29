@@ -180,10 +180,9 @@ export const tablesKo = {
   "nrg.useLibrary": "라이브러리 사용 ({value})",
   "cost.title": "비용",
   "cost.intro":
-    "프로젝트 규모를 가늠하기 위한 근거 있는 추정치입니다. 수량은 철도 설계와 도로 노선에서, 단가는 가정 라이브러리(낮음, 중간, 높음)에서 가져와 세계은행 데이터로 {country}의 현재 가격으로 환산했습니다. 아래에서 단가나 환산을 바꿀 수 있습니다.",
+    "프로젝트 규모를 가늠하기 위한 근거 있는 추정치입니다. 수량은 철도 설계와 도로 노선에서, 단가는 가정 라이브러리(낮음, 중간, 높음)에서 가져와 세계은행 데이터로 {country}의 현재 가격으로 환산했습니다. 아래에서 단가를 바꿀 수 있습니다. 국가와 환산은 프로젝트 환경설정에 있습니다.",
   "cost.projectCountry": "프로젝트 국가",
   "cost.pricesIn": "{year}년 가격, {currency} 기준",
-  "cost.changeCurrency": "통화 변경",
   "cost.pricesConverted": "{year} 가격 {currency}, {from}당 {rate}",
   "cost.localCurrency": "현지 통화",
   "cost.localCurrencyUnit": "현지 통화 단위",
@@ -213,22 +212,16 @@ export const tablesKo = {
   "cost.prices": "국가와 가격",
   "cost.pricesIntro":
     "단가는 Transit Costs Project가 보고하는 대로 {year}년 국제 달러(구매력 평가) 기준이고, 차량은 {year}년 미국 달러 기준입니다. 미국 GDP 디플레이터로 현재 가격으로 올리고, 해당 국가의 PPP 계수(차량은 환율)로 환산합니다.",
-  "cost.country": "국가",
   "cost.fromLocation": "위치에서",
   "cost.foundAtLocation": "위치에서 발견됨",
   "cost.wbError":
     "세계은행 데이터를 불러오지 못했습니다({error}). 데이터를 불러오거나 아래에 값을 입력할 때까지 표는 {year}년 국제 달러를 사용합니다.",
   "cost.noPlace":
     "비용을 환산하려면 지도에 무언가를 그리거나 국가를 선택하세요. 그때까지는 {year}년 국제 달러로 표시됩니다.",
-  "cost.value": "값",
-  "cost.worldBank": "세계은행",
   "cost.pppRow": "국제 달러당 {currency}(PPP, 건설 및 운영)",
-  "cost.pppLabel": "PPP 환산 계수",
   "cost.fxRow": "US$당 {currency}(환율, 차량)",
-  "cost.fxLabel": "환율",
   "cost.riseRow": "{year}년 이후 물가 상승(계수, 미국 GDP 디플레이터)",
   "cost.riseRowTo": "{year}년 이후 물가 상승(계수, {latest}년까지 미국 GDP 디플레이터)",
-  "cost.riseLabel": "물가 상승 계수",
   "cost.source":
     "출처: {link}(PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. 세계은행 값을 쓰려면 칸을 비워 두세요.",
   "cost.wdi": "세계은행 WDI",

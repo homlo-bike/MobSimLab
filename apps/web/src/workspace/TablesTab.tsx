@@ -281,7 +281,6 @@ export function TablesTab({
                         preferences={calcPreferences}
                         onPreferences={setPreferencesInTab}
                         costs={drawings.doc<CostsDoc>("costs")}
-                        onCosts={editable ? (d) => drawings.set("costs", d) : undefined}
                         currency={currency}
                         {...(onOpenPreferences
                           ? { onOpenCurrency: () => onOpenPreferences("currency") }

@@ -382,7 +382,7 @@ export const uk: Messages = {
   "tables.sec.overview": "Огляд",
   "tables.sec.blocks": "Випуски рухомого складу",
   "tables.sec.departures": "Відправлення",
-  "tables.sec.prices": "Ціни та питомі витрати",
+  "tables.sec.prices": "Питомі витрати",
 
   "prefs.title": "Параметри проєкту",
   "prefs.intro": "Відомості й налаштування для всього проєкту.",
@@ -405,15 +405,27 @@ export const uk: Messages = {
     "Зупинки з однаковою назвою в межах цієї відстані вважаються однією станцією на схемі мережі, у планувальнику поїздок і в таблицях вигод та пасажирів.",
   "prefs.libraryM": "Бібліотека припущень: {value} м",
   "prefs.currencyTitle": "Валюта",
+  "prefs.pricesCountry": "Країна, у цінах якої рахуються витрати",
   "prefs.currencyIntro":
     "Усі грошові суми проєкту показуються в цій валюті: таблиці витрат, вигоди, сценарії та заощадження вантажного велосипеда.",
   "prefs.currencyLabel": "Показувати гроші в",
   "prefs.currencyCountry": "Власна валюта країни",
   "prefs.currencyRate": "{code} за 1 US$",
   "prefs.currencyWorldBank": "Офіційний обмінний курс Світового банку ({year}): {value}",
+  "prefs.worldBankValue": "Світовий банк ({year}): {value}",
+  "prefs.worldBankNone": "Немає значення Світового банку",
+  "prefs.useWorldBank": "Використати значення Світового банку",
+  "prefs.currencySame": "{code} — власна валюта країни, тому суми рахуються за обмінним курсом вище.",
+  "prefs.currencyOldRate":
+    "Попередній курс проєкту {value} {code} за US$ більше не використовується: для {code} діє обмінний курс вище.",
+  "prefs.currencyOldRateMove": "Перенести вище",
+  "prefs.currencyOldRateRemove": "Видалити",
+  "prefs.worldBankAdjusted": "Світовий банк, виправлено ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Зараз використовується: {value} {code} за US$. Перевірте одиницю (наприклад, новий фунт), перш ніж переносити старий курс.",
+  "prefs.valueInvalid": "Введіть число більше 0.",
   "prefs.currencyMissing":
     "Світовий банк не має обмінного курсу для {code}. Введіть курс для перерахунку; доти кожен інструмент показує валюту країни.",
-  "prefs.currencyReset": "Використати курс Світового банку",
   "prefs.currencyHow":
     "Суми перераховуються через долар США за офіційним обмінним курсом Світового банку для кожної країни.",
   "prefs.moreTitle": "Правила, транспортні засоби й припущення",

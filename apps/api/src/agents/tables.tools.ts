@@ -50,7 +50,8 @@ export function registerTablesTools(h: RunToolHost, d: TablesToolDeps): void {
       title: "Set table settings",
       description:
         "Change one table's own settings as its panel in the Tables tab does. costs: country (ISO alpha-3, or " +
-        "null for the project's own). fares: structure (flat, zonal, distance) and values by key (null: the " +
+        "null for the project's own; Project preferences → Country and prices, where set_project_values " +
+        "sets the PPP, exchange rate and price rise). fares: structure (flat, zonal, distance) and values by key (null: the " +
         "library's). benefits: formulas by id (null: the default; checked as the editor checks them) and " +
         "boardings by station or stop name (null: worked out again). appraisal: own criteria (add without id; " +
         "name, weight, higher is better, scores by line name), remove_criteria, and base (a saved scenario's " +

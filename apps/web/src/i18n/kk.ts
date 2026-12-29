@@ -377,7 +377,7 @@ export const kk: Messages = {
   "tables.sec.overview": "Шолу",
   "tables.sec.blocks": "Көлік кезектері",
   "tables.sec.departures": "Жөнелтулер",
-  "tables.sec.prices": "Бағалар және бірлік құны",
+  "tables.sec.prices": "Бірлік құны",
 
   "prefs.title": "Жоба параметрлері",
   "prefs.intro": "Бүкіл жобаға қатысты мәліметтер мен баптаулар.",
@@ -400,15 +400,28 @@ export const kk: Messages = {
     "Осы қашықтықтағы аттас аялдамалар сызбалық картада, сапар жоспарлағышта және пайда мен жолаушылар кестелерінде бір станция болып саналады.",
   "prefs.libraryM": "Болжамдар кітапханасы: {value} м",
   "prefs.currencyTitle": "Валюта",
+  "prefs.pricesCountry": "Шығындар бағасымен есептелетін ел",
   "prefs.currencyIntro":
     "Жобадағы барлық ақша сомалары осы валютада көрсетіледі: шығын кестелері, пайдалар, сценарийлер және жүк велосипедінің үнемдеуі.",
   "prefs.currencyLabel": "Ақшаны мына валютада көрсету",
   "prefs.currencyCountry": "Елдің өз валютасы",
   "prefs.currencyRate": "1 US$ үшін {code}",
   "prefs.currencyWorldBank": "Дүниежүзілік банктің ресми айырбас бағамы ({year}): {value}",
+  "prefs.worldBankValue": "Дүниежүзілік банк ({year}): {value}",
+  "prefs.worldBankNone": "Дүниежүзілік банк мәні жоқ",
+  "prefs.useWorldBank": "Дүниежүзілік банк мәнін пайдалану",
+  "prefs.currencySame":
+    "{code} — елдің өз валютасы, сондықтан сомалар жоғарыдағы айырбас бағамын пайдаланады.",
+  "prefs.currencyOldRate":
+    "Жобаның бұрынғы 1 US$ үшін {value} {code} бағамы енді қолданылмайды: {code} үшін жоғарыдағы айырбас бағамы қолданылады.",
+  "prefs.currencyOldRateMove": "Жоғарыда қолдану",
+  "prefs.currencyOldRateRemove": "Жою",
+  "prefs.worldBankAdjusted": "Дүниежүзілік банк, түзетілген ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Қазір қолданылады: 1 US$ үшін {value} {code}. Ескі бағамды көшірмес бұрын бірлікті (мысалы, жаңа фунт) тексеріңіз.",
+  "prefs.valueInvalid": "0-ден үлкен сан енгізіңіз.",
   "prefs.currencyMissing":
     "Дүниежүзілік банкте {code} үшін айырбас бағамы жоқ. Айырбастау үшін бағам енгізіңіз; оған дейін әр құрал елдің валютасын көрсетеді.",
-  "prefs.currencyReset": "Дүниежүзілік банк бағамын пайдалану",
   "prefs.currencyHow":
     "Сомалар АҚШ доллары арқылы, әр елдің Дүниежүзілік банктегі ресми бағамымен айырбасталады.",
   "prefs.moreTitle": "Ережелер, көліктер және болжамдар",

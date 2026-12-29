@@ -376,7 +376,7 @@ export const fa: Messages = {
   "tables.sec.overview": "نمای کلی",
   "tables.sec.blocks": "دوره‌های خودرو",
   "tables.sec.departures": "حرکت‌ها",
-  "tables.sec.prices": "قیمت‌ها و هزینه‌های واحد",
+  "tables.sec.prices": "هزینه‌های واحد",
 
   "prefs.title": "ترجیحات پروژه",
   "prefs.intro": "جزئیات و تنظیماتی که برای کل پروژه اعمال می‌شوند.",
@@ -399,15 +399,27 @@ export const fa: Messages = {
     "ایستگاه‌های هم‌نام درون این فاصله در نقشهٔ شماتیک، برنامه‌ریز سفر و جدول‌های منافع و مسافران یک ایستگاه به شمار می‌آیند.",
   "prefs.libraryM": "کتابخانهٔ فرض‌ها: {value} m",
   "prefs.currencyTitle": "واحد پول",
+  "prefs.pricesCountry": "کشوری که هزینه‌ها با قیمت‌های آن حساب می‌شوند",
   "prefs.currencyIntro":
     "همهٔ مبالغ پروژه با این واحد پول نشان داده می‌شوند: جدول‌های هزینه، منافع، سناریوها و صرفه‌جویی دوچرخهٔ باری.",
   "prefs.currencyLabel": "نمایش مبالغ به",
   "prefs.currencyCountry": "واحد پول خود کشور",
   "prefs.currencyRate": "{code} به ازای هر US$",
   "prefs.currencyWorldBank": "نرخ رسمی ارز بانک جهانی ({year}): {value}",
+  "prefs.worldBankValue": "بانک جهانی ({year}): {value}",
+  "prefs.worldBankNone": "مقداری از بانک جهانی نیست",
+  "prefs.useWorldBank": "استفاده از مقدار بانک جهانی",
+  "prefs.currencySame": "{code} ارز خود کشور است، پس مبلغ‌ها از نرخ ارز بالا استفاده می‌کنند.",
+  "prefs.currencyOldRate":
+    "نرخ قبلی پروژه یعنی {value} {code} برای هر US$ دیگر استفاده نمی‌شود: برای {code} نرخ ارز بالا به کار می‌رود.",
+  "prefs.currencyOldRateMove": "استفاده در بالا",
+  "prefs.currencyOldRateRemove": "حذف",
+  "prefs.worldBankAdjusted": "بانک جهانی، اصلاح‌شده ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "در حال استفاده: {value} {code} برای هر US$. پیش از انتقال نرخ قدیمی، واحد (مثلاً پوند جدید) را بررسی کنید.",
+  "prefs.valueInvalid": "عددی بزرگ‌تر از 0 وارد کنید.",
   "prefs.currencyMissing":
     "بانک جهانی نرخ ارزی برای {code} ندارد. برای تبدیل یک نرخ وارد کنید؛ تا آن زمان هر ابزار واحد پول کشور را نشان می‌دهد.",
-  "prefs.currencyReset": "استفاده از نرخ بانک جهانی",
   "prefs.currencyHow": "مبالغ از طریق دلار آمریکا و با نرخ رسمی ارز بانک جهانی برای هر کشور تبدیل می‌شوند.",
   "prefs.moreTitle": "قوانین، وسایل نقلیه و فرض‌ها",
   "prefs.moreIntro": "مقادیر حداقل و توصیه‌شده برای هر متغیر و وسایل نقلیه‌ای که پروژه استفاده می‌کند.",

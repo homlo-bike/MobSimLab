@@ -370,7 +370,7 @@ export const ar: Messages = {
   "tables.sec.overview": "نظرة عامة",
   "tables.sec.blocks": "دورات المركبات",
   "tables.sec.departures": "المغادرات",
-  "tables.sec.prices": "الأسعار وتكاليف الوحدة",
+  "tables.sec.prices": "تكاليف الوحدة",
 
   "prefs.title": "تفضيلات المشروع",
   "prefs.intro": "التفاصيل والإعدادات التي تنطبق على المشروع كله.",
@@ -393,15 +393,27 @@ export const ar: Messages = {
     "تُعدّ المواقف التي تحمل الاسم نفسه ضمن هذه المسافة محطة واحدة في المخطط التخطيطي ومخطط الرحلات وجداول المنافع والركاب.",
   "prefs.libraryM": "مكتبة الافتراضات: {value} م",
   "prefs.currencyTitle": "العملة",
+  "prefs.pricesCountry": "البلد الذي تُسعَّر به التكاليف",
   "prefs.currencyIntro":
     "تُعرض كل المبالغ في المشروع بهذه العملة: جداول التكاليف والمنافع والسيناريوهات ووفورات دراجة الشحن.",
   "prefs.currencyLabel": "عرض المبالغ بـ",
   "prefs.currencyCountry": "عملة البلد نفسه",
   "prefs.currencyRate": "{code} لكل دولار أمريكي (US$)",
   "prefs.currencyWorldBank": "سعر الصرف الرسمي للبنك الدولي ({year}): {value}",
+  "prefs.worldBankValue": "البنك الدولي ({year}): {value}",
+  "prefs.worldBankNone": "لا توجد قيمة من البنك الدولي",
+  "prefs.useWorldBank": "استخدام قيمة البنك الدولي",
+  "prefs.currencySame": "{code} هي عملة البلد نفسه، لذا تُستخدم للمبالغ سعر الصرف أعلاه.",
+  "prefs.currencyOldRate":
+    "لم يعد يُستخدم سعر المشروع السابق البالغ {value} {code} لكل دولار أمريكي: سعر الصرف أعلاه هو المعتمد لـ {code}.",
+  "prefs.currencyOldRateMove": "استخدمه أعلاه",
+  "prefs.currencyOldRateRemove": "احذفه",
+  "prefs.worldBankAdjusted": "البنك الدولي، مصحَّح ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "المستخدم الآن: {value} {code} لكل دولار أمريكي. تحقّق من الوحدة (مثل جنيه جديد) قبل نقل السعر القديم.",
+  "prefs.valueInvalid": "أدخل رقمًا أكبر من 0.",
   "prefs.currencyMissing":
     "لا يملك البنك الدولي سعر صرف لـ {code}. أدخل سعرًا للتحويل؛ وحتى ذلك الحين تعرض كل أداة عملة البلد.",
-  "prefs.currencyReset": "استخدام سعر البنك الدولي",
   "prefs.currencyHow": "تُحوَّل المبالغ عبر الدولار الأمريكي، بسعر الصرف الرسمي للبنك الدولي لكل بلد.",
   "prefs.moreTitle": "القواعد والمركبات والافتراضات",
   "prefs.moreIntro": "كل متغيّر مع قيمته الدنيا والموصى بها، والمركبات التي يستخدمها المشروع.",

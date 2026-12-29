@@ -379,7 +379,7 @@ export const ha: Messages = {
   "tables.sec.overview": "Taƙaitawa",
   "tables.sec.blocks": "Ayyukan motoci",
   "tables.sec.departures": "Tashi",
-  "tables.sec.prices": "Farashi da kuɗin kowane raka'a",
+  "tables.sec.prices": "Kuɗin kowane raka'a",
 
   "prefs.title": "Zaɓuɓɓukan aiki",
   "prefs.intro": "Bayanai da saitunan da suka shafi dukan aikin.",
@@ -402,15 +402,27 @@ export const ha: Messages = {
     "Tashoshi masu suna ɗaya cikin wannan nisa ana ƙidaya su a matsayin tasha ɗaya a taswirar zane, mai tsara tafiya da teburan fa'idodi da fasinjoji.",
   "prefs.libraryM": "Ɗakin zato: {value} m",
   "prefs.currencyTitle": "Kuɗi",
+  "prefs.pricesCountry": "Ƙasar da ake ƙididdige kuɗin da farashinta",
   "prefs.currencyIntro":
     "Duk kuɗin aikin ana nuna su a wannan kuɗin: teburorin kuɗaɗe, fa'idodi, yanayi da tanadin keken kaya.",
   "prefs.currencyLabel": "Nuna kuɗi a",
   "prefs.currencyCountry": "Kuɗin ƙasar kanta",
   "prefs.currencyRate": "{code} a kowace US$",
   "prefs.currencyWorldBank": "Farashin musayar kuɗi na hukuma na Bankin Duniya ({year}): {value}",
+  "prefs.worldBankValue": "Bankin Duniya ({year}): {value}",
+  "prefs.worldBankNone": "Babu ƙimar Bankin Duniya",
+  "prefs.useWorldBank": "Yi amfani da ƙimar Bankin Duniya",
+  "prefs.currencySame": "{code} kuɗin ƙasar ne, don haka adadi suna amfani da farashin musayar da ke sama.",
+  "prefs.currencyOldRate":
+    "Ba a ƙara amfani da farashin musayar aikin na da na {value} {code} a kowace US$: farashin musayar da ke sama ne na {code}.",
+  "prefs.currencyOldRateMove": "Yi amfani da shi a sama",
+  "prefs.currencyOldRateRemove": "Cire shi",
+  "prefs.worldBankAdjusted": "Bankin Duniya, an gyara ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Ana amfani yanzu: {value} {code} a kowace US$. Duba ma'auni (misali sabon fam) kafin ka matsar da tsohon farashi.",
+  "prefs.valueInvalid": "Shigar da lamba sama da 0.",
   "prefs.currencyMissing":
     "Bankin Duniya ba shi da farashin musaya na {code}. Shigar da ɗaya don canzawa; har zuwa lokacin kowane kayan aiki yana nuna kuɗin ƙasar.",
-  "prefs.currencyReset": "Yi amfani da farashin Bankin Duniya",
   "prefs.currencyHow":
     "Ana canza adadi ta hanyar dalar Amurka, da farashin musaya na hukuma na Bankin Duniya na kowace ƙasa.",
   "prefs.moreTitle": "Dokoki, ababen hawa da zato",

@@ -177,10 +177,9 @@ export const tablesAm = {
   "nrg.useLibrary": "ቤተ-መጽሐፍቱን ተጠቀም ({value})",
   "cost.title": "ወጪዎች",
   "cost.intro":
-    "ፕሮጀክቱን ለመመዘን የታሰበበት ግምት፦ መጠኖች ከባቡር ንድፉ እና ከመንገድ መስመሮች፣ የአሃድ ወጪዎች ከግምቶች ቤተ-መጻሕፍት (ዝቅተኛ፣ መካከለኛ፣ ከፍተኛ)፣ በዓለም ባንክ መረጃ ወደ {country} እና የዛሬ ዋጋዎች የተለወጡ። ከታች ማንኛውንም የአሃድ ወጪ ወይም ልወጣ ይቀይሩ።",
+    "ፕሮጀክቱን ለመመዘን የታሰበበት ግምት፦ መጠኖች ከባቡር ንድፉ እና ከመንገድ መስመሮች፣ የአሃድ ወጪዎች ከግምቶች ቤተ-መጻሕፍት (ዝቅተኛ፣ መካከለኛ፣ ከፍተኛ)፣ በዓለም ባንክ መረጃ ወደ {country} እና የዛሬ ዋጋዎች የተለወጡ። ከታች ማንኛውንም የአሃድ ወጪ ይቀይሩ፤ ሀገሩ እና ልወጣው በፕሮጀክት ምርጫዎች ውስጥ ናቸው።",
   "cost.projectCountry": "የፕሮጀክት ሀገር",
   "cost.pricesIn": "የ{year} ዋጋዎች፣ በ{currency}",
-  "cost.changeCurrency": "ምንዛሪ ይቀይሩ",
   "cost.pricesConverted": "{year} {currency} በ{rate} ለእያንዳንዱ {from}",
   "cost.localCurrency": "የአገር ውስጥ ገንዘብ",
   "cost.localCurrencyUnit": "የአገር ውስጥ ገንዘብ አሃድ",
@@ -211,21 +210,15 @@ export const tablesAm = {
   "cost.prices": "ሀገር እና ዋጋዎች",
   "cost.pricesIntro":
     "የአሃድ ወጪዎች በ{year} ዓለም አቀፍ ዶላር (የመግዛት አቅም እኩልነት) ናቸው፣ Transit Costs Project እንደሚዘግበው፤ ተሽከርካሪዎች በ{year} የአሜሪካ ዶላር። በአሜሪካ GDP ዲፍሌተር ወደ ዛሬ ይመጣሉ እና በሀገሪቱ PPP ምክንያት ወይም፣ ለተሽከርካሪዎች፣ በምንዛሪ ተመን ይለወጣሉ።",
-  "cost.country": "ሀገር",
   "cost.fromLocation": "ከአካባቢው",
   "cost.foundAtLocation": "በአካባቢው ተገኘ",
   "cost.wbError":
     "የዓለም ባንክ መረጃ አልተጫነም ({error})። መረጃው እስኪጫን ወይም ከታች እሴቶችን እስኪያስገቡ ድረስ ሰንጠረዦቹ የ{year} ዓለም አቀፍ ዶላር ይጠቀማሉ።",
   "cost.noPlace": "ወጪዎችን ለመለወጥ በካርታው ላይ አንድ ነገር ይሳሉ ወይም ሀገር ይምረጡ፤ እስከዚያ ድረስ በ{year} ዓለም አቀፍ ዶላር ናቸው።",
-  "cost.value": "እሴት",
-  "cost.worldBank": "የዓለም ባንክ",
   "cost.pppRow": "{currency} በአንድ ዓለም አቀፍ $ (PPP፣ ግንባታ እና ሥራ)",
-  "cost.pppLabel": "የPPP ልወጣ ምክንያት",
   "cost.fxRow": "{currency} በአንድ US$ (የምንዛሪ ተመን፣ ተሽከርካሪዎች)",
-  "cost.fxLabel": "የምንዛሪ ተመን",
   "cost.riseRow": "ከ{year} ጀምሮ የዋጋ ግሽበት (ምክንያት፣ የአሜሪካ GDP ዲፍሌተር)",
   "cost.riseRowTo": "ከ{year} ጀምሮ የዋጋ ግሽበት (ምክንያት፣ የአሜሪካ GDP ዲፍሌተር እስከ {latest})",
-  "cost.riseLabel": "የዋጋ ግሽበት ምክንያት",
   "cost.source":
     "ምንጭ፦ {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS)፣ CC BY 4.0። የዓለም ባንክን እሴት ለመጠቀም መስኩን ባዶ ይተዉት።",
   "cost.wdi": "የዓለም ባንክ WDI",

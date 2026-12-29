@@ -728,14 +728,14 @@ describe("project workspace", () => {
       within(costParts)
         .getAllByRole("button")
         .map((x) => x.textContent),
-    ).toEqual(["Overview", "Construction by type", "Yearly operating cost", "Prices and unit costs"]);
+    ).toEqual(["Overview", "Construction by type", "Yearly operating cost", "Unit costs"]);
     expect(within(costParts).getByRole("button", { name: "Overview" }).getAttribute("aria-current")).toBe(
       "true",
     );
-    fireEvent.click(within(costParts).getByRole("button", { name: "Prices and unit costs" }));
-    expect(
-      within(costParts).getByRole("button", { name: "Prices and unit costs" }).getAttribute("aria-current"),
-    ).toBe("true");
+    fireEvent.click(within(costParts).getByRole("button", { name: "Unit costs" }));
+    expect(within(costParts).getByRole("button", { name: "Unit costs" }).getAttribute("aria-current")).toBe(
+      "true",
+    );
     expect(
       within(costParts).getByRole("button", { name: "Overview" }).getAttribute("aria-current"),
     ).toBeNull();

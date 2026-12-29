@@ -180,10 +180,9 @@ export const tablesIg = {
   "nrg.useLibrary": "Jiri ọbá akwụkwọ ({value})",
   "cost.title": "Ọnụ ahịa",
   "cost.intro":
-    "Nchịkọta e chere echiche iji mara nha ọrụ ahụ: ọnụọgụgụ site n'atụmatụ ụzọ ígwè na ahịrị okporo ụzọ, ego otu site n'ọbá akwụkwọ echiche (ala, etiti, elu), gbanwere gaa {country} na ọnụahịa taa site na data Ụlọ Akụ Ụwa. Gbanwee ego otu ma ọ bụ ntụgharị ọ bụla n'okpuru.",
+    "Nchịkọta e chere echiche iji mara nha ọrụ ahụ: ọnụọgụgụ site n'atụmatụ ụzọ ígwè na ahịrị okporo ụzọ, ego otu site n'ọbá akwụkwọ echiche (ala, etiti, elu), gbanwere gaa {country} na ọnụahịa taa site na data Ụlọ Akụ Ụwa. Gbanwee ego otu ọ bụla n'okpuru; mba na ntụgharị dị na Mmasị ọrụ.",
   "cost.projectCountry": "Mba ọrụ",
   "cost.pricesIn": "Ọnụahịa {year}, na {currency}",
-  "cost.changeCurrency": "Gbanwee ego",
   "cost.pricesConverted": "{year} {currency} na {rate} maka {from} ọ bụla",
   "cost.localCurrency": "Ego obodo",
   "cost.localCurrencyUnit": "otu ego obodo",
@@ -213,22 +212,16 @@ export const tablesIg = {
   "cost.prices": "Mba na ọnụahịa",
   "cost.pricesIntro":
     "Ego otu dị na dọla mba ụwa nke {year} (nha ike ịzụ ahịa), dị ka Transit Costs Project kọrọ; ụgbọ dị na dọla America nke {year}. A na-ebute ha ruo taa site na GDP deflator nke America ma gbanwee ha site na ihe PPP nke mba ahụ ma ọ bụ, maka ụgbọ, ọnụego mgbanwe.",
-  "cost.country": "Mba",
   "cost.fromLocation": "Site n’ebe",
   "cost.foundAtLocation": "achọtara n’ebe",
   "cost.wbError":
     "Data Ụlọ Akụ Ụwa ebubataghị ({error}). Tebụl na-eji dọla mba ụwa nke {year} ruo mgbe data bubatara ma ọ bụ ị tinye uru n'okpuru.",
   "cost.noPlace":
     "See ihe na maapụ ma ọ bụ họrọ mba iji gbanwee ego; ruo mgbe ahụ ha dị na dọla mba ụwa nke {year}.",
-  "cost.value": "Uru",
-  "cost.worldBank": "Ụlọ Akụ Ụwa",
   "cost.pppRow": "{currency} kwa $ mba ụwa (PPP, iwu ụlọ na ọrụ)",
-  "cost.pppLabel": "ihe ntụgharị PPP",
   "cost.fxRow": "{currency} kwa US$ (ọnụego mgbanwe, ụgbọ)",
-  "cost.fxLabel": "ọnụego mgbanwe",
   "cost.riseRow": "Mmụba ọnụahịa kemgbe {year} (ihe, GDP deflator nke America)",
   "cost.riseRowTo": "Mmụba ọnụahịa kemgbe {year} (ihe, GDP deflator nke America ruo {latest})",
-  "cost.riseLabel": "ihe mmụba ọnụahịa",
   "cost.source":
     "Isi mmalite: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Hapụ ohere ahụ efu iji jiri uru Ụlọ Akụ Ụwa.",
   "cost.wdi": "WDI Bank Ụwa",

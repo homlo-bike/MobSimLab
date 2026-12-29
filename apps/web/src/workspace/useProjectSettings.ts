@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AreaView } from "../features/area/api";
-import { economyApi } from "../features/costs/economy";
+import type { CostsDoc } from "../features/costs/CostTables";
+import { pricesFrom } from "../features/costs/economy";
 import { useProjectCurrency } from "../features/costs/currency";
+import { DEFAULT_ECONOMY_API, useCountryEconomy } from "../features/costs/useCountryEconomy";
 import { loadDepotEngine } from "../features/depots/engine";
 import { pickLineDepot } from "../features/depots/fleetHomes";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
@@ -32,7 +34,6 @@ import {
   withCountryDrivingSide,
 } from "./preferences";
 
-const ECONOMY = economyApi();
 const NO_DEPOTS: SavedDepot[] = [];
 
 /**
@@ -70,8 +71,6 @@ export function useProjectSettings({
   /** The country the project keeps (the first thing drawn, its area or the planner's choice), when known. */
   projectCountry?: string | null;
 }) {
-  // The currency all money is shown in, and its exchange rate (Project preferences).
-  const currencyState = useProjectCurrency(preferences, ECONOMY);
   // The country at the project's location, for the calendar's public holidays (Project preferences).
   const place = railway?.origin ?? streetLines?.lines[0]?.points[0]?.lonlat ?? null;
   // The project's country: the one it keeps; else the main one of its area (#140 step 3); else at the drawing. The
@@ -82,6 +81,18 @@ export function useProjectSettings({
   const lookUp = drawings.loaded && !projectCountry && !areaView?.countries?.main && !statedCountry;
   const drawnCountry = usePlaceCountry(lookUp ? place : null);
   const placeCountry = projectCountry ?? areaView?.countries?.main?.iso2 ?? drawnCountry;
+  // The country the costs are priced in and its exchange rate, as the cost tables find them: the project's
+  // currency takes that rate when it is the country's own, so one rate per US$ serves the whole project.
+  const pricesCountry = statedCountry ?? placeCountry;
+  const { econ } = useCountryEconomy(
+    drawings.loaded ? drawings.doc<CostsDoc>("costs") : null,
+    pricesCountry,
+    null,
+    DEFAULT_ECONOMY_API,
+  );
+  const local = useMemo(() => (econ ? pricesFrom(econ, preferences?.values) : null), [econ, preferences]);
+  // The currency all money is shown in, and its exchange rate (Project preferences).
+  const currencyState = useProjectCurrency(preferences, DEFAULT_ECONOMY_API, local);
   // A new project keeps to the driving side of its country (Project preferences → Parameters), set once the
   // country is known and before any street line or street setup is drawn, so existing street work keeps its side.
   const sideToSet =
@@ -178,7 +189,7 @@ function usePlaceCountry(place: readonly [number, number] | null): string | null
   useEffect(() => {
     if (!place || !key || code?.key === key) return;
     let stop = false;
-    ECONOMY.countryAt([place[0], place[1]])
+    DEFAULT_ECONOMY_API.countryAt([place[0], place[1]])
       .then((c) => {
         if (!stop) setCode({ key, iso2: c.iso2 });
       })

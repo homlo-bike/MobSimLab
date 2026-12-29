@@ -185,10 +185,9 @@ export const tablesPl = {
   "nrg.useLibrary": "Użyj biblioteki ({value})",
   "cost.title": "Koszty",
   "cost.intro":
-    "Uzasadnione szacunki, aby pokazać skalę projektu: ilości z projektu kolei i linii ulicznych, koszty jednostkowe z biblioteki założeń (niski, średni, wysoki), przeliczone na {country} i dzisiejsze ceny na podstawie danych Banku Światowego. Poniżej zmień dowolny koszt jednostkowy lub przeliczenie.",
+    "Uzasadnione szacunki, aby pokazać skalę projektu: ilości z projektu kolei i linii ulicznych, koszty jednostkowe z biblioteki założeń (niski, średni, wysoki), przeliczone na {country} i dzisiejsze ceny na podstawie danych Banku Światowego. Poniżej zmień dowolny koszt jednostkowy; kraj i przeliczenie są w preferencjach projektu.",
   "cost.projectCountry": "kraj projektu",
   "cost.pricesIn": "ceny z {year}, w {currency}",
-  "cost.changeCurrency": "Zmień walutę",
   "cost.pricesConverted": "{year} {currency} po {rate} za {from}",
   "cost.localCurrency": "waluta lokalna",
   "cost.localCurrencyUnit": "jednostka waluty lokalnej",
@@ -224,22 +223,16 @@ export const tablesPl = {
   "cost.prices": "Kraj i ceny",
   "cost.pricesIntro":
     "Koszty jednostkowe są w dolarach międzynarodowych z {year} (parytet siły nabywczej), tak jak podaje je Transit Costs Project; pojazdy w dolarach amerykańskich z {year}. Są przeliczane na dziś deflatorem PKB USA i na walutę kraju jego współczynnikiem PSN, a dla pojazdów kursem wymiany.",
-  "cost.country": "Kraj",
   "cost.fromLocation": "Z lokalizacji",
   "cost.foundAtLocation": "znaleziono w lokalizacji",
   "cost.wbError":
     "Nie udało się wczytać danych Banku Światowego ({error}). Tabele używają dolarów międzynarodowych z {year}, dopóki dane się nie wczytają lub nie wpiszesz wartości poniżej.",
   "cost.noPlace":
     "Narysuj coś na mapie lub wybierz kraj, aby przeliczyć koszty; do tego czasu są w dolarach międzynarodowych z {year}.",
-  "cost.value": "Wartość",
-  "cost.worldBank": "Bank Światowy",
   "cost.pppRow": "{currency} za dolar międzynarodowy (PSN, budowa i eksploatacja)",
-  "cost.pppLabel": "Współczynnik przeliczeniowy PSN",
   "cost.fxRow": "{currency} za 1 US$ (kurs wymiany, pojazdy)",
-  "cost.fxLabel": "Kurs wymiany",
   "cost.riseRow": "Wzrost cen od {year} (współczynnik, deflator PKB USA)",
   "cost.riseRowTo": "Wzrost cen od {year} (współczynnik, deflator PKB USA do {latest})",
-  "cost.riseLabel": "Współczynnik wzrostu cen",
   "cost.source":
     "Źródło: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Zostaw pole puste, aby użyć wartości Banku Światowego.",
   "cost.wdi": "WDI Banku Światowego",

@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import type { PreferencesDoc } from "../../workspace/preferences";
 import { countryOfCurrency, CURRENCY_CODES } from "./currencies";
-import type { EconomyApi, IndicatorValue } from "./economy";
+import type { EconomyApi, IndicatorValue, Prices } from "./economy";
 import { libraryValue } from "./params";
 
 /** Preference id of the project's own rate: units of the project's currency per US$. */
@@ -80,11 +80,28 @@ export function convertTo(
 }
 
 /**
- * Purpose: the project's currency with its rate per US$: the project's own rate, else the World Bank's
- * official exchange rate of the country that uses the currency (the US$ is 1).
+ * Purpose: the rate of the project's currency when it is the currency of the country the costs are priced in:
+ * that country's exchange rate (the project's own or the World Bank's, Country and prices), so the
+ * project has one rate per US$ for its own currency. Null for any other currency, or while the country is unknown.
+ */
+export function countryRate(chosen: string | null, local: Prices | null | undefined): ProjectCurrency | null {
+  if (!chosen || chosen === "USD" || !local || local.currency !== chosen) return null;
+  if (!Number.isFinite(local.fx) || local.fx <= 0) return null;
+  return { code: chosen, perUsd: local.fx, year: null, own: local.own.fx };
+}
+
+/**
+ * Purpose: the project's currency with its rate per US$: for the currency of the country the costs are priced in,
+ * that country's exchange rate (`countryRate`); for another currency the project's own rate, else the World
+ * Bank's official exchange rate of the country that uses the currency (the US$ is 1).
+ * Inputs: the preferences, the economy API and the prices of the country the costs are priced in (null: unknown).
  * Side effects: asks the economy API for that country's indicators.
  */
-export function useProjectCurrency(doc: PreferencesDoc | null | undefined, api: EconomyApi): CurrencyState {
+export function useProjectCurrency(
+  doc: PreferencesDoc | null | undefined,
+  api: EconomyApi,
+  local: Prices | null = null,
+): CurrencyState {
   const chosen = chosenCurrency(doc);
   const ownRaw = doc?.values?.[RATE_PREF];
   const own = typeof ownRaw === "number" && Number.isFinite(ownRaw) && ownRaw > 0 ? ownRaw : null;
@@ -114,6 +131,8 @@ export function useProjectCurrency(doc: PreferencesDoc | null | undefined, api: 
       status: "ok",
     };
   const worldBank = wb?.code === chosen ? wb.value : null;
+  const ofCountry = countryRate(chosen, local);
+  if (ofCountry) return { currency: ofCountry, chosen, worldBank, status: "ok" };
   if (own)
     return {
       currency: { code: chosen, perUsd: own, year: null, own: true },

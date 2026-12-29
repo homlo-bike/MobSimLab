@@ -378,7 +378,7 @@ export const ja: Messages = {
   "tables.sec.overview": "概要",
   "tables.sec.blocks": "車両運用",
   "tables.sec.departures": "発車時刻",
-  "tables.sec.prices": "価格と単価",
+  "tables.sec.prices": "単価",
 
   "prefs.title": "プロジェクト設定",
   "prefs.intro": "プロジェクト全体に適用される詳細と設定。",
@@ -401,15 +401,27 @@ export const ja: Messages = {
     "この距離内の同名の停留所は、路線図、乗換案内、便益表と利用者表で1つの駅として扱われます。",
   "prefs.libraryM": "前提値ライブラリ：{value} m",
   "prefs.currencyTitle": "通貨",
+  "prefs.pricesCountry": "費用の価格の基準とする国",
   "prefs.currencyIntro":
     "プロジェクトの金額はすべてこの通貨で表示されます（費用表、便益、シナリオ、カーゴバイクの節約額）。",
   "prefs.currencyLabel": "金額の表示通貨",
   "prefs.currencyCountry": "その国の通貨",
   "prefs.currencyRate": "1 US$ あたりの {code}",
   "prefs.currencyWorldBank": "世界銀行の公式為替レート（{year}）：{value}",
+  "prefs.worldBankValue": "世界銀行（{year}）：{value}",
+  "prefs.worldBankNone": "世界銀行の値はありません",
+  "prefs.useWorldBank": "世界銀行の値を使う",
+  "prefs.currencySame": "{code} はその国の自国通貨なので、金額には上の為替レートを使います。",
+  "prefs.currencyOldRate":
+    "プロジェクトの以前のレート {value} {code}/US$ は使われなくなりました。{code} には上の為替レートを使います。",
+  "prefs.currencyOldRateMove": "上で使う",
+  "prefs.currencyOldRateRemove": "削除",
+  "prefs.worldBankAdjusted": "世界銀行（補正済み、{year}）：{value}",
+  "prefs.currencyOldRateNow":
+    "現在使用中：{value} {code}/US$。古いレートを移す前に単位（例：新ポンド）を確認してください。",
+  "prefs.valueInvalid": "0 より大きい数を入力してください。",
   "prefs.currencyMissing":
     "世界銀行には {code} の為替レートがありません。換算するにはレートを入力してください。それまでは各ツールがその国の通貨で表示します。",
-  "prefs.currencyReset": "世界銀行のレートを使う",
   "prefs.currencyHow": "金額は米ドルを介して、各国の世界銀行公式為替レートで換算されます。",
   "prefs.moreTitle": "ルール、車両、前提値",
   "prefs.moreIntro": "各変数の最小値と推奨値、およびプロジェクトで使う車両。",

@@ -374,7 +374,7 @@ export const ko: Messages = {
   "tables.sec.overview": "개요",
   "tables.sec.blocks": "차량 운용",
   "tables.sec.departures": "출발 시각",
-  "tables.sec.prices": "가격과 단가",
+  "tables.sec.prices": "단가",
 
   "prefs.title": "프로젝트 환경설정",
   "prefs.intro": "프로젝트 전체에 적용되는 세부 정보와 설정.",
@@ -397,15 +397,27 @@ export const ko: Messages = {
     "이 거리 안의 같은 이름 정류장은 노선도, 경로 탐색, 편익 및 승객 표에서 하나의 역으로 계산됩니다.",
   "prefs.libraryM": "가정값 라이브러리: {value} m",
   "prefs.currencyTitle": "통화",
+  "prefs.pricesCountry": "비용 가격의 기준 국가",
   "prefs.currencyIntro":
     "프로젝트의 모든 금액은 이 통화로 표시됩니다: 비용 표, 편익, 시나리오, 화물 자전거 절감액.",
   "prefs.currencyLabel": "금액 표시 통화",
   "prefs.currencyCountry": "해당 국가의 통화",
   "prefs.currencyRate": "1 US$당 {code}",
   "prefs.currencyWorldBank": "세계은행 공식 환율({year}): {value}",
+  "prefs.worldBankValue": "세계은행({year}): {value}",
+  "prefs.worldBankNone": "세계은행 값 없음",
+  "prefs.useWorldBank": "세계은행 값 사용",
+  "prefs.currencySame": "{code}은(는) 그 나라의 자국 통화이므로 금액에 위의 환율을 사용합니다.",
+  "prefs.currencyOldRate":
+    "프로젝트의 이전 환율 {value} {code}/US$는 더 이상 쓰이지 않습니다. {code}에는 위의 환율이 적용됩니다.",
+  "prefs.currencyOldRateMove": "위에서 사용",
+  "prefs.currencyOldRateRemove": "삭제",
+  "prefs.worldBankAdjusted": "세계은행, 보정됨({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "현재 사용 중: {value} {code}/US$. 이전 환율을 옮기기 전에 단위(예: 새 파운드)를 확인하세요.",
+  "prefs.valueInvalid": "0보다 큰 수를 입력하세요.",
   "prefs.currencyMissing":
     "세계은행에 {code} 환율이 없습니다. 환산하려면 환율을 입력하세요. 그때까지 각 도구는 해당 국가의 통화로 표시합니다.",
-  "prefs.currencyReset": "세계은행 환율 사용",
   "prefs.currencyHow": "금액은 각 국가의 세계은행 공식 환율로 미국 달러를 거쳐 환산됩니다.",
   "prefs.moreTitle": "규칙, 차량, 가정값",
   "prefs.moreIntro": "각 변수의 최솟값과 권장값, 그리고 프로젝트에서 쓰는 차량.",

@@ -20,8 +20,8 @@ import { DAY_TYPES } from "../../workspace/calendar";
 import { type AppraisalFacts } from "../../features/appraisal/inputs";
 import { type BenefitIndicators } from "../../features/benefits/data";
 import { countryOfCurrency } from "../../features/costs/currencies";
-import { chosenCurrency, type ProjectCurrency, RATE_PREF } from "../../features/costs/currency";
-import { type CountryEconomy, type PlaceCountry } from "../../features/costs/economy";
+import { chosenCurrency, countryRate, type ProjectCurrency, RATE_PREF } from "../../features/costs/currency";
+import { type CountryEconomy, type PlaceCountry, type Prices } from "../../features/costs/economy";
 import { libraryValue } from "../../features/costs/params";
 import { loadRailEngine } from "../../features/railways/engine";
 import { railValues, setProjectRailRules } from "../../features/railways/projectRules";
@@ -267,7 +267,8 @@ export async function builtRail(
 }
 
 /**
- * Purpose: the project's currency and its rate per US$, as Project preferences has it: the project's own rate,
+ * Purpose: the project's currency and its rate per US$, as Project preferences has it: for the currency of the
+ * country the costs are priced in, that country's exchange rate (`local`); for another, the project's own rate,
  * else the World Bank's exchange rate of the country that uses the currency (the US$ is 1). Null when the
  * project chose none, or the rate is missing (said in `notes`).
  */
@@ -275,10 +276,20 @@ export async function projectCurrency(
   prefs: PreferencesDoc | null,
   api: CostApi,
   notes: string[],
+  local: Prices | null = null,
 ): Promise<ProjectCurrency | null> {
   const chosen = chosenCurrency(prefs);
   if (!chosen) return null;
   if (chosen === "USD") return { code: "USD", perUsd: 1, year: null, own: false };
+  const ofCountry = countryRate(chosen, local);
+  if (ofCountry) {
+    const old = prefs?.values?.[RATE_PREF];
+    if (typeof old === "number" && old > 0)
+      notes.push(
+        `the project's own rate of ${old} ${chosen} per US$ (currency.per_usd) is not used: ${chosen} is the currency of the country the costs are priced in, so its exchange rate of Country and prices (${ofCountry.perUsd} per US$) converts every amount`,
+      );
+    return ofCountry;
+  }
   const ownRaw = prefs?.values?.[RATE_PREF];
   if (typeof ownRaw === "number" && Number.isFinite(ownRaw) && ownRaw > 0)
     return { code: chosen, perUsd: ownRaw, year: null, own: true };

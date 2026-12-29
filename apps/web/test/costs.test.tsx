@@ -708,7 +708,7 @@ const loadRail = async () =>
   }) as unknown as RailEngine;
 
 describe("cost tables", () => {
-  it("links the prices' currency to Preferences, Currency, where it is chosen", async () => {
+  it("links the prices to Project preferences, where the country, currency and conversion are chosen", async () => {
     const onOpenCurrency = vi.fn();
     render(
       <CostTables
@@ -721,14 +721,13 @@ describe("cost tables", () => {
         onOpenCurrency={onOpenCurrency}
       />,
     );
-    fireEvent.click(await screen.findByRole("button", { name: "Change currency" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Country and prices" }));
     expect(onOpenCurrency).toHaveBeenCalledTimes(1);
   });
 
-  it("shows the totals per mode and per line in the country's currency, and saves edits to the project", async () => {
+  it("shows the totals per mode and per line in the country's currency, and saves unit cost edits to the project", async () => {
     const api = fakeApi();
     const onPreferences = vi.fn();
-    const onCosts = vi.fn();
     render(
       <CostTables
         railway={railway()}
@@ -736,7 +735,6 @@ describe("cost tables", () => {
         preferences={{ values: {} }}
         onPreferences={onPreferences}
         costs={null}
-        onCosts={onCosts}
         loadRail={loadRail}
         api={api}
       />,
@@ -762,9 +760,8 @@ describe("cost tables", () => {
     fireEvent.blur(field);
     expect(onPreferences).toHaveBeenCalledWith({ values: { "cost.civil.tbm_per_km.metro": 120 } });
 
-    // Another country.
-    fireEvent.change(screen.getByLabelText("Country"), { target: { value: "DEU" } });
-    expect(onCosts).toHaveBeenCalledWith({ country: "DEU" });
+    // The country and the price conversion are chosen in Project preferences, not here.
+    expect(screen.queryByLabelText("Country")).toBeNull();
   });
 
   it("prices in the project's country, not where the drawing began (B052)", async () => {

@@ -388,7 +388,7 @@ export const de: Messages = {
   "tables.sec.overview": "Überblick",
   "tables.sec.blocks": "Fahrzeugumläufe",
   "tables.sec.departures": "Abfahrten",
-  "tables.sec.prices": "Preise und Einheitskosten",
+  "tables.sec.prices": "Einheitskosten",
 
   "prefs.title": "Projekteinstellungen",
   "prefs.intro": "Angaben und Einstellungen, die für das ganze Projekt gelten.",
@@ -411,15 +411,28 @@ export const de: Messages = {
     "Gleichnamige Haltestellen innerhalb dieser Entfernung gelten im Liniennetzplan, in der Reiseplanung und in den Nutzen- und Fahrgasttabellen als eine Station.",
   "prefs.libraryM": "Annahmenbibliothek: {value} m",
   "prefs.currencyTitle": "Währung",
+  "prefs.pricesCountry": "Land, nach dessen Preisen die Kosten gerechnet werden",
   "prefs.currencyIntro":
     "Alle Geldbeträge des Projekts werden in dieser Währung angezeigt: Kostentabellen, Nutzen, Szenarien und die Einsparungen des Lastenrads.",
   "prefs.currencyLabel": "Geld anzeigen in",
   "prefs.currencyCountry": "Die eigene Währung des Landes",
   "prefs.currencyRate": "{code} je US$",
   "prefs.currencyWorldBank": "Amtlicher Wechselkurs der Weltbank ({year}): {value}",
+  "prefs.worldBankValue": "Weltbank ({year}): {value}",
+  "prefs.worldBankNone": "Kein Wert der Weltbank",
+  "prefs.useWorldBank": "Wert der Weltbank verwenden",
+  "prefs.currencySame":
+    "{code} ist die eigene Währung des Landes, daher gilt für Beträge der Wechselkurs oben.",
+  "prefs.currencyOldRate":
+    "Der frühere Kurs des Projekts von {value} {code} je US$ wird nicht mehr verwendet: für {code} gilt der Wechselkurs oben.",
+  "prefs.currencyOldRateMove": "Oben verwenden",
+  "prefs.currencyOldRateRemove": "Entfernen",
+  "prefs.worldBankAdjusted": "Weltbank, berichtigt ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Jetzt verwendet: {value} {code} je US$. Prüfen Sie die Einheit (etwa ein neues Pfund), bevor Sie den alten Kurs übernehmen.",
+  "prefs.valueInvalid": "Geben Sie eine Zahl über 0 ein.",
   "prefs.currencyMissing":
     "Die Weltbank hat keinen Wechselkurs für {code}. Geben Sie einen ein, um umzurechnen; bis dahin zeigt jedes Werkzeug die Währung des Landes.",
-  "prefs.currencyReset": "Kurs der Weltbank verwenden",
   "prefs.currencyHow":
     "Beträge werden über den US-Dollar umgerechnet, mit dem amtlichen Wechselkurs der Weltbank für jedes Land.",
   "prefs.moreTitle": "Regeln, Fahrzeuge und Annahmen",

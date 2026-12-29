@@ -378,7 +378,7 @@ export const ur: Messages = {
   "tables.sec.overview": "جائزہ",
   "tables.sec.blocks": "گاڑیوں کی ڈیوٹیاں",
   "tables.sec.departures": "روانگیاں",
-  "tables.sec.prices": "قیمتیں اور فی اکائی لاگت",
+  "tables.sec.prices": "فی اکائی لاگت",
 
   "prefs.title": "منصوبے کی ترجیحات",
   "prefs.intro": "تفصیلات اور ترتیبات جو پورے منصوبے پر لاگو ہوتی ہیں۔",
@@ -401,15 +401,27 @@ export const ur: Messages = {
     "اس فاصلے کے اندر ایک ہی نام کے اسٹاپ اسکیمیٹک نقشے، سفر منصوبہ ساز اور فوائد و مسافر جدولوں میں ایک اسٹیشن شمار ہوتے ہیں۔",
   "prefs.libraryM": "مفروضات کی لائبریری: {value} میٹر",
   "prefs.currencyTitle": "کرنسی",
+  "prefs.pricesCountry": "وہ ملک جس کی قیمتوں پر لاگت لگائی جاتی ہے",
   "prefs.currencyIntro":
     "منصوبے کی تمام رقوم اسی کرنسی میں دکھائی جاتی ہیں: لاگت کی جدولیں، فوائد، منظرنامے اور کارگو بائیک کی بچت۔",
   "prefs.currencyLabel": "رقم اس میں دکھائیں",
   "prefs.currencyCountry": "ملک کی اپنی کرنسی",
   "prefs.currencyRate": "فی US$ {code}",
   "prefs.currencyWorldBank": "عالمی بینک کی سرکاری شرحِ تبادلہ ({year}): {value}",
+  "prefs.worldBankValue": "عالمی بینک ({year}): {value}",
+  "prefs.worldBankNone": "عالمی بینک کی کوئی قدر نہیں",
+  "prefs.useWorldBank": "عالمی بینک کی قدر استعمال کریں",
+  "prefs.currencySame": "{code} ملک کی اپنی کرنسی ہے، اس لیے رقوم اوپر والی شرحِ تبادلہ استعمال کرتی ہیں۔",
+  "prefs.currencyOldRate":
+    "منصوبے کی پچھلی شرح {value} {code} فی US$ اب استعمال نہیں ہوتی: {code} کے لیے اوپر والی شرحِ تبادلہ لاگو ہے۔",
+  "prefs.currencyOldRateMove": "اوپر استعمال کریں",
+  "prefs.currencyOldRateRemove": "ہٹائیں",
+  "prefs.worldBankAdjusted": "عالمی بینک، درست کردہ ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "اب استعمال میں: {value} {code} فی US$۔ پرانی شرح منتقل کرنے سے پہلے اکائی (مثلاً نیا پاؤنڈ) جانچ لیں۔",
+  "prefs.valueInvalid": "0 سے بڑا عدد درج کریں۔",
   "prefs.currencyMissing":
     "عالمی بینک کے پاس {code} کی شرحِ تبادلہ نہیں ہے۔ تبدیل کرنے کے لیے شرح درج کریں؛ تب تک ہر ٹول ملک کی کرنسی دکھاتا ہے۔",
-  "prefs.currencyReset": "عالمی بینک کی شرح استعمال کریں",
   "prefs.currencyHow":
     "رقوم امریکی ڈالر کے ذریعے، ہر ملک کی عالمی بینک کی سرکاری شرحِ تبادلہ سے تبدیل کی جاتی ہیں۔",
   "prefs.moreTitle": "اصول، گاڑیاں اور مفروضات",

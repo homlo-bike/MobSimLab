@@ -382,7 +382,7 @@ export const es: Messages = {
   "tables.sec.overview": "Resumen",
   "tables.sec.blocks": "Servicios de vehículos",
   "tables.sec.departures": "Salidas",
-  "tables.sec.prices": "Precios y costes unitarios",
+  "tables.sec.prices": "Costes unitarios",
 
   "prefs.title": "Preferencias del proyecto",
   "prefs.intro": "Datos y ajustes que se aplican a todo el proyecto.",
@@ -405,15 +405,28 @@ export const es: Messages = {
     "Las paradas con el mismo nombre dentro de esta distancia cuentan como una sola estación en el mapa esquemático, el planificador de viajes y las tablas de beneficios y de viajeros.",
   "prefs.libraryM": "Biblioteca de supuestos: {value} m",
   "prefs.currencyTitle": "Moneda",
+  "prefs.pricesCountry": "País cuyos precios usan los costes",
   "prefs.currencyIntro":
     "Todo el dinero del proyecto se muestra en esta moneda: las tablas de costes, los beneficios, los escenarios y los ahorros de la bicicleta de carga.",
   "prefs.currencyLabel": "Mostrar el dinero en",
   "prefs.currencyCountry": "La moneda propia del país",
   "prefs.currencyRate": "{code} por US$",
   "prefs.currencyWorldBank": "Tipo de cambio oficial del Banco Mundial ({year}): {value}",
+  "prefs.worldBankValue": "Banco Mundial ({year}): {value}",
+  "prefs.worldBankNone": "Sin valor del Banco Mundial",
+  "prefs.useWorldBank": "Usar el valor del Banco Mundial",
+  "prefs.currencySame":
+    "{code} es la moneda propia del país, así que los importes usan el tipo de cambio de arriba.",
+  "prefs.currencyOldRate":
+    "El tipo anterior del proyecto de {value} {code} por US$ ya no se usa: para {code} vale el tipo de cambio de arriba.",
+  "prefs.currencyOldRateMove": "Usarlo arriba",
+  "prefs.currencyOldRateRemove": "Quitarlo",
+  "prefs.worldBankAdjusted": "Banco Mundial, corregido ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "En uso ahora: {value} {code} por US$. Comprueba la unidad (por ejemplo, una libra nueva) antes de mover el tipo anterior.",
+  "prefs.valueInvalid": "Introduce un número mayor que 0.",
   "prefs.currencyMissing":
     "El Banco Mundial no tiene tipo de cambio para {code}. Introduzca uno para convertir; mientras tanto, cada herramienta muestra la moneda del país.",
-  "prefs.currencyReset": "Usar el tipo del Banco Mundial",
   "prefs.currencyHow":
     "Los importes se convierten a través del dólar estadounidense, con el tipo de cambio oficial del Banco Mundial de cada país.",
   "prefs.moreTitle": "Reglas, vehículos y supuestos",

@@ -385,7 +385,7 @@ export const zu: Messages = {
   "tables.sec.overview": "Uhlolojikelele",
   "tables.sec.blocks": "Imisebenzi yezimoto",
   "tables.sec.departures": "Ukusuka",
-  "tables.sec.prices": "Amanani nezindleko zeyunithi",
+  "tables.sec.prices": "Izindleko zeyunithi",
 
   "prefs.title": "Okuthandwayo kwephrojekthi",
   "prefs.intro": "Imininingwane nezilungiselelo ezisebenza kuyo yonke iphrojekthi.",
@@ -408,15 +408,28 @@ export const zu: Messages = {
     "Iziteshi ezinegama elifanayo ngaphakathi kwaleli banga zibalwa njengesiteshi esisodwa kumephu yomdwebo, kumhleli wohambo nasematafuleni ezinzuzo nabagibeli.",
   "prefs.libraryM": "Umtapo wolwazi wemicabango: {value} m",
   "prefs.currencyTitle": "Imali",
+  "prefs.pricesCountry": "Izwe izindleko ezibalwa ngamanani alo",
   "prefs.currencyIntro":
     "Yonke imali yephrojekthi iboniswa ngale mali: amathebula ezindleko, izinzuzo, izimo kanye nokonga kwebhayisikili lempahla.",
   "prefs.currencyLabel": "Bonisa imali ngo",
   "prefs.currencyCountry": "Imali yezwe uqobo lwalo",
   "prefs.currencyRate": "{code} nge-US$ ngayinye",
   "prefs.currencyWorldBank": "Izinga elisemthethweni lokushintshisana leBhange Lomhlaba ({year}): {value}",
+  "prefs.worldBankValue": "IBhange Lomhlaba ({year}): {value}",
+  "prefs.worldBankNone": "Alikho inani leBhange Lomhlaba",
+  "prefs.useWorldBank": "Sebenzisa inani leBhange Lomhlaba",
+  "prefs.currencySame":
+    "{code} yimali yezwe uqobo, ngakho amanani asebenzisa izinga lokushintshisana elingenhla.",
+  "prefs.currencyOldRate":
+    "Izinga langaphambili lephrojekthi elingu-{value} {code} nge-US$ ngalinye alisasetshenziswa: izinga lokushintshisana elingenhla yilo eliyi-{code}.",
+  "prefs.currencyOldRateMove": "Lisebenzise ngenhla",
+  "prefs.currencyOldRateRemove": "Lisuse",
+  "prefs.worldBankAdjusted": "IBhange Lomhlaba, kulungisiwe ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Okusetshenziswayo manje: {value} {code} nge-US$. Hlola iyunithi (isibonelo iphawundi elisha) ngaphambi kokuhambisa izinga elidala.",
+  "prefs.valueInvalid": "Faka inombolo engaphezu kuka-0.",
   "prefs.currencyMissing":
     "IBhange Lomhlaba alinalo izinga lokushintshisana le-{code}. Faka elilodwa ukuze uguqule; kuze kube yilapho ithuluzi ngalinye libonisa imali yezwe.",
-  "prefs.currencyReset": "Sebenzisa izinga leBhange Lomhlaba",
   "prefs.currencyHow":
     "Amanani aguqulwa ngedola laseMelika, ngezinga elisemthethweni leBhange Lomhlaba lezwe ngalinye.",
   "prefs.moreTitle": "Imithetho, izimoto nemicabango",

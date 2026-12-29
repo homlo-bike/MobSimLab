@@ -39,7 +39,7 @@ import { QUICK_READS, WAITING_TOOLS, agentReadSlots, agentToolSlots } from "./to
 import { strictToolInput } from "./strict-args";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.71.0";
+export const TOOLS_VERSION = "0.72.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -210,7 +210,8 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "change_street_line's depot. Time traffic lights along a street as a green wave with read_signal_corridors, " +
         "set_signal_corridor and remove_signal_corridor; draw regions and set their values with add_region, " +
         "change_region and remove_region; give demand zones their own values with set_zone_values; " +
-        "read and change Project preferences (assumption values with a reason, currency, vehicle types and " +
+        "read and change Project preferences (assumption values with a reason, currency, the price conversion " +
+        "(PPP, exchange rate, price rise), vehicle types and " +
         "switches in use, the calendar, simulation years, visuals, saved files) with read_project_values and " +
         "set_project_values, and the fleet with read_fleet and change_fleet; check street lines, the railway and " +
         "depots against the design rules as the Checks panel does with check_design_rules (each project chooses " +

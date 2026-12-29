@@ -182,10 +182,9 @@ export const tablesTr = {
   "nrg.useLibrary": "Kütüphaneyi kullan ({value})",
   "cost.title": "Maliyetler",
   "cost.intro":
-    "Projeyi bir bağlama oturtmak için bilinçli tahminler: miktarlar demiryolu tasarımından ve cadde hatlarından, birim maliyetler varsayım kitaplığından (düşük, orta, yüksek), Dünya Bankası verileriyle {country} ve bugünün fiyatlarına çevrilmiştir. Aşağıda herhangi bir birim maliyeti veya çevrimi değiştirin.",
+    "Projeyi bir bağlama oturtmak için bilinçli tahminler: miktarlar demiryolu tasarımından ve cadde hatlarından, birim maliyetler varsayım kitaplığından (düşük, orta, yüksek), Dünya Bankası verileriyle {country} ve bugünün fiyatlarına çevrilmiştir. Aşağıda herhangi bir birim maliyeti değiştirin; ülke ve çevrim proje tercihlerindedir.",
   "cost.projectCountry": "projenin ülkesi",
   "cost.pricesIn": "{year} fiyatları, {currency} cinsinden",
-  "cost.changeCurrency": "Para birimini değiştir",
   "cost.pricesConverted": "{year} {currency}, her {from} için {rate}",
   "cost.localCurrency": "yerel para birimi",
   "cost.localCurrencyUnit": "yerel para birimi",
@@ -216,22 +215,16 @@ export const tablesTr = {
   "cost.prices": "Ülke ve fiyatlar",
   "cost.pricesIntro":
     "Birim maliyetler, Transit Costs Project'in bildirdiği gibi {year} uluslararası doları (satın alma gücü paritesi) cinsindendir; araçlar {year} ABD doları cinsindendir. ABD GSYH deflatörüyle bugüne taşınır ve ülkenin SGP katsayısıyla, araçlar için döviz kuruyla çevrilir.",
-  "cost.country": "Ülke",
   "cost.fromLocation": "Konumdan",
   "cost.foundAtLocation": "konumda bulundu",
   "cost.wbError":
     "Dünya Bankası verileri yüklenemedi ({error}). Tablolar, veriler yüklenene veya aşağıdaki değerleri girene kadar {year} uluslararası dolarını kullanır.",
   "cost.noPlace":
     "Maliyetleri çevirmek için haritaya bir şey çizin veya bir ülke seçin; o zamana kadar {year} uluslararası doları cinsindendir.",
-  "cost.value": "Değer",
-  "cost.worldBank": "Dünya Bankası",
   "cost.pppRow": "uluslararası $ başına {currency} (SGP, yapım ve işletme)",
-  "cost.pppLabel": "SGP çevrim katsayısı",
   "cost.fxRow": "US$ başına {currency} (döviz kuru, araçlar)",
-  "cost.fxLabel": "Döviz kuru",
   "cost.riseRow": "{year} yılından beri fiyat artışı (katsayı, ABD GSYH deflatörü)",
   "cost.riseRowTo": "{year} yılından beri fiyat artışı (katsayı, {latest} yılına kadar ABD GSYH deflatörü)",
-  "cost.riseLabel": "Fiyat artış katsayısı",
   "cost.source":
     "Kaynak: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Dünya Bankası değerini kullanmak için bir alanı boş bırakın.",
   "cost.wdi": "Dünya Bankası WDI",

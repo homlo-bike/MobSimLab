@@ -378,7 +378,7 @@ export const ig: Messages = {
   "tables.sec.overview": "Nchịkọta",
   "tables.sec.blocks": "Ọrụ ụgbọ",
   "tables.sec.departures": "Mpụ",
-  "tables.sec.prices": "Ọnụahịa na ọnụ otu ihe",
+  "tables.sec.prices": "Ọnụ otu ihe",
 
   "prefs.title": "Mmasị ọrụ",
   "prefs.intro": "Nkọwa na ntọala metụtara ọrụ ahụ niile.",
@@ -401,15 +401,27 @@ export const ig: Messages = {
     "Ebe nkwụsị nwere otu aha n'ime anya a ka a na-agụ dị ka otu ọdụ na maapụ eserese, onye nhazi njem na tebụl uru na ndị njem.",
   "prefs.libraryM": "Ọbá akwụkwọ echiche: {value} m",
   "prefs.currencyTitle": "Ego",
+  "prefs.pricesCountry": "Mba e ji ọnụahịa ya gbakọọ ego",
   "prefs.currencyIntro":
     "A na-egosi ego niile nke ọrụ a n'ego a: tebụl ọnụ ahịa, uru, ọnọdụ na nchekwa igwe kaa ibu.",
   "prefs.currencyLabel": "Gosi ego na",
   "prefs.currencyCountry": "Ego obodo ahụ n'onwe ya",
   "prefs.currencyRate": "{code} kwa US$",
   "prefs.currencyWorldBank": "Ọnụego mgbanwe gọọmentị nke Ụlọ akụ Ụwa ({year}): {value}",
+  "prefs.worldBankValue": "Ụlọ akụ Ụwa ({year}): {value}",
+  "prefs.worldBankNone": "Enweghị uru Ụlọ akụ Ụwa",
+  "prefs.useWorldBank": "Jiri uru Ụlọ akụ Ụwa",
+  "prefs.currencySame": "{code} bụ ego mba ahụ n'onwe ya, ya mere ego na-eji ọnụego mgbanwe dị n'elu.",
+  "prefs.currencyOldRate":
+    "A naghị eji ọnụego mbụ nke ọrụ a nke {value} {code} kwa US$ ọzọ: ọnụego mgbanwe dị n'elu bụ nke {code}.",
+  "prefs.currencyOldRateMove": "Jiri ya n'elu",
+  "prefs.currencyOldRateRemove": "Wepụ ya",
+  "prefs.worldBankAdjusted": "Ụlọ akụ Ụwa, emeziri ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Nke a na-eji ugbu a: {value} {code} kwa US$. Lelee nkeji (dịka paụnd ọhụrụ) tupu i bugharịa ọnụego ochie.",
+  "prefs.valueInvalid": "Tinye nọmba karịrị 0.",
   "prefs.currencyMissing":
     "Ụlọ akụ Ụwa enweghị ọnụego mgbanwe maka {code}. Tinye otu iji gbanwee; ruo mgbe ahụ, ngwá ọrụ ọ bụla na-egosi ego obodo ahụ.",
-  "prefs.currencyReset": "Jiri ọnụego Ụlọ akụ Ụwa",
   "prefs.currencyHow":
     "A na-agbanwe ego site na dọla America, jiri ọnụego mgbanwe gọọmentị nke Ụlọ akụ Ụwa maka obodo ọ bụla.",
   "prefs.moreTitle": "Iwu, ụgbọ na echiche",

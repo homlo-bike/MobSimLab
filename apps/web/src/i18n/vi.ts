@@ -376,7 +376,7 @@ export const vi: Messages = {
   "tables.sec.overview": "Tổng quan",
   "tables.sec.blocks": "Ca xe",
   "tables.sec.departures": "Giờ xuất phát",
-  "tables.sec.prices": "Giá và đơn giá",
+  "tables.sec.prices": "Đơn giá",
 
   "prefs.title": "Tùy chọn dự án",
   "prefs.intro": "Chi tiết và cài đặt áp dụng cho toàn bộ dự án.",
@@ -399,15 +399,27 @@ export const vi: Messages = {
     "Các điểm dừng cùng tên trong khoảng cách này được tính là một ga trên sơ đồ mạng lưới, công cụ lập hành trình và các bảng lợi ích và hành khách.",
   "prefs.libraryM": "Thư viện giả định: {value} m",
   "prefs.currencyTitle": "Tiền tệ",
+  "prefs.pricesCountry": "Quốc gia dùng giá để tính chi phí",
   "prefs.currencyIntro":
     "Mọi khoản tiền trong dự án được hiển thị bằng tiền tệ này: bảng chi phí, lợi ích, kịch bản và khoản tiết kiệm của xe đạp chở hàng.",
   "prefs.currencyLabel": "Hiển thị tiền bằng",
   "prefs.currencyCountry": "Tiền tệ riêng của quốc gia",
   "prefs.currencyRate": "{code} trên 1 US$",
   "prefs.currencyWorldBank": "Tỷ giá chính thức của Ngân hàng Thế giới ({year}): {value}",
+  "prefs.worldBankValue": "Ngân hàng Thế giới ({year}): {value}",
+  "prefs.worldBankNone": "Không có giá trị của Ngân hàng Thế giới",
+  "prefs.useWorldBank": "Dùng giá trị của Ngân hàng Thế giới",
+  "prefs.currencySame": "{code} là tiền tệ của chính quốc gia đó, nên các số tiền dùng tỷ giá ở trên.",
+  "prefs.currencyOldRate":
+    "Tỷ giá trước đây của dự án {value} {code} mỗi US$ không còn được dùng: {code} dùng tỷ giá ở trên.",
+  "prefs.currencyOldRateMove": "Dùng ở trên",
+  "prefs.currencyOldRateRemove": "Xóa",
+  "prefs.worldBankAdjusted": "Ngân hàng Thế giới, đã hiệu chỉnh ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Đang dùng: {value} {code} mỗi US$. Kiểm tra đơn vị (ví dụ bảng mới) trước khi chuyển tỷ giá cũ.",
+  "prefs.valueInvalid": "Nhập một số lớn hơn 0.",
   "prefs.currencyMissing":
     "Ngân hàng Thế giới không có tỷ giá cho {code}. Hãy nhập một tỷ giá để quy đổi; cho đến lúc đó mỗi công cụ hiển thị tiền tệ của quốc gia.",
-  "prefs.currencyReset": "Dùng tỷ giá Ngân hàng Thế giới",
   "prefs.currencyHow":
     "Các khoản tiền được quy đổi qua đô la Mỹ, theo tỷ giá chính thức của Ngân hàng Thế giới cho từng quốc gia.",
   "prefs.moreTitle": "Quy tắc, phương tiện và giả định",

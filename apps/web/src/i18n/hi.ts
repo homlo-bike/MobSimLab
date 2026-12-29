@@ -378,7 +378,7 @@ export const hi: Messages = {
   "tables.sec.overview": "सारांश",
   "tables.sec.blocks": "वाहन ड्यूटी",
   "tables.sec.departures": "प्रस्थान",
-  "tables.sec.prices": "कीमतें और इकाई लागत",
+  "tables.sec.prices": "इकाई लागत",
 
   "prefs.title": "प्रोजेक्ट प्राथमिकताएँ",
   "prefs.intro": "पूरे प्रोजेक्ट पर लागू होने वाले विवरण और सेटिंग्स।",
@@ -401,15 +401,27 @@ export const hi: Messages = {
     "इस दूरी के भीतर एक ही नाम वाले स्टॉप योजनाबद्ध नक्शे, यात्रा योजनाकार और लाभ व यात्री तालिकाओं में एक स्टेशन गिने जाते हैं।",
   "prefs.libraryM": "धारणा पुस्तकालय: {value} मी",
   "prefs.currencyTitle": "मुद्रा",
+  "prefs.pricesCountry": "वह देश जिसकी कीमतों पर लागत आँकी जाती है",
   "prefs.currencyIntro":
     "परियोजना की सारी राशियाँ इसी मुद्रा में दिखती हैं: लागत तालिकाएँ, लाभ, परिदृश्य और कार्गो बाइक की बचत।",
   "prefs.currencyLabel": "राशि इसमें दिखाएँ",
   "prefs.currencyCountry": "देश की अपनी मुद्रा",
   "prefs.currencyRate": "प्रति US$ {code}",
   "prefs.currencyWorldBank": "विश्व बैंक की आधिकारिक विनिमय दर ({year}): {value}",
+  "prefs.worldBankValue": "विश्व बैंक ({year}): {value}",
+  "prefs.worldBankNone": "विश्व बैंक का कोई मान नहीं",
+  "prefs.useWorldBank": "विश्व बैंक का मान इस्तेमाल करें",
+  "prefs.currencySame": "{code} देश की अपनी मुद्रा है, इसलिए राशियाँ ऊपर की विनिमय दर इस्तेमाल करती हैं।",
+  "prefs.currencyOldRate":
+    "प्रोजेक्ट की पिछली दर {value} {code} प्रति US$ अब इस्तेमाल नहीं होती: {code} के लिए ऊपर की विनिमय दर लागू है।",
+  "prefs.currencyOldRateMove": "ऊपर इस्तेमाल करें",
+  "prefs.currencyOldRateRemove": "हटाएँ",
+  "prefs.worldBankAdjusted": "विश्व बैंक, सुधारा गया ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "अभी इस्तेमाल में: {value} {code} प्रति US$। पुरानी दर ले जाने से पहले इकाई (जैसे नया पाउंड) जाँच लें।",
+  "prefs.valueInvalid": "0 से बड़ी संख्या डालें।",
   "prefs.currencyMissing":
     "विश्व बैंक के पास {code} की विनिमय दर नहीं है। बदलने के लिए एक दर डालें; तब तक हर टूल देश की मुद्रा दिखाता है।",
-  "prefs.currencyReset": "विश्व बैंक की दर इस्तेमाल करें",
   "prefs.currencyHow":
     "राशियाँ अमेरिकी डॉलर के ज़रिए, हर देश की विश्व बैंक की आधिकारिक विनिमय दर से बदली जाती हैं।",
   "prefs.moreTitle": "नियम, वाहन और धारणाएँ",

@@ -376,7 +376,7 @@ export const sw: Messages = {
   "tables.sec.overview": "Muhtasari",
   "tables.sec.blocks": "Zamu za magari",
   "tables.sec.departures": "Kuondoka",
-  "tables.sec.prices": "Bei na gharama za kipimo",
+  "tables.sec.prices": "Gharama za kipimo",
 
   "prefs.title": "Mapendeleo ya mradi",
   "prefs.intro": "Maelezo na mipangilio inayohusu mradi mzima.",
@@ -399,15 +399,28 @@ export const sw: Messages = {
     "Vituo vyenye jina moja ndani ya umbali huu vinahesabiwa kama stesheni moja kwenye ramani ya mchoro, kipanga safari na majedwali ya manufaa na abiria.",
   "prefs.libraryM": "Maktaba ya dhana: {value} m",
   "prefs.currencyTitle": "Sarafu",
+  "prefs.pricesCountry": "Nchi ambayo bei zake hutumika kwa gharama",
   "prefs.currencyIntro":
     "Fedha zote za mradi zinaonyeshwa kwa sarafu hii: majedwali ya gharama, manufaa, matukio na akiba ya baiskeli ya mizigo.",
   "prefs.currencyLabel": "Onyesha fedha kwa",
   "prefs.currencyCountry": "Sarafu ya nchi yenyewe",
   "prefs.currencyRate": "{code} kwa kila US$",
   "prefs.currencyWorldBank": "Kiwango rasmi cha ubadilishaji cha Benki ya Dunia ({year}): {value}",
+  "prefs.worldBankValue": "Benki ya Dunia ({year}): {value}",
+  "prefs.worldBankNone": "Hakuna thamani ya Benki ya Dunia",
+  "prefs.useWorldBank": "Tumia thamani ya Benki ya Dunia",
+  "prefs.currencySame":
+    "{code} ni sarafu ya nchi yenyewe, kwa hiyo kiasi hutumia kiwango cha ubadilishaji kilicho juu.",
+  "prefs.currencyOldRate":
+    "Kiwango cha awali cha mradi cha {value} {code} kwa US$ hakitumiki tena: kiwango cha ubadilishaji kilicho juu ndicho cha {code}.",
+  "prefs.currencyOldRateMove": "Kitumie juu",
+  "prefs.currencyOldRateRemove": "Kiondoe",
+  "prefs.worldBankAdjusted": "Benki ya Dunia, imesahihishwa ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Kinachotumika sasa: {value} {code} kwa US$. Angalia kipimo (kwa mfano pauni mpya) kabla ya kuhamisha kiwango cha zamani.",
+  "prefs.valueInvalid": "Weka namba iliyo juu ya 0.",
   "prefs.currencyMissing":
     "Benki ya Dunia haina kiwango cha ubadilishaji kwa {code}. Weka kiwango ili kubadilisha; hadi hapo kila zana inaonyesha sarafu ya nchi.",
-  "prefs.currencyReset": "Tumia kiwango cha Benki ya Dunia",
   "prefs.currencyHow":
     "Kiasi hubadilishwa kupitia dola ya Marekani, kwa kiwango rasmi cha Benki ya Dunia cha kila nchi.",
   "prefs.moreTitle": "Kanuni, magari na dhana",

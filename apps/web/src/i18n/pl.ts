@@ -379,7 +379,7 @@ export const pl: Messages = {
   "tables.sec.overview": "Przegląd",
   "tables.sec.blocks": "Brygady pojazdów",
   "tables.sec.departures": "Odjazdy",
-  "tables.sec.prices": "Ceny i koszty jednostkowe",
+  "tables.sec.prices": "Koszty jednostkowe",
 
   "prefs.title": "Preferencje projektu",
   "prefs.intro": "Szczegóły i ustawienia obowiązujące w całym projekcie.",
@@ -402,15 +402,27 @@ export const pl: Messages = {
     "Przystanki o tej samej nazwie w tej odległości liczą się jako jedna stacja na schemacie sieci, w planerze podróży oraz w tabelach korzyści i pasażerów.",
   "prefs.libraryM": "Biblioteka założeń: {value} m",
   "prefs.currencyTitle": "Waluta",
+  "prefs.pricesCountry": "Kraj, w którego cenach liczone są koszty",
   "prefs.currencyIntro":
     "Wszystkie kwoty w projekcie są pokazywane w tej walucie: tabele kosztów, korzyści, scenariusze i oszczędności roweru towarowego.",
   "prefs.currencyLabel": "Pokazuj kwoty w",
   "prefs.currencyCountry": "Własna waluta kraju",
   "prefs.currencyRate": "{code} za 1 US$",
   "prefs.currencyWorldBank": "Oficjalny kurs wymiany Banku Światowego ({year}): {value}",
+  "prefs.worldBankValue": "Bank Światowy ({year}): {value}",
+  "prefs.worldBankNone": "Brak wartości Banku Światowego",
+  "prefs.useWorldBank": "Użyj wartości Banku Światowego",
+  "prefs.currencySame": "{code} to własna waluta kraju, więc kwoty używają kursu wymiany powyżej.",
+  "prefs.currencyOldRate":
+    "Wcześniejszy kurs projektu {value} {code} za US$ nie jest już używany: dla {code} obowiązuje kurs wymiany powyżej.",
+  "prefs.currencyOldRateMove": "Użyj powyżej",
+  "prefs.currencyOldRateRemove": "Usuń",
+  "prefs.worldBankAdjusted": "Bank Światowy, poprawione ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "Używany teraz: {value} {code} za US$. Sprawdź jednostkę (np. nowy funt), zanim przeniesiesz stary kurs.",
+  "prefs.valueInvalid": "Wpisz liczbę większą od 0.",
   "prefs.currencyMissing":
     "Bank Światowy nie ma kursu wymiany dla {code}. Wpisz kurs, aby przeliczyć; do tego czasu każde narzędzie pokazuje walutę kraju.",
-  "prefs.currencyReset": "Użyj kursu Banku Światowego",
   "prefs.currencyHow":
     "Kwoty są przeliczane przez dolara amerykańskiego, według oficjalnego kursu Banku Światowego dla każdego kraju.",
   "prefs.moreTitle": "Zasady, pojazdy i założenia",

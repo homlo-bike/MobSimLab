@@ -185,10 +185,9 @@ export const tablesSw = {
   "nrg.useLibrary": "Tumia maktaba ({value})",
   "cost.title": "Gharama",
   "cost.intro":
-    "Makadirio ya busara ya kupima mradi: kiasi kutoka kwa muundo wa reli na njia za barabarani, gharama za kipimo kutoka kwa maktaba ya dhana (chini, kati, juu), zimebadilishwa kwa {country} na bei za leo kwa data ya Benki ya Dunia. Badilisha gharama yoyote ya kipimo au ubadilishaji hapa chini.",
+    "Makadirio ya busara ya kupima mradi: kiasi kutoka kwa muundo wa reli na njia za barabarani, gharama za kipimo kutoka kwa maktaba ya dhana (chini, kati, juu), zimebadilishwa kwa {country} na bei za leo kwa data ya Benki ya Dunia. Badilisha gharama yoyote ya kipimo hapa chini; nchi na ubadilishaji viko katika mapendeleo ya mradi.",
   "cost.projectCountry": "Nchi ya mradi",
   "cost.pricesIn": "Bei za {year}, kwa {currency}",
-  "cost.changeCurrency": "Badilisha sarafu",
   "cost.pricesConverted": "{year} {currency} kwa {rate} kwa kila {from}",
   "cost.localCurrency": "Sarafu ya ndani",
   "cost.localCurrencyUnit": "kipimo cha sarafu ya ndani",
@@ -221,23 +220,17 @@ export const tablesSw = {
   "cost.prices": "Nchi na bei",
   "cost.pricesIntro":
     "Gharama za kipimo ziko katika dola za kimataifa za {year} (usawa wa uwezo wa ununuzi), kama Transit Costs Project inavyoripoti; magari katika dola za Marekani za {year}. Huletwa hadi leo kwa kipunguza bei cha GDP ya Marekani na kubadilishwa kwa kipengele cha PPP cha nchi au, kwa magari, kiwango cha ubadilishaji.",
-  "cost.country": "Nchi",
   "cost.fromLocation": "Kutoka eneo",
   "cost.foundAtLocation": "imepatikana eneoni",
   "cost.wbError":
     "Data ya Benki ya Dunia haikupakia ({error}). Majedwali hutumia dola za kimataifa za {year} hadi data ipakie au uweke thamani hapa chini.",
   "cost.noPlace":
     "Chora kitu kwenye ramani au chagua nchi ili kubadilisha gharama; hadi hapo ziko katika dola za kimataifa za {year}.",
-  "cost.value": "Thamani",
-  "cost.worldBank": "Benki ya Dunia",
   "cost.pppRow": "{currency} kwa $ ya kimataifa (PPP, ujenzi na uendeshaji)",
-  "cost.pppLabel": "kipengele cha ubadilishaji wa PPP",
   "cost.fxRow": "{currency} kwa US$ (kiwango cha ubadilishaji, magari)",
-  "cost.fxLabel": "kiwango cha ubadilishaji",
   "cost.riseRow": "Mfumuko wa bei tangu {year} (kipengele, kipunguza bei cha GDP ya Marekani)",
   "cost.riseRowTo":
     "Mfumuko wa bei tangu {year} (kipengele, kipunguza bei cha GDP ya Marekani hadi {latest})",
-  "cost.riseLabel": "kipengele cha mfumuko wa bei",
   "cost.source":
     "Chanzo: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Acha sehemu wazi ili kutumia thamani ya Benki ya Dunia.",
   "cost.wdi": "WDI ya Benki ya Dunia",

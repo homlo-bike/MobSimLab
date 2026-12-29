@@ -383,7 +383,7 @@ export const fr: Messages = {
   "tables.sec.overview": "Vue d’ensemble",
   "tables.sec.blocks": "Services véhicules",
   "tables.sec.departures": "Départs",
-  "tables.sec.prices": "Prix et coûts unitaires",
+  "tables.sec.prices": "Coûts unitaires",
 
   "prefs.title": "Préférences du projet",
   "prefs.intro": "Informations et réglages qui s’appliquent à tout le projet.",
@@ -406,15 +406,27 @@ export const fr: Messages = {
     "Les arrêts de même nom situés dans ce rayon comptent comme une seule station dans le plan schématique, le calculateur d'itinéraires et les tableaux des bénéfices et de fréquentation.",
   "prefs.libraryM": "Bibliothèque d'hypothèses : {value} m",
   "prefs.currencyTitle": "Devise",
+  "prefs.pricesCountry": "Pays dont les prix servent aux coûts",
   "prefs.currencyIntro":
     "Tout l'argent du projet est affiché dans cette devise : tableaux de coûts, bénéfices, scénarios et économies du vélo cargo.",
   "prefs.currencyLabel": "Afficher l'argent en",
   "prefs.currencyCountry": "La devise du pays",
   "prefs.currencyRate": "{code} par US$",
   "prefs.currencyWorldBank": "Taux de change officiel de la Banque mondiale ({year}) : {value}",
+  "prefs.worldBankValue": "Banque mondiale ({year}) : {value}",
+  "prefs.worldBankNone": "Aucune valeur de la Banque mondiale",
+  "prefs.useWorldBank": "Utiliser la valeur de la Banque mondiale",
+  "prefs.currencySame": "{code} est la devise du pays : les montants utilisent le taux de change ci-dessus.",
+  "prefs.currencyOldRate":
+    "L’ancien taux du projet de {value} {code} par US$ n’est plus utilisé : le taux de change ci-dessus s’applique à {code}.",
+  "prefs.currencyOldRateMove": "L’utiliser ci-dessus",
+  "prefs.currencyOldRateRemove": "Le supprimer",
+  "prefs.worldBankAdjusted": "Banque mondiale, corrigé ({year}) : {value}",
+  "prefs.currencyOldRateNow":
+    "Utilisé maintenant : {value} {code} par US$. Vérifiez l’unité (par exemple une nouvelle livre) avant de reprendre l’ancien taux.",
+  "prefs.valueInvalid": "Saisissez un nombre supérieur à 0.",
   "prefs.currencyMissing":
     "La Banque mondiale n'a pas de taux de change pour {code}. Saisissez-en un pour convertir ; d'ici là, chaque outil affiche la devise du pays.",
-  "prefs.currencyReset": "Utiliser le taux de la Banque mondiale",
   "prefs.currencyHow":
     "Les montants sont convertis en passant par le dollar américain, avec le taux de change officiel de la Banque mondiale de chaque pays.",
   "prefs.moreTitle": "Règles, véhicules et hypothèses",

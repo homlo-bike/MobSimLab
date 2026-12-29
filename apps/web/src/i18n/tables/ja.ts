@@ -178,10 +178,9 @@ export const tablesJa = {
   "nrg.useLibrary": "ライブラリを使用（{value}）",
   "cost.title": "コスト",
   "cost.intro":
-    "プロジェクトの規模感をつかむための根拠ある推計です。数量は鉄道の設計と道路路線から、単価は仮定ライブラリ（低位・中位・高位）から取り、世界銀行のデータで{country}の現在価格に換算しています。下で任意の単価や換算を変更できます。",
+    "プロジェクトの規模感をつかむための根拠ある推計です。数量は鉄道の設計と道路路線から、単価は仮定ライブラリ（低位・中位・高位）から取り、世界銀行のデータで{country}の現在価格に換算しています。下で任意の単価を変更できます。国と換算はプロジェクト設定にあります。",
   "cost.projectCountry": "プロジェクトの国",
   "cost.pricesIn": "{year} 年価格、{currency} 建て",
-  "cost.changeCurrency": "通貨を変更",
   "cost.pricesConverted": "{year} 年価格の{currency}、{from} あたり {rate}",
   "cost.localCurrency": "現地通貨",
   "cost.localCurrencyUnit": "現地通貨単位",
@@ -211,22 +210,16 @@ export const tablesJa = {
   "cost.prices": "国と価格",
   "cost.pricesIntro":
     "単価は Transit Costs Project の報告と同じく {year} 年の国際ドル（購買力平価）で、車両は {year} 年の米ドルです。米国の GDP デフレーターで現在価格に引き上げ、その国の PPP 係数（車両は為替レート）で換算します。",
-  "cost.country": "国",
   "cost.fromLocation": "現地から",
   "cost.foundAtLocation": "現地で検出",
   "cost.wbError":
     "世界銀行のデータを読み込めませんでした（{error}）。読み込まれるか、下の値を入力するまで、表は {year} 年の国際ドルを使います。",
   "cost.noPlace":
     "費用を換算するには、地図上に何か描くか国を選んでください。それまでは {year} 年の国際ドルで表示します。",
-  "cost.value": "値",
-  "cost.worldBank": "世界銀行",
   "cost.pppRow": "国際ドルあたりの {currency}（PPP、建設と運営）",
-  "cost.pppLabel": "PPP 換算係数",
   "cost.fxRow": "US$ あたりの {currency}（為替レート、車両）",
-  "cost.fxLabel": "為替レート",
   "cost.riseRow": "{year} 年以降の物価上昇（係数、米国 GDP デフレーター）",
   "cost.riseRowTo": "{year} 年以降の物価上昇（係数、{latest} 年までの米国 GDP デフレーター）",
-  "cost.riseLabel": "物価上昇係数",
   "cost.source":
     "出典：{link}（PA.NUS.PPP、PA.NUS.FCRF、NY.GDP.DEFL.ZS）、CC BY 4.0。世界銀行の値を使うには欄を空のままにしてください。",
   "cost.wdi": "世界銀行 WDI",

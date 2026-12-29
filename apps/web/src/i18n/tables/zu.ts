@@ -185,10 +185,9 @@ export const tablesZu = {
   "nrg.useLibrary": "Sebenzisa ilayibrari ({value})",
   "cost.title": "Izindleko",
   "cost.intro":
-    "Isilinganiso esicatshangelwe sokukala iphrojekthi: izinani kusukela emklamweni wesitimela nasemizileni yomgwaqo, izindleko zeyunithi kusukela emtatsheni wezilinganiso (okuphansi, okumaphakathi, okuphezulu), ziguqulelwe ku-{country} nakumanani anamuhla ngedatha yeBhange Lomhlaba. Shintsha noma iyiphi indleko yeyunithi noma ukuguqula ngezansi.",
+    "Isilinganiso esicatshangelwe sokukala iphrojekthi: izinani kusukela emklamweni wesitimela nasemizileni yomgwaqo, izindleko zeyunithi kusukela emtatsheni wezilinganiso (okuphansi, okumaphakathi, okuphezulu), ziguqulelwe ku-{country} nakumanani anamuhla ngedatha yeBhange Lomhlaba. Shintsha noma iyiphi indleko yeyunithi ngezansi; izwe nokuguqula kukokuthandwayo kwephrojekthi.",
   "cost.projectCountry": "Izwe lephrojekthi",
   "cost.pricesIn": "Amanani ka-{year}, ngo-{currency}",
-  "cost.changeCurrency": "Shintsha imali",
   "cost.pricesConverted": "{year} {currency} ku-{rate} ngakunye {from}",
   "cost.localCurrency": "Imali yendawo",
   "cost.localCurrencyUnit": "iyunithi yemali yendawo",
@@ -221,23 +220,17 @@ export const tablesZu = {
   "cost.prices": "Izwe namanani",
   "cost.pricesIntro":
     "Izindleko zeyunithi zisemadola amazwe ngamazwe ka-{year} (ukulingana kwamandla okuthenga), njengoba kubikwa yi-Transit Costs Project; izimoto zisemadola aseMelika ka-{year}. Ziletwa kuze kube namuhla nge-GDP deflator yaseMelika futhi ziguqulwa ngesici se-PPP sezwe noma, ezimotweni, ngezinga lokushintshaniswa.",
-  "cost.country": "Izwe",
   "cost.fromLocation": "Esikhaleni",
   "cost.foundAtLocation": "kutholwe esikhaleni",
   "cost.wbError":
     "Idatha yeBhange Lomhlaba ayilayishekanga ({error}). Amathebula asebenzisa amadola amazwe ngamazwe ka-{year} kuze kulayishwe idatha noma ufake amanani ngezansi.",
   "cost.noPlace":
     "Dweba okuthile emephini noma ukhethe izwe ukuze uguqule izindleko; kuze kube yilapho zisemadola amazwe ngamazwe ka-{year}.",
-  "cost.value": "Inani",
-  "cost.worldBank": "IBhange Lomhlaba",
   "cost.pppRow": "{currency} nge-$ yamazwe ngamazwe (PPP, ukwakha nokusebenza)",
-  "cost.pppLabel": "isici sokuguqula i-PPP",
   "cost.fxRow": "{currency} nge-US$ (izinga lokushintshaniswa, izimoto)",
-  "cost.fxLabel": "izinga lokushintshaniswa",
   "cost.riseRow": "Ukwenyuka kwamanani kusukela ngo-{year} (isici, i-GDP deflator yaseMelika)",
   "cost.riseRowTo":
     "Ukwenyuka kwamanani kusukela ngo-{year} (isici, i-GDP deflator yaseMelika kuze kube ngu-{latest})",
-  "cost.riseLabel": "isici sokwenyuka kwamanani",
   "cost.source":
     "Umthombo: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Shiya inkambu ingenalutho ukuze usebenzise inani leBhange Lomhlaba.",
   "cost.wdi": "I-WDI yeBhange Lomhlaba",

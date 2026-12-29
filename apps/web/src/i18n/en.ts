@@ -371,7 +371,7 @@ export const en = {
   "tables.sec.overview": "Overview",
   "tables.sec.blocks": "Vehicle blocks",
   "tables.sec.departures": "Departures",
-  "tables.sec.prices": "Prices and unit costs",
+  "tables.sec.prices": "Unit costs",
 
   "prefs.title": "Project preferences",
   "prefs.intro": "Details and settings that apply to the whole project.",
@@ -394,15 +394,27 @@ export const en = {
     "Stops with the same name within this distance count as one station in the schematic map, the journey planner and the benefits and ridership tables.",
   "prefs.libraryM": "Assumption library: {value} m",
   "prefs.currencyTitle": "Currency",
+  "prefs.pricesCountry": "Country for prices",
   "prefs.currencyIntro":
     "All money in the project is shown in this currency: the cost tables, the benefits, the scenarios and the cargo bike savings.",
   "prefs.currencyLabel": "Show money in",
   "prefs.currencyCountry": "The country's own currency",
   "prefs.currencyRate": "{code} per US$",
   "prefs.currencyWorldBank": "World Bank official exchange rate ({year}): {value}",
+  "prefs.worldBankValue": "World Bank ({year}): {value}",
+  "prefs.worldBankNone": "World Bank: none",
+  "prefs.useWorldBank": "Use World Bank",
+  "prefs.currencySame": "{code} is the country's own currency, so amounts use the exchange rate above.",
+  "prefs.currencyOldRate":
+    "The project's earlier rate of {value} {code} per US$ is no longer used: the exchange rate above serves {code}.",
+  "prefs.currencyOldRateMove": "Use it above",
+  "prefs.currencyOldRateRemove": "Remove it",
+  "prefs.worldBankAdjusted": "World Bank {year}, corrected: {value}",
+  "prefs.currencyOldRateNow":
+    "In use now: {value} {code} per US$. Check the unit (for example a new pound) before you move the old rate.",
+  "prefs.valueInvalid": "Enter a number above 0.",
   "prefs.currencyMissing":
     "The World Bank has no exchange rate for {code}. Enter one to convert; until then each tool shows the country's own currency.",
-  "prefs.currencyReset": "Use the World Bank rate",
   "prefs.currencyHow":
     "Amounts are converted through the US dollar, with the World Bank's official exchange rate of each country.",
   "prefs.moreTitle": "Rules, vehicles and assumptions",

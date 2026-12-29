@@ -184,10 +184,9 @@ export const tablesHa = {
   "nrg.useLibrary": "Yi amfani da ɗakin karatu ({value})",
   "cost.title": "Kuɗaɗe",
   "cost.intro":
-    "Ƙididdiga mai tunani don auna girman aikin: yawa daga tsarin layin dogo da layukan titi, kuɗin kowane guda daga ɗakin karatun hasashe (ƙasa, matsakaici, sama), an canza su zuwa {country} da farashin yau da bayanan Bankin Duniya. Canza kowane kuɗin guda ko canjin a ƙasa.",
+    "Ƙididdiga mai tunani don auna girman aikin: yawa daga tsarin layin dogo da layukan titi, kuɗin kowane guda daga ɗakin karatun hasashe (ƙasa, matsakaici, sama), an canza su zuwa {country} da farashin yau da bayanan Bankin Duniya. Canza kowane kuɗin guda a ƙasa; ƙasar da canjin suna cikin Zaɓuɓɓukan aiki.",
   "cost.projectCountry": "Ƙasar aikin",
   "cost.pricesIn": "Farashin {year}, a {currency}",
-  "cost.changeCurrency": "Canza kuɗi",
   "cost.pricesConverted": "{year} {currency} a {rate} ga kowane {from}",
   "cost.localCurrency": "Kuɗin gida",
   "cost.localCurrencyUnit": "guda na kuɗin gida",
@@ -219,22 +218,16 @@ export const tablesHa = {
   "cost.prices": "Ƙasa da farashi",
   "cost.pricesIntro":
     "Kuɗin kowane guda suna cikin dalar ƙasa da ƙasa ta {year} (daidaicin ikon saye), kamar yadda Transit Costs Project ke bayarwa; motoci a dalar Amurka ta {year}. Ana kawo su zuwa yau da mai rage farashin GDP na Amurka kuma ana canza su da ma'aunin PPP na ƙasar ko, ga motoci, farashin musaya.",
-  "cost.country": "Ƙasa",
   "cost.fromLocation": "Daga wuri",
   "cost.foundAtLocation": "an same shi a wuri",
   "cost.wbError":
     "Bayanan Bankin Duniya ba su loda ba ({error}). Teburori suna amfani da dalar ƙasa da ƙasa ta {year} har sai bayanan sun loda ko ka shigar da ƙimomi a ƙasa.",
   "cost.noPlace":
     "Zana wani abu a taswira ko zaɓi ƙasa don canza kuɗaɗe; har sai lokacin suna cikin dalar ƙasa da ƙasa ta {year}.",
-  "cost.value": "Ƙima",
-  "cost.worldBank": "Bankin Duniya",
   "cost.pppRow": "{currency} kowace $ ta ƙasa da ƙasa (PPP, gini da gudanarwa)",
-  "cost.pppLabel": "ma'aunin canjin PPP",
   "cost.fxRow": "{currency} kowace US$ (farashin musaya, motoci)",
-  "cost.fxLabel": "farashin musaya",
   "cost.riseRow": "Hauhawar farashi tun {year} (ma'auni, mai rage farashin GDP na Amurka)",
   "cost.riseRowTo": "Hauhawar farashi tun {year} (ma'auni, mai rage farashin GDP na Amurka zuwa {latest})",
-  "cost.riseLabel": "ma'aunin hauhawar farashi",
   "cost.source":
     "Tushe: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Bar filin babu komai don amfani da ƙimar Bankin Duniya.",
   "cost.wdi": "WDI na Bankin Duniya",

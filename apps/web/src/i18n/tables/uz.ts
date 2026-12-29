@@ -184,10 +184,9 @@ export const tablesUz = {
   "nrg.useLibrary": "Kutubxonadan foydalanish ({value})",
   "cost.title": "Xarajatlar",
   "cost.intro":
-    "Loyihani oʻlchash uchun puxta oʻylangan taxmin: hajmlar temir yoʻl loyihasi va koʻcha yoʻnalishlaridan, birlik xarajatlari farazlar kutubxonasidan (past, oʻrtacha, yuqori), Jahon banki maʼlumotlari bilan {country} va bugungi narxlarga oʻtkazilgan. Quyida istalgan birlik xarajati yoki oʻtkazishni oʻzgartiring.",
+    "Loyihani oʻlchash uchun puxta oʻylangan taxmin: hajmlar temir yoʻl loyihasi va koʻcha yoʻnalishlaridan, birlik xarajatlari farazlar kutubxonasidan (past, oʻrtacha, yuqori), Jahon banki maʼlumotlari bilan {country} va bugungi narxlarga oʻtkazilgan. Quyida istalgan birlik xarajatini oʻzgartiring; mamlakat va oʻtkazish loyiha sozlamalarida.",
   "cost.projectCountry": "Loyiha mamlakati",
   "cost.pricesIn": "{year} yil narxlari, {currency} da",
-  "cost.changeCurrency": "Valyutani o'zgartirish",
   "cost.pricesConverted": "{year} {currency}, har {from} uchun {rate}",
   "cost.localCurrency": "Mahalliy valyuta",
   "cost.localCurrencyUnit": "mahalliy valyuta birligi",
@@ -220,22 +219,16 @@ export const tablesUz = {
   "cost.prices": "Mamlakat va narxlar",
   "cost.pricesIntro":
     "Birlik xarajatlari {year} yilgi xalqaro dollarlarda (xarid qobiliyati pariteti), Transit Costs Project maʼlumotiga koʻra; transport vositalari {year} yilgi AQSh dollarida. Ular AQSh YaIM deflyatori bilan bugungi kunga keltiriladi va mamlakatning PPP koeffitsiyenti yoki, transport vositalari uchun, ayirboshlash kursi bilan oʻtkaziladi.",
-  "cost.country": "Mamlakat",
   "cost.fromLocation": "Joydan",
   "cost.foundAtLocation": "joyda topildi",
   "cost.wbError":
     "Jahon banki maʼlumotlari yuklanmadi ({error}). Maʼlumotlar yuklanguncha yoki siz quyida qiymatlarni kiritguningizcha jadvallar {year} yilgi xalqaro dollarlardan foydalanadi.",
   "cost.noPlace":
     "Xarajatlarni oʻtkazish uchun xaritada biror narsa chizing yoki mamlakatni tanlang; shu paytgacha ular {year} yilgi xalqaro dollarlarda.",
-  "cost.value": "Qiymat",
-  "cost.worldBank": "Jahon banki",
   "cost.pppRow": "1 xalqaro $ uchun {currency} (PPP, qurilish va ekspluatatsiya)",
-  "cost.pppLabel": "PPP oʻtkazish koeffitsiyenti",
   "cost.fxRow": "1 US$ uchun {currency} (ayirboshlash kursi, transport vositalari)",
-  "cost.fxLabel": "ayirboshlash kursi",
   "cost.riseRow": "{year} yildan beri inflyatsiya (koeffitsiyent, AQSh YaIM deflyatori)",
   "cost.riseRowTo": "{year} yildan beri inflyatsiya (koeffitsiyent, {latest} gacha AQSh YaIM deflyatori)",
-  "cost.riseLabel": "inflyatsiya koeffitsiyenti",
   "cost.source":
     "Manba: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Jahon banki qiymatidan foydalanish uchun maydonni boʻsh qoldiring.",
   "cost.wdi": "Jahon banki WDI",

@@ -376,7 +376,7 @@ export const mr: Messages = {
   "tables.sec.overview": "आढावा",
   "tables.sec.blocks": "वाहन ड्यूटी",
   "tables.sec.departures": "सुटण्याच्या वेळा",
-  "tables.sec.prices": "किमती आणि एकक खर्च",
+  "tables.sec.prices": "एकक खर्च",
 
   "prefs.title": "प्रकल्पाची प्राधान्ये",
   "prefs.intro": "संपूर्ण प्रकल्पाला लागू होणारे तपशील आणि सेटिंग्ज.",
@@ -399,15 +399,27 @@ export const mr: Messages = {
     "या अंतरातील एकाच नावाचे थांबे योजनाबद्ध नकाशा, प्रवास नियोजक आणि लाभ व प्रवासी तक्त्यांमध्ये एक स्थानक म्हणून मोजले जातात.",
   "prefs.libraryM": "गृहीतकांचे ग्रंथालय: {value} मी",
   "prefs.currencyTitle": "चलन",
+  "prefs.pricesCountry": "ज्या देशाच्या किमतींवर खर्च मोजला जातो तो देश",
   "prefs.currencyIntro":
     "प्रकल्पातील सर्व रक्कम या चलनात दाखवली जाते: खर्चाच्या तक्त्या, लाभ, परिस्थिती आणि कार्गो बाइकची बचत.",
   "prefs.currencyLabel": "रक्कम यात दाखवा",
   "prefs.currencyCountry": "देशाचे स्वतःचे चलन",
   "prefs.currencyRate": "प्रति US$ {code}",
   "prefs.currencyWorldBank": "जागतिक बँकेचा अधिकृत विनिमय दर ({year}): {value}",
+  "prefs.worldBankValue": "जागतिक बँक ({year}): {value}",
+  "prefs.worldBankNone": "जागतिक बँकेचे मूल्य नाही",
+  "prefs.useWorldBank": "जागतिक बँकेचे मूल्य वापरा",
+  "prefs.currencySame": "{code} हे देशाचे स्वतःचे चलन आहे, त्यामुळे रकमा वरचा विनिमय दर वापरतात.",
+  "prefs.currencyOldRate":
+    "प्रकल्पाचा आधीचा {value} {code} प्रति US$ दर आता वापरला जात नाही: {code} साठी वरचा विनिमय दर लागू आहे.",
+  "prefs.currencyOldRateMove": "वर वापरा",
+  "prefs.currencyOldRateRemove": "काढा",
+  "prefs.worldBankAdjusted": "जागतिक बँक, दुरुस्त केलेले ({year}): {value}",
+  "prefs.currencyOldRateNow":
+    "सध्या वापरात: {value} {code} प्रति US$. जुना दर हलवण्याआधी एकक (उदा. नवीन पाउंड) तपासा.",
+  "prefs.valueInvalid": "0 पेक्षा मोठी संख्या टाका.",
   "prefs.currencyMissing":
     "जागतिक बँकेकडे {code} साठी विनिमय दर नाही. रूपांतरासाठी दर लिहा; तोपर्यंत प्रत्येक साधन देशाचे चलन दाखवते.",
-  "prefs.currencyReset": "जागतिक बँकेचा दर वापरा",
   "prefs.currencyHow":
     "रक्कम अमेरिकी डॉलरमार्गे, प्रत्येक देशाच्या जागतिक बँकेच्या अधिकृत विनिमय दराने रूपांतरित केली जाते.",
   "prefs.moreTitle": "नियम, वाहने आणि गृहीतके",
