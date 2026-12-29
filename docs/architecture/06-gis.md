@@ -20,6 +20,8 @@ Read-only. The OSM editing API is never called (ADR-0010).
 
 Both paths end in the same normalised tables, so the rest of the system does not care which was used. Each import records the OSM data timestamp (`osm_base`/replication timestamp) as a `Source` with ODbL licence.
 
+Each import also records the zoom-14 tiles it holds, at their detail (`geo.osm_tile`, `apps/api/src/geodata/area-tiles.ts`), so map data can follow the project area tile by tile: an area change fetches only the tiles it adds, and a tile it frees keeps its data for 24 hours, so an undo fetches nothing again. Each OSM object is kept once per import; a road or railway across tile edges goes when no tile the import holds touches it any more, and beyond main roads and railways when no tile held at full detail touches it. An import from before this bookkeeping holds the tiles of the polygons it was cut to.
+
 ### 2.2 Feature classes and tags (initial mapping)
 
 | Class | Main OSM tags | Table |
