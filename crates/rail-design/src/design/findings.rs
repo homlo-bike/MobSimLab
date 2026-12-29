@@ -46,8 +46,9 @@ const ACCEPTED_GRADIENT_M: f64 = 100.0;
 /// moved to another connection point: those are a track spacing apart).
 const ACCEPTED_STATION_TRACKS_M: f64 = 1.0;
 
-/// The same for a turnout on a curve, m: the switch was not moved along its track to another curve.
-const ACCEPTED_SWITCH_M: f64 = 5.0;
+/// The same for a turnout on a curve, m: any place, as the switch's id names the finding. A change to
+/// its track's curves before it can move an unpinned switch by more than any fixed distance.
+const ACCEPTED_SWITCH_M: f64 = f64::INFINITY;
 
 /// Purpose: mark the findings a planner may accept (tight curves, steep stretches, track ends on
 /// station tracks nothing leaves at the other end and turnouts on tight curves), and turn

@@ -660,7 +660,7 @@ fn a_turnout_on_a_gentle_curve_is_a_warning_and_on_a_tight_one_an_error() {
     assert_eq!(tight.msg.key, "rail.switch.on_curve");
     assert_eq!(tight.severity, Severity::Error);
     // A junction kept on the curve by decision (Syria, 29 Dec 2026): accepted with a reason, it is
-    // information, found again by its switch and place.
+    // information, found again by its switch wherever it moved to.
     use crate::model::{AcceptKind, Accepted};
     assert_eq!(tight.accept, Some(AcceptKind::Switch));
     assert!(
@@ -689,8 +689,10 @@ fn a_turnout_on_a_gentle_curve_is_a_warning_and_on_a_tight_one_an_error() {
         kept.accepted.as_deref(),
         Some("No straight track near the junction; reduced diverging speed")
     );
-    // Another switch's acceptance, the track's, or one far from it does not count.
-    for other in [accepted(3, 0.0), accepted(1, 0.0), accepted(2, 50.0)] {
+    net.accepted = vec![accepted(2, 50.0)];
+    assert_eq!(on_curve(&net).severity, Severity::Info);
+    // Another switch's acceptance or the track's does not count.
+    for other in [accepted(3, 0.0), accepted(1, 0.0)] {
         net.accepted = vec![other];
         assert_eq!(on_curve(&net).severity, Severity::Error);
     }

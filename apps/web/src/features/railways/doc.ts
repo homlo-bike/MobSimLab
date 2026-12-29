@@ -566,8 +566,16 @@ export function update<K extends "stations" | "tracks" | "switches">(
   return { ...doc, [key]: list.map((o) => (o.id === id ? f(o) : o)) };
 }
 
-/** How far apart two places of the same kind on a track are still one finding, m (as the engine's limits). */
-const SAME_FINDING_M: Record<AcceptKind, number> = { curve: 5, gradient: 100, station_tracks: 1, switch: 5 };
+/**
+ * How far apart two places of the same kind on a track are still one finding, m (as the engine's limits). A switch
+ * finding is its switch's wherever the switch is.
+ */
+const SAME_FINDING_M: Record<AcceptKind, number> = {
+  curve: 5,
+  gradient: 100,
+  station_tracks: 1,
+  switch: Infinity,
+};
 
 /** Purpose: whether the track, or for a switch finding the switch, an acceptance names is still drawn. */
 export function findingTarget(doc: Network): (a: AcceptAt) => boolean {

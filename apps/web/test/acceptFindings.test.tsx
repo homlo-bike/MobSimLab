@@ -76,7 +76,7 @@ describe("accepting findings one by one", () => {
     };
     const doc = acceptFinding(withSwitch, junction, "kept on the curve");
     // Not a track id, yet kept; the same switch found again takes the new reason.
-    const again = acceptFinding(doc, { ...junction, x: 52 }, "again");
+    const again = acceptFinding(doc, { ...junction, x: 90 }, "again");
     expect(again.accepted?.map((a) => a.reason)).toEqual(["again"]);
     // A curve finding of track 5 is not the switch's.
     expect(acceptFinding(doc, { ...junction, kind: "curve", track: 1 }, "curve").accepted).toHaveLength(2);
