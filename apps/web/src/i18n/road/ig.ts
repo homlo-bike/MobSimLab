@@ -105,12 +105,13 @@ export const roadIg = {
   "road.time": "Oge",
   "road.failed": "Ịmepụta dara: {error}",
   "prefs.roadTitle": "Ịmepụta okporo ụzọ",
-  "prefs.roadIntro": "Ọgbaghara ụgbọala azụ n'ịmepụta okporo ụzọ (Ihe ịmepụta → Ịmepụta okporo ụzọ).",
+  "prefs.roadIntro":
+    "Ọgbaghara ụgbọala azụ n'ịmepụta okporo ụzọ (Sim Lab → Mee ka ọ dị ka oge ọnụ ụzọ okporo ụzọ).",
   "prefs.offPeakTraffic": "Ọgbaghara na-abụghị n'oke ụtụtụ na mgbede, dịka òkè nke oke okporo ụzọ ọ bụla",
   "prefs.groupVisuals": "Ọdịdị",
   "visuals.vehiclesTitle": "Ụgbọala n'ime ịme ihe nlere",
   "visuals.vehiclesIntro":
-    "Agba ụgbọala n'ịgbaghachi ịme ihe nlere okporo ụzọ (Igwe ihe nlere → Ịme ihe nlere okporo ụzọ). Ụgbọala nọ n'ọrụ site n'ebe nkwụsị mbụ ya ruo mgbe ọ hapụrụ nke ikpeazụ; ịbịa n'oge tupu oge ka a na-agụ dị ka n'oge.",
+    "Agba ụgbọala n'ịgbaghachi ịme ihe nlere okporo ụzọ (Sim Lab → Ngosi ọzọ). Ụgbọala nọ n'ọrụ site n'ebe nkwụsị mbụ ya ruo mgbe ọ hapụrụ nke ikpeazụ; ịbịa n'oge tupu oge ka a na-agụ dị ka n'oge.",
   "visuals.onTimeUpTo": "N'oge ruo (nkeji nlọghachi azụ)",
   "visuals.lateUpTo": "Egbu oge ruo (nkeji egbu oge); karịa ya bụ egbu oge nke ukwuu",
   "visuals.noLate": "Oke «Egbu oge» akarịghị nke «N'oge», ya mere ọ dịghị ụgbọala ga-egosi na o gbuola oge.",

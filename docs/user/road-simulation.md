@@ -1,16 +1,16 @@
-# Simulator: road simulation
+# Sim Lab: street lines in traffic
 
 See how your street lines run in traffic: every bus, BRT vehicle and trolleybus leaves its depot slot, drives its trips through the street network with the cars and the traffic lights, stops at each stop for as long as its passengers take to get off and on, and goes back to its depot. The run uses [Eclipse SUMO](https://eclipse.dev/sumo/) on the server's background worker and is saved with the project, with a replay you can play on the map. This is Phase 5 of the [implementation plan](../architecture/12-implementation-plan.md).
 
 ## Start
 
-1. Open a project and click **Simulator** in the top bar, then **Road simulation**.
-2. Pick a **period**: morning peak 07:00–09:00, midday 11:00–13:00, evening peak 16:00–18:00, evening 20:00–22:00, **Morning and evening peaks** (07:00–09:00 and 16:00–18:00 in one run, see [Both peaks in one run](#both-peaks-in-one-run)), or **Other** to type the times (at most 12 hours).
-3. **Service before the period** (30 minutes by default, at most 120) runs the lines before the period starts, so the vehicles are spread along the lines when it does. Measures count the period only.
-4. **Random seed** (1 by default): the same seed, project and period give the same run.
-5. Owners and Editors click **Run on the server and save**. Viewers can open saved runs.
+1. Open a project and click **Sim Lab** in the top bar. In **Test the system**, choose **Full simulation**.
+2. Leave **Simulate street peaks** ticked (it is on by default). The street peaks run only in a full simulation, not in a one-period test.
+3. Owners and Editors press **Run simulation** ([What Run does](simulator.md#what-run-does)). Viewers can open saved simulations.
 
-The panel lists what will run: every routed [street line](street-line-tool.md) with at least two stops and a departure in the period. A line that is not routed or has no departures is left out, with the reason. A line whose depot has no layout yet (see the depot tool) runs too, but its vehicles start and end on the street next to the first stop.
+The street lines then run in traffic in the morning peak (07:00–09:00) and the evening peak (16:00–18:00), each as a step of the simulation (**Street peak, morning peak** in the message console). Each peak starts with 30 minutes of service before it, so the vehicles are spread along the lines when it does; measures count the peak only. The seed is 1, so the same project gives the same run.
+
+The run takes every routed [street line](street-line-tool.md) with at least two stops and a departure in the period. A line that is not routed or has no departures is left out, with the reason. A line whose depot has no layout yet (see the depot tool) runs too, but its vehicles start and end on the street next to the first stop.
 
 Saved runs work as in [Saved simulations](simulator.md#saved-simulations): they keep running when you close the tab, every project member can open them, and Owners and Editors can **Stop**, **Run again** and **Delete** them. While a run goes, the panel shows the step: building the street network, planning the vehicles, adding the background traffic, and the simulated time.
 
@@ -126,17 +126,17 @@ With a matrix and counts, **Traffic counts** in the results compares each count 
 
 ### Both peaks in one run
 
-Pick **Morning and evening peaks** to run 07:00–09:00 and 16:00–18:00 in one run on the same street network. Each peak gets its own departures, dwells from passengers, background traffic of that peak and its own service before it. The results show one peak at a time: switch between them with the two time buttons above the results. Every measure, the junctions and the map follow the peak shown. The replay shows the morning peak.
+A full simulation runs the morning peak (07:00–09:00) and the evening peak (16:00–18:00) on the same street network. Each peak gets its own departures, dwells from passengers, background traffic of that peak and its own service before it. The results show one peak at a time: switch between them with the two time buttons above the results. Every measure, the junctions and the map follow the peak shown. The replay shows the morning peak.
 
 ### Cars: fuel and exhaust
 
 Every run adds up what the background cars burn and emit: car-kilometres, fuel, CO₂, NOx and particles (PM10, from the exhaust and from tyres, brakes and the road surface), for the whole network and for the 20 streets with the most CO₂. Every car counts as one car of a single emission class of HBEFA 4.2, the model built into SUMO. The class is **Road simulation: emission class of the cars in background traffic** in **Project preferences → Parameters**; the default is a petrol car of Euro 4. Pick the class closest to the fleet of your city: an old fleet emits much more NOx and particles than a new one. Buses, trams and trolleybuses of the lines are not in these numbers; their energy is in each line's measures.
 
-To compare two designs, run both with the same period, seed and emission class and compare the **Whole network** rows. A line that takes cars off the street only shows here if you also lower the cars per hour of its streets.
+To compare two designs, run a full simulation of each with the same emission class and compare the **Whole network** rows. A line that takes cars off the street only shows here if you also lower the cars per hour of its streets.
 
 ### Conflicts between vehicles
 
-Tick **Also count conflicts between vehicles** before a run to count near misses. The run takes longer (about three quarters more in our tests), so it is off by default. A conflict is counted when:
+Leave **Count vehicle conflicts** ticked in Sim Lab to count near misses (it is on by default). The run takes longer (about three quarters more in our tests), so untick it when you need a faster run. A conflict is counted when:
 
 - two vehicles come closer than 1.5 s to a collision (time to collision), or
 - one would have to brake harder than 3.4 m/s² to avoid it, or

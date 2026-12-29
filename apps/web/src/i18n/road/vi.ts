@@ -105,13 +105,13 @@ export const roadVi = {
   "road.time": "Thời gian",
   "road.failed": "Lần mô phỏng thất bại: {error}",
   "prefs.roadTitle": "Mô phỏng đường bộ",
-  "prefs.roadIntro": "Giao thông xe nền trong mô phỏng đường bộ (Trình mô phỏng → Mô phỏng đường bộ).",
+  "prefs.roadIntro": "Giao thông xe nền trong mô phỏng đường bộ (Sim Lab → Mô phỏng giờ cao điểm đường phố).",
   "prefs.offPeakTraffic":
     "Giao thông ngoài giờ cao điểm sáng và chiều, theo tỷ lệ so với cao điểm của mỗi đường",
   "prefs.groupVisuals": "Hiển thị",
   "visuals.vehiclesTitle": "Phương tiện trong mô phỏng",
   "visuals.vehiclesIntro":
-    "Màu của phương tiện khi phát lại mô phỏng đường bộ (Trình mô phỏng → Mô phỏng đường bộ). Phương tiện đang phục vụ từ điểm dừng đầu tiên đến khi rời điểm dừng cuối; chạy sớm được tính là đúng giờ.",
+    "Màu của phương tiện khi phát lại mô phỏng đường bộ (Sim Lab → Phát lại). Phương tiện đang phục vụ từ điểm dừng đầu tiên đến khi rời điểm dừng cuối; chạy sớm được tính là đúng giờ.",
   "visuals.onTimeUpTo": "Đúng giờ tối đa (phút trễ)",
   "visuals.lateUpTo": "Trễ tối đa (phút trễ); quá mức này là trễ nhiều",
   "visuals.noLate": "Ngưỡng «Trễ» không lớn hơn ngưỡng «Đúng giờ», nên không phương tiện nào hiện là trễ.",

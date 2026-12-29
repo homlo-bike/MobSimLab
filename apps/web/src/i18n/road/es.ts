@@ -106,13 +106,14 @@ export const roadEs = {
   "road.time": "Hora",
   "road.failed": "La simulación falló: {error}",
   "prefs.roadTitle": "Simulación vial",
-  "prefs.roadIntro": "Tráfico de coches de fondo en las simulaciones viales (Simulador → Simulación vial).",
+  "prefs.roadIntro":
+    "Tráfico de coches de fondo en las simulaciones viales (Sim Lab → Simular horas punta de calle).",
   "prefs.offPeakTraffic":
     "Tráfico fuera de las horas punta de mañana y tarde, como parte de la punta de cada calle",
   "prefs.groupVisuals": "Visualización",
   "visuals.vehiclesTitle": "Vehículos en la simulación",
   "visuals.vehiclesIntro":
-    "Colores de los vehículos en la repetición de la simulación vial (Simulador → Simulación vial). Un vehículo está en servicio desde su primera parada hasta que sale de la última; ir adelantado cuenta como puntual.",
+    "Colores de los vehículos en la repetición de la simulación vial (Sim Lab → Repetición). Un vehículo está en servicio desde su primera parada hasta que sale de la última; ir adelantado cuenta como puntual.",
   "visuals.onTimeUpTo": "Puntual hasta (minutos de retraso)",
   "visuals.lateUpTo": "Con retraso hasta (minutos de retraso); más es retraso grave",
   "visuals.noLate":

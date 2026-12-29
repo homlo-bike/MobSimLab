@@ -106,12 +106,12 @@ export const roadHa = {
   "road.time": "Lokaci",
   "road.failed": "Kwaikwayon ya kasa: {error}",
   "prefs.roadTitle": "Kwaikwayon hanya",
-  "prefs.roadIntro": "Cunkoson motocin baya a kwaikwayon hanya (Mai kwaikwayo → Kwaikwayon hanya).",
+  "prefs.roadIntro": "Cunkoson motocin baya a kwaikwayon hanya (Sim Lab → Kwaikwayon kololuwar titi).",
   "prefs.offPeakTraffic": "Cunkoso a wajen kololuwar safe da yamma, a matsayin kaso na kololuwar kowane titi",
   "prefs.groupVisuals": "Kamanni",
   "visuals.vehiclesTitle": "Motoci a cikin kwaikwayo",
   "visuals.vehiclesIntro":
-    "Launukan motoci a sake kunna kwaikwayon hanya (Mai kwaikwayo → Kwaikwayon hanya). Mota tana aiki daga tasharta ta farko har ta bar ta ƙarshe; gaggawa ana ƙidaya ta a kan lokaci.",
+    "Launukan motoci a sake kunna kwaikwayon hanya (Sim Lab → Sake kunnawa). Mota tana aiki daga tasharta ta farko har ta bar ta ƙarshe; gaggawa ana ƙidaya ta a kan lokaci.",
   "visuals.onTimeUpTo": "A kan lokaci har zuwa (mintunan jinkiri)",
   "visuals.lateUpTo": "Jinkiri har zuwa (mintunan jinkiri); fiye da haka jinkiri sosai",
   "visuals.noLate":

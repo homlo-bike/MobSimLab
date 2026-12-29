@@ -34,7 +34,7 @@ MobSimLab est une application web libre et auto-hébergée pour la planification
 
 **Le tester**
 
-- **Simulateur** : les lignes ferroviaires tiennent-elles sur les voies, trains et bus sont-ils à l'heure, les petits retards s'estompent-ils et tout le monde tient-il dans les véhicules ? [Guide](docs/user/simulator.md)
+- **Sim Lab** : les lignes ferroviaires tiennent-elles sur les voies, trains et bus sont-ils à l'heure, les petits retards s'estompent-ils et tout le monde tient-il dans les véhicules ? [Guide](docs/user/simulator.md)
 - **Simulation routière** : les lignes sur voirie circulent dans le trafic avec Eclipse SUMO, depuis leur dépôt et retour, avec relecture. [Guide](docs/user/road-simulation.md)
 - **Simulations pluriannuelles** : chaque année de simulation (10 par défaut, jusqu'à 60) tourne par type de jour (semaine, samedi, dimanche, jour férié) avec le calendrier et le climat du projet. [ADR-0020](docs/adr/0020-multi-year-day-types.md)
 - **Calculateur d'itinéraires** : temps porte à porte de A à B au fil de la journée. [Guide](docs/user/journey-planner.md)
