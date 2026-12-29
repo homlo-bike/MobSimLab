@@ -87,15 +87,18 @@ export function setRunFailure(next: RunFailure): void {
   listeners.forEach((f) => f());
 }
 
+/** Purpose: hear of each change of the failure; returns how to stop (one function, so React subscribes once). */
+function subscribeFailure(f: () => void): () => void {
+  listeners.add(f);
+  return () => listeners.delete(f);
+}
+
+/** Purpose: the failure as it is now. */
+const currentFailure = () => failure;
+
 /** Purpose: why the last Run saved no timetable (see `setRunFailure`). */
 export function useRunFailure(): RunFailure {
-  return useSyncExternalStore(
-    (f) => {
-      listeners.add(f);
-      return () => listeners.delete(f);
-    },
-    () => failure,
-  );
+  return useSyncExternalStore(subscribeFailure, currentFailure);
 }
 
 /**

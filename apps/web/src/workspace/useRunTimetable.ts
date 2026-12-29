@@ -10,7 +10,7 @@ import {
   setRunFailure,
   withScenarioTimetable,
 } from "../features/timetables/runTimetable";
-import { calculationsCancelled } from "../projects/calcProgress";
+import { isCancelled } from "../projects/cancelled";
 import type { Network } from "../features/railways/types";
 import { useMessageConsole } from "../shell/messageConsole";
 import { calendarFrom } from "./calendar";
@@ -89,7 +89,7 @@ export function useRunTimetable({
         );
       },
       (err) => {
-        if (calculationsCancelled()) return;
+        if (isCancelled(err)) return;
         fail(tNow("rail.run.failed", { error: engineErrorText(err) }));
       },
     );
