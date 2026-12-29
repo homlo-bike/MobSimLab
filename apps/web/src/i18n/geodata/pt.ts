@@ -12,6 +12,8 @@ export const geodataPt = {
   "data.imported": "Importado {date}",
   "data.dataDate": "dados de {date}",
   "data.outside": "O desenho agora sai da área importada. Atualize para importar a nova área.",
+  "data.tiles":
+    "Baixado para {held} dos {needed} blocos de mapa da área. O resto é lido online até ser baixado.",
   "data.mainRoadsOnly":
     "Em {n} partes da área com detalhe total, os dados de mapa importados só têm vias principais: {list}. Importe aí um ficheiro mais completo.",
   "data.method": "Obter os dados de",

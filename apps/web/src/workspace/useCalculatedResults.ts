@@ -28,12 +28,52 @@ function withoutVisuals(p: PreferencesDoc | null): PreferencesDoc | null {
   delete rest.visuals;
   return rest;
 }
+/** The state of the tabs' results Sim Lab's Run decides by. */
+interface RunCalcState {
+  /** The kept results were read. */
+  ready: boolean;
+  /** Nothing was worked out yet for the scenario shown. */
+  pending: boolean;
+  /** They are out of date. */
+  stale: boolean;
+  /** A calculation runs. */
+  busy: boolean;
+}
+
 /**
- * Purpose: whether Sim Lab's Run should start the calculation: the kept results were read and are out of date or
- * were never worked out, and no calculation runs already.
+ * Purpose: whether Sim Lab's Run should start the calculation now: the kept results were read and are out of date
+ * or were never worked out, and no calculation runs already.
  */
-export function runNeedsCalculation(s: { ready: boolean; pending: boolean; stale: boolean; busy: boolean }) {
+export function runNeedsCalculation(s: RunCalcState) {
   return !s.busy && s.ready && (s.pending || s.stale);
+}
+
+/**
+ * Purpose: Sim Lab's Run works out the tabs' results of the scenario shown when they need it (`runNeedsCalculation`).
+ * A Run asked before the kept results were read, or while a calculation ran, is not forgotten: the results are
+ * worked out once they were read and that calculation ended, if they still need it then. Before, such a Run left a
+ * scenario never calculated, and Tables showed nothing after it.
+ * Inputs: the state of the results now; what they are kept by (the project and scenario shown: a Run waiting
+ * for another scenario is dropped when the scenario shown changes); and the calculation's start.
+ * Output: what Run calls. Side effects: starts the calculation, at once or later.
+ */
+export function useRunCalculation(s: RunCalcState, key: string, start: () => void): () => void {
+  const [waiting, setWaiting] = useState<string | null>(null);
+  const needs = runNeedsCalculation(s);
+  const mayStart = s.ready && !s.busy;
+  useEffect(() => {
+    if (waiting === null) return;
+    if (waiting !== key) setWaiting(null);
+    else if (mayStart) {
+      setWaiting(null);
+      if (needs) start();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `start` changes on every render; the state decides
+  }, [waiting, key, mayStart, needs]);
+  return () => {
+    if (needs) start();
+    else if (!mayStart) setWaiting(key);
+  };
 }
 
 /** Purpose: whether a railway has no track, so nothing was calculated from it. */

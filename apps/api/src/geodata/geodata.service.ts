@@ -14,7 +14,7 @@ import { CopernicusDemClient } from "../gateway/copernicus-dem.client";
 import { TerrainTilesClient } from "../gateway/terrain-tiles.client";
 import { GeofabrikClient, type GeofabrikRegion } from "../gateway/geofabrik.client";
 import { OverpassClient } from "../gateway/overpass.client";
-import { type AreaPolygon } from "../projects/area-polygons";
+import { type AreaPolygon, polygonsKm2 } from "../projects/area-polygons";
 import { projectArea } from "../projects/project-area";
 import { dataLimits } from "../config/data-limits";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
@@ -27,6 +27,7 @@ import { LiveHub } from "../collab/live.hub";
 import { fail, get, mark } from "./import-rows";
 import { osmJob, pruneDownloads } from "./osm-import";
 import { type FollowOutcome, followArea } from "./osm-tiles";
+import { planFollow, startFollowing, sweepFollows } from "./area-follow";
 import { demJob, demUploadJob } from "./dem-import";
 import { checkData, current, extractPath, status } from "./status";
 import {
@@ -165,6 +166,10 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
   readonly moving = new Map<string, NodeJS.Timeout>();
   /** @internal */
   readonly finished = new Map<string, string>();
+  /** @internal Follows planned on a timer in this process (no jobs queue), by project (`area-follow.ts`). */
+  readonly followTimers = new Map<string, NodeJS.Timeout>();
+  /** @internal The sweep for map data that should follow its area (`area-follow.ts`). */
+  readonly followSweep: { timer: NodeJS.Timeout | null } = { timer: null };
 
   constructor(
     /** @internal */
@@ -183,6 +188,10 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
   ) {
     // Imports on the queue end in the jobs process, and are removed in the API: each process learns of the other's
     // changes from the database's announcements, and drops what its readers kept.
+    // A changed area: the project's downloaded map data follows it (`area-follow.ts`).
+    live?.watch((projectId, kind) => {
+      if (kind === "area") void this.planFollow(projectId);
+    });
     if (jobs?.queued) {
       live?.watch((projectId, kind) => kind === "imports" && this.importsMoved(projectId));
       live?.watchMissed((since) => void this.importsMissed(since));
@@ -223,6 +232,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     } catch (e) {
       this.log.warn(`Could not settle unfinished imports: ${(e as Error).message}`);
     }
+    await startFollowing(this);
   }
 
   /** Purpose: be told when a project's imported data changes. */
@@ -409,7 +419,18 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
    * Imports left queued or running with no job are marked failed (`failLost`) first and every few minutes after.
    */
   async workQueue(): Promise<void> {
-    return workQueue(this);
+    await workQueue(this);
+    await startFollowing(this);
+  }
+
+  /** @internal Purpose: plan a project's follow of its area (`area-follow.ts`). Never throws. */
+  async planFollow(projectId: string, inMs?: number): Promise<void> {
+    return planFollow(this, projectId, inMs);
+  }
+
+  /** @internal Purpose: plan a follow for each project whose map data should follow its area now. Never throws. */
+  async sweepFollows(): Promise<void> {
+    return sweepFollows(this);
   }
 
   /** @internal
@@ -423,6 +444,9 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
 
   onModuleDestroy(): void {
     if (this.sweep) clearInterval(this.sweep);
+    if (this.followSweep.timer) clearInterval(this.followSweep.timer);
+    for (const t of this.followTimers.values()) clearTimeout(t);
+    this.followTimers.clear();
   }
 
   /** @internal
@@ -459,8 +483,9 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
   /**
    * Purpose: bring the project's current OpenStreetMap import to its area tile by tile (`osm-tiles.ts`): fetch only
    * the tiles the area adds, and remove the tiles it freed once their 24 hours are over. Inputs: the project, the
-   * time (tests). Output: what was done, or null when there is nothing to follow: no current import, no area, or an
-   * import of the whole area queued or running (it takes the area as it is then).
+   * time (tests). Output: what was done, or null when there is nothing to follow: no current import, no area, an
+   * area larger than an import accepts, or an import of the whole area queued or running (it takes the area as it
+   * is then).
    */
   async followArea(projectId: string, now?: Date): Promise<FollowOutcome | null> {
     const run = await this.current(projectId, "osm");
@@ -471,6 +496,8 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     if (rows[0]?.busy) return null;
     const area = await projectArea(this.db, projectId);
     if (!area) return null;
+    // Past the size an import accepts, the data stays as it is; Map data says how much of the area it holds.
+    if (polygonsKm2(area.polygons) > dataLimits().osmMaxAreaKm2) return null;
     return followArea(this, run, projectId, area.polygons, now);
   }
 

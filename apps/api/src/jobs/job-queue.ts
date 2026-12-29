@@ -88,6 +88,11 @@ export class JobQueue implements OnApplicationShutdown {
       );
   }
 
+  /** Purpose: whether a job with this key waits on the queue or for another try, not counting one that runs. */
+  async waiting(q: JobQueueSpec, key: string): Promise<boolean> {
+    return (await this.live(q, key)).some((j) => j.state === "created" || j.state === "retry");
+  }
+
   /** Purpose: whether a job with this key (or data) waits on the queue, waits for another try, or runs. */
   async pending(q: JobQueueSpec, which: string | JobSelector): Promise<boolean> {
     return (await this.live(q, which)).length > 0;

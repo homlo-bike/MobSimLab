@@ -22,10 +22,10 @@
  "vehicles": [
   {
    "arrival_lane": "9000000000000007_0",
-   "arrival_pos": 101.35341932715033,
+   "arrival_pos": 106.07,
    "depart": 24876.42375,
    "depart_lane": "9000000000000007_0",
-   "depart_pos": 101.35341932715033,
+   "depart_pos": 106.07,
    "depot": "d1",
    "first_from_end": 61,
    "id": "L0v0",

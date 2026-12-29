@@ -12,6 +12,8 @@ export const geodataKo = {
   "data.imported": "가져옴 {date}",
   "data.dataDate": "{date} 기준 데이터",
   "data.outside": "그림이 이제 가져온 영역 밖으로 나갑니다. 새 영역을 가져오려면 새로 고치세요.",
+  "data.tiles":
+    "영역의 지도 타일 {needed}개 중 {held}개를 내려받았습니다. 나머지는 받아올 때까지 온라인으로 읽습니다.",
   "data.mainRoadsOnly":
     "상세 전체 구역의 {n}곳에서 가져온 지도 데이터에 주요 도로만 있습니다: {list}. 그곳에는 더 완전한 파일을 가져오세요.",
   "data.method": "데이터 가져올 곳",

@@ -12,6 +12,7 @@ export const geodataZh = {
   "data.imported": "导入于 {date}",
   "data.dataDate": "数据日期 {date}",
   "data.outside": "绘图现已超出已导入的范围。请刷新以导入新的范围。",
+  "data.tiles": "已下载该范围 {needed} 个地图瓦片中的 {held} 个。其余部分在下载前在线读取。",
   "data.mainRoadsOnly":
     "在全细节区域的 {n} 个部分，已导入的地图数据只有主要道路：{list}。请在那里导入更完整的文件。",
   "data.method": "数据来源",

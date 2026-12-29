@@ -12,6 +12,8 @@ export const geodataVi = {
   "data.imported": "Đã nhập {date}",
   "data.dataDate": "dữ liệu ngày {date}",
   "data.outside": "Bản vẽ giờ vượt ra ngoài khu vực đã nhập. Hãy làm mới để nhập khu vực mới.",
+  "data.tiles":
+    "Đã tải {held} trên {needed} ô bản đồ của khu vực. Phần còn lại được đọc trực tuyến cho đến khi tải về.",
   "data.mainRoadsOnly":
     "Ở {n} phần của vùng chi tiết đầy đủ, dữ liệu bản đồ đã nhập chỉ có đường chính: {list}. Hãy nhập một tệp đầy đủ hơn ở đó.",
   "data.method": "Lấy dữ liệu từ",

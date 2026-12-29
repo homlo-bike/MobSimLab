@@ -5,6 +5,7 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { AppConfig } from "../src/config/env";
+import { projectsToFollow } from "../src/geodata/area-follow";
 import { FREED_GRACE_MS } from "../src/geodata/area-tiles";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { GeodataService } from "../src/geodata/geodata.service";
@@ -206,6 +207,40 @@ describe("OpenStreetMap following the project area", () => {
     const check = await request(server()).get(`/api/projects/${project}/geodata/check`).set("Cookie", cookie);
     expect(check.status).toBe(200);
     expect(check.body.complete).toBe(true);
+  });
+
+  it("finds the projects whose map data should follow their area, and plans their follow", async () => {
+    const svc = geodata();
+    // The import was cut to the area as it is: nothing to follow.
+    expect(await projectsToFollow(svc)).toEqual([]);
+    await setArea(square("a1", A), square("a2", B), square("a3", [36.6, 33.51]));
+    expect(await projectsToFollow(svc)).toEqual([project]);
+    // The area's announcement plans a follow in this process, once.
+    await svc.planFollow(project, 60_000);
+    await svc.planFollow(project, 60_000);
+    expect([...svc.followTimers.keys()]).toEqual([project]);
+    clearTimeout(svc.followTimers.get(project));
+    svc.followTimers.clear();
+    // A follow planned for the end of a grace is planned sooner when the area changes meanwhile.
+    await svc.planFollow(project, FREED_GRACE_MS);
+    const later = svc.followTimers.get(project);
+    await svc.planFollow(project);
+    const sooner = svc.followTimers.get(project);
+    expect(sooner).toBeDefined();
+    expect(sooner).not.toBe(later);
+    await svc.planFollow(project, FREED_GRACE_MS);
+    expect(svc.followTimers.get(project)).toBe(sooner);
+    clearTimeout(sooner);
+    svc.followTimers.clear();
+    await setArea(square("a1", A), square("a2", B));
+    expect(await projectsToFollow(svc)).toEqual([]);
+    // An edit inside the tiles held: nothing is fetched, and the import records the area it now follows.
+    await setArea(square("a1", [A[0] + 0.0002, A[1]]), square("a2", B));
+    expect(await projectsToFollow(svc)).toEqual([project]);
+    expect(await svc.followArea(project)).toMatchObject({ fetched: 0, freed: 0 });
+    expect(await projectsToFollow(svc)).toEqual([]);
+    await setArea(square("a1", A), square("a2", B));
+    await svc.followArea(project);
   });
 
   it("keeps a shrunk area's freed tiles for 24 hours, then removes their rows and extract", async () => {
