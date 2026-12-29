@@ -108,13 +108,13 @@ export const roadIt = {
   "road.failed": "La simulazione non è riuscita: {error}",
   "prefs.roadTitle": "Simulazione stradale",
   "prefs.roadIntro":
-    "Traffico di auto di fondo nelle simulazioni stradali (Simulatore → Simulazione stradale).",
+    "Traffico di auto di fondo nelle simulazioni stradali (Sim Lab → Simula le punte stradali).",
   "prefs.offPeakTraffic":
     "Traffico fuori dai picchi del mattino e della sera, come quota del picco di ogni strada",
   "prefs.groupVisuals": "Aspetto",
   "visuals.vehiclesTitle": "Veicoli nella simulazione",
   "visuals.vehiclesIntro":
-    "Colori dei veicoli nella riproduzione della simulazione stradale (Simulatore → Simulazione stradale). Un veicolo è in servizio dalla prima fermata finché lascia l'ultima; l'anticipo conta come puntuale.",
+    "Colori dei veicoli nella riproduzione della simulazione stradale (Sim Lab → Riproduzione). Un veicolo è in servizio dalla prima fermata finché lascia l'ultima; l'anticipo conta come puntuale.",
   "visuals.onTimeUpTo": "Puntuale fino a (minuti di ritardo)",
   "visuals.lateUpTo": "In ritardo fino a (minuti di ritardo); oltre, in forte ritardo",
   "visuals.noLate":

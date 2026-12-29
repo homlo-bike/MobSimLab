@@ -106,13 +106,13 @@ export const roadNl = {
   "road.time": "Tijd",
   "road.failed": "De simulatie is mislukt: {error}",
   "prefs.roadTitle": "Wegsimulatie",
-  "prefs.roadIntro": "Achtergrondverkeer van auto's in wegsimulaties (Simulator → Wegsimulatie).",
+  "prefs.roadIntro": "Achtergrondverkeer van auto's in wegsimulaties (Sim Lab → Straatpieken simuleren).",
   "prefs.offPeakTraffic":
     "Verkeer buiten de ochtend- en avondspits, als aandeel van de spits van elke straat",
   "prefs.groupVisuals": "Weergave",
   "visuals.vehiclesTitle": "Voertuigen in de simulatie",
   "visuals.vehiclesIntro":
-    "Kleuren van voertuigen in de weergave van de wegsimulatie (Simulator → Wegsimulatie). Een voertuig is in dienst vanaf zijn eerste halte tot het de laatste verlaat; te vroeg rijden telt als op tijd.",
+    "Kleuren van voertuigen in de weergave van de wegsimulatie (Sim Lab → Afspelen). Een voertuig is in dienst vanaf zijn eerste halte tot het de laatste verlaat; te vroeg rijden telt als op tijd.",
   "visuals.onTimeUpTo": "Op tijd tot (minuten te laat)",
   "visuals.lateUpTo": "Te laat tot (minuten te laat); daarboven zeer te laat",
   "visuals.noLate":

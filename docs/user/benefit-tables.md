@@ -30,7 +30,7 @@ Choose under **Show** whether the tables are for **All lines**, one mode or one 
 Owners and Editors can change the project's estimate:
 
 - **Formulas**: each estimate's formula is editable. For example weekday riders are `pop * resident_share * trips_per_user`: the people near the stations × the share of them who use the line × trips per user a day. Formulas can use + − × ÷ ^, brackets and ln, log10, exp, sqrt, abs, min and max, and the variables listed below each formula. A formula that cannot be read shows the problem and is not saved; **Reset to the default** brings back the original. Formulas are saved with the project.
-- **Parameters**: the medium value of every parameter (catchment share, trips per user, elasticities, uplift shares, time limits, floor area per job, multipliers and others), next to the library's low, medium and high values. Values you change are saved as project preferences and used for the estimate's medium value.
+- **Parameters**: the medium value of every parameter (catchment share, trips per user, the riders of a Saturday, Sunday and holiday as a share of a weekday's, elasticities, uplift shares, time limits, floor area per job, multipliers and others), next to the library's low, medium and high values. Values you change are saved as project preferences and used for the estimate's medium value.
 - **Regions**: the most direct way to use local knowledge. Values you enter for a region drawn or imported in the GIS tab replace the sourced ones inside it. See [Regions](gis-regions.md).
 
 ## Limits

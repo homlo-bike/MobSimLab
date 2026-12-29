@@ -20,13 +20,6 @@ export const OFF_PEAK_PREF = "road.off_peak_traffic_share";
 export const TERMINAL_WAIT_PREF = "timetable.max_terminal_wait_min";
 /** The spare vehicles kept on top of those in service, per mode (Project preferences → Spare vehicles). */
 export const SPARE_PREF = "mode.spare_share";
-/** Riders of a day type as a share of a weekday's (Simulator → Calendar run). */
-export const RIDER_SHARE_PREFS = [
-  "benefit.ridership.saturday_share",
-  "benefit.ridership.sunday_share",
-  "benefit.ridership.holiday_share",
-] as const;
-
 /**
  * Cost library values the cost model uses without a line of its own in Tables → Costs (units used): they stay in
  * All parameters.
@@ -65,8 +58,6 @@ const OWN_SECTION: ReadonlySet<string> = new Set([
   "ferry.cost.vessel_hour",
   // Project preferences → Spare vehicles.
   SPARE_PREF,
-  // Simulator → Calendar run.
-  ...RIDER_SHARE_PREFS,
 ]);
 
 /** Purpose: whether a library parameter is set in a section of its own rather than in All parameters. */

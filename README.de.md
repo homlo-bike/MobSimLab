@@ -34,7 +34,7 @@ MobSimLab ist eine quelloffene, selbst gehostete Web-App für die Planung des ö
 
 **Es testen**
 
-- **Simulator**: Passen die Bahnlinien auf die Gleise, fahren Züge und Busse pünktlich, klingen kleine Verspätungen ab, und passen alle in die Fahrzeuge? [Anleitung](docs/user/simulator.md)
+- **Sim Lab**: Passen die Bahnlinien auf die Gleise, fahren Züge und Busse pünktlich, klingen kleine Verspätungen ab, und passen alle in die Fahrzeuge? [Anleitung](docs/user/simulator.md)
 - **Straßensimulation**: Straßenlinien fahren mit Eclipse SUMO im Verkehr, vom Depot und zurück, mit Wiedergabe. [Anleitung](docs/user/road-simulation.md)
 - **Mehrjährige Läufe**: Jedes Simulationsjahr (standardmäßig 10, bis zu 60) läuft nach Tagesart (Werktag, Samstag, Sonntag, Feiertag) mit dem Kalender und dem Klima des Projekts. [ADR-0020](docs/adr/0020-multi-year-day-types.md)
 - **Reiseplaner**: Tür-zu-Tür-Zeiten von A nach B im Tagesverlauf. [Anleitung](docs/user/journey-planner.md)

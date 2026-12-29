@@ -106,12 +106,12 @@ export const roadPl = {
   "road.time": "Czas",
   "road.failed": "Symulacja nie powiodła się: {error}",
   "prefs.roadTitle": "Symulacja drogowa",
-  "prefs.roadIntro": "Ruch samochodów tła w symulacjach drogowych (Symulator → Symulacja drogowa).",
+  "prefs.roadIntro": "Ruch samochodów tła w symulacjach drogowych (Sim Lab → Symuluj szczyty uliczne).",
   "prefs.offPeakTraffic": "Ruch poza szczytem porannym i wieczornym, jako część szczytu każdej ulicy",
   "prefs.groupVisuals": "Wygląd",
   "visuals.vehiclesTitle": "Pojazdy w symulacji",
   "visuals.vehiclesIntro":
-    "Kolory pojazdów w odtworzeniu symulacji drogowej (Symulator → Symulacja drogowa). Pojazd jest w służbie od pierwszego przystanku, dopóki nie opuści ostatniego; jazda przed czasem liczy się jako punktualna.",
+    "Kolory pojazdów w odtworzeniu symulacji drogowej (Sim Lab → Odtwarzanie). Pojazd jest w służbie od pierwszego przystanku, dopóki nie opuści ostatniego; jazda przed czasem liczy się jako punktualna.",
   "visuals.onTimeUpTo": "Punktualny do (minut opóźnienia)",
   "visuals.lateUpTo": "Opóźniony do (minut opóźnienia); powyżej mocno opóźniony",
   "visuals.noLate":
