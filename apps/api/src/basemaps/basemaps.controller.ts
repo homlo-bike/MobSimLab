@@ -21,6 +21,7 @@ import { TileError, validTile } from "./esri.client";
 import { MapLayersService } from "./map-layers.service";
 import { parse } from "../http/parse";
 import { ApiDoc, ApiTag } from "../openapi/doc";
+import { MapRateLimit } from "../iam/rate-limit.service";
 
 const esriBody = z.strictObject({
   // ArcGIS API keys are long tokens of letters, digits and a few signs.
@@ -112,6 +113,7 @@ export class BasemapsController {
     response: "image",
   })
   @Requires("instance.read")
+  @MapRateLimit()
   async esriTile(
     @Param("z") zs: string,
     @Param("y") ys: string,

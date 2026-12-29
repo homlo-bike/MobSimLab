@@ -11,7 +11,10 @@ name: mobsimlab
 
 services:
   mobsimlab:
-    image: ${MOBSIMLAB_IMAGE:-ghcr.io/homlo-bike/mobsimlab:${MOBSIMLAB_VERSION:-latest}}
+    # No `latest` fallback: releases have no such tag. Without MOBSIMLAB_VERSION (or MOBSIMLAB_IMAGE) the pull fails on
+    # a tag that names the missing setting (security review L5). Not `:?`: some Compose versions check it even when
+    # MOBSIMLAB_IMAGE is set, which would stop every build of this checkout.
+    image: ${MOBSIMLAB_IMAGE:-ghcr.io/homlo-bike/mobsimlab:${MOBSIMLAB_VERSION:-set-MOBSIMLAB_VERSION-in-.env}}
     # Running a build of this checkout instead of a release? Use deploy/scripts/update: it builds the image with its
     # version and commit, backs up the database, switches to it and checks it. It keeps MOBSIMLAB_IMAGE in .env.
     # A build without MOBSIMLAB_BUILD stops at once (deploy/Dockerfile), so About never shows a wrong version.
@@ -33,6 +36,7 @@ services:
       MOBSIMLAB_TRUSTED_PROXIES: ${MOBSIMLAB_TRUSTED_PROXIES:-}
       MOBSIMLAB_RATE_LIMIT_AUTH: ${MOBSIMLAB_RATE_LIMIT_AUTH:-10}
       MOBSIMLAB_RATE_LIMIT_WRITES: ${MOBSIMLAB_RATE_LIMIT_WRITES:-120}
+      MOBSIMLAB_RATE_LIMIT_MAP: ${MOBSIMLAB_RATE_LIMIT_MAP:-3000}
       MOBSIMLAB_DEVELOPMENT_MODE: ${MOBSIMLAB_DEVELOPMENT_MODE:-false}
       MOBSIMLAB_MAP_LAYER_DEFAULTS: ${MOBSIMLAB_MAP_LAYER_DEFAULTS:-true}
       MOBSIMLAB_OSM_OVERPASS_MAX_KM2: ${MOBSIMLAB_OSM_OVERPASS_MAX_KM2:-400}

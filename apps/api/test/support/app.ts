@@ -18,7 +18,7 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
     port: 0,
     publicUrl: new URL("http://127.0.0.1:8080"),
     db: { host: "127.0.0.1", port: 5432, name: "mobsimlab" },
-    rateLimits: { authPerMinute: 1000, writesPerMinute: 1000 },
+    rateLimits: { authPerMinute: 1000, writesPerMinute: 1000, mapPerMinute: 100_000 },
     developmentMode: false,
     logging: { level: "info", console: false },
     secrets: { ...TEST_SECRETS },

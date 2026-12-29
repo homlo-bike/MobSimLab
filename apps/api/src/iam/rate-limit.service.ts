@@ -18,6 +18,50 @@ export const AuthRateLimit = (): MethodDecorator => SetMetadata(RATE_LIMIT_KEY, 
  */
 export const ReadRateLimit = (): MethodDecorator => SetMetadata(RATE_LIMIT_KEY, "read");
 
+/**
+ * Purpose: put a map-data GET (street, walk, rail, building and place tiles, water, basemap and map-layer tiles,
+ * place search) in a per-user bucket of its own (security review L2). Reads skip the write limit, so before this
+ * one person, or a script with their token, could ask for map data without end. The bucket is large
+ * (`MOBSIMLAB_RATE_LIMIT_MAP`, 3,000 a minute by default) so panning and zooming never reach it, and it is kept in
+ * the API's memory: a database round trip on every tile would slow the map down.
+ */
+export const MapRateLimit = (): MethodDecorator & ClassDecorator => SetMetadata(RATE_LIMIT_KEY, "map");
+
+/**
+ * Purpose: token buckets held in memory, for limits checked on many requests a second (map tiles). One API process
+ * serves the instance, so they hold across its requests; a restart fills them again, which is harmless for reads.
+ */
+export class MemoryBuckets {
+  private readonly buckets = new Map<string, { tokens: number; at: number }>();
+
+  /**
+   * Purpose: take one token from the bucket `key`, which holds `perMinute` tokens and refills continuously.
+   * Inputs: the key, its size, and (tests) the time in ms. Output: true if the request may proceed.
+   */
+  take(key: string, perMinute: number, now = Date.now()): boolean {
+    const b = this.buckets.get(key);
+    const tokens = b ? Math.min(perMinute, b.tokens + ((now - b.at) / 60_000) * perMinute) : perMinute;
+    if (this.buckets.size > 10_000) this.prune(now, perMinute);
+    if (tokens < 1) {
+      this.buckets.set(key, { tokens, at: now });
+      return false;
+    }
+    this.buckets.set(key, { tokens: tokens - 1, at: now });
+    return true;
+  }
+
+  /** Purpose: drop buckets full again (untouched for a minute), so the map does not grow with every user. */
+  private prune(now: number, perMinute: number): void {
+    for (const [k, b] of this.buckets)
+      if (b.tokens + ((now - b.at) / 60_000) * perMinute >= perMinute) this.buckets.delete(k);
+  }
+
+  /** Number of buckets held (tests). */
+  get size(): number {
+    return this.buckets.size;
+  }
+}
+
 /** Rows untouched for this long are full buckets again and can be dropped. */
 const STALE = "10 minutes";
 

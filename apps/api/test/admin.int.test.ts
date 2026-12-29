@@ -298,7 +298,10 @@ describe("administration", () => {
   });
 
   it("rate-limits sign-in per client address and writes per user", async () => {
-    const strict = await createApp({ ...config, rateLimits: { authPerMinute: 2, writesPerMinute: 2 } });
+    const strict = await createApp({
+      ...config,
+      rateLimits: { ...config.rateLimits, authPerMinute: 2, writesPerMinute: 2 },
+    });
     try {
       const server = strict.getHttpServer();
       expect((await request(server).get("/api/auth/login")).status).toBe(302);
