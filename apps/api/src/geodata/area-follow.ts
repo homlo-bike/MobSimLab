@@ -8,16 +8,24 @@ import { FREED_GRACE_MS } from "./area-tiles";
 import type { GeodataService } from "./geodata.service";
 
 /**
- * Downloaded map data that follows the project area (optional project area, phase 4.4): after the area of a project
- * with an OpenStreetMap import changes, one follow per project (`GeodataService.followArea`) fetches the tiles it
- * adds; when a freed tile's 24 hours are over, another removes it. Follows go on their own queue in the jobs process
+ * Downloaded map data that follows the project area (optional project area, phases 4.3 and 4.4): after the area of
+ * a project with an OpenStreetMap or elevation import changes, one follow per project (`GeodataService.followArea`,
+ * `followHeights`) fetches the tiles it adds; when a freed tile's 24 hours are over, another removes it. Follows go on their own queue in the jobs process
  * (`MOBSIMLAB_JOBS=queue`, ADR-0054), one per project at a time, or run on a timer in this process. A sweep finds
  * the projects whose import no longer matches their area or holds tiles past their grace, after a restart or a
  * missed announcement. Called with the service itself.
  */
 export type AreaFollowHost = Pick<
   GeodataService,
-  "db" | "log" | "jobs" | "followArea" | "planFollow" | "followTimers" | "followSweep" | "sweepFollows"
+  | "db"
+  | "log"
+  | "jobs"
+  | "followArea"
+  | "followHeights"
+  | "planFollow"
+  | "followTimers"
+  | "followSweep"
+  | "sweepFollows"
 >;
 
 /** The follows' queue: one per project at a time; a follow that fails is tried once more, then by the sweep. */
@@ -49,7 +57,7 @@ export async function planFollow(
 ): Promise<void> {
   try {
     const { rows } = await sql<{ has: boolean }>`
-      SELECT EXISTS (SELECT 1 FROM geo.import WHERE project_id = ${projectId} AND kind = 'osm'
+      SELECT EXISTS (SELECT 1 FROM geo.import WHERE project_id = ${projectId} AND kind IN ('osm', 'dem')
         AND status = 'done') AS has`.execute(host.db);
     if (!rows[0]?.has) return;
     const delay = Math.max(0, inMs);
@@ -90,13 +98,23 @@ export async function planFollow(
  * again. Throws only on the queue (it tries once more).
  */
 export async function follow(host: AreaFollowHost, projectId: string, rethrow = false): Promise<void> {
-  try {
-    const out = await host.followArea(projectId);
-    if (out?.nextDropAt) await host.planFollow(projectId, out.nextDropAt.getTime() - Date.now() + 1_000);
-  } catch (e) {
-    host.log.warn(`Project ${projectId}: the map data could not follow the area: ${String(e)}`);
-    if (rethrow) throw e;
+  // Streets and heights follow apart: one that fails leaves the other done.
+  let failed: unknown = null;
+  let next: Date | null = null;
+  for (const [what, run] of [
+    ["streets", () => host.followArea(projectId)],
+    ["heights", () => host.followHeights(projectId)],
+  ] as const) {
+    try {
+      const at = (await run())?.nextDropAt ?? null;
+      if (at && (!next || at < next)) next = at;
+    } catch (e) {
+      host.log.warn(`Project ${projectId}: the ${what} could not follow the area: ${String(e)}`);
+      failed ??= e;
+    }
   }
+  if (next) await host.planFollow(projectId, next.getTime() - Date.now() + 1_000);
+  if (failed && rethrow) throw failed;
 }
 
 /**
@@ -104,26 +122,41 @@ export async function follow(host: AreaFollowHost, projectId: string, rethrow = 
  * polygons than the area has, or holds a tile whose grace is over. Output: their ids.
  */
 export async function projectsToFollow(host: AreaFollowHost, now = new Date()): Promise<string[]> {
-  const { rows } = await sql<{ id: string }>`
-    SELECT i.project_id AS id
+  return [...new Set((await followsDue(host, now)).map((r) => r.id))];
+}
+
+/** Purpose: the imports `projectsToFollow` finds, as their project and kind. */
+async function followsDue(host: AreaFollowHost, now: Date): Promise<{ id: string; kind: "osm" | "dem" }[]> {
+  const { rows } = await sql<{ id: string; kind: "osm" | "dem" }>`
+    SELECT i.project_id AS id, i.kind
     FROM geo.import i JOIN project.project p ON p.id = i.project_id
-    WHERE i.kind = 'osm' AND i.status = 'done' AND p.deleted_at IS NULL
-      AND NOT EXISTS (SELECT 1 FROM geo.import b WHERE b.project_id = i.project_id AND b.kind = 'osm'
+    WHERE i.kind IN ('osm', 'dem') AND i.status = 'done' AND p.deleted_at IS NULL
+      AND NOT EXISTS (SELECT 1 FROM geo.import b WHERE b.project_id = i.project_id AND b.kind = i.kind
         AND b.status IN ('queued', 'running'))
       AND (
         (i.options -> 'area') IS DISTINCT FROM
           (CASE WHEN p.area_mode = 'auto' THEN p.auto_area_polygons ELSE p.area_polygons END)
         OR EXISTS (SELECT 1 FROM geo.osm_tile t WHERE t.import_id = i.id
+          AND t.freed_at <= ${new Date(now.getTime() - FREED_GRACE_MS)})
+        OR EXISTS (SELECT 1 FROM geo.dem_tile t WHERE t.import_id = i.id
           AND t.freed_at <= ${new Date(now.getTime() - FREED_GRACE_MS)}))`.execute(host.db);
-  return [...new Set(rows.map((r) => r.id))];
+  return rows;
 }
 
-/** Purpose: plan a follow for every project `projectsToFollow` finds, but areas larger than an import takes. Never throws. */
+/**
+ * Purpose: plan a follow for every project `projectsToFollow` finds, but not for an import whose area is larger than
+ * an import of its kind takes (it is not followed: planning it would run a follow every hour that does nothing).
+ * Never throws.
+ */
 export async function sweepFollows(host: AreaFollowHost): Promise<void> {
   try {
-    for (const id of await projectsToFollow(host)) {
+    const limit = { osm: dataLimits().osmMaxAreaKm2, dem: dataLimits().demMaxAreaKm2 };
+    const planned = new Set<string>();
+    for (const { id, kind } of await followsDue(host, new Date())) {
+      if (planned.has(id)) continue;
       const area = await projectArea(host.db, id);
-      if (area && polygonsKm2(area.polygons) > dataLimits().osmMaxAreaKm2) continue;
+      if (area && polygonsKm2(area.polygons) > limit[kind]) continue;
+      planned.add(id);
       await host.planFollow(id, 0);
     }
   } catch (e) {
