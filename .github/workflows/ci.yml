@@ -398,8 +398,8 @@ jobs:
             [ "$(docker inspect -f '{{.State.Status}}' mobsimlab)" = exited ] && break; sleep 3
           done
           code=$(docker inspect -f '{{.State.ExitCode}}' mobsimlab)
-          docker logs mobsimlab 2>&1 | grep -q 'nobody is named as its first Owner' \
-            || { echo "the refusal is not in the log"; docker logs mobsimlab; exit 1; }
+          logs=$(docker logs mobsimlab 2>&1)
+          grep -q 'nobody is named as its first Owner' <<<"$logs" || { echo "the refusal is not in the log"; echo "$logs"; exit 1; }
           test "$code" = 78 || { echo "expected the container to stop with 78, got $code"; docker logs mobsimlab; exit 1; }
       - name: Logs on failure
         if: failure()
