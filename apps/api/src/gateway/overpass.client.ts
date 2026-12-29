@@ -68,6 +68,11 @@ export class OverpassError extends Error {
     readonly status: number,
     /** The server rejected the query itself (a 4xx answer): another server would too. */
     readonly rejected = false,
+    /**
+     * The request never left this server's line here: the deadline passed while other requests to the same
+     * server had their turn. It says nothing about the server (SYR-B3).
+     */
+    readonly notSent = false,
   ) {
     super(message);
   }
@@ -103,8 +108,8 @@ function hostOf(url: string): string {
 
 /**
  * Overpass client over one or more servers: asks them in order and the next one when a server is down, busy or
- * slow, so one dead public server does not stop the tools (B093). A server that just failed is asked last for a
- * minute. A query the server rejects as wrong (400) and a cancelled request are not asked again elsewhere; a server
+ * slow, so one dead public server does not stop the tools (B093). A server that just failed is not asked for a
+ * minute while another may answer. A query the server rejects as wrong (400) and a cancelled request are not asked again elsewhere; a server
  * that refuses this one (403 when it blocks this server, 404 for a moved address) is passed over.
  */
 export class OverpassClient {
@@ -136,7 +141,13 @@ export class OverpassClient {
       onAnswer?.(this.servers[0]!.endpoint);
       return body;
     }
-    const order = [...this.servers].sort((a, b) => Number(a.failing()) - Number(b.failing()));
+    // A server that failed a moment ago is not asked while another one may answer: with every server down
+    // (Syria, 23 Dec 2026: one answered 502, two served a broken database, one 504), each request waited for all
+    // four in turn. When all failed a moment ago, only the one that failed longest ago is tried.
+    const fresh = this.servers.filter((x) => !x.failing());
+    const order = fresh.length
+      ? fresh
+      : [[...this.servers].sort((a, b) => a.failingSince - b.failingSince)[0]!];
     const started = Date.now();
     const tried: string[] = [];
     let last: OverpassError | null = null;
@@ -163,8 +174,12 @@ export class OverpassClient {
         const err = e instanceof OverpassError ? e : new OverpassError(String(e), 502);
         // Cancelled, or the query itself is wrong: another server would say the same.
         if (err.status === 499 || err.status < 500 || err.rejected) throw err;
-        s.failed();
-        log.warn(`${s.host} did not answer: ${err.message}`);
+        // Still waiting for its turn here: the server was not asked, so it is not taken as failing.
+        if (err.notSent) log.warn(`${s.host} was not asked: ${err.message}`);
+        else {
+          s.failed();
+          log.warn(`${s.host} did not answer: ${err.message}`);
+        }
         last = err;
         tried.push(`${s.host}: ${err.message}`);
       }
@@ -225,8 +240,10 @@ export function overpassPageError(html: string): string {
 /** One Overpass server: its queue, retries, deadline and health. */
 class OverpassServer {
   private readonly o: OverpassOptions;
-  /** Until when this server is asked after the others: it failed a request a moment ago. */
+  /** Until when this server is not asked while others may answer: it failed a request a moment ago. */
   private failingUntil = 0;
+  /** When it last failed a request (0: never). */
+  failingSince = 0;
   /** The requests waiting for their turn, per person ("" for work outside a person's request). */
   private readonly lines = new Map<string, (() => Promise<void>)[]>();
   private serving = false;
@@ -298,17 +315,31 @@ class OverpassServer {
     const started = Date.now();
     const late = new AbortController();
     const timer = setTimeout(() => late.abort(), deadlineMs);
+    let sent = false;
     try {
       const body = await this.attempts(
         query,
         signal ? AbortSignal.any([signal, late.signal]) : late.signal,
         retry,
+        () => (sent = true),
       );
       this.slowStreak = 0;
       return body;
     } catch (e) {
       // Past the deadline: OpenStreetMap is too slow now; the caller is told at once, not asked to retry.
       if (late.signal.aborted && !signal?.aborted) {
+        // Never sent: the deadline passed in the line here, behind other requests to this server. The server is
+        // not slow for that, and the log does not say it did not answer (SYR-B3: a railway check's street
+        // tiles filled the line, and every server was logged as timing out).
+        if (!sent)
+          throw new OverpassError(
+            `OpenStreetMap's Overpass service had too many requests from this server waiting to answer this one ` +
+              `within ${seconds} s. Try again in a moment, or import the area's OpenStreetMap data into the ` +
+              "project (Map data) so it is read from there.",
+            503,
+            false,
+            true,
+          );
         // No answer to anything since this request began: the server is slow, not just this request's turn late.
         // Each time in a row, the pause before the next try is twice as long, up to a quarter of an hour.
         if (this.lastAnswer < started) {
@@ -335,11 +366,26 @@ class OverpassServer {
    * are served in turn: each time, the next request is taken from the person (or the background work) who has
    * waited longest since their last one, so one person's many map tiles do not hold up everyone else's.
    */
-  private inTurn<T>(f: () => Promise<T>): Promise<T> {
+  private inTurn<T>(f: () => Promise<T>, signal?: AbortSignal): Promise<T> {
     const who = currentLogContext()?.userId ?? "";
     return new Promise<T>((resolve, reject) => {
       const line = this.lines.get(who) ?? [];
-      line.push(() => Promise.resolve().then(f).then(resolve, reject));
+      const job = () => {
+        signal?.removeEventListener("abort", leave);
+        return Promise.resolve().then(f).then(resolve, reject);
+      };
+      // Cancelled or past its deadline while waiting: it leaves the line at once, instead of waiting for its turn
+      // to fail then (SYR-B3: tiles a person no longer waited for kept the line full).
+      const leave = () => {
+        const mine = this.lines.get(who);
+        const at = mine?.indexOf(job) ?? -1;
+        if (at < 0) return;
+        mine!.splice(at, 1);
+        if (!mine!.length) this.lines.delete(who);
+        reject(new OverpassError("Overpass request cancelled", 499));
+      };
+      signal?.addEventListener("abort", leave, { once: true });
+      line.push(job);
       this.lines.set(who, line);
       void this.serve();
     });
@@ -398,9 +444,10 @@ class OverpassServer {
     return Date.now() < this.failingUntil;
   }
 
-  /** Purpose: note that the server failed a request: it is asked after the others for a minute. */
+  /** Purpose: note that the server failed a request: others are asked instead for a minute. */
   failed(): void {
-    this.failingUntil = Date.now() + UNREACHABLE_FOR_MS;
+    this.failingSince = Date.now();
+    this.failingUntil = this.failingSince + UNREACHABLE_FOR_MS;
   }
 
   /** Purpose: note that the server answered: it is asked in its place again. */
@@ -409,7 +456,12 @@ class OverpassServer {
   }
 
   /** Purpose: the query with its retries (`retry`: after a busy answer or a timeout, with backoff). */
-  private async attempts(query: string, signal?: AbortSignal, retry = true): Promise<string> {
+  private async attempts(
+    query: string,
+    signal?: AbortSignal,
+    retry = true,
+    onSent?: () => void,
+  ): Promise<string> {
     let lastError = new OverpassError("Overpass request failed", 502);
     for (const backoff of [0, ...(retry ? this.o.backoffMs : [])]) {
       if (signal?.aborted) throw new OverpassError("Overpass request cancelled", 499);
@@ -418,8 +470,8 @@ class OverpassServer {
       try {
         return await this.inTurn(() => {
           if (signal?.aborted) throw new OverpassError("Overpass request cancelled", 499);
-          return this.once(query, signal);
-        });
+          return this.once(query, signal, onSent);
+        }, signal);
       } catch (e) {
         lastError = e instanceof OverpassError ? e : new OverpassError(String(e), 502);
         if (lastError.status === 499) throw lastError;
@@ -437,10 +489,11 @@ class OverpassServer {
     );
   }
 
-  private async once(query: string, signal?: AbortSignal): Promise<string> {
+  private async once(query: string, signal?: AbortSignal, onSent?: () => void): Promise<string> {
     // A server that could not be reached a moment ago is not tried again for every tile: each would wait through
     // its retries (GIS showed "Loading streets…" for minutes while Overpass refused the connection).
     if (this.down && Date.now() < this.down.until) throw this.unreachable(this.down.code);
+    onSent?.();
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), this.o.timeoutMs);
     const stop = () => ctrl.abort();

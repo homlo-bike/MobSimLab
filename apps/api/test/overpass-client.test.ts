@@ -256,6 +256,62 @@ describe("Overpass servers (B093)", () => {
     expect(asked).toEqual(["a.test", "b.test", "b.test"]);
   });
 
+  it("does not ask a server that failed a moment ago, and only the longest failed one when all did (SYR-B3)", async () => {
+    const C = "https://c.test/api/interpreter";
+    const asked: string[] = [];
+    let up = false;
+    const fetchImpl = (async (url: string) => {
+      asked.push(new URL(url).host);
+      return up && url === C ? new Response("ok", { status: 200 }) : new Response("busy", { status: 502 });
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({ endpoints: [A, B, C], fetchImpl, minIntervalMs: 0, backoffMs: [1] });
+    await expect(c.run("Q")).rejects.toThrow(/No OpenStreetMap Overpass server answered/);
+    expect(asked).toEqual(["a.test", "b.test", "c.test", "c.test"]);
+    // Every server failed a moment ago: one request asks one server, the one that failed first.
+    asked.length = 0;
+    await expect(c.run("Q")).rejects.toThrow();
+    expect(asked).toEqual(["a.test", "a.test"]);
+    asked.length = 0;
+    up = true;
+    await expect(c.run("Q")).rejects.toThrow();
+    expect(await c.run("Q")).toBe("ok");
+    expect(asked).toEqual(["b.test", "b.test", "c.test"]);
+  });
+
+  it("does not take a server as slow when the request only waited here for its turn (SYR-B3)", async () => {
+    let release: () => void = () => {};
+    const held = new Promise<void>((r) => (release = r));
+    const asked: string[] = [];
+    const fetchImpl = (async (_url: string, init: { body: string }) => {
+      const q = new URLSearchParams(init.body).get("data") ?? "";
+      asked.push(q);
+      // The one slot is taken by a long request (an import in the background).
+      if (q === "long") await held;
+      return new Response(`ok ${q}`, { status: 200 });
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({ endpoints: [A], fetchImpl, minIntervalMs: 0 });
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      const long = c.run("long", undefined, undefined, { deadlineMs: 600_000 });
+      await vi.advanceTimersByTimeAsync(0);
+      const p = c.run("Q", undefined, undefined, { deadlineMs: 40_000 });
+      const failed = expect(p).rejects.toMatchObject({
+        status: 503,
+        notSent: true,
+        message: expect.stringMatching(/too many requests from this server waiting/),
+      });
+      await vi.advanceTimersByTimeAsync(40_000);
+      await failed;
+      release();
+      expect(await long).toBe("ok long");
+      // The server answered nothing in those 40 s, yet it is asked again at once: it was not its fault.
+      expect(await c.run("R", undefined, undefined, { deadlineMs: 40_000 })).toBe("ok R");
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(asked).toEqual(["long", "R"]);
+  });
+
   it("tells the caller which server answered", async () => {
     const fetchImpl = (async (url: string) =>
       url === A
