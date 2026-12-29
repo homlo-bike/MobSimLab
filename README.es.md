@@ -49,7 +49,7 @@ MobSimLab es una aplicación web de código abierto y autoalojada para planifica
 
 **Compartirla y ampliarla**
 
-- **Proyectos**: comparta un proyecto con otras personas, hágalo público para todos los usuarios de la instancia o guárdelo como archivo `.mslab`. [Archivos de proyecto](docs/user/project-files.md)
+- **Proyectos**: comparta un proyecto con otras personas, hágalo público para todos los usuarios de la instancia o guárdelo como archivo `.mslab`. Un proyecto eliminado permanece 30 días en la papelera, donde su Owner puede restaurarlo. [Archivos de proyecto](docs/user/project-files.md)
 - **Visor estático**: un sitio web sin servidor que muestra proyectos guardados en solo lectura, listo para Cloudflare Pages. [Guía](docs/user/static-viewer.md)
 - **Plugins**: los plugins incluidos añaden teleféricos, ferris, autobuses a demanda, bicicletas de carga, energía y emisiones, importación y exportación GTFS y el mapa de ruido; los administradores pueden instalar más, que se ejecutan en un entorno aislado. [Plugins incluidos](plugins/README.md), [escribir plugins](docs/plugins/README.md)
 - **Agentes de IA**: conecte Claude u otra aplicación MCP para crear escenarios y comprobarlos con la regla de 15 minutos a pie. [Guía](docs/user/ai-agents.md)
@@ -76,9 +76,9 @@ docker compose up -d                 # three containers: mobsimlab, mobsimlab-wo
 open http://localhost:8080
 ```
 
-Cada versión publica una imagen lista para servidores Intel/AMD y ARM en `ghcr.io/homlo-bike/mobsimlab`, etiquetada solo con su número de versión (por ejemplo `2026.11.1-alpha`; no hay etiqueta `latest`). Ponga esa versión como `MOBSIMLAB_VERSION` en `.env` antes de descargarla; para actualizar, cámbiela por la versión más reciente y ejecute `docker compose pull && docker compose up -d`. Para construir la imagen usted mismo desde este repositorio, ejecute `deploy/scripts/update`.
+Cada versión publica una imagen lista para servidores Intel/AMD y ARM en `ghcr.io/homlo-bike/mobsimlab`, etiquetada solo con su número de versión (por ejemplo `2026.12.29`; no hay etiqueta `latest`). Ponga esa versión como `MOBSIMLAB_VERSION` en `.env` antes de descargarla; para actualizar, cámbiela por la versión más reciente y ejecute `docker compose pull && docker compose up -d`. Para construir la imagen usted mismo desde este repositorio, ejecute `deploy/scripts/update`.
 
-Las versiones se crean al subir una etiqueta de versión (`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`); el flujo de trabajo **Release image** construye la imagen, la prueba y la publica.
+Las versiones se crean al subir una etiqueta de versión (`git tag -s v2026.12.29 -m "MobSimLab 2026.12.29" && git push origin v2026.12.29`); el flujo de trabajo **Release image** construye la imagen, la prueba y la publica.
 
 ### Inicio de sesión y primera configuración
 
@@ -98,8 +98,10 @@ MobSimLab no tiene contraseñas locales; las personas inician sesión con un pro
 
 ## Documentación
 
-- [Arquitectura](docs/architecture/README.md), [supuestos cuestionados](docs/architecture/00-challenged-assumptions.md) y [registros de decisiones de arquitectura](docs/adr/README.md)
-- Informes de prueba de concepto: [S1 cosimulación](docs/spikes/s1-cosimulation.md), [S2 rendimiento del núcleo ferroviario](docs/spikes/s2-rail-kernel-performance.md), [S3 importación de OSM](docs/spikes/s3-osm-import.md)
+- **Guías de usuario** de cada herramienta están en [docs/user](docs/user) y enlazadas en la lista de arriba.
+- **Poner en marcha un servidor**: [proxy inverso](docs/user/reverse-proxy.md), [actualizaciones automáticas](docs/user/auto-update.md), [mantenimiento de la base de datos](docs/user/database-maintenance.md) y [lista de comprobación del despliegue](docs/releases/deploy-checklist.md). Cada ajuste está explicado en [.env.example](.env.example).
+- **API** para scripts y otras aplicaciones: [referencia de la API](docs/api/README.md).
+- **Cómo está construido**: [arquitectura](docs/architecture/README.md) y [registros de decisiones](docs/adr/README.md).
 
 ## Contribuir
 
@@ -107,4 +109,4 @@ Lea primero [CONTRIBUTING.md](CONTRIBUTING.md) y siga el [código de conducta](C
 
 ## Licencia
 
-El código se publica bajo la [GNU Affero General Public License v3.0 o posterior](LICENSE). El catálogo de vehículos, la biblioteca de supuestos y la documentación se publican bajo CC BY 4.0.
+El código se publica bajo la [GNU Affero General Public License v3.0 o posterior](LICENSE). El catálogo de vehículos, la biblioteca de supuestos y la documentación se publican bajo CC BY 4.0. Las partes de código abierto y los datos que usa MobSimLab, con sus licencias, figuran en el [informe de licencias](docs/compliance/license-compliance-report.md).
