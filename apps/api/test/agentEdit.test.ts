@@ -101,6 +101,10 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
           message: "someone else saved this drawing since you opened it",
           current: 5,
         });
+      if (ask.action === "batch" && (ask as unknown as { changes: unknown[] }).changes.length === 2)
+        throw new BadRequestException(
+          "the railway could not be changed: change 2 of 2 (add_switch): no track within 30 m. Nothing was saved",
+        );
       if (ask.action === "remove")
         throw new BadRequestException(
           "the railway could not be changed: the railway has no station, track, switch, signal or changeover point 99",
@@ -121,6 +125,16 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         line_problems: [],
         terrain: null,
         ...(ask.action === "take_over" ? { skipped: [389633560] } : {}),
+        ...(ask.action === "batch"
+          ? {
+              made: null,
+              items: [
+                { action: "add_station", made: 42 },
+                { action: "add_crossovers", made: 50, made_ids: [50, 51] },
+                { action: "accept_finding", made: null },
+              ],
+            }
+          : {}),
         ...((ask as { scenario?: string }).scenario
           ? { versions: [{ list: "stations", from: 42, to: 43, scenarios: ["s2", "s3"] }] }
           : {}),
@@ -1241,6 +1255,93 @@ describe("railway tools", () => {
     const none = await call("accept_rail_findings", { ...base, findings: [] });
     expect(none.isError).toBe(true);
     expect(projectRuns.railwayEdit.mock.calls.length).toBe(calls);
+  });
+
+  it("make many railway changes in one call, each checked as its own tool checks it", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    const base = { project_id: PROJECT, base_version: 5 };
+    const accept = { kind: "curve", track: 3, x: 10, y: 20 };
+    const r = await call("apply_rail_changes", {
+      ...base,
+      scenario: "s2",
+      changes: [
+        { tool: "add_rail_station", lonlat: [36.3, 33.5], name: "Khirbet Ghazaleh", island_platforms: 1 },
+        {
+          tool: "add_rail_crossovers",
+          near: [
+            [36.3, 33.48],
+            [36.3001, 33.48],
+          ],
+        },
+        { tool: "accept_rail_finding", finding: accept, reason: "loop speed 40 km/h" },
+      ],
+    });
+    expect(r.isError).toBe(false);
+    const last = projectRuns.railwayEdit.mock.calls.at(-1)!;
+    expect(last[0]).toMatchObject({ agent: { tool: "apply_rail_changes" } });
+    expect(last[3]).toBe(5);
+    expect(last[2]).toEqual({
+      action: "batch",
+      scenario: "s2",
+      changes: [
+        { action: "add_station", lonlat: [36.3, 33.5], name: "Khirbet Ghazaleh", island_platforms: 1 },
+        {
+          action: "add_crossovers",
+          near: [
+            [36.3, 33.48],
+            [36.3001, 33.48],
+          ],
+        },
+        { action: "accept_finding", finding: accept, reason: "loop speed 40 km/h" },
+      ],
+    });
+    expect(r.json).toMatchObject({ saved: true, version: 6, previous_version: 5, made: null });
+    expect(r.json.changes).toEqual([
+      { change: 1, tool: "add_rail_station", made: 42 },
+      { change: 2, tool: "add_rail_crossovers", made: 50, made_ids: [50, 51] },
+      { change: 3, tool: "accept_rail_finding", made: null },
+    ]);
+
+    // Refused before the railway tool runs: each change is checked with its own tool's fields.
+    const calls = projectRuns.railwayEdit.mock.calls.length;
+    const refused = [
+      [],
+      Array.from({ length: 51 }, () => ({ tool: "add_rail_signal", near: [36.3, 33.5] })),
+      [{ tool: "remove_rail_element", id: 3 }],
+      [{ tool: "take_over_existing_railways" }],
+      [{ tool: "add_rail_signal", near: [36.3, 33.5], project_id: PROJECT }],
+      [{ tool: "add_rail_signal", near: [36.3, 33.5], base_version: 4 }],
+      [{ tool: "add_rail_signal", near: [36.3, 33.5], scenario: "s3" }],
+      [
+        { tool: "add_rail_signal", near: [36.3, 33.5] },
+        { tool: "add_rail_station", lonlat: [200, 33.5] },
+      ],
+      [{ tool: "accept_rail_finding", finding: accept }],
+      [{ near: [36.3, 33.5] }],
+    ];
+    for (const changes of refused) {
+      const bad = await call("apply_rail_changes", { ...base, changes });
+      expect(bad.isError, JSON.stringify(changes).slice(0, 80)).toBe(true);
+    }
+    expect(projectRuns.railwayEdit.mock.calls.length).toBe(calls);
+    const stale = await call("apply_rail_changes", {
+      project_id: PROJECT,
+      base_version: 4,
+      changes: [{ tool: "add_rail_signal", near: [36.3, 33.5] }],
+    });
+    expect(stale.isError).toBe(true);
+    // A change that fails is named by the tool the agent sent.
+    const failed = await call("apply_rail_changes", {
+      ...base,
+      changes: [
+        { tool: "add_rail_signal", near: [36.3, 33.5] },
+        { tool: "add_rail_switch", kind: "turnout", near: [36.3, 33.6] },
+      ],
+    });
+    expect(failed.isError).toBe(true);
+    expect(failed.text).toContain("change 2 of 2 (add_rail_switch): no track within 30 m");
+    const read = await connect(["project:read"], { listing: true });
+    expect((await read.client.listTools()).tools.map((t) => t.name)).not.toContain("apply_rail_changes");
   });
 
   it("publish the timetable from the railway version the agent read", async () => {

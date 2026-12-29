@@ -228,7 +228,46 @@ export type RailEditAsk =
   | ({ action: "change_line"; line: string } & LineProps)
   | { action: "remove_line"; line: string }
   | ({ action: "take_over" } & TakeoverAsk)
-  | { action: "join_ends"; tracks?: number[] };
+  | { action: "join_ends"; tracks?: number[] }
+  | { action: "batch"; changes: RailBatchAsk[] };
+
+/**
+ * The changes a batch may hold: those that place or change one element (stations and their platforms, tracks,
+ * switches and passing loops, signals and speed signs, accepted findings). Removing, taking over, joining ends
+ * and service lines are left out: each has its own tool.
+ */
+export const BATCH_ACTIONS = [
+  "add_station",
+  "change_station",
+  "add_track",
+  "change_track",
+  "add_switch",
+  "add_crossovers",
+  "change_switch",
+  "add_signal",
+  "change_signal",
+  "accept_finding",
+] as const;
+
+/** One change of a batch. */
+export type RailBatchAsk = Extract<RailEditAsk, { action: (typeof BATCH_ACTIONS)[number] }>;
+
+/** Most changes one batch makes. */
+export const MAX_BATCH = 50;
+
+/**
+ * How long a batch's changes may take, ms, before it stops: the build of the whole call is stopped at 5 minutes
+ * (the API's BUILD_TIMEOUT_MS), and the final build with the terrain and the save need the rest. A batch that runs
+ * out says how many changes fitted, so the agent sends smaller batches instead of the same one again.
+ */
+export const BATCH_BUDGET_MS = 150_000;
+
+/** What one change of a batch made: the id of the element placed (null for a change of one), as its own tool says. */
+export interface RailBatchMade {
+  action: RailBatchAsk["action"];
+  made: number | string | null;
+  made_ids?: number[];
+}
 
 /** Which existing railways of the project's OSM import an agent takes over, as the tool's filters choose them. */
 export interface TakeoverAsk {
@@ -303,6 +342,8 @@ export interface RailEditDone {
   skipped?: number[];
   /** Track ends a take-over or a join joined: pairs of tracks made one track, and switches added. */
   joined?: JoinMade;
+  /** A batch: what each of its changes made, in order. */
+  items?: RailBatchMade[];
 }
 
 /** An existing line on offer to take over, for an agent. */
@@ -418,7 +459,9 @@ export async function railwayChange(
   ask: RailEditAsk,
   heights: HeightsSource,
   railArea?: () => Promise<RailArea | null>,
+  clock: () => number = Date.now,
 ): Promise<RailEditDone> {
+  const began = clock();
   const e = naming(await loadRailEngine());
   try {
     // Taking existing railways over reads the project's OSM import first.
@@ -431,13 +474,16 @@ export async function railwayChange(
         );
       e.addRailTile(osm.xml);
     }
+    if (ask.action === "batch") checkBatch(ask.changes);
+    // A batch on a project without a railway starts it where its first change does.
+    const lead: RailEditAsk = ask.action === "batch" ? ask.changes[0]! : ask;
     let doc: Network;
     if (!railway || (!railway.stations.length && !railway.tracks.length && !(railway.lines?.length ?? 0))) {
       const first =
-        ask.action === "add_station"
-          ? ask.lonlat
-          : ask.action === "add_track"
-            ? endLonLat(ask.from)
+        lead.action === "add_station"
+          ? lead.lonlat
+          : lead.action === "add_track"
+            ? endLonLat(lead.from)
             : osm
               ? areaMiddle(osm.area)
               : null;
@@ -446,10 +492,10 @@ export async function railwayChange(
         railway && railway.stations.length + railway.tracks.length === 0 && railway.origin
           ? {
               ...railway,
-              ...(ask.action === "add_station" && ask.network_mode ? { mode: ask.network_mode } : {}),
+              ...(lead.action === "add_station" && lead.network_mode ? { mode: lead.network_mode } : {}),
             }
           : emptyNetwork(
-              (ask.action === "add_station" && ask.network_mode) ||
+              (lead.action === "add_station" && lead.network_mode) ||
                 (ask.action === "take_over" && ask.mode) ||
                 "metro",
               first,
@@ -463,80 +509,39 @@ export async function railwayChange(
     // The change the handlers in rail-edit/ read and set: the railway as changed so far, and what was made.
     const ch: Change = { e, prefs, osm, doc, made: null, madeIds: undefined, skipped: [], joinMade: null };
 
-    switch (ask.action) {
-      case "add_station":
-        addStationChange(ch, ask);
-        break;
-      case "change_station":
-        changeStationChange(ch, ask);
-        break;
-      case "add_track":
-        addTrackChange(ch, ask);
-        break;
-      case "change_track":
-        changeTrackChange(ch, ask);
-        break;
-      case "remove":
-        removeChange(ch, ask);
-        break;
-      case "add_switch":
-        addSwitchChange(ch, ask);
-        break;
-      case "add_crossovers":
-        addCrossoversChange(ch, ask);
-        break;
-      case "change_switch":
-        changeSwitchChange(ch, ask);
-        break;
-      case "add_signal":
-        addSignalChange(ch, ask);
-        break;
-      case "change_signal":
-        changeSignalChange(ch, ask);
-        break;
-      case "reset_signals":
-        resetSignalsChange(ch);
-        break;
-      case "set_yard":
-        setYardChange(ch, ask);
-        break;
-      case "remove_yard":
-        removeYardChange(ch, ask);
-        break;
-      case "set_slip":
-        setSlipChange(ch, ask);
-        break;
-      case "accept_finding":
-        acceptFindingChange(ch, ask);
-        break;
-      case "withdraw_finding":
-        withdrawFindingChange(ch, ask);
-        break;
-      case "accept_findings":
-        acceptFindingsChange(ch, ask);
-        break;
-      case "add_changeover":
-        addChangeoverChange(ch, ask);
-        break;
-      case "change_changeover":
-        changeChangeoverChange(ch, ask);
-        break;
-      case "add_line":
-        addLineChange(ch, ask);
-        break;
-      case "change_line":
-        changeLineChange(ch, ask);
-        break;
-      case "remove_line":
-        removeLineChange(ch, ask);
-        break;
-      case "take_over":
-        await takeOverChange(ch, ask);
-        break;
-      case "join_ends":
-        await joinEndsChange(ch, ask);
-        break;
-    }
+    let items: RailBatchMade[] | undefined;
+    if (ask.action === "batch") {
+      items = [];
+      for (const [i, one] of ask.changes.entries()) {
+        if (i > 0 && clock() - began > BATCH_BUDGET_MS)
+          throw new Error(
+            `change ${i + 1} of ${ask.changes.length} (${one.action}): the batch stopped, because this railway is ` +
+              `too large to make all its changes in one call (${i} took ${Math.round((clock() - began) / 1000)} s). ` +
+              `Nothing was saved: send at most ${Math.max(1, i - 1)} changes per batch`,
+          );
+        // Switches an earlier change placed stay where they were when a later one reshapes their track, as
+        // between two calls.
+        if (i > 0 && needsPins(ch.doc)) ch.doc = pinSwitches(ch.doc, e.build(ch.doc, null));
+        ch.made = null;
+        ch.madeIds = undefined;
+        try {
+          await applyChange(ch, one);
+        } catch (err) {
+          const why = err instanceof Error ? err.message : String(err);
+          throw new Error(
+            `change ${i + 1} of ${ask.changes.length} (${one.action}): ${why}. Nothing was saved: fix or leave ` +
+              "out that change and send the batch again",
+            { cause: err },
+          );
+        }
+        // Read again: the handler set them (the reset above narrows them for the compiler).
+        const made = ch.made as number | string | null;
+        const ids = ch.madeIds as number[] | undefined;
+        items.push({ action: one.action, made, ...(ids && ids.length > 1 ? { made_ids: [...ids] } : {}) });
+      }
+      ch.made = null;
+      ch.madeIds = undefined;
+    } else await applyChange(ch, ask);
     const { made, madeIds, skipped, joinMade } = ch;
     doc = rememberIds(before, ch.doc);
     const { view, terrain } = await buildIt(e, doc, heights);
@@ -551,9 +556,103 @@ export async function railwayChange(
       ...(madeIds && madeIds.length > 1 ? { made_ids: madeIds } : {}),
       ...(skipped.length ? { skipped } : {}),
       ...(joinMade ? { joined: joinMade } : {}),
+      ...(items ? { items } : {}),
     };
   } finally {
     e.dispose();
+  }
+}
+
+/**
+ * Purpose: refuse a batch the server should not start: empty, longer than {@link MAX_BATCH}, or holding a change a
+ * batch does not take. Throws: a message for the agent naming the change.
+ */
+export function checkBatch(changes: readonly { action: string }[]): void {
+  if (!changes.length) throw new Error("the batch has no changes");
+  if (changes.length > MAX_BATCH)
+    throw new Error(`a batch makes at most ${MAX_BATCH} changes; it has ${changes.length}: split it`);
+  const ok = new Set<string>(BATCH_ACTIONS);
+  changes.forEach((c, i) => {
+    if (!ok.has(c.action))
+      throw new Error(`change ${i + 1} (${c.action}) cannot be in a batch: use its own tool`);
+  });
+}
+
+/** Purpose: make one change with its handler in rail-edit/, on the railway as changed so far. */
+async function applyChange(ch: Change, ask: Exclude<RailEditAsk, { action: "batch" }>): Promise<void> {
+  switch (ask.action) {
+    case "add_station":
+      addStationChange(ch, ask);
+      break;
+    case "change_station":
+      changeStationChange(ch, ask);
+      break;
+    case "add_track":
+      addTrackChange(ch, ask);
+      break;
+    case "change_track":
+      changeTrackChange(ch, ask);
+      break;
+    case "remove":
+      removeChange(ch, ask);
+      break;
+    case "add_switch":
+      addSwitchChange(ch, ask);
+      break;
+    case "add_crossovers":
+      addCrossoversChange(ch, ask);
+      break;
+    case "change_switch":
+      changeSwitchChange(ch, ask);
+      break;
+    case "add_signal":
+      addSignalChange(ch, ask);
+      break;
+    case "change_signal":
+      changeSignalChange(ch, ask);
+      break;
+    case "reset_signals":
+      resetSignalsChange(ch);
+      break;
+    case "set_yard":
+      setYardChange(ch, ask);
+      break;
+    case "remove_yard":
+      removeYardChange(ch, ask);
+      break;
+    case "set_slip":
+      setSlipChange(ch, ask);
+      break;
+    case "accept_finding":
+      acceptFindingChange(ch, ask);
+      break;
+    case "withdraw_finding":
+      withdrawFindingChange(ch, ask);
+      break;
+    case "accept_findings":
+      acceptFindingsChange(ch, ask);
+      break;
+    case "add_changeover":
+      addChangeoverChange(ch, ask);
+      break;
+    case "change_changeover":
+      changeChangeoverChange(ch, ask);
+      break;
+    case "add_line":
+      addLineChange(ch, ask);
+      break;
+    case "change_line":
+      changeLineChange(ch, ask);
+      break;
+    case "remove_line":
+      removeLineChange(ch, ask);
+      break;
+    case "take_over":
+      await takeOverChange(ch, ask);
+      break;
+    case "join_ends":
+      await joinEndsChange(ch, ask);
+      break;
   }
 }
 

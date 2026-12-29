@@ -1,4 +1,4 @@
-import { ConflictException } from "@nestjs/common";
+import { BadRequestException, ConflictException } from "@nestjs/common";
 import { z } from "zod";
 import type { ProjectActor } from "../projects/projects.service";
 import type { ProjectRunsService, RailwayChecked } from "../simulation/project-runs";
@@ -37,6 +37,25 @@ export const MAX_CHECK_PIECE = 500;
 export const MAX_FINDINGS_PIECE = 1000;
 /** Most findings accept_rail_findings takes in one call. */
 export const MAX_ACCEPT = 5000;
+/** Most changes apply_rail_changes makes in one call (apps/web/src/server/railEdit.ts `MAX_BATCH`). */
+export const MAX_RAIL_CHANGES = 50;
+/** The tools whose changes apply_rail_changes takes, with the change each makes in the bundle. */
+export const BATCH_TOOLS = {
+  add_rail_station: "add_station",
+  change_rail_station: "change_station",
+  add_rail_track: "add_track",
+  change_rail_track: "change_track",
+  add_rail_switch: "add_switch",
+  add_rail_crossovers: "add_crossovers",
+  change_rail_switch: "change_switch",
+  add_rail_signal: "add_signal",
+  change_rail_signal: "change_signal",
+  accept_rail_finding: "accept_finding",
+} as const;
+type BatchTool = keyof typeof BATCH_TOOLS;
+const TOOL_OF_ACTION: Record<string, string> = Object.fromEntries(
+  Object.entries(BATCH_TOOLS).map(([tool, action]) => [action, tool]),
+);
 const DRAWN = ["switches", "signals", "diamonds", "yards", "level_crossings"] as const;
 
 /**
@@ -389,6 +408,77 @@ const facing = z
   .describe("1: for trains running along the track's drawn direction; -1: against it");
 const signalKind = z.enum(["main", "block", "shunting", "distant", "speed", "speed_warning"]);
 
+/** The fields of each change that both its own tool and apply_rail_changes take (not the project, version or scenario). */
+const addStationArgs = {
+  lonlat,
+  network_mode: mode.optional().describe("the railway's mode, for the first station of a project"),
+  ...stationFields,
+};
+const changeStationArgs = {
+  station: elementId.describe("the station's id (read_project_data railway, or a tool's made)"),
+  lonlat: lonlat.optional(),
+  ...stationFields,
+};
+const addTrackArgs = { from: trackEnd, to: trackEnd, via: via.optional(), ...trackFields };
+const changeTrackArgs = {
+  track: elementId.describe("the track's id"),
+  via: via.optional(),
+  corners: corners.optional(),
+  start_station_tracks: stationTracks
+    .optional()
+    .describe(
+      "where the track starts at a station: join these station tracks of the same station end instead, numbered from 1 (one for a single track, two adjacent ones for a double track)",
+    ),
+  end_station_tracks: stationTracks.optional().describe("the same where the track ends at a station"),
+  ...trackFields,
+};
+const addSwitchArgs = {
+  kind: z.enum(["turnout", "double_junction", "crossover", "scissors"]),
+  near: lonlat.describe("a point on the track, [longitude, latitude]"),
+  element: z.string().max(100).optional().describe("turnout id from check_railway's catalogue"),
+  side: z
+    .union([z.literal(1), z.literal(-1)])
+    .optional()
+    .describe("1: diverging to the left of the track's drawn direction; -1: to the right"),
+  note: note.optional(),
+};
+const addCrossoversArgs = {
+  near: z.array(lonlat).min(2).max(12).describe("a point on each track, in order, [longitude, latitude]"),
+  element: z.string().max(100).optional().describe("turnout id from check_railway's catalogue"),
+  note: note.optional(),
+};
+const changeSwitchArgs = {
+  switch: elementId.describe("the switch's id (check_railway's catalogue lists them)"),
+  element: z.string().max(100).optional(),
+  side: z.union([z.literal(1), z.literal(-1)]).optional(),
+  direction: z
+    .union([z.literal(1), z.literal(-1)])
+    .optional()
+    .describe("1: the diverging leg points along the track's drawn direction; -1: against it"),
+  flip: z.boolean().optional().describe("crossovers: mirror the crossing direction"),
+  along_m: z.number().min(0).max(1_000_000).optional().describe("place along its track, m from its start"),
+  note: note.optional(),
+};
+const addSignalArgs = {
+  near: lonlat.describe("a point by the track, [longitude, latitude]"),
+  kind: signalKind.optional().describe("default main"),
+  facing: facing.optional(),
+  name: z.string().trim().max(60).optional(),
+  speed_kmh: z.number().min(5).max(400).nullable().optional().describe("speed signals: the speed they show"),
+};
+const changeSignalArgs = {
+  signal: elementId.describe("the signal's id (check_railway's catalogue lists them)"),
+  near: lonlat.optional(),
+  kind: signalKind.optional(),
+  facing: facing.optional(),
+  name: z.string().trim().max(60).optional(),
+  speed_kmh: z.number().min(5).max(400).nullable().optional(),
+};
+const acceptFindingArgs = {
+  finding: findingAt,
+  reason: z.string().trim().min(1).max(500).describe("why it is acceptable"),
+};
+
 const lineFields = {
   name: z.string().trim().min(1).max(120).optional(),
   color: z
@@ -663,6 +753,14 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     } catch (e) {
       const stale = staleBaseText("railway", a.base_version, e);
       if (stale) throw new RailToolError(stale);
+      // A batch names its failed change by the tool the agent sent, not the bundle's action.
+      if (ask.action === "batch" && e instanceof BadRequestException)
+        throw new RailToolError(
+          e.message.replace(
+            /^(.*?change \d+(?: of \d+)? \()(\w+)\)/,
+            (_m, head: string, action: string) => `${head}${TOOL_OF_ACTION[action] ?? action})`,
+          ),
+        );
       throw e;
     }
     return {
@@ -688,6 +786,16 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
             skipped: r.skipped,
             skipped_note:
               "no line on offer has these keys (taken over since they were listed), so they were left out; the other lines were taken over",
+          }
+        : {}),
+      ...(r.items
+        ? {
+            changes: r.items.map((it, i) => ({
+              change: i + 1,
+              tool: TOOL_OF_ACTION[it.action] ?? it.action,
+              made: it.made,
+              ...(it.made_ids ? { made_ids: it.made_ids } : {}),
+            })),
           }
         : {}),
       railway: r.summary,
@@ -962,9 +1070,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         base_version: baseVersion,
         scenario: stage,
         scenarios: members,
-        lonlat,
-        network_mode: mode.optional().describe("the railway's mode, for the first station of a project"),
-        ...stationFields,
+        ...addStationArgs,
       },
       annotations: write,
     },
@@ -985,9 +1091,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         base_version: baseVersion,
         scenario: stage,
         scenarios: members,
-        station: elementId.describe("the station's id (read_project_data railway, or a tool's made)"),
-        lonlat: lonlat.optional(),
-        ...stationFields,
+        ...changeStationArgs,
       },
       annotations: write,
     },
@@ -1011,10 +1115,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         base_version: baseVersion,
         scenario: stage,
         scenarios: members,
-        from: trackEnd,
-        to: trackEnd,
-        via: via.optional(),
-        ...trackFields,
+        ...addTrackArgs,
       },
       annotations: write,
     },
@@ -1041,16 +1142,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         base_version: baseVersion,
         scenario: stage,
         scenarios: members,
-        track: elementId.describe("the track's id"),
-        via: via.optional(),
-        corners: corners.optional(),
-        start_station_tracks: stationTracks
-          .optional()
-          .describe(
-            "where the track starts at a station: join these station tracks of the same station end instead, numbered from 1 (one for a single track, two adjacent ones for a double track)",
-          ),
-        end_station_tracks: stationTracks.optional().describe("the same where the track ends at a station"),
-        ...trackFields,
+        ...changeTrackArgs,
       },
       annotations: write,
     },
@@ -1205,14 +1297,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         base_version: baseVersion,
         scenario: stage,
         scenarios: members,
-        kind: z.enum(["turnout", "double_junction", "crossover", "scissors"]),
-        near: lonlat.describe("a point on the track, [longitude, latitude]"),
-        element: z.string().max(100).optional().describe("turnout id from check_railway's catalogue"),
-        side: z
-          .union([z.literal(1), z.literal(-1)])
-          .optional()
-          .describe("1: diverging to the left of the track's drawn direction; -1: to the right"),
-        note: note.optional(),
+        ...addSwitchArgs,
       },
       annotations: write,
     },
@@ -1240,13 +1325,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         base_version: baseVersion,
         scenario: stage,
         scenarios: members,
-        near: z
-          .array(lonlat)
-          .min(2)
-          .max(12)
-          .describe("a point on each track, in order, [longitude, latitude]"),
-        element: z.string().max(100).optional().describe("turnout id from check_railway's catalogue"),
-        note: note.optional(),
+        ...addCrossoversArgs,
       },
       annotations: write,
     },
@@ -1269,21 +1348,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         base_version: baseVersion,
         scenario: stage,
         scenarios: members,
-        switch: elementId.describe("the switch's id (check_railway's catalogue lists them)"),
-        element: z.string().max(100).optional(),
-        side: z.union([z.literal(1), z.literal(-1)]).optional(),
-        direction: z
-          .union([z.literal(1), z.literal(-1)])
-          .optional()
-          .describe("1: the diverging leg points along the track's drawn direction; -1: against it"),
-        flip: z.boolean().optional().describe("crossovers: mirror the crossing direction"),
-        along_m: z
-          .number()
-          .min(0)
-          .max(1_000_000)
-          .optional()
-          .describe("place along its track, m from its start"),
-        note: note.optional(),
+        ...changeSwitchArgs,
       },
       annotations: write,
     },
@@ -1304,17 +1369,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         base_version: baseVersion,
         scenario: stage,
         scenarios: members,
-        near: lonlat.describe("a point by the track, [longitude, latitude]"),
-        kind: signalKind.optional().describe("default main"),
-        facing: facing.optional(),
-        name: z.string().trim().max(60).optional(),
-        speed_kmh: z
-          .number()
-          .min(5)
-          .max(400)
-          .nullable()
-          .optional()
-          .describe("speed signals: the speed they show"),
+        ...addSignalArgs,
       },
       annotations: write,
     },
@@ -1335,12 +1390,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         base_version: baseVersion,
         scenario: stage,
         scenarios: members,
-        signal: elementId.describe("the signal's id (check_railway's catalogue lists them)"),
-        near: lonlat.optional(),
-        kind: signalKind.optional(),
-        facing: facing.optional(),
-        name: z.string().trim().max(60).optional(),
-        speed_kmh: z.number().min(5).max(400).nullable().optional(),
+        ...changeSignalArgs,
       },
       annotations: write,
     },
@@ -1520,8 +1570,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         project_id: projectId,
         base_version: baseVersion,
         scenario: stage,
-        finding: findingAt,
-        reason: z.string().trim().min(1).max(500).describe("why it is acceptable"),
+        ...acceptFindingArgs,
       },
       annotations: write,
     },
@@ -1557,6 +1606,74 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     },
     run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
       edit("accept_rail_findings", a, { action: "accept_findings", ...rest(a) }),
+    ),
+  );
+
+  /** One change of apply_rail_changes: the tool it stands for and that tool's fields. */
+  const batchChange = (tool: BatchTool, args: z.ZodRawShape) =>
+    z.strictObject({ tool: z.literal(tool), ...args });
+  server.registerTool(
+    "apply_rail_changes",
+    {
+      title: "Apply many rail changes",
+      description:
+        `Make up to ${MAX_RAIL_CHANGES} railway changes in one call and save the railway once (one new version), ` +
+        "instead of one call and one version each: halts and stations and their platforms, tracks and their " +
+        "levels, corner points or structures, switches and passing loops (crossovers), signals and speed signs, and " +
+        "accepted findings. Each change names its tool in tool and takes that tool's fields, without project_id, " +
+        "base_version and scenario, which apply to the whole batch: add_rail_station, change_rail_station, " +
+        "add_rail_track, change_rail_track, add_rail_switch, add_rail_crossovers, change_rail_switch, " +
+        "add_rail_signal, change_rail_signal, accept_rail_finding. The changes are made in order, each on the " +
+        "railway as the ones before left it, exactly as their own tools make them, and the railway is checked once " +
+        "at the end. All or nothing: when one change cannot be made, nothing is saved and the answer names that " +
+        "change (change n of m) and why. On a very large railway a batch that would take too long stops the same " +
+        "way and says how many changes to send at once. changes in the answer gives each change's made id in order. A change " +
+        "cannot name an element an earlier change of the same batch makes: use two batches. Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        scenario: stage,
+        changes: z
+          .array(
+            z.discriminatedUnion("tool", [
+              batchChange("add_rail_station", addStationArgs),
+              batchChange("change_rail_station", changeStationArgs),
+              batchChange("add_rail_track", addTrackArgs),
+              batchChange("change_rail_track", changeTrackArgs),
+              batchChange("add_rail_switch", addSwitchArgs),
+              batchChange("add_rail_crossovers", addCrossoversArgs),
+              batchChange("change_rail_switch", changeSwitchArgs),
+              batchChange("add_rail_signal", addSignalArgs),
+              batchChange("change_rail_signal", changeSignalArgs),
+              batchChange("accept_rail_finding", acceptFindingArgs),
+            ]),
+          )
+          .min(1)
+          .max(MAX_RAIL_CHANGES)
+          .describe(
+            `the changes in order, at most ${MAX_RAIL_CHANGES}: each {"tool": name, ...that tool's fields}`,
+          ),
+      },
+      annotations: write,
+    },
+    run(
+      "project:write",
+      (a: {
+        project_id: string;
+        base_version: number | null;
+        scenario?: string;
+        changes: ({ tool: BatchTool } & Record<string, unknown>)[];
+      }) =>
+        edit("apply_rail_changes", a, {
+          action: "batch",
+          ...inStage(a),
+          changes: a.changes.map(({ tool, ...fields }) => {
+            // Never trust the name alone: the schema already refused any other tool.
+            const action = BATCH_TOOLS[tool];
+            if (!action) throw new RailToolError(`${String(tool)} cannot be in a batch`);
+            return { ...fields, action };
+          }),
+        }),
     ),
   );
 

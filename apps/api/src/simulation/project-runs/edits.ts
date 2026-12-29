@@ -88,6 +88,8 @@ export interface RailwayDone {
   joined?: { joined: number; switches: number };
   /** New versions made for the stage worked in and the later ones (apps/web/src/features/scenarios/stages.ts). */
   versions?: { list: string; from: number | string; to: number | string; scenarios: string[] }[];
+  /** A batch: what each of its changes made, in order (apps/web/src/server/railEdit.ts `RailBatchMade`). */
+  items?: { action: string; made: number | string | null; made_ids?: number[] }[];
 }
 
 /** The existing railways on offer to take over (apps/web/src/server/railEdit.ts `RailExisting`). */
@@ -889,6 +891,7 @@ export class ProjectRunsEdits {
       ...(done.skipped ? { skipped: done.skipped } : {}),
       ...(done.joined ? { joined: done.joined } : {}),
       ...(done.versions && !unchanged ? { versions: done.versions } : {}),
+      ...(done.items ? { items: done.items } : {}),
       summary: done.summary,
       findings: done.findings,
       line_problems: done.line_problems,
