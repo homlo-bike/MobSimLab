@@ -34,8 +34,12 @@ export const FOLLOW_DELAY_MS = 30_000;
 /** How often the sweep looks for projects whose map data should follow their area, ms. */
 export const FOLLOW_SWEEP_MS = 60 * 60_000;
 
+/** When each follow timer of this process is due, ms since 1970. */
+const dueAt = new WeakMap<NodeJS.Timeout, number>();
+
 /**
- * Purpose: plan a project's follow in `inMs`, unless one is planned already. Only projects with a current
+ * Purpose: plan a project's follow in `inMs`, unless one is planned already as soon; a follow planned for later
+ * (the end of a grace) is planned sooner. Only projects with a current
  * OpenStreetMap import are followed. Never throws.
  */
 export async function planFollow(
@@ -49,9 +53,13 @@ export async function planFollow(
         AND status = 'done') AS has`.execute(host.db);
     if (!rows[0]?.has) return;
     const delay = Math.max(0, inMs);
+    // A follow planned soon (an area change, the sweep) takes the place of one planned later (the end of a grace):
+    // each follow plans the next grace's end again.
+    const soon = delay <= FOLLOW_DELAY_MS;
     if (host.jobs?.queued) {
       // A follow that runs does not count: a change made meanwhile, or the end of a grace it planned, needs another.
-      if (await host.jobs.waiting(FOLLOW_QUEUE, projectId)) return;
+      if (soon) await host.jobs.dropWaiting(FOLLOW_QUEUE, projectId);
+      else if (await host.jobs.waiting(FOLLOW_QUEUE, projectId)) return;
       await host.jobs.send(
         FOLLOW_QUEUE,
         { projectId },
@@ -59,12 +67,18 @@ export async function planFollow(
       );
       return;
     }
-    if (host.followTimers.has(projectId)) return;
+    const planned = host.followTimers.get(projectId);
+    if (planned) {
+      if ((dueAt.get(planned) ?? 0) <= Date.now() + delay) return;
+      clearTimeout(planned);
+      host.followTimers.delete(projectId);
+    }
     const t = setTimeout(() => {
       host.followTimers.delete(projectId);
       void inBackground(`map data of project ${projectId}`, () => follow(host, projectId));
     }, delay);
     t.unref();
+    dueAt.set(t, Date.now() + delay);
     host.followTimers.set(projectId, t);
   } catch (e) {
     host.log.warn(`Project ${projectId}: could not plan the map data's follow: ${String(e)}`);

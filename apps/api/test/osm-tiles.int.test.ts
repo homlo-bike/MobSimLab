@@ -221,6 +221,17 @@ describe("OpenStreetMap following the project area", () => {
     expect([...svc.followTimers.keys()]).toEqual([project]);
     clearTimeout(svc.followTimers.get(project));
     svc.followTimers.clear();
+    // A follow planned for the end of a grace is planned sooner when the area changes meanwhile.
+    await svc.planFollow(project, FREED_GRACE_MS);
+    const later = svc.followTimers.get(project);
+    await svc.planFollow(project);
+    const sooner = svc.followTimers.get(project);
+    expect(sooner).toBeDefined();
+    expect(sooner).not.toBe(later);
+    await svc.planFollow(project, FREED_GRACE_MS);
+    expect(svc.followTimers.get(project)).toBe(sooner);
+    clearTimeout(sooner);
+    svc.followTimers.clear();
     await setArea(square("a1", A), square("a2", B));
     expect(await projectsToFollow(svc)).toEqual([]);
     // An edit inside the tiles held: nothing is fetched, and the import records the area it now follows.

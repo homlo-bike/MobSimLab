@@ -298,3 +298,36 @@ describe("map data imports on the queues (ADR-0054)", () => {
     expect(notes).toEqual(["changed p1", "changed p2"]);
   });
 });
+
+describe("map data following the area on the queue (optional project area, phase 4.4)", () => {
+  /** A queue holding at most one follow per project, with when it is due. */
+  function followQueue() {
+    const planned = new Map<string, number>();
+    const log: string[] = [];
+    const q = {
+      queued: true,
+      send: async (spec: JobQueueSpec, data: { projectId: string }, o: { startAfterSeconds?: number }) => {
+        planned.set(data.projectId, o.startAfterSeconds ?? 0);
+        log.push(`send ${spec.name} ${o.startAfterSeconds ?? 0}`);
+        return "job";
+      },
+      waiting: async (_spec: JobQueueSpec, key: string) => planned.has(key),
+      dropWaiting: async (_spec: JobQueueSpec, key: string) => {
+        if (planned.delete(key)) log.push("drop");
+      },
+    };
+    return { q, planned, log };
+  }
+
+  it("plans a follow soon in place of one planned for the end of a grace, and never the other way", async () => {
+    const { q, planned, log } = followQueue();
+    const { x } = service(q, (sql) => (sql.includes("EXISTS") ? [{ has: true }] : []));
+    const s = x as unknown as { planFollow: (p: string, ms?: number) => Promise<void> };
+    await s.planFollow("p1", 24 * 3600_000);
+    await s.planFollow("p1");
+    expect(planned.get("p1")).toBe(30);
+    await s.planFollow("p1", 24 * 3600_000);
+    expect(planned.get("p1")).toBe(30);
+    expect(log).toEqual(["send map-data-follow 86400", "drop", "send map-data-follow 30"]);
+  });
+});
