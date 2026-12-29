@@ -348,6 +348,8 @@ jobs:
         env:
           MOBSIMLAB_IMAGE: mobsimlab:ci
           MOBSIMLAB_PUBLIC_URL: http://localhost:8080
+          # Without a named first Owner MobSimLab refuses to start in setup mode (security review M1).
+          MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL: owner@example.org
         run: |
           deploy/scripts/init-secrets
           docker compose up -d --no-build
@@ -388,6 +390,8 @@ jobs:
         env:
           MOBSIMLAB_IMAGE: mobsimlab:ci
           MOBSIMLAB_PUBLIC_URL: http://localhost:8080
+          # Without a named first Owner MobSimLab refuses to start in setup mode (security review M1).
+          MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL: owner@example.org
         run: docker compose logs --no-color
       - name: SBOM (CycloneDX)
         uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
