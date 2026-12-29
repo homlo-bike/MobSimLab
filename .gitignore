@@ -33,3 +33,4 @@ apps/web/playwright-report/
 
 # deploy/scripts/update: database backups, logs and status
 /data/
+apps/web/public/third-party-licenses.txt

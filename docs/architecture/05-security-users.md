@@ -124,7 +124,7 @@ All external calls go through the `gateway` module (ADR-0017):
 
 ### 3.9 Container and host hardening
 
-Non-root user, read-only root filesystem, `cap_drop: ALL`, `no-new-privileges`, resource limits, no Docker socket mount, DB not published, tool-runner sandboxed (see 3.3).
+Non-root user, read-only root filesystem, `cap_drop: ALL`, `no-new-privileges`, resource limits, no Docker socket mount, DB not published, tool-runner sandboxed (see 3.3). The same rules apply to both containers of the image, `mobsimlab` and the simulation worker `mobsimlab-worker`, each with a CPU and memory limit of its own, so a large run cannot take the API's memory (ADR-0003).
 
 ### 3.10 Privacy
 

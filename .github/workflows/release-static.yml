@@ -38,7 +38,9 @@ jobs:
         env:
           MOBSIMLAB_BUILD: ${{ github.ref_name }}
         run: |
+          mkdir -p apps/web/public && tools/license-gate/third-party.sh apps/web/public/third-party-licenses.txt
           pnpm build:static
+          test -f apps/web/dist-static/third-party-licenses.txt
           test -f apps/web/dist-static/index.html
           test -f apps/web/dist-static/_headers
           test -f apps/web/dist-static/tools/add-projects.mjs

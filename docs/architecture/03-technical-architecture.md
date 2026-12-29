@@ -146,47 +146,22 @@ The map is the root view. Panels are dockable side sheets and a bottom drawer (t
 
 ## 7. Deployment architecture
 
-### 7.1 Compose layout (planned, not yet code)
+### 7.1 Compose layout
 
-```yaml
-# compose.yaml (sketch for review)
-services:
-  mobsimlab:
-    image: ghcr.io/homlo-bike/mobsimlab:${MOBSIMLAB_VERSION}
-    container_name: mobsimlab
-    ports: ["8080:8080"]
-    environment:
-      MOBSIMLAB_PUBLIC_URL: ${MOBSIMLAB_PUBLIC_URL}
-      MOBSIMLAB_SIM_WORKERS: "2"
-      MOBSIMLAB_DB_HOST: mobsimlab-db
-    secrets: [db_password, db_admin_password]   # db_admin_password: creates the roles and database on first start
-    volumes: ["mobsimlab-data:/data"]
-    depends_on: { postgres: { condition: service_healthy } }
-    read_only: true
-    tmpfs: ["/tmp"]
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-    user: "10001:10001"
-    healthcheck: { test: ["CMD", "/app/bin/healthcheck"], interval: 30s }
-    deploy: { resources: { limits: { cpus: "6", memory: 24g } } }
+[`compose.yaml`](../../compose.yaml) is the layout; [`.env.example`](../../.env.example) explains every setting. It has
+three services (ADR-0003, amended 2026-12-29):
 
-  postgres:
-    image: postgis/postgis:16-3.4
-    container_name: postgres
-    environment:
-      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
-    secrets: [db_admin_password]
-    volumes: ["pgdata:/var/lib/postgresql/data"]
-    # no host port published
-    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 10s }
+| Service | What runs there | Limits |
+| --- | --- | --- |
+| `mobsimlab` | The pages and the API on port 8080 (published on `MOBSIMLAB_BIND`, default `127.0.0.1`), the background jobs process (ADR-0054), the migrations at start, and the tool-runner's child processes | `MOBSIMLAB_CPUS` (4), `MOBSIMLAB_MEMORY` (8g), `/tmp` of `MOBSIMLAB_TMP_SIZE` |
+| `mobsimlab-worker` | The same image with `/app/venv/bin/mobsim-worker` as its entry point: `MOBSIMLAB_SIM_WORKERS` simulation processes taking runs from the queue (ADR-0023) | `MOBSIMLAB_WORKER_CPUS` (4), `MOBSIMLAB_WORKER_MEMORY` (8g), `/tmp` of `MOBSIMLAB_WORKER_TMP_SIZE` |
+| `postgres` | PostgreSQL with PostGIS (`imresamu/postgis`, pinned by digest), not published on the host | Memory settings `MOBSIMLAB_PG_*` |
 
-secrets:   # created by `deploy/scripts/init-secrets` with a random value
-  db_password:       { file: ./deploy/secrets/db_password }         # MobSimLab's three roles
-  db_admin_password: { file: ./deploy/secrets/db_admin_password }   # PostgreSQL's superuser
-  # master_key and session_secret: optional, used only when provided as Docker secrets
-
-volumes: { pgdata: {}, mobsimlab-data: {} }
-```
+The image is `ghcr.io/homlo-bike/mobsimlab:${MOBSIMLAB_VERSION}` (no `latest` tag), or the local build that
+`deploy/scripts/update` sets as `MOBSIMLAB_IMAGE`. Both MobSimLab services run as user `10001` with a read-only root
+filesystem, `cap_drop: [ALL]` and `no-new-privileges`. The database passwords are Docker secrets from
+`deploy/secrets` (`db_password`, and `db_admin_password` to create the roles and the database on the first start);
+`master_key` and `session_secret` are optional secrets. Volumes: `mobsimlab-data` (`/data`) and the database's.
 
 Rules:
 - The app **refuses to start** if a secret is missing, too short, or equals a known example value. There are no default passwords.
@@ -194,14 +169,14 @@ Rules:
 - Image is multi-stage: build stages for the SPA, NestJS, Rust wheel, LOOM; runtime on Debian slim with SUMO from the official Eclipse SUMO packages, Python venv, jlink JRE. Target size ≤ 2 GB (SUMO + JRE + GDAL dominate).
 - Images are signed (cosign) and published with a CycloneDX SBOM.
 
-### 7.2 Process model inside `mobsimlab`
+### 7.2 Process model inside `mobsimlab` and `mobsimlab-worker`
 
 ```mermaid
 flowchart TB
   S6["s6-overlay (PID 1)"] --> M["oneshot: migrate DB<br/>(migrator role)"]
   M --> API["longrun: api (node)"]
   M --> JB["longrun: jobs (node, nice 5): background jobs from pg-boss queues (ADR-0054)"]
-  M --> WK["longrun: sim-worker × N (python)"]
+  W["mobsimlab-worker container"] --> WK["sim-worker × N (python, MOBSIMLAB_SIM_WORKERS)"]
   S6 --> LOG["longrun: log collector"]
   API -. spawns on demand .-> TR["tool-runner jobs<br/>(sandboxed child processes)"]
 ```

@@ -300,6 +300,8 @@ jobs:
           (cd worker && uv sync --frozen --no-dev --extra sim --extra demand && uv pip install pip-licenses && \
            uv run --no-sync pip-licenses --format=json > ../py.json)
       - run: python3 tools/license-gate/license_gate.py --npm npm.json --cargo cargo.json --python py.json
+      - name: Third-party licence texts (shipped as THIRD_PARTY_LICENSES.txt)
+        run: tools/license-gate/third-party.sh THIRD_PARTY_LICENSES.txt && test -s THIRD_PARTY_LICENSES.txt
 
   secrets-scan:
     name: Secret scan (gitleaks)

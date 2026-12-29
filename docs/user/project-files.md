@@ -43,6 +43,13 @@ formats are upgraded as they are opened.
 During the beta, [examples/projects](../../examples/projects/README.md) holds a test project to open this way: a tram
 and bus network for Damascus.
 
+## Deleted projects
+
+A project you delete moves to the bin. Its Owner finds it under **Bin** on the projects page, with the date it will be
+removed for good, and brings it back with **Restore**; it then shows again where it was (under **Archived** if it was
+archived). A project stays in the bin for 30 days and is then removed for good, so save it as a `.mslab` file first if
+you may want it later.
+
 ## Safety
 
 Files are checked before anything is saved: every file inside must match the checksum in the manifest and the

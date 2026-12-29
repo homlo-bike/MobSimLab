@@ -54,7 +54,7 @@ import type { Project } from "../src/projects/api";
 import { calculatedKey } from "../src/projects/calculatedDoc";
 import { forgetAnswers, rememberAnswer } from "../src/projects/keptAnswers";
 import type { Me } from "../src/session/api";
-import { APP_BUILD, APP_VERSION } from "../src/shell/about";
+import { APP_BUILD, APP_VERSION, sourceUrl } from "../src/shell/about";
 import { parseRoute, routePath } from "../src/shell/route";
 import { resetStaleToken, watchStaleToken } from "../src/session/staleToken";
 import { wantPopulation } from "../src/workspace/linkFocus";
@@ -255,8 +255,9 @@ describe("sign-in page", () => {
     // release tags are fetched (apps/api/src/shared/buildVersion.ts), so the test passes in either.
     expect(APP_VERSION).toMatch(/^\d+\.\d+\.\d+/);
     expect(within(dlg).getByText(APP_VERSION, { exact: false }).textContent).toContain(`build ${APP_BUILD}`);
+    // The source of this build: its commit or tag (sourceUrl, tested in aboutSource.test.ts).
     expect(within(dlg).getByRole("link", { name: "Source on GitHub" }).getAttribute("href")).toBe(
-      "https://github.com/homlo-bike/MobSimLab",
+      sourceUrl(APP_VERSION, APP_BUILD),
     );
   });
 });
