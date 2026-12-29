@@ -1,0 +1,249 @@
+#!/usr/bin/env bash
+# Keeps a MobSimLab instance run with Docker Compose from this checkout on the latest main, without updating while
+# people, agents or simulation runs are at work. Runs until stopped: every MOBSIMLAB_AUTO_UPDATE_CHECK_MINUTES it
+# fetches origin/main and, when the mobsimlab container runs another commit, updates with deploy/scripts/update
+# (build, database backup, switch, health check, previous image back on failure). docs/user/auto-update.md says how
+# to start it and keep it running.
+#
+# Usage, from the folder with compose.yaml and .env (or with MOBSIMLAB_UPDATE_ROOT set to it):
+#   deploy/scripts/auto-update
+# One line per check goes to data/updates/auto-update.log (moved to auto-update.log.1 past 1 MB).
+#
+# When it holds an update:
+#   - data/updates/PAUSE exists: no update at all until it is removed.
+#   - a simulation run is queued or running (simulation.run.status), an OSM or DEM import is queued or running
+#     (geo.import.status) or a background job is active (pgboss.job.state: population, map data, street tiles and
+#     the like): an update restarts the app, which stops them, and Resume starts a run's step again from the
+#     beginning. Held for as long as one is open, with no time limit. deploy/scripts/update checks this again right
+#     before the switch (MOBSIMLAB_UPDATE_HOLD_FOR_RUNS=1), after its build and backup, and ends with status "held"
+#     when one opened meanwhile.
+#   - someone is busy: in the last MOBSIMLAB_AUTO_UPDATE_QUIET_MINUTES a project was saved (project.project.updated_at),
+#     a person used the app (iam.session.last_seen_at; an open tab that polls counts) or an agent called /mcp
+#     (agent.connection.last_used_at). Held until it has been quiet that long, but at most
+#     MOBSIMLAB_UPDATE_MAX_WAIT_HOURS: agents can save around the clock, and after that the update goes ahead (open
+#     pages get the reload notice), though still never during an open run. The hold start is kept in data/updates/held-since and cleared once the instance
+#     is up to date and after every update, whether it worked or not.
+#   - the check of the database fails: counted as busy and as an open run, so it holds rather than update blindly.
+# While held it checks again every MOBSIMLAB_AUTO_UPDATE_RETRY_MINUTES.
+# When quiet, or when the wait on busy people is over, the new image is built first (the same name, commit and build label as deploy/scripts/update, which
+# then reuses it), and the check runs again after the build: a build takes long, and the switch only starts if
+# it is still quiet (or, past the wait limit, still without open runs). The old container's log is saved to data/logs/ before the update recreates it.
+#
+# Settings (environment variables, all optional):
+#   MOBSIMLAB_UPDATE_ROOT                 the folder with compose.yaml and .env (default: two folders above this script)
+#   MOBSIMLAB_AUTO_UPDATE_CHECK_MINUTES   time between checks (default 60, at least 1)
+#   MOBSIMLAB_AUTO_UPDATE_RETRY_MINUTES   time between checks while an update is held or a build failed (default 10,
+#                                         at least 1)
+#   MOBSIMLAB_AUTO_UPDATE_QUIET_MINUTES   how long nobody may have been busy before an update (default 30)
+#   MOBSIMLAB_UPDATE_MAX_WAIT_HOURS       how long an update waits on busy people and agents before it goes ahead
+#                                         (default 6; open runs hold it with no limit)
+#   MOBSIMLAB_UPDATE_BUILD_MINUTES        longest the build before the switch may take (default 120, as for
+#                                         deploy/scripts/update; at least 1)
+#   MOBSIMLAB_AUTO_UPDATE_ONCE            1: make one check and end instead of waiting for the next (for tests and
+#                                         for running it from a scheduler such as cron or a systemd timer)
+
+# The whole script is one function that bash reads before running it, so the file can be replaced while it runs.
+main() {
+  cd "${MOBSIMLAB_UPDATE_ROOT:-$(dirname "$0")/../..}" || exit 1
+  check_min=$(setting "${MOBSIMLAB_AUTO_UPDATE_CHECK_MINUTES:-}" 60 1)
+  retry_min=$(setting "${MOBSIMLAB_AUTO_UPDATE_RETRY_MINUTES:-}" 10 1)
+  quiet_min=$(setting "${MOBSIMLAB_AUTO_UPDATE_QUIET_MINUTES:-}" 30 0)
+  max_wait_h=$(setting "${MOBSIMLAB_UPDATE_MAX_WAIT_HOURS:-}" 6 0)
+  build_min=$(setting "${MOBSIMLAB_UPDATE_BUILD_MINUTES:-}" 120 1)
+  once=${MOBSIMLAB_AUTO_UPDATE_ONCE:-0}
+  # Docker installed for one user only (as on a Webtop) is often in ~/.local/bin, which a login session's
+  # autostart does not always put on PATH. Added after the system's own folders, never before them.
+  command -v docker >/dev/null 2>&1 || PATH="$PATH:$HOME/.local/bin"
+  mkdir -p data/updates
+  LOG=data/updates/auto-update.log
+  HELD=data/updates/held-since
+  PAUSE=data/updates/PAUSE
+  # One auto-update at a time (say one in tmux and one from a systemd timer).
+  if command -v flock >/dev/null 2>&1; then
+    exec 7>data/updates/.auto-update.lock
+    if ! flock -n 7; then
+      log "start: another auto-update is running, this one ends"
+      exit 0
+    fi
+  fi
+
+  while true; do
+    check
+    wait_minutes "$next_wait"
+  done
+}
+
+# A whole number of minutes or hours from the environment ($1), or the default ($2) when unset, not a whole number
+# or below the least allowed ($3). Some of these go into SQL, so nothing else may pass.
+setting() {
+  if [[ "$1" =~ ^[0-9]{1,6}$ ]] && [ "$((10#$1))" -ge "$3" ]; then echo "$((10#$1))"; else echo "$2"; fi
+}
+
+log() {
+  [ -f "$LOG" ] && [ "$(stat -c %s "$LOG" 2>/dev/null || wc -c <"$LOG")" -gt 1048576 ] && mv -f "$LOG" "$LOG.1"
+  echo "$(date -u +%FT%TZ) $*" >>"$LOG"
+}
+
+wait_minutes() {
+  [ "$once" = 1 ] && exit 0
+  sleep "$(($1 * 60))"
+}
+
+# Sets busy (a number, 0 = quiet), runs (open simulation runs, imports and background jobs) and busy_why (what was
+# seen). A failed query sets busy=1 and runs=1, so a check that cannot see the database holds the update. psql's
+# warnings go to the log line only, never into the answer.
+check_busy() {
+  local out err
+  err=$(mktemp)
+  if out=$(timeout 60 docker compose exec -T postgres psql -U postgres -d mobsimlab -v ON_ERROR_STOP=1 -AtqF ' ' \
+             2>"$err" <<SQL
+select (select count(*) from project.project where updated_at > now() - interval '$quiet_min minutes'),
+       (select count(*) from iam.session where revoked_at is null and last_seen_at > now() - interval '$quiet_min minutes'),
+       (select count(*) from agent.connection where last_used_at > now() - interval '$quiet_min minutes'),
+       (select count(*) from simulation.run where status in ('queued', 'running')),
+       (select count(*) from geo.import where status in ('queued', 'running')),
+       case when to_regclass('pgboss.job') is null then 0 else
+         (xpath('/row/n/text()', query_to_xml('select count(*) as n from pgboss.job where state = ''active''',
+                                             false, true, '')))[1]::text::int end;
+SQL
+           ) && [[ "$out" =~ ^([0-9]+)\ ([0-9]+)\ ([0-9]+)\ ([0-9]+)\ ([0-9]+)\ ([0-9]+)$ ]]; then
+    runs=$((BASH_REMATCH[4] + BASH_REMATCH[5] + BASH_REMATCH[6]))
+    busy=$((BASH_REMATCH[1] + BASH_REMATCH[2] + BASH_REMATCH[3] + runs))
+    busy_why="${BASH_REMATCH[1]} projects saved, ${BASH_REMATCH[2]} people active, ${BASH_REMATCH[3]} agents calling /mcp in $quiet_min min, ${BASH_REMATCH[4]} runs, ${BASH_REMATCH[5]} imports and ${BASH_REMATCH[6]} background jobs open"
+  else
+    busy=1
+    runs=1
+    busy_why="busy check failed, counted as busy: $(printf '%s %s' "$out" "$(cat "$err")" | tr '\n' ' ' | cut -c1-200)"
+  fi
+  rm -f "$err"
+}
+
+# Builds mobsimlab:main-<commit> as deploy/scripts/update does, unless it is already built from that commit.
+prebuild() {
+  local sha=$1 short described image src ok=1
+  short=$(git rev-parse --short=7 "$sha")
+  described=$(git describe --tags --always --match 'v*' "$sha")
+  image="mobsimlab:main-$short"
+  [ "$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image" 2>/dev/null)" = "$described" ] && return 0
+  src=$(mktemp -d)
+  git archive "$sha" | tar -x -C "$src" \
+    && timeout "${build_min}m" docker build --network host -f "$src/deploy/Dockerfile" \
+         --build-arg MOBSIMLAB_BUILD="$described" -t "$image" "$src" >"data/updates/prebuild-$short.log" 2>&1 && ok=0
+  rm -rf "$src"
+  return $ok
+}
+
+# True while deploy/scripts/update holds its lock. Its status file alone is not enough: an update killed by a reboot
+# or the OOM killer leaves it on "running" for good.
+update_running() {
+  if command -v flock >/dev/null 2>&1; then
+    ! flock -n data/updates/.lock true 2>/dev/null
+  else
+    grep -q '^running' data/updates/status 2>/dev/null
+  fi
+}
+
+# The hold start in seconds since 1970, rewritten as now when the file is missing or holds anything but a number.
+held_since() {
+  local t
+  t=$(cat "$HELD" 2>/dev/null)
+  if ! [[ "$t" =~ ^[0-9]{1,12}$ ]]; then
+    t=$(date +%s)
+    echo "$t" >"$HELD"
+  fi
+  echo "$t"
+}
+
+# Runs deploy/scripts/update, which checks for open runs again just before its switch. Sets next_wait when that
+# check held the switch.
+run_update() {
+  local cid old
+  cid=$(docker compose ps -q mobsimlab 2>/dev/null)
+  old=$([ -n "$cid" ] && docker inspect -f '{{.Config.Image}}' "$cid" 2>/dev/null | tr ':/' '--')
+  mkdir -p data/logs
+  [ -n "$cid" ] && (umask 077 && docker logs "$cid" >"data/logs/container-${old:-unknown}-$(date -u +%Y%m%dT%H%M%SZ).log" 2>&1)
+  MOBSIMLAB_UPDATE_HOLD_FOR_RUNS=1 deploy/scripts/update >/dev/null 2>&1
+  log "update ended: $(head -1 data/updates/status 2>/dev/null)"
+  if grep -q '^held' data/updates/status 2>/dev/null; then
+    held_since >/dev/null
+    next_wait=$retry_min
+  else
+    rm -f "$HELD"
+  fi
+}
+
+# One check. Sets next_wait, the minutes until the next one.
+check() {
+  local want sha cid rev have held_h forced=0
+  next_wait=$check_min
+  if ! timeout 120 git fetch -q origin main 2>/dev/null; then
+    log "check: git fetch failed"
+    return
+  fi
+  want=$(git rev-parse --short=7 origin/main)
+  sha=$(git rev-parse origin/main)
+  cid=$(docker compose ps -q mobsimlab 2>/dev/null)
+  rev=$([ -n "$cid" ] && docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$cid" 2>/dev/null)
+  # The label is git describe's output (v2026.12.4-alpha-12-g1a2b3c4, or a bare commit before the first tag).
+  have=$(git rev-parse --short=7 --verify -q "${rev##*-g}^{commit}" 2>/dev/null \
+    || git rev-parse --short=7 --verify -q "$rev^{commit}" 2>/dev/null || echo unknown)
+  check_busy
+  held_h=0
+  if [ "$have" != "$want" ] && [ "$busy" != 0 ] && [ ! -e "$PAUSE" ]; then
+    held_h=$((($(date +%s) - $(held_since)) / 3600))
+  fi
+  if [ "$have" = "$want" ]; then
+    rm -f "$HELD"
+    log "check: up to date ($want)"
+    return
+  elif [ -e "$PAUSE" ]; then
+    log "check: main $want, running $have; paused ($PAUSE)"
+    next_wait=$retry_min
+    return
+  elif [ "$runs" != 0 ]; then
+    log "check: main $want, running $have; paused, a run, import or job is open ($busy_why; held $held_h h, no limit while one is open)"
+    next_wait=$retry_min
+    return
+  elif [ "$busy" != 0 ] && [ "$held_h" -lt "$max_wait_h" ]; then
+    log "check: main $want, running $have; paused, someone is working ($busy_why; held $held_h h of $max_wait_h)"
+    next_wait=$retry_min
+    return
+  elif update_running; then
+    log "check: main $want, running $have; an update is already running, skipped"
+    return
+  elif [ "$busy" != 0 ]; then
+    forced=1
+    log "check: main $want, running $have; held $held_h h, going ahead although busy ($busy_why), building $want before the switch"
+  else
+    log "check: main $want, running $have; quiet ($busy_why), building $want before the switch"
+  fi
+  if ! prebuild "$sha"; then
+    log "check: building $want failed (data/updates/prebuild-$want.log); trying again in $retry_min min"
+    next_wait=$retry_min
+    return
+  fi
+  check_busy
+  if [ -e "$PAUSE" ]; then
+    log "check: built $want; paused ($PAUSE) before the switch"
+    next_wait=$retry_min
+  elif [ "$runs" != 0 ]; then
+    held_since >/dev/null
+    log "check: built $want; a run, import or job opened during the build ($busy_why), holding the switch"
+    next_wait=$retry_min
+  elif [ "$busy" != 0 ] && [ "$forced" = 0 ]; then
+    held_since >/dev/null
+    log "check: built $want; someone started working during the build ($busy_why), holding the switch"
+    next_wait=$retry_min
+  elif timeout 120 git fetch -q origin main 2>/dev/null && [ "$(git rev-parse --short=7 origin/main)" != "$want" ]; then
+    log "check: built $want, but main moved on meanwhile; checking again in $retry_min min"
+    next_wait=$retry_min
+  elif [ "$forced" = 1 ]; then
+    log "check: built $want, no run open; updating to $want although busy ($busy_why)"
+    run_update
+  else
+    log "check: still quiet after the build ($busy_why); updating to $want"
+    run_update
+  fi
+}
+
+main "$@"; exit

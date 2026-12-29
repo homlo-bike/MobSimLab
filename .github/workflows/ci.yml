@@ -41,6 +41,14 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.7 -color
 
+  deploy-scripts:
+    name: Deploy scripts (auto-update)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: shellcheck -S warning deploy/scripts/auto-update deploy/scripts/test-auto-update
+      - run: deploy/scripts/test-auto-update
+
   node:
     name: Web and API (lint, typecheck, test, build)
     runs-on: ubuntu-24.04
