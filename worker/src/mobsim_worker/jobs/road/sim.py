@@ -819,9 +819,12 @@ def read_conflicts(
         lines = {line_of[v] for v in (ego, foe) if v in line_of}
         if lines:
             with_lines += 1
-        for name in {tram_of[v] for v in (ego, foe) if tram_of and v in tram_of}:
+        # Ego's line first: a set of names would give the keys in hash order, another in each process.
+        for name in dict.fromkeys(tram_of[v] for v in (ego, foe) if tram_of and v in tram_of):
             by_tram_line[name] = by_tram_line.get(name, 0) + 1
-        place = locate(lon, lat)
+        # SUMO writes a measure's position as nan or inf when it has none (with --device.ssm.geo): the
+        # conflict counts, but there is no place to show it at.
+        place = locate(lon, lat) if math.isfinite(lon) and math.isfinite(lat) else None
         if place is None:
             continue
         key = f"{place.kind}:{place.key}"
