@@ -97,7 +97,9 @@ export function ViewSwitch<T extends string>({
       ref={strip}
       className="scroll-fade shrink-0 overflow-x-auto overscroll-x-contain px-4 pt-3 pb-2 md:px-5 md:pt-5"
     >
-      <div className="seg w-max min-w-full" role="tablist" aria-label={label}>
+      {/* As wide as the panel: a long label ("Demand zones") wraps onto two lines rather than being cut off at the
+          edge; the strip scrolls only when a single word is still too wide. */}
+      <div className="seg w-fit min-w-full" role="tablist" aria-label={label}>
         {views.map((v) => (
           <button
             key={v.id}
@@ -107,7 +109,11 @@ export function ViewSwitch<T extends string>({
             aria-disabled={v.disabled ? true : undefined}
             aria-description={v.disabled}
             data-hover-label={v.disabled}
-            className={v.disabled ? "opacity-50" : undefined}
+            className={
+              v.disabled
+                ? "flex-auto leading-tight whitespace-normal opacity-50"
+                : "flex-auto leading-tight whitespace-normal"
+            }
             onClick={() => !v.disabled && onChoose(v.id)}
           >
             {v.label}
