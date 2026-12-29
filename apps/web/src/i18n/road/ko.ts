@@ -290,6 +290,8 @@ export const roadKo = {
   "road.note.tramsStopped": "트램: 철도가 계속할 수 없었습니다({why}). 실행은 트램 없이 계속되었습니다.",
   "road.note.tramsRestarted":
     "트램: 이 피크 전에 철도가 교착되었습니다({why}). 용량 기간처럼 피크 자체의 운행만으로 트램을 새로 시작했습니다.",
+  "road.note.resumed":
+    "재개됨: 이 피크는 일시 정지된 뒤 마지막으로 저장된 지점부터 이어서 실행되어, 일시 정지하지 않은 실행과 수치가 약간 다를 수 있습니다.",
   "road.replay.pick.vehicle": "차량",
   "road.replay.pick.station": "역",
   "road.replay.pick.choose": "어느 것인가요?",

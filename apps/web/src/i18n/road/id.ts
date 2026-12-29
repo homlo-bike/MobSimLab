@@ -296,6 +296,8 @@ export const roadId = {
   "road.note.tramsStopped": "Trem: rel tidak dapat melanjutkan ({why}); simulasi berlanjut tanpa trem.",
   "road.note.tramsRestarted":
     "Trem: rel terkunci sebelum puncak ini ({why}); tremnya dimulai ulang dengan layanan puncak itu sendiri, seperti periode kapasitas.",
+  "road.note.resumed":
+    "Dilanjutkan: puncak ini dijeda lalu berlanjut dari titik terakhir yang disimpan, jadi angkanya bisa sedikit berbeda dari jalannya tanpa jeda.",
   "road.replay.pick.vehicle": "Kendaraan",
   "road.replay.pick.station": "Stasiun",
   "road.replay.pick.choose": "Yang mana?",

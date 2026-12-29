@@ -307,6 +307,8 @@ export const roadUz = {
     "Tramvaylar: temir yo‘l davom eta olmadi ({why}); ishga tushirish ularsiz davom etdi.",
   "road.note.tramsRestarted":
     "Tramvaylar: temir yo‘l bu cho‘qqidan oldin tiqilib qoldi ({why}); uning tramvaylari o‘tkazish davri kabi faqat cho‘qqining o‘z qatnovi bilan qaytadan boshlandi.",
+  "road.note.resumed":
+    "Davom ettirildi: bu cho‘qqi to‘xtatib qo‘yilgan va oxirgi saqlangan nuqtadan davom etgan, shuning uchun uning raqamlari to‘xtatilmagan ishga tushirishdan biroz farq qilishi mumkin.",
   "road.replay.pick.vehicle": "Transport vositasi",
   "road.replay.pick.station": "Bekat",
   "road.replay.pick.choose": "Qaysi biri?",

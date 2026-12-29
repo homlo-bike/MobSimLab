@@ -298,6 +298,8 @@ export const roadEn = {
   "road.note.tramsStopped": "Trams: the railway could not go on ({why}); the run went on without them.",
   "road.note.tramsRestarted":
     "Trams: the railway locked up before this peak ({why}); its trams started afresh with the peak's own service, as a capacity period does.",
+  "road.note.resumed":
+    "Resumed: this peak was paused and went on from its last saved point, so its numbers can differ slightly from a run that was not paused.",
   "road.replay.pick.vehicle": "Vehicle",
   "road.replay.pick.station": "Station",
   "road.replay.pick.choose": "Which one?",

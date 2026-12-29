@@ -24,7 +24,7 @@ from mobsim_worker import __version__
 from mobsim_worker.config import ConfigError, WorkerConfig, load_config
 from mobsim_worker.logsink import DatabaseSink, redact_event
 from mobsim_worker.queue import Queue
-from mobsim_worker.runner import StopSignal, process
+from mobsim_worker.runner import StopSignal, process, sweep_checkpoints
 
 #: Seconds to wait when the queue is empty.
 IDLE_WAIT_S = 2.0
@@ -68,11 +68,23 @@ def work(
     # Until the run queue is known to exist, ask for it without touching it (see Queue.ready).
     waiting = True
     told = False
+    swept = False
+    checkpoints = cfg.data_dir / "checkpoints"
     while not stop.is_set():
         try:
             with connector(cfg) as conn:
                 queue = Queue(conn)
                 backoff = 1.0
+                if not swept:
+                    swept = True
+                    try:
+                        gone = sweep_checkpoints(conn, checkpoints)
+                        if gone:
+                            log.info("old checkpoints removed", runs=gone)
+                    except (psycopg.Error, OSError) as e:
+                        log.warning(
+                            "old checkpoints not removed", error=str(e).splitlines()[0] if str(e) else ""
+                        )
                 while not stop.is_set():
                     try:
                         if waiting and not queue.ready():
@@ -91,7 +103,7 @@ def work(
                     if job is None:
                         stop.wait(IDLE_WAIT_S)
                         continue
-                    process(conn, queue, job, stop)
+                    process(conn, queue, job, stop, checkpoints=checkpoints)
         except psycopg.OperationalError as e:
             log.warning(
                 "database not reachable", error=str(e).splitlines()[0] if str(e) else "", retry_s=backoff

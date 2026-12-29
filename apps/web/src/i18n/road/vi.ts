@@ -294,6 +294,8 @@ export const roadVi = {
     "Tàu điện: đường sắt không thể tiếp tục ({why}); lần chạy tiếp tục mà không có chúng.",
   "road.note.tramsRestarted":
     "Tàu điện: đường sắt bị kẹt trước giờ cao điểm này ({why}); tàu điện của nó bắt đầu lại chỉ với dịch vụ của giờ cao điểm, như một giai đoạn năng lực.",
+  "road.note.resumed":
+    "Đã tiếp tục: giờ cao điểm này bị tạm dừng rồi chạy tiếp từ điểm lưu cuối cùng, nên số liệu có thể hơi khác so với lần chạy không tạm dừng.",
   "road.replay.pick.vehicle": "Phương tiện",
   "road.replay.pick.station": "Ga",
   "road.replay.pick.choose": "Cái nào?",

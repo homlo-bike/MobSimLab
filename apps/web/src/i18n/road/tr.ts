@@ -297,6 +297,8 @@ export const roadTr = {
   "road.note.tramsStopped": "Tramvaylar: demiryolu devam edemedi ({why}); çalıştırma onlarsız sürdü.",
   "road.note.tramsRestarted":
     "Tramvaylar: demiryolu bu zirveden önce kilitlendi ({why}); tramvayları, bir kapasite dönemi gibi yalnızca zirvenin kendi seferleriyle yeniden başladı.",
+  "road.note.resumed":
+    "Sürdürüldü: bu zirve duraklatıldı ve son kaydedilen noktadan devam etti, bu yüzden sayıları duraklatılmamış bir çalıştırmadan biraz farklı olabilir.",
   "road.replay.pick.vehicle": "Araç",
   "road.replay.pick.station": "İstasyon",
   "road.replay.pick.choose": "Hangisi?",

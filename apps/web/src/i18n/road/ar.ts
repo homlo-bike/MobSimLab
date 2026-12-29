@@ -296,6 +296,8 @@ export const roadAr = {
   "road.note.tramsStopped": "الترام: لم تتمكن السكة الحديدية من المتابعة ({why})؛ استمر التشغيل بدونه.",
   "road.note.tramsRestarted":
     "الترام: توقفت السكة الحديدية قبل ذروة هذه ({why})؛ بدأ الترام من جديد بخدمة الذروة وحدها، كما في فترة السعة.",
+  "road.note.resumed":
+    "استؤنف: أُوقفت هذه الذروة مؤقتًا ثم تابعت من آخر نقطة محفوظة، لذا قد تختلف أرقامها قليلًا عن تشغيل لم يُوقف.",
   "road.replay.pick.vehicle": "مركبة",
   "road.replay.pick.station": "محطة",
   "road.replay.pick.choose": "أيّها؟",
