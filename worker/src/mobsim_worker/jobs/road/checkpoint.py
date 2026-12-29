@@ -22,7 +22,8 @@ What a saved state does not carry, and how it comes back:
 * a vehicle's speed set by the run (``vehicle.setSpeed``): set again by the hook that set it;
 * the rail kernel of the trams (``mobsim_kernels.StreetCoSim``), which cannot be saved: every call that
   changes it is recorded (``KernelLog``) and played again on a kernel made afresh, which then is where it
-  was, as the kernel is deterministic;
+  was, as the kernel is deterministic (the trams it handed to SUMO, waiting at their portal included, are
+  in SUMO's state);
 * encounters SUMO's SSM device was following at the checkpoint: lost (conflicts that ended before it are
   kept).
 
@@ -90,9 +91,11 @@ def fingerprint(paths: Iterable[str], workdir: str, extra: Any = None) -> str:
 
     A checkpoint is loaded only into a run whose files hash the same, so a resumed run never goes on from a
     state of other streets or other vehicles. The run's folder is new each time (a temporary one): where the
-    files name it, it is left out of the hash.
+    files name it, it is left out of the hash. SUMO's version and the road code are in it too, so a run
+    resumed after an update starts its peak over rather than load a state or trackers of other code.
     """
     h = hashlib.sha256()
+    h.update(_code_version().encode())
     here = os.path.abspath(workdir).encode()
     for p in sorted(set(paths)):
         h.update(os.path.relpath(p, workdir).encode())
@@ -102,6 +105,23 @@ def fingerprint(paths: Iterable[str], workdir: str, extra: Any = None) -> str:
         except FileNotFoundError:
             h.update(b"-")
     h.update(repr(extra).encode())
+    return h.hexdigest()
+
+
+def _code_version() -> str:
+    """SUMO's version and a hash of the road job's code (this folder's modules)."""
+    import importlib.metadata  # noqa: PLC0415
+
+    h = hashlib.sha256()
+    try:
+        h.update(importlib.metadata.version("libsumo").encode())
+    except importlib.metadata.PackageNotFoundError:
+        h.update(b"no libsumo")
+    here = os.path.dirname(os.path.abspath(__file__))
+    for name in sorted(os.listdir(here)):
+        if name.endswith(".py"):
+            with open(os.path.join(here, name), "rb") as f:
+                h.update(name.encode() + b"\0" + f.read())
     return h.hexdigest()
 
 
@@ -286,8 +306,19 @@ class Store:
         self.fingerprint = ""
 
     def stage_dir(self, stage: str) -> str:
-        """The folder of a stage's checkpoint."""
-        return os.path.join(self.folder, re.sub(r"[^a-z0-9_]", "_", stage.lower()))
+        """The folder of a stage's checkpoint.
+
+        A stop between the two renames of ``save`` leaves no such folder, but a whole ``.new`` or ``.old``
+        one (with its ``done`` file): it is put back first.
+        """
+        d = os.path.join(self.folder, re.sub(r"[^a-z0-9_]", "_", stage.lower()))
+        if not os.path.exists(d):
+            for left in (d + ".new", d + ".old"):
+                if os.path.exists(os.path.join(left, "done")):
+                    with contextlib.suppress(OSError):
+                        os.replace(left, d)
+                    break
+        return d
 
     def check(self, fp: str) -> bool:
         """Set the run's fingerprint; drop every checkpoint of another one. True when one was kept."""
@@ -337,7 +368,6 @@ class Store:
         except Exception as e:  # noqa: BLE001 (a broken file only costs the stage's time again)
             log.warning("road checkpoint not read", stage=stage, error=str(e) or type(e).__name__)
             return None
-        self.resumed = True
         return value
 
     def save(
@@ -541,8 +571,8 @@ class Stage:
 
     ``keep`` are the step hooks whose state a checkpoint saves and puts back in place (the hooks the run calls
     keep working on the same objects). A hook can also have ``checkpoint_save(folder)``,
-    ``checkpoint_load(folder)`` for files of its own, and ``after_load(libsumo, pending)`` to put back in SUMO
-    what a saved state does not carry (``pending``: the vehicles added but not yet let in at the checkpoint).
+    ``checkpoint_load(folder)`` for files of its own, and ``after_load(libsumo)`` to put back in SUMO what a
+    saved state does not carry.
     """
 
     store: Store
@@ -581,10 +611,13 @@ class Stage:
             log.warning("road checkpoint not loaded", stage=self.name, error=str(e) or type(e).__name__)
             raise CheckpointUnusable(str(e)) from e
         # The parts written before the checkpoint, copied out of its folder (later checkpoints replace it).
-        for rel, part in saved.outputs.items():
-            path = os.path.join(self.workdir, rel)
-            self.before[path] = path + ".before"
-            shutil.copyfile(part, self.before[path])
+        try:
+            for rel, part in saved.outputs.items():
+                path = os.path.join(self.workdir, rel)
+                self.before[path] = path + ".before"
+                shutil.copyfile(part, self.before[path])
+        except OSError as e:
+            raise CheckpointUnusable(f"the outputs before the checkpoint could not be read: {e}") from e
         self.store.resumed = True
         log.info("road checkpoint loaded", stage=self.name, t=saved.t)
         return saved
@@ -596,7 +629,6 @@ class Stage:
         payload = {
             "loop": dict(loop),
             "hooks": {k: state_of(obj) for k, obj in self.keep.items()},
-            "pending": [str(v) for v in libsumo.simulation.getPendingVehicles()],
         }
 
         def extra(folder: str) -> None:
@@ -622,10 +654,9 @@ class Stage:
             libsumo.trafficlight.setRedYellowGreenState(tl, state)
             if left > 0:
                 libsumo.trafficlight.setPhaseDuration(tl, left)
-        pending = set(saved.payload.get("pending") or [])
         for obj in self.keep.values():
             if hasattr(obj, "after_load"):
-                obj.after_load(libsumo, pending)
+                obj.after_load(libsumo)
 
     def join(self, saved: Saved) -> None:
         """Join each output: what was written before the checkpoint, then what the resumed run wrote."""

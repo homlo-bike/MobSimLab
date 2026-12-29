@@ -552,8 +552,8 @@ def process(
             )
             return "done"
         if reporter.paused and not reporter.cancelled and not stop.is_set() and not reporter.lost:
+            paused = True  # before the settle: a pause that cannot be recorded keeps its checkpoints
             settle(conn, run_id, "paused", result, None)
-            paused = True
             queue.complete(job, {"status": "paused"})
             bound.info("run paused", seconds=took(), steps_done=len(result.get("steps_done") or []))
             return "paused"
@@ -567,8 +567,8 @@ def process(
         if kind == "simulation" and reporter.cancelled:
             settle(conn, run_id, "cancelled", result, None)
         elif kind == "simulation":
-            settle(conn, run_id, "paused", result, PAUSED_STOPPED)
             paused = True
+            settle(conn, run_id, "paused", result, PAUSED_STOPPED)
         else:
             settle(conn, run_id, "failed", result, STOPPED)
         queue.fail(job, STOPPED)

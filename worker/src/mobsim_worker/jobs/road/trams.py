@@ -673,19 +673,6 @@ class Trams:
         if isinstance(self.kernel, KernelLog) and os.path.exists(saved):
             self.kernel.replay(saved)
 
-    def after_load(self, libsumo: Any, pending: set[str]) -> None:
-        """Let in again the trams that were handed out but waiting at their portal at the checkpoint.
-
-        SUMO's saved state leaves out vehicles added but not yet in the network; each is added again where
-        the kernel handed it out.
-        """
-        for train, o in list(self.out.items()):
-            if o.vid not in pending:
-                continue
-            del self.out[train]
-            o.street.trams -= 1
-            self._insert(libsumo, train, o.street, o.path, o.view, o.line)
-
     def start(self) -> None:
         """Run the kernel alone until the road run starts.
 

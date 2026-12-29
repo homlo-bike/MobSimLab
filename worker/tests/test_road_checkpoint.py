@@ -52,12 +52,29 @@ def test_store_drops_checkpoints_of_other_files(tmp_path: Path) -> None:
     store.put("run", "finished", {"n": 1}, checkpoint.Shared())
     assert store.check("one") is True
     assert store.get("run", "finished", checkpoint.Shared()) == {"n": 1}
-    assert store.resumed
     # Another network or other settings: what was kept is dropped.
     again = checkpoint.Store(str(tmp_path / "cp"))
     assert again.check("two") is False
     assert again.get("run", "finished", checkpoint.Shared()) is None
-    assert not again.resumed
+
+
+def test_a_stop_between_the_two_renames_keeps_the_checkpoint(tmp_path: Path) -> None:
+    store = checkpoint.Store(str(tmp_path / "cp"))
+    d = store.stage_dir("run")
+    os.makedirs(d + ".new")
+    Path(d + ".new", "done").write_text("25200.0")
+    assert store.has("run")
+    assert os.path.exists(os.path.join(d, "done"))
+
+
+def test_exhaust_intervals_close_at_the_checkpoints_of_a_peak_off_the_half_hour(tmp_path: Path) -> None:
+    from mobsim_worker.jobs.road import sim  # noqa: PLC0415
+
+    path = tmp_path / "m.add.xml"
+    sim.write_measures(str(path), "e.xml", every_s=1800.0, anchor=7.25 * H)
+    text = path.read_text()
+    # SUMO refuses a negative begin; 900 + n × 1800 s closes at 7:15, 7:45 and so on.
+    assert 'begin="900"' in text and 'period="1800"' in text
 
 
 def test_store_skips_a_broken_file(tmp_path: Path) -> None:
@@ -187,11 +204,13 @@ class _StopInStage(_Reports):
         return any(r.get("without_priority") and float(r.get("t", 0.0)) >= self.t for r in self.reports)
 
 
-def _run(case: str, folder: Path, reporter: _Reports, workdir: Path) -> tuple[str, dict[str, Any]]:
+def _run(
+    case: str, folder: Path, reporter: _Reports, workdir: Path, **params: Any
+) -> tuple[str, dict[str, Any]]:
     from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
 
     scenario, settings, _ = RUNS[case]
-    s = {"params": {**settings["params"], "checkpoints": str(folder)}}
+    s = {"params": {**settings["params"], "checkpoints": str(folder), **params}}
     workdir.mkdir()
     outcome, result, _replay = run_road(s, scenario(), tiles(), reporter, str(workdir))
     return outcome, result
@@ -283,3 +302,25 @@ def test_counted_streets_of_a_car_matrix_add_up_across_the_cut(tmp_path: Path) -
     want = {c["id"]: c["modelled_h"] for c in whole["counts"]["counts"]}
     assert want["s"] and got["s"] == pytest.approx(want["s"], rel=0.15)
     assert got["far"] is None
+
+
+@pytest.mark.usefixtures("every_5_min")
+def test_a_peak_off_the_half_hour_goes_on_too(tmp_path: Path) -> None:
+    folder = tmp_path / "cp"
+    peak = {"from_s": 7.25 * H, "to_s": 7.75 * H}
+    assert _run("depot_line", folder, _StopAtTime(7.45 * H), tmp_path / "cut", **peak)[0] == "stopped"
+    assert (folder / "period1" / "run" / "done").exists()
+    outcome, again = _run("depot_line", folder, _Reports(), tmp_path / "again", **peak)
+    assert outcome == "done" and _resumed(again)
+    assert _emitted(again) > 0
+
+
+@pytest.mark.usefixtures("every_5_min")
+def test_a_checkpoint_sumo_cannot_load_starts_the_peak_over(tmp_path: Path) -> None:
+    folder = tmp_path / "cp"
+    assert _run("depot_line", folder, _StopAtTime(7.2 * H), tmp_path / "cut")[0] == "stopped"
+    (folder / "period1" / "run" / "state.xml").write_text("<snapshot broken")
+    rec = _Reports()
+    outcome, again = _run("depot_line", folder, rec, tmp_path / "again")
+    assert outcome == "done" and not _resumed(again)
+    assert not folder.exists()

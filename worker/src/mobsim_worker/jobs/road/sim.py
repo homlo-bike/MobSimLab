@@ -18,6 +18,7 @@ bunching and circuit times per line.
 
 from __future__ import annotations
 
+import contextlib
 import gzip
 import json
 import math
@@ -27,7 +28,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from mobsim_worker.jobs.road.checkpoint import SAVE_OPTIONS, Saved, Stage
+from mobsim_worker.jobs.road.checkpoint import SAVE_OPTIONS, CheckpointUnusable, Saved, Stage
 from mobsim_worker.jobs.road.crossings import is_crossing_light
 from mobsim_worker.jobs.road.network import sumo_binary
 from mobsim_worker.jobs.road.service import LinePlan, PlannedStop, TransitVehicle
@@ -230,14 +231,21 @@ def run_sumo(
             args += ["--load-state", saved.state_file]
         next_save = checkpoint.next_after(t)
     wall0 = time.monotonic()
-    libsumo.start(args)
-    stopped = False
-    try:
-        if saved is not None and checkpoint is not None:
+    if saved is not None and checkpoint is not None:
+        try:
+            libsumo.start(args)
             checkpoint.after_load(libsumo, saved)
             for vid in active:
                 if watches[vid].energy_out:
                     libsumo.vehicle.setSpeed(vid, 0.0)  # out of charge: stands where it is (``_energy``)
+        except Exception as e:  # a damaged state, another SUMO: the road run starts the peak over
+            with contextlib.suppress(Exception):
+                libsumo.close()
+            raise CheckpointUnusable(f"SUMO's state could not be loaded: {e}") from e
+    else:
+        libsumo.start(args)
+    stopped = False
+    try:
         last_wall = -PROGRESS_MIN_WALL_S
         while t < end:
             libsumo.simulationStep()
@@ -687,14 +695,16 @@ def write_measures(
     One ``edgeData`` of type ``emissions`` for vehicles of type ``vtype`` (the background cars; the street
     lines' own energy is measured per vehicle), written once at the end of the run to ``emissions_file``.
     With ``every_s`` (a run that saves checkpoints), it is written every ``every_s`` seconds from ``anchor``
-    (and whole multiples before it) instead, so each checkpoint finds the intervals before it written;
-    ``read_emissions`` adds the intervals up.
+    (and whole intervals before it, from 0 on) instead, so each checkpoint finds the intervals before it
+    written; ``read_emissions`` adds the intervals up.
     """
     root = ET.Element("additional")
     timing: dict[str, str] = {}
     if every_s > 0:
         timing = {
-            "begin": f"{anchor - math.ceil(anchor / every_s) * every_s:.0f}",
+            # The first interval boundary at or after 0 that is ``anchor`` less a whole number of intervals
+            # (SUMO refuses a negative begin).
+            "begin": f"{anchor % every_s:.0f}",
             "period": f"{every_s:.0f}",
         }
     attrs = {
