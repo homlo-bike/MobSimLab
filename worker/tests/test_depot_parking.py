@@ -4,7 +4,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from mobsim_worker.jobs.road.depot_parking import DEPOT_TRIP, arrange_slots, depot_stop, through_edges
+from mobsim_worker.jobs.road.depot_parking import (
+    DEPOT_TRIP,
+    LANE_START_POS,
+    arrange_slots,
+    depot_stop,
+    through_edges,
+)
 from mobsim_worker.jobs.road.sim import Watch, in_slot
 
 
@@ -58,12 +64,40 @@ def test_a_vehicle_back_early_parks_where_it_does_not_block_or_get_blocked() -> 
 
 def test_a_vehicle_back_after_another_parks_short_of_it() -> None:
     # All leave in the morning; c is back first and goes farthest along, a behind it, b behind a.
-    a = _V("a", depart=6 * 3600, back=19 * 3600, depart_pos=10.0)
-    b = _V("b", depart=7 * 3600, back=20 * 3600, depart_pos=25.0)
-    c = _V("c", depart=8 * 3600, back=9 * 3600, depart_pos=40.0)
+    a = _V("a", depart=6 * 3600, back=19 * 3600, depart_pos=12.0)
+    b = _V("b", depart=7 * 3600, back=20 * 3600, depart_pos=27.0)
+    c = _V("c", depart=8 * 3600, back=9 * 3600, depart_pos=42.0)
     arrange_slots([a, b, c], {0: 12.0})
-    assert (c.arrival_pos, a.arrival_pos, b.arrival_pos) == (40.0, 25.0, 10.0)
+    assert (c.arrival_pos, a.arrival_pos, b.arrival_pos) == (42.0, 27.0, 12.0)
     assert a.parks_back and b.parks_back and c.parks_back
+
+
+def test_vehicles_back_in_slots_closer_than_a_vehicle_and_its_gap_stand_that_far_apart() -> None:
+    # Damascus: 12 m buses in slots 11.7 m apart. SUMO keeps 2.5 m to the one ahead, so each stands 14.5 m
+    # behind the one before it, short of its slot; the last would stick out of the lane's start, where it
+    # closes the junction: it leaves the run there instead, shown in its slot on the map.
+    a = _V("a", depart=6 * 3600, back=19 * 3600, depart_pos=11.7)
+    b = _V("b", depart=7 * 3600, back=20 * 3600, depart_pos=23.4)
+    c = _V("c", depart=8 * 3600, back=21 * 3600, depart_pos=35.1)
+    arrange_slots([a, b, c], {0: 12.0})
+    assert (a.arrival_pos, b.arrival_pos) == (35.1, 35.1 - 14.5)
+    assert a.parks_back and b.parks_back
+    assert c.parks_back is False and c.arrival_pos == LANE_START_POS and c.slot_in == (11.7, 0.0)
+
+
+def test_a_vehicle_leaves_room_at_the_lane_s_start_for_one_back_after_it() -> None:
+    # Slots 14.5 m apart from 41 m, and a fourth off the lane's start. c would stand at 12 m with its back at
+    # 0, so d, back after it, could not get onto the lane: c leaves the run at the lane's start, and d, the
+    # last back, takes the place at 12 m.
+    a, b, c, d = (
+        _V(n, depart=(6 + k) * 3600, back=(19 + k) * 3600, depart_pos=41.0 - k * 14.5)
+        for k, n in enumerate("abcd")
+    )
+    d.depart_pos = 12.0 - 14.5  # A fourth vehicle with no room in the lane (its slot off the lane's start).
+    arrange_slots([a, b, c, d], {0: 12.0})
+    assert (a.arrival_pos, b.arrival_pos) == (41.0, 26.5)
+    assert c.parks_back is False and c.arrival_pos == LANE_START_POS
+    assert d.parks_back and d.arrival_pos == 12.0
 
 
 def test_vehicles_on_other_lanes_or_not_parking_are_left_alone() -> None:
