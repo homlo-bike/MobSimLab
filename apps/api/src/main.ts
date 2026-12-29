@@ -13,11 +13,14 @@ import { NestWinstonLogger } from "./logging/nest-logger";
 import { type AppLogger, LOGGER } from "./logging/logger";
 import { watchProcess } from "./logging/process-watch";
 import { BUILD_INFO } from "./config/build-info";
-import { ConfigError, loadConfig } from "./config/env";
+import { type AppConfig, ConfigError, loadConfig } from "./config/env";
+import { DATABASE, type Database } from "./db/database";
+import { missingOwnerProblem } from "./setup/owner-required";
 
 /**
  * Purpose: start the API.
- * Side effects: validates configuration and secrets first; exits with code 78 (EX_CONFIG) if invalid.
+ * Side effects: validates configuration and secrets first; exits with code 78 (EX_CONFIG) if invalid, or if the
+ * instance is in setup mode with no Owner and none is named (setup/owner-required.ts).
  */
 async function bootstrap(): Promise<void> {
   let config;
@@ -38,6 +41,7 @@ async function bootstrap(): Promise<void> {
   // Start, crash, stop and memory lines with the version and build (logging/process-watch.ts).
   watchProcess(app.get<AppLogger>(LOGGER), { build: BUILD_INFO, logDir: config.logging?.dir });
   configureApp(app, config);
+  await refuseWithoutOwner(app, config);
   if (!config.oidc) {
     new Logger("bootstrap").warn(
       "no sign-in provider configured (MOBSIMLAB_OIDC_ISSUER); sign-in is disabled",
@@ -53,6 +57,27 @@ async function bootstrap(): Promise<void> {
   app.enableShutdownHooks();
   await app.listen(config.port, config.listenHost ?? "0.0.0.0");
   keepConnectionsOpen(app.getHttpServer());
+}
+
+/**
+ * Purpose: stop before listening when nobody can ever claim this instance (security review M1).
+ * Side effects: reads the database; on a problem writes it to stderr, closes the app and exits with code 78. If
+ * the database cannot be read, logs a warning and starts: sign-in still refuses everyone until an Owner is named.
+ */
+async function refuseWithoutOwner(app: NestExpressApplication, config: AppConfig): Promise<void> {
+  let problem: string | undefined;
+  try {
+    problem = await missingOwnerProblem(config, app.get<Database>(DATABASE));
+  } catch (e) {
+    new Logger("bootstrap").warn(
+      `could not check for a named first Owner: ${e instanceof Error ? e.message : String(e)}`,
+    );
+    return;
+  }
+  if (!problem) return;
+  process.stderr.write(`${problem}\n`);
+  await app.close();
+  process.exit(78);
 }
 
 void bootstrap();

@@ -78,7 +78,7 @@ async function main(argv: string[]): Promise<number> {
     );
     if (!bootstrapOwnerSet(config))
       process.stdout.write(
-        "Set MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL or MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT in .env and restart: until then nobody can sign in.\n",
+        "Set MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL or MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT in .env and restart: until then nobody can sign in, and MobSimLab refuses to start again.\n",
       );
     return 0;
   } finally {
