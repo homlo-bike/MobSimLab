@@ -86,7 +86,7 @@ MobSimLab にはローカルのパスワードはありません。OpenID Connec
 
 1. プロバイダーに MobSimLab を Web アプリケーションとして登録します。リダイレクト URI：`<MOBSIMLAB_PUBLIC_URL>/api/auth/callback`。ログアウト後のリダイレクト URI：`<MOBSIMLAB_PUBLIC_URL>/`。
 2. 発行者 URL とクライアント ID を `.env` に記入します（`MOBSIMLAB_OIDC_ISSUER`、`MOBSIMLAB_OIDC_CLIENT_ID`）。プロバイダーからクライアントシークレットを受け取った場合は、`deploy/secrets/oidc_client_secret` に貼り付けます。
-3. スタックを起動します。インスタンスは**セットアップモード**で起動し、最初にサインインした人が **Owner** になります。Owner が **Finish setup** を押すまで、他の人は拒否されます。この最初の人を指定するには、`MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL`（プロバイダーが確認済みのメールアドレス）または `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT` を設定します。
+3. `.env` で最初の Owner を指定します：`MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL`（プロバイダーが確認済みのメールアドレス）または `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT`（プロバイダーのユーザー ID）。スタックを起動します。インスタンスは**セットアップモード**で起動し、その人だけがサインインして **Owner** になります。Owner が **Finish setup** を押すまで、他の人は拒否されます。どちらも設定されていない場合、Owner がいない間は MobSimLab は起動を拒否します（不足している設定はログに表示されます）。そのため、プロバイダーの他の人が先にインスタンスを取得することはできません。デスクトップアプリは例外で、ローカルの Owner はプロバイダーなしでサインインします。
 4. セットアップ後、新しいユーザーは承認待ちになります（自動登録は既定でオフ）。Owner と Admin はアカウントメニューの **Administration** で、ユーザーの承認・拒否、ロールの変更（Restricted はアカウントを削除せずに停止）、登録ルール（自動登録、許可するメールドメインと IdP グループ）の設定、IdP グループとロールの対応付けを行います。Owner や Admin を作れるのは Owner だけで、最後の Owner は削除できません。
 5. TLS リバースプロキシの背後で動かす場合は、`MOBSIMLAB_TRUSTED_PROXIES` にプロキシのアドレスを設定してください。サインインの回数制限（既定でクライアントごとに毎分 10 回）と監査記録が実際のクライアントアドレスを参照できるようになります。
 
@@ -94,7 +94,7 @@ MobSimLab にはローカルのパスワードはありません。OpenID Connec
 
 **静的ビューアー：** `pnpm build:static` で読み取り専用の Web サイトをビルドします。[docs/user/static-viewer.md](docs/user/static-viewer.md) を参照してください。
 
-Owner アカウントを失った場合は、`docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner` を実行します。現在の Owner を Admin に降格してサインアウトさせ、インスタンスをセットアップモードに戻し、その操作を監査ログに記録します。
+Owner アカウントを失った場合は、`docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner` を実行します。現在の Owner を Admin に降格してサインアウトさせ、インスタンスをセットアップモードに戻し、その操作を監査ログに記録します。その後は `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` または `_SUBJECT` で指定された人だけが取得でき、Restricted アカウントは決して取得できません。
 
 ## ドキュメント
 

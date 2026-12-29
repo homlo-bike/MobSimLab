@@ -86,7 +86,7 @@ MobSimLab n'a pas de mots de passe locaux ; on se connecte avec un fournisseur O
 
 1. Enregistrez MobSimLab chez votre fournisseur comme application web. URI de redirection : `<MOBSIMLAB_PUBLIC_URL>/api/auth/callback`. URI de redirection après déconnexion : `<MOBSIMLAB_PUBLIC_URL>/`.
 2. Mettez l'URL de l'émetteur et l'identifiant client dans `.env` (`MOBSIMLAB_OIDC_ISSUER`, `MOBSIMLAB_OIDC_CLIENT_ID`). Si le fournisseur vous a donné un secret client, collez-le dans `deploy/secrets/oidc_client_secret`.
-3. Démarrez les conteneurs. L'instance démarre en **mode configuration** : la première personne qui se connecte devient **Owner**, et toutes les autres sont refusées jusqu'à ce que l'Owner appuie sur **Finish setup**. Pour choisir cette première personne, définissez `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` (une adresse vérifiée par le fournisseur) ou `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT`.
+3. Indiquez le premier Owner dans `.env` : `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` (une adresse vérifiée par le fournisseur) ou `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT` (l'identifiant de l'utilisateur chez le fournisseur). Démarrez les conteneurs. L'instance démarre en **mode configuration** : seule cette personne peut se connecter et devient **Owner** ; toutes les autres sont refusées jusqu'à ce que l'Owner appuie sur **Finish setup**. Sans l'un de ces deux réglages, MobSimLab refuse de démarrer tant qu'il n'a pas d'Owner (le journal indique le réglage manquant), si bien que personne d'autre chez le fournisseur ne peut s'approprier l'instance. L'application de bureau fait exception : son Owner local se connecte sans fournisseur.
 4. Après la configuration, les nouveaux utilisateurs attendent une approbation (l'inscription automatique est désactivée par défaut). Les Owners et Admins s'en occupent dans **Administration**, dans le menu du compte : approuver ou refuser des personnes, changer les rôles (Restricted suspend un compte sans le supprimer), fixer les règles d'inscription (inscription automatique, domaines de messagerie et groupes IdP autorisés) et associer des groupes IdP à des rôles. Seul un Owner peut créer des Owners ou des Admins, et le dernier Owner ne peut pas être supprimé.
 5. Derrière un proxy inverse TLS, définissez `MOBSIMLAB_TRUSTED_PROXIES` avec l'adresse du proxy pour que les limites de connexion (10 par minute et par client par défaut) et les journaux d'audit voient la véritable adresse du client.
 
@@ -94,7 +94,7 @@ MobSimLab n'a pas de mots de passe locaux ; on se connecte avec un fournisseur O
 
 **Visionneuse statique :** `pnpm build:static` construit le site en lecture seule. Voir [docs/user/static-viewer.md](docs/user/static-viewer.md).
 
-Compte Owner perdu ? Lancez `docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner`. Cela rétrograde l'Owner actuel en Admin, le déconnecte, remet l'instance en mode configuration et consigne l'action dans le journal d'audit.
+Compte Owner perdu ? Lancez `docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner`. Cela rétrograde l'Owner actuel en Admin, le déconnecte, remet l'instance en mode configuration et consigne l'action dans le journal d'audit. Seule la personne indiquée par `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` ou `_SUBJECT` peut ensuite la réclamer, et jamais un compte Restricted.
 
 ## Documentation
 

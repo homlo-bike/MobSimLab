@@ -86,7 +86,7 @@ O MobSimLab não tem senhas locais; as pessoas entram com um provedor OpenID Con
 
 1. Registre o MobSimLab no seu provedor como aplicativo web. URI de redirecionamento: `<MOBSIMLAB_PUBLIC_URL>/api/auth/callback`. URI de redirecionamento após o logout: `<MOBSIMLAB_PUBLIC_URL>/`.
 2. Coloque a URL do emissor e o ID do cliente no `.env` (`MOBSIMLAB_OIDC_ISSUER`, `MOBSIMLAB_OIDC_CLIENT_ID`). Se o provedor forneceu um segredo de cliente, cole-o em `deploy/secrets/oidc_client_secret`.
-3. Inicie os contêineres. A instância começa em **modo de configuração**: a primeira pessoa que entra vira **Owner**, e todas as outras são recusadas até o Owner clicar em **Finish setup**. Para escolher quem é essa primeira pessoa, defina `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` (um e-mail verificado pelo provedor) ou `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT`.
+3. Indique o primeiro Owner no `.env`: `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` (um e-mail verificado pelo provedor) ou `MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT` (o ID do usuário no provedor). Inicie os contêineres. A instância começa em **modo de configuração**: só essa pessoa pode entrar e vira **Owner**; todas as outras são recusadas até o Owner clicar em **Finish setup**. Sem nenhuma das duas configurações, o MobSimLab não inicia enquanto não tiver Owner (o log diz qual configuração falta), então ninguém mais no provedor pode tomar a instância. O aplicativo de desktop é a exceção: seu Owner local entra sem provedor.
 4. Depois da configuração, novos usuários aguardam aprovação (o cadastro automático vem desligado). Owners e Admins cuidam disso em **Administration**, no menu da conta: aprovar ou recusar pessoas, mudar papéis (Restricted suspende uma conta sem apagá-la), definir regras de cadastro (cadastro automático, domínios de e-mail e grupos do IdP permitidos) e associar grupos do IdP a papéis. Só um Owner pode criar Owners ou Admins, e o último Owner não pode ser removido.
 5. Atrás de um proxy reverso TLS, defina `MOBSIMLAB_TRUSTED_PROXIES` com o endereço do proxy para que os limites de login (10 por minuto por cliente, por padrão) e os registros de auditoria vejam o endereço real do cliente.
 
@@ -94,7 +94,7 @@ O MobSimLab não tem senhas locais; as pessoas entram com um provedor OpenID Con
 
 **Visualizador estático:** `pnpm build:static` constrói o site somente leitura. Veja [docs/user/static-viewer.md](docs/user/static-viewer.md).
 
-Perdeu a conta de Owner? Execute `docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner`. Isso rebaixa o Owner atual a Admin, encerra a sessão dele, volta a instância ao modo de configuração e registra a ação no log de auditoria.
+Perdeu a conta de Owner? Execute `docker compose exec mobsimlab /app/bin/mobsimlab admin reset-owner`. Isso rebaixa o Owner atual a Admin, encerra a sessão dele, volta a instância ao modo de configuração e registra a ação no log de auditoria. Depois, só a pessoa indicada em `MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL` ou `_SUBJECT` pode reivindicá-la, e nunca uma conta Restricted.
 
 ## Documentação
 
