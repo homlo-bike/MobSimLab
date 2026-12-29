@@ -366,6 +366,8 @@ export const economicsPl = {
   "dem.csv.badMore":
     "Pominięto wiersze {rows} i {more} kolejnych: każdy wymaga linii lub przystanku, identyfikatora lub nazwy oraz wejść.",
   "dem.csv.capped": "Zachowywane są tylko pierwsze {max} pomiary.",
+  "dem.typedCapped":
+    "Przebiegi kalibrują się do najwyżej {max} pomiarów; pominięto {count} wpisanych wsiadających.",
   "dem.countsRead": "Wczytano pomiarów z {file}: {count}.",
   "dem.remove": "Usuń",
   "dzone.defaultName": "Strefa {n}",

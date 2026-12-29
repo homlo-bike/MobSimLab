@@ -354,6 +354,8 @@ export const economicsTe = {
   "dem.csv.badMore":
     "వరుసలు {rows} మరియు మరో {more} వదిలేయబడ్డాయి: ప్రతిదానికి లైన్ లేదా స్టాప్, ఐడి లేదా పేరు, ఎక్కడాలు కావాలి.",
   "dem.csv.capped": "మొదటి {max} గణనలు మాత్రమే ఉంచబడతాయి.",
+  "dem.typedCapped":
+    "రన్‌లు గరిష్ఠంగా {max} గణనలకు క్యాలిబ్రేట్ అవుతాయి; రాసిన {count} ఎక్కేవారు వదిలేయబడ్డారు.",
   "dem.countsRead": "{file} నుండి {count} గణనలు చదవబడ్డాయి.",
   "dem.remove": "తీసివేయి",
   "dzone.defaultName": "జోన్ {n}",

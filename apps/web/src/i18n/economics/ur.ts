@@ -351,6 +351,8 @@ export const economicsUr = {
   "dem.csv.badMore":
     "قطاریں {rows} اور مزید {more} چھوڑ دی گئیں: ہر ایک کو لائن یا اسٹاپ، آئی ڈی یا نام، اور سواریاں چاہییں۔",
   "dem.csv.capped": "صرف پہلی {max} گنتیاں رکھی جاتی ہیں۔",
+  "dem.typedCapped":
+    "رن زیادہ سے زیادہ {max} گنتیوں پر کیلیبریٹ ہوتے ہیں؛ لکھے گئے {count} سوار ہونے والے چھوڑ دیے گئے۔",
   "dem.countsRead": "{file} سے {count} گنتیاں پڑھی گئیں۔",
   "dem.remove": "ہٹائیں",
   "dzone.defaultName": "زون {n}",

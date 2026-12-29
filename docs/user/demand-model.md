@@ -52,8 +52,8 @@ After a full simulation, **Riders** shows for each line the boardings a weekday,
 
 **Tables → Demand model → Model fit** checks the model against what was observed. It compares the weekday boardings of the full simulation the Tables tab reads with two kinds of observation:
 
-- **Observed counts**: weekday boardings of lines and stops, uploaded with **Upload counts CSV**. The file has the columns `kind` (`line` or `stop`), `id` (an id or a name) and the boardings; a header row is optional. An upload replaces the counts saved before, and **Remove counts** clears them. Sim Lab's runs also calibrate the demand model to these counts. A line is matched by id, else by name; a stop by id, else every stop of that name together.
-- **Boardings per stop**, typed by stop name for all lines together. The Tables tab uses these in place of its own estimate.
+- **Boardings per stop**, typed by stop name for all lines together. The Tables tab uses these in place of its own estimate, and Sim Lab's runs calibrate the demand model to them (every stop of that name together).
+- **Observed counts**: weekday boardings of lines and stops that an AI agent imported from CSV (`import_observed_counts`). Runs calibrate to these too, and **Remove counts** clears them after asking (only an agent can import them again). A line is matched by id, else by name; a stop by id, else every stop of that name together. When a stop has both an imported count (by its id or its name) and typed boardings, the run calibrates to the imported count. A run takes at most 5,000 counts, the imported ones first, and says how many typed stops it left out.
 
 For each set it shows how many observations the run has, the share with a GEH under 5, the %RMSE and R² (the squared correlation of modelled and observed), and below it each count or stop, worst match first. GEH is meant for hourly flows, so the weekday figures are spread over `demand.calibration.geh_hours` hours first. When the project has observed mode shares or a mean car trip (from an AI agent's import), they are compared too. The report follows the scenario shown, as the rest of the Tables tab does.
 

@@ -356,6 +356,8 @@ export const economicsId = {
   "dem.csv.badMore":
     "Baris {rows} dan {more} lainnya dilewati: tiap baris perlu lini atau perhentian, id atau nama, dan naik.",
   "dem.csv.capped": "Hanya {max} hitungan pertama yang disimpan.",
+  "dem.typedCapped":
+    "Proses dikalibrasi terhadap paling banyak {max} hitungan; {count} naik yang diisi tidak dipakai.",
   "dem.countsRead": "{count} hitungan dibaca dari {file}.",
   "dem.remove": "Hapus",
   "dzone.defaultName": "Zona {n}",

@@ -357,6 +357,7 @@ export const economicsKk = {
   "dem.csv.badMore":
     "{rows} және тағы {more} жол өткізілді: әрқайсысына желі немесе аялдама, id немесе атау және отырулар қажет.",
   "dem.csv.capped": "Тек алғашқы {max} есеп сақталады.",
+  "dem.typedCapped": "Есептеулер ең көбі {max} есепке калибрленеді; енгізілген {count} отырғызу қалып қойды.",
   "dem.countsRead": "{file} файлынан {count} есеп оқылды.",
   "dem.remove": "Алып тастау",
   "dzone.defaultName": "Аймақ {n}",

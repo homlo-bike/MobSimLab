@@ -366,6 +366,8 @@ export const economicsFr = {
   "dem.csv.badMore":
     "Lignes {rows} et {more} autres ignorées : chacune exige ligne ou arrêt, id ou nom, et montées.",
   "dem.csv.capped": "Seuls les {max} premiers comptages sont conservés.",
+  "dem.typedCapped":
+    "Les calculs se calibrent sur {max} comptages au plus ; {count} montées saisies sont laissées de côté.",
   "dem.countsRead": "{count} comptages lus dans {file}.",
   "dem.remove": "Retirer",
   "dzone.defaultName": "Zone {n}",

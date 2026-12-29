@@ -351,6 +351,8 @@ export const economicsYo = {
   "dem.csv.badMore":
     "A fò àwọn ìlà {rows} àti {more} míì: ọ̀kọ̀ọ̀kan nílò ìlà tàbí ibùdó, id tàbí orúkọ, àti àwọn ìwọkọ̀.",
   "dem.csv.capped": "Ìkà {max} àkọ́kọ́ nìkan ni a ń fipamọ́.",
+  "dem.typedCapped":
+    "Àwọn ìṣiṣẹ́ ń ṣàtúnṣe sí ìkà {max} ní pàtàkì jùlọ; a fi àwọn tí ń wọlé {count} tí a kọ sílẹ̀.",
   "dem.countsRead": "A ka ìkà {count} láti {file}.",
   "dem.remove": "Yọ kúrò",
   "dzone.defaultName": "Agbègbè {n}",

@@ -348,6 +348,7 @@ export const economicsKo = {
   "dem.csv.badMore":
     "{rows}행 외 {more}행을 더 건너뛰었습니다. 각 행에는 노선 또는 정류장, ID 또는 이름, 승차 인원이 필요합니다.",
   "dem.csv.capped": "처음 {max}개 계수만 유지합니다.",
+  "dem.typedCapped": "실행은 최대 {max}개 계수에 맞춰 보정됩니다. 입력한 승차 인원 {count}개는 제외됩니다.",
   "dem.countsRead": "{file}에서 계수 {count}개를 읽었습니다.",
   "dem.remove": "제거",
   "dzone.defaultName": "구역 {n}",

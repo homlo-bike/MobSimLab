@@ -7,7 +7,7 @@ export const fitId = {
   "fit.intro":
     "Membandingkan naik penumpang hari kerja dari simulasi lengkap dengan yang diamati. GEH di bawah 5 berarti cocok; angka harian dibagi ke {hours} jam untuk itu, karena GEH dibuat untuk arus per jam.",
   "fit.noRun": "Jalankan simulasi lengkap dengan Penumpang di Sim Lab untuk membandingkan.",
-  "fit.nothing": "Belum ada pengamatan. Unggah hitungan teramati atau isi naik penumpang per halte di bawah.",
+  "fit.nothing": "Belum ada pengamatan. Isi naik penumpang per halte di bawah.",
   "fit.counts": "Hitungan teramati",
   "fit.stations": "Naik yang diisi",
   "fit.col.set": "Pengamatan",
@@ -32,8 +32,8 @@ export const fitId = {
   "fit.mode.walk": "Jalan kaki",
   "fit.mode.cycle": "Sepeda",
   "fit.carKm": "Rata-rata perjalanan mobil",
-  "fit.upload": "Unggah hitungan CSV",
-  "fit.uploadHelp":
-    "Kolom kind (line atau stop), id (id atau nama) dan naik penumpang hari kerja. Menggantikan hitungan yang tersimpan sebelumnya, dan proses Sim Lab dikalibrasi terhadapnya.",
+  "fit.typedHelp": "Proses Sim Lab dikalibrasi terhadap naik penumpang yang diisi per halte.",
   "fit.remove": "Hapus hitungan",
+  "fit.removeConfirm":
+    "Hapus semua {count} hitungan yang diimpor? Hanya agen AI yang dapat mengimpornya lagi.",
 } satisfies FitMessages;

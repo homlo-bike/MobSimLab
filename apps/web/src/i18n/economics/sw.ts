@@ -361,6 +361,8 @@ export const economicsSw = {
   "dem.csv.badMore":
     "Safu {rows} na nyingine {more} zimerukwa: kila moja inahitaji njia au kituo, kitambulisho au jina, na upandaji.",
   "dem.csv.capped": "Hesabu {max} za kwanza tu ndizo zinahifadhiwa.",
+  "dem.typedCapped":
+    "Mizunguko hurekebishwa kwa hesabu {max} zaidi; wanaopanda {count} walioandikwa wameachwa.",
   "dem.countsRead": "Hesabu {count} zimesomwa kutoka {file}.",
   "dem.remove": "Ondoa",
   "dzone.defaultName": "Kanda {n}",

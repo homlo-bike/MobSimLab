@@ -338,6 +338,7 @@ export const economicsZh = {
   "dem.csv.bad": "已跳过第 {rows} 行：每行需要线路或站点、ID 或名称以及上车人次。",
   "dem.csv.badMore": "已跳过第 {rows} 行及另外 {more} 行：每行需要线路或站点、ID 或名称以及上车人次。",
   "dem.csv.capped": "仅保留前 {max} 条计数。",
+  "dem.typedCapped": "运行最多按 {max} 个计数校准；有 {count} 个填写的上车人数未被使用。",
   "dem.countsRead": "已从 {file} 读取 {count} 条计数。",
   "dem.remove": "移除",
   "dzone.defaultName": "分区 {n}",

@@ -362,6 +362,8 @@ export const economicsPt = {
   "dem.csv.badMore":
     "Linhas {rows} e mais {more} ignoradas: cada uma precisa de linha ou paragem, id ou nome, e embarques.",
   "dem.csv.capped": "Apenas as primeiras {max} contagens são mantidas.",
+  "dem.typedCapped":
+    "As execuções calibram-se por {max} contagens no máximo; {count} embarques digitados ficam de fora.",
   "dem.countsRead": "{count} contagens lidas de {file}.",
   "dem.remove": "Remover",
   "dzone.defaultName": "Zona {n}",

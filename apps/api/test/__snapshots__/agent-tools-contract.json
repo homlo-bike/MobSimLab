@@ -9944,7 +9944,7 @@
     {
       "name": "import_observed_counts",
       "title": "Import observed counts",
-      "description": "Add observed weekday boardings of lines and stops for the demand model's calibration from CSV, as Tables → Demand → Observed does; they are added to the counts already there. Owners and Editors; the file comes in the call or as a public https link.",
+      "description": "Add observed weekday boardings of lines and stops for the demand model's calibration from CSV; they are added to the counts already there, and Tables → Demand → Model fit compares runs with them. Owners and Editors; the file comes in the call or as a public https link.",
       "inputSchema": {
         "type": "object",
         "properties": {

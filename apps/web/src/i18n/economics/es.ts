@@ -362,6 +362,8 @@ export const economicsEs = {
   "dem.csv.badMore":
     "Filas {rows} y {more} más omitidas: cada una necesita línea o parada, id o nombre, y subidas.",
   "dem.csv.capped": "Solo se conservan los primeros {max} conteos.",
+  "dem.typedCapped":
+    "Las ejecuciones se calibran con {max} conteos como máximo; quedan fuera {count} subidas escritas.",
   "dem.countsRead": "Se leyeron {count} conteos de {file}.",
   "dem.remove": "Quitar",
   "dzone.defaultName": "Zona {n}",

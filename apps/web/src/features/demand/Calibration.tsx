@@ -1,6 +1,6 @@
 /**
- * Calibration of the demand model (09 §2.3): observed weekday boardings of lines and stops read from CSV (project
- * imports and the traffic counts), and the observed data a run is given.
+ * Calibration of the demand model (09 §2.3): observed weekday boardings of lines and stops read from CSV (an
+ * agent's import and the traffic counts), and the observed data a run is given, with the boardings typed per stop.
  */
 import { tNow } from "../../i18n/i18n";
 import type { Mode, ObservedDemand } from "./api";
@@ -68,21 +68,50 @@ export function parseCountsCsv(text: string): { counts: ObservedCount[]; errors:
   return { counts, errors };
 }
 
+/** Purpose: a stop name as the worker matches it (lower case, single spaces). */
+const norm = (s: string) => s.toLowerCase().split(/\s+/).filter(Boolean).join(" ");
+
 /**
- * Purpose: what a run calibrates to, from the saved observed data: the shares when all four are given and
- * add up to more than 0, the mean car trip when above 0, and the counts. Undefined when there is nothing.
+ * Purpose: the boardings typed per stop in the Tables tab's model fit as stop counts (by name), leaving out the
+ * stops a saved count already has, by its id (named through `stopNames`, id to name) or by its name.
  */
-export function observedForRun(o: ObservedDoc | null | undefined): ObservedDemand | undefined {
-  if (!o) return undefined;
+export function typedStopCounts(
+  o: ObservedDoc | null | undefined,
+  typed: Record<string, number> | null | undefined,
+  stopNames: Record<string, string> = {},
+): ObservedCount[] {
+  const counted = new Set<string>();
+  for (const c of o?.counts ?? [])
+    if (c.kind === "stop") {
+      counted.add(norm(c.id));
+      const name = Object.hasOwn(stopNames, c.id) ? stopNames[c.id] : undefined;
+      if (name) counted.add(norm(name));
+    }
+  return Object.entries(typed ?? {})
+    .filter(([id, v]) => id && !counted.has(norm(id)) && Number.isFinite(v) && v >= 0)
+    .map(([id, value]) => ({ kind: "stop", id, value }));
+}
+
+/**
+ * Purpose: what a run calibrates to, from the saved observed data and the boardings typed per stop
+ * (`typedStopCounts`): the shares when all four are given and add up to more than 0, the mean car trip when
+ * above 0, and the counts, the saved ones first, at most `MAX_COUNTS`. Undefined when there is nothing.
+ */
+export function observedForRun(
+  o: ObservedDoc | null | undefined,
+  typed?: Record<string, number> | null,
+  stopNames?: Record<string, string>,
+): ObservedDemand | undefined {
   const out: ObservedDemand = {};
-  const s = o.shares ?? {};
+  const s = o?.shares ?? {};
   const shares = SHARE_MODES.map((m) => s[m]);
   if (shares.every((v) => typeof v === "number" && Number.isFinite(v) && v >= 0)) {
     const vals = shares as number[];
     if (vals.reduce((a, b) => a + b, 0) > 0)
       out.mode_shares = Object.fromEntries(SHARE_MODES.map((m, i) => [m, vals[i]])) as Record<Mode, number>;
   }
-  if (o.meanCarKm && o.meanCarKm > 0) out.mean_car_km = o.meanCarKm;
-  if (o.counts?.length) out.counts = o.counts.slice(0, MAX_COUNTS);
+  if (o?.meanCarKm && o.meanCarKm > 0) out.mean_car_km = o.meanCarKm;
+  const counts = [...(o?.counts ?? []), ...typedStopCounts(o, typed, stopNames)].slice(0, MAX_COUNTS);
+  if (counts.length) out.counts = counts;
   return out.mode_shares || out.mean_car_km || out.counts ? out : undefined;
 }

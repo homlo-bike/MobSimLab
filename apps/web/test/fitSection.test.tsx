@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { DemandResult } from "../src/features/demand/api";
 import { FitSection } from "../src/features/fit/FitSection";
@@ -25,8 +25,8 @@ describe("the fit report in the Tables tab", () => {
     );
     expect(screen.getByText(/Run a full simulation with Ridership in Sim Lab/)).toBeTruthy();
     expect(screen.getByText(/Nothing observed yet/)).toBeTruthy();
-    // Read-only: nothing to upload.
-    expect(screen.queryByText("Upload counts CSV")).toBeNull();
+    // Read-only, with nothing saved: nothing to remove.
+    expect(screen.queryByRole("button", { name: "Remove counts" })).toBeNull();
   });
 
   it("compares the typed boardings and the observed counts with the run", () => {
@@ -51,7 +51,7 @@ describe("the fit report in the Tables tab", () => {
     expect((screen.getByLabelText("Nowhere") as HTMLInputElement).value).toBe("50");
   });
 
-  it("saves the counts of an uploaded CSV in place of the earlier ones, and can remove them", async () => {
+  it("asks for no CSV, and can remove counts an agent imported", () => {
     const onDemand = vi.fn();
     const { container } = render(
       <FitSection
@@ -67,23 +67,31 @@ describe("the fit report in the Tables tab", () => {
         onBoardings={vi.fn()}
       />,
     );
-    const input = container.querySelector("input[type=file]") as HTMLInputElement;
-    const file = new File(["kind,id,value\nline,T1,400\nstop,Central,250\nbad\n"], "counts.csv", {
-      type: "text/csv",
-    });
-    fireEvent.change(input, { target: { files: [file] } });
-    await waitFor(() => expect(onDemand).toHaveBeenCalledTimes(1));
-    expect(onDemand.mock.calls[0]![0].observed).toEqual({
-      meanCarKm: 8,
-      counts: [
-        { kind: "line", id: "T1", value: 400 },
-        { kind: "stop", id: "Central", value: 250 },
-      ],
-    });
-    expect(screen.getByRole("status").textContent).toContain("2 counts read from counts.csv.");
-    expect(screen.getByRole("status").textContent).toContain("Rows 4 skipped");
+    expect(container.querySelector("input[type=file]")).toBeNull();
+    expect(screen.queryByText(/CSV/)).toBeNull();
+    expect(screen.getByText(/calibrate to the boardings typed per stop/)).toBeTruthy();
+    const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
     fireEvent.click(screen.getByRole("button", { name: "Remove counts" }));
-    expect(onDemand.mock.calls[1]![0].observed).toEqual({ meanCarKm: 8, counts: [] });
+    expect(confirm.mock.calls[0]![0]).toContain("Remove all 1 imported counts?");
+    expect(onDemand).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Remove counts" }));
+    expect(onDemand.mock.calls[0]![0].observed).toEqual({ meanCarKm: 8, counts: [] });
+    confirm.mockRestore();
+  });
+
+  it("offers no Remove counts button without saved counts", () => {
+    render(
+      <FitSection
+        simulated={simulated}
+        demand={null}
+        boardings={{}}
+        preferences={null}
+        timetable={null}
+        onDemand={vi.fn()}
+        onBoardings={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Remove counts" })).toBeNull();
   });
 
   it("saves boardings typed per stop", () => {

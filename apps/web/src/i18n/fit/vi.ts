@@ -7,7 +7,7 @@ export const fitVi = {
   "fit.intro":
     "So sánh lượt lên xe ngày thường của mô phỏng đầy đủ với số quan sát. GEH dưới 5 là khớp tốt; số ngày thường được chia cho {hours} giờ, vì GEH dành cho lưu lượng theo giờ.",
   "fit.noRun": "Chạy một mô phỏng đầy đủ có Lượng khách trong Sim Lab để so sánh.",
-  "fit.nothing": "Chưa có quan sát nào. Tải lên số đếm quan sát hoặc nhập lượt lên xe theo trạm bên dưới.",
+  "fit.nothing": "Chưa có dữ liệu quan sát. Hãy nhập lượt lên xe theo từng điểm dừng bên dưới.",
   "fit.counts": "Số đếm quan sát",
   "fit.stations": "Lượt lên đã nhập",
   "fit.col.set": "Quan sát",
@@ -32,8 +32,7 @@ export const fitVi = {
   "fit.mode.walk": "Đi bộ",
   "fit.mode.cycle": "Xe đạp",
   "fit.carKm": "Chuyến ô tô trung bình",
-  "fit.upload": "Tải số đếm CSV",
-  "fit.uploadHelp":
-    "Các cột kind (line hoặc stop), id (mã hoặc tên) và lượt lên ngày thường. Thay thế số đếm đã lưu trước đó, và các lượt chạy Sim Lab hiệu chỉnh theo chúng.",
+  "fit.typedHelp": "Các lần chạy Sim Lab hiệu chỉnh theo lượt lên xe đã nhập cho từng điểm dừng.",
   "fit.remove": "Xóa số đếm",
+  "fit.removeConfirm": "Xóa tất cả {count} số đếm đã nhập? Chỉ tác tử AI mới có thể nhập lại chúng.",
 } satisfies FitMessages;

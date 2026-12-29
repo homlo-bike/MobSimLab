@@ -351,6 +351,7 @@ export const economicsHi = {
   "dem.csv.badMore":
     "पंक्तियाँ {rows} और {more} और छोड़ी गईं: हर एक को लाइन या स्टॉप, आईडी या नाम, और सवारियाँ चाहिए।",
   "dem.csv.capped": "केवल पहली {max} गिनतियाँ रखी जाती हैं।",
+  "dem.typedCapped": "रन अधिकतम {max} गिनतियों पर कैलिब्रेट होते हैं; {count} लिखी गई चढ़ाई छोड़ दी गई।",
   "dem.countsRead": "{file} से {count} गिनतियाँ पढ़ी गईं।",
   "dem.remove": "हटाएँ",
   "dzone.defaultName": "ज़ोन {n}",

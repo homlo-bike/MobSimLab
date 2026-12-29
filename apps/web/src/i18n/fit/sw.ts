@@ -7,8 +7,7 @@ export const fitSw = {
   "fit.intro":
     "Inalinganisha wanaopanda siku ya kazi katika uigaji kamili na waliozingatiwa. GEH chini ya 5 ni ulinganifu mzuri; takwimu za siku hugawanywa kwa saa {hours}, kwa kuwa GEH ni ya mtiririko wa kila saa.",
   "fit.noRun": "Endesha uigaji kamili wenye Abiria katika Sim Lab ili kulinganisha.",
-  "fit.nothing":
-    "Bado hakuna kilichozingatiwa. Pakia hesabu zilizozingatiwa au andika hapa chini wanaopanda kwa kila kituo.",
+  "fit.nothing": "Bado hakuna kilichoonekana. Andika wanaopanda kwa kila kituo hapa chini.",
   "fit.counts": "Hesabu zilizozingatiwa",
   "fit.stations": "Wanaopanda walioandikwa",
   "fit.col.set": "Uchunguzi",
@@ -33,8 +32,8 @@ export const fitSw = {
   "fit.mode.walk": "Kutembea",
   "fit.mode.cycle": "Baiskeli",
   "fit.carKm": "Wastani wa safari ya gari",
-  "fit.upload": "Pakia hesabu CSV",
-  "fit.uploadHelp":
-    "Safu kind (line au stop), id (kitambulisho au jina) na wanaopanda siku ya kazi. Inachukua nafasi ya hesabu zilizohifadhiwa awali, na uendeshaji wa Sim Lab hujipima kwazo.",
+  "fit.typedHelp": "Mizunguko ya Sim Lab hurekebishwa kwa wanaopanda walioandikwa kwa kila kituo.",
   "fit.remove": "Ondoa hesabu",
+  "fit.removeConfirm":
+    "Ondoa hesabu zote {count} zilizoingizwa? Ni wakala wa AI pekee anayeweza kuziingiza tena.",
 } satisfies FitMessages;

@@ -7,7 +7,7 @@ export const fitEs = {
   "fit.intro":
     "Compara las subidas de un día laborable de la simulación completa con las observadas. Un GEH menor que 5 es un buen ajuste; las cifras diarias se reparten en {hours} horas, pues el GEH es para flujos horarios.",
   "fit.noRun": "Ejecute una simulación completa con Demanda de pasajeros en Sim Lab para comparar.",
-  "fit.nothing": "Aún no hay observaciones. Suba conteos observados o escriba abajo las subidas por parada.",
+  "fit.nothing": "Aún no hay observaciones. Escriba abajo las subidas por parada.",
   "fit.counts": "Conteos observados",
   "fit.stations": "Subidas escritas",
   "fit.col.set": "Observaciones",
@@ -32,8 +32,8 @@ export const fitEs = {
   "fit.mode.walk": "A pie",
   "fit.mode.cycle": "Bicicleta",
   "fit.carKm": "Viaje medio en coche",
-  "fit.upload": "Subir conteos CSV",
-  "fit.uploadHelp":
-    "Columnas kind (line o stop), id (un id o nombre) y subidas de un día laborable. Sustituye los conteos guardados, y las ejecuciones de Sim Lab se calibran con ellos.",
+  "fit.typedHelp": "Las ejecuciones de Sim Lab se calibran con las subidas escritas por parada.",
   "fit.remove": "Quitar conteos",
+  "fit.removeConfirm":
+    "¿Quitar los {count} conteos importados? Solo un agente de IA puede volver a importarlos.",
 } satisfies FitMessages;

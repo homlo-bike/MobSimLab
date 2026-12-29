@@ -528,8 +528,8 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
     fileTool(
       "import_observed_counts",
       "Import observed counts",
-      "Add observed weekday boardings of lines and stops for the demand model's calibration from CSV, as " +
-        "Tables → Demand → Observed does; they are added to the counts already there.",
+      "Add observed weekday boardings of lines and stops for the demand model's calibration from CSV; they " +
+        "are added to the counts already there, and Tables → Demand → Model fit compares runs with them.",
       "the CSV of observed counts",
       20 * MB,
       "observed.csv",

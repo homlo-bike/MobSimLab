@@ -8,7 +8,7 @@ export const fitEn = {
   "fit.intro":
     "Compares the full simulation's weekday boardings with what was observed. A GEH under 5 is a good match; weekday figures are spread over {hours} hours for it, as GEH is meant for hourly flows.",
   "fit.noRun": "Run a full simulation with Ridership in Sim Lab to compare.",
-  "fit.nothing": "Nothing observed yet. Upload observed counts or type boardings per stop below.",
+  "fit.nothing": "Nothing observed yet. Type boardings per stop below.",
   "fit.counts": "Observed counts",
   "fit.stations": "Typed boardings",
   "fit.col.set": "Observations",
@@ -33,10 +33,9 @@ export const fitEn = {
   "fit.mode.walk": "Walking",
   "fit.mode.cycle": "Cycling",
   "fit.carKm": "Mean car trip",
-  "fit.upload": "Upload counts CSV",
-  "fit.uploadHelp":
-    "Columns kind (line or stop), id (an id or name) and weekday boardings. It replaces the counts saved before, and Sim Lab's runs calibrate to them.",
+  "fit.typedHelp": "Sim Lab's runs calibrate to the boardings typed per stop.",
   "fit.remove": "Remove counts",
+  "fit.removeConfirm": "Remove all {count} imported counts? Only an AI agent can import them again.",
 };
 
 /** A language's fit report messages: every key of the English ones. */

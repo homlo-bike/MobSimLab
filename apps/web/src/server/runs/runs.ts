@@ -5,7 +5,7 @@
 import { analyse_depot } from "../../wasm/depot-layout/depot_layout_wasm.js";
 import { demandTiles, MAX_DEMAND_TILES } from "../../features/demand/api";
 import { estimateZones, lineCapacities, makeBundle, withStepFree } from "../../features/demand/bundle";
-import { observedForRun } from "../../features/demand/Calibration";
+import { MAX_COUNTS, observedForRun, typedStopCounts } from "../../features/demand/Calibration";
 import { centreTile, loadZoneData } from "../../features/demand/load";
 import { demandValue, demandValues } from "../../features/demand/params";
 import { activeZones, type DemandDoc, hexZones, linePoints } from "../../features/demand/zones";
@@ -458,7 +458,7 @@ export interface DemandRunBuilt {
  * automatic hexagons round the lines, or the planner's own), their people, jobs and students from WorldPop and
  * OpenStreetMap buildings and places with the GIS tab's regions, the network's lines with their capacities and
  * step-free stops, the country's figures in the project's currency, the GIS tab's street setups, the shared-bike
- * feed and the observed figures to calibrate to.
+ * feed and the observed figures to calibrate to (with the boardings typed per stop).
  * Inputs: as `costTables`. Output: the run's bundle, values and summary, or why it cannot start. Throws when the
  * engines were not loaded.
  */
@@ -550,7 +550,12 @@ export async function demandRun(
     const tiles = demandTiles(bundle.zones.map((z) => z.centroid));
     if (tiles.length > MAX_DEMAND_TILES)
       return empty(tNow("dem.tooLarge", { tiles: tiles.length, max: MAX_DEMAND_TILES }));
-    const observed = observedForRun(doc?.observed);
+    const typed = ((docs.benefits ?? null) as BenefitsDoc | null)?.boardings;
+    const stopNames = Object.fromEntries(transit.stops.map((st) => [st.id, st.name]));
+    const observed = observedForRun(doc?.observed, typed, stopNames);
+    const saved = Math.min(doc?.observed?.counts?.length ?? 0, MAX_COUNTS);
+    const leftOut = typedStopCounts(doc?.observed, typed, stopNames).length - (MAX_COUNTS - saved);
+    if (leftOut > 0) notes.push(tNow("dem.typedCapped", { max: MAX_COUNTS, count: leftOut }));
     return {
       bundle: JSON.stringify(bundle),
       values: demandValues(prefs),

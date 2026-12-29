@@ -353,6 +353,7 @@ export const economicsFa = {
   "dem.csv.badMore":
     "ردیف‌های {rows} و {more} مورد دیگر رد شد: هر ردیف به خط یا ایستگاه، شناسه یا نام و سوارشدن‌ها نیاز دارد.",
   "dem.csv.capped": "فقط {max} شمارش نخست نگه داشته می‌شود.",
+  "dem.typedCapped": "اجراها حداکثر بر {max} شمارش کالیبره می‌شوند؛ {count} سوار شدن واردشده کنار گذاشته شد.",
   "dem.countsRead": "{count} شمارش از {file} خوانده شد.",
   "dem.remove": "حذف",
   "dzone.defaultName": "ناحیه {n}",

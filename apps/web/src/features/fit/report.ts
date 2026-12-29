@@ -164,7 +164,7 @@ export function fitReport(
     .map(([id, value]) => ({ kind: "stop" as const, id, value }));
   if (!result) notes.push("no full simulation with riders yet: run one with Ridership in Sim Lab to compare");
   if (!counts.length && !stations.length && observed?.shares === undefined && observed?.meanCarKm == null)
-    notes.push("nothing observed yet: add counts in Tables, Demand, or boardings per station");
+    notes.push("nothing observed yet: type boardings per stop in Tables, Demand, Model fit");
   const trips = result ? Math.max(result.totals.trips, 1e-9) : 0;
   const typed = observedShares(observed?.shares);
   const shares = Object.fromEntries(

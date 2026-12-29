@@ -351,6 +351,7 @@ export const economicsBn = {
   "dem.csv.badMore":
     "সারি {rows} এবং আরও {more}টি বাদ দেওয়া হয়েছে: প্রতিটিতে লাইন বা স্টপ, আইডি বা নাম এবং আরোহণ লাগবে।",
   "dem.csv.capped": "শুধু প্রথম {max}টি গণনা রাখা হয়।",
+  "dem.typedCapped": "রান সর্বোচ্চ {max}টি গণনায় ক্যালিব্রেট হয়; {count}টি লেখা ওঠা বাদ পড়েছে।",
   "dem.countsRead": "{file} থেকে {count}টি গণনা পড়া হয়েছে।",
   "dem.remove": "সরান",
   "dzone.defaultName": "জোন {n}",

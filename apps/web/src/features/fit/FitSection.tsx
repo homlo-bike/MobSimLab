@@ -1,18 +1,17 @@
 /**
  * The fit report in the Tables tab (batch 8): how well the shown scenario's full simulation matches what the
- * planner observed (`report.ts`), with the two places to say what was observed: a CSV of weekday boardings
- * counted per line or stop (the demand drawing's observed counts, which runs also calibrate to) and the
- * boardings typed per stop (the benefit drawing's, which the Tables tab uses in place of its estimate).
+ * planner observed (`report.ts`): the boardings typed per stop (the benefit drawing's, which the Tables tab uses in
+ * place of its estimate and Sim Lab's runs calibrate to), and the demand drawing's observed counts when an agent
+ * imported some, which can be removed here.
  */
-import { useMemo, useState } from "react";
-import { formatDecimal, formatInt, tNow, useI18n } from "../../i18n/i18n";
+import { useMemo } from "react";
+import { formatDecimal, formatInt, useI18n } from "../../i18n/i18n";
 import type { PreferencesDoc } from "../../workspace/preferences";
 import { BoardingsEditor } from "../capacity/SystemResults";
 import type { Boardings } from "../capacity/ridership";
 import { card, num, td, th } from "../costs/CostTables";
 import type { DemandResult } from "../demand/api";
 import { MODES } from "../demand/api";
-import { MAX_COUNTS, parseCountsCsv } from "../demand/Calibration";
 import { demandValue } from "../demand/params";
 import type { DemandDoc } from "../demand/zones";
 import type { Timetable } from "../journey-planner/types";
@@ -139,7 +138,6 @@ export function FitSection({
   onBoardings?: (b: Boardings) => void;
 }) {
   const { t } = useI18n();
-  const [notes, setNotes] = useState<string[]>([]);
   const result = simulated?.result ?? null;
   const hours = demandValue("demand.calibration.geh_hours", preferences);
   const report = useMemo(
@@ -159,17 +157,6 @@ export function FitSection({
 
   const saveCounts = (next: DemandDoc["observed"]) =>
     onDemand?.({ ...(demand ?? { source: "auto" }), observed: next });
-  const upload = async (f: File) => {
-    let text = "";
-    try {
-      text = typeof f.text === "function" ? await f.text() : await new Response(f).text();
-    } catch {
-      // An unreadable file reads as an empty one: "0 counts read", and nothing saved.
-    }
-    const r = parseCountsCsv(text);
-    if (r.counts.length) saveCounts({ ...(demand?.observed ?? {}), counts: r.counts.slice(0, MAX_COUNTS) });
-    setNotes([tNow("dem.countsRead", { count: r.counts.length, file: f.name }), ...r.errors]);
-  };
 
   return (
     <div className={card} aria-labelledby="fit-title" role="region">
@@ -254,51 +241,31 @@ export function FitSection({
           </table>
         </div>
       )}
-      {onDemand && (
+      {onDemand && counts.length > 0 && (
         <div className="mt-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="btn min-h-11 cursor-pointer outline-offset-2 outline-blue-700 has-[input:focus-visible]:outline-2">
-              {t("fit.upload")}
-              <input
-                type="file"
-                accept=".csv,text/csv,text/plain"
-                className="sr-only"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  e.target.value = "";
-                  if (f) void upload(f);
-                }}
-              />
-            </label>
-            {counts.length > 0 && (
-              <button
-                type="button"
-                className="btn min-h-11"
-                onClick={() => {
-                  saveCounts({ ...(demand?.observed ?? {}), counts: [] });
-                  setNotes([]);
-                }}
-              >
-                {t("fit.remove")}
-              </button>
-            )}
-          </div>
-          <p className="mt-1 text-xs text-slate-600">{t("fit.uploadHelp")}</p>
-          <div role="status" className="mt-1 text-xs text-slate-700">
-            {notes.map((n) => (
-              <p key={n}>{n}</p>
-            ))}
-          </div>
+          <button
+            type="button"
+            className="btn min-h-11"
+            onClick={() => {
+              if (window.confirm(t("fit.removeConfirm", { count: counts.length })))
+                saveCounts({ ...(demand?.observed ?? {}), counts: [] });
+            }}
+          >
+            {t("fit.remove")}
+          </button>
         </div>
       )}
-      <div className="mt-4">
-        <BoardingsEditor
-          names={names}
-          estimate={estimate}
-          own={boardings ?? {}}
-          onOwn={onBoardings ?? null}
-        />
-      </div>
+      {names.length > 0 && (
+        <div className="mt-4">
+          <p className="mb-2 text-xs text-slate-600">{t("fit.typedHelp")}</p>
+          <BoardingsEditor
+            names={names}
+            estimate={estimate}
+            own={boardings ?? {}}
+            onOwn={onBoardings ?? null}
+          />
+        </div>
+      )}
     </div>
   );
 }

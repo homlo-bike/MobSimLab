@@ -358,6 +358,8 @@ export const economicsTr = {
   "dem.csv.badMore":
     "{rows} satırları ve {more} tane daha atlandı: her biri hat veya durak, kimlik veya ad ve biniş gerektirir.",
   "dem.csv.capped": "Yalnızca ilk {max} sayım tutulur.",
+  "dem.typedCapped":
+    "Çalıştırmalar en çok {max} sayıma göre kalibre edilir; yazılan {count} biniş dışarıda kaldı.",
   "dem.countsRead": "{file} dosyasından {count} sayım okundu.",
   "dem.remove": "Kaldır",
   "dzone.defaultName": "Bölge {n}",

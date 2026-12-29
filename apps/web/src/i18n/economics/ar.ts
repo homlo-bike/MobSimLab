@@ -361,6 +361,7 @@ export const economicsAr = {
   "dem.csv.badMore":
     "تم تخطي الصفوف {rows} و{more} أخرى: يحتاج كل صف إلى خط أو محطة، ومعرّف أو اسم، وركوبات.",
   "dem.csv.capped": "يُحتفظ بأول {max} تعدادًا فقط.",
+  "dem.typedCapped": "تُعايَر التشغيلات على {max} عدّة على الأكثر؛ تُركت {count} من قيم الصعود المكتوبة.",
   "dem.countsRead": "قُرئ {count} تعدادًا من {file}.",
   "dem.remove": "إزالة",
   "dzone.defaultName": "المنطقة {n}",

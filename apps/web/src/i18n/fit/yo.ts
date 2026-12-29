@@ -7,8 +7,7 @@ export const fitYo = {
   "fit.intro":
     "Ó ń fi àwọn tó ń wọ ọkọ̀ ní ọjọ́ iṣẹ́ nínú ìṣàfihàn kíkún wé èyí tí a ṣàkíyèsí. GEH tí kò tó 5 jẹ́ ìbámu tó dára; a pín àwọn nọ́ńbà ọjọ́ sí wákàtí {hours}, nítorí GEH wà fún ìṣàn wákàtí.",
   "fit.noRun": "Ṣe ìṣàfihàn kíkún pẹ̀lú Àwọn èrò ní Sim Lab láti fi wé.",
-  "fit.nothing":
-    "Kò sí ohun tí a ṣàkíyèsí síbẹ̀. Gbé àwọn ìkàyè tí a ṣàkíyèsí sókè tàbí kọ àwọn tó wọ ọkọ̀ ní ibùdó kọ̀ọ̀kan nísàlẹ̀.",
+  "fit.nothing": "Kò sí ohun tí a ṣàkíyèsí síbẹ̀. Kọ àwọn tí ń wọlé ní ibùdó kọ̀ọ̀kan nísàlẹ̀.",
   "fit.counts": "Àwọn ìkàyè tí a ṣàkíyèsí",
   "fit.stations": "Àwọn tó wọ tí a kọ",
   "fit.col.set": "Àkíyèsí",
@@ -33,8 +32,8 @@ export const fitYo = {
   "fit.mode.walk": "Ìrìn ẹsẹ̀",
   "fit.mode.cycle": "Kẹ̀kẹ́",
   "fit.carKm": "Àpapọ̀ ìrìn ọkọ̀",
-  "fit.upload": "Gbé ìkàyè CSV sókè",
-  "fit.uploadHelp":
-    "Àwọn ọ̀wọ̀n kind (line tàbí stop), id (àmì tàbí orúkọ) àti àwọn tó wọ ọkọ̀ ní ọjọ́ iṣẹ́. Ó rọ́pò àwọn ìkàyè tí a fi pamọ́ tẹ́lẹ̀, àwọn ìṣiṣẹ́ Sim Lab sì ń ṣàtúnṣe sí wọn.",
+  "fit.typedHelp": "Àwọn ìṣiṣẹ́ Sim Lab ń ṣàtúnṣe sí àwọn tí ń wọlé tí a kọ fún ibùdó kọ̀ọ̀kan.",
   "fit.remove": "Yọ àwọn ìkàyè kúrò",
+  "fit.removeConfirm":
+    "Ṣé kí a yọ gbogbo ìkà {count} tí a kó wọlé kúrò? Aṣojú AI nìkan ló lè kó wọn wọlé padà.",
 } satisfies FitMessages;

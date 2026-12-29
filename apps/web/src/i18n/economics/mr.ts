@@ -350,6 +350,7 @@ export const economicsMr = {
   "dem.csv.badMore":
     "ओळी {rows} आणि आणखी {more} वगळल्या: प्रत्येकाला मार्गिका किंवा थांबा, आयडी किंवा नाव आणि चढणी हवी.",
   "dem.csv.capped": "फक्त पहिल्या {max} मोजण्या ठेवल्या जातात.",
+  "dem.typedCapped": "रन जास्तीत जास्त {max} मोजण्यांवर कॅलिब्रेट होतात; लिहिलेले {count} चढणारे वगळले.",
   "dem.countsRead": "{file} मधून {count} मोजण्या वाचल्या.",
   "dem.remove": "काढा",
   "dzone.defaultName": "क्षेत्र {n}",

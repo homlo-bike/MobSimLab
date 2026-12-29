@@ -7,8 +7,7 @@ export const fitNl = {
   "fit.intro":
     "Vergelijkt de instappers op een werkdag van de volledige simulatie met wat is waargenomen. Een GEH onder 5 is een goede overeenkomst; werkdagcijfers worden daarvoor over {hours} uur verdeeld, omdat GEH voor uurstromen is bedoeld.",
   "fit.noRun": "Voer in Sim Lab een volledige simulatie met Reizigers uit om te vergelijken.",
-  "fit.nothing":
-    "Nog niets waargenomen. Upload waargenomen tellingen of vul hieronder instappers per halte in.",
+  "fit.nothing": "Nog niets waargenomen. Vul hieronder instappers per halte in.",
   "fit.counts": "Waargenomen tellingen",
   "fit.stations": "Ingevulde instappers",
   "fit.col.set": "Waarnemingen",
@@ -33,8 +32,8 @@ export const fitNl = {
   "fit.mode.walk": "Lopen",
   "fit.mode.cycle": "Fietsen",
   "fit.carKm": "Gemiddelde autorit",
-  "fit.upload": "Tellingen uploaden (CSV)",
-  "fit.uploadHelp":
-    "Kolommen kind (line of stop), id (een id of naam) en instappers op een werkdag. Vervangt de eerder opgeslagen tellingen, en runs in Sim Lab kalibreren erop.",
+  "fit.typedHelp": "Runs in Sim Lab kalibreren op de ingevulde instappers per halte.",
   "fit.remove": "Tellingen verwijderen",
+  "fit.removeConfirm":
+    "Alle {count} geïmporteerde tellingen verwijderen? Alleen een AI-agent kan ze opnieuw importeren.",
 } satisfies FitMessages;
