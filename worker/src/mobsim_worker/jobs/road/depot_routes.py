@@ -79,7 +79,7 @@ class DepotRouter:
         """Watch these vehicles' depot runs; ``yard`` are the SUMO edges of the depots' yards."""
         self.runs = {r.vid: r for r in runs}
         self.yard = frozenset(yard)
-        self._running: set[str] = set()
+        self._running: dict[str, None] = {}  # In the order they entered (a set would follow the hash seed).
 
     @property
     def on(self) -> bool:
@@ -90,10 +90,10 @@ class DepotRouter:
         """Follow each running vehicle along its runs; route its depot runs when it starts one or is stuck."""
         for vid in libsumo.simulation.getDepartedIDList():
             if vid in self.runs:
-                self._running.add(vid)
+                self._running[vid] = None
         for vid in libsumo.simulation.getArrivedIDList():
             if vid in self._running:
-                self._running.discard(vid)
+                self._running.pop(vid, None)
                 r = self.runs[vid]
                 if r.phase == "in" and r.in_m is None and r.from_m is not None:
                     r.in_m = r.last_m - r.from_m  # Gone at the gate before a step saw it in the yard.
@@ -104,7 +104,7 @@ class DepotRouter:
             except libsumo.TraCIException:
                 if vid not in libsumo.vehicle.getIDList():
                     # Taken out of the run during this step (stuck, or held up at its slot).
-                    self._running.discard(vid)
+                    self._running.pop(vid, None)
                     self.runs[vid].phase = "gone"
 
     def _follow(self, libsumo: Any, r: DepotRun, t: float) -> None:

@@ -207,8 +207,9 @@ def run_sumo(
         next_report = begin
         next_check = begin + CAR_CHECK_EVERY_S
         last_wall = -PROGRESS_MIN_WALL_S
-        active: set[str] = set()
-        parked: set[str] = set()
+        # Dicts, not sets: the vehicles are followed in the order they entered, the same in every process.
+        active: dict[str, None] = {}
+        parked: dict[str, None] = {}
         left = set(watches)
         while t < end:
             libsumo.simulationStep()
@@ -339,8 +340,8 @@ def _vehicles_in_and_out(
     libsumo: Any,
     watches: dict[str, Watch],
     energy_ids: set[str],
-    active: set[str],
-    parked: set[str],
+    active: dict[str, None],
+    parked: dict[str, None],
     left: set[str],
     t: float,
 ) -> int:
@@ -352,19 +353,19 @@ def _vehicles_in_and_out(
     for vid in libsumo.simulation.getDepartedIDList():
         if vid in watches:
             # A vehicle parked in its depot slot is watched once it leaves it (depot_parking).
-            (parked if watches[vid].vehicle.parks else active).add(vid)
+            (parked if watches[vid].vehicle.parks else active)[vid] = None
         elif not vid.startswith(TRAM_PREFIX):
             inserted_bg += 1
     for vid in list(parked):
         if t >= watches[vid].vehicle.depart and not libsumo.vehicle.getStopState(vid) & 1:
-            parked.discard(vid)
-            active.add(vid)
+            parked.pop(vid, None)
+            active[vid] = None
             watches[vid].left_slot_s = t
             if vid in energy_ids:
                 _leave_slot_charged(libsumo, vid, watches[vid])
     for vid in libsumo.simulation.getArrivedIDList():
         if vid in watches:
-            active.discard(vid)
+            active.pop(vid, None)
             left.discard(vid)
             watches[vid].arrived = True
     for vid in [v for v in active if watches[v].vehicle.parks and watches[v].vehicle.parks_back]:
@@ -377,7 +378,7 @@ def _vehicles_in_and_out(
             libsumo.vehicle.remove(vid)
             back = True
         if back:
-            active.discard(vid)
+            active.pop(vid, None)
             left.discard(vid)
             w.arrived = True
             w.back_s = t
