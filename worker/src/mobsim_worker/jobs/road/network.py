@@ -878,7 +878,13 @@ class RoadNet:
         return True
 
     def place(
-        self, route: Sequence[str], p: LonLat, start: int, after: float = -math.inf, look_ahead: int = 60
+        self,
+        route: Sequence[str],
+        p: LonLat,
+        start: int,
+        after: float = -math.inf,
+        look_ahead: int = 60,
+        ahead_m: float = 0.0,
     ) -> Placed | None:
         """Place a point on the route at or after edge index ``start``: the first edge that passes close by.
 
@@ -887,12 +893,20 @@ class RoadNet:
         route (SUMO refuses a stop behind the one before on the same edge, and the whole run with it). A stop
         up to ``BEHIND_M`` behind it is the same place listed twice, and is moved up to it.
 
+        It looks ``look_ahead`` edges along the route, and on until the edges it passed are ``ahead_m`` long:
+        a stop far along the drawn route lies more than a few edges on (Damascus, B2: its airport stop came
+        after 25 km drawn with via points only, and was not found 60 edges on).
+
         Returns:
             Where it is, or None when no edge of the route passes within ``MATCH_M``.
         """
         x, y = self.xy(p)
         best: Placed | None = None
-        for i in range(start, min(len(route), start + look_ahead)):
+        passed = 0.0  # The edges looked at so far, m.
+        for i in range(start, len(route)):
+            if i - start >= look_ahead and passed > ahead_m:
+                break
+            passed += self.length(route[i])
             lane = self.bus_lane(self.edge(route[i]))
             if lane is None:
                 continue
@@ -908,6 +922,11 @@ class RoadNet:
             elif best is not None and dist > MATCH_M:
                 break
         return best
+
+    def drawn_m(self, coords: Sequence[LonLat]) -> float:
+        """Return the length of a drawn line on the network's map, m."""
+        pts = [self.xy(c) for c in coords]
+        return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:], strict=False))
 
     def lane_pos(self, edge_id: str, p: LonLat) -> tuple[str, float] | None:
         """Return the bus lane of an edge and the position on it nearest to a point."""
