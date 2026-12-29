@@ -171,6 +171,11 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
   readonly followTimers = new Map<string, NodeJS.Timeout>();
   /** @internal The sweep for map data that should follow its area (`area-follow.ts`). */
   readonly followSweep: { timer: NodeJS.Timeout | null } = { timer: null };
+  /**
+   * @internal Other data that follows the project area with the map data (`area-follow.ts`): the population layers
+   * register theirs. Each brings a project's data to its area and says when it next needs to run.
+   */
+  readonly followers = new Map<string, (projectId: string) => Promise<{ nextDropAt: Date | null } | null>>();
 
   constructor(
     /** @internal */
