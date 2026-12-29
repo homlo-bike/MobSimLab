@@ -184,10 +184,9 @@ export const tablesPt = {
   "nrg.useLibrary": "Usar a biblioteca ({value})",
   "cost.title": "Custos",
   "cost.intro":
-    "Estimativas fundamentadas para pôr o projeto em perspectiva: quantidades do projeto ferroviário e das linhas em rua, custos unitários da biblioteca de premissas (baixo, médio, alto), convertidos para {country} e preços atuais com dados do Banco Mundial. Altere abaixo qualquer custo unitário ou a conversão.",
+    "Estimativas fundamentadas para pôr o projeto em perspectiva: quantidades do projeto ferroviário e das linhas em rua, custos unitários da biblioteca de premissas (baixo, médio, alto), convertidos para {country} e preços atuais com dados do Banco Mundial. Altere abaixo qualquer custo unitário; o país e a conversão estão nas preferências do projeto.",
   "cost.projectCountry": "o país do projeto",
   "cost.pricesIn": "preços de {year}, em {currency}",
-  "cost.changeCurrency": "Mudar moeda",
   "cost.pricesConverted": "{year} {currency} a {rate} por {from}",
   "cost.localCurrency": "moeda local",
   "cost.localCurrencyUnit": "unidade de moeda local",
@@ -219,22 +218,16 @@ export const tablesPt = {
   "cost.prices": "País e preços",
   "cost.pricesIntro":
     "Os custos unitários estão em dólares internacionais de {year} (paridade do poder de compra), como o Transit Costs Project os publica; os veículos, em dólares americanos de {year}. Eles são atualizados para hoje com o deflator do PIB dos EUA e convertidos com o fator PPC do país, ou com a taxa de câmbio para veículos.",
-  "cost.country": "País",
   "cost.fromLocation": "Da localização",
   "cost.foundAtLocation": "encontrado na localização",
   "cost.wbError":
     "Não foi possível carregar os dados do Banco Mundial ({error}). As tabelas usam dólares internacionais de {year} até que carreguem ou você informe os valores abaixo.",
   "cost.noPlace":
     "Desenhe algo no mapa ou escolha um país para converter os custos; até lá eles estão em dólares internacionais de {year}.",
-  "cost.value": "Valor",
-  "cost.worldBank": "Banco Mundial",
   "cost.pppRow": "{currency} por $ internacional (PPC, construção e operação)",
-  "cost.pppLabel": "Fator de conversão PPC",
   "cost.fxRow": "{currency} por US$ (taxa de câmbio, veículos)",
-  "cost.fxLabel": "Taxa de câmbio",
   "cost.riseRow": "Alta de preços desde {year} (fator, deflator do PIB dos EUA)",
   "cost.riseRowTo": "Alta de preços desde {year} (fator, deflator do PIB dos EUA até {latest})",
-  "cost.riseLabel": "Fator de alta de preços",
   "cost.source":
     "Fonte: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Deixe um campo vazio para usar o valor do Banco Mundial.",
   "cost.wdi": "WDI do Banco Mundial",

@@ -183,10 +183,9 @@ export const tablesDe = {
   "nrg.useLibrary": "Bibliothek verwenden ({value})",
   "cost.title": "Kosten",
   "cost.intro":
-    "Fundierte Schätzungen, um das Projekt einzuordnen: Mengen aus dem Bahnentwurf und den Straßenlinien, Einheitskosten aus der Annahmenbibliothek (niedrig, mittel, hoch), umgerechnet auf {country} und heutige Preise mit Daten der Weltbank. Ändern Sie unten beliebige Einheitskosten oder die Umrechnung.",
+    "Fundierte Schätzungen, um das Projekt einzuordnen: Mengen aus dem Bahnentwurf und den Straßenlinien, Einheitskosten aus der Annahmenbibliothek (niedrig, mittel, hoch), umgerechnet auf {country} und heutige Preise mit Daten der Weltbank. Ändern Sie unten beliebige Einheitskosten; Land und Umrechnung stehen in den Projekteinstellungen.",
   "cost.projectCountry": "das Land des Projekts",
   "cost.pricesIn": "Preise {year}, in {currency}",
-  "cost.changeCurrency": "Währung ändern",
   "cost.pricesConverted": "{year} {currency} zu {rate} je {from}",
   "cost.localCurrency": "Landeswährung",
   "cost.localCurrencyUnit": "Einheit der Landeswährung",
@@ -218,22 +217,16 @@ export const tablesDe = {
   "cost.prices": "Land und Preise",
   "cost.pricesIntro":
     "Einheitskosten sind in internationalen Dollar von {year} (Kaufkraftparität), wie sie das Transit Costs Project angibt; Fahrzeuge in US-Dollar von {year}. Sie werden mit dem BIP-Deflator der USA auf heute hochgerechnet und mit dem KKP-Faktor des Landes umgerechnet, bei Fahrzeugen mit dem Wechselkurs.",
-  "cost.country": "Land",
   "cost.fromLocation": "Vom Standort",
   "cost.foundAtLocation": "am Standort gefunden",
   "cost.wbError":
     "Daten der Weltbank konnten nicht geladen werden ({error}). Die Tabellen verwenden internationale Dollar von {year}, bis sie geladen sind oder Sie die Werte unten eingeben.",
   "cost.noPlace":
     "Zeichnen Sie etwas auf der Karte oder wählen Sie ein Land, um die Kosten umzurechnen; bis dahin sind sie in internationalen Dollar von {year}.",
-  "cost.value": "Wert",
-  "cost.worldBank": "Weltbank",
   "cost.pppRow": "{currency} je internationalem $ (KKP, Bau und Betrieb)",
-  "cost.pppLabel": "KKP-Umrechnungsfaktor",
   "cost.fxRow": "{currency} je US$ (Wechselkurs, Fahrzeuge)",
-  "cost.fxLabel": "Wechselkurs",
   "cost.riseRow": "Preisanstieg seit {year} (Faktor, BIP-Deflator der USA)",
   "cost.riseRowTo": "Preisanstieg seit {year} (Faktor, BIP-Deflator der USA bis {latest})",
-  "cost.riseLabel": "Preisanstiegsfaktor",
   "cost.source":
     "Quelle: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Lassen Sie ein Feld leer, um den Wert der Weltbank zu verwenden.",
   "cost.wdi": "Weltbank WDI",

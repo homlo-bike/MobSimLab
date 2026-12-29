@@ -379,7 +379,7 @@ export const te: Messages = {
   "tables.sec.overview": "అవలోకనం",
   "tables.sec.blocks": "వాహన డ్యూటీలు",
   "tables.sec.departures": "బయలుదేరే సమయాలు",
-  "tables.sec.prices": "ధరలు మరియు యూనిట్ ఖర్చులు",
+  "tables.sec.prices": "యూనిట్ ఖర్చులు",
 
   "prefs.title": "ప్రాజెక్టు ప్రాధాన్యతలు",
   "prefs.intro": "మొత్తం ప్రాజెక్టుకు వర్తించే వివరాలు మరియు సెట్టింగ్‌లు.",
@@ -402,15 +402,23 @@ export const te: Messages = {
     "ఈ దూరంలో ఒకే పేరున్న స్టాప్‌లు స్కీమాటిక్ మ్యాప్, ప్రయాణ ప్లానర్, ప్రయోజనాలు మరియు ప్రయాణికుల పట్టికలలో ఒక స్టేషన్‌గా లెక్కించబడతాయి.",
   "prefs.libraryM": "ఊహల గ్రంథాలయం: {value} మీ",
   "prefs.currencyTitle": "కరెన్సీ",
+  "prefs.pricesCountry": "ఖర్చులను ఏ దేశపు ధరలతో లెక్కిస్తారో ఆ దేశం",
   "prefs.currencyIntro":
     "ప్రాజెక్టులోని మొత్తం డబ్బు ఈ కరెన్సీలో చూపబడుతుంది: ఖర్చు పట్టికలు, ప్రయోజనాలు, దృశ్యాలు, కార్గో బైక్ ఆదాలు.",
   "prefs.currencyLabel": "డబ్బును ఇందులో చూపించు",
   "prefs.currencyCountry": "దేశపు స్వంత కరెన్సీ",
   "prefs.currencyRate": "ఒక్కో US$కు {code}",
   "prefs.currencyWorldBank": "ప్రపంచ బ్యాంకు అధికారిక మారకపు రేటు ({year}): {value}",
+  "prefs.worldBankValue": "ప్రపంచ బ్యాంకు ({year}): {value}",
+  "prefs.worldBankNone": "ప్రపంచ బ్యాంకు విలువ లేదు",
+  "prefs.useWorldBank": "ప్రపంచ బ్యాంకు విలువను ఉపయోగించండి",
+  "prefs.currencySame": "{code} దేశపు స్వంత కరెన్సీ, కాబట్టి మొత్తాలు పైన ఉన్న మారకపు రేటును ఉపయోగిస్తాయి.",
+  "prefs.currencyOldRate":
+    "ప్రాజెక్టు పాత రేటు US$కి {value} {code} ఇక ఉపయోగించబడదు: {code}కి పైన ఉన్న మారకపు రేటే వర్తిస్తుంది.",
+  "prefs.currencyOldRateMove": "పైన ఉపయోగించండి",
+  "prefs.currencyOldRateRemove": "తీసివేయండి",
   "prefs.currencyMissing":
     "ప్రపంచ బ్యాంకు వద్ద {code} మారకపు రేటు లేదు. మార్చడానికి ఒక రేటు నమోదు చేయండి; అప్పటి వరకు ప్రతి సాధనం దేశపు కరెన్సీని చూపుతుంది.",
-  "prefs.currencyReset": "ప్రపంచ బ్యాంకు రేటును ఉపయోగించండి",
   "prefs.currencyHow":
     "మొత్తాలు అమెరికా డాలర్ ద్వారా, ప్రతి దేశపు ప్రపంచ బ్యాంకు అధికారిక మారకపు రేటుతో మార్చబడతాయి.",
   "prefs.moreTitle": "నియమాలు, వాహనాలు మరియు ఊహలు",

@@ -9,7 +9,7 @@ import { buildRailway } from "../tables/railBuild";
 import { TablePart } from "../tables/sections";
 import { hashText } from "../../projects/inputKey";
 import { type ResultsApi, useLiveResult } from "../../projects/results";
-import { hasMessage, tNow, type Translate, type TranslatePlural, useI18n, withNodes } from "../../i18n/i18n";
+import { hasMessage, tNow, type Translate, type TranslatePlural, useI18n } from "../../i18n/i18n";
 import { tablesEn } from "../../i18n/tables/en";
 import { useModeLabel } from "../schematic/common";
 import { RAIL_MODES } from "../railways/modes";
@@ -17,16 +17,8 @@ import type { LineReport, Network, RailEngineLoader, RailView } from "../railway
 import { MODES as STREET_MODES } from "../street-lines/modes";
 import type { StreetLinesDoc } from "../street-lines/saved";
 import { type PreferencesDoc, withPref } from "../../workspace/preferences";
-import {
-  type CountryEconomy,
-  type EconomyApi,
-  economyApi,
-  PRICE_PREFS,
-  type Prices,
-  pricesFrom,
-  type WbCountry,
-  countryName,
-} from "./economy";
+import { type EconomyApi, type Prices, pricesFrom, countryName } from "./economy";
+import { DEFAULT_ECONOMY_API, useCountryEconomy } from "./useCountryEconomy";
 import { convertTo, type ProjectCurrency } from "./currency";
 import { BarList, CompositionChart, InlineBar, totalsOf } from "./charts";
 import {
@@ -47,7 +39,6 @@ import type { SavedPluginLine } from "../../kits/saved";
 import { activePlugins } from "../../plugins/registry";
 import { ferryLines } from "../tables/ferries";
 import { ropewayLines } from "../tables/ropeways";
-import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine } from "../../shell/messageConsole";
 
 /** Cost tables settings (drawing kind `costs`): the country the planner chose for prices. */
@@ -67,8 +58,8 @@ interface Props {
   pluginLines?: Readonly<Record<string, SavedPluginLine>>;
   preferences: PreferencesDoc | null;
   onPreferences?: (doc: PreferencesDoc) => void;
+  /** The country chosen for the prices (Project preferences, Country and prices). */
   costs: CostsDoc | null;
-  onCosts?: (doc: CostsDoc) => void;
   /**
    * The project's country (ISO alpha-2: Calendar and years, else the main country of its area); absent or null,
    * the country at the drawing's origin.
@@ -76,7 +67,10 @@ interface Props {
   country?: string | null;
   /** The project's currency (Project preferences); null keeps the country's own currency. */
   currency?: ProjectCurrency | null;
-  /** Opens Project preferences on Currency, where the currency is chosen; absent, the link is not shown. */
+  /**
+   * Opens Project preferences on Country and prices, where the country, the currency and the price
+   * conversion are chosen; absent, the link is not shown.
+   */
   onOpenCurrency?: () => void;
   /**
    * Told the estimate, the prices (in the currency shown), the country code and the factor from the country's
@@ -103,7 +97,6 @@ interface Props {
   landApi?: Pick<BenefitsApi, "indicators">;
 }
 
-const DEFAULT_API = economyApi();
 const DEFAULT_LAND_API = benefitsApi();
 const NO_REGIONS: readonly Region[] = [];
 const BASE_YEAR = libraryValue("cost.price_base_year", "*")[1];
@@ -154,7 +147,7 @@ export function fmtQty(q: number): string {
 /**
  * The construction and operating cost tables of the Tables tab (ADR-0039): per mode, per line and in total,
  * by construction type, in the project's currency at today's prices, with low, medium and high estimates.
- * Every unit cost and the price conversion can be changed for the project.
+ * Every unit cost can be changed for the project here; the country and the price conversion in Project preferences.
  * Side effects: builds the railway design with the rail engine; asks the API for the country of the project
  * and its World Bank price levels.
  */
@@ -165,14 +158,13 @@ export function CostTables({
   preferences,
   onPreferences,
   costs,
-  onCosts,
   currency = null,
   onOpenCurrency,
   country = null,
   onEstimate,
   loadRail = loadRailEngine,
   fetchHeights = fetchTerrainHeights,
-  api = DEFAULT_API,
+  api = DEFAULT_ECONOMY_API,
   results = null,
   canSave = false,
   regions = NO_REGIONS,
@@ -182,11 +174,6 @@ export function CostTables({
   const { t, language } = useI18n();
   const modeLabel = useModeLabel();
   const prefs = preferences?.values;
-  const [placeCode, setPlaceCode] = useState<string | null>(null);
-  const [econ, setEcon] = useState<CountryEconomy | null>(null);
-  const [econError, setEconError] = useState<string | null>(null);
-  const [countries, setCountries] = useState<WbCountry[]>([]);
-
   // The railway as the engine builds it, and its service lines as published: saved with the project, and
   // built again when the railway changes.
   const railJson = JSON.stringify(railway);
@@ -217,47 +204,7 @@ export function CostTables({
   // Where the project is, when its country is not known: the railway's origin, else the first street line's
   // first point. The origin is where the drawing began, which can be in another country (Syria test, B052).
   const place = country ? null : (railway?.origin ?? streetLines?.lines[0]?.points[0]?.lonlat ?? null);
-  const placeKey = place ? `${place[0].toFixed(2)},${place[1].toFixed(2)}` : null;
-  useEffect(() => {
-    if (costs?.country || !place) return;
-    let live = true;
-    api
-      .countryAt(place)
-      .then((c) => live && setPlaceCode(c.iso3 ?? c.iso2))
-      .catch((e: unknown) => live && setEconError(engineErrorText(e)));
-    return () => {
-      live = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `placeKey` stands for the place, rounded so small moves do not ask again
-  }, [placeKey, costs?.country, api]);
-  const code = costs?.country ?? country ?? placeCode;
-  useEffect(() => {
-    if (!code) return;
-    let live = true;
-    setEconError(null);
-    api
-      .indicators(code, BASE_YEAR)
-      .then((e) => live && setEcon(e))
-      .catch((e: unknown) => {
-        if (!live) return;
-        setEcon(null);
-        setEconError(engineErrorText(e));
-      });
-    return () => {
-      live = false;
-    };
-  }, [code, api]);
-  useEffect(() => {
-    let live = true;
-    api
-      .countries()
-      .then((c) => live && setCountries(c))
-      .catch(() => undefined);
-    return () => {
-      live = false;
-    };
-  }, [api]);
-
+  const { code, econ, error: econError } = useCountryEconomy(costs, country, place, api);
   // The country's prices, then the same in the project's currency (Project preferences).
   const local = useMemo(() => pricesFrom(econ, prefs), [econ, prefs]);
   const conv = convertTo(currency, local.currency, local.fx);
@@ -361,7 +308,7 @@ export function CostTables({
               className="min-h-10 text-xs text-blue-700 underline"
               onClick={onOpenCurrency}
             >
-              {t("cost.changeCurrency")}
+              {t("cost.prices")}
             </button>
           )}
         </div>
@@ -448,18 +395,14 @@ export function CostTables({
           </>
         )}
         <TablePart id="costs.prices">
-          <PricesSection
-            econ={econ}
-            error={econError}
-            prices={local}
-            countries={countries}
-            code={code}
-            chosen={!!costs?.country}
-            editable={editable && !!onCosts}
-            onCountry={(c) => onCosts?.({ ...(costs ?? {}), country: c })}
-            prefs={prefs}
-            setPref={setPref}
+          <ConsoleLine
+            kind="warning"
+            source={t("tab.tables")}
+            text={econError ? t("cost.wbError", { error: econError, year: BASE_YEAR }) : null}
           />
+          {!econ && !econError && !code && (
+            <p className="mt-6 text-sm text-slate-600">{t("cost.noPlace", { year: BASE_YEAR })}</p>
+          )}
           {!empty && <UnitCosts est={est} prefs={prefs} editable={editable} setPref={setPref} />}
         </TablePart>
       </section>
@@ -950,147 +893,7 @@ export function NumberField({
   );
 }
 
-const sig = (v: number) => String(Number(v.toPrecision(4)));
-
-function PricesSection({
-  econ,
-  error,
-  prices,
-  countries,
-  code,
-  chosen,
-  editable,
-  onCountry,
-  prefs,
-  setPref,
-}: {
-  econ: CountryEconomy | null;
-  error: string | null;
-  prices: Prices;
-  countries: WbCountry[];
-  code: string | null;
-  chosen: boolean;
-  editable: boolean;
-  onCountry: (iso3: string | null) => void;
-  prefs: Record<string, number> | undefined;
-  setPref: (id: string, v: number | null) => void;
-}) {
-  const own = (id: string) => (typeof prefs?.[id] === "number" ? prefs[id] : undefined);
-  const iso3 = econ?.country.iso3 ?? code ?? "";
-  const { t, language } = useI18n();
-  const cur = prices.currency ?? t("cost.localCurrency");
-  return (
-    <section className={card} aria-labelledby="cost-prices">
-      <h3 id="cost-prices" className="caps m-0">
-        {t("cost.prices")}
-      </h3>
-      <p className="mt-1 text-sm text-slate-600">{t("cost.pricesIntro", { year: BASE_YEAR })}</p>
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-        <label htmlFor="cost-country" className="text-slate-600">
-          {t("cost.country")}
-        </label>
-        <select
-          id="cost-country"
-          value={iso3}
-          disabled={!editable}
-          onChange={(e) => onCountry(e.target.value || null)}
-          className="max-w-full rounded border border-slate-300 px-2 py-1"
-        >
-          <option value="">{t("cost.fromLocation")}</option>
-          {econ && !countries.some((c) => c.iso3 === econ.country.iso3) && (
-            <option value={econ.country.iso3}>{countryName(econ.country, language)}</option>
-          )}
-          {countries
-            .map((c) => ({ iso3: c.iso3, name: countryName(c, language) }))
-            .sort((a, b) => a.name.localeCompare(b.name, language))
-            .map((c) => (
-              <option key={c.iso3} value={c.iso3}>
-                {c.name}
-              </option>
-            ))}
-        </select>
-        {!chosen && econ && <span className="text-xs text-slate-500">{t("cost.foundAtLocation")}</span>}
-      </div>
-      <ConsoleLine
-        kind="warning"
-        source={t("tab.tables")}
-        text={error ? t("cost.wbError", { error, year: BASE_YEAR }) : null}
-      />
-      {!econ && !error && !code && (
-        <p className="mt-2 text-sm text-slate-600">{t("cost.noPlace", { year: BASE_YEAR })}</p>
-      )}
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[34rem] text-sm">
-          <thead>
-            <tr className="border-b border-slate-200">
-              <th className={th}>{t("cost.value")}</th>
-              <th className={`${th} text-right`}>{t("cost.worldBank")}</th>
-              <th className={`${th} text-right`}>{t("tbl.thisProject")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr className="border-b border-slate-100">
-              <td className={td}>{t("cost.pppRow", { currency: cur })}</td>
-              <td className={num}>{econ?.ppp ? `${sig(econ.ppp.value)} (${econ.ppp.year})` : "–"}</td>
-              <td className={num}>
-                <NumberField
-                  label={t("cost.pppLabel")}
-                  value={own(PRICE_PREFS.ppp)}
-                  placeholder={sig(prices.ppp)}
-                  editable={editable}
-                  onCommit={(v) => setPref(PRICE_PREFS.ppp, v || null)}
-                />
-              </td>
-            </tr>
-            <tr className="border-b border-slate-100">
-              <td className={td}>{t("cost.fxRow", { currency: cur })}</td>
-              <td className={num}>{econ?.fx ? `${sig(econ.fx.value)} (${econ.fx.year})` : "–"}</td>
-              <td className={num}>
-                <NumberField
-                  label={t("cost.fxLabel")}
-                  value={own(PRICE_PREFS.fx)}
-                  placeholder={sig(prices.fx)}
-                  editable={editable}
-                  onCommit={(v) => setPref(PRICE_PREFS.fx, v || null)}
-                />
-              </td>
-            </tr>
-            <tr>
-              <td className={td}>
-                {econ?.usDeflator.latest
-                  ? t("cost.riseRowTo", { year: BASE_YEAR, latest: econ.usDeflator.latest.year })
-                  : t("cost.riseRow", { year: BASE_YEAR })}
-              </td>
-              <td className={num}>
-                {econ?.usDeflator.base && econ.usDeflator.latest
-                  ? sig(econ.usDeflator.latest.value / econ.usDeflator.base.value)
-                  : "–"}
-              </td>
-              <td className={num}>
-                <NumberField
-                  label={t("cost.riseLabel")}
-                  value={own(PRICE_PREFS.escalation)}
-                  placeholder={sig(prices.escalation)}
-                  editable={editable}
-                  onCommit={(v) => setPref(PRICE_PREFS.escalation, v || null)}
-                />
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-2 text-xs text-slate-500">
-        {withNodes(t("cost.source"), {
-          link: (
-            <a href="https://data.worldbank.org/" target="_blank" rel="noreferrer">
-              {t("cost.wdi")}
-            </a>
-          ),
-        })}
-      </p>
-    </section>
-  );
-}
+export const sig = (v: number) => String(Number(v.toPrecision(4)));
 
 /** The unit costs the estimate uses, editable per mode. */
 /** Purpose: a plugin parameter's values with the project's own central value, low and high in proportion. */

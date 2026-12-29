@@ -181,7 +181,7 @@ export async function costTables(
 
     // The country's prices, then the same in the project's currency.
     const local = pricesFrom(econ, values);
-    const conv = convertTo(await projectCurrency(prefs, api, notes), local.currency, local.fx);
+    const conv = convertTo(await projectCurrency(prefs, api, notes, local), local.currency, local.fx);
     const prices: Prices =
       conv.rate === 1 && conv.currency === local.currency
         ? local
@@ -363,7 +363,7 @@ export async function scenarioComparison(
   // The currency as the page shows it: the project's, else the country's that the cost tables pick.
   const costs = baseCosts!;
   const currency =
-    (await projectCurrency(prefs, api, notes)) ??
+    (await projectCurrency(prefs, api, notes, costs.prices)) ??
     countryCurrency(costs.currency, (costs.prices as { fx?: number }).fx);
   const conv = convertTo(currency, "USD", 1);
   for (const d of designs) {

@@ -378,7 +378,7 @@ export const yo: Messages = {
   "tables.sec.overview": "Àkópọ̀",
   "tables.sec.blocks": "Iṣẹ́ àwọn ọkọ̀",
   "tables.sec.departures": "Ìlọ",
-  "tables.sec.prices": "Iye àti iye owó ẹyọ kọ̀ọ̀kan",
+  "tables.sec.prices": "Iye owó ẹyọ kọ̀ọ̀kan",
 
   "prefs.title": "Àwọn àyànfẹ́ iṣẹ́ àkànṣe",
   "prefs.intro": "Àwọn àlàyé àti ètò tó kan gbogbo iṣẹ́ àkànṣe náà.",
@@ -401,15 +401,24 @@ export const yo: Messages = {
     "Àwọn ibùdókọ̀ orúkọ kan náà láàárín ìjìnnà yìí ni a kà sí ibùdókọ̀ kan nínú máàpù àwòrán, olùṣètò ìrìn-àjò àti àwọn tábìlì àǹfààní àti èrò.",
   "prefs.libraryM": "Ilé ìkàwé àròsọ: {value} m",
   "prefs.currencyTitle": "Owó",
+  "prefs.pricesCountry": "Orílẹ̀-èdè tí a fi iye rẹ̀ ṣírò àwọn iye owó",
   "prefs.currencyIntro":
     "Gbogbo owó inú iṣẹ́ náà ni a ń fihàn ní owó yìí: àwọn tábìlì iye owó, àǹfààní, àwọn ìṣẹ̀lẹ̀ àti ìfipamọ́ kẹ̀kẹ́ ẹrù.",
   "prefs.currencyLabel": "Fi owó hàn ní",
   "prefs.currencyCountry": "Owó orílẹ̀-èdè náà fúnra rẹ̀",
   "prefs.currencyRate": "{code} fún US$ kọ̀ọ̀kan",
   "prefs.currencyWorldBank": "Òṣùwọ̀n pàṣípààrọ̀ àṣẹ Báǹkì Àgbáyé ({year}): {value}",
+  "prefs.worldBankValue": "Báǹkì Àgbáyé ({year}): {value}",
+  "prefs.worldBankNone": "Kò sí iye Báǹkì Àgbáyé",
+  "prefs.useWorldBank": "Lo iye Báǹkì Àgbáyé",
+  "prefs.currencySame":
+    "{code} ni owó orílẹ̀-èdè náà fúnra rẹ̀, nítorí náà àwọn iye owó ń lo òṣùwọ̀n pàṣípààrọ̀ tó wà lókè.",
+  "prefs.currencyOldRate":
+    "A kò lo òṣùwọ̀n àtijọ́ iṣẹ́ àkànṣe ti {value} {code} fún US$ kan mọ́: òṣùwọ̀n pàṣípààrọ̀ tó wà lókè ló ń ṣiṣẹ́ fún {code}.",
+  "prefs.currencyOldRateMove": "Lò ó lókè",
+  "prefs.currencyOldRateRemove": "Yọ ọ́ kúrò",
   "prefs.currencyMissing":
     "Báǹkì Àgbáyé kò ní òṣùwọ̀n pàṣípààrọ̀ fún {code}. Tẹ ọ̀kan sí i láti yí i padà; títí di ìgbà náà, irinṣẹ́ kọ̀ọ̀kan ń fi owó orílẹ̀-èdè náà hàn.",
-  "prefs.currencyReset": "Lo òṣùwọ̀n Báǹkì Àgbáyé",
   "prefs.currencyHow":
     "A ń yí iye owó padà nípasẹ̀ dọ́là Amẹ́ríkà, pẹ̀lú òṣùwọ̀n pàṣípààrọ̀ àṣẹ Báǹkì Àgbáyé ti orílẹ̀-èdè kọ̀ọ̀kan.",
   "prefs.moreTitle": "Àwọn òfin, ọkọ̀ àti àròsọ",

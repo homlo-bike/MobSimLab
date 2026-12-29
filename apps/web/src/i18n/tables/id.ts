@@ -182,10 +182,9 @@ export const tablesId = {
   "nrg.useLibrary": "Pakai pustaka ({value})",
   "cost.title": "Biaya",
   "cost.intro":
-    "Perkiraan berdasar untuk menempatkan proyek dalam perspektif: kuantitas dari desain jalur kereta dan jalur jalan, biaya satuan dari pustaka asumsi (rendah, tengah, tinggi), dikonversi ke {country} dan harga saat ini dengan data Bank Dunia. Ubah biaya satuan mana pun atau konversinya di bawah.",
+    "Perkiraan berdasar untuk menempatkan proyek dalam perspektif: kuantitas dari desain jalur kereta dan jalur jalan, biaya satuan dari pustaka asumsi (rendah, tengah, tinggi), dikonversi ke {country} dan harga saat ini dengan data Bank Dunia. Ubah biaya satuan mana pun di bawah; negara dan konversinya ada di preferensi proyek.",
   "cost.projectCountry": "negara proyek",
   "cost.pricesIn": "harga {year}, dalam {currency}",
-  "cost.changeCurrency": "Ubah mata uang",
   "cost.pricesConverted": "{year} {currency} pada {rate} per {from}",
   "cost.localCurrency": "mata uang lokal",
   "cost.localCurrencyUnit": "satuan mata uang lokal",
@@ -215,22 +214,16 @@ export const tablesId = {
   "cost.prices": "Negara dan harga",
   "cost.pricesIntro":
     "Biaya satuan dalam dolar internasional {year} (paritas daya beli), sebagaimana dilaporkan Transit Costs Project; kendaraan dalam dolar AS {year}. Nilainya disesuaikan ke hari ini dengan deflator PDB AS dan dikonversi dengan faktor PPP negara itu, atau kurs untuk kendaraan.",
-  "cost.country": "Negara",
   "cost.fromLocation": "Dari lokasi",
   "cost.foundAtLocation": "ditemukan di lokasi",
   "cost.wbError":
     "Data Bank Dunia tidak dapat dimuat ({error}). Tabel memakai dolar internasional {year} sampai data termuat atau Anda memasukkan nilai di bawah.",
   "cost.noPlace":
     "Gambar sesuatu di peta atau pilih negara untuk mengonversi biaya; sampai saat itu biaya dalam dolar internasional {year}.",
-  "cost.value": "Nilai",
-  "cost.worldBank": "Bank Dunia",
   "cost.pppRow": "{currency} per $ internasional (PPP, konstruksi dan operasi)",
-  "cost.pppLabel": "Faktor konversi PPP",
   "cost.fxRow": "{currency} per US$ (kurs, kendaraan)",
-  "cost.fxLabel": "Kurs",
   "cost.riseRow": "Kenaikan harga sejak {year} (faktor, deflator PDB AS)",
   "cost.riseRowTo": "Kenaikan harga sejak {year} (faktor, deflator PDB AS sampai {latest})",
-  "cost.riseLabel": "Faktor kenaikan harga",
   "cost.source":
     "Sumber: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Kosongkan kolom untuk memakai nilai Bank Dunia.",
   "cost.wdi": "WDI Bank Dunia",

@@ -182,10 +182,9 @@ export const tablesYo = {
   "nrg.useLibrary": "Lo ibi ìkówèé ({value})",
   "cost.title": "Àwọn iye owó",
   "cost.intro":
-    "Ìfojúdíwọ̀n tí a ronú lé láti mọ ìwọ̀n iṣẹ́ àkànṣe náà: iye láti inú àwòrán ojú irin àti àwọn ìlà òpópónà, iye owó ẹ̀ka láti inú ilé-ìkàwé àròjinlẹ̀ (ìsàlẹ̀, àárín, òkè), tí a yí padà sí {country} àti iye òde òní pẹ̀lú dátà Báǹkì Àgbáyé. Yí iye owó ẹ̀ka tàbí ìyípadà èyíkéyìí padà ní ìsàlẹ̀.",
+    "Ìfojúdíwọ̀n tí a ronú lé láti mọ ìwọ̀n iṣẹ́ àkànṣe náà: iye láti inú àwòrán ojú irin àti àwọn ìlà òpópónà, iye owó ẹ̀ka láti inú ilé-ìkàwé àròjinlẹ̀ (ìsàlẹ̀, àárín, òkè), tí a yí padà sí {country} àti iye òde òní pẹ̀lú dátà Báǹkì Àgbáyé. Yí iye owó ẹ̀ka èyíkéyìí padà ní ìsàlẹ̀; orílẹ̀-èdè àti ìyípadà wà nínú àwọn àyànfẹ́ iṣẹ́ àkànṣe.",
   "cost.projectCountry": "Orílẹ̀-èdè iṣẹ́ àkànṣe",
   "cost.pricesIn": "Iye {year}, ní {currency}",
-  "cost.changeCurrency": "Yí owó padà",
   "cost.pricesConverted": "{year} {currency} ní {rate} fún {from} kọ̀ọ̀kan",
   "cost.localCurrency": "Owó ìbílẹ̀",
   "cost.localCurrencyUnit": "ẹ̀ka owó ìbílẹ̀",
@@ -215,22 +214,16 @@ export const tablesYo = {
   "cost.prices": "Orílẹ̀-èdè àti iye",
   "cost.pricesIntro":
     "Iye owó ẹ̀ka wà ní dọ́là àgbáyé {year} (ìdọ́gba agbára ìrajà), bí Transit Costs Project ṣe ròyìn; àwọn ọkọ̀ wà ní dọ́là Amẹ́ríkà {year}. A mú wọn dé òní pẹ̀lú àdínkù iye GDP ti Amẹ́ríkà, a sì yí wọn padà pẹ̀lú ìṣọ̀kan PPP orílẹ̀-èdè náà tàbí, fún ọkọ̀, oṣùwọ̀n pàṣípààrọ̀.",
-  "cost.country": "Orílẹ̀-èdè",
   "cost.fromLocation": "Láti ibi",
   "cost.foundAtLocation": "a rí i ní ibi",
   "cost.wbError":
     "Dátà Báǹkì Àgbáyé kò gbé wọlé ({error}). Àwọn tábìlì ń lo dọ́là àgbáyé {year} títí dátà náà yóò fi gbé wọlé tàbí o fi àwọn iye sí ìsàlẹ̀.",
   "cost.noPlace":
     "Ya nǹkan kan sórí máàpù tàbí yan orílẹ̀-èdè kan láti yí iye owó padà; títí di ìgbà náà wọ́n wà ní dọ́là àgbáyé {year}.",
-  "cost.value": "Iye",
-  "cost.worldBank": "Báǹkì Àgbáyé",
   "cost.pppRow": "{currency} fún $ àgbáyé kọ̀ọ̀kan (PPP, ìkọ́lé àti iṣẹ́)",
-  "cost.pppLabel": "ìṣọ̀kan ìyípadà PPP",
   "cost.fxRow": "{currency} fún US$ kọ̀ọ̀kan (oṣùwọ̀n pàṣípààrọ̀, ọkọ̀)",
-  "cost.fxLabel": "oṣùwọ̀n pàṣípààrọ̀",
   "cost.riseRow": "Ìlọsókè iye láti {year} (ìṣọ̀kan, àdínkù iye GDP ti Amẹ́ríkà)",
   "cost.riseRowTo": "Ìlọsókè iye láti {year} (ìṣọ̀kan, àdínkù iye GDP ti Amẹ́ríkà títí dé {latest})",
-  "cost.riseLabel": "ìṣọ̀kan ìlọsókè iye",
   "cost.source":
     "Orísun: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Fi pápá náà sílẹ̀ ní òfo láti lo iye Báǹkì Àgbáyé.",
   "cost.wdi": "WDI Báńkì Àgbáyé",

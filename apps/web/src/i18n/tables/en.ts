@@ -200,10 +200,9 @@ export const tablesEn = {
   // Cost tables.
   "cost.title": "Costs",
   "cost.intro":
-    "Educated estimates to put the project in perspective: quantities from the railway design and the street lines, unit costs from the assumption library (low, medium, high), converted to {country} and today's prices with World Bank data. Change any unit cost or the conversion below.",
+    "Educated estimates to put the project in perspective: quantities from the railway design and the street lines, unit costs from the assumption library (low, medium, high), converted to {country} and today's prices with World Bank data. Change any unit cost below; the country and the conversion are in Project preferences.",
   "cost.projectCountry": "the project's country",
   "cost.pricesIn": "{year} prices, in {currency}",
-  "cost.changeCurrency": "Change currency",
   "cost.pricesConverted": "{year} {currency} at {rate} per {from}",
   "cost.localCurrency": "local currency",
   "cost.localCurrencyUnit": "local currency unit",
@@ -235,22 +234,16 @@ export const tablesEn = {
   "cost.prices": "Country and prices",
   "cost.pricesIntro":
     "Unit costs are in {year} international dollars (purchasing power parity), as the Transit Costs Project reports them; vehicles are in {year} US dollars. They are scaled to today with the US GDP deflator and converted with the country's PPP factor, or its exchange rate for vehicles.",
-  "cost.country": "Country",
   "cost.fromLocation": "From location",
   "cost.foundAtLocation": "found at location",
   "cost.wbError":
     "World Bank data could not be loaded ({error}). The tables use {year} international dollars until it loads or you enter the values below.",
   "cost.noPlace":
     "Draw something on the map or choose a country to convert the costs; until then they are in {year} international dollars.",
-  "cost.value": "Value",
-  "cost.worldBank": "World Bank",
   "cost.pppRow": "{currency} per international $ (PPP, construction and operation)",
-  "cost.pppLabel": "PPP conversion factor",
   "cost.fxRow": "{currency} per US$ (exchange rate, vehicles)",
-  "cost.fxLabel": "Exchange rate",
   "cost.riseRow": "Price rise since {year} (factor, US GDP deflator)",
   "cost.riseRowTo": "Price rise since {year} (factor, US GDP deflator to {latest})",
-  "cost.riseLabel": "Price rise factor",
   "cost.source":
     "Source: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Leave a field empty to use the World Bank's value.",
   "cost.wdi": "World Bank WDI",

@@ -381,7 +381,7 @@ export const nl: Messages = {
   "tables.sec.overview": "Overzicht",
   "tables.sec.blocks": "Voertuigomlopen",
   "tables.sec.departures": "Vertrektijden",
-  "tables.sec.prices": "Prijzen en eenheidskosten",
+  "tables.sec.prices": "Eenheidskosten",
 
   "prefs.title": "Projectvoorkeuren",
   "prefs.intro": "Gegevens en instellingen die voor het hele project gelden.",
@@ -404,15 +404,24 @@ export const nl: Messages = {
     "Haltes met dezelfde naam binnen deze afstand tellen als één station in de netkaart, de reisplanner en de baten- en reizigerstabellen.",
   "prefs.libraryM": "Aannamebibliotheek: {value} m",
   "prefs.currencyTitle": "Valuta",
+  "prefs.pricesCountry": "Land waarvan de prijzen voor de kosten gelden",
   "prefs.currencyIntro":
     "Alle bedragen in het project worden in deze valuta getoond: de kostentabellen, de baten, de scenario's en de besparingen van de bakfiets.",
   "prefs.currencyLabel": "Bedragen tonen in",
   "prefs.currencyCountry": "De eigen valuta van het land",
   "prefs.currencyRate": "{code} per US$",
   "prefs.currencyWorldBank": "Officiële wisselkoers van de Wereldbank ({year}): {value}",
+  "prefs.worldBankValue": "Wereldbank ({year}): {value}",
+  "prefs.worldBankNone": "Geen waarde van de Wereldbank",
+  "prefs.useWorldBank": "Waarde van de Wereldbank gebruiken",
+  "prefs.currencySame":
+    "{code} is de eigen valuta van het land, dus bedragen gebruiken de wisselkoers hierboven.",
+  "prefs.currencyOldRate":
+    "De eerdere koers van het project van {value} {code} per US$ wordt niet meer gebruikt: voor {code} geldt de wisselkoers hierboven.",
+  "prefs.currencyOldRateMove": "Hierboven gebruiken",
+  "prefs.currencyOldRateRemove": "Verwijderen",
   "prefs.currencyMissing":
     "De Wereldbank heeft geen wisselkoers voor {code}. Vul er een in om om te rekenen; tot dan toont elk hulpmiddel de valuta van het land.",
-  "prefs.currencyReset": "Koers van de Wereldbank gebruiken",
   "prefs.currencyHow":
     "Bedragen worden omgerekend via de Amerikaanse dollar, met de officiële wisselkoers van de Wereldbank voor elk land.",
   "prefs.moreTitle": "Regels, voertuigen en aannames",

@@ -40,9 +40,11 @@ describe("Project preferences navigation", () => {
     );
     expect(headings()).toEqual(["Project"]);
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Currency" })[0]!);
-    expect(headings()).toEqual(["Currency"]);
-    expect(screen.getAllByRole("button", { name: "Currency" })[0]!.getAttribute("aria-current")).toBe("true");
+    fireEvent.click(screen.getAllByRole("button", { name: "Country and prices" })[0]!);
+    expect(headings()).toEqual(["Country and prices"]);
+    expect(
+      screen.getAllByRole("button", { name: "Country and prices" })[0]!.getAttribute("aria-current"),
+    ).toBe("true");
 
     fireEvent.click(screen.getByRole("button", { name: "Network design" }));
     expect(screen.getByRole("button", { name: "Network design" }).getAttribute("aria-current")).toBe("true");
@@ -92,7 +94,7 @@ describe("Project preferences navigation", () => {
     expect(headings()).not.toContain("Project chat");
     fireEvent.click(screen.getByRole("button", { name: "Chat" }));
     expect(headings()).toContain("Project chat");
-    expect(headings()).not.toContain("Currency");
+    expect(headings()).not.toContain("Country and prices");
     unmount();
     render(
       <ProjectPreferences api={api} project={project} onSaved={() => {}} preferences={{ values: {} }} />,

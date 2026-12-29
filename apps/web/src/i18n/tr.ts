@@ -378,7 +378,7 @@ export const tr: Messages = {
   "tables.sec.overview": "Genel bakış",
   "tables.sec.blocks": "Araç görevleri",
   "tables.sec.departures": "Kalkışlar",
-  "tables.sec.prices": "Fiyatlar ve birim maliyetler",
+  "tables.sec.prices": "Birim maliyetler",
 
   "prefs.title": "Proje tercihleri",
   "prefs.intro": "Tüm projeye uygulanan ayrıntılar ve ayarlar.",
@@ -401,15 +401,24 @@ export const tr: Messages = {
     "Bu mesafedeki aynı adlı duraklar şematik haritada, yolculuk planlayıcıda ve fayda ile yolcu tablolarında tek istasyon sayılır.",
   "prefs.libraryM": "Varsayımlar kitaplığı: {value} m",
   "prefs.currencyTitle": "Para birimi",
+  "prefs.pricesCountry": "Maliyetlerin fiyatlarıyla hesaplandığı ülke",
   "prefs.currencyIntro":
     "Projedeki tüm para tutarları bu para biriminde gösterilir: maliyet tabloları, faydalar, senaryolar ve kargo bisikleti tasarrufları.",
   "prefs.currencyLabel": "Parayı şu birimde göster",
   "prefs.currencyCountry": "Ülkenin kendi para birimi",
   "prefs.currencyRate": "1 US$ başına {code}",
   "prefs.currencyWorldBank": "Dünya Bankası resmî döviz kuru ({year}): {value}",
+  "prefs.worldBankValue": "Dünya Bankası ({year}): {value}",
+  "prefs.worldBankNone": "Dünya Bankası değeri yok",
+  "prefs.useWorldBank": "Dünya Bankası değerini kullan",
+  "prefs.currencySame":
+    "{code} ülkenin kendi para birimidir, bu yüzden tutarlar yukarıdaki döviz kurunu kullanır.",
+  "prefs.currencyOldRate":
+    "Projenin önceki US$ başına {value} {code} kuru artık kullanılmıyor: {code} için yukarıdaki döviz kuru geçerli.",
+  "prefs.currencyOldRateMove": "Yukarıda kullan",
+  "prefs.currencyOldRateRemove": "Kaldır",
   "prefs.currencyMissing":
     "Dünya Bankası'nın {code} için döviz kuru yok. Dönüştürmek için bir kur girin; o zamana kadar her araç ülkenin para birimini gösterir.",
-  "prefs.currencyReset": "Dünya Bankası kurunu kullan",
   "prefs.currencyHow":
     "Tutarlar, her ülkenin Dünya Bankası resmî döviz kuruyla ABD doları üzerinden dönüştürülür.",
   "prefs.moreTitle": "Kurallar, araçlar ve varsayımlar",

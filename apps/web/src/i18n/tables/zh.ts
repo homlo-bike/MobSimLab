@@ -171,10 +171,9 @@ export const tablesZh = {
   "nrg.useLibrary": "使用库值（{value}）",
   "cost.title": "成本",
   "cost.intro":
-    "用于衡量项目规模的合理估算：工程量来自铁路设计和道路线路，单位成本来自假设库（低、中、高），并借助世界银行数据换算为{country}的当前价格。可在下方修改任意单位成本或换算方式。",
+    "用于衡量项目规模的合理估算：工程量来自铁路设计和道路线路，单位成本来自假设库（低、中、高），并借助世界银行数据换算为{country}的当前价格。可在下方修改任意单位成本；国家和换算方式在项目偏好设置中。",
   "cost.projectCountry": "项目所在国家",
   "cost.pricesIn": "{year} 年价格，单位 {currency}",
-  "cost.changeCurrency": "更改货币",
   "cost.pricesConverted": "{year} 年价格的{currency}，每 {from} 合 {rate}",
   "cost.localCurrency": "本币",
   "cost.localCurrencyUnit": "本币单位",
@@ -203,21 +202,15 @@ export const tablesZh = {
   "cost.prices": "国家和价格",
   "cost.pricesIntro":
     "单位成本以 {year} 年国际元（购买力平价）计，与 Transit Costs Project 的报告一致；车辆以 {year} 年美元计。它们用美国 GDP 平减指数换算到今天，并用该国的购买力平价系数换算，车辆则用汇率换算。",
-  "cost.country": "国家",
   "cost.fromLocation": "来自位置",
   "cost.foundAtLocation": "在位置处找到",
   "cost.wbError":
     "无法加载世界银行数据（{error}）。在数据加载完成或你在下方输入数值之前，表格使用 {year} 年国际元。",
   "cost.noPlace": "在地图上绘制内容或选择一个国家来换算成本；在此之前它们以 {year} 年国际元计。",
-  "cost.value": "数值",
-  "cost.worldBank": "世界银行",
   "cost.pppRow": "每国际元的 {currency}（购买力平价，建设和运营）",
-  "cost.pppLabel": "购买力平价换算系数",
   "cost.fxRow": "每美元的 {currency}（汇率，车辆）",
-  "cost.fxLabel": "汇率",
   "cost.riseRow": "自 {year} 年以来的价格上涨（系数，美国 GDP 平减指数）",
   "cost.riseRowTo": "自 {year} 年以来的价格上涨（系数，美国 GDP 平减指数至 {latest} 年）",
-  "cost.riseLabel": "价格上涨系数",
   "cost.source":
     "来源：{link}（PA.NUS.PPP、PA.NUS.FCRF、NY.GDP.DEFL.ZS），CC BY 4.0。字段留空即使用世界银行的数值。",
   "cost.wdi": "世界银行 WDI",

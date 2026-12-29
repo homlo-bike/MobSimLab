@@ -4,6 +4,7 @@ import { AgentChatSharing } from "../features/agent-chat/AgentChatPanel";
 import { MapDataPanel } from "../features/geodata/MapDataPanel";
 import type { Network } from "../features/railways/types";
 import type { SchematicDoc } from "../features/schematic/Schematic";
+import type { CostsDoc } from "../features/costs/CostTables";
 import { setDataProject, setTerrainImports } from "../geodata/projectData";
 import { useI18n } from "../i18n/i18n";
 import { PluginFrame } from "../plugins/code/PluginFrame";
@@ -113,6 +114,8 @@ export function TabBodies({
               preferences={drawings.loaded ? preferences : null}
               onPreferences={drawings.loaded ? (d) => drawings.set("preferences", d) : undefined}
               currency={currencyState}
+              costs={drawings.loaded ? drawings.doc<CostsDoc>("costs") : null}
+              onCosts={drawings.loaded && editable ? (d) => drawings.set("costs", d) : undefined}
               fleet={drawings.loaded ? fleet : null}
               onFleet={drawings.loaded ? (d) => drawings.set("fleet", d) : undefined}
               depots={depotsDoc?.depots ?? NO_DEPOTS}

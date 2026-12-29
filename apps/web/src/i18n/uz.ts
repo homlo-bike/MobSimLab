@@ -383,7 +383,7 @@ export const uz: Messages = {
   "tables.sec.overview": "Umumiy koʻrinish",
   "tables.sec.blocks": "Transport navbatlari",
   "tables.sec.departures": "Joʻnashlar",
-  "tables.sec.prices": "Narxlar va birlik xarajatlari",
+  "tables.sec.prices": "Birlik xarajatlari",
 
   "prefs.title": "Loyiha sozlamalari",
   "prefs.intro": "Butun loyihaga tegishli maʼlumotlar va sozlamalar.",
@@ -406,15 +406,24 @@ export const uz: Messages = {
     "Shu masofadagi bir xil nomli bekatlar sxematik xaritada, sayohat rejalashtiruvchida hamda foyda va yo'lovchilar jadvallarida bitta stansiya hisoblanadi.",
   "prefs.libraryM": "Farazlar kutubxonasi: {value} m",
   "prefs.currencyTitle": "Valyuta",
+  "prefs.pricesCountry": "Xarajatlar qaysi mamlakat narxlarida hisoblanadi",
   "prefs.currencyIntro":
     "Loyihadagi barcha pul miqdorlari shu valyutada ko‘rsatiladi: xarajat jadvallari, foydalar, ssenariylar va yuk velosipedi tejamlari.",
   "prefs.currencyLabel": "Pulni quyidagida ko‘rsatish",
   "prefs.currencyCountry": "Mamlakatning o‘z valyutasi",
   "prefs.currencyRate": "1 US$ uchun {code}",
   "prefs.currencyWorldBank": "Jahon bankining rasmiy almashuv kursi ({year}): {value}",
+  "prefs.worldBankValue": "Jahon banki ({year}): {value}",
+  "prefs.worldBankNone": "Jahon banki qiymati yo'q",
+  "prefs.useWorldBank": "Jahon banki qiymatidan foydalanish",
+  "prefs.currencySame":
+    "{code} mamlakatning o'z valyutasi, shuning uchun summalar yuqoridagi almashuv kursidan foydalanadi.",
+  "prefs.currencyOldRate":
+    "Loyihaning avvalgi 1 US$ uchun {value} {code} kursi endi ishlatilmaydi: {code} uchun yuqoridagi almashuv kursi amal qiladi.",
+  "prefs.currencyOldRateMove": "Yuqorida ishlatish",
+  "prefs.currencyOldRateRemove": "Olib tashlash",
   "prefs.currencyMissing":
     "Jahon bankida {code} uchun almashuv kursi yo‘q. Aylantirish uchun kurs kiriting; ungacha har bir vosita mamlakat valyutasini ko‘rsatadi.",
-  "prefs.currencyReset": "Jahon banki kursidan foydalanish",
   "prefs.currencyHow":
     "Miqdorlar AQSh dollari orqali, har bir mamlakat uchun Jahon bankining rasmiy kursi bilan aylantiriladi.",
   "prefs.moreTitle": "Qoidalar, transport vositalari va farazlar",

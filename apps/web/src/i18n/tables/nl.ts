@@ -182,10 +182,9 @@ export const tablesNl = {
   "nrg.useLibrary": "Bibliotheek gebruiken ({value})",
   "cost.title": "Kosten",
   "cost.intro":
-    "Onderbouwde ramingen om het project in perspectief te plaatsen: hoeveelheden uit het spoorontwerp en de straatlijnen, eenheidskosten uit de aannamebibliotheek (laag, midden, hoog), omgerekend naar {country} en huidige prijzen met gegevens van de Wereldbank. Wijzig hieronder elke eenheidsprijs of de omrekening.",
+    "Onderbouwde ramingen om het project in perspectief te plaatsen: hoeveelheden uit het spoorontwerp en de straatlijnen, eenheidskosten uit de aannamebibliotheek (laag, midden, hoog), omgerekend naar {country} en huidige prijzen met gegevens van de Wereldbank. Wijzig hieronder elke eenheidsprijs; het land en de omrekening staan in de projectvoorkeuren.",
   "cost.projectCountry": "het land van het project",
   "cost.pricesIn": "prijzen {year}, in {currency}",
-  "cost.changeCurrency": "Valuta wijzigen",
   "cost.pricesConverted": "{year} {currency} tegen {rate} per {from}",
   "cost.localCurrency": "lokale valuta",
   "cost.localCurrencyUnit": "eenheid lokale valuta",
@@ -217,22 +216,16 @@ export const tablesNl = {
   "cost.prices": "Land en prijzen",
   "cost.pricesIntro":
     "Eenheidskosten zijn in internationale dollars van {year} (koopkrachtpariteit), zoals het Transit Costs Project ze rapporteert; voertuigen in Amerikaanse dollars van {year}. Ze worden naar vandaag geschaald met de bbp-deflator van de VS en omgerekend met de KKP-factor van het land, of de wisselkoers voor voertuigen.",
-  "cost.country": "Land",
   "cost.fromLocation": "Van de locatie",
   "cost.foundAtLocation": "gevonden op de locatie",
   "cost.wbError":
     "Gegevens van de Wereldbank konden niet worden geladen ({error}). De tabellen gebruiken internationale dollars van {year} tot ze geladen zijn of je de waarden hieronder invult.",
   "cost.noPlace":
     "Teken iets op de kaart of kies een land om de kosten om te rekenen; tot dan zijn ze in internationale dollars van {year}.",
-  "cost.value": "Waarde",
-  "cost.worldBank": "Wereldbank",
   "cost.pppRow": "{currency} per internationale $ (KKP, aanleg en exploitatie)",
-  "cost.pppLabel": "KKP-omrekeningsfactor",
   "cost.fxRow": "{currency} per US$ (wisselkoers, voertuigen)",
-  "cost.fxLabel": "Wisselkoers",
   "cost.riseRow": "Prijsstijging sinds {year} (factor, bbp-deflator VS)",
   "cost.riseRowTo": "Prijsstijging sinds {year} (factor, bbp-deflator VS tot {latest})",
-  "cost.riseLabel": "Prijsstijgingsfactor",
   "cost.source":
     "Bron: {link} (PA.NUS.PPP, PA.NUS.FCRF, NY.GDP.DEFL.ZS), CC BY 4.0. Laat een veld leeg om de waarde van de Wereldbank te gebruiken.",
   "cost.wdi": "WDI van de Wereldbank",

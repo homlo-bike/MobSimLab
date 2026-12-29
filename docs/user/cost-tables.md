@@ -38,7 +38,7 @@ The unit costs are in 2023 international dollars (purchasing power parity), the 
 | Local currency per US$             | PA.NUS.FCRF                                   | Vehicles, and the US$ view |
 | Price rise since 2023              | NY.GDP.DEFL.ZS (United States), latest ÷ 2023 | Everything                 |
 
-Under **Country and prices** you can choose another country and enter your own value for each of the three. Leave a field empty to use the World Bank's value again. Without a location or World Bank data the tables stay in 2023 international dollars.
+In Project preferences → **Country and prices** you can choose another country, enter your own value for each of the three and choose the currency money is shown in (**Country and prices** at the top of the cost tables opens it). Leave a field empty, or choose **Use World Bank**, to use the World Bank's value again. Without a location or World Bank data the tables stay in 2023 international dollars.
 
 ## Changing unit costs
 

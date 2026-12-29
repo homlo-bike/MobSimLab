@@ -2,7 +2,7 @@
  * Project preferences for an agent: read the assumption library's parameters with the project's own values (as
  * All parameters lists them: low, central and high by mode, the unit, the project's value and whether it is
  * outside the library's range), and change them as the page does (`withPref`, `withChoice`), with a reason;
- * and the other sections: currency, vehicles and switches used, the calendar's country, holidays and weekend,
+ * and the other sections: currency, the price conversion, vehicles and switches used, the calendar's country, holidays and weekend,
  * the simulation years, the Visuals and which data a saved `.mslab` file holds.
  */
 import {
@@ -25,6 +25,8 @@ import {
   weekendOf,
 } from "../workspace/calendar";
 import { SAVED_DATA_IDS, type SavedDataId } from "../workspace/savedFiles";
+import { RATE_PREF } from "../features/costs/currency";
+import { PRICE_PREFS } from "../features/costs/economy";
 import {
   CHECK_SETTINGS,
   checkRule,
@@ -52,6 +54,7 @@ export type PreferencesAsk =
       action: "set";
       values?: ValueAsk[];
       currency?: string | null;
+      prices?: PricesAsk;
       vehicles_off?: string[];
       vehicles_on?: string[];
       switches_off?: string[];
@@ -75,6 +78,26 @@ export type PreferencesAsk =
       /** Design rules: off, or always an error, a warning or a recommendation (info); null: as the tool finds. */
       checks?: Record<string, CheckSetting | null>;
     };
+
+/**
+ * The project's own price conversion (Project preferences → Country and prices); null goes back to the
+ * World Bank's value. `currency_rate` is the rate of a project currency other than the country's own.
+ */
+export interface PricesAsk {
+  ppp?: number | null;
+  exchange_rate?: number | null;
+  price_rise?: number | null;
+  currency_rate?: number | null;
+  reason?: string;
+}
+
+/** The preference id of each value of `PricesAsk`. */
+const PRICE_IDS = {
+  ppp: PRICE_PREFS.ppp,
+  exchange_rate: PRICE_PREFS.fx,
+  price_rise: PRICE_PREFS.escalation,
+  currency_rate: RATE_PREF,
+} as const;
 
 /** One parameter as the agent reads it. */
 export interface ParamRead {
@@ -152,8 +175,16 @@ function readParam(p: LibraryParam, doc: PreferencesDoc | null): ParamRead {
 /** Purpose: the sections besides the parameters, as they are now. */
 function settingsOf(doc: PreferencesDoc | null): Record<string, unknown> {
   const cal = doc?.calendar;
+  const v = doc?.values ?? {};
+  const prices: Record<string, number | null> = {};
+  const priceReasons: Record<string, string> = {};
+  for (const [k, id] of Object.entries(PRICE_IDS)) {
+    prices[k] = typeof v[id] === "number" ? v[id] : null;
+    if (doc?.reasons?.[id]) priceReasons[k] = doc.reasons[id];
+  }
   return {
     currency: doc?.currency ?? null,
+    prices: Object.keys(priceReasons).length ? { ...prices, reasons: priceReasons } : prices,
     vehicles_off: doc?.vehiclesOff ?? [],
     switches: doc?.switches ?? {},
     calendar: cal
@@ -245,6 +276,20 @@ export function preferencesChange(saved: PreferencesDoc | null, ask: Preferences
     if (ask.currency === null) delete doc.currency;
     else doc.currency = ask.currency;
     changed.push("currency");
+  }
+  if (ask.prices) {
+    const { reason, ...values } = ask.prices;
+    for (const [k, value] of Object.entries(values)) {
+      const id = PRICE_IDS[k as keyof typeof PRICE_IDS];
+      if (!id) throw new Error(`prices has ${Object.keys(PRICE_IDS).join(", ")} and reason`);
+      if (value === undefined) continue;
+      if (value !== null && (typeof value !== "number" || !Number.isFinite(value) || value <= 0))
+        throw new Error(`prices.${k} is a number above 0, or null for the World Bank's value`);
+      doc = withPref(doc, id, value);
+      if (value !== null && reason?.trim())
+        doc = { ...doc, reasons: { ...(doc.reasons ?? {}), [id]: reason.trim() } };
+      changed.push(id);
+    }
   }
   if (ask.vehicles_off || ask.vehicles_on) {
     const off = new Set(doc.vehiclesOff ?? []);

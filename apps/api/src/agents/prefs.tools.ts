@@ -36,7 +36,9 @@ export function registerPrefsTools(h: RunToolHost, d: PrefsToolDeps): void {
       description:
         "Project preferences as the page shows them: the assumption library's parameters (key, label, group, " +
         "unit, the library's low, central and high value by mode, enum options) with the project's own values, " +
-        "their reasons and those outside the library's range; and the other sections (currency, vehicles and " +
+        "their reasons and those outside the library's range; and the other sections (currency, the price " +
+        "conversion (prices: the project's own PPP, exchange rate, price rise and rate of another currency; null " +
+        "is the World Bank's), vehicles and " +
         "switches not used, calendar, simulation years, Visuals, saved project files). Filter by group, search " +
         "words or keys, or changed_only. The answer gives the preferences' version for changes.",
       inputSchema: {
@@ -71,7 +73,10 @@ export function registerPrefsTools(h: RunToolHost, d: PrefsToolDeps): void {
       description:
         "Change Project preferences as the page does: parameter values (a number, or an enum or text value; null " +
         "goes back to the library's) for every mode or one mode or traction, each with an optional reason the " +
-        "value history keeps; the currency (ISO 4217); catalogue vehicles and switches the project does not use " +
+        "value history keeps; the currency (ISO 4217); the price conversion of Country and prices (prices: " +
+        "ppp in local currency per international $, exchange_rate in local currency per US$, price_rise since the " +
+        "library's price base year, currency_rate per US$ of a project currency other than the country's own; " +
+        "null goes back to the World Bank's value; one reason for all); catalogue vehicles and switches the project does not use " +
         "and the default turnout per rail mode; the calendar (country and region of the public holidays, days " +
         "off added or not counted, the weekend); the simulation years; Visuals (on-time and late minutes, " +
         "colours); which data a saved .mslab file holds; and how the Checks panel shows each design rule (checks: off, " +
@@ -98,6 +103,15 @@ export function registerPrefsTools(h: RunToolHost, d: PrefsToolDeps): void {
           .max(200)
           .optional(),
         currency: z.string().max(3).nullable().optional(),
+        prices: z
+          .strictObject({
+            ppp: z.number().positive().nullable().optional(),
+            exchange_rate: z.number().positive().nullable().optional(),
+            price_rise: z.number().positive().nullable().optional(),
+            currency_rate: z.number().positive().nullable().optional(),
+            reason: z.string().max(500).optional(),
+          })
+          .optional(),
         vehicles_off: z.array(z.string().max(120)).max(500).optional(),
         vehicles_on: z.array(z.string().max(120)).max(500).optional(),
         switches_off: z.array(z.string().max(120)).max(500).optional(),

@@ -380,7 +380,7 @@ export const id: Messages = {
   "tables.sec.overview": "Ikhtisar",
   "tables.sec.blocks": "Blok kendaraan",
   "tables.sec.departures": "Keberangkatan",
-  "tables.sec.prices": "Harga dan biaya satuan",
+  "tables.sec.prices": "Biaya satuan",
 
   "prefs.title": "Preferensi proyek",
   "prefs.intro": "Detail dan pengaturan yang berlaku untuk seluruh proyek.",
@@ -403,15 +403,23 @@ export const id: Messages = {
     "Halte bernama sama dalam jarak ini dihitung sebagai satu stasiun di peta skematik, perencana perjalanan, serta tabel manfaat dan penumpang.",
   "prefs.libraryM": "Pustaka asumsi: {value} m",
   "prefs.currencyTitle": "Mata uang",
+  "prefs.pricesCountry": "Negara yang harganya dipakai untuk biaya",
   "prefs.currencyIntro":
     "Semua jumlah uang dalam proyek ditampilkan dalam mata uang ini: tabel biaya, manfaat, skenario, dan penghematan sepeda kargo.",
   "prefs.currencyLabel": "Tampilkan uang dalam",
   "prefs.currencyCountry": "Mata uang negara itu sendiri",
   "prefs.currencyRate": "{code} per US$",
   "prefs.currencyWorldBank": "Kurs resmi Bank Dunia ({year}): {value}",
+  "prefs.worldBankValue": "Bank Dunia ({year}): {value}",
+  "prefs.worldBankNone": "Tidak ada nilai Bank Dunia",
+  "prefs.useWorldBank": "Gunakan nilai Bank Dunia",
+  "prefs.currencySame": "{code} adalah mata uang negara itu sendiri, jadi jumlah memakai kurs di atas.",
+  "prefs.currencyOldRate":
+    "Kurs proyek sebelumnya {value} {code} per US$ tidak lagi dipakai: untuk {code} berlaku kurs di atas.",
+  "prefs.currencyOldRateMove": "Pakai di atas",
+  "prefs.currencyOldRateRemove": "Hapus",
   "prefs.currencyMissing":
     "Bank Dunia tidak punya kurs untuk {code}. Masukkan kurs untuk mengonversi; sampai saat itu setiap alat menampilkan mata uang negara.",
-  "prefs.currencyReset": "Gunakan kurs Bank Dunia",
   "prefs.currencyHow":
     "Jumlah dikonversi melalui dolar AS, dengan kurs resmi Bank Dunia untuk setiap negara.",
   "prefs.moreTitle": "Aturan, kendaraan, dan asumsi",

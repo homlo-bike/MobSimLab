@@ -378,7 +378,7 @@ export const bn: Messages = {
   "tables.sec.overview": "সারসংক্ষেপ",
   "tables.sec.blocks": "যানের ডিউটি",
   "tables.sec.departures": "ছাড়ার সময়",
-  "tables.sec.prices": "মূল্য ও একক খরচ",
+  "tables.sec.prices": "একক খরচ",
 
   "prefs.title": "প্রকল্পের পছন্দ",
   "prefs.intro": "পুরো প্রকল্পে প্রযোজ্য বিবরণ ও সেটিংস।",
@@ -401,15 +401,23 @@ export const bn: Messages = {
     "এই দূরত্বের মধ্যে একই নামের স্টপগুলো স্কিম্যাটিক মানচিত্র, যাত্রা পরিকল্পক এবং সুবিধা ও যাত্রী সারণিতে একটি স্টেশন হিসেবে গণ্য হয়।",
   "prefs.libraryM": "অনুমান লাইব্রেরি: {value} মি",
   "prefs.currencyTitle": "মুদ্রা",
+  "prefs.pricesCountry": "যে দেশের দামে খরচ ধরা হয়",
   "prefs.currencyIntro":
     "প্রকল্পের সব অর্থ এই মুদ্রায় দেখানো হয়: খরচের সারণি, সুফল, পরিস্থিতি ও কার্গো বাইকের সাশ্রয়।",
   "prefs.currencyLabel": "অর্থ দেখান এতে",
   "prefs.currencyCountry": "দেশের নিজস্ব মুদ্রা",
   "prefs.currencyRate": "প্রতি US$-এ {code}",
   "prefs.currencyWorldBank": "বিশ্বব্যাংকের সরকারি বিনিময় হার ({year}): {value}",
+  "prefs.worldBankValue": "বিশ্বব্যাংক ({year}): {value}",
+  "prefs.worldBankNone": "বিশ্বব্যাংকের কোনো মান নেই",
+  "prefs.useWorldBank": "বিশ্বব্যাংকের মান ব্যবহার করুন",
+  "prefs.currencySame": "{code} দেশের নিজস্ব মুদ্রা, তাই অঙ্কগুলো উপরের বিনিময় হার ব্যবহার করে।",
+  "prefs.currencyOldRate":
+    "প্রকল্পের আগের হার প্রতি US$-এ {value} {code} আর ব্যবহার হয় না: {code}-এর জন্য উপরের বিনিময় হার প্রযোজ্য।",
+  "prefs.currencyOldRateMove": "উপরে ব্যবহার করুন",
+  "prefs.currencyOldRateRemove": "সরান",
   "prefs.currencyMissing":
     "বিশ্বব্যাংকের কাছে {code}-এর বিনিময় হার নেই। রূপান্তর করতে একটি হার দিন; ততক্ষণ প্রতিটি টুল দেশের মুদ্রা দেখায়।",
-  "prefs.currencyReset": "বিশ্বব্যাংকের হার ব্যবহার করুন",
   "prefs.currencyHow":
     "অর্থ মার্কিন ডলারের মাধ্যমে, প্রতিটি দেশের বিশ্বব্যাংকের সরকারি বিনিময় হারে রূপান্তর করা হয়।",
   "prefs.moreTitle": "নিয়ম, যানবাহন ও অনুমান",

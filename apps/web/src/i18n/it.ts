@@ -381,7 +381,7 @@ export const it: Messages = {
   "tables.sec.overview": "Panoramica",
   "tables.sec.blocks": "Turni macchina",
   "tables.sec.departures": "Partenze",
-  "tables.sec.prices": "Prezzi e costi unitari",
+  "tables.sec.prices": "Costi unitari",
 
   "prefs.title": "Preferenze del progetto",
   "prefs.intro": "Dettagli e impostazioni che valgono per tutto il progetto.",
@@ -404,15 +404,24 @@ export const it: Messages = {
     "Le fermate con lo stesso nome entro questa distanza contano come una sola stazione nella mappa schematica, nel pianificatore di viaggio e nelle tabelle dei benefici e dei passeggeri.",
   "prefs.libraryM": "Libreria delle ipotesi: {value} m",
   "prefs.currencyTitle": "Valuta",
+  "prefs.pricesCountry": "Paese ai cui prezzi si calcolano i costi",
   "prefs.currencyIntro":
     "Tutto il denaro del progetto è mostrato in questa valuta: tabelle dei costi, benefici, scenari e risparmi della cargo bike.",
   "prefs.currencyLabel": "Mostra il denaro in",
   "prefs.currencyCountry": "La valuta del paese",
   "prefs.currencyRate": "{code} per US$",
   "prefs.currencyWorldBank": "Tasso di cambio ufficiale della Banca Mondiale ({year}): {value}",
+  "prefs.worldBankValue": "Banca Mondiale ({year}): {value}",
+  "prefs.worldBankNone": "Nessun valore della Banca Mondiale",
+  "prefs.useWorldBank": "Usa il valore della Banca Mondiale",
+  "prefs.currencySame":
+    "{code} è la valuta del paese stesso, quindi gli importi usano il tasso di cambio qui sopra.",
+  "prefs.currencyOldRate":
+    "Il tasso precedente del progetto di {value} {code} per US$ non è più usato: per {code} vale il tasso di cambio qui sopra.",
+  "prefs.currencyOldRateMove": "Usalo sopra",
+  "prefs.currencyOldRateRemove": "Rimuovilo",
   "prefs.currencyMissing":
     "La Banca Mondiale non ha un tasso di cambio per {code}. Inseriscine uno per convertire; fino ad allora ogni strumento mostra la valuta del paese.",
-  "prefs.currencyReset": "Usa il tasso della Banca Mondiale",
   "prefs.currencyHow":
     "Gli importi sono convertiti tramite il dollaro USA, con il tasso di cambio ufficiale della Banca Mondiale di ogni paese.",
   "prefs.moreTitle": "Regole, veicoli e ipotesi",
