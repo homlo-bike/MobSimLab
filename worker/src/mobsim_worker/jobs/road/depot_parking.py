@@ -22,7 +22,8 @@ was back, so buses driving in the depot went through the places of parked ones. 
   it) leaves the run at the lane's start instead. Before, the last one back to such a lane never got onto it,
   and the vehicles behind it queued for the rest of the run.
 - **Lanes others drive through.** A slot on a lane that other vehicles drive through to reach theirs (or the
-  street) is off the lane (SUMO's ``parking``), so the vehicles standing there do not close the way.
+  street) is off the lane (SUMO's ``parking``), so the vehicles standing there do not close the way. There
+  SUMO keeps no gap between them and a vehicle coming back drives past them, so it takes its own slot.
 
 The slots of a lane are the ones the depot tool gave its vehicles; only who stands in which changes, and only
 among vehicles of the same length, so each still fits its slot.
@@ -31,7 +32,7 @@ among vehicles of the same length, so each still fits its slot.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from typing import Any
 
 #: Trip id of the depot stops in SUMO's stop output; the run's measures look stops up by their own trip ids,
@@ -45,7 +46,9 @@ MIN_GAP_M = 2.5
 LANE_START_POS = 0.1
 
 
-def arrange_slots(vehicles: Sequence[Any], lengths: Mapping[int, float]) -> None:
+def arrange_slots(
+    vehicles: Sequence[Any], lengths: Mapping[int, float], through: Collection[str] = frozenset()
+) -> None:
     """Swap the slots of the vehicles that park on the same depot lane, for leaving and coming back in order.
 
     Args:
@@ -54,6 +57,8 @@ def arrange_slots(vehicles: Sequence[Any], lengths: Mapping[int, float]) -> None
             ``slot_in`` change; the rest is left as it is. On a lane whose vehicles differ in length or
             share a slot, ``parks`` is cleared instead: they come and go as without parking.
         lengths: Vehicle length by line index, m.
+        through: The edges other vehicles drive through (``through_edges``). Vehicles stand off those lanes,
+            out of each other's way, so one coming back takes its slot whatever stands there and keeps no gap.
 
     Side effects:
         Changes the vehicles in place.
@@ -80,6 +85,9 @@ def arrange_slots(vehicles: Sequence[Any], lengths: Mapping[int, float]) -> None
         gone_at = {v.id: v.depart for v in group}
         back = sorted(group, key=lambda v: (back_at(v), v.id))
         length = float(lengths.get(group[0].line, 12.0))
+        # Off the lane (others drive through it): nothing standing there is in the way (SUMO's ``parking``).
+        off = lane_edge(group[0].depart_lane) in through
+        gap = 0.0 if off else MIN_GAP_M
         taken: dict[float, float] = {}  # slot position -> where the vehicle back in it stands, m
         for k, v in enumerate(back):
             t = back_at(v)
@@ -87,12 +95,12 @@ def arrange_slots(vehicles: Sequence[Any], lengths: Mapping[int, float]) -> None
             free = [s for s in slots if s[0] not in taken and all(s[0] != p for p in parked)]
             if not free:
                 continue
-            ahead = min(parked) if parked else float("inf")
+            ahead = min(parked) if parked and not off else float("inf")
             reach = [s for s in free if s[0] < ahead]
             # The gap SUMO keeps to the one ahead; and, with more vehicles back to this lane after it, room
             # behind it for one to come onto the lane and leave the run at its start.
-            stand = min(reach[0][0], ahead - length - MIN_GAP_M) if reach else 0.0
-            rear = MIN_GAP_M + LANE_START_POS if k < len(back) - 1 else 0.0
+            stand = min(reach[0][0], ahead - length - gap) if reach else 0.0
+            rear = MIN_GAP_M + LANE_START_POS if k < len(back) - 1 and not off else 0.0
             if not reach or stand - length < rear:
                 # Shown in a free slot on the map; in the run it leaves at the lane's start.
                 v.parks_back = False

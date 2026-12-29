@@ -6,10 +6,10 @@
   "measures.add.xml": "b8228fcb9c0aeb1e5b4e6c4959697428249b891ce1d2c1f8fff6627f2f6fcfa0",
   "net.net.xml": "9ee14763ec481f56d1bfff6b7e14aa19fcacd1cf69e63895883f3860c58b0593",
   "streets.osm": "5f6fc8cd69814c9ddd5528ad60226eb27f06e24487cacd819e8d498a2012038b",
-  "transit.rou.xml": "3d9ec66baa3a49ca9740a5295875863f443fac262a2d1b9a07604799ed626bbf"
+  "transit.rou.xml": "89b1329438a9aa7974bf8a5c36481a3aa1fa27a049e005555474f8189cad4021"
  },
  "outcome": "stopped",
- "replay": "e1ba7faf0e9ba36a76e043aab82c0e220a5196091b9484bc2942ad1aa517680f",
+ "replay": "44f4576a6025a8f92eacf64793e8dd35f5375eb3f9510c547c608cc0ae3a5244",
  "reports": [
   {
    "step": "network"
@@ -62,35 +62,35 @@
    "model": "HBEFA4/PC_petrol_Euro-4",
    "streets": [
     {
-     "car_km": 82.707,
-     "co2_kg": 15.16,
-     "fuel_kg": 4.915,
+     "car_km": 82.717,
+     "co2_kg": 15.149,
+     "fuel_kg": 4.911,
      "name": "Main Street",
-     "nox_g": 5.327,
-     "pm_g": 1.692
+     "nox_g": 5.324,
+     "pm_g": 1.689
     },
     {
-     "car_km": 6.74,
-     "co2_kg": 1.357,
-     "fuel_kg": 0.44,
+     "car_km": 6.742,
+     "co2_kg": 1.36,
+     "fuel_kg": 0.441,
      "name": "Row 1",
-     "nox_g": 0.461,
+     "nox_g": 0.462,
      "pm_g": 0.132
     },
     {
-     "car_km": 6.425,
-     "co2_kg": 1.273,
-     "fuel_kg": 0.413,
+     "car_km": 6.424,
+     "co2_kg": 1.277,
+     "fuel_kg": 0.414,
      "name": "Row 3",
-     "nox_g": 0.44,
-     "pm_g": 0.137
+     "nox_g": 0.441,
+     "pm_g": 0.138
     },
     {
-     "car_km": 6.354,
-     "co2_kg": 1.222,
+     "car_km": 6.352,
+     "co2_kg": 1.22,
      "fuel_kg": 0.396,
      "name": "Col 3",
-     "nox_g": 0.423,
+     "nox_g": 0.422,
      "pm_g": 0.129
     },
     {
@@ -99,55 +99,55 @@
      "fuel_kg": 0.392,
      "name": "Col 0",
      "nox_g": 0.418,
-     "pm_g": 0.132
+     "pm_g": 0.133
     },
     {
-     "car_km": 5.894,
-     "co2_kg": 1.112,
-     "fuel_kg": 0.36,
+     "car_km": 5.893,
+     "co2_kg": 1.114,
+     "fuel_kg": 0.361,
      "name": "Col 4",
-     "nox_g": 0.386,
+     "nox_g": 0.387,
      "pm_g": 0.122
     },
     {
-     "car_km": 5.797,
-     "co2_kg": 1.105,
-     "fuel_kg": 0.358,
+     "car_km": 5.798,
+     "co2_kg": 1.11,
+     "fuel_kg": 0.36,
      "name": "Row 0",
-     "nox_g": 0.383,
+     "nox_g": 0.384,
      "pm_g": 0.122
     },
     {
      "car_km": 4.958,
-     "co2_kg": 1.024,
-     "fuel_kg": 0.332,
+     "co2_kg": 1.021,
+     "fuel_kg": 0.331,
      "name": "Col 2",
-     "nox_g": 0.352,
-     "pm_g": 0.102
+     "nox_g": 0.351,
+     "pm_g": 0.101
     },
     {
-     "car_km": 5.154,
-     "co2_kg": 1.004,
-     "fuel_kg": 0.325,
+     "car_km": 5.157,
+     "co2_kg": 0.994,
+     "fuel_kg": 0.322,
      "name": "Col 1",
-     "nox_g": 0.346,
+     "nox_g": 0.342,
      "pm_g": 0.104
     },
     {
      "car_km": 5.941,
-     "co2_kg": 0.981,
+     "co2_kg": 0.98,
      "fuel_kg": 0.318,
      "name": "Row 4",
-     "nox_g": 0.347,
+     "nox_g": 0.346,
      "pm_g": 0.116
     }
    ],
    "total": {
-    "car_km": 136.416,
-    "co2_kg": 25.447,
-    "fuel_kg": 8.25,
-    "nox_g": 8.882,
-    "pm_g": 2.788
+    "car_km": 136.426,
+    "co2_kg": 25.433,
+    "fuel_kg": 8.245,
+    "nox_g": 8.879,
+    "pm_g": 2.787
    }
   },
   "events": [
@@ -165,8 +165,8 @@
     "kind": "not_back",
     "line": 0,
     "lonlat": [
-     8.541423,
-     47.369518
+     8.541347,
+     47.369551
     ],
     "t": 25200.5,
     "vehicle": "L0v1"
@@ -179,7 +179,7 @@
      0
     ],
     "lonlat": [
-     8.541403,
+     8.541404,
      47.37355
     ],
     "lost_s": 1.5,
@@ -191,7 +191,7 @@
      0
     ],
     "lonlat": [
-     8.541965,
+     8.542027,
      47.369281
     ],
     "lost_s": 1.0,
@@ -1314,16 +1314,16 @@
      "in_drawn_m": 462.9,
      "in_m": null,
      "out_drawn_m": 462.9,
-     "out_m": 489.5,
+     "out_m": 486.8,
      "rerouted": 0
     },
     "energy": "battery",
     "energy_use": {
      "battery_kwh": 60.0,
-     "km": 0.8025590452243584,
-     "kwh": 2.5231399999999993,
-     "kwh_per_km": 3.143868373316565,
-     "min_charge_share": 0.9613391666666666,
+     "km": 0.7983246733231084,
+     "kwh": 2.5006500000000003,
+     "kwh_per_km": 3.1323721833509013,
+     "min_charge_share": 0.9618128333333332,
      "ran_out": 0
     },
     "index": 0,

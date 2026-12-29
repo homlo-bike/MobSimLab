@@ -100,6 +100,19 @@ def test_a_vehicle_leaves_room_at_the_lane_s_start_for_one_back_after_it() -> No
     assert d.parks_back and d.arrival_pos == 12.0
 
 
+def test_on_a_lane_others_drive_through_vehicles_back_take_their_own_slots() -> None:
+    # Off the lane (SUMO parking), the ones standing there are not in the way and SUMO keeps no gap: each
+    # vehicle back stands in its slot, even 11.7 m apart and behind a vehicle still parked farther along.
+    a = _V("a", depart=6 * 3600, back=19 * 3600, depart_pos=11.7)
+    b = _V("b", depart=7 * 3600, back=20 * 3600, depart_pos=23.4)
+    c = _V("c", depart=8 * 3600, back=21 * 3600, depart_pos=35.1)
+    d = _V("d", depart=22 * 3600, back=23 * 3600, depart_pos=46.8)  # Still parked when the others are back.
+    arrange_slots([a, b, c, d], {0: 12.0}, through={"lane1"})
+    assert d.depart_pos == 11.7
+    assert (a.arrival_pos, b.arrival_pos, c.arrival_pos) == (46.8, 35.1, 23.4)
+    assert a.parks_back and b.parks_back and c.parks_back
+
+
 def test_vehicles_on_other_lanes_or_not_parking_are_left_alone() -> None:
     a = _V("a", depart=7 * 3600, back=20 * 3600, depart_pos=10.0)
     b = _V("b", depart=6 * 3600, back=19 * 3600, depart_pos=25.0, depart_lane="lane2_0")
