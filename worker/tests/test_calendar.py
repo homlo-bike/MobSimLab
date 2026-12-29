@@ -132,6 +132,43 @@ def test_stops_between_days() -> None:
     assert result["periods"] == []
 
 
+def test_a_stopped_calendar_goes_on_with_the_days_it_had_not_finished() -> None:
+    # The 28 Dec Damascus rerun: a calendar cut short ran every day again on resume.
+    s = plan([{"label": "2027", "counts": {"weekday": 255, "sunday": 51}}])
+    whole = run_calendar(FakeKernel(), s, Reporter(), side_by_side=1)
+
+    reporter = Reporter()
+    first = FakeKernel()
+
+    def after_first_day() -> bool:
+        return any(x.get("done") for x in reporter.steps)
+
+    reporter.should_stop = after_first_day  # type: ignore[method-assign]
+    outcome, paused = run_calendar(first, s, reporter, side_by_side=1)
+    assert outcome == "stopped"
+    assert first.periods == [(5 * 3600, 24 * 3600)]
+    assert len(paused["days_done"]) == 1
+
+    again = FakeKernel()
+    resumed = run_calendar(again, s, Reporter(), side_by_side=1, days_done=paused["days_done"])
+    # Only the Sunday service day runs again, and the result is the same as a run that was not cut.
+    assert again.periods == [(7 * 3600, 24 * 3600)]
+    assert resumed == whole
+    assert "days_done" not in resumed[1]
+
+
+def test_a_finished_day_of_other_settings_is_run_again() -> None:
+    s = plan([{"label": "2027", "counts": {"weekday": 255, "sunday": 51}}])
+    reporter = Reporter()
+    reporter.stop_after = 2  # the first day's start and its end
+    _, paused = run_calendar(FakeKernel(), s, reporter, side_by_side=1)
+    assert len(paused["days_done"]) == 1
+    s["params"]["stability_runs"] = 5
+    again = FakeKernel()
+    outcome, _ = run_calendar(again, s, Reporter(), side_by_side=1, days_done=paused["days_done"])
+    assert outcome == "done" and again.periods == [(5 * 3600, 24 * 3600), (7 * 3600, 24 * 3600)]
+
+
 NETWORK = json.dumps(
     {
         "sections": [
@@ -296,7 +333,7 @@ def test_days_run_side_by_side_give_the_same_result() -> None:
     assert a == b
     assert one.most == 1 and many.most > 1
     # Each distinct day is reported as it starts, with its day type.
-    days = [x for x in reporter.steps if x["step"] == "day"]
+    days = [x for x in reporter.steps if x["step"] == "day" and not x.get("done")]
     assert sorted(x["n"] for x in days) == [1, 2, 3]
     assert {x["day_type"] for x in days} == {"weekday", "sunday"}
 

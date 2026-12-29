@@ -309,6 +309,53 @@ def test_a_capacity_step_cut_short_goes_on_from_its_next_sweep_point() -> None:
     assert [p["headway_s"] for p in result["capacity"]["am"]["lines"][0]["sweep"]] == [240]
 
 
+def test_a_calendar_step_cut_short_goes_on_with_its_next_day() -> None:
+    # Stop inside the calendar once its first distinct day is done.
+    def after_a_day(r: Reporter) -> bool:
+        return any(s.get("key") == "calendar" and s.get("detail", {}).get("done") for s in r.steps)
+
+    outcome, paused = run_simulation(Factory(), "{}", settings(), Reporter(after_a_day), lambda n, d: None)
+    assert outcome == "stopped"
+    assert paused["steps_done"] == []
+    assert paused["partial"]["key"] == "calendar"
+    assert len(paused["partial"]["found"]["days_done"]) == 1
+
+    factory = Factory()
+    outcome, result = run_simulation(factory, "{}", settings(), Reporter(), lambda n, d: None, before=paused)
+    assert outcome == "done"
+    # The weekday and Saturday days run on kernels of their own lines: only one of the two runs again.
+    day_runs = [c for k in factory.kernels for c in k.calls if c[0] == "run" and c[1] == 5 * 3600]
+    assert len(day_runs) == 1
+    assert "partial" not in result and "days_done" not in result["calendar"]
+    whole = run_simulation(Factory(), "{}", settings(), Reporter(), lambda n, d: None)[1]
+    assert result["calendar"] == whole["calendar"]
+
+
+def test_a_resumed_run_reads_the_movement_a_day_type_with_the_same_lines_saved() -> None:
+    s = settings()
+    s["plan"]["periods"][0]["counts"]["sunday"] = 52
+    parts: dict[str, bytes] = {}
+
+    def save(name: str, data: bytes) -> None:
+        parts[name] = data
+
+    def after_movement(r: Reporter) -> bool:
+        return any(x.get("done") and x.get("key") == "movement:weekday" for x in r.steps)
+
+    outcome, paused = run_simulation(Factory(), "{}", s, Reporter(after_movement), save)
+    assert outcome == "stopped" and paused["steps_done"] == ["calendar", "movement:weekday"]
+
+    factory = Factory()
+    outcome, result = run_simulation(factory, "{}", s, Reporter(), save, before=paused, load_part=parts.get)
+    assert outcome == "done"
+    # Sunday has the weekday's lines and day: its movement is the weekday's, not run again; Saturday's own
+    # lines run.
+    replays = [k.own for k in factory.kernels for c in k.calls if c[0] == "replay"]
+    assert replays == ['{"own": "saturday"}']
+    assert parts["movement-sunday"] == parts["movement-weekday"]
+    assert result["parts"] == ["movement-weekday", "movement-saturday", "movement-sunday"]
+
+
 def test_without_rail_only_the_road_runs() -> None:
     s = settings()
     s["plan"]["periods"] = []

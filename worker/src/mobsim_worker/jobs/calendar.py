@@ -30,9 +30,10 @@ period from the web app and is added to the period's energy.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from typing import Any
 
 from mobsim_worker.jobs import parallel
@@ -183,20 +184,38 @@ def _overlap(a: tuple[float, float], b: tuple[float, float]) -> tuple[float, flo
     return (lo, hi) if hi > lo else None
 
 
+def day_label(key: tuple[Any, ...], run_params: dict[str, Any]) -> str:
+    """A short name for a distinct day that stays the same in another process, for ``days_done``.
+
+    It covers what the day runs (its key: the network, window and own lines) and its settings, so a day of
+    a run whose input changed is not taken for a finished one.
+    """
+    text = json.dumps([key, run_params], sort_keys=True, default=str)
+    return hashlib.sha256(text.encode()).hexdigest()[:20]
+
+
 def _run_days(
     todo: dict[tuple[Any, ...], tuple[CapacityKernel, dict[str, Any], tuple[float, float]]],
     first: dict[tuple[Any, ...], tuple[str, str | None]],
     reporter: Reporter,
     result: dict[str, Any],
     workers: int,
+    done_before: Mapping[str, Any] | None = None,
 ) -> dict[tuple[Any, ...], dict[str, Any]] | None:
     """Run each distinct day, ``workers`` at once; its summary by key, or None when stopped.
 
     Each day is reported as it starts, with its day type and weather variant (``first``: the first day type
-    and variant that run it).
+    and variant that run it), and again once it is done, with its summary in ``result["days_done"]`` (by
+    ``day_label``), so a run paused or stopped in the middle goes on with the days not done yet
+    (``done_before``: the ``days_done`` of that run).
     """
     shared = parallel.Shared(reporter)
-    keys = list(todo)
+    labels = {key: day_label(key, todo[key][1]) for key in todo}
+    kept = dict(done_before or {})
+    found: dict[tuple[Any, ...], dict[str, Any]] = {k: kept[labels[k]] for k in todo if labels[k] in kept}
+    days_done: dict[str, Any] = result.setdefault("days_done", {})
+    days_done.update({labels[k]: v for k, v in found.items()})
+    keys = [k for k in todo if k not in found]
     started = iter(range(1, len(keys) + 1))
     lock = threading.Lock()
 
@@ -213,10 +232,20 @@ def _run_days(
         )
         if raw is None:
             return None
-        return {**_day_summary(json.loads(raw)), "from_s": window[0], "to_s": window[1]}
+        summary = {**_day_summary(json.loads(raw)), "from_s": window[0], "to_s": window[1]}
+        with shared.lock:
+            days_done[labels[key]] = summary
+            shared.report(
+                {"step": "day", "day_type": dt, "variant": variant, "n": n, "total": len(keys), "done": True},
+                result,
+            )
+        return summary
 
-    found = parallel.map_until(keys, run, workers)
-    return None if found is None else dict(zip(keys, found, strict=True))
+    ran = parallel.map_until(keys, run, workers)
+    if ran is None:
+        return None
+    found.update(zip(keys, ran, strict=True))
+    return {k: found[k] for k in todo}
 
 
 def run_calendar(
@@ -225,6 +254,7 @@ def run_calendar(
     reporter: Reporter,
     network: str | None = None,
     side_by_side: int = 0,
+    days_done: Mapping[str, Any] | None = None,
 ) -> tuple[Outcome, dict[str, Any]]:
     """Run each day type's representative day and its weather variants, and expand over the periods.
 
@@ -245,12 +275,15 @@ def run_calendar(
         reporter: Gets the progress after every step and says when to stop.
         network: The project's network (JSON text), which a factory builds and the heat variants cap.
         side_by_side: How many days run at once (0: ``parallel.checks_at_once``).
+        days_done: The ``days_done`` of the same run cut short before (paused, or the worker stopped): those
+            days are not run again.
 
     Returns:
         ``"done"`` or ``"stopped"``, with ``{"mode", "notes", "run": {"verdict"}, "day_types", "periods"}``.
         Each day type has ``days`` and ``rail`` (an ordinary day) and, per weather variant that occurs,
         ``weather[variant]``: ``days`` and ``rail`` (the variant's run, or the ordinary day's when the
-        weather does not change the rail service).
+        weather does not change the rail service). While it runs, and when it stops, the result also has
+        ``days_done``: the summary of each day done so far, by ``day_label``; a finished run leaves it out.
     """
     plan = settings["plan"]
     weather_plan: dict[str, Any] = plan.get("weather") or {}
@@ -332,7 +365,7 @@ def run_calendar(
         first: dict[tuple[Any, ...], tuple[str, str | None]] = {}
         for dt, variant, key in planned:
             first.setdefault(key, (dt, variant))
-        done = _run_days(todo, first, reporter, result, side_by_side or parallel.checks_at_once())
+        done = _run_days(todo, first, reporter, result, side_by_side or parallel.checks_at_once(), days_done)
         if done is None:
             return "stopped", result
         verdicts: list[str] = []
@@ -344,6 +377,7 @@ def run_calendar(
             else:
                 day_types[dt]["weather"][variant]["rail"] = summary
         result["run"]["verdict"] = _worst(verdicts)
+    result.pop("days_done", None)
     reporter.report({"step": "expanding"}, result)
     result["periods"] = expand(plan, day_types)
     return "done", result
