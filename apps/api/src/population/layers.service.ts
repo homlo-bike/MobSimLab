@@ -1416,7 +1416,8 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
   /**
    * Purpose: bring the project's area WorldPop layers to the project area cell by cell (`population-follow.ts`):
    * read WorldPop only for the part a layer does not hold, and remove the cells of a part the area freed once its
-   * 24 hours are over. Layers the planner imported or uploaded, and those GHSL filled, are not followed. Inputs:
+   * 24 hours are over. Layers the planner imported or uploaded, those GHSL filled, and area downloads from before
+   * layers recorded their polygons are not followed. Inputs:
    * the project, the time (tests). Output: when the next freed part's 24 hours end, or null; null too when there is
    * nothing to follow (no area, an area over the import limit, or an import running). Throws when WorldPop cannot
    * give a grid; the next follow tries again.
@@ -1428,9 +1429,12 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     if (layers.some((l) => l.status === "importing")) return null;
     let next: Date | null = null;
     for (const l of layers) {
-      if (l.status !== "ready" || l.kind !== "grid" || l.source !== "worldpop" || !isAreaWorldPop(l))
-        continue;
-      const year = l.referenceYear ?? (typeof l.options.year === "number" ? l.options.year : null);
+      // Only a layer downloaded for the area that recorded the polygons it holds (imports from before then kept a box
+      // alone, and a planner's own import of the same name is not one).
+      if (l.status !== "ready" || l.kind !== "grid" || l.source !== "worldpop") continue;
+      if (l.options.auto !== true || !Array.isArray(l.options.polygons)) continue;
+      // The year asked of WorldPop, not the reference year the planner may have edited.
+      const year = typeof l.options.year === "number" ? l.options.year : l.referenceYear;
       if (year === null) continue;
       const out = await followPopulation(
         {
@@ -1443,7 +1447,7 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
           id: l.id,
           projectId,
           year,
-          held: Array.isArray(l.options.polygons) ? (l.options.polygons as HeldPolygon[]) : [],
+          held: l.options.polygons as HeldPolygon[],
         },
         area.polygons,
         now,

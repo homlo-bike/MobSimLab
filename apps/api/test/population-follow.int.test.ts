@@ -74,12 +74,12 @@ describe("Population following the project area", () => {
     );
     return { people: Number(r[0].people), count: r[0].count as number, real: r[0].real as number };
   }
-  async function addLayer(auto: boolean): Promise<string> {
+  async function addLayer(auto: boolean, polygons: unknown[] | null = []): Promise<string> {
     const r = await query(
       `INSERT INTO geo.population_layer (project_id, name, source, kind, status, confidence, reference_year,
          resolution_m, options)
        VALUES ($1, 'WorldPop 2025', 'worldpop', 'grid', 'ready', 'medium', 2025, 100, $2) RETURNING id`,
-      [project, JSON.stringify({ year: 2025, auto, polygons: [] })],
+      [project, JSON.stringify({ year: 2025, auto, ...(polygons ? { polygons } : {}) })],
     );
     return r[0].id as string;
   }
@@ -147,6 +147,30 @@ describe("Population following the project area", () => {
     expect(t.count).toBe(t.real);
   });
 
+  it("adds the cells once when two follows run at once", async () => {
+    await setArea(square("a1", A), square("a2", B), square("a3", [36.6, 33.51]));
+    await Promise.all([layers().followArea(project), layers().followArea(project)]);
+    const r = await query(
+      `SELECT count(*)::int AS n FROM (SELECT geom FROM geo.population_feature WHERE layer_id = $1
+         GROUP BY geom HAVING count(*) > 1) d`,
+      [layer],
+    );
+    expect(r[0].n).toBe(0);
+    expect(await cells([36.6, 33.51])).toBeGreaterThan(0);
+    await setArea(square("a1", A), square("a2", B));
+  });
+
+  it("changes nothing when WorldPop gives no grid, and asks again next time", async () => {
+    const before = await totals();
+    const grid = vi.spyOn(layers() as unknown as { worldPopGrid(): Promise<unknown> }, "worldPopGrid");
+    grid.mockResolvedValueOnce(null);
+    await setArea(square("a1", A), square("a2", B), square("a4", [36.7, 33.51]));
+    await expect(layers().followArea(project)).rejects.toThrow(/WorldPop/);
+    expect((await totals()).real).toBe(before.real);
+    await layers().followArea(project);
+    expect(await cells([36.7, 33.51])).toBeGreaterThan(0);
+  });
+
   it("adds no cell twice inside an area grown on all sides", async () => {
     const atA = await cells(A);
     await setArea(square("a1", A, 0.01), square("a2", B));
@@ -187,9 +211,11 @@ describe("Population following the project area", () => {
     expect(t.count).toBe(t.real);
   });
 
-  it("leaves a layer the planner imported alone", async () => {
+  it("leaves a layer the planner imported, and an area download without held polygons, alone", async () => {
     const own = await addLayer(false);
+    const old = await addLayer(true, null);
     await layers().followArea(project);
     expect((await totals(own)).real).toBe(0);
+    expect((await totals(old)).real).toBe(0);
   });
 });
