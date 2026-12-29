@@ -3,7 +3,7 @@
  * thread asks for as the page asks the API, answered by the same services with the same project-kept figures.
  */
 import { BenefitsService } from "../../benefits/benefits.service";
-import { EconomyService, namesCountry } from "../../economy/economy.service";
+import { EconomyService, economyChecked, namesCountry } from "../../economy/economy.service";
 import { projectArea } from "../../projects/project-area";
 import { GebcoClient } from "../../gateway/gebco.client";
 import { PopulationService } from "../../population/population.service";
@@ -84,6 +84,7 @@ export class ProjectRunsData {
             code,
             (c) => factKey.economy(c, base),
             () => economy.economy(code, base),
+            economyChecked,
           );
         }
         case "appraisal": {

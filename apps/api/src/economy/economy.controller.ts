@@ -6,7 +6,7 @@ import { z } from "zod";
 import { OverpassError } from "../gateway/overpass.client";
 import { WorldBankError } from "../gateway/worldbank.client";
 import { Requires } from "../iam/requires";
-import { COUNTRY_SOURCE, EconomyService, namesCountry } from "./economy.service";
+import { COUNTRY_SOURCE, EconomyService, economyChecked, namesCountry } from "./economy.service";
 import { parseNamed as parse } from "../http/parse";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 
@@ -110,6 +110,7 @@ export class EconomyController {
       code,
       (c) => factKey.economy(c, base),
       () => upstream(() => this.economy.economy(code, base)),
+      economyChecked,
     );
   }
 

@@ -2,7 +2,14 @@ import { Test } from "@nestjs/testing";
 import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
 import { EconomyModule } from "../src/economy/economy.module";
-import { countryQuery, EconomyService, namesCountry, parseCountry } from "../src/economy/economy.service";
+import {
+  consistentPrices,
+  countryQuery,
+  EconomyService,
+  economyChecked,
+  namesCountry,
+  parseCountry,
+} from "../src/economy/economy.service";
 import { ProjectDataCache } from "../src/projects/data-cache";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { WorldBankClient, WorldBankError, worldBankEndpoint } from "../src/gateway/worldbank.client";
@@ -228,6 +235,71 @@ describe("country at a point without Overpass", () => {
   });
 });
 
+describe("a PPP factor and exchange rate in one currency unit and year (SYR-B7)", () => {
+  const v = (year: number, value: number) => ({ year, value });
+  // World Bank values as published on 16 Dec 2026.
+  it("takes the World Bank's conversion of GDP where the exchange rate is still in the old Syrian pound", () => {
+    const got = consistentPrices(
+      [v(2021, 4.173), v(2022, 8.0796)],
+      [v(2021, 1256), v(2022, 2505.747)],
+      [v(2021, 430146160000), v(2022, 890210160000)],
+      [v(2021, 14892885528), v(2022, 23737634644)],
+    );
+    expect(got.ppp).toEqual(v(2022, 8.0796));
+    expect(got.fx!.year).toBe(2022);
+    expect(got.fx!.value).toBeCloseTo(37.502, 2);
+    // The price level is about 0.22, not 0.003.
+    expect(got.ppp!.value / got.fx!.value).toBeCloseTo(0.215, 3);
+    expect(got.adjusted).toContain("redenomination");
+  });
+
+  it("turns a PPP factor kept in US$ into the local currency (Liberia)", () => {
+    const got = consistentPrices(
+      [v(2024, 0.4544)],
+      [v(2024, 191.3067)],
+      [v(2024, 4.75e9)],
+      [v(2024, 4.75e9)],
+    );
+    expect(got.fx).toEqual(v(2024, 191.3067));
+    expect(got.ppp!.value).toBeCloseTo(0.4544 * 191.3067, 6);
+    expect(got.adjusted).toContain("US$");
+  });
+
+  it("uses the latest year that has both (Sudan's exchange rate ends in 2022, its PPP factor in 2025)", () => {
+    const got = consistentPrices(
+      [v(2022, 177.6), v(2025, 1290)],
+      [v(2022, 559.6)],
+      [v(2022, 2.0e13)],
+      [v(2022, 2.0e13 / 559.6)],
+    );
+    expect(got).toEqual({ ppp: v(2022, 177.6), fx: v(2022, 559.6) });
+  });
+
+  it("leaves matching figures as published, and each one's latest when no year has both", () => {
+    expect(
+      consistentPrices([v(2024, 0.72)], [v(2024, 0.924)], [v(2024, 4.3e12)], [v(2024, 4.65e12)]),
+    ).toEqual({
+      ppp: v(2024, 0.72),
+      fx: v(2024, 0.924),
+    });
+    expect(consistentPrices([v(2024, 0.72)], [v(2024, 0.924)], [], [])).toEqual({
+      ppp: v(2024, 0.72),
+      fx: v(2024, 0.924),
+    });
+    expect(consistentPrices([v(2011, 0.0001)], [v(2021, 2.1e6)], [], [])).toEqual({
+      ppp: v(2011, 0.0001),
+      fx: v(2021, 2.1e6),
+    });
+    expect(consistentPrices([], [], [], [])).toEqual({ ppp: null, fx: null });
+  });
+
+  it("tells figures kept before the check from checked ones", () => {
+    expect(economyChecked('{"ppp":{"year":2022,"value":8.08}}')).toBe(false);
+    expect(economyChecked('{"consistent":true}')).toBe(true);
+    expect(economyChecked("not json")).toBe(false);
+  });
+});
+
 describe("economy routes", () => {
   it("serve the country at a point, the country list and the indicators", async () => {
     const { client } = fakeWorldBank();
@@ -257,6 +329,7 @@ describe("economy routes", () => {
       country: { iso3: "DEU", name: "Germany" },
       ppp: { year: 2024, value: 0.72 },
       fx: { year: 2024, value: 0.924 },
+      consistent: true,
       usDeflator: { base: { year: 2023, value: 122.3 }, latest: { year: 2025, value: 129.4 } },
     });
     expect(de.body.source.licence).toBe("CC BY 4.0");

@@ -429,4 +429,26 @@ describe("a country's figures kept under either of its codes (MSL-1)", () => {
     await keptCountryFact(c, null, "SY", factKey.appraisalFacts, live);
     expect(live).toHaveBeenCalledTimes(2);
   });
+
+  it("reads figures kept before they were checked again, and keeps those only while offline (SYR-B7)", async () => {
+    const { c, rows } = memoryCache();
+    rows.set(
+      `${P}|facts|${factKey.economyCountries}`,
+      JSON.stringify([{ iso3: "SYR", iso2: "SY", name: "Syria" }]),
+    );
+    rows.set(`${P}|facts|${factKey.economy("SYR", 2023)}`, SYRIA);
+    const checked = { ...JSON.parse(SYRIA), fx: { year: 2022, value: 37.5 }, consistent: true };
+    const usable = (b: string) => (JSON.parse(b) as { consistent?: boolean }).consistent === true;
+    const key = (x: string) => factKey.economy(x, 2023);
+    const offline = vi.fn(async () => {
+      throw new Error("World Bank data is unavailable right now");
+    });
+    expect(await keptCountryFact(c, P, "SYR", key, offline, usable)).toEqual(JSON.parse(SYRIA));
+    expect(offline).toHaveBeenCalledTimes(1);
+    const live = vi.fn(async () => checked);
+    expect(await keptCountryFact(c, P, "SYR", key, live, usable)).toEqual(checked);
+    expect(JSON.parse(rows.get(`${P}|facts|${key("SYR")}`)!)).toEqual(checked);
+    expect(await keptCountryFact(c, P, "SY", key, live, usable)).toEqual(checked);
+    expect(live).toHaveBeenCalledTimes(1);
+  });
 });
