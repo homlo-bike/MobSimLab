@@ -2141,7 +2141,12 @@ fn thousands_of_accepted_curves_are_matched_quickly() {
     let after = curves(&build(&net, None));
     let took = started.elapsed();
     assert_eq!(after.len(), before.len());
-    assert!(after.iter().all(|i| i.accepted.as_deref() == Some("Existing line")));
+    assert!(after
+        .iter()
+        .all(|i| i.accepted.as_deref() == Some("Existing line")));
     assert!(took.as_secs_f64() < 20.0, "{took:?}");
-    eprintln!("build with {} accepted curves: {took:?}", net.accepted.len());
+    eprintln!(
+        "build with {} accepted curves: {took:?}",
+        net.accepted.len()
+    );
 }
