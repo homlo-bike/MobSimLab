@@ -30,7 +30,7 @@ Forces:
 
 ### 1. One MCP server inside the API, no model inside MobSimLab
 
-- A new NestJS module **`agents`** serves an MCP endpoint at **`/mcp`** using the **Streamable HTTP** transport of the current MCP specification (revision 2025-11-25 at the time of writing; the server negotiates the protocol version with each client). It runs in the existing `mobsimlab` container; no new service (ADR-0003).
+- A new NestJS module **`agents`** serves an MCP endpoint at **`/mcp`** using the **Streamable HTTP** transport of the current MCP specification (revision 2025-11-25 at the time of writing; the server negotiates the protocol version with each client). Since December 2026 the endpoint also serves revision 2026-07-28 (`server/discover` and the per-request `_meta` envelope) next to the 2025 revisions, through the v2 TypeScript SDK. It runs in the existing `mobsimlab` container; no new service (ADR-0003).
 - Every MCP tool is a **thin adapter over an existing module's service interface** (03 §4): the same validation (Zod / JSON Schema 2020-12), the same permission checks, the same rate limits, the same audit events. There is no logic that only agents can reach. Tool input and output schemas are generated from the same JSON Schemas as the OpenAPI 3.1 contract, so REST, UI and MCP cannot drift.
 - MobSimLab is **inbound only** for AI: it does not call any model, store any model key or send project data to an AI provider. Data leaves the instance only because the user's own agent asks for it with the user's own credentials. The outbound gateway (ADR-0017) is unchanged.
 - For clients that only speak stdio, we publish a small **`@mobsimlab/mcp-bridge`** CLI that forwards stdio to the remote endpoint with the user's token. It contains no tools of its own.

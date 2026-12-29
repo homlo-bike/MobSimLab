@@ -1,6 +1,5 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer, CallToolResult } from "@modelcontextprotocol/server";
 import { agentAccess, agentSession } from "./agent-call";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import type { InstanceRole } from "../db/database";
 import type { ProjectActor, ProjectsService } from "../projects/projects.service";
@@ -343,7 +342,9 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       title: "List projects",
       description:
         "The projects the user is a member of, with the user's role and what this connection may do there (agent_access: write; propose, where changes to saved parts go to a proposal the person reviews; or read) (which archived: their archived projects; which public: public projects they are not a member of, read-only). Read a project's saved data with get_project and read_project_data. Simulation runs belong to a project: every member sees them, Owners and Editors start and stop them.",
-      inputSchema: { which: z.enum(["mine", "archived", "public"]).optional().describe("default mine") },
+      inputSchema: z.object({
+        which: z.enum(["mine", "archived", "public"]).optional().describe("default mine"),
+      }),
       annotations: read,
     },
     run(["project:read", "simulation:run"], async (a: { which?: "mine" | "archived" | "public" }) => ({
@@ -383,7 +384,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       title: "List simulation runs",
       description:
         "The project's saved runs (rail capacity runs, settings sweeps, demand model runs, line designs, road and calendar runs), newest first, with kind, status and who started them.",
-      inputSchema: { project_id: projectId },
+      inputSchema: z.object({ project_id: projectId }),
       annotations: read,
     },
     run("simulation:run", async ({ project_id }: { project_id: string }) => ({
@@ -397,7 +398,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       title: "Start a rail capacity run",
       description:
         "Runs the simulator tab's rail capacity run on the background worker and saves it with the project: plans the period's timetable on the track, runs it, and tests stability with random primary delays (UIC 406 capacity consumption, punctuality, knock-on delays, fleet). With sweep_headways it also tries other headways for every line. Returns at once; follow it with get_run_status.",
-      inputSchema: {
+      inputSchema: z.object({
         project_id: projectId,
         network,
         params,
@@ -405,7 +406,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           .boolean()
           .default(false)
           .describe("also try other headways for every line, as the simulator tab's sweep does"),
-      },
+      }),
       annotations: write,
     },
     run(
@@ -456,7 +457,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           "dwells from passengers (the Tables tab's ridership estimate, the riders of the base scenario's latest full " +
           "simulation, and the planner's own boardings). Returns at once with the lines left out and why; follow it with get_run_status " +
           "(its result has each line's measures, the junction capacity report and, with count_conflicts, conflicts).",
-        inputSchema: {
+        inputSchema: z.object({
           project_id: projectId,
           period: z
             .enum(["am", "midday", "pm", "evening", "peaks", "custom"])
@@ -494,7 +495,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
             .describe(
               "only these street lines, by id (read_project_data kind street-lines; `#<index>` for a line saved without an id); without it, every line",
             ),
-        },
+        }),
         annotations: write,
       },
       run(
@@ -572,13 +573,13 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           "the weather of the project's climate. mode years: the simulation years of Project preferences; date: one " +
           "date; days: every date from `from` to `to` (at most 366). Building takes up to a few minutes on a large " +
           "network. Returns the run id; follow it with get_run_status.",
-        inputSchema: {
+        inputSchema: z.object({
           project_id: projectId,
           mode: z.enum(["years", "date", "days"]).default("years"),
           date: day.optional().describe("the date of a one-date run (mode date); default today"),
           from: day.optional().describe("first date of a row of dates (mode days); default today"),
           to: day.optional().describe("last date of a row of dates (mode days); default a week after today"),
-        },
+        }),
         annotations: write,
       },
       run(
@@ -640,7 +641,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           "where nobody lives, no country figures, too large an area). Returns the run id; follow it with " +
           "get_run_status. A finished run is for reference, readable under Saved runs in the Demand section: the " +
           "project's ridership comes from the Ridership step of the base scenario's latest full simulation.",
-        inputSchema: { project_id: projectId },
+        inputSchema: z.object({ project_id: projectId }),
         annotations: write,
       },
       run("simulation:run", async (a: { project_id: string }) => {
@@ -680,7 +681,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
         "What a saved run keeps besides its result: its files (a demand run's trip matrix od.omx and the like), the " +
         "replay of a road run (the vehicles' positions the simulator tab plays back) and the scenario a road run ran. " +
         "Read one with read_run_file.",
-      inputSchema: { project_id: projectId, run_id: runId },
+      inputSchema: z.object({ project_id: projectId, run_id: runId }),
       annotations: read,
     },
     run("simulation:run", async (a: { project_id: string; run_id: string }) => {
@@ -701,7 +702,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
         `One file of a saved run (list_run_files), attached as a file: a file by its name, "replay" for a road run's ` +
         `replay (gzip-compressed JSON, as the simulator tab plays it back) or "scenario" for the scenario a road run ` +
         `ran (JSON; with path, one piece of it). At most ${MAX_RUN_FILE_BYTES / 1024 / 1024} MB.`,
-      inputSchema: {
+      inputSchema: z.object({
         project_id: projectId,
         run_id: runId,
         name: z
@@ -713,7 +714,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           .max(20)
           .optional()
           .describe("for the scenario: keys and list positions to read only part of it"),
-      },
+      }),
       annotations: read,
     },
     run(
@@ -767,7 +768,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           "A finished road run's results as the Simulator tab downloads them: a zip of Parquet tables (lines, events, " +
           "hotspots, junctions and the counts fit, and with the run's replay the vehicles' trajectories and stop " +
           `times), attached as a file. At most ${MAX_RUN_FILE_BYTES / 1024 / 1024} MB.`,
-        inputSchema: { project_id: projectId, run_id: runId },
+        inputSchema: z.object({ project_id: projectId, run_id: runId }),
         annotations: read,
       },
       run("simulation:run", async (a: { project_id: string; run_id: string }) => {
@@ -792,7 +793,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           (m) => `${m} (${SWEEP_METRICS[m].better} is better: ${SWEEP_METRICS[m].meaning})`,
         ).join("; ") +
         ". Returns at once; follow it with get_run_status.",
-      inputSchema: {
+      inputSchema: z.object({
         project_id: projectId,
         network,
         params: params.describe(
@@ -807,7 +808,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           .max(3)
           .default(["verdict_rank", "min_disturbed_punctuality"])
           .describe("the measures the Pareto front is taken over"),
-      },
+      }),
       annotations: write,
     },
     run(
@@ -848,7 +849,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       title: "Design street lines and headways",
       description:
         "Designs bus-type street lines and their headways automatically from the demand model trips of a finished full simulation with its Ridership step, or of a finished demand run, of the project (Tables tab → Demand → Design lines): candidate lines on the streets between the zones with the most car and public transport trips of the day, then a seeded genetic search for the sets of lines and headways that score best within a fleet limit (vehicles in service at the busiest time) and/or an operating cost limit a year. Each set is scored over the whole day (peak headways in the morning and evening peaks, off-peak headways in the other periods) on journey time, changes, coverage (trip ends within the walk to a stop) and operating cost, each from 0 (best) to 1, weighted as given. Runs on the background worker and keeps the best options; follow it with get_run_status, then save options with save_line_design_options. Returns at once.",
-      inputSchema: {
+      inputSchema: z.object({
         project_id: projectId,
         demand_run_id: z
           .uuid()
@@ -886,7 +887,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
         options: z.number().int().min(1).max(10).default(5),
         max_lines: z.number().int().min(1).max(40).default(12),
         seed: z.number().int().min(0).max(2_147_483_647).default(1),
-      },
+      }),
       annotations: write,
     },
     run(
@@ -938,7 +939,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       title: "Save line design options as scenarios",
       description:
         "Saves options of a finished line design (design_line_network) as Tables tab scenarios of the project, as the Save as scenario button does: each option becomes a copy of the project's railway and street lines with the option's lines added (or, for a design from scratch, in place of the street lines), routed on the streets. The project keeps at most 20 scenarios.",
-      inputSchema: {
+      inputSchema: z.object({
         project_id: projectId,
         run_id: runId,
         options: z.array(z.number().int().min(1).max(10)).min(1).max(10).describe("option ranks, 1 = best"),
@@ -947,7 +948,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           .max(10)
           .optional()
           .describe("a name for each scenario, in the order of options"),
-      },
+      }),
       annotations: write,
     },
     // It saves the project's scenarios, so it needs leave to change the project, and it acts as the agent: an
@@ -974,11 +975,11 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       title: "Get a run's status and result",
       description:
         "Status and progress of a saved run, and its result: summary gives the verdict, fleet and key figures per line (capacity run), the Pareto front (sweep) or the scored options with their lines (line design); full gives the whole result when it is small enough.",
-      inputSchema: {
+      inputSchema: z.object({
         project_id: projectId,
         run_id: runId,
         detail: z.enum(["summary", "full"]).default("summary"),
-      },
+      }),
       annotations: read,
     },
     run("simulation:run", async (a: { project_id: string; run_id: string; detail: "summary" | "full" }) => {
@@ -1002,7 +1003,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       title: "Stop a run",
       description:
         "Stops a queued or running run. A running one stops after the step it is on and keeps what it found.",
-      inputSchema: { project_id: projectId, run_id: runId },
+      inputSchema: z.object({ project_id: projectId, run_id: runId }),
       annotations: write,
     },
     run("simulation:run", async (a: { project_id: string; run_id: string }) => ({
@@ -1016,7 +1017,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       title: "Run a saved run again",
       description:
         "Runs a finished, failed or stopped run again with the same network and settings; its result is replaced in place.",
-      inputSchema: { project_id: projectId, run_id: runId },
+      inputSchema: z.object({ project_id: projectId, run_id: runId }),
       annotations: { ...write, destructiveHint: true },
     },
     run("simulation:run", async (a: { project_id: string; run_id: string }) =>
