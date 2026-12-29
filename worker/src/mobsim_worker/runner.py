@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import gzip
 import json
+import shutil
 import threading
 import time
 import traceback
 from collections.abc import Callable
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
 
 import structlog
@@ -201,6 +203,33 @@ class RunReporter:
         return self.cancelled or self.paused
 
 
+# The runs whose street peak checkpoints are kept: a paused simulation can be resumed, a queued or running one
+# goes on from them.
+KEPT_CHECKPOINTS = """
+SELECT id::text FROM simulation.run
+WHERE id::text = ANY(%(ids)s) AND kind = 'simulation' AND status IN ('paused', 'queued', 'running')
+"""
+
+
+def sweep_checkpoints(conn: Connection, checkpoints: Path) -> int:
+    """Remove the checkpoint folders of runs that will not go on (deleted, done, cancelled or failed).
+
+    A worker stopped mid-run, or a paused run deleted, leaves its folder behind; the worker removes those
+    when it starts. Returns how many it removed.
+    """
+    try:
+        names = [d.name for d in checkpoints.iterdir() if d.is_dir()]
+    except FileNotFoundError:
+        return 0
+    if not names:
+        return 0
+    kept = {str(r[0]) for r in conn.execute(KEPT_CHECKPOINTS, {"ids": names}).fetchall()}
+    gone = [n for n in names if n not in kept]
+    for n in gone:
+        shutil.rmtree(checkpoints / n, ignore_errors=True)
+    return len(gone)
+
+
 def settle(conn: Connection, run_id: str, status: str, result: Any, error: str | None) -> None:
     """Settle a running run: done, paused, cancelled or failed."""
     conn.execute(
@@ -239,6 +268,7 @@ def _simulation(
     loader: KernelLoader,
     road: RoadRunner,
     road_matrices: RoadMatrixLoader | None,
+    checkpoints: Path | None = None,
 ) -> tuple[str, dict[str, Any]]:
     """Run a simulation (``jobs/simulation.py``) or go on with a paused one, saving its parts when done.
 
@@ -365,6 +395,7 @@ def _simulation(
         ridership,
         load_part,
         lambda: lines_now["rail"],
+        str(checkpoints) if checkpoints is not None else None,
     )
 
 
@@ -377,6 +408,7 @@ def process(
     road: RoadRunner = _run_road,
     demand_runs: DemandLoader | None = None,
     road_matrices: RoadMatrixLoader | None = None,
+    checkpoints: Path | None = None,
 ) -> str:
     """Run the job's simulation run and settle the run and the job.
 
@@ -389,6 +421,8 @@ def process(
         road: Runs a road simulation.
         demand_runs: Reads the demand run a line design is based on; the database by default.
         road_matrices: Reads the demand run a road run's car matrix comes from; the database by default.
+        checkpoints: Where simulations keep their street peaks' checkpoints, a folder per run (removed when
+            the run is done, cancelled or failed); None: none are kept.
 
     Returns:
         How the run ended: ``done``, ``paused``, ``cancelled``, ``failed``, ``stopped`` or ``skipped``.
@@ -416,6 +450,8 @@ def process(
 
     reporter = RunReporter(conn, queue, job, run_id, stop)
     reporter.start()
+    # A paused simulation keeps its street peaks' checkpoints for Resume; any other end removes them.
+    paused = False
     try:
         try:
             if kind not in ("capacity", "sweep", "road", "demand", "calendar", "line_design", "simulation"):
@@ -431,7 +467,17 @@ def process(
                 outcome, result, files = run_demand_job(network, lines, settings, reporter)
             elif kind == "simulation":
                 outcome, result = _simulation(
-                    conn, run_id, settings, network, lines, before, reporter, loader, road, road_matrices
+                    conn,
+                    run_id,
+                    settings,
+                    network,
+                    lines,
+                    before,
+                    reporter,
+                    loader,
+                    road,
+                    road_matrices,
+                    checkpoints / run_id if checkpoints is not None else None,
                 )
             elif kind == "line_design":
                 # numpy and scipy are in the worker's `demand` extra, like AequilibraE: imported only here.
@@ -507,6 +553,7 @@ def process(
             return "done"
         if reporter.paused and not reporter.cancelled and not stop.is_set() and not reporter.lost:
             settle(conn, run_id, "paused", result, None)
+            paused = True
             queue.complete(job, {"status": "paused"})
             bound.info("run paused", seconds=took(), steps_done=len(result.get("steps_done") or []))
             return "paused"
@@ -521,6 +568,7 @@ def process(
             settle(conn, run_id, "cancelled", result, None)
         elif kind == "simulation":
             settle(conn, run_id, "paused", result, PAUSED_STOPPED)
+            paused = True
         else:
             settle(conn, run_id, "failed", result, STOPPED)
         queue.fail(job, STOPPED)
@@ -528,3 +576,5 @@ def process(
         return "stopped"
     finally:
         reporter.close()
+        if checkpoints is not None and not paused:
+            shutil.rmtree(checkpoints / run_id, ignore_errors=True)

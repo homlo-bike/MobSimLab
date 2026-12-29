@@ -155,6 +155,7 @@ def plan_traffic(
     to_s: float,
     last_planned: float,
     seed: int,
+    anchor: float = 0.0,
 ) -> Background | None:
     """Plan the period's background traffic and note it in ``result``; None when the run was stopped.
 
@@ -236,7 +237,12 @@ def plan_traffic(
             )
         count_measures = os.path.join(workdir, "counts.add.xml")
         if not matrix.write_count_measures(
-            count_measures, os.path.join(workdir, "counted.xml"), counts, tr.placed
+            count_measures,
+            os.path.join(workdir, "counted.xml"),
+            counts,
+            tr.placed,
+            built.every_s,
+            anchor,
         ):
             count_measures = ""
     return Background(tr, bg_file, car_class, tv, counts, count_measures)
@@ -271,12 +277,13 @@ def watch(
     from_s: float,
     to_s: float,
     result: dict[str, Any],
+    every_s: float = 0.0,
 ) -> Watching:
     """Write what SUMO measures in the period: exhaust, the corridors' programs and the junctions' counts."""
     # The cars' exhaust per street, added up by SUMO over the run.
     measures = os.path.join(workdir, "measures.add.xml")
     emissions_file = os.path.join(workdir, "emissions.xml")
-    sim.write_measures(measures, emissions_file)
+    sim.write_measures(measures, emissions_file, every_s=every_s, anchor=from_s)
     # Corridor signal plans: each corridor's lights get a program for its plan (#282).
     by_osm = _nodes_by_osm(net.net)
     corridors = corridor.corridors_of(net, scenario.get("signal_plan"), by_osm)
@@ -316,6 +323,7 @@ def watch(
             from_s,
             to_s,
             [f"line{pl.index}" for pl in runnable],
+            every_s,
         )
     return Watching(
         measures,

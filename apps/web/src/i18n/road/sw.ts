@@ -302,6 +302,8 @@ export const roadSw = {
   "road.note.tramsStopped": "Tramu: reli haikuweza kuendelea ({why}); uendeshaji uliendelea bila hizo.",
   "road.note.tramsRestarted":
     "Tramu: reli ilikwama kabla ya kilele hiki ({why}); tramu zake zilianza upya kwa huduma ya kilele pekee, kama kipindi cha uwezo.",
+  "road.note.resumed":
+    "Imeendelea: kilele hiki kilisimamishwa kwa muda na kuendelea kutoka sehemu yake ya mwisho iliyohifadhiwa, hivyo namba zake zinaweza kutofautiana kidogo na mbio isiyosimamishwa.",
   "road.replay.pick.vehicle": "Gari",
   "road.replay.pick.station": "Kituo",
   "road.replay.pick.choose": "Kipi?",

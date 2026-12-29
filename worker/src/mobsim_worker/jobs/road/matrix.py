@@ -499,8 +499,19 @@ def write_matrix_background(
     )
 
 
-def write_count_measures(path: str, out_file: str, counts: Sequence[Count], placed: Placed) -> bool:
-    """Ask SUMO to count the background cars on the counted edges in each count window; False when none."""
+def write_count_measures(
+    path: str,
+    out_file: str,
+    counts: Sequence[Count],
+    placed: Placed,
+    every_s: float = 0.0,
+    anchor: float = 0.0,
+) -> bool:
+    """Ask SUMO to count the background cars on the counted edges in each count window; False when none.
+
+    With ``every_s`` (a run that saves checkpoints), a window is counted in parts cut at ``anchor`` and every
+    ``every_s`` from it, so each checkpoint finds the parts before it written; ``read_counted`` adds them up.
+    """
     windows: dict[tuple[float, float], set[str]] = {}
     for c in counts:
         if c.id in placed.edges:
@@ -509,29 +520,43 @@ def write_count_measures(path: str, out_file: str, counts: Sequence[Count], plac
         return False
     root = ET.Element("additional")
     for k, ((a, b), edges) in enumerate(sorted(windows.items())):
-        ET.SubElement(
-            root,
-            "edgeData",
-            id=f"count{k}",
-            file=out_file,
-            begin=f"{a:.0f}",
-            end=f"{b:.0f}",
-            period=f"{b - a:.0f}",
-            edges=" ".join(sorted(edges)),
-            vTypes=CAR_TYPE,
-            excludeEmpty="false",
-        )
+        cuts = [a, b]
+        if every_s > 0:
+            n = math.floor((a - anchor) / every_s) + 1
+            while anchor + n * every_s < b:
+                cuts.append(anchor + n * every_s)
+                n += 1
+        cuts = sorted(set(cuts))
+        for j, (x, y) in enumerate(zip(cuts, cuts[1:], strict=False)):
+            ET.SubElement(
+                root,
+                "edgeData",
+                id=f"count{k}" if len(cuts) == 2 else f"count{k}_{j}",
+                file=out_file,
+                begin=f"{x:.0f}",
+                end=f"{y:.0f}",
+                period=f"{y - x:.0f}",
+                edges=" ".join(sorted(edges)),
+                vTypes=CAR_TYPE,
+                excludeEmpty="false",
+            )
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
     return True
 
 
-def read_counted(path: str) -> dict[tuple[float, float], dict[str, float]]:
-    """Cars SUMO counted on each edge in each window: those that drove onto it or set off on it."""
+def read_counted(
+    path: str, windows: Sequence[tuple[float, float]] = ()
+) -> dict[tuple[float, float], dict[str, float]]:
+    """Cars SUMO counted on each edge in each window: those that drove onto it or set off on it.
+
+    A part of one of ``windows`` (``write_count_measures`` with checkpoints) is added to its window.
+    """
     out: dict[tuple[float, float], dict[str, float]] = {}
     if not os.path.exists(path):
         return out
     for iv in ET.parse(path).getroot().iter("interval"):  # noqa: S314
         key = (float(iv.get("begin", "0")), float(iv.get("end", "0")))
+        key = next((w for w in windows if w[0] <= key[0] and key[1] <= w[1]), key)
         w = out.setdefault(key, {})
         for e in iv.iter("edge"):
             n = float(e.get("entered", "0")) + float(e.get("departed", "0"))

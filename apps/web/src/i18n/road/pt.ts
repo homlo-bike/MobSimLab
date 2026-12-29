@@ -301,6 +301,8 @@ export const roadPt = {
     "Elétricos: a ferrovia não pôde continuar ({why}); a simulação continuou sem eles.",
   "road.note.tramsRestarted":
     "Elétricos: a ferrovia bloqueou antes desta ponta ({why}); os seus elétricos recomeçaram apenas com o serviço da ponta, como um período de capacidade.",
+  "road.note.resumed":
+    "Retomado: esta ponta foi pausada e continuou a partir do último ponto guardado, por isso os seus números podem diferir ligeiramente de uma execução sem pausa.",
   "road.replay.pick.vehicle": "Veículo",
   "road.replay.pick.station": "Estação",
   "road.replay.pick.choose": "Qual?",

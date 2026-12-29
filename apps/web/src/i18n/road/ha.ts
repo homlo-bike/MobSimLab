@@ -299,6 +299,8 @@ export const roadHa = {
   "road.note.tramsStopped": "Tram: layin dogo bai iya ci gaba ba ({why}); gudun ya ci gaba ba tare da su ba.",
   "road.note.tramsRestarted":
     "Tram: layin dogo ya kulle kafin wannan lokacin cunkoso ({why}); tram ɗinsa sun sake farawa da sabis na lokacin kawai, kamar lokacin iyawa.",
+  "road.note.resumed":
+    "An ci gaba: an dakatar da wannan lokacin cunkoso sannan ya ci gaba daga wurin da aka adana na ƙarshe, don haka lambobinsa na iya bambanta kaɗan da gudu da ba a dakatar ba.",
   "road.replay.pick.vehicle": "Abin hawa",
   "road.replay.pick.station": "Tasha",
   "road.replay.pick.choose": "Wanne?",

@@ -291,6 +291,8 @@ export const roadJa = {
   "road.note.tramsStopped": "路面電車：鉄道が続行できませんでした（{why}）。実行は電車なしで続きました。",
   "road.note.tramsRestarted":
     "路面電車：このピークの前に鉄道が行き詰まりました（{why}）。容量の時間帯と同じく、ピーク自身の運行だけで電車を新たに開始しました。",
+  "road.note.resumed":
+    "再開：このピークは一時停止され、最後に保存した時点から続行したため、一時停止しなかった実行とは数値がわずかに異なる場合があります。",
   "road.replay.pick.vehicle": "車両",
   "road.replay.pick.station": "駅",
   "road.replay.pick.choose": "どれですか？",

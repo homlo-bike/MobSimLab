@@ -295,6 +295,8 @@ export const roadIg = {
     "Tram: ụgbọ oloko enweghị ike ịga n'ihu ({why}); ịgba ọsọ ahụ gara n'ihu na-enweghị ha.",
   "road.note.tramsRestarted":
     "Tram: ụgbọ oloko kpọchiri tupu oge njupụta a ({why}); tram ya malitere ọhụrụ naanị na ọrụ oge ahụ, dịka oge ikike.",
+  "road.note.resumed":
+    "Gara n'ihu: a kwụsịrị oge njupụta a nwa oge ma ọ gara n'ihu site n'ebe ikpeazụ e chekwara, ya mere ọnụọgụ ya nwere ike ịdị iche ntakịrị na ọsọ a na-akwụsịghị.",
   "road.replay.pick.vehicle": "Ụgbọ",
   "road.replay.pick.station": "Ọdụ",
   "road.replay.pick.choose": "Kedu nke?",

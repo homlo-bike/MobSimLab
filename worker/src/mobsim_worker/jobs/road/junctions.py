@@ -354,15 +354,24 @@ def _queue(libsumo: Any, lane: Lane) -> float:
 
 
 def write_lane_data(
-    path: str, all_file: str, bus_file: str, from_s: float, to_s: float, bus_types: Sequence[str]
+    path: str,
+    all_file: str,
+    bus_file: str,
+    from_s: float,
+    to_s: float,
+    bus_types: Sequence[str],
+    every_s: float = 0.0,
 ) -> None:
     """Write the additional file that makes SUMO add up each lane's traffic over the report's period.
 
     Two outputs: every vehicle, and the street line vehicles alone (``bus_types``), with the junctions'
-    internal lanes.
+    internal lanes. With ``every_s`` (a run that saves checkpoints) in intervals of ``every_s`` from
+    ``from_s``, which ``read_lane_data`` adds up.
     """
     root = ET.Element("additional")
     common = {"begin": f"{from_s:.0f}", "end": f"{to_s:.0f}", "withInternal": "true", "excludeEmpty": "true"}
+    if every_s > 0:
+        common["period"] = f"{every_s:.0f}"
     ET.SubElement(root, "laneData", {"id": "junctions_all", "file": all_file, **common})
     if bus_types:
         ET.SubElement(

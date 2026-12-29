@@ -278,6 +278,8 @@ export const roadZh = {
   "road.note.tramsStopped": "有轨电车：铁路无法继续运行（{why}）；本次运行在没有电车的情况下继续。",
   "road.note.tramsRestarted":
     "有轨电车：铁路在此高峰前锁死（{why}）；如同通行能力时段，其电车仅以该高峰自身的班次重新开始。",
+  "road.note.resumed":
+    "已继续：此高峰曾暂停，并从最后保存的点继续运行，因此其数字可能与未暂停的运行略有不同。",
   "road.replay.pick.vehicle": "车辆",
   "road.replay.pick.station": "车站",
   "road.replay.pick.choose": "哪一个？",

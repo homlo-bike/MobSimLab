@@ -301,6 +301,8 @@ export const roadNl = {
   "road.note.tramsStopped": "Trams: het spoor kon niet verder ({why}); de run ging zonder hen verder.",
   "road.note.tramsRestarted":
     "Trams: het spoor liep vast vóór deze spits ({why}); de trams begonnen opnieuw met alleen de dienst van de spits, zoals een capaciteitsperiode.",
+  "road.note.resumed":
+    "Hervat: deze spits werd gepauzeerd en ging verder vanaf het laatst opgeslagen punt, dus de cijfers kunnen iets afwijken van een run zonder pauze.",
   "road.replay.pick.vehicle": "Voertuig",
   "road.replay.pick.station": "Station",
   "road.replay.pick.choose": "Welke?",
