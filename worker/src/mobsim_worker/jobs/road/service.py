@@ -287,6 +287,10 @@ class DepotPlace:
     center: LonLat
 
 
+#: A depot slot's length when the depot tool gives none, m (its default bus slot).
+DEFAULT_SLOT_M = 12.0
+
+
 class Depots:
     """The depots of the run in the SUMO network: lane edges, slots and gates."""
 
@@ -341,6 +345,10 @@ class Depots:
 
         The depot's assignments number a line's vehicles from 1 (depot-layout `Assignment::vehicle`): looking
         them up from 0 left the first vehicle without a slot, at the depot gate (retest A6, 10 Dec).
+
+        The place's ``pos`` is the slot's front end on the lane, where a vehicle standing in it has its
+        front (SUMO's ``departPos``, ``arrivalPos`` and a stop's ``endPos``): its centre plus half its length.
+        Taking the centre put every parked bus half a bus behind its slot, and one bus fewer fitted on a lane.
         """
         hit = self.slot_of.get((line_key, number + 1))
         if hit is None:
@@ -354,6 +362,7 @@ class Depots:
         if lp is None:
             return None
         lane, pos = lp
+        pos += float(slot.get("length_m") or DEFAULT_SLOT_M) / 2.0
         length = float(self.net.edge(edge).getLength())
         return DepotPlace(did, edge, lane, max(1.0, min(length - 0.5, pos)), center)
 
@@ -996,9 +1005,9 @@ def write_transit(
     for v in vehicles:
         # Parked from the start only when it leaves after the start; otherwise as without parking.
         v.parks = parking and v.parks and begin is not None and v.depart > float(f"{begin:.0f}")
-    if parking:
-        arrange_slots(vehicles, lengths)
     through = through_edges(vehicles)
+    if parking:
+        arrange_slots(vehicles, lengths, through)
 
     def written_depart(v: TransitVehicle) -> float:
         # The run starts at ``begin`` in whole seconds (``sim.run_sumo``); SUMO drops a vehicle that departs

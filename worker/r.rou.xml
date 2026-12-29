@@ -1,0 +1,5 @@
+<routes><vType id="bus" length="12" minGap="2.5" vClass="bus"/>
+<vehicle id="v0" type="bus" depart="0" departPos="0"><route edges="ab bc"/><stop lane="bc_0" startPos="27.50" endPos="39.50" until="1000" friendlyPos="true" parking="false"/></vehicle>
+<vehicle id="v1" type="bus" depart="20" departPos="0"><route edges="ab bc"/><stop lane="bc_0" startPos="13.00" endPos="25.00" until="1000" friendlyPos="true" parking="false"/></vehicle>
+<vehicle id="v2" type="bus" depart="40" departPos="0"><route edges="ab bc"/><stop lane="bc_0" startPos="0.00" endPos="10.50" until="1000" friendlyPos="true" parking="false"/></vehicle>
+<vehicle id="through" type="bus" depart="120"><route edges="ab bc cd"/></vehicle></routes>
