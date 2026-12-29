@@ -72,22 +72,26 @@ export let geometryReady = false;
 export let kitsReady = false;
 export let noiseReady = false;
 
+/** An engine's WebAssembly file: its bytes, or the module compiled from them. */
+type Engine = Uint8Array | WebAssembly.Module;
+
 /**
  * Purpose: instantiate the depot layout, rail design, journey planner, energy and GTFS engines' WebAssembly
  * modules (once per thread). The page's loaders then find them ready instead of fetching them.
  * Inputs: the bytes of depot_layout_wasm_bg.wasm, rail_design_wasm_bg.wasm, journey_planner_wasm_bg.wasm,
- * energy_wasm_bg.wasm and gtfs_wasm_bg.wasm, which the build copies next to this bundle.
+ * energy_wasm_bg.wasm and gtfs_wasm_bg.wasm, which the build copies next to this bundle, or each one compiled
+ * (the API compiles them once and gives every build thread the same modules).
  */
 export function initEngines(
-  depot: Uint8Array,
-  rail?: Uint8Array,
-  planner?: Uint8Array,
-  energy?: Uint8Array,
-  gtfs?: Uint8Array,
-  streets?: Uint8Array,
-  geometry?: Uint8Array,
-  kits?: Uint8Array,
-  noise?: Uint8Array,
+  depot: Engine,
+  rail?: Engine,
+  planner?: Engine,
+  energy?: Engine,
+  gtfs?: Engine,
+  streets?: Engine,
+  geometry?: Engine,
+  kits?: Engine,
+  noise?: Engine,
 ): void {
   if (!depotReady) initDepot({ module: depot });
   depotReady = true;

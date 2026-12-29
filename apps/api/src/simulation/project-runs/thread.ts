@@ -3,7 +3,8 @@
  * the bundle and its engines are, the thread script that loads them, and `buildInThread`, which runs one build in a
  * thread of its own and answers its data calls.
  */
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
@@ -91,19 +92,21 @@ const api = {
   streetTile: call("streetTile"),
   railArea: call("railArea"),
 };
+// An engine comes compiled (a WebAssembly.Module shared with the API's thread) or as the path of its file.
+const engine = (e) => (typeof e === "string" ? readFileSync(e) : e);
 (async () => {
   try {
     const m = await import(workerData.bundle);
     m.initEngines(
-      readFileSync(workerData.depot),
-      readFileSync(workerData.rail),
-      readFileSync(workerData.planner),
-      readFileSync(workerData.energy),
-      readFileSync(workerData.gtfs),
-      readFileSync(workerData.streets),
-      readFileSync(workerData.geometry),
-      readFileSync(workerData.kits),
-      readFileSync(workerData.noise),
+      engine(workerData.depot),
+      engine(workerData.rail),
+      engine(workerData.planner),
+      engine(workerData.energy),
+      engine(workerData.gtfs),
+      engine(workerData.streets),
+      engine(workerData.geometry),
+      engine(workerData.kits),
+      engine(workerData.noise),
     );
     const done = await m[workerData.fn](...workerData.args, api);
     parentPort.postMessage({ done });
@@ -221,8 +224,39 @@ function next(): void {
   }
 }
 
+/** The engines compiled once for every build thread, by file, with the time the file was written. */
+const compiled = new Map<string, { mtimeMs: number; module: Promise<WebAssembly.Module | null> }>();
+
+/**
+ * Purpose: an engine compiled once and shared by every build thread, or its file's path when it cannot be
+ * compiled (the thread then reads and compiles it itself, as before). Each railway change of an agent runs in a
+ * new thread: compiling the engine anew in each, every build started on the engine's quick first-tier code and
+ * paid again for the optimised code V8 makes of what runs hot. The first build of the Syria railway in a thread
+ * took 33–37 s, later ones in the same thread 15–21 s (SYR-B10). A compiled module given to a thread shares its
+ * code, the optimised code too, with every thread given it. A file written since is compiled again.
+ */
+export async function engineModule(path: string): Promise<WebAssembly.Module | string> {
+  let mtimeMs: number;
+  try {
+    mtimeMs = statSync(path).mtimeMs;
+  } catch {
+    return path;
+  }
+  let c = compiled.get(path);
+  if (!c || c.mtimeMs !== mtimeMs) {
+    c = {
+      mtimeMs,
+      module: readFile(path)
+        .then((bytes) => WebAssembly.compile(bytes))
+        .catch(() => null),
+    };
+    compiled.set(path, c);
+  }
+  return (await c.module) ?? path;
+}
+
 /** Purpose: the build itself, in a thread of its own (see {@link buildInThread}). */
-function runBuild<T>(
+async function runBuild<T>(
   bundle: string,
   dir: string,
   fn: string,
@@ -230,19 +264,25 @@ function runBuild<T>(
   data: DataCall,
   gone: AbortSignal | undefined,
 ): Promise<T> {
+  const [depot, rail, planner, energy, gtfs, streets, geometry, kits, noise] = await Promise.all(
+    [DEPOT, RAIL, PLANNER, ENERGY, GTFS, STREETS, GEOMETRY, KITS, NOISE].map((f) =>
+      engineModule(join(dir, f)),
+    ),
+  );
+  if (gone?.aborted) throw new CallerGoneError();
   const t = new Worker(THREAD, {
     eval: true,
     workerData: {
       bundle: pathToFileURL(bundle).href,
-      depot: join(dir, DEPOT),
-      rail: join(dir, RAIL),
-      planner: join(dir, PLANNER),
-      energy: join(dir, ENERGY),
-      gtfs: join(dir, GTFS),
-      streets: join(dir, STREETS),
-      geometry: join(dir, GEOMETRY),
-      kits: join(dir, KITS),
-      noise: join(dir, NOISE),
+      depot,
+      rail,
+      planner,
+      energy,
+      gtfs,
+      streets,
+      geometry,
+      kits,
+      noise,
       fn,
       args,
     },

@@ -834,17 +834,23 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
    * of a railway by an agent builds it in a new thread, which asked for every height of the whole railway again
    * (1.8 million for Syria's 950 km, read from the cache a few hundred at a time; up to 5 minutes a change).
    * Inputs: the tiles by key, with their points when they are to be read. Output: each tile's heights in the order
-   * of its points (null where no source has data), or null for a tile asked without points that is not kept.
+   * of its points, or null for a tile asked without points that is not kept. A kept tile comes as a copy of its
+   * `Float64Array` (NaN where no source has data): a build thread gets it as one block of memory, where a list of
+   * numbers and nulls took seconds of the API's own thread to make and send for the 4,400 tiles of the Syria
+   * railway on each change (SYR-B10). A tile read now comes as a list (null where no source has data).
    * Heights from a fallback source are not kept, as for `heights`. Side effects: reads heights; keeps tiles.
    */
-  async tileHeights(projectId: string, asks: TileAsk[]): Promise<Array<Array<number | null> | null>> {
-    const out = asks.map((a): Array<number | null> | null => {
+  async tileHeights(
+    projectId: string,
+    asks: TileAsk[],
+  ): Promise<Array<Float64Array | Array<number | null> | null>> {
+    const out = asks.map((a): Float64Array | Array<number | null> | null => {
       const id = `${projectId}\u0000${a.key}`;
       const h = this.keptTiles.get(id);
       if (!h || (a.points && a.points.length !== h.length)) return null;
       this.keptTiles.delete(id);
       this.keptTiles.set(id, h);
-      return Array.from(h, (v) => (Number.isNaN(v) ? null : v));
+      return h.slice();
     });
     const read = asks.flatMap((a, i) => (out[i] === null && a.points?.length ? [i] : []));
     const values: Array<number | null> = [];
@@ -856,12 +862,9 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
       if (h.sources.some((s) => s === TERRAIN_TILES_SOURCE || s === OPEN_ELEVATION_SOURCE)) keep = false;
     }
     let k = 0;
-    for (const i of read) out[i] = values.slice(k, (k += asks[i]!.points!.length));
-    if (keep)
-      this.keepRailTiles(
-        projectId,
-        read.map((i) => [asks[i]!.key, out[i]!] as const),
-      );
+    const got = read.map((i) => [asks[i]!.key, values.slice(k, (k += asks[i]!.points!.length))] as const);
+    read.forEach((i, n) => (out[i] = got[n]![1]));
+    if (keep) this.keepRailTiles(projectId, got);
     return out;
   }
 

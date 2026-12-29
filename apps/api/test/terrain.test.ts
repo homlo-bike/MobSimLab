@@ -542,9 +542,10 @@ describe("terrain tiles kept between the agents' railway changes (Syria take-ove
       [null, null, null, null],
     ]);
     expect(reads()).toBe(8);
+    // Kept tiles come as numbers, NaN where no source has data, so a build thread gets each as one block.
     expect(await terrain.tileHeights("p", [{ key: "6/1" }, { key: "1/1" }, { key: "2/1" }])).toEqual([
-      [null, null, null, null],
-      [100, 200, 300, 400],
+      Float64Array.of(NaN, NaN, NaN, NaN),
+      Float64Array.of(100, 200, 300, 400),
       null,
     ]);
     expect(reads()).toBe(8);

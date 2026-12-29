@@ -1022,8 +1022,11 @@ export interface RailEngine {
   missingTerrainTiles?(): [number, number][];
   /** The grid points of a terrain tile, as [lon, lat], in the order `addTerrainTile` expects. */
   terrainTilePoints?(x: number, y: number): LonLat[];
-  /** Add a terrain tile's heights (m, null without data); the next build gives the tracks their profiles. */
-  addTerrainTile?(x: number, y: number, heights: (number | null)[]): void;
+  /**
+   * Add a terrain tile's heights (m, null or NaN without data); the next build gives the tracks their profiles.
+   * The heights may be a typed array, as the API keeps them.
+   */
+  addTerrainTile?(x: number, y: number, heights: ArrayLike<number | null>): void;
   /** The nearest point on an existing railway within `maxM`, to snap a track end onto. */
   existingSnap(at: LonLat, maxM: number): ExistingSnap | null;
   /**

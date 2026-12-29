@@ -173,6 +173,14 @@ impl RailDesigner {
         Ok(self.build_view(doc, draft, false, true)?.json())
     }
 
+    /// Purpose: [`RailDesigner::build`] with only the map layers of its checks (as
+    /// [`RailDesigner::build_parts_checks`] gives them), the rest of the view whole, as one JSON text: for a
+    /// caller that reads the view's lists and findings and draws no map (the server's railway changes for
+    /// agents, which made and read about 50 MB of map layers on each build of the Syria railway, SYR-B10).
+    pub fn build_checks(&mut self, doc: &str, draft: u32) -> Result<String, JsError> {
+        Ok(self.build_design(doc, draft, false, true, true)?.json())
+    }
+
     /// Purpose: [`RailDesigner::build`] of the geometry only, without the checks, terrain profiles,
     /// street running and level crossings (`rail_design::design::build_geometry`): what the editor
     /// shows while something is dragged or a track is drawn, followed by a full build.
@@ -323,6 +331,23 @@ impl RailDesigner {
     /// vertical profiles over it.
     pub fn add_terrain_tile(&mut self, x: i32, y: i32, heights: &str) -> Result<(), JsError> {
         let h: Vec<Option<f64>> = serde_json::from_str(heights).map_err(js)?;
+        self.terrain.add_tile(x, y, &h).map_err(js)
+    }
+
+    /// Purpose: [`RailDesigner::add_terrain_tile`] with the heights as numbers, NaN where the source has no
+    /// data: no JSON text to write and read for each of the thousands of tiles a national railway needs (a
+    /// server change of the Syria railway gave about 4,400 on every write, SYR-B10). Side effects: as
+    /// [`RailDesigner::add_terrain_tile`].
+    pub fn add_terrain_tile_values(
+        &mut self,
+        x: i32,
+        y: i32,
+        heights: &[f64],
+    ) -> Result<(), JsError> {
+        let h: Vec<Option<f64>> = heights
+            .iter()
+            .map(|v| (!v.is_nan()).then_some(*v))
+            .collect();
         self.terrain.add_tile(x, y, &h).map_err(js)
     }
 
