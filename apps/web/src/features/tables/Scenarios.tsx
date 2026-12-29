@@ -230,18 +230,6 @@ export function Scenarios({
                     {c.id === shown && (
                       <span className="block text-xs font-normal text-slate-500">{t("scn2.shownTag")}</span>
                     )}
-                    {!c.copy && runs?.[c.id] && <RunOfScenario run={runs[c.id]!} />}
-                    {!c.copy && onRun && needsRun(runs?.[c.id]) && (
-                      <button
-                        type="button"
-                        className="btn mt-1 min-h-9 text-xs font-normal"
-                        aria-label={t("scn2.runName", { name: c.name })}
-                        data-scenario-run={c.id}
-                        onClick={() => onRun(c.id)}
-                      >
-                        {t("scn2.run")}
-                      </button>
-                    )}
                     {c.copy && (
                       <span className="block text-xs font-normal text-slate-500">
                         {t("scn.saved", {
@@ -267,6 +255,34 @@ export function Scenarios({
               </tr>
             </thead>
             <tbody>
+              {runs && (
+                // The full simulation each scenario reads: a row of its own, as the figures below are measured
+                // from the drawings, not from the run.
+                <tr className="border-b border-slate-100 align-top" data-scenario-runs="">
+                  <th scope="row" className={`${td} text-left font-normal`}>
+                    {t("scn2.runRow")}
+                  </th>
+                  {columns.map((c) => {
+                    const r = c.copy ? undefined : runs[c.id];
+                    return (
+                      <td key={c.id} className={`${td} text-right text-xs`}>
+                        {r ? <RunOfScenario run={r} /> : "–"}
+                        {r && onRun && needsRun(r) && (
+                          <button
+                            type="button"
+                            className="btn mt-1 min-h-9 text-xs"
+                            aria-label={t("scn2.runName", { name: c.name })}
+                            data-scenario-run={c.id}
+                            onClick={() => onRun(c.id)}
+                          >
+                            {t("scn2.run")}
+                          </button>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              )}
               {ROWS.map((row) => (
                 <tr key={row.key} className="border-b border-slate-100">
                   <th scope="row" className={`${td} text-left font-normal`}>
@@ -307,19 +323,21 @@ export function Scenarios({
 }
 
 /**
- * Purpose: the full simulation a scenario's column reads: "Run of 25 Dec, 08:00", marked when it is an older run
- * chosen in Sim Lab, when the project changed since it ran, or that the scenario has no run yet.
+ * Purpose: the full simulation a scenario reads: "Last run: 25 Dec, 08:00", or "Chosen run: …" for an older run
+ * chosen in Sim Lab, marked when the project changed since it ran; that the scenario has no run yet; nothing
+ * while its runs are being read.
  */
 function RunOfScenario({ run }: { run: ScenarioRun }) {
   const { t } = useI18n();
+  if (run.state === "reading") return null;
   if (run.state === "missing")
     return (
-      <span className="mt-1 block text-xs font-normal text-amber-800" data-run-state="missing">
+      <span className="block text-amber-800" data-run-state="missing">
         {t("scn2.noRun")}
       </span>
     );
   return (
-    <span className="mt-1 block text-xs font-normal text-slate-500" data-run-state={run.state}>
+    <span className="block text-slate-600" data-run-state={run.state}>
       {t(run.chosen ? "scn2.runOlder" : "scn2.runOf", { when: runTime(run.finishedAt) })}
       {run.state === "out_of_date" && <span className="block text-amber-800">{t("scn2.runStale")}</span>}
     </span>
