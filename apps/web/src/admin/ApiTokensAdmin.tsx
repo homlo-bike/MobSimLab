@@ -151,7 +151,7 @@ export function ApiTokensAdmin({
         className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4"
       >
         <h3 className="caps">{t("apiTokens.new")}</h3>
-        <label className="flex items-center gap-2">
+        <label className="flex flex-wrap items-center gap-2">
           {t("agents.name")}
           <input name="name" required maxLength={100} className="input w-80 max-w-full" />
         </label>

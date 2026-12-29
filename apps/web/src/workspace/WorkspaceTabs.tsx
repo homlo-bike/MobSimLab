@@ -110,9 +110,8 @@ export function ViewSwitch<T extends string>({
             aria-description={v.disabled}
             data-hover-label={v.disabled}
             className={
-              v.disabled
-                ? "flex-auto leading-tight whitespace-normal opacity-50"
-                : "flex-auto leading-tight whitespace-normal"
+              // Whole class names only, so Tailwind finds each one; py-1 keeps a two-line label off the edges.
+              `flex-auto py-1 leading-tight whitespace-normal ${v.disabled ? "opacity-50" : ""}`
             }
             onClick={() => !v.disabled && onChoose(v.id)}
           >

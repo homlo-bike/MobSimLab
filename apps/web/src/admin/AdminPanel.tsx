@@ -468,7 +468,11 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
             </li>
           ))}
         </ul>
-        <form onSubmit={addMapping} className="flex items-end gap-2" aria-label={t("admin.addMapping")}>
+        <form
+          onSubmit={addMapping}
+          className="flex flex-wrap items-end gap-2"
+          aria-label={t("admin.addMapping")}
+        >
           <label className="flex flex-col gap-1">
             {t("admin.group")}
             <input
