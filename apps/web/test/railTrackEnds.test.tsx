@@ -52,6 +52,30 @@ describe("snap points on drawn tracks", () => {
     ]);
   });
 
+  it("leaves out an end another track already meets, unless that track is the draft (SYR-B2)", () => {
+    const a = track(base, 1, [0, 0], [100, 0]);
+    // Meets a's start, with other settings: the two stay tracks of their own.
+    const b = { ...track(base, 2, [0, 0], [-100, 0]), level: "cutting" as const };
+    const view = {
+      handles: [
+        { track: 1, kind: "start", index: null, lonlat: [7, 50.9], level: "street" },
+        { track: 1, kind: "end", index: null, lonlat: [7.001, 50.9], level: "street" },
+        { track: 2, kind: "start", index: null, lonlat: [7, 50.9], level: "cutting" },
+        { track: 2, kind: "end", index: null, lonlat: [6.999, 50.9], level: "cutting" },
+      ],
+    } as unknown as RailView;
+    const d = { ...base, tracks: [a, b] };
+    expect(freeTrackEnds(d, view).map((e) => [e.track, e.end])).toEqual([
+      [1, "end"],
+      [2, "end"],
+    ]);
+    // While track 2 is being drawn from a's start, a's start is still a snap point.
+    expect(freeTrackEnds(d, view, 2).map((e) => [e.track, e.end])).toEqual([
+      [1, "start"],
+      [1, "end"],
+    ]);
+  });
+
   it("lists each line of a double track's free end as a snap point for a single track", () => {
     const a = track(base, 1, [0, 0], [100, 0]);
     // Lines 2 m either side of the end, as the view draws them.
@@ -113,6 +137,16 @@ describe("snap points on drawn tracks", () => {
     // The same settings still make one track.
     const e = { ...track(base, 4, [100, 0], [200, 0]), level: "underground" as const, existing: true };
     expect(joinAtFreeEnds({ ...base, tracks: [a, e] }, 4)[0].tracks).toHaveLength(1);
+  });
+
+  it("does not join a track drawn to where two tracks meet already (SYR-B2)", () => {
+    const a = track(base, 1, [0, 0], [100, 0]);
+    const b = { ...track(base, 2, [100, 0], [200, 0]), level: "cutting" as const };
+    // Same settings as a, drawn to the point where a and b meet.
+    const c = track(base, 3, [100, 0], [100, 100]);
+    const [d, id] = joinAtFreeEnds({ ...base, tracks: [a, b, c] }, 3);
+    expect(id).toBe(3);
+    expect(d.tracks).toEqual([a, b, c]);
   });
 
   it("turns a new track round to join an end-to-end snap, and joins both ends across a gap", () => {

@@ -28,7 +28,7 @@ import {
   withoutMerges,
 } from "../../features/railways/merges";
 import { lineKey, takeOver } from "../../features/railways/takeover";
-import { freeTrackEnds, joinAtFreeEnds } from "../../features/railways/trackEnds";
+import { freeTrackEnds, joinAtFreeEnds, tracksMeetingAt } from "../../features/railways/trackEnds";
 import type { Anchor, Pi, Track, Yard } from "../../features/railways/types";
 import type { RailEditAsk, TrackEndAsk } from "../railEdit";
 import {
@@ -71,10 +71,18 @@ export function addTrackChange(ch: Change, ask: Extract<RailEditAsk, { action: "
     if (end.line !== undefined && t.tracks !== 2)
       throw new Error(`line: track ${end.track} is a single track, with no lines to choose from`);
     const te = ends.find((x) => x.track === end.track && x.end === end.end && x.line === end.line);
-    if (!te)
+    if (!te) {
+      const meeting = tracksMeetingAt(ch.doc, end.track, end.end);
+      if (meeting.length)
+        throw new Error(
+          `the ${end.end} of track ${end.track} is not a free end: track ${meeting.join(" and track ")} already ` +
+            "meets it there. To carry the line on, start from the other end of that track; to branch off, put a " +
+            "switch on a track (add_rail_switch) and start from its free leg",
+        );
       throw new Error(
-        `the ${end.end} of track ${end.track} is not a free end: it is joined to a station or switch`,
+        `the ${end.end} of track ${end.track} is not a free end: it is joined to a station, switch or merge`,
       );
+    }
     if (end.line !== undefined && tracks !== 1)
       throw new Error("a track on one line of a double track's end is a single track: give tracks 1");
     return te;

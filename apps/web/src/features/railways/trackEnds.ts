@@ -22,7 +22,38 @@ const M_PER_DEG = 111_320;
 const SAME_M = 0.01;
 
 /**
- * Purpose: the free ends of the drawn tracks, with their map position from the view's edit handles.
+ * Purpose: the other tracks whose free end lies at a track's end: where two tracks meet end to end without being
+ * one track (their settings differ). Such an end is a joint, not a free end: a third track drawn from it met
+ * both, and was joined to whichever had its settings (Syria, 23 Dec 2026, SYR-B2: a new track from t677's start,
+ * where t1320 already began, made t677 run on over t1320).
+ * Inputs: the drawing, the track and its end, and a track to leave out (the one being drawn).
+ * Output: the ids of the tracks that meet it there.
+ */
+export function tracksMeetingAt(
+  doc: Network,
+  track: number,
+  end: "start" | "end",
+  exclude: number | null = null,
+): number[] {
+  const t = doc.tracks.find((x) => x.id === track);
+  const a = t && freeAt(t, end);
+  if (!a) return [];
+  return doc.tracks
+    .filter(
+      (o) =>
+        o.id !== track &&
+        o.id !== exclude &&
+        (["start", "end"] as const).some((oe) => {
+          const b = freeAt(o, oe);
+          return !!b && Math.hypot(b.x - a.x, b.y - a.y) < SAME_M;
+        }),
+    )
+    .map((o) => o.id);
+}
+
+/**
+ * Purpose: the free ends of the drawn tracks, with their map position from the view's edit handles. An end another
+ * track already meets ({@link tracksMeetingAt}) is not free.
  * Inputs: the drawing, its view, and a track to leave out (the one being drawn).
  */
 export function freeTrackEnds(
@@ -37,6 +68,7 @@ export function freeTrackEnds(
     for (const end of ["start", "end"] as const) {
       const a = end === "start" ? t.start : t.end;
       if (!a || a.type !== "free" || mergedEnd(doc, t.id, end)) continue;
+      if (tracksMeetingAt(doc, t.id, end, exclude).length) continue;
       const h = view.handles.find((x) => "track" in x && x.track === t.id && x.kind === end);
       if (!h) continue;
       const level = a.level ?? t.level;
@@ -239,6 +271,9 @@ export function joinAtFreeEnds(doc: Network, id: number, geometry?: JoinGeometry
     });
     const a = mine && freeAt(t, mine);
     if (!mine || !a || mergedEnd(d, t.id, mine)) continue;
+    // Where two other tracks meet already, the track only meets them: joined to one, it would run on over the
+    // other (SYR-B2).
+    if (tracksMeetingAt(d, t.id, mine).length > 1) continue;
     const other = d.tracks.find(
       (o) =>
         o.id !== cur &&
