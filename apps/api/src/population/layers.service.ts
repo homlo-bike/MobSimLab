@@ -1007,7 +1007,7 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     const options: Record<string, unknown> = { ...meta, fileBytes: bytes.length };
     delete options.crs;
     if (meta.format !== "csv" || meta.mode === "points") if (meta.crs) options.crs = meta.crs.slice(0, 2000);
-    return this.db.transaction().execute(async (tx) => {
+    const made = await this.db.transaction().execute(async (tx) => {
       const row = await tx
         .insertInto("geo.population_layer")
         .values({
@@ -1061,6 +1061,8 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
       );
       return this.layer(projectId, row.id, tx);
     });
+    this.analyseFeatures();
+    return made;
   }
 
   /**
@@ -1411,6 +1413,7 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         entries[0]!.year !== year ? [`WorldPop has no ${year}; ${entries[0]!.year} was used.`] : [];
       await this.finish(tx, id, { countries: entries.map((e) => e.iso3) }, notes);
     });
+    this.analyseFeatures();
   }
 
   /**
@@ -1593,6 +1596,7 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
       await instead?.before(tx);
       await this.finish(tx, id, { tiles: got.tiles }, notes);
     });
+    this.analyseFeatures();
   }
 
   // -------------------------------------------------------------------------------------------------------
@@ -1632,13 +1636,41 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
       UPDATE geo.population_layer l SET
         status = 'ready', error = NULL, progress = NULL, updated_at = now(),
         people_total = coalesce(t.total, 0), feature_count = coalesce(t.count, 0),
+        feature_bytes = coalesce(t.bytes, 0),
         coverage = coalesce(l.coverage, CASE WHEN GeometryType(t.box) = 'POLYGON' THEN t.box END),
         options = l.options || ${JSON.stringify({ ...(extra ?? {}), notes })}::jsonb
-      FROM (SELECT sum(people) AS total, count(*)::int AS count,
+      FROM (SELECT sum(people) AS total, count(*)::int AS count, sum(pg_column_size(geom) + 16) AS bytes,
                    ST_SetSRID(ST_Envelope(ST_Extent(geom)::geometry), 4326) AS box
             FROM geo.population_feature WHERE layer_id = ${id}) t
       WHERE l.id = ${id}`.execute(db);
   }
+
+  /**
+   * Purpose: bring the planner's statistics of the features up to date after an import stored many rows. The
+   * Webtop's table of 4.6 million rows had never been analysed, so its plans were guessed (29 Dec 2026). One
+   * ANALYZE at a time, in the background; one asked for while one runs follows it.
+   */
+  private analyseFeatures(): void {
+    if (this.analysing) {
+      this.analyseAgain = true;
+      return;
+    }
+    this.analysing = true;
+    void sql`ANALYZE geo.population_feature`
+      .execute(this.db)
+      .catch((e: unknown) =>
+        this.log.warn(`analysing the population features failed: ${(e as Error).message}`),
+      )
+      .finally(() => {
+        this.analysing = false;
+        if (this.analyseAgain) {
+          this.analyseAgain = false;
+          this.analyseFeatures();
+        }
+      });
+  }
+  private analysing = false;
+  private analyseAgain = false;
 
   private rows(projectId: string, db: Database = this.db) {
     return db

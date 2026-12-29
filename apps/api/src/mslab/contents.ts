@@ -19,8 +19,6 @@ const COUNT_WAIT_MS = 2_000;
 const COUNT_LIMIT_S = 120;
 /** How long a project whose count failed waits before it is tried again, ms. */
 const COUNT_RETRY_MS = 60 * 60_000;
-/** Population layer sizes kept in memory before the list is started again. */
-const LAYER_SIZES_KEPT = 5_000;
 
 /**
  * The kinds of data a project holds, as Project preferences → Saved project files lists them. `design` (what the
@@ -97,8 +95,6 @@ export class MslabContentsService {
   /** When a project's count last failed, ms since 1970. */
   private readonly countFailed = new Map<string, number>();
   private readonly log = new Logger("MslabContents");
-  /** Bytes of each population layer measured, by layer id and update time (populationSizes). */
-  private readonly layerBytes = new Map<string, number>();
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -333,30 +329,33 @@ export class MslabContentsService {
   }
 
   /**
-   * Purpose: the size of the project's ready population layers, by source. A layer's features do not change once
-   * it is ready (a new import makes it again, with a new updated_at), so each layer is measured once per process.
+   * Purpose: the size of the project's ready population layers, by source. Each layer keeps its size from when its
+   * features were stored (migration 0066); a layer from before that is measured here once, and its size kept.
    */
   private async populationSizes(
     id: string,
   ): Promise<{ source: string; bytes: number; n: number; at: Date | null }[]> {
-    const layers = await sql<{ id: string; source: string; at: Date }>`
-      SELECT id, source, updated_at AS at FROM geo.population_layer
+    const layers = await sql<{ id: string; source: string; at: Date; bytes: string | null }>`
+      SELECT id, source, updated_at AS at, feature_bytes AS bytes FROM geo.population_layer
       WHERE project_id = ${id} AND status = 'ready'`.execute(this.db);
-    const keyOf = (l: { id: string; at: Date }) => `${l.id}@${new Date(l.at).getTime()}`;
-    const missing = layers.rows.filter((l) => !this.layerBytes.has(keyOf(l)));
+    const missing = layers.rows.filter((l) => l.bytes === null);
     if (missing.length) {
       const sizes = await sql<{ layer_id: string; bytes: string }>`
         SELECT layer_id, sum(pg_column_size(geom) + 16) AS bytes FROM geo.population_feature
         WHERE layer_id = any(${missing.map((l) => l.id)}::uuid[])
         GROUP BY layer_id`.execute(this.db);
-      if (this.layerBytes.size > LAYER_SIZES_KEPT) this.layerBytes.clear();
-      for (const l of missing)
-        this.layerBytes.set(keyOf(l), num(sizes.rows.find((r) => r.layer_id === l.id)?.bytes ?? 0));
+      for (const l of missing) {
+        l.bytes = sizes.rows.find((r) => r.layer_id === l.id)?.bytes ?? "0";
+        // Kept only while the layer is still ready and unmeasured: a new import measures and stores its own size.
+        await sql`
+          UPDATE geo.population_layer SET feature_bytes = ${l.bytes}
+          WHERE id = ${l.id} AND status = 'ready' AND feature_bytes IS NULL`.execute(this.db);
+      }
     }
     const out = new Map<string, { source: string; bytes: number; n: number; at: Date | null }>();
     for (const l of layers.rows) {
       const o = out.get(l.source) ?? { source: l.source, bytes: 0, n: 0, at: null };
-      o.bytes += this.layerBytes.get(keyOf(l)) ?? 0;
+      o.bytes += num(l.bytes);
       o.n += 1;
       if (!o.at || l.at > o.at) o.at = l.at;
       out.set(l.source, o);
