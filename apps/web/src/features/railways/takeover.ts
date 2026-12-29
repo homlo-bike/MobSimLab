@@ -274,13 +274,16 @@ const turnoutSpan = (w: Switch, length: number): [number, number] =>
  * Purpose: turnouts that fit between OSM's switches. OSM places every switch where it is, often 10 to 30 m apart
  * in a station throat or yard, where a main-line turnout (33 m) overlapped its neighbour: 16 "Two switches
  * overlap" after taking Damascus Qadam over (O24).
- * Inputs: the switches as planned and the turnout catalogue of each one's mode. Output: the switches, each turnout
- * that overlaps a neighbour on its track with the longest turnout of the catalogue that overlaps none (the
- * shortest when none fits); the rest as they were.
+ * Inputs: the switches as planned, the turnout catalogue of each one's mode, and the ids of the switches that may
+ * change (absent: all). Output: the switches, each turnout that may change and overlaps a neighbour on its track
+ * with the longest turnout of the catalogue that overlaps none (the shortest when none fits); the rest as they
+ * were. A switch that may not change still counts as a neighbour: the planner's own choice of turnout is kept even
+ * where it overlaps (SYR-B9: a take-over swapped a planner's long turnout elsewhere for a short one).
  */
 export function fitTurnouts(
   switches: readonly Switch[],
   catalogue: (w: Switch) => readonly TurnoutOption[],
+  only: ReadonlySet<number> | null = null,
 ): Switch[] {
   const out = switches.map((w) => ({ ...w }));
   const lengthOf = (w: Switch) => catalogue(w).find((o) => o.id === w.element)?.total_length_m ?? 0;
@@ -293,7 +296,7 @@ export function fitTurnouts(
     });
   };
   for (const w of out) {
-    if (w.kind !== "turnout" || !overlaps(w, lengthOf(w))) continue;
+    if (w.kind !== "turnout" || (only && !only.has(w.id)) || !overlaps(w, lengthOf(w))) continue;
     const options = catalogue(w)
       .filter((o) => o.total_length_m != null && o.total_length_m > 0)
       .sort((x, y) => y.total_length_m! - x.total_length_m!);

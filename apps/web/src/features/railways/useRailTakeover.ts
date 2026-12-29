@@ -147,7 +147,10 @@ export function useRailTakeover({
       let joined: Awaited<ReturnType<typeof joinEnds>> | null = null;
       if (e)
         try {
-          joined = await joinEnds(r.doc, e, r.ids);
+          // The take-over's OSM switches may still be shortened to fit a branch turnout; the drawing's may not.
+          const had = new Set(doc.switches.map((w) => w.id));
+          const made = r.doc.switches.filter((w) => !had.has(w.id)).map((w) => w.id);
+          joined = await joinEnds(r.doc, e, r.ids, null, made);
         } catch {
           joined = null;
         }
