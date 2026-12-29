@@ -14,7 +14,7 @@ from typing import Any
 import pytest
 import structlog.testing
 from movement import collisions, jumps_and_speeds, off_path
-from road_fixture import N, depot, depot_network, line, lonlat, tiles
+from road_fixture import DLON, N, depot, depot_network, line, lonlat, tiles
 
 from mobsim_worker.jobs.road import sim
 from mobsim_worker.jobs.road.osm import (
@@ -389,6 +389,66 @@ def test_a_line_runs_out_of_its_depot_and_back_in_traffic(tmp_path: Path) -> Non
         # Every call names its stop in the table; the first and the last are the first end stop.
         assert all(0 <= st[i + 4] < len(stops) for i in range(0, len(st), 5))
         assert st[4] == st[-1] and stops[st[4]]["id"] == "road:0:0"
+
+
+def _packed_depot(slots: int, apart_m: float) -> dict[str, Any]:
+    """The test depot with one lane of ``slots`` 12 m slots ``apart_m`` apart, one per vehicle.
+
+    The lane is just as long as its slots, as the depot tool draws them; in SUMO the junctions at its ends
+    take a few metres of it.
+    """
+    d = depot()
+    net = d["network"]
+    a = net["nodes"][2]["lonlat"]
+    per_m = DLON / 200.0
+    lane_m = (slots - 1) * apart_m + 12.0
+    b = [a[0] + lane_m * per_m, a[1]]
+    net["nodes"][3]["lonlat"] = b
+    for e in net["edges"]:
+        if e["id"] == "e2":
+            e["coords"], e["length_m"] = [a, b], lane_m
+        if e["id"] == "e3":
+            e["coords"] = [b, e["coords"][1]]
+    d["lanes"] = [
+        {
+            "id": "L1",
+            "slots": [
+                {
+                    "id": f"s{k}",
+                    "center": [a[0] + (lane_m - 6.0 - k * apart_m) * per_m, a[1]],
+                    "heading_deg": 90.0,
+                    "length_m": 12.0,
+                    "width_m": 3.2,
+                    "charger": False,
+                }
+                for k in range(slots)
+            ],
+        }
+    ]
+    d["assignments"] = [
+        {"line": "street:0", "vehicle": k + 1, "lane": "L1", "slot": f"s{k}", "charger": False}
+        for k in range(slots)
+    ]
+    return d
+
+
+def test_every_bus_gets_back_into_a_depot_lane_whose_slots_are_closer_than_a_bus_and_its_gap(
+    tmp_path: Path,
+) -> None:
+    # Damascus: 12 m buses in slots 11.7 m apart. SUMO keeps 2.5 m between standing vehicles, so the buses
+    # back first filled the lane, the next stuck out of its start and closed the junction, and the ones after
+    # it queued at the depot until the end of the run (2 of these 7 before the fix).
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    ln = line(0, "battery")
+    ln["departures"] = [7 * H + k * 60.0 for k in range(8)]
+    scenario = {**SCENARIO, "lines": [ln], "depots": [_packed_depot(7, 11.7)]}
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done"
+    assert result["run"]["vehicles"] == 7 and result["run"]["back_in_depot"] == 7
+    assert not [e for e in result["events"] if e["kind"] in ("not_back", "gridlock")]
 
 
 def test_buses_stay_on_the_streets_at_their_speed_without_jumps_or_collisions(tmp_path: Path) -> None:

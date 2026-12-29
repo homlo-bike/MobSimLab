@@ -15,6 +15,12 @@ was back, so buses driving in the depot went through the places of parked ones. 
   lane and leaves the run there, as all vehicles did before, instead of waiting hours behind the parked one.
   The order is the planned one; when the vehicles come back in another order and one is held up on its lane
   short of its slot, the run counts it as back and takes it out (``sim``).
+- **Room on the lane.** SUMO keeps a vehicle's minimum gap (``MIN_GAP_M``) to the one standing ahead, and a
+  depot tool's slots can be closer than a vehicle and that gap (Damascus: 12 m buses in slots 11.7 m apart).
+  So a vehicle coming back stands that far behind the one ahead, short of its slot if need be; one that would
+  then stick out of the lane's start (where it closes the junction, and SUMO lets no one onto the lane behind
+  it) leaves the run at the lane's start instead. Before, the last one back to such a lane never got onto it,
+  and the vehicles behind it queued for the rest of the run.
 - **Lanes others drive through.** A slot on a lane that other vehicles drive through to reach theirs (or the
   street) is off the lane (SUMO's ``parking``), so the vehicles standing there do not close the way.
 
@@ -31,6 +37,12 @@ from typing import Any
 #: Trip id of the depot stops in SUMO's stop output; the run's measures look stops up by their own trip ids,
 #: so these are left out of punctuality and dwell.
 DEPOT_TRIP = "depot"
+
+#: The street line vehicles' minimum gap to the vehicle ahead, m (their SUMO type's ``minGap``).
+MIN_GAP_M = 2.5
+
+#: Where on its depot lane a vehicle that cannot reach a slot leaves the run, m from the lane's start.
+LANE_START_POS = 0.1
 
 
 def arrange_slots(vehicles: Sequence[Any], lengths: Mapping[int, float]) -> None:
@@ -67,24 +79,29 @@ def arrange_slots(vehicles: Sequence[Any], lengths: Mapping[int, float]) -> None
         # Back in the order they come back: in front of everything parked behind them.
         gone_at = {v.id: v.depart for v in group}
         back = sorted(group, key=lambda v: (back_at(v), v.id))
-        taken: dict[float, float] = {}  # slot position -> since when a returned vehicle stands there
-        for v in back:
+        length = float(lengths.get(group[0].line, 12.0))
+        taken: dict[float, float] = {}  # slot position -> where the vehicle back in it stands, m
+        for k, v in enumerate(back):
             t = back_at(v)
-            parked = [w.depart_pos for w in group if gone_at[w.id] > t] + list(taken)
+            parked = [w.depart_pos for w in group if gone_at[w.id] > t] + list(taken.values())
             free = [s for s in slots if s[0] not in taken and all(s[0] != p for p in parked)]
             if not free:
                 continue
             ahead = min(parked) if parked else float("inf")
             reach = [s for s in free if s[0] < ahead]
-            if not reach:
+            # The gap SUMO keeps to the one ahead; and, with more vehicles back to this lane after it, room
+            # behind it for one to come onto the lane and leave the run at its start.
+            stand = min(reach[0][0], ahead - length - MIN_GAP_M) if reach else 0.0
+            rear = MIN_GAP_M + LANE_START_POS if k < len(back) - 1 else 0.0
+            if not reach or stand - length < rear:
                 # Shown in a free slot on the map; in the run it leaves at the lane's start.
                 v.parks_back = False
                 v.slot_in = free[-1][1]
-                v.arrival_pos = 0.1
+                v.arrival_pos = LANE_START_POS
                 continue
             pos, centre = reach[0]
-            v.arrival_pos, v.slot_in = pos, centre
-            taken[pos] = t
+            v.arrival_pos, v.slot_in = stand, centre
+            taken[pos] = stand
 
 
 def back_at(v: Any) -> float:
