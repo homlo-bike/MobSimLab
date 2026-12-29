@@ -107,13 +107,13 @@ export const roadSw = {
   "road.failed": "Uigaji umeshindwa: {error}",
   "prefs.roadTitle": "Uigaji wa barabarani",
   "prefs.roadIntro":
-    "Msongamano wa magari ya nyuma katika uigaji wa barabarani (Kiigaji → Uigaji wa barabarani).",
+    "Msongamano wa magari ya nyuma katika uigaji wa barabarani (Sim Lab → Iga kilele cha barabara).",
   "prefs.offPeakTraffic":
     "Msongamano nje ya vilele vya asubuhi na jioni, kama sehemu ya kilele cha kila barabara",
   "prefs.groupVisuals": "Mwonekano",
   "visuals.vehiclesTitle": "Magari katika uigaji",
   "visuals.vehiclesIntro":
-    "Rangi za magari katika marudio ya uigaji wa barabara (Kiigaji → Uigaji wa barabara). Gari liko kazini kuanzia kituo chake cha kwanza hadi linapoondoka cha mwisho; kuwahi huhesabiwa kuwa kwa wakati.",
+    "Rangi za magari katika marudio ya uigaji wa barabara (Sim Lab → Marudio). Gari liko kazini kuanzia kituo chake cha kwanza hadi linapoondoka cha mwisho; kuwahi huhesabiwa kuwa kwa wakati.",
   "visuals.onTimeUpTo": "Kwa wakati hadi (dakika za kuchelewa)",
   "visuals.lateUpTo": "Kuchelewa hadi (dakika za kuchelewa); zaidi ni kuchelewa sana",
   "visuals.noLate":

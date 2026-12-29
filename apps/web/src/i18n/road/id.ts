@@ -106,12 +106,12 @@ export const roadId = {
   "road.time": "Waktu",
   "road.failed": "Simulasi gagal: {error}",
   "prefs.roadTitle": "Simulasi jalan",
-  "prefs.roadIntro": "Lalu lintas mobil latar dalam simulasi jalan (Simulator → Simulasi jalan).",
+  "prefs.roadIntro": "Lalu lintas mobil latar dalam simulasi jalan (Sim Lab → Simulasikan puncak jalan).",
   "prefs.offPeakTraffic": "Lalu lintas di luar puncak pagi dan sore, sebagai bagian dari puncak tiap jalan",
   "prefs.groupVisuals": "Tampilan",
   "visuals.vehiclesTitle": "Kendaraan dalam simulasi",
   "visuals.vehiclesIntro":
-    "Warna kendaraan dalam putar ulang simulasi jalan (Simulator → Simulasi jalan). Kendaraan beroperasi dari halte pertamanya hingga meninggalkan halte terakhir; lebih awal dihitung tepat waktu.",
+    "Warna kendaraan dalam putar ulang simulasi jalan (Sim Lab → Putar ulang). Kendaraan beroperasi dari halte pertamanya hingga meninggalkan halte terakhir; lebih awal dihitung tepat waktu.",
   "visuals.onTimeUpTo": "Tepat waktu hingga (menit terlambat)",
   "visuals.lateUpTo": "Terlambat hingga (menit terlambat); lebih dari itu sangat terlambat",
   "visuals.noLate":

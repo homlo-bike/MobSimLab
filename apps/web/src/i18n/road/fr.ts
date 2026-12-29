@@ -108,12 +108,12 @@ export const roadFr = {
   "road.failed": "La simulation a échoué : {error}",
   "prefs.roadTitle": "Simulation routière",
   "prefs.roadIntro":
-    "Trafic de voitures de fond dans les simulations routières (Simulateur → Simulation routière).",
+    "Trafic de voitures de fond dans les simulations routières (Sim Lab → Simuler les pointes routières).",
   "prefs.offPeakTraffic": "Trafic hors pointes du matin et du soir, en part de la pointe de chaque rue",
   "prefs.groupVisuals": "Affichage",
   "visuals.vehiclesTitle": "Véhicules dans la simulation",
   "visuals.vehiclesIntro":
-    "Couleurs des véhicules dans la relecture de la simulation routière (Simulateur → Simulation routière). Un véhicule est en service de son premier arrêt jusqu'à ce qu'il quitte le dernier ; l'avance compte comme à l'heure.",
+    "Couleurs des véhicules dans la relecture de la simulation routière (Sim Lab → Rejeu). Un véhicule est en service de son premier arrêt jusqu'à ce qu'il quitte le dernier ; l'avance compte comme à l'heure.",
   "visuals.onTimeUpTo": "À l'heure jusqu'à (minutes de retard)",
   "visuals.lateUpTo": "En retard jusqu'à (minutes de retard) ; au-delà, très en retard",
   "visuals.noLate":

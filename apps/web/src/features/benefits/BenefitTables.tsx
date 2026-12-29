@@ -59,7 +59,6 @@ import { libraryValue, PARAMS, paramModes, paramValue, prefId, type Triple } fro
 import type { Region } from "./regions";
 import { accessByScenario, spendingFrom } from "./run";
 import { TablePart } from "../tables/sections";
-import { RIDER_SHARE_PREFS } from "../../workspace/editedElsewhere";
 import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine } from "../../shell/messageConsole";
 import { Dialog } from "../../shell/Dialog";
@@ -995,8 +994,7 @@ function Parameters({
   setPref: (id: string, v: number | null) => void;
 }) {
   const { t } = useI18n();
-  // Riders by day type are set in Simulator → Calendar run only.
-  const keys = Object.keys(PARAMS).filter((k) => !(RIDER_SHARE_PREFS as readonly string[]).includes(k));
+  const keys = Object.keys(PARAMS);
   return (
     <details className={card}>
       <summary className="cursor-pointer">

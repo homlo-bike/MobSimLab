@@ -109,13 +109,14 @@ export const roadUz = {
   "road.time": "Vaqt",
   "road.failed": "Simulyatsiya muvaffaqiyatsiz tugadi: {error}",
   "prefs.roadTitle": "Yo‘l simulyatsiyasi",
-  "prefs.roadIntro": "Yo‘l simulyatsiyalaridagi fon avtomobil harakati (Simulyator → Yo‘l simulyatsiyasi).",
+  "prefs.roadIntro":
+    "Yo‘l simulyatsiyalaridagi fon avtomobil harakati (Sim Lab → Ko‘cha cho‘qqilarini simulyatsiya qilish).",
   "prefs.offPeakTraffic":
     "Ertalabki va kechki cho‘qqidan tashqari harakat, har bir ko‘cha cho‘qqisining ulushi sifatida",
   "prefs.groupVisuals": "Ko‘rinish",
   "visuals.vehiclesTitle": "Simulyatsiyadagi transport",
   "visuals.vehiclesIntro":
-    "Yo‘l simulyatsiyasi takrorida transport ranglari (Simulyator → Yo‘l simulyatsiyasi). Transport birinchi bekatidan oxirgisini tark etguncha xizmatda bo‘ladi; erta yurish o‘z vaqtida hisoblanadi.",
+    "Yo‘l simulyatsiyasi takrorida transport ranglari (Sim Lab → Qayta ijro). Transport birinchi bekatidan oxirgisini tark etguncha xizmatda bo‘ladi; erta yurish o‘z vaqtida hisoblanadi.",
   "visuals.onTimeUpTo": "O‘z vaqtida, ko‘pi bilan (daqiqa kechikish)",
   "visuals.lateUpTo": "Kechikkan, ko‘pi bilan (daqiqa kechikish); undan ko‘pi juda kechikkan",
   "visuals.noLate":

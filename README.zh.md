@@ -34,7 +34,7 @@ MobSimLab 是一款开源、可自行部署的 Web 应用，用于公共交通�
 
 **测试**
 
-- **模拟器**：铁路线路是否与轨道匹配，列车和公交是否准点，小延误能否消散，车辆能否容纳所有乘客。[指南](docs/user/simulator.md)
+- **Sim Lab**：铁路线路是否与轨道匹配，列车和公交是否准点，小延误能否消散，车辆能否容纳所有乘客。[指南](docs/user/simulator.md)
 - **道路模拟**：用 Eclipse SUMO 让街道线路在交通流中运行，从车场出发再返回，并可回放。[指南](docs/user/road-simulation.md)
 - **多年运行**：每个模拟年份（默认 10 年，最多 60 年）按日类型（工作日、周六、周日、公共假日）结合项目的日历和气候运行。[ADR-0020](docs/adr/0020-multi-year-day-types.md)
 - **出行规划**：全天从 A 到 B 的门到门出行时间。[指南](docs/user/journey-planner.md)

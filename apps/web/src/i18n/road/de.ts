@@ -109,13 +109,13 @@ export const roadDe = {
   "road.time": "Zeit",
   "road.failed": "Der Lauf ist fehlgeschlagen: {error}",
   "prefs.roadTitle": "Straßensimulation",
-  "prefs.roadIntro": "Hintergrundverkehr der Autos in Straßenläufen (Simulator → Straßensimulation).",
+  "prefs.roadIntro": "Hintergrundverkehr der Autos in Straßenläufen (Sim Lab → Straßenspitzen simulieren).",
   "prefs.offPeakTraffic":
     "Verkehr außerhalb der Morgen- und Abendspitze, als Anteil an der Spitze jeder Straße",
   "prefs.groupVisuals": "Darstellung",
   "visuals.vehiclesTitle": "Fahrzeuge in der Simulation",
   "visuals.vehiclesIntro":
-    "Wie Fahrzeuge in der Wiedergabe der Straßensimulation eingefärbt werden (Simulator → Straßensimulation). Ein Fahrzeug ist von seiner ersten Haltestelle an im Einsatz, bis es seine letzte verlässt; zu frühe Fahrt gilt als pünktlich.",
+    "Wie Fahrzeuge in der Wiedergabe der Straßensimulation eingefärbt werden (Sim Lab → Wiedergabe). Ein Fahrzeug ist von seiner ersten Haltestelle an im Einsatz, bis es seine letzte verlässt; zu frühe Fahrt gilt als pünktlich.",
   "visuals.onTimeUpTo": "Pünktlich bis (Minuten Verspätung)",
   "visuals.lateUpTo": "Verspätet bis (Minuten Verspätung); darüber stark verspätet",
   "visuals.noLate":

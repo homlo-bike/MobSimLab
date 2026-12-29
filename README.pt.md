@@ -34,7 +34,7 @@ O MobSimLab é um aplicativo web de código aberto e auto-hospedado para planeja
 
 **Testá-la**
 
-- **Simulador**: as linhas ferroviárias cabem nas vias, trens e ônibus cumprem o horário, pequenos atrasos se dissipam e todos cabem nos veículos? [Guia](docs/user/simulator.md)
+- **Sim Lab**: as linhas ferroviárias cabem nas vias, trens e ônibus cumprem o horário, pequenos atrasos se dissipam e todos cabem nos veículos? [Guia](docs/user/simulator.md)
 - **Simulação viária**: as linhas de rua rodam no trânsito com o Eclipse SUMO, saindo das garagens e voltando, com reprodução. [Guia](docs/user/road-simulation.md)
 - **Execuções plurianuais**: cada ano de simulação (10 por padrão, até 60) roda por tipo de dia (dia útil, sábado, domingo, feriado) com o calendário e o clima do projeto. [ADR-0020](docs/adr/0020-multi-year-day-types.md)
 - **Planejador de viagens**: tempos porta a porta de A a B ao longo do dia. [Guia](docs/user/journey-planner.md)

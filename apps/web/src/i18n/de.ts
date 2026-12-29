@@ -475,7 +475,7 @@ export const de: Messages = {
   "prefs.paramsIntro":
     "Jeder Wert der Annahmenbibliothek. Lege eigene Werte für alle Verkehrsmittel oder für ein Verkehrsmittel fest; ein Wert für ein Verkehrsmittel hat Vorrang vor dem für alle. Der Wert der Bibliothek steht jeweils daneben.",
   "prefs.paramsElsewhere":
-    "Werte mit einem eigenen Abschnitt werden dort eingestellt und stehen nicht hier: Nachfragemodell, Verspätungen und Straßenverkehr (Projekteinstellungen), Kosten, Nutzen, Bewertung, Energie und Fahrpläne (Tabellen) sowie Fahrgäste nach Tagesart (Simulator, Kalenderlauf).",
+    "Werte mit einem eigenen Abschnitt werden dort eingestellt und stehen nicht hier: Nachfragemodell, Verspätungen und Straßenverkehr (Projekteinstellungen), Kosten, Nutzen, Bewertung, Energie und Fahrpläne (Tabellen).",
   "prefs.paramsGroup": "Gruppe",
   "prefs.paramsMode": "Verkehrsmittel",
   "prefs.paramsAllModes": "Alle Verkehrsmittel",
