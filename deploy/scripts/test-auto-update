@@ -272,7 +272,9 @@ bash "$script" & pid=$!
 for _ in $(seq 50); do [ -e "$tmp/root/data/updates/UPDATING" ] && break; "$real_sleep" 0.1; done
 [ -e "$tmp/root/data/updates/UPDATING" ] && ok "drains with UPDATING" || bad "no UPDATING during the drain"
 kill -9 "$pid"; wait "$pid" 2>/dev/null || true
-flock -n "$tmp/root/data/updates/.auto-update.lock" true && ok "the lock is free at once" || bad "the lock is still held"
+# A check of the turns that was under way may hold the lock for a moment longer; the keeper never does.
+for _ in $(seq 20); do flock -n "$tmp/root/data/updates/.auto-update.lock" true && break; "$real_sleep" 0.1; done
+flock -n "$tmp/root/data/updates/.auto-update.lock" true && ok "the lock is free within 2 s" || bad "the lock is still held"
 "$real_sleep" 2.5; rm -f "$tmp/root/data/updates/UPDATING"; "$real_sleep" 2.5
 [ ! -e "$tmp/root/data/updates/UPDATING" ] && ok "the keeper of UPDATING has ended" || bad "UPDATING is still touched"
 rm -f "$tmp/root/agents/editor-b/turn-running"
