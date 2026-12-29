@@ -497,7 +497,13 @@ export async function railwayChange(
     // The switches pinned where they are now, before the change: a change to a track's curves (its mode, a
     // radius, a point) then leaves the switches on it where they were (switchPins.ts).
     // From the same build as the tool's findings (terrain heights, streets), as the editor builds it.
-    if (needsPins(doc)) doc = pinSwitches(doc, (await buildIt(e, doc, heights)).view);
+    // Accepting or withdrawing a finding moves nothing, so the build after the change pins the same switches: no
+    // build before it (each build of a large railway takes seconds).
+    const movesNothing =
+      ask.action === "accept_finding" ||
+      ask.action === "accept_findings" ||
+      ask.action === "withdraw_finding";
+    if (!movesNothing && needsPins(doc)) doc = pinSwitches(doc, (await buildIt(e, doc, heights)).view);
     const before = railway;
     // The change the handlers in rail-edit/ read and set: the railway as changed so far, and what was made.
     const ch: Change = { e, prefs, osm, doc, made: null, madeIds: undefined, skipped: [], joinMade: null };
