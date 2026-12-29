@@ -40,6 +40,27 @@ describe("build turns", () => {
     expect(order).toEqual(["a1", "a2", "a3", "b1", "a4", "a5"]);
   });
 
+  it("gives a page's build the next turn, ahead of the agents that wait", async () => {
+    buildSlots.slots = 1;
+    const order: string[] = [];
+    const turn = (owner: string, name: string) =>
+      buildTurn(owner, undefined).then((release) => {
+        order.push(name);
+        return release;
+      });
+    const a1 = await turn("a", "a1");
+    const a2 = turn("a", "a2");
+    const b1 = turn("b", "b1");
+    const page = turn("", "page");
+    a1();
+    await Promise.resolve();
+    expect(order).toEqual(["a1", "page"]);
+    (await page)();
+    (await a2)();
+    (await b1)();
+    expect(order).toEqual(["a1", "page", "a2", "b1"]);
+  });
+
   it("stops waiting when the agent hangs up, and keeps the slot for the others", async () => {
     buildSlots.slots = 1;
     const first = await buildTurn("a", undefined);
