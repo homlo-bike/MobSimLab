@@ -451,6 +451,38 @@ def test_every_bus_gets_back_into_a_depot_lane_whose_slots_are_closer_than_a_bus
     assert not [e for e in result["events"] if e["kind"] in ("not_back", "gridlock")]
 
 
+def test_a_parked_bus_stands_in_its_slot_not_half_a_bus_behind_it(tmp_path: Path) -> None:
+    # The slot's centre on the lane was taken as where the bus's front stands, so every parked bus stood half
+    # a bus behind its slot (and one bus fewer fitted on a lane).
+    pytest.importorskip("libsumo")
+    import xml.etree.ElementTree as ET  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+    from mobsim_worker.jobs.road.network import RoadNet  # noqa: PLC0415
+
+    d = _packed_depot(3, 20.0)
+    a = d["network"]["nodes"][2]["lonlat"]
+    for k, slot in enumerate(d["lanes"][0]["slots"]):
+        slot["center"] = [a[0] + (40.0 - 15.0 * k) * DLON / 200.0, a[1]]  # In the middle of the 52 m lane.
+    ln = line(0, "battery")
+    ln["departures"] = [7 * H + k * 60.0 for k in range(3)]
+    scenario = {**SCENARIO, "lines": [ln], "depots": [d]}
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done" and result["run"]["vehicles"] == 3
+    net = RoadNet(str(tmp_path / "net.net.xml"))
+    routes = ET.parse(tmp_path / "transit.rou.xml").getroot()  # noqa: S314 (our own file)
+    buses = [v for v in routes.iter("vehicle") if v.get("id", "").startswith("L0")]
+    fronts = sorted(float(v.get("departPos", "nan")) for v in buses)
+    lane = buses[0].find("route").get("edges", "").split()[0]  # type: ignore[union-attr]
+    slots = []
+    for slot in d["lanes"][0]["slots"]:
+        lp = net.lane_pos(lane, tuple(slot["center"]))
+        assert lp is not None
+        slots.append(lp[1] + 6.0)  # The slot's front end: its centre and half its 12 m.
+    assert fronts == pytest.approx(sorted(slots), abs=0.1)
+
+
 def test_buses_stay_on_the_streets_at_their_speed_without_jumps_or_collisions(tmp_path: Path) -> None:
     """What the map shows of a road run: every bus on a street or in its depot, between frames too."""
     _, _, replay, _ = _run(tmp_path / "a")
@@ -530,6 +562,52 @@ def _town_net(tmp: Path) -> Any:
     osm.write(data, str(tmp / "streets.osm"))
     netconvert(str(tmp / "streets.osm"), str(tmp / "net.net.xml"), str(tmp), False)
     return RoadNet(str(tmp / "net.net.xml"))
+
+
+def test_a_stop_far_along_the_route_after_via_points_only_is_found(tmp_path: Path) -> None:
+    # Damascus, B2: after its first stop the drawn route ran 25 km with via points only, to the airport. The
+    # stop there was looked for only 60 edges past the one before, and the line could not run.
+    from road_fixture import lonlat  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.service import Matched, match_circuit  # noqa: PLC0415
+
+    net = _town_net(tmp_path)
+
+    def mid(a: tuple[int, int], b: tuple[int, int]) -> list[float]:
+        pa, pb = lonlat(*a), lonlat(*b)
+        return [(pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2]
+
+    first, far = mid((0, 0), (1, 0)), mid((2, 1), (2, 2))
+    corners = [(4, 0), (4, 4), (0, 4), (0, 0)]
+    points = [{"name": "First", "kind": "stop", "lonlat": first}]
+    legs = []
+    here = first
+    # Five times round the town's edge (16 edges a lap), each corner a via point.
+    for _ in range(5):
+        for c in corners:
+            legs.append({"coords": [here, list(lonlat(*c))], "time_s": 60.0})
+            here = list(lonlat(*c))
+            points.append({"name": "via", "kind": "via", "lonlat": here})
+    legs.append(
+        {"coords": [here, list(lonlat(1, 0)), list(lonlat(2, 0)), list(lonlat(2, 1)), far], "time_s": 60.0}
+    )
+    points.append({"name": "Far", "kind": "stop", "lonlat": far})
+    legs.append(
+        {
+            "coords": [
+                far,
+                list(lonlat(2, 2)),
+                list(lonlat(1, 2)),
+                list(lonlat(1, 1)),
+                list(lonlat(1, 0)),
+                first,
+            ]
+        }
+    )
+    m = match_circuit(net, {"points": points, "legs": legs})
+    assert isinstance(m, Matched), m
+    i_far = len(points) - 1
+    assert m.at[i_far][0] - m.at[0][0] > 60
 
 
 def test_a_break_in_a_matched_route_is_closed_with_a_bus_path(tmp_path: Path) -> None:
@@ -1071,6 +1149,32 @@ def test_a_conflict_sumo_could_not_place_is_counted_but_shown_nowhere(tmp_path: 
     assert got["total"] == 3 and got["with_lines"] == 1
     assert got["by_kind"] == {"rear_end": 1, "merging": 1, "crossing": 1, "other": 0}
     assert got["places"] == []
+
+
+def test_a_conflict_is_placed_at_a_later_measure_when_the_first_has_no_position(tmp_path: Path) -> None:
+    # The first measure that passed (minTTC) has no position, a later one (maxDRAC) has: the conflict keeps
+    # the first measure's kind and is shown at the later measure's place (review of PR 1128).
+    out = tmp_path / "ssm.xml"
+    out.write_text(
+        "<SSMLog>"
+        '<conflict begin="10.00" end="15.00" ego="car1" foe="car2">'
+        '<minTTC time="11" position="nan,nan" type="2" value="1.0" speed="5"/>'
+        '<maxDRAC time="11" position="8.6,47.2" type="6" value="4.0" speed="5"/></conflict>'
+        "</SSMLog>"
+    )
+    asked: list[tuple[float, float]] = []
+
+    def locate(lon: float, lat: float) -> sim.ConflictPlace | None:
+        asked.append((lon, lat))
+        return sim.ConflictPlace("street", "High Street", "High Street", (lon, lat))
+
+    got = sim.read_conflicts(str(out), sim.ConflictLimits(1.5, 3.4, 2.0), locate, {})
+    assert got is not None
+    assert got["total"] == 1
+    assert got["by_kind"] == {"rear_end": 1, "merging": 0, "crossing": 0, "other": 0}
+    assert asked == [(8.6, 47.2)]
+    (place,) = got["places"]
+    assert place["kind"] == "street" and place["lonlat"] == [8.6, 47.2] and place["rear_end"] == 1
 
 
 def test_there_is_no_junction_near_a_point_with_no_place(tmp_path: Path) -> None:

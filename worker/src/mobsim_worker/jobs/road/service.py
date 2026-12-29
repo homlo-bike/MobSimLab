@@ -287,6 +287,10 @@ class DepotPlace:
     center: LonLat
 
 
+#: A depot slot's length when the depot tool gives none, m (its default bus slot).
+DEFAULT_SLOT_M = 12.0
+
+
 class Depots:
     """The depots of the run in the SUMO network: lane edges, slots and gates."""
 
@@ -341,6 +345,10 @@ class Depots:
 
         The depot's assignments number a line's vehicles from 1 (depot-layout `Assignment::vehicle`): looking
         them up from 0 left the first vehicle without a slot, at the depot gate (retest A6, 10 Dec).
+
+        The place's ``pos`` is the slot's front end on the lane, where a vehicle standing in it has its
+        front (SUMO's ``departPos``, ``arrivalPos`` and a stop's ``endPos``): its centre plus half its length.
+        Taking the centre put every parked bus half a bus behind its slot, and one bus fewer fitted on a lane.
         """
         hit = self.slot_of.get((line_key, number + 1))
         if hit is None:
@@ -354,6 +362,7 @@ class Depots:
         if lp is None:
             return None
         lane, pos = lp
+        pos += float(slot.get("length_m") or DEFAULT_SLOT_M) / 2.0
         length = float(self.net.edge(edge).getLength())
         return DepotPlace(did, edge, lane, max(1.0, min(length - 0.5, pos)), center)
 
@@ -384,6 +393,12 @@ class Matched:
     end_at: tuple[int, str, float]  # the start point again, at the end of the circuit
 
 
+#: How far along the matched route a stop is looked for, beyond the route drawn to it from the stop before:
+#: the matched route can be longer than the drawn one (a detour round a turn it may not take), m and times.
+AHEAD_FACTOR = 1.5
+AHEAD_M = 1000.0
+
+
 def match_circuit(net: RoadNet, line: Mapping[str, Any]) -> Matched | Note:
     """Match a line's circuit to the network and place its stops; a message when it cannot."""
     points = line["points"]
@@ -400,16 +415,20 @@ def match_circuit(net: RoadNet, line: Mapping[str, Any]) -> Matched | Note:
     at: dict[int, tuple[int, str, float]] = {}
     start = 0
     after = -math.inf
+    drawn = 0.0  # The route drawn since the stop before, m.
     for i, p in enumerate(points):
+        if i > 0:
+            drawn += net.drawn_m([_pt(c) for c in line["legs"][i - 1]["coords"]])
         if p["kind"] == "via":
             continue
-        placed = net.place(edges, _pt(p["lonlat"]), start, after)
+        placed = net.place(edges, _pt(p["lonlat"]), start, after, ahead_m=AHEAD_FACTOR * drawn + AHEAD_M)
         if placed is None:
             stop = str(p.get("name") or i + 1)
             return note(f"stop {stop} is not on the matched route", "road.problem.stopOffRoute", stop=stop)
         at[i] = (placed.index, placed.lane, placed.pos)
         start = placed.index
         after = placed.pos
+        drawn = 0.0
     # The start point again, at the end: search backwards from the last edge.
     p0 = _pt(points[0]["lonlat"])
     end = None
@@ -996,9 +1015,9 @@ def write_transit(
     for v in vehicles:
         # Parked from the start only when it leaves after the start; otherwise as without parking.
         v.parks = parking and v.parks and begin is not None and v.depart > float(f"{begin:.0f}")
-    if parking:
-        arrange_slots(vehicles, lengths)
     through = through_edges(vehicles)
+    if parking:
+        arrange_slots(vehicles, lengths, through)
 
     def written_depart(v: TransitVehicle) -> float:
         # The run starts at ``begin`` in whole seconds (``sim.run_sumo``); SUMO drops a vehicle that departs

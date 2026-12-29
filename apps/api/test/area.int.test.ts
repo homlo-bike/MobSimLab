@@ -55,6 +55,9 @@ describe("project area polygons", () => {
     // Nothing reaches OpenStreetMap: country look-ups find nothing.
     const overpass = { run: async () => JSON.stringify({ elements: [] }) };
     app = await createApp(config, (b) => b.overrideProvider(OverpassClient).useValue(overpass));
+    // The map data import makes its own Overpass client, which the provider above does not reach: give it the
+    // same fake, so the import queued below ends without going online.
+    (app.get(GeodataService) as unknown as { overpass: typeof overpass }).overpass = overpass;
     await login("alice");
     await as("alice").post("/api/setup/finish");
     await as("alice").put("/api/admin/registration", {
