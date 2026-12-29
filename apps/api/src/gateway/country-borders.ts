@@ -23,12 +23,6 @@ export interface BorderCountry {
   name: string | null;
 }
 
-export const BORDERS_SOURCE = {
-  name: "country-coder country borders",
-  licence: "ISC",
-  url: "https://github.com/rapideditor/country-coder",
-} as const;
-
 /**
  * Purpose: the sovereign country at a point `[lon, lat]` (Puerto Rico is the United States, as OpenStreetMap's
  * admin level 2 has it), or null where the file has none or cannot be read (the caller then asks Overpass).

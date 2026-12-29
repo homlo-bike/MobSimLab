@@ -110,11 +110,11 @@ export async function readZip(
   return out;
 }
 
-/** Purpose: a zip of text files, stored without compression. Output: the zip's bytes. */
-export function writeZip(files: Record<string, string>): Uint8Array {
-  const entries = Object.entries(files).map(([name, text]) => {
+/** Purpose: a zip of files (text is written as UTF-8), stored without compression. Output: the zip's bytes. */
+export function writeZip(files: Record<string, Uint8Array | string>): Uint8Array {
+  const entries = Object.entries(files).map(([name, content]) => {
     const n = encoder.encode(name);
-    const data = encoder.encode(text);
+    const data = typeof content === "string" ? encoder.encode(content) : content;
     return { n, data, crc: crc32(data) };
   });
   const localSize = entries.reduce((s, e) => s + 30 + e.n.length + e.data.length, 0);
