@@ -21,16 +21,30 @@ Only one copy of the script runs at a time: a second one started in the same fol
 
 ## Agent editors on the same computer
 
-When agent editors run on the instance's own computer, each from a folder under `agents/` (or the folder in `MOBSIMLAB_AUTO_UPDATE_TURNS_DIR`), the update waits for the turns they have started, so that a restart does not cut a turn off halfway. Right before `deploy/scripts/update` the script creates `data/updates/UPDATING`, then waits up to 35 minutes (`MOBSIMLAB_UPDATE_DRAIN_MINUTES`) until no agent folder has a `turn-running` file newer than that. It then updates, whether or not every turn has ended, and removes `UPDATING` when the update ends.
+When agent editors run on the instance's own computer, each from a folder under `agents/` (or the folder in `MOBSIMLAB_AUTO_UPDATE_TURNS_DIR`), the update waits for the turns they have started, so that a restart does not cut a turn off halfway. Right before `deploy/scripts/update` the script creates `data/updates/UPDATING` and touches it every minute until the update ends. It then waits up to 35 minutes (`MOBSIMLAB_UPDATE_DRAIN_MINUTES`) until no agent folder has a running turn, and updates, whether or not every turn has ended. `UPDATING` is removed when the update ends, also when the script is stopped.
 
-The agents' runner keeps its side of this: it starts no new turn while `UPDATING` exists and is less than an hour old (one left behind by a stopped script is then ignored), and it keeps `turn-running` in the agent's folder while a turn runs. For example, in bash, with `$root` the instance's folder and `$slug` the agent's folder name:
+A turn counts as running while the agent folder has a `turn-running` file that was touched in the last 3 minutes, or that holds the number of a process that still runs. A file that is neither was left behind by a runner that stopped, and does not hold the update.
+
+The agents' runner keeps its side of this:
+
+1. Before a turn, it writes `turn-running` first and only then looks for `UPDATING`, so the update cannot miss a turn that starts at the same moment. If `UPDATING` exists and was touched in the last 10 minutes, it removes `turn-running`, waits and tries again. An older `UPDATING` was left behind by a stopped script and is ignored.
+2. During the turn, it touches `turn-running` every minute.
+3. After the turn, it removes `turn-running`.
+
+For example, in bash, with `$root` the instance's folder and `$slug` the agent's folder name:
 
 ```bash
 updating="$root/data/updates/UPDATING"
-while [ -e "$updating" ] && [ -z "$(find "$updating" -mmin +60)" ]; do sleep 20; done
 mark="$root/agents/$slug/turn-running"
-echo $$ >"$mark"
+while true; do
+  echo $$ >"$mark"
+  [ -e "$updating" ] && [ -z "$(find "$updating" -mmin +10)" ] || break
+  rm -f "$mark"
+  sleep 20
+done
+(while sleep 60; do touch "$mark" 2>/dev/null || exit; done) & keeper=$!
 # ... run the turn ...
+kill "$keeper"
 rm -f "$mark"
 ```
 
@@ -76,7 +90,7 @@ All optional, as environment variables of the script:
 | `MOBSIMLAB_UPDATE_MAX_WAIT_HOURS` | 6 | How long an update waits on busy people and agents before it goes ahead. Open runs, imports and jobs hold it with no limit. |
 | `MOBSIMLAB_UPDATE_BUILD_MINUTES` | 120 | Longest the build before the switch may take, at least 1 (also used by `deploy/scripts/update`). |
 | `MOBSIMLAB_AUTO_UPDATE_TURNS_DIR` | `agents` | The folder of the agent editors on this computer, one folder each, where a runner keeps `turn-running` during a turn. |
-| `MOBSIMLAB_UPDATE_DRAIN_MINUTES` | 35 | How long the switch waits for running agent turns to end; `0` waits for none. A `turn-running` file older than this counts as left behind. |
+| `MOBSIMLAB_UPDATE_DRAIN_MINUTES` | 35 | How long the switch waits for running agent turns to end; `0` waits for none. |
 | `MOBSIMLAB_AUTO_UPDATE_ONCE` | 0 | `1` makes one check and ends, for running it from cron or a systemd timer instead of as a loop. |
 
 A value that is not a whole number, or is below the least allowed, is ignored and the default used. The settings of `deploy/scripts/update` (backups, images kept, time limits) apply to the updates it starts.
