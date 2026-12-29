@@ -72,7 +72,7 @@ O MobSimLab é um aplicativo web de código aberto e auto-hospedado para planeja
 deploy/scripts/init-secrets          # random secrets in deploy/secrets (never committed)
 cp .env.example .env                 # set MOBSIMLAB_VERSION, MOBSIMLAB_PUBLIC_URL and the OIDC provider
 docker compose pull                  # ready-made image from ghcr.io, nothing to build
-docker compose up -d                 # two containers: mobsimlab and postgres
+docker compose up -d                 # three containers: mobsimlab, mobsimlab-worker (simulations) and postgres
 open http://localhost:8080
 ```
 

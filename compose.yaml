@@ -1,4 +1,5 @@
-# MobSimLab: exactly two containers (ADR-0003).
+# MobSimLab: three containers (ADR-0003): mobsimlab (the app: pages, API, background jobs), mobsimlab-worker (the
+# simulation runs) and postgres. mobsimlab and mobsimlab-worker run the same image, each with its own CPU and memory.
 # First run:  deploy/scripts/init-secrets && cp .env.example .env  (edit MOBSIMLAB_PUBLIC_URL)
 #             docker compose up -d
 # The secret files you must create are the two database passwords, db_password and db_admin_password
@@ -26,9 +27,8 @@ services:
       # The database's name on this stack's own network only. Not "postgres": once mobsimlab also joins a shared
       # network (a reverse proxy's), that name can belong to another stack's database there.
       MOBSIMLAB_DB_HOST: mobsimlab-db
-      MOBSIMLAB_SIM_WORKERS: ${MOBSIMLAB_SIM_WORKERS:-1}
-      MOBSIMLAB_SIM_NICE: ${MOBSIMLAB_SIM_NICE:-10}
-      MOBSIMLAB_SIM_THREADS: ${MOBSIMLAB_SIM_THREADS:-}
+      # Simulations run in mobsimlab-worker below, not here (ADR-0003).
+      MOBSIMLAB_RUN_WORKER: "false"
       MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL: ${MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL:-}
       MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT: ${MOBSIMLAB_BOOTSTRAP_OWNER_SUBJECT:-}
       MOBSIMLAB_OIDC_ISSUER: ${MOBSIMLAB_OIDC_ISSUER:-}
@@ -79,6 +79,42 @@ services:
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
     deploy: { resources: { limits: { cpus: "${MOBSIMLAB_CPUS:-4}", memory: "${MOBSIMLAB_MEMORY:-8g}" } } }
+
+  mobsimlab-worker:
+    # The simulation worker (ADR-0003): the same image as mobsimlab, running only the worker, with CPU and memory
+    # of its own, so a long or large run can neither slow down nor take down the pages and the agents. It talks to
+    # the app only through the database (the run queue and the run rows) and keeps its checkpoints in /data.
+    image: ${MOBSIMLAB_IMAGE:-ghcr.io/homlo-bike/mobsimlab:${MOBSIMLAB_VERSION:-set-MOBSIMLAB_VERSION-in-.env}}
+    container_name: mobsimlab-worker
+    # The worker alone, without the image's process supervisor: it starts and watches its own processes
+    # (MOBSIMLAB_SIM_WORKERS), and Docker starts it again if it stops. init reaps the programs a run starts (SUMO).
+    entrypoint: ["/app/venv/bin/mobsim-worker"]
+    init: true
+    environment:
+      MOBSIMLAB_DB_HOST: mobsimlab-db
+      MOBSIMLAB_SIM_WORKERS: ${MOBSIMLAB_SIM_WORKERS:-1}
+      MOBSIMLAB_SIM_NICE: ${MOBSIMLAB_SIM_NICE:-10}
+      MOBSIMLAB_SIM_THREADS: ${MOBSIMLAB_SIM_THREADS:-}
+    secrets: [db_password]
+    volumes: ["mobsimlab-data:/data"]
+    # Started after mobsimlab, which creates the database roles and applies the migrations. Not "healthy": until
+    # they are in, the worker waits and asks again on its own, and a mobsimlab that refuses to start (no first
+    # Owner named) must not keep the worker from starting either.
+    depends_on: { postgres: { condition: service_healthy }, mobsimlab: { condition: service_started } }
+    # The image's health check asks the API, which does not run here. Whether the worker runs shows in
+    # `docker compose ps` (running or restarting) and its log.
+    healthcheck: { disable: true }
+    read_only: true
+    # A road run writes SUMO's files to /tmp, which is held in memory and counts toward the memory limit below.
+    tmpfs: ["/tmp:uid=10001,gid=10001,mode=1777,size=${MOBSIMLAB_WORKER_TMP_SIZE:-4g}"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    # When the computer is busy, the app gets the CPU first (half the weight of a container's default, 1024).
+    cpu_shares: 512
+    deploy:
+      resources:
+        limits: { cpus: "${MOBSIMLAB_WORKER_CPUS:-4}", memory: "${MOBSIMLAB_WORKER_MEMORY:-8g}" }
 
   postgres:
     # Pinned by digest as well as tag (security review); update both together.
@@ -142,7 +178,7 @@ services:
     # in, a parallel query could fail with "could not resize shared memory segment".
     shm_size: ${MOBSIMLAB_PG_SHM_SIZE:-1g}
     volumes: ["pgdata:/var/lib/postgresql/data"]
-    # No host port: only the mobsimlab container can reach the database.
+    # No host port: only the mobsimlab containers can reach the database.
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d mobsimlab"]
       interval: 10s

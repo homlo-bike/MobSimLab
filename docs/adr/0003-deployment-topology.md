@@ -1,6 +1,6 @@
 # ADR-0003: Exactly two containers; simulation runs as supervised processes inside `mobsimlab`
 
-- Status: Accepted (product owner, 2026-10-27)
+- Status: Accepted (product owner, 2026-10-27); amended 2026-12-29 (the simulation worker has a container of its own, see "Amendment" below)
 - Date: 2026-10-27
 - Related: C-01, NFR-REL-01, NFR-OPS-01
 
@@ -30,3 +30,46 @@ The brief requires Docker Compose with two services, `mobsimlab` (all applicatio
 - Image is larger (SUMO, Python, JRE, GDAL); target ≤ 2 GB.
 - s6 service definitions and health checks per process; container health = all longruns healthy.
 - A worker crash fails only its run; the API keeps serving.
+
+## Amendment (2026-12-29): the simulation worker has a container of its own
+
+Approved by the product owner on 2026-12-29, after the assessment of running MobSimLab as several instances.
+
+**Context.** The API, the jobs process (ADR-0054) and the simulation worker ran in the one `mobsimlab` container,
+under one CPU and memory limit (`MOBSIMLAB_CPUS`, default 4, and `MOBSIMLAB_MEMORY`, default 8 GB). `nice` gave the
+API the CPU first, but the memory was shared: a large run could take the container to its limit, and the API was
+then stopped with it, so the pages and the agents stopped too. The worker already talks to the API only through the
+database (the pg-boss run queue, the run rows and their announcements) and keeps only its checkpoints in `/data`.
+
+**Decision.**
+
+- Three services: `mobsimlab` (port 8080: the pages, the API, the jobs process and the migrations), `mobsimlab-worker`
+  (the simulation worker) and `postgres`.
+- **One image.** `mobsimlab-worker` runs the same image as `mobsimlab`, with `/app/venv/bin/mobsim-worker` as its
+  entry point instead of s6, Docker's `init` to reap the programs a run starts, and `restart: unless-stopped`. The
+  worker starts and watches its own processes (`MOBSIMLAB_SIM_WORKERS`), as before.
+- **Its own share of the computer.** `MOBSIMLAB_WORKER_CPUS` (default 4), `MOBSIMLAB_WORKER_MEMORY` (default 8 GB) and
+  `MOBSIMLAB_WORKER_TMP_SIZE` (default 4 GB), and half the CPU weight of `mobsimlab`, so the app still gets the CPU
+  first when the computer is busy. `MOBSIMLAB_CPUS` and `MOBSIMLAB_MEMORY` now apply to the app alone.
+- `mobsimlab` sets `MOBSIMLAB_RUN_WORKER=false`, and its s6 `worker` service then only waits. Without that setting
+  (an older `compose.yaml`, or the image run on its own) the worker runs inside `mobsimlab` as before. An image from
+  before this change, run with the new `compose.yaml` (a rollback), runs the worker in both containers: they share
+  the run queue safely, since `SKIP LOCKED` gives each run to one of them.
+- `mobsimlab-worker` starts after `mobsimlab` has started, not after it is healthy: until the roles and migrations
+  are in, the worker waits and asks again on its own. It shares the `mobsimlab-data` volume for its checkpoints.
+- `deploy/scripts/update` stops the worker, switches `mobsimlab` to the new image, and once it is healthy (the
+  migrations applied) starts the worker on the same image and checks that it keeps running. A rollback puts both
+  back.
+
+**Alternatives considered.** A separate worker image would make the image smaller but needs a second build, release
+and version to keep in step; one image keeps the update and the release as they are. A role switch in s6 for the
+worker container (starting the worker through the same supervisor) keeps the image's health check out of step: the
+check asks the API, which does not run there.
+
+**Consequences.**
+
+- A long or large run can no longer slow down or stop the pages and the agents: on a 10-core computer, for example,
+  4 cores for the app and 6 for the worker.
+- The container's limits are now two pairs; together they should stay within what the computer has.
+- `docker compose ps` shows the worker's state (running or restarting); it has no health check of its own.
+- The jobs process stays in `mobsimlab`.

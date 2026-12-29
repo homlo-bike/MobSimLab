@@ -61,7 +61,7 @@ As an Owner or Editor, on a copy of a real project (for example `examples/projec
 
 ## After the deploy
 
-- [ ] Watch for 30 minutes: `docker compose logs -f mobsimlab` shows no repeated errors, the worker picks up runs (no simulation stuck in Waiting with a free worker), and the server's memory stays under its limit (`MOBSIMLAB_MEMORY`).
+- [ ] Watch for 30 minutes: `docker compose logs -f mobsimlab mobsimlab-worker` shows no repeated errors, the worker picks up runs (no simulation stuck in Waiting with a free worker), and each container's memory stays under its limit (`MOBSIMLAB_MEMORY`, `MOBSIMLAB_WORKER_MEMORY`).
 - [ ] A full Run of the larger project takes about as long as before the release (the benchmark thread sets the targets per step).
 - [ ] The release page on GitHub shows the notes; the image `ghcr.io/homlo-bike/mobsimlab:<version>` and the static viewer were published by the release workflows.
 - [ ] Old backups and images beyond the kept count were removed by the script, and the disk has room.

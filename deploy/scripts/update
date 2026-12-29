@@ -7,8 +7,10 @@
 #      (pg_dump, checked that it can be read back) when the commit brings new migrations or the newest backup is older
 #      than MOBSIMLAB_BACKUP_EVERY_HOURS
 #   4. switch the mobsimlab container to the new image and keep that choice in .env (MOBSIMLAB_IMAGE), so a later
-#      `docker compose up -d` stays on it
-#   5. wait until it is healthy and check that it runs the new commit and reports the right version
+#      `docker compose up -d` stays on it. The simulation worker's container (mobsimlab-worker) is stopped first and
+#      started on the new image once mobsimlab is healthy, so no run is taken while the migrations are applied.
+#   5. wait until it is healthy and check that it runs the new commit and reports the right version, and that the
+#      worker keeps running
 #   6. once the new image runs, delete the oldest database backups and MobSimLab images beyond the newest few
 #      (see MOBSIMLAB_KEEP_BACKUPS and MOBSIMLAB_KEEP_IMAGES)
 # If step 4 or 5 fails, the previous image is put back and the script says so, and nothing is deleted.
@@ -230,6 +232,11 @@ main() {
   PREV_ENV="$(env_value MOBSIMLAB_IMAGE)"
   SWITCHED=1
   set_env MOBSIMLAB_IMAGE "$image"
+  # Read after the merge above: the checkout's compose.yaml says whether simulations run in a container of their own.
+  if has_worker; then
+    WORKER=1
+    run_timeout 3 docker compose stop mobsimlab-worker
+  fi
   MOBSIMLAB_IMAGE="$image" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab
 
   step "Waiting for $image to be healthy"
@@ -237,6 +244,11 @@ main() {
   cid="$(docker compose ps -q mobsimlab)"
   check_build_info "$(docker exec "$cid" cat /app/api/build-info.json)" "$described" \
     || fail "the running container does not report build $described"
+  if [ -n "${WORKER:-}" ]; then
+    step "Starting the simulation worker on $image"
+    MOBSIMLAB_IMAGE="$image" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab-worker
+    wait_worker "$image" 5 || fail "the simulation worker did not keep running (docker compose logs mobsimlab-worker)"
+  fi
   SWITCHED=""
   DONE=1
 
@@ -281,6 +293,11 @@ roll_back() {
   fi
   echo "Going back to $PREV_IMAGE" >&2
   if MOBSIMLAB_IMAGE="$PREV_IMAGE" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab && wait_healthy "$PREV_IMAGE" 10; then
+    # An image from before the worker had a container of its own runs it in mobsimlab as well: two workers share the
+    # run queue safely, each run going to one of them.
+    if [ -n "${WORKER:-}" ] && ! MOBSIMLAB_IMAGE="$PREV_IMAGE" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab-worker; then
+      echo "The simulation worker did not start again: see docker compose logs mobsimlab-worker." >&2
+    fi
     if [ -n "${BACKUP:-}" ]; then
       echo "MobSimLab runs $PREV_IMAGE again. If the new version changed the database, the backup taken before the switch is $BACKUP." >&2
     else
@@ -347,6 +364,37 @@ run_timeout() {
 check_build_info() {
   printf '%s' "$1" | grep -q "\"build\":\"$2\"" && return 0
   echo "build-info.json says: $1" >&2
+  return 1
+}
+
+# True when compose.yaml has a container of its own for the simulation worker (ADR-0003).
+has_worker() {
+  grep -qx mobsimlab-worker <<<"$(run_timeout 1 docker compose config --services 2>/dev/null)"
+}
+
+# Waits until the mobsimlab-worker container runs the given image and has kept running, without a restart, for 30 s.
+# It has no health check (the image's asks the API): a worker that cannot start (its settings, the database) stops
+# and Docker starts it again, so a count of restarts that grows, or a stopped container, is a failure.
+wait_worker() {
+  local image="$1" minutes="$2" want_id deadline cid id state restarts since="" seen=""
+  want_id="$(docker image inspect -f '{{.Id}}' "$image")"
+  deadline=$(( $(date +%s) + minutes * 60 ))
+  while [ "$(date +%s)" -lt "$deadline" ]; do
+    cid="$(docker compose ps -aq mobsimlab-worker)"
+    if [ -n "$cid" ]; then
+      id="$(docker inspect -f '{{.Image}}' "$cid" 2>/dev/null || true)"
+      state="$(docker inspect -f '{{.State.Status}} {{.RestartCount}}' "$cid" 2>/dev/null || true)"
+      restarts="${state#* }"; state="${state%% *}"
+      if [ "$id" = "$want_id" ] && [ "$state" = running ]; then
+        if [ "$restarts" != "$seen" ]; then seen="$restarts"; since="$(date +%s)"; fi
+        if [ $(( $(date +%s) - since )) -ge 30 ]; then echo "Running."; return 0; fi
+      else
+        since="$(date +%s)"
+      fi
+      echo "  $(date -u +%H:%M:%S) ${state:-starting}"
+    fi
+    sleep 5
+  done
   return 1
 }
 

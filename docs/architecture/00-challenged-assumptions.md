@@ -24,6 +24,8 @@ Severity: **High** = would block delivery or create legal/security exposure. **M
 
 Simulation runs on the backend, not in the browser: a browser tab cannot run SUMO or the rail kernel at city scale, and results must be shared and reproducible for every user. The browser renders playback. There is no third container. Larger installations scale by giving the `mobsimlab` container more CPU and memory and raising the number of `sim-worker` processes (`MOBSIMLAB_SIM_WORKERS`).
 
+**Amended (product owner, 2026-12-29; ADR-0003).** The simulation worker now runs in a third container, `mobsimlab-worker`, from the same image, with its own CPU and memory limit (`MOBSIMLAB_WORKER_CPUS`, `MOBSIMLAB_WORKER_MEMORY`), so a large run can no longer take the shared container's memory and stop the API with it.
+
 ---
 
 ## C-02 · NodeJS/NestJS as the backend for everything — High · **Decided**
@@ -202,7 +204,7 @@ The MobilityData GTFS Validator is a Java application. Bundling a JRE adds rough
 
 | ID | Question | Decision |
 |----|----------|----------|
-| C-01 | Container topology | Exactly two containers; simulation inside `mobsimlab` (2026-10-27) |
+| C-01 | Container topology | Exactly two containers; simulation inside `mobsimlab` (2026-10-27). Amended 2026-12-29: the simulation worker has a container of its own, from the same image (ADR-0003) |
 | C-02 | Languages | Any language compatible with the project; TypeScript + Python + Rust accepted (2026-10-27) |
 | C-07 | First user becomes Owner | Kept; instance locked in setup mode until the Owner finishes setup (2026-10-27) |
 | C-10 | Assumption engine | No built-in AI; cited values or documented educated guesses; all variables editable in Project Preferences (2026-10-27) |
