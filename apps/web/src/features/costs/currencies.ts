@@ -33,7 +33,7 @@ const CURRENCY: Record<string, string> = {
   BRA: "BRL",
   VGB: "USD",
   BRN: "BND",
-  BGR: "BGN",
+  BGR: "EUR",
   BFA: "XOF",
   BDI: "BIF",
   CPV: "CVE",

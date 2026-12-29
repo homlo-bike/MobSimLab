@@ -134,6 +134,38 @@ describe("joining track ends that meet", () => {
     expect(all.doc.tracks).toHaveLength(1);
   });
 
+  it("shortens switches made in the same change to fit a branch turnout, not the drawing's own (SYR-B9)", async () => {
+    const base = net([track(1, [0, 0], [3000, 0]), track(2, [4800, -400], [1200, 0])]);
+    const view = e.build(base, null);
+    const longest = [...(view.modes[base.mode]?.turnouts ?? view.turnouts)]
+      .filter((o) => (o.total_length_m ?? 0) > 0)
+      .sort((a, b) => b.total_length_m! - a.total_length_m!)[0]!;
+    // A long turnout 10 m before where the branch will leave track 1.
+    const doc: Network = {
+      ...base,
+      switches: [
+        {
+          id: 10,
+          kind: "turnout",
+          track: 1,
+          s: 1190,
+          element: longest.id,
+          side: 1,
+          direction: 1,
+          flip: false,
+        },
+      ],
+    };
+    const element = async (fresh: number[]) => {
+      const r = await joinEnds(doc, e, [2], null, fresh);
+      expect(r.made).toEqual({ joined: 0, switches: 1 });
+      return r.doc.switches.find((w) => w.id === 10)!.element;
+    };
+    // Drawn by the planner: kept. Made by the same take-over (its OSM switches): shortened.
+    expect(await element([])).toBe(longest.id);
+    expect(await element([10])).not.toBe(longest.id);
+  });
+
   it("changes nothing where no end meets another track", async () => {
     const doc = net([track(1, [0, 0], [1000, 0]), track(2, [0, 500], [1000, 500])]);
     const r = await joinEnds(doc, e);
@@ -202,5 +234,39 @@ describe("taking over lines that meet at an OSM junction", () => {
     await expect(
       railwayChange(second.doc, null, { action: "join_ends", tracks: [999] }, heights, railArea),
     ).rejects.toThrow(/no track 999/);
+  });
+
+  it("keeps the turnouts of switches elsewhere when another line is taken over (SYR-B9)", async () => {
+    const listed = (await railwayExisting(null, {}, railArea))!;
+    const long = listed.lines.filter((l) => l.name === "Long Line").map((l) => l.key);
+    const first = await railwayChange(null, null, { action: "take_over", lines: long }, heights, railArea);
+    const main = first.doc.tracks[0]!;
+    // The planner's two long turnouts near the line's west end, closer together than they are long: far from
+    // where the branch will join.
+    const e = await loadRailEngine();
+    const view = e.build(first.doc, null);
+    const longest = [...(view.modes[first.doc.mode]?.turnouts ?? view.turnouts)]
+      .filter((o) => (o.total_length_m ?? 0) > 0)
+      .sort((a, b) => b.total_length_m! - a.total_length_m!)[0]!;
+    const sw = (id: number, s: number, side: 1 | -1) => ({
+      id,
+      kind: "turnout" as const,
+      track: main.id,
+      s,
+      element: longest.id,
+      side,
+      direction: 1 as const,
+      flip: false,
+      note: "upgraded",
+    });
+    const drawn = { ...first.doc, switches: [sw(900, 200, 1), sw(901, 220, -1)] };
+    const rest = (await railwayExisting(drawn, {}, railArea))!.lines.map((l) => l.key);
+    const second = await railwayChange(drawn, null, { action: "take_over", lines: rest }, heights, railArea);
+    expect(second.joined).toEqual({ joined: 0, switches: 1 });
+    for (const id of [900, 901])
+      expect(second.doc.switches.find((w) => w.id === id)).toMatchObject({
+        element: longest.id,
+        note: "upgraded",
+      });
   });
 });

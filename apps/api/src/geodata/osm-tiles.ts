@@ -263,6 +263,9 @@ async function followHeld(
       rows: await rowCounts(host, run.id),
       extractBytes: (await stat(extract)).size,
       followedAt: now.toISOString(),
+      // The version of the extract tiles are cut from (geodata-reader.ts `tileKey`): changed only with the extract,
+      // so a follow that leaves the extract as it was keeps the tiles cut before.
+      ...(extractChanged ? { extractAt: now.toISOString() } : {}),
     };
     await sql`
       UPDATE geo.import SET bbox = ${sql.raw(`ARRAY[${box.map(Number).join(",")}]::double precision[]`)},
@@ -271,8 +274,10 @@ async function followHeld(
       WHERE id = ${run.id}`.execute(host.db);
     if (extractChanged) {
       // Tiles cut from the old extract are kept with the project by their import: cut them again from the new one.
+      // Their keys name the extract's version (`tileKey`), so they are never taken again; the project stops
+      // pointing at them here.
       const store = new SharedDataStore(host.db);
-      const stale = await store.keysMatching(projectId, "osm", `^import:${run.id}:`);
+      const stale = await store.keysMatching(projectId, "osm", `^import:${run.id}[:@]`);
       if (stale.length) await store.forget(projectId, "osm", stale);
     }
     host.changed(projectId);

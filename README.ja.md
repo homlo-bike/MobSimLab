@@ -49,7 +49,7 @@ MobSimLab は、公共交通の計画、GIS 分析、運行シミュレーショ
 
 **共有と拡張**
 
-- **プロジェクト**：他の人と共有したり、インスタンスにサインインしている全員に公開したり、`.mslab` ファイルとして保存したりできます。[プロジェクトファイル](docs/user/project-files.md)
+- **プロジェクト**：他の人と共有したり、インスタンスにサインインしている全員に公開したり、`.mslab` ファイルとして保存したりできます。削除したプロジェクトはごみ箱に 30 日間残り、Owner が復元できます。[プロジェクトファイル](docs/user/project-files.md)
 - **静的ビューアー**：保存したプロジェクトを読み取り専用で表示する、サーバー不要の Web サイト。Cloudflare Pages にそのまま置けます。[ガイド](docs/user/static-viewer.md)
 - **プラグイン**：同梱プラグインがロープウェイ、フェリー、デマンドバス、カーゴバイク、エネルギーと排出量、GTFS の入出力、騒音マップを追加します。管理者は他のプラグインもインストールでき、それらはサンドボックス内で動きます。[同梱プラグイン](plugins/README.md)、[プラグインの作成](docs/plugins/README.md)
 - **AI エージェント**：Claude などの MCP アプリを接続してシナリオを作り、徒歩 15 分ルールで検証できます。[ガイド](docs/user/ai-agents.md)
@@ -76,9 +76,9 @@ docker compose up -d                 # three containers: mobsimlab, mobsimlab-wo
 open http://localhost:8080
 ```
 
-各リリースでは、Intel/AMD と ARM のサーバー向けのビルド済みイメージを `ghcr.io/homlo-bike/mobsimlab` に公開します。タグはバージョン番号のみです（例：`2026.11.1-alpha`。`latest` タグはありません）。pull の前にそのバージョンを `.env` の `MOBSIMLAB_VERSION` に設定してください。更新するときは新しいバージョンに書き換えて `docker compose pull && docker compose up -d` を実行します。このリポジトリから自分でイメージをビルドする場合は `deploy/scripts/update` を実行します。
+各リリースでは、Intel/AMD と ARM のサーバー向けのビルド済みイメージを `ghcr.io/homlo-bike/mobsimlab` に公開します。タグはバージョン番号のみです（例：`2026.12.29`。`latest` タグはありません）。pull の前にそのバージョンを `.env` の `MOBSIMLAB_VERSION` に設定してください。更新するときは新しいバージョンに書き換えて `docker compose pull && docker compose up -d` を実行します。このリポジトリから自分でイメージをビルドする場合は `deploy/scripts/update` を実行します。
 
-リリースはバージョンタグを push して作成します（`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`）。**Release image** ワークフローがイメージをビルドし、スモークテストを行い、公開します。
+リリースはバージョンタグを push して作成します（`git tag -s v2026.12.29 -m "MobSimLab 2026.12.29" && git push origin v2026.12.29`）。**Release image** ワークフローがイメージをビルドし、スモークテストを行い、公開します。
 
 ### サインインと初期設定
 
@@ -98,8 +98,10 @@ Owner アカウントを失った場合は、`docker compose exec mobsimlab /app
 
 ## ドキュメント
 
-- [アーキテクチャ](docs/architecture/README.md)、[見直した前提](docs/architecture/00-challenged-assumptions.md)、[アーキテクチャ決定記録](docs/adr/README.md)
-- 技術検証レポート：[S1 連成シミュレーション](docs/spikes/s1-cosimulation.md)、[S2 鉄道カーネルの性能](docs/spikes/s2-rail-kernel-performance.md)、[S3 OSM インポート](docs/spikes/s3-osm-import.md)
+- **ユーザーガイド**：各ツールのガイドは [docs/user](docs/user) にあり、上の一覧からもリンクしています。
+- **サーバーの運用**：[リバースプロキシ](docs/user/reverse-proxy.md)、[自動更新](docs/user/auto-update.md)、[データベースのメンテナンス](docs/user/database-maintenance.md)、[デプロイのチェックリスト](docs/releases/deploy-checklist.md)。すべての設定は [.env.example](.env.example) で説明しています。
+- **API**：スクリプトや他のアプリ向けに [API リファレンス](docs/api/README.md)があります。
+- **しくみ**：[アーキテクチャ](docs/architecture/README.md)と[意思決定記録](docs/adr/README.md)。
 
 ## 貢献
 
@@ -107,4 +109,4 @@ Owner アカウントを失った場合は、`docker compose exec mobsimlab /app
 
 ## ライセンス
 
-コードは [GNU Affero General Public License v3.0 以降](LICENSE)で提供されます。車両カタログ、前提値ライブラリ、ドキュメントは CC BY 4.0 で提供されます。
+コードは [GNU Affero General Public License v3.0 以降](LICENSE)で提供されます。車両カタログ、前提値ライブラリ、ドキュメントは CC BY 4.0 で提供されます。MobSimLab が使うオープンソースの部分とデータ、およびそのライセンスは[ライセンスレポート](docs/compliance/license-compliance-report.md)にまとめています。

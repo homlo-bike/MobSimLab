@@ -42,6 +42,8 @@ export interface CountryEconomy {
   ppp: IndicatorValue | null;
   /** Official exchange rate: local currency units per US$. */
   fx: IndicatorValue | null;
+  /** Why `ppp` or `fx` differs from the World Bank's series as published (same unit and year; SYR-B7). */
+  adjusted?: string;
   usDeflator: { base: IndicatorValue | null; latest: IndicatorValue | null };
   source: { name: string; note: string; licence: string; url: string };
 }

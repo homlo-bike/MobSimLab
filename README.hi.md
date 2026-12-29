@@ -49,7 +49,7 @@ MobSimLab सार्वजनिक परिवहन योजना, GIS �
 
 **साझा कीजिए और बढ़ाइए**
 
-- **परियोजनाएँ**: किसी परियोजना को दूसरों के साथ साझा कीजिए, इंस्टेंस में साइन इन किए सभी लोगों के लिए सार्वजनिक कीजिए, या `.mslab` फ़ाइल के रूप में सहेजिए। [परियोजना फ़ाइलें](docs/user/project-files.md)
+- **परियोजनाएँ**: किसी परियोजना को दूसरों के साथ साझा कीजिए, इंस्टेंस में साइन इन किए सभी लोगों के लिए सार्वजनिक कीजिए, या `.mslab` फ़ाइल के रूप में सहेजिए। हटाई गई परियोजना 30 दिन रीसायकल बिन में रहती है, जहाँ उसका Owner उसे वापस ला सकता है। [परियोजना फ़ाइलें](docs/user/project-files.md)
 - **स्टैटिक व्यूअर**: बिना सर्वर वाली वेबसाइट जो सहेजी गई परियोजनाएँ केवल पढ़ने के लिए दिखाती है, Cloudflare Pages के लिए तैयार। [गाइड](docs/user/static-viewer.md)
 - **प्लगइन**: साथ आने वाले प्लगइन केबल कार, फ़ेरी, ऑन-डिमांड बस, कार्गो बाइक, ऊर्जा और उत्सर्जन, GTFS आयात और निर्यात तथा शोर का नक्शा जोड़ते हैं; एडमिन और प्लगइन इंस्टॉल कर सकते हैं, जो सैंडबॉक्स में चलते हैं। [साथ आने वाले प्लगइन](plugins/README.md), [प्लगइन लिखना](docs/plugins/README.md)
 - **AI एजेंट**: Claude या कोई अन्य MCP ऐप जोड़कर परिदृश्य बनाइए और उन्हें 15 मिनट पैदल नियम पर जाँचिए। [गाइड](docs/user/ai-agents.md)
@@ -76,9 +76,9 @@ docker compose up -d                 # three containers: mobsimlab, mobsimlab-wo
 open http://localhost:8080
 ```
 
-हर रिलीज़ Intel/AMD और ARM सर्वरों के लिए तैयार इमेज `ghcr.io/homlo-bike/mobsimlab` पर प्रकाशित करती है, केवल उसके संस्करण के टैग के साथ (जैसे `2026.11.1-alpha`; कोई `latest` टैग नहीं है)। पुल करने से पहले `.env` में यह संस्करण `MOBSIMLAB_VERSION` के रूप में सेट करें; अपडेट करने के लिए इसे नए संस्करण में बदलें और `docker compose pull && docker compose up -d` चलाएँ। इस रिपॉज़िटरी से इमेज ख़ुद बनाने के लिए `deploy/scripts/update` चलाएँ।
+हर रिलीज़ Intel/AMD और ARM सर्वरों के लिए तैयार इमेज `ghcr.io/homlo-bike/mobsimlab` पर प्रकाशित करती है, केवल उसके संस्करण के टैग के साथ (जैसे `2026.12.29`; कोई `latest` टैग नहीं है)। पुल करने से पहले `.env` में यह संस्करण `MOBSIMLAB_VERSION` के रूप में सेट करें; अपडेट करने के लिए इसे नए संस्करण में बदलें और `docker compose pull && docker compose up -d` चलाएँ। इस रिपॉज़िटरी से इमेज ख़ुद बनाने के लिए `deploy/scripts/update` चलाएँ।
 
-रिलीज़ एक संस्करण टैग पुश करके बनती है (`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`); **Release image** वर्कफ़्लो इमेज बनाता है, उसका स्मोक टेस्ट करता है और उसे प्रकाशित करता है।
+रिलीज़ एक संस्करण टैग पुश करके बनती है (`git tag -s v2026.12.29 -m "MobSimLab 2026.12.29" && git push origin v2026.12.29`); **Release image** वर्कफ़्लो इमेज बनाता है, उसका स्मोक टेस्ट करता है और उसे प्रकाशित करता है।
 
 ### साइन इन और पहला सेटअप
 
@@ -98,8 +98,10 @@ Owner खाता खो गया? `docker compose exec mobsimlab /app/bin/mob
 
 ## दस्तावेज़
 
-- [आर्किटेक्चर](docs/architecture/README.md), [परखी गई धारणाएँ](docs/architecture/00-challenged-assumptions.md) और [आर्किटेक्चर निर्णय रिकॉर्ड](docs/adr/README.md)
-- स्पाइक रिपोर्ट: [S1 को-सिमुलेशन](docs/spikes/s1-cosimulation.md), [S2 रेल कर्नेल प्रदर्शन](docs/spikes/s2-rail-kernel-performance.md), [S3 OSM आयात](docs/spikes/s3-osm-import.md)
+- **उपयोगकर्ता गाइड**: हर टूल की गाइड [docs/user](docs/user) में है और ऊपर की सूची से जुड़ी है।
+- **सर्वर चलाना**: [रिवर्स प्रॉक्सी](docs/user/reverse-proxy.md), [स्वचालित अपडेट](docs/user/auto-update.md), [डेटाबेस रखरखाव](docs/user/database-maintenance.md) और [डिप्लॉय चेकलिस्ट](docs/releases/deploy-checklist.md)। हर सेटिंग [.env.example](.env.example) में समझाई गई है।
+- **API**: स्क्रिप्ट और दूसरे ऐप के लिए [API संदर्भ](docs/api/README.md)।
+- **यह कैसे बना है**: [आर्किटेक्चर](docs/architecture/README.md) और [निर्णय अभिलेख](docs/adr/README.md)।
 
 ## योगदान
 
@@ -107,4 +109,4 @@ Owner खाता खो गया? `docker compose exec mobsimlab /app/bin/mob
 
 ## लाइसेंस
 
-कोड [GNU Affero General Public License v3.0 या बाद के संस्करण](LICENSE) के तहत है। वाहन कैटलॉग, धारणा लाइब्रेरी और दस्तावेज़ CC BY 4.0 के तहत हैं।
+कोड [GNU Affero General Public License v3.0 या बाद के संस्करण](LICENSE) के तहत है। वाहन कैटलॉग, धारणा लाइब्रेरी और दस्तावेज़ CC BY 4.0 के तहत हैं। MobSimLab जो ओपन-सोर्स हिस्से और डेटा उपयोग करता है, और उनके लाइसेंस [लाइसेंस रिपोर्ट](docs/compliance/license-compliance-report.md) में सूचीबद्ध हैं।

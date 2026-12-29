@@ -49,7 +49,7 @@ MobSimLab 是一款开源、可自行部署的 Web 应用，用于公共交通�
 
 **共享与扩展**
 
-- **项目**：与他人共享项目，对实例中所有已登录用户公开，或保存为 `.mslab` 文件。[项目文件](docs/user/project-files.md)
+- **项目**：与他人共享项目，对实例中所有已登录用户公开，或保存为 `.mslab` 文件。已删除的项目会在回收站保留 30 天，其 Owner 可以恢复。[项目文件](docs/user/project-files.md)
 - **静态查看器**：无需服务器的网站，以只读方式展示已保存的项目，可直接部署到 Cloudflare Pages。[指南](docs/user/static-viewer.md)
 - **插件**：内置插件提供索道、渡轮、需求响应公交、货运自行车、能源与排放、GTFS 导入导出和噪声地图；管理员还可安装其他插件，它们在沙箱中运行。[内置插件](plugins/README.md)、[编写插件](docs/plugins/README.md)
 - **AI 智能体**：连接 Claude 或其他 MCP 应用来构建方案，并按 15 分钟步行规则检验。[指南](docs/user/ai-agents.md)
@@ -76,9 +76,9 @@ docker compose up -d                 # three containers: mobsimlab, mobsimlab-wo
 open http://localhost:8080
 ```
 
-每个版本都会在 `ghcr.io/homlo-bike/mobsimlab` 发布适用于 Intel/AMD 和 ARM 服务器的现成镜像，只使用版本号作为标签（例如 `2026.11.1-alpha`；没有 `latest` 标签）。拉取前请在 `.env` 中将该版本设为 `MOBSIMLAB_VERSION`；升级时改为更新的版本并运行 `docker compose pull && docker compose up -d`。如需从本仓库自行构建镜像，请运行 `deploy/scripts/update`。
+每个版本都会在 `ghcr.io/homlo-bike/mobsimlab` 发布适用于 Intel/AMD 和 ARM 服务器的现成镜像，只使用版本号作为标签（例如 `2026.12.29`；没有 `latest` 标签）。拉取前请在 `.env` 中将该版本设为 `MOBSIMLAB_VERSION`；升级时改为更新的版本并运行 `docker compose pull && docker compose up -d`。如需从本仓库自行构建镜像，请运行 `deploy/scripts/update`。
 
-发布版本的方式是推送版本标签（`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`）；**Release image** 工作流会构建镜像、做冒烟测试并发布。
+发布版本的方式是推送版本标签（`git tag -s v2026.12.29 -m "MobSimLab 2026.12.29" && git push origin v2026.12.29`）；**Release image** 工作流会构建镜像、做冒烟测试并发布。
 
 ### 登录与初始设置
 
@@ -98,8 +98,10 @@ Owner 账户丢失？运行 `docker compose exec mobsimlab /app/bin/mobsimlab ad
 
 ## 文档
 
-- [架构](docs/architecture/README.md)、[经过质疑的假设](docs/architecture/00-challenged-assumptions.md)和[架构决策记录](docs/adr/README.md)
-- 技术验证报告：[S1 联合仿真](docs/spikes/s1-cosimulation.md)、[S2 铁路内核性能](docs/spikes/s2-rail-kernel-performance.md)、[S3 OSM 导入](docs/spikes/s3-osm-import.md)
+- **用户指南**：各工具的指南在 [docs/user](docs/user)，上面的列表中也有链接。
+- **运行服务器**：[反向代理](docs/user/reverse-proxy.md)、[自动更新](docs/user/auto-update.md)、[数据库维护](docs/user/database-maintenance.md)和[部署清单](docs/releases/deploy-checklist.md)。每项设置都在 [.env.example](.env.example) 中说明。
+- **API**：供脚本和其他应用使用，见 [API 参考](docs/api/README.md)。
+- **构建方式**：[架构](docs/architecture/README.md)和[决策记录](docs/adr/README.md)。
 
 ## 参与贡献
 
@@ -107,4 +109,4 @@ Owner 账户丢失？运行 `docker compose exec mobsimlab /app/bin/mobsimlab ad
 
 ## 许可证
 
-代码采用 [GNU Affero General Public License v3.0 或更高版本](LICENSE)。车辆目录、假设库和文档采用 CC BY 4.0。
+代码采用 [GNU Affero General Public License v3.0 或更高版本](LICENSE)。车辆目录、假设库和文档采用 CC BY 4.0。MobSimLab 使用的开源部分和数据及其许可证，列在[许可证报告](docs/compliance/license-compliance-report.md)中。

@@ -26,6 +26,26 @@ describe.skipIf(!hasOsmium)("street tiles cut from a project's extract", () => {
   const extract = join(dir, "area-run1.osm.pbf");
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
+  it("cuts many boxes in one run, each as cutting it alone would (SYR-B8)", async () => {
+    const extract = join(dir, "area-run2.osm.pbf");
+    execFileSync("osmium", ["cat", "-o", extract, join(__dirname, "fixtures", "small.osm")]);
+    const tools = new OsmTools(60_000);
+    const filters = ["w/highway=residential,primary,secondary,tertiary,unclassified,service"];
+    const boxes: [number, number, number, number][] = [
+      [6.9, 49.9, 7.1, 50.1],
+      [6.95, 49.95, 7.0, 50.0],
+      [10, 10, 10.1, 10.1],
+    ];
+    const many = await tools.filteredXmlMany(extract, boxes, filters, 1e7);
+    expect(many).toHaveLength(3);
+    for (const [i, b] of boxes.entries())
+      expect(many[i]).toBe(await tools.filteredXml(extract, b, filters, 1e7));
+    expect(many[0]).toContain("<way ");
+    expect(many[2]).not.toContain("<way ");
+    await expect(tools.filteredXmlMany(extract, boxes, filters, 10)).rejects.toThrow("more than 10 bytes");
+    expect(await tools.filteredXmlMany(extract, [], filters, 1e7)).toEqual([]);
+  });
+
   it("filters the extract once and cuts each tile from the filtered copy, as cutting the whole extract would", async () => {
     execFileSync("osmium", ["cat", "-o", extract, join(__dirname, "fixtures", "small.osm")]);
     const tools = new OsmTools(60_000);

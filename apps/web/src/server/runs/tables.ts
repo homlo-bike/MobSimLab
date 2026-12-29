@@ -172,6 +172,7 @@ export async function costTables(
     if (code)
       try {
         econ = await api.economy(code, BASE_YEAR);
+        if (econ.adjusted) notes.push(econ.adjusted);
       } catch (e) {
         notes.push(
           `the figures of country ${code} did not load (${errorText(e)}): prices are in base-year US$`,
