@@ -795,10 +795,10 @@ export function railwayDocProblems(
     const extra = newUnknownKeys(t, oldTracks.get(t.id), TRACK_KEYS);
     if (extra.length) refused.push(unknownFieldsText(name("track", t), extra, TRACK_KEYS, TRACK_FIELD_NAMES));
     // Only the values this change sets: a value saved before stays the editor's business.
-    const before = oldTracks.get(t.id) ?? {};
+    const prior = oldTracks.get(t.id) ?? {};
     const values = docTrackValues.safeParse(
       Object.fromEntries(
-        Object.entries(t).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(before[k])),
+        Object.entries(t).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(prior[k])),
       ),
     );
     if (!values.success)

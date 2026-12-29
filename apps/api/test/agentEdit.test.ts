@@ -743,6 +743,25 @@ describe("tool arguments", () => {
       'structures.0: unknown field "height_m", so nothing was done; the fields here are from_m, to_m, kind, rail_m',
     );
     expect(projectRuns.railwayEdit).not.toHaveBeenCalled();
+    // An object that was strict already names its fields too (each change of apply_rail_changes).
+    const batch = await call("apply_rail_changes", {
+      project_id: PROJECT,
+      base_version: 5,
+      changes: [{ tool: "change_rail_track", track: 3, existing_track: "keep" }],
+    });
+    expect(batch.isError).toBe(true);
+    expect(batch.text).toContain(
+      'changes.0: unknown field "existing_track", so nothing was done; the fields here are tool, track,',
+    );
+    // Several at once.
+    const two = await call("change_rail_track", {
+      project_id: PROJECT,
+      base_version: 5,
+      track: 3,
+      reason: "x",
+      dry_run: true,
+    });
+    expect(two.text).toContain('change_rail_track has no arguments "reason", "dry_run"');
     // A read tool says so as well.
     const read = await call("read_project_data", { project_id: PROJECT, kind: "railway", full: true });
     expect(read.isError).toBe(true);

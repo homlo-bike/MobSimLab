@@ -15,16 +15,17 @@ type Schema = z.ZodType;
 /** Purpose: the message of an unknown name: which ones, and the names the object has. */
 function unknownText(keys: readonly string[], known: readonly string[], top: string | null): string {
   const list = keys.map((k) => `"${k}"`).join(", ");
+  const s = keys.length > 1 ? "s" : "";
   return top
-    ? `${top} has no argument ${list}, so nothing was done; its arguments are ${known.join(", ")}`
-    : `unknown field ${list}, so nothing was done; the fields here are ${known.join(", ")}`;
+    ? `${top} has no argument${s} ${list}, so nothing was done; its arguments are ${known.join(", ")}`
+    : `unknown field${s} ${list}, so nothing was done; the fields here are ${known.join(", ")}`;
 }
 
 /**
  * Purpose: a copy of `s` in which every object refuses unknown keys, with its description and other metadata.
  * Input: `top`, the tool's name, for the message of the arguments object itself.
  * Output: `s` itself when nothing in it changes. An object that already says what to do with other keys (loose
- * or with its own catchall) is kept so; intersections and lazy schemas are kept as they are, as their objects
+ * or with its own catchall) is kept so (a strict one gets the message too); intersections and lazy schemas are kept as they are, as their objects
  * see only part of the keys.
  */
 export function strictSchema(s: Schema, top: string | null = null, seen = new Map<Schema, Schema>()): Schema {
@@ -39,12 +40,14 @@ export function strictSchema(s: Schema, top: string | null = null, seen = new Ma
       const next = Object.fromEntries(Object.entries(shape).map(([k, v]) => [k, sub(v)]));
       const known = Object.keys(shape);
       const changed = known.some((k) => next[k] !== shape[k]);
-      if (def.catchall === undefined) {
+      // Objects that were strict already get the same message, which names the fields they do have.
+      const strictBefore = def.catchall?._zod?.def?.type === "never";
+      if (def.catchall === undefined || strictBefore) {
         const own = def.error as ((i: unknown) => unknown) | undefined;
         out = s.clone({
           ...def,
           shape: next,
-          catchall: z.never(),
+          catchall: strictBefore ? def.catchall : z.never(),
           error: (iss: { code?: string; keys?: string[] }) =>
             iss.code === "unrecognized_keys" ? unknownText(iss.keys ?? [], known, top) : own?.(iss),
         });
