@@ -1,4 +1,4 @@
-import { ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { ResourceTemplate } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { type AnalysisService, type DemandPoint } from "./analysis.service";
 import DEFAULTS from "./defaults.json";
@@ -36,7 +36,7 @@ export function registerBenchmarkTools(h: McpToolHost, d: BenchmarkToolDeps): vo
       title: "Benchmark scenarios",
       description:
         "One table of KPIs (from the KPI catalogue) for each scenario: size, peak vehicles, fleet, vehicle-km and -hours, median stop spacing, 15-minute walk coverage, SDG 11.2.1 and, with od_pairs, median journey time. Results are deterministic: the same scenarios give the same numbers.",
-      inputSchema: {
+      inputSchema: z.object({
         scenario_ids: z.array(scenarioId).min(1).max(8),
         od_pairs: z
           .array(z.tuple([lonLat, lonLat]))
@@ -48,7 +48,7 @@ export function registerBenchmarkTools(h: McpToolHost, d: BenchmarkToolDeps): vo
           .regex(/^\d{1,2}:\d{2}$/)
           .default("08:00"),
         demand_points: demandPoints,
-      },
+      }),
       annotations: analysisRead,
     },
     run(
@@ -89,7 +89,7 @@ export function registerBenchmarkTools(h: McpToolHost, d: BenchmarkToolDeps): vo
       title: "Export as GTFS",
       description:
         "The scenario's stops and lines as a GTFS Schedule feed (zip): agency, stops, routes, a weekday calendar, trips with frequencies, stop_times and feed_info, from the same timetable plan_journey rides. Returns the zip as an embedded file and the row count of each file.",
-      inputSchema: {
+      inputSchema: z.object({
         scenario_id: scenarioId,
         agency_timezone: z
           .string()
@@ -109,7 +109,7 @@ export function registerBenchmarkTools(h: McpToolHost, d: BenchmarkToolDeps): vo
           .boolean()
           .default(false)
           .describe("also return the text of each file (for small scenarios)"),
-      },
+      }),
       annotations: read,
     },
     run(
@@ -236,7 +236,7 @@ export function registerBenchmarkTools(h: McpToolHost, d: BenchmarkToolDeps): vo
     {
       title: "Benchmark these scenarios",
       description: "Compare scenarios on the KPI catalogue and explain the trade-offs",
-      argsSchema: { scenario_ids: z.string().describe("comma-separated scenario ids") },
+      argsSchema: z.object({ scenario_ids: z.string().describe("comma-separated scenario ids") }),
     },
     ({ scenario_ids }) => ({
       messages: [
@@ -258,7 +258,7 @@ export function registerBenchmarkTools(h: McpToolHost, d: BenchmarkToolDeps): vo
     {
       title: "Check walk coverage and stop spacing",
       description: "Report the 15-minute walk coverage, SDG 11.2.1 and stop spacing of a scenario",
-      argsSchema: { scenario_id: z.string() },
+      argsSchema: z.object({ scenario_id: z.string() }),
     },
     ({ scenario_id }) => ({
       messages: [
@@ -281,7 +281,7 @@ export function registerBenchmarkTools(h: McpToolHost, d: BenchmarkToolDeps): vo
       title: "Find the cheapest change that reaches a coverage target",
       description:
         "Add or move stops until the 15-minute walk coverage reaches a target, in a copy of the scenario",
-      argsSchema: { scenario_id: z.string(), target_pct: z.string().describe("e.g. 90") },
+      argsSchema: z.object({ scenario_id: z.string(), target_pct: z.string().describe("e.g. 90") }),
     },
     ({ scenario_id, target_pct }) => ({
       messages: [

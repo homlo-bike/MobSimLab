@@ -1,5 +1,5 @@
 import { BadRequestException } from "@nestjs/common";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import type { CallToolResult } from "@modelcontextprotocol/server";
 
 /** A tool result with its own content blocks (for example a file), returned as is. */
 export class Raw {
