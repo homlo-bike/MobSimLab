@@ -263,6 +263,9 @@ async function followHeld(
       rows: await rowCounts(host, run.id),
       extractBytes: (await stat(extract)).size,
       followedAt: now.toISOString(),
+      // The version of the extract tiles are cut from (geodata-reader.ts `tileKey`): changed only with the extract,
+      // so a follow that leaves the extract as it was keeps the tiles cut before.
+      ...(extractChanged ? { extractAt: now.toISOString() } : {}),
     };
     await sql`
       UPDATE geo.import SET bbox = ${sql.raw(`ARRAY[${box.map(Number).join(",")}]::double precision[]`)},

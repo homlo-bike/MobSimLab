@@ -994,10 +994,57 @@ describe("street tiles cut from a project's import", () => {
     await expect(reader.tileXml("p1", "road", [36.2, 33.5, 36.22, 33.52])).rejects.toThrow("osmium failed");
   });
 
+  it("cuts the other tiles of a failed run one by one, and runs at most two cuts over an extract at once", async () => {
+    let running = 0;
+    let most = 0;
+    const filteredXmlMany = vi.fn(async (_in: string, boxes: number[][]) => {
+      running++;
+      most = Math.max(most, running);
+      await new Promise((r) => setTimeout(r, 30));
+      running--;
+      if (boxes.some((b) => b[0] === 36.5)) throw new Error("osmium wrote more than 268435456 bytes");
+      return boxes.map((b) => `<osm box="${b.join(",")}"/>`);
+    });
+    const imports = {
+      onChange: () => undefined,
+      current: async () => ({ id: "run-1", bbox: [36, 33, 37, 34] }),
+      osmTools: { filteredXmlMany },
+      extractPath: () => "/data/extract.osm.pbf",
+    } as unknown as GeodataService;
+    const reader = new GeodataReader({} as Database, imports, memoryKept().kept);
+    const big: [number, number, number, number] = [36.5, 33.5, 36.52, 33.52];
+    const small: [number, number, number, number] = [36.2, 33.5, 36.22, 33.52];
+    const [a, b] = await Promise.allSettled([
+      reader.tileXml("p1", "road", big),
+      reader.tileXml("p1", "road", small),
+    ]);
+    expect(a.status).toBe("rejected");
+    expect(b).toEqual({ status: "fulfilled", value: `<osm box="${small.join(",")}"/>` });
+    // Tiles asked for over several gathering windows: never more than two runs at once.
+    const boxes = Array.from({ length: 8 }, (_, i): [number, number, number, number] => [
+      36.6 + i * 0.01,
+      33.5,
+      36.61 + i * 0.01,
+      33.51,
+    ]);
+    most = 0;
+    await Promise.all(
+      boxes.map(async (bx, i) => {
+        await new Promise((r) => setTimeout(r, i * 25));
+        return reader.tileXml("p1", "road", bx);
+      }),
+    );
+    expect(most).toBeLessThanOrEqual(2);
+  });
+
   it("keeps a tile under its extract's version, so a tile of an extract that changed is cut again (SYR-B8)", () => {
     const box = [36.2, 33.5, 36.22, 33.52];
     expect(tileKey({ id: "run-1", stats: {} }, "road", box)).toBe("import:run-1:road:36.2,33.5,36.22,33.52");
-    expect(tileKey({ id: "run-1", stats: { followedAt: "2026-12-29T14:46:11.000Z" } }, "road", box)).toBe(
+    // A follow that left the extract as it was keeps the tiles.
+    expect(tileKey({ id: "run-1", stats: { followedAt: "2026-12-29T15:00:00.000Z" } }, "road", box)).toBe(
+      "import:run-1:road:36.2,33.5,36.22,33.52",
+    );
+    expect(tileKey({ id: "run-1", stats: { extractAt: "2026-12-29T14:46:11.000Z" } }, "road", box)).toBe(
       "import:run-1@2026-12-29T14:46:11.000Z:road:36.2,33.5,36.22,33.52",
     );
   });

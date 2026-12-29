@@ -223,6 +223,8 @@ const TILE_MAX_BYTES = 256 * 1024 * 1024;
 const TILE_GATHER_MS = 20;
 /** Most tiles cut in one osmium run (each one an output file osmium keeps open). */
 const TILE_CUT_BATCH = 100;
+/** Most osmium tile runs over one extract at a time (a check used to run up to 6). */
+const CUTS_AT_ONCE = 2;
 
 /** One tile asked for: its key in the project's data cache, its box, and who waits for it. */
 interface TileAsk {
@@ -242,12 +244,12 @@ interface TileGroup {
 
 /**
  * Purpose: the key a tile cut from an import is kept under: the import, the version of its extract (when it
- * followed the project area: `stats.followedAt`, osm-tiles.ts) and the tile. Keys that only named the import gave
+ * changed when it followed the project area: `stats.extractAt`, osm-tiles.ts) and the tile. Keys that only named the import gave
  * back tiles cut from the extract before it changed (SYR-B8).
  */
 export function tileKey(run: Pick<ImportRun, "id" | "stats">, kind: string, box: readonly number[]): string {
-  const followed = run.stats?.followedAt;
-  return `import:${run.id}${typeof followed === "string" ? `@${followed}` : ""}:${kind}:${box.join(",")}`;
+  const version = run.stats?.extractAt;
+  return `import:${run.id}${typeof version === "string" ? `@${version}` : ""}:${kind}:${box.join(",")}`;
 }
 /**
  * Most heights kept unpacked in memory, bytes (4 per height): about 1,000 tiles of 256 × 256. Only 64 tiles were
@@ -352,6 +354,8 @@ export class GeodataReader {
   private readonly osmRun = new Map<string, Promise<ImportRun | null>>();
   /** Tiles asked for and not yet answered, by project, import and kind (`tileXml`). */
   private readonly tileQueue = new Map<string, TileGroup>();
+  /** The osmium tile runs under way over each extract (`cutTurn`). */
+  private readonly cutRuns = new Map<string, Promise<void>[]>();
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -453,25 +457,58 @@ export class GeodataReader {
       if (xml != null) answer(key, xml);
       else cut.push(key);
     }
-    for (let i = 0; i < cut.length; i += TILE_CUT_BATCH) {
-      const keys = cut.slice(i, i + TILE_CUT_BATCH);
-      try {
-        const xml = await this.imports.osmTools.filteredXmlMany(
-          this.imports.extractPath(q.projectId, q.run.id),
+    const extract = this.imports.extractPath(q.projectId, q.run.id);
+    const cutKeep = async (keys: string[]) => {
+      const xml = await this.cutTurn(extract, () =>
+        this.imports.osmTools.filteredXmlMany(
+          extract,
           keys.map((k) => byKey.get(k)![0]!.box),
           [...TILE_FILTERS[q.kind]],
           TILE_MAX_BYTES,
-        );
-        await this.kept?.putMany(
-          q.projectId,
-          "osm",
-          keys.map((k, j) => [k, xml[j]!]),
-        );
-        keys.forEach((k, j) => answer(k, xml[j]!));
+        ),
+      );
+      await this.kept?.putMany(
+        q.projectId,
+        "osm",
+        keys.map((k, j) => [k, xml[j]!]),
+      );
+      keys.forEach((k, j) => answer(k, xml[j]!));
+    };
+    for (let i = 0; i < cut.length; i += TILE_CUT_BATCH) {
+      const keys = cut.slice(i, i + TILE_CUT_BATCH);
+      try {
+        await cutKeep(keys);
       } catch (e) {
-        keys.forEach((k) => fail(k, e));
+        // One tile can fail a run (too large): the others are cut one by one, so only that tile fails.
+        if (keys.length === 1) fail(keys[0]!, e);
+        else for (const k of keys) await cutKeep([k]).catch((err: unknown) => fail(k, err));
       }
     }
+  }
+
+  /**
+   * Purpose: run `fn`, an osmium run over the extract, when fewer than `CUTS_AT_ONCE` runs over it are under way,
+   * so tiles asked for over several gathering windows do not start a run each at the same time.
+   */
+  private async cutTurn<T>(extract: string, fn: () => Promise<T>): Promise<T> {
+    const runs = () => {
+      let r = this.cutRuns.get(extract);
+      if (!r) this.cutRuns.set(extract, (r = []));
+      return r;
+    };
+    while (runs().length >= CUTS_AT_ONCE) await Promise.race(runs());
+    const list = runs();
+    const p = fn();
+    const done = p.then(
+      () => undefined,
+      () => undefined,
+    );
+    list.push(done);
+    void done.then(() => {
+      list.splice(list.indexOf(done), 1);
+      if (!list.length && this.cutRuns.get(extract) === list) this.cutRuns.delete(extract);
+    });
+    return p;
   }
 
   /**
