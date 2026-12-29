@@ -74,6 +74,8 @@ jobs:
         env:
           MOBSIMLAB_IMAGE: mobsimlab:release
           MOBSIMLAB_PUBLIC_URL: http://localhost:8080
+          # Without a named first Owner MobSimLab refuses to start in setup mode (security review M1).
+          MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL: owner@example.org
         run: |
           deploy/scripts/init-secrets
           docker compose up -d --no-build
@@ -90,6 +92,8 @@ jobs:
         env:
           MOBSIMLAB_IMAGE: mobsimlab:release
           MOBSIMLAB_PUBLIC_URL: http://localhost:8080
+          # Without a named first Owner MobSimLab refuses to start in setup mode (security review M1).
+          MOBSIMLAB_BOOTSTRAP_OWNER_EMAIL: owner@example.org
         run: docker compose logs --no-color
       - name: Sign in to ghcr.io
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
