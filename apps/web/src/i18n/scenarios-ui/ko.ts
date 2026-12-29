@@ -24,4 +24,11 @@ export const scenariosUiKo: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "시나리오별 수치. 시나리오는 프로젝트 환경설정에서 관리합니다.",
   "scn2.shownTag": "지도에 표시",
   "scn2.vsShown": "{name} 대비 {change}",
+  "scn2.runOf": "{when} 실행",
+  "scn2.runOlder": "{when} 실행(최신 아님)",
+  "scn2.noRun": "아직 실행 없음",
+  "scn2.runStale": "오래됨",
+  "scn2.run": "실행",
+  "scn2.runName": "{name} 실행",
+  "scn2.runNote": "'실행'은 해당 시나리오를 지도에 표시하고 Sim Lab을 엽니다.",
 };

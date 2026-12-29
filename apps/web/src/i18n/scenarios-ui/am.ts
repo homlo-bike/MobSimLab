@@ -23,4 +23,11 @@ export const scenariosUiAm: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "የእያንዳንዱ ሁኔታ አሃዞች። ሁኔታዎችን በፕሮጀክት ምርጫዎች ያስተዳድሩ።",
   "scn2.shownTag": "በካርታ ላይ",
   "scn2.vsShown": "ከ{name} ጋር ሲነጻጸር {change}",
+  "scn2.runOf": "የ{when} ሩጫ",
+  "scn2.runOlder": "የ{when} ሩጫ (አዲሱ አይደለም)",
+  "scn2.noRun": "ገና ሩጫ የለም",
+  "scn2.runStale": "ያረጀ",
+  "scn2.run": "አሂድ",
+  "scn2.runName": "{name} አሂድ",
+  "scn2.runNote": "«አሂድ» Sim Labን ያንን ሁኔታ በካርታው ላይ አድርጎ ይከፍታል።",
 };

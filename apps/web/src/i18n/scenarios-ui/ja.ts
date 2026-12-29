@@ -24,4 +24,11 @@ export const scenariosUiJa: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "シナリオごとの数値。シナリオはプロジェクト設定で管理します。",
   "scn2.shownTag": "地図に表示",
   "scn2.vsShown": "{name} 比 {change}",
+  "scn2.runOf": "{when} の実行",
+  "scn2.runOlder": "{when} の実行（最新ではない）",
+  "scn2.noRun": "まだ実行なし",
+  "scn2.runStale": "古い結果",
+  "scn2.run": "実行",
+  "scn2.runName": "{name} を実行",
+  "scn2.runNote": "「実行」でそのシナリオを地図に表示して Sim Lab を開きます。",
 };

@@ -24,4 +24,11 @@ export const scenariosUiSw: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "Takwimu za kila hali. Simamia hali katika mapendeleo ya mradi.",
   "scn2.shownTag": "Kwenye ramani",
   "scn2.vsShown": "{change} ikilinganishwa na {name}",
+  "scn2.runOf": "Uendeshaji wa {when}",
+  "scn2.runOlder": "Uendeshaji wa {when} (si wa karibuni)",
+  "scn2.noRun": "Bado hakuna",
+  "scn2.runStale": "Umepitwa",
+  "scn2.run": "Endesha",
+  "scn2.runName": "Endesha {name}",
+  "scn2.runNote": "Endesha hufungua Sim Lab na hali hiyo kwenye ramani.",
 };

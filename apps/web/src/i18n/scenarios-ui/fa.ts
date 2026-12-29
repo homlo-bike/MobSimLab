@@ -24,4 +24,11 @@ export const scenariosUiFa: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "ارقام هر سناریو. سناریوها را در تنظیمات پروژه مدیریت کنید.",
   "scn2.shownTag": "روی نقشه",
   "scn2.vsShown": "{change} نسبت به {name}",
+  "scn2.runOf": "اجرای {when}",
+  "scn2.runOlder": "اجرای {when} (نه جدیدترین)",
+  "scn2.noRun": "هنوز اجرایی نیست",
+  "scn2.runStale": "قدیمی",
+  "scn2.run": "اجرا",
+  "scn2.runName": "اجرای {name}",
+  "scn2.runNote": "«اجرا» Sim Lab را با این سناریو روی نقشه باز می‌کند.",
 };

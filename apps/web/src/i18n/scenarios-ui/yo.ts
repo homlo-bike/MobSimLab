@@ -23,4 +23,11 @@ export const scenariosUiYo: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "Àwọn nọ́mbà ìṣẹ̀lẹ̀ kọ̀ọ̀kan. Ṣàkóso ìṣẹ̀lẹ̀ nínú ààyò iṣẹ́ àkànṣe.",
   "scn2.shownTag": "Lórí máàpù",
   "scn2.vsShown": "{change} ní ìfiwéra pẹ̀lú {name}",
+  "scn2.runOf": "Ìṣiṣẹ́ {when}",
+  "scn2.runOlder": "Ìṣiṣẹ́ {when} (kì í ṣe tuntun jù)",
+  "scn2.noRun": "Kò sí ìṣiṣẹ́",
+  "scn2.runStale": "Ti gbó",
+  "scn2.run": "Ṣiṣẹ́",
+  "scn2.runName": "Ṣiṣẹ́ {name}",
+  "scn2.runNote": "Ṣiṣẹ́ ń ṣí Sim Lab pẹ̀lú ìṣẹ̀lẹ̀ náà lórí máàpù.",
 };

@@ -98,6 +98,10 @@ export type TablesTabProps = {
   appraisalFacts: P<typeof AppraisalSection>["facts"];
   /** Opens Project preferences on a section (where a value the tables use is set, such as the currency). */
   onOpenPreferences?: (section: string) => void;
+  /** The full simulation each scenario reads, for Compare scenarios (`useScenarioRuns`). */
+  scenarioRuns?: P<typeof Scenarios>["runs"];
+  /** Shows a scenario in Sim Lab to Run it (Compare scenarios); absent for people who may not run. */
+  onRunScenario?: P<typeof Scenarios>["onRun"];
 };
 
 /**
@@ -151,6 +155,8 @@ export function TablesTab({
   energyEst,
   appraisalFacts,
   onOpenPreferences,
+  scenarioRuns,
+  onRunScenario,
 }: TablesTabProps) {
   const { t } = useI18n();
   const scroll = useRef<HTMLDivElement>(null);
@@ -429,6 +435,8 @@ export function TablesTab({
                         onChange={editable ? (d) => drawings.set("scenarios", d) : undefined}
                         results={results}
                         canSave={editable}
+                        runs={scenarioRuns}
+                        onRun={onRunScenario}
                       />
                     </LoadingScreen>
                   </div>

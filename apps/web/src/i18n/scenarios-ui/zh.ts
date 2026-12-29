@@ -23,4 +23,11 @@ export const scenariosUiZh: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "每个情景的数据。在项目偏好中管理情景。",
   "scn2.shownTag": "在地图上",
   "scn2.vsShown": "相对 {name} {change}",
+  "scn2.runOf": "{when} 的运行",
+  "scn2.runOlder": "{when} 的运行（非最新）",
+  "scn2.noRun": "尚无运行",
+  "scn2.runStale": "已过时",
+  "scn2.run": "运行",
+  "scn2.runName": "运行 {name}",
+  "scn2.runNote": "“运行”会打开 Sim Lab，并在地图上显示该情景。",
 };

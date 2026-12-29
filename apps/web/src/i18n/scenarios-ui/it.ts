@@ -23,4 +23,11 @@ export const scenariosUiIt: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "Dati di ogni scenario. Gestisci gli scenari nelle preferenze del progetto.",
   "scn2.shownTag": "Sulla mappa",
   "scn2.vsShown": "{change} rispetto a {name}",
+  "scn2.runOf": "Esecuzione del {when}",
+  "scn2.runOlder": "Esecuzione del {when} (non la più recente)",
+  "scn2.noRun": "Nessuna esecuzione",
+  "scn2.runStale": "Non aggiornata",
+  "scn2.run": "Esegui",
+  "scn2.runName": "Esegui {name}",
+  "scn2.runNote": "Esegui apre Sim Lab con quello scenario sulla mappa.",
 };

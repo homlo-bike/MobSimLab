@@ -24,4 +24,11 @@ export const scenariosUiId: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.compareIntro": "Angka setiap skenario. Kelola skenario di preferensi proyek.",
   "scn2.shownTag": "Di peta",
   "scn2.vsShown": "{change} dibanding {name}",
+  "scn2.runOf": "Jalankan {when}",
+  "scn2.runOlder": "Jalankan {when} (bukan yang terbaru)",
+  "scn2.noRun": "Belum dijalankan",
+  "scn2.runStale": "Kedaluwarsa",
+  "scn2.run": "Jalankan",
+  "scn2.runName": "Jalankan {name}",
+  "scn2.runNote": "Jalankan membuka Sim Lab dengan skenario itu di peta.",
 };
