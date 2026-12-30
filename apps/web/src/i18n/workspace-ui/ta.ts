@@ -26,6 +26,7 @@ export const workspaceUiTa = {
   "fix.deleteTrack": "தண்டவாளத்தை நீக்கு",
   "fix.selectTrack": "தண்டவாளத்தைத் தேர்ந்தெடு",
   "fix.removeExtraPoints": "கூடுதல் புள்ளிகளை அகற்று",
+  "fix.tidyPoints": "முழு பாதையைச் சீராக்கு ({count} புள்ளிகள் நீக்கம்)",
   "fix.addChangeover": "அமைப்பு மாற்றப் புள்ளியைச் சேர்",
   "fix.matchLevel": "இணைந்த மட்டத்துடன் பொருத்து",
   "fix.deleteChangeover": "அமைப்பு மாற்றப் புள்ளியை நீக்கு",

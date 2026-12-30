@@ -410,6 +410,46 @@ describe("tracks", () => {
     expect(Math.abs(t.points[0]!.y - 200)).toBeLessThan(5);
   });
 
+  it("change_track tidies a hand-drawn line's close points within tidy_m", async () => {
+    const via = Array.from({ length: 29 }, (_, i) => deg(100 * (i + 1), i % 2 ? 8 : -8));
+    const drawn = await change(oneTrack(), { action: "change_track", track: 10, via });
+    const bridged: Network = {
+      ...drawn.doc,
+      tracks: drawn.doc.tracks.map((t) => ({
+        ...t,
+        structures: [{ from_m: 2400, to_m: 2500, kind: "bridge" as const }],
+      })),
+    };
+    const e = await loadRailEngine();
+    // Where a chainage lies on the built track, as a longitude in metres east of the origin.
+    const at = (doc: Network, s: number) => {
+      const c = e
+        .build(doc, null)
+        .tracks.find((x) => x.id === 10)!
+        .centre.map(([x, y]) => [
+          (x - ORIGIN[0]) * 111_320 * Math.cos((ORIGIN[1] * Math.PI) / 180),
+          (y - ORIGIN[1]) * 110_574,
+        ]);
+      let left = s;
+      for (let i = 1; i < c.length; i++) {
+        const seg = Math.hypot(c[i]![0]! - c[i - 1]![0]!, c[i]![1]! - c[i - 1]![1]!);
+        if (left <= seg) return c[i - 1]![0]! + (left / seg) * (c[i]![0]! - c[i - 1]![0]!);
+        left -= seg;
+      }
+      return c[c.length - 1]![0]!;
+    };
+    const r = await change(bridged, { action: "change_track", track: 10, tidy_m: 20 });
+    const t = r.doc.tracks[0]!;
+    expect(t.points).toHaveLength(2);
+    expect(r.tidied).toMatchObject({ track: 10, dropped: 27 });
+    // The bridge stays where it was on the ground (within 2 m), though the track is shorter.
+    expect(Math.abs(at(r.doc, t.structures![0]!.from_m) - at(bridged, 2400))).toBeLessThan(2);
+    expect(t.structures![0]!.from_m).toBeLessThan(2400);
+    await expect(change(oneTrack(), { action: "change_track", track: 10, via, tidy_m: 80 })).rejects.toThrow(
+      /tidy_m must be more than 0 and at most 50/,
+    );
+  });
+
   it("change_track changes a track's properties and refuses an unknown track", async () => {
     const r = await change(line2.doc, {
       action: "change_track",

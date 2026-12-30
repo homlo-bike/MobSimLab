@@ -25,6 +25,7 @@ export const workspaceUiZu = {
   "fix.deleteTrack": "Susa ujantshi",
   "fix.selectTrack": "Khetha ujantshi",
   "fix.removeExtraPoints": "Susa amaphoyinti angeziwe",
+  "fix.tidyPoints": "Hlela umzila wonke (susa amaphuzu angu-{count})",
   "fix.addChangeover": "Engeza iphoyinti lokushintsha uhlelo",
   "fix.matchLevel": "Fanisa izinga elixhunyiwe",
   "fix.deleteChangeover": "Susa iphoyinti lokushintsha uhlelo",

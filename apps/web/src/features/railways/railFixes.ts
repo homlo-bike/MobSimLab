@@ -2,6 +2,7 @@ import type { EngineMsg } from "../../i18n/engine";
 import type { CheckFix } from "../../shell/checks";
 import type { Selection } from "./editorState";
 import { addChangeover, kindOf, updateSignal } from "./doc";
+import { TIDY_M, type Tidied, tidyPoints, tidyTrack } from "./tidyPoints";
 import type { IssueView, Level, LonLat, Network, Pi, SignalView, StationView, Track } from "./types";
 
 /** How far from a finding's place a track's corner point may be and still be the one it is about, m. */
@@ -21,6 +22,8 @@ export interface FixTexts {
   deleteTrack: string;
   selectTrack: string;
   removeExtraPoints: string;
+  /** "Tidy whole track (drop {count} points)" */
+  tidyPoints: (count: string) => string;
   addChangeover: string;
   matchLevel: string;
   deleteChangeover: string;
@@ -52,7 +55,12 @@ export interface FixActions {
   stations?: StationView[];
   /** Drop the planner's signal changes, so the plan is the generated one again. */
   resetSignals?: () => void;
+  /** A track's centre line as built, local metres; null when the build has no such track. */
+  centreOf?: (track: number) => [number, number][] | null;
 }
+
+/** Each track's tidied points, kept while the track is unchanged, so a long Checks list tidies each track once. */
+const tidiedOf = new WeakMap<Track, Tidied>();
 
 /** What to show under a check: advice and the changes that mend it. */
 export interface IssueFix {
@@ -155,6 +163,25 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
           },
         ]
       : [];
+  // A track drawn by hand with many close points: drop those that only add small kinks (at most TIDY_M off), with
+  // its bridges, tunnels, single stretches and signals kept where they are. Only for tight-curve findings.
+  const tidy = (): CheckFix[] => {
+    const centreOf = a.centreOf;
+    if (!track || !centreOf) return [];
+    let t = tidiedOf.get(track);
+    if (!t) tidiedOf.set(track, (t = tidyPoints(track, TIDY_M)));
+    if (!t.dropped) return [];
+    return [
+      {
+        label: tx.tidyPoints(String(t.dropped)),
+        run: () => {
+          const centre = centreOf(track.id);
+          const done = centre && tidyTrack(a.doc, track.id, TIDY_M, centre);
+          if (done) a.setDoc(done.doc);
+        },
+      },
+    ];
+  };
   const selectTrack = (id: number): CheckFix => ({
     label: tx.selectTrack,
     run: () => {
@@ -212,7 +239,7 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
   switch (key) {
     case "rail.alignment.radius_below_minimum": {
       const min = metresArg(i.msg, "minimum");
-      return { fixes: min ? setRadius(Math.ceil(min)) : showPoint };
+      return { fixes: [...(min ? setRadius(Math.ceil(min)) : showPoint), ...tidy()] };
     }
     case "rail.alignment.radius_below_recommended": {
       const rec = metresArg(i.msg, "recommended");
@@ -239,6 +266,7 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
     }
     case "rail.alignment.radius_below_minimum_squeezed":
     case "rail.alignment.radius_below_minimum_many":
+      return { fixes: [...showPoint, ...tidy()] };
     case "rail.alignment.turn_too_sharp":
     case "rail.alignment.ramps_overlap":
     case "rail.alignment.ramp_not_clear":

@@ -23,6 +23,7 @@ export const workspaceUiZh = {
   "fix.deleteTrack": "删除轨道",
   "fix.selectTrack": "选择轨道",
   "fix.removeExtraPoints": "删除多余的点",
+  "fix.tidyPoints": "整理整条线路（删除 {count} 个点）",
   "fix.addChangeover": "添加换系统点",
   "fix.matchLevel": "对齐所连层级",
   "fix.deleteChangeover": "删除换系统点",

@@ -24,6 +24,7 @@ export const workspaceUiEn = {
   "fix.deleteTrack": "Delete track",
   "fix.selectTrack": "Select track",
   "fix.removeExtraPoints": "Remove extra points",
+  "fix.tidyPoints": "Tidy whole track (drop {count} points)",
   "fix.addChangeover": "Add changeover point",
   "fix.matchLevel": "Match joined level",
   "fix.deleteChangeover": "Delete changeover point",
