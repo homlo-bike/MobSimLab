@@ -7,6 +7,7 @@ import { calendarKo } from "./calendar/ko";
 import { editorsKo } from "./editors/ko";
 import { cargoBikeKo } from "./cargo-bike/ko";
 import { commentsKo } from "./comments/ko";
+import { railGuardKo } from "./rail-guard/ko";
 import { apiTokensKo } from "./api-tokens/ko";
 import { liveKo } from "./live/ko";
 import { saveStatusKo } from "./save-status/ko";
@@ -670,6 +671,7 @@ export const ko: Messages = {
   ...fleetKo,
   ...timetablesKo,
   ...commentsKo,
+  ...railGuardKo,
   ...apiTokensKo,
   ...liveKo,
   ...saveStatusKo,

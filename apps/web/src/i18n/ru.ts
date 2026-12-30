@@ -7,6 +7,7 @@ import { calendarRu } from "./calendar/ru";
 import { editorsRu } from "./editors/ru";
 import { cargoBikeRu } from "./cargo-bike/ru";
 import { commentsRu } from "./comments/ru";
+import { railGuardRu } from "./rail-guard/ru";
 import { apiTokensRu } from "./api-tokens/ru";
 import { liveRu } from "./live/ru";
 import { saveStatusRu } from "./save-status/ru";
@@ -688,6 +689,7 @@ export const ru: Messages = {
   ...fleetRu,
   ...timetablesRu,
   ...commentsRu,
+  ...railGuardRu,
   ...apiTokensRu,
   ...liveRu,
   ...saveStatusRu,

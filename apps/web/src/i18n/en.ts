@@ -4,6 +4,7 @@ import { prefsPagesEn } from "./prefs-pages/en";
 import { editorsEn } from "./editors/en";
 import { cargoBikeEn } from "./cargo-bike/en";
 import { commentsEn } from "./comments/en";
+import { railGuardEn } from "./rail-guard/en";
 import { apiTokensEn } from "./api-tokens/en";
 import { liveEn } from "./live/en";
 import { saveStatusEn } from "./save-status/en";
@@ -674,6 +675,7 @@ export const en = {
   ...fleetEn,
   ...timetablesEn,
   ...commentsEn,
+  ...railGuardEn,
   ...apiTokensEn,
   ...liveEn,
   ...saveStatusEn,

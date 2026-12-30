@@ -33,6 +33,8 @@ import {
   type ProjectVisibility,
 } from "../db/database";
 import { ProjectMembersService } from "./members.service";
+import type { RailGuard } from "./rail-guard";
+import { ProjectRailGuardService } from "./rail-guard.service";
 import { ProjectProposalsService } from "./proposals.service";
 import { ProjectDrawingsService } from "./drawings.service";
 import { ProjectVersionsService } from "./versions.service";
@@ -322,6 +324,7 @@ export class ProjectsService {
   private readonly proposalService: ProjectProposalsService;
   private readonly drawingService: ProjectDrawingsService;
   private readonly versionService: ProjectVersionsService;
+  private readonly railGuardService: ProjectRailGuardService;
   private readonly savedListeners: DrawingSavedListener[] = [];
   private readonly countryListeners: CountryChangedListener[] = [];
 
@@ -360,6 +363,7 @@ export class ProjectsService {
     this.proposalService = new ProjectProposalsService(core);
     this.drawingService = new ProjectDrawingsService(core, this.proposalService);
     this.versionService = new ProjectVersionsService(core, this.drawingService);
+    this.railGuardService = new ProjectRailGuardService(core);
   }
 
   /**
@@ -882,6 +886,16 @@ export class ProjectsService {
   /** Purpose: let the project's Viewers comment, or stop them (ProjectMembersService.setViewersComment). */
   setViewersComment(actor: ProjectActor, id: string, allowed: boolean): Promise<void> {
     return this.memberService.setViewersComment(actor, id, allowed);
+  }
+
+  /** Purpose: the project's guard rules for agents' railway saves (ProjectRailGuardService.get). */
+  agentRailGuard(actor: ProjectActor, id: string): Promise<RailGuard> {
+    return this.railGuardService.get(actor, id);
+  }
+
+  /** Purpose: set the project's guard rules for agents' railway saves (ProjectRailGuardService.set). */
+  setAgentRailGuard(actor: ProjectActor, id: string, rules: RailGuard): Promise<RailGuard> {
+    return this.railGuardService.set(actor, id, rules);
   }
 
   /**

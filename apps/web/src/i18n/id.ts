@@ -7,6 +7,7 @@ import { calendarId } from "./calendar/id";
 import { editorsId } from "./editors/id";
 import { cargoBikeId } from "./cargo-bike/id";
 import { commentsId } from "./comments/id";
+import { railGuardId } from "./rail-guard/id";
 import { apiTokensId } from "./api-tokens/id";
 import { liveId } from "./live/id";
 import { saveStatusId } from "./save-status/id";
@@ -686,6 +687,7 @@ export const id: Messages = {
   ...fleetId,
   ...timetablesId,
   ...commentsId,
+  ...railGuardId,
   ...apiTokensId,
   ...liveId,
   ...saveStatusId,

@@ -7,6 +7,7 @@ import { calendarFa } from "./calendar/fa";
 import { editorsFa } from "./editors/fa";
 import { cargoBikeFa } from "./cargo-bike/fa";
 import { commentsFa } from "./comments/fa";
+import { railGuardFa } from "./rail-guard/fa";
 import { apiTokensFa } from "./api-tokens/fa";
 import { liveFa } from "./live/fa";
 import { saveStatusFa } from "./save-status/fa";
@@ -679,6 +680,7 @@ export const fa: Messages = {
   ...fleetFa,
   ...timetablesFa,
   ...commentsFa,
+  ...railGuardFa,
   ...apiTokensFa,
   ...liveFa,
   ...saveStatusFa,

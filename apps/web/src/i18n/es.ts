@@ -7,6 +7,7 @@ import { calendarEs } from "./calendar/es";
 import { editorsEs } from "./editors/es";
 import { cargoBikeEs } from "./cargo-bike/es";
 import { commentsEs } from "./comments/es";
+import { railGuardEs } from "./rail-guard/es";
 import { apiTokensEs } from "./api-tokens/es";
 import { liveEs } from "./live/es";
 import { saveStatusEs } from "./save-status/es";
@@ -689,6 +690,7 @@ export const es: Messages = {
   ...fleetEs,
   ...timetablesEs,
   ...commentsEs,
+  ...railGuardEs,
   ...apiTokensEs,
   ...liveEs,
   ...saveStatusEs,

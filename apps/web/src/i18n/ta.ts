@@ -7,6 +7,7 @@ import { calendarTa } from "./calendar/ta";
 import { editorsTa } from "./editors/ta";
 import { cargoBikeTa } from "./cargo-bike/ta";
 import { commentsTa } from "./comments/ta";
+import { railGuardTa } from "./rail-guard/ta";
 import { apiTokensTa } from "./api-tokens/ta";
 import { liveTa } from "./live/ta";
 import { saveStatusTa } from "./save-status/ta";
@@ -695,6 +696,7 @@ export const ta: Messages = {
   ...fleetTa,
   ...timetablesTa,
   ...commentsTa,
+  ...railGuardTa,
   ...apiTokensTa,
   ...liveTa,
   ...saveStatusTa,

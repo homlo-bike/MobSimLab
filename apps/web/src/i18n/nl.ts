@@ -7,6 +7,7 @@ import { calendarNl } from "./calendar/nl";
 import { editorsNl } from "./editors/nl";
 import { cargoBikeNl } from "./cargo-bike/nl";
 import { commentsNl } from "./comments/nl";
+import { railGuardNl } from "./rail-guard/nl";
 import { apiTokensNl } from "./api-tokens/nl";
 import { liveNl } from "./live/nl";
 import { saveStatusNl } from "./save-status/nl";
@@ -689,6 +690,7 @@ export const nl: Messages = {
   ...fleetNl,
   ...timetablesNl,
   ...commentsNl,
+  ...railGuardNl,
   ...apiTokensNl,
   ...liveNl,
   ...saveStatusNl,

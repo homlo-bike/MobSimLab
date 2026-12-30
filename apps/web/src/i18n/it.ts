@@ -7,6 +7,7 @@ import { calendarIt } from "./calendar/it";
 import { editorsIt } from "./editors/it";
 import { cargoBikeIt } from "./cargo-bike/it";
 import { commentsIt } from "./comments/it";
+import { railGuardIt } from "./rail-guard/it";
 import { apiTokensIt } from "./api-tokens/it";
 import { liveIt } from "./live/it";
 import { saveStatusIt } from "./save-status/it";
@@ -687,6 +688,7 @@ export const it: Messages = {
   ...fleetIt,
   ...timetablesIt,
   ...commentsIt,
+  ...railGuardIt,
   ...apiTokensIt,
   ...liveIt,
   ...saveStatusIt,

@@ -7,6 +7,7 @@ import { calendarVi } from "./calendar/vi";
 import { editorsVi } from "./editors/vi";
 import { cargoBikeVi } from "./cargo-bike/vi";
 import { commentsVi } from "./comments/vi";
+import { railGuardVi } from "./rail-guard/vi";
 import { apiTokensVi } from "./api-tokens/vi";
 import { liveVi } from "./live/vi";
 import { saveStatusVi } from "./save-status/vi";
@@ -677,6 +678,7 @@ export const vi: Messages = {
   ...fleetVi,
   ...timetablesVi,
   ...commentsVi,
+  ...railGuardVi,
   ...apiTokensVi,
   ...liveVi,
   ...saveStatusVi,

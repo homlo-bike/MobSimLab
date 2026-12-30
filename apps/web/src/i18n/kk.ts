@@ -7,6 +7,7 @@ import { calendarKk } from "./calendar/kk";
 import { editorsKk } from "./editors/kk";
 import { cargoBikeKk } from "./cargo-bike/kk";
 import { commentsKk } from "./comments/kk";
+import { railGuardKk } from "./rail-guard/kk";
 import { apiTokensKk } from "./api-tokens/kk";
 import { liveKk } from "./live/kk";
 import { saveStatusKk } from "./save-status/kk";
@@ -684,6 +685,7 @@ export const kk: Messages = {
   ...fleetKk,
   ...timetablesKk,
   ...commentsKk,
+  ...railGuardKk,
   ...apiTokensKk,
   ...liveKk,
   ...saveStatusKk,

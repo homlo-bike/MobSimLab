@@ -7,6 +7,7 @@ import { calendarSw } from "./calendar/sw";
 import { editorsSw } from "./editors/sw";
 import { cargoBikeSw } from "./cargo-bike/sw";
 import { commentsSw } from "./comments/sw";
+import { railGuardSw } from "./rail-guard/sw";
 import { apiTokensSw } from "./api-tokens/sw";
 import { liveSw } from "./live/sw";
 import { saveStatusSw } from "./save-status/sw";
@@ -683,6 +684,7 @@ export const sw: Messages = {
   ...fleetSw,
   ...timetablesSw,
   ...commentsSw,
+  ...railGuardSw,
   ...apiTokensSw,
   ...liveSw,
   ...saveStatusSw,

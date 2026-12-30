@@ -2651,6 +2651,40 @@ Body (JSON):
 
 Answer `200` (application/json): OK.
 
+### `GET /api/projects/{id}/agent-rail-guard`
+
+The project's guard rules for agents' railway saves
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
+### `PUT /api/projects/{id}/agent-rail-guard`
+
+Set the project's guard rules for agents' railway saves (Owners)
+
+Body: `{ protectedTracks, maxSwitchMoveM, cooldownMin }`: tracks agents may not change, the most one agent save may move a switch (m) and the minutes after a person's railway save during which agents may not save the railway. An empty list or null turns that rule off.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `protectedTracks` | integer[] | yes |  |
+| `maxSwitchMoveM` | number \\| null | yes |  |
+| `cooldownMin` | integer \\| null | yes |  |
+
+Answer `200` (application/json): OK.
+
 ### `POST /api/projects/{id}/archive`
 
 Archive a project for everyone
