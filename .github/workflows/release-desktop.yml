@@ -91,15 +91,13 @@ jobs:
     name: Desktop ${{ matrix.name }}
     needs: app
     runs-on: ${{ matrix.runner }}
-    permissions:
-      contents: write
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: Linux, runner: ubuntu-24.04, conda: "postgresql=18 postgis=3.7 osmium-tool osm2pgsql" }
-          - { name: macOS, runner: macos-15, conda: "postgresql=18 postgis=3.7 osmium-tool osm2pgsql" }
-          - { name: Windows, runner: windows-2022, conda: "osmium-tool osm2pgsql postgresql" }
+          - { name: Linux, runner: ubuntu-24.04, lock: linux-64 }
+          - { name: macOS, runner: macos-15, lock: osx-arm64 }
+          - { name: Windows, runner: windows-2022, lock: win-64 }
     defaults:
       run:
         shell: bash
@@ -139,15 +137,16 @@ jobs:
       # is exactly as long as that placeholder; otherwise it looks in the install folder itself, which does not exist
       # on the user's computer ("postgres.bki does not exist"). So on Linux and macOS the environment is installed in a
       # 255-character folder and then moved; pg_config checks that PostgreSQL follows the move.
+      # From the lock files (desktop/conda/lock.sh): the same packages on every build, each checked by SHA-256.
       - name: PostgreSQL with PostGIS (Linux, macOS) and the OpenStreetMap tools, from conda-forge
         run: |
           set -euo pipefail
           if [ "$RUNNER_OS" = Windows ]; then
-            "$MAMBA_EXE" create -y -p desktop/runtime/conda -c conda-forge --override-channels ${{ matrix.conda }}
+            "$MAMBA_EXE" create -y -p desktop/runtime/conda -f desktop/conda/${{ matrix.lock }}.lock
           else
             base="$RUNNER_TEMP/conda"
             prefix="$base/$(printf '%*s' $((255 - ${#base} - 1)) '' | tr ' ' _)"
-            "$MAMBA_EXE" create -y -p "$prefix" -c conda-forge --override-channels ${{ matrix.conda }}
+            "$MAMBA_EXE" create -y -p "$prefix" -f desktop/conda/${{ matrix.lock }}.lock
             mkdir -p desktop/runtime
             mv "$prefix" desktop/runtime/conda
             rm -rf "$base"
@@ -175,26 +174,31 @@ jobs:
           fi
           rm -rf desktop/runtime/conda/{include,man,share/doc,share/man,share/info,conda-meta/*.json.bak}
           rm -rf desktop/runtime/conda/Library/{include,share/doc,share/man}
+      # Pinned versions and SHA-256 sums: a release holds what was reviewed. To take newer ones, change both.
       - name: PostgreSQL and PostGIS for Windows
         if: runner.os == 'Windows'
+        env:
+          PG_VERSION: "17.12.0"
+          PG_SHA256: bebadbe868ed53adb1c12033a381e41005915205ea9fedaa2349f5467fa7016b
+          POSTGIS_ZIP: postgis-bundle-pg17-3.7.0x64.zip
+          POSTGIS_SHA256: 719f633cb69fc847edb8caed5bf2e90e6c2c5f41dad198272ab9e1f4aadaeb76
         run: |
           set -euo pipefail
+          # Maven Central and the OSGeo server answer 429 or 500 now and then (release check, 10 Dec): try again.
+          get() { curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 "$@"; }
           maven=https://repo1.maven.org/maven2/io/zonky/test/postgres/embedded-postgres-binaries-windows-amd64
-          v=$(curl -fsSL "$maven/maven-metadata.xml" | grep -o '<version>17\.[0-9.]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
-          echo "PostgreSQL $v (EDB build, packaged by zonky)"
-          curl -fsSLo pg.jar "$maven/$v/embedded-postgres-binaries-windows-amd64-$v.jar"
+          echo "PostgreSQL $PG_VERSION (EDB build, packaged by zonky)"
+          get -o pg.jar "$maven/$PG_VERSION/embedded-postgres-binaries-windows-amd64-$PG_VERSION.jar"
+          echo "$PG_SHA256  pg.jar" | sha256sum -c -
           # The Windows runner has no unzip any more (release 2026.12.3 and 2026.12.4); 7-Zip is part of its image.
           7z x -y -bso0 -bsp0 pg.jar postgres-windows-x86_64.txz
           mkdir -p desktop/runtime/pgsql
           tar -xJf postgres-windows-x86_64.txz -C desktop/runtime/pgsql
           base=https://download.osgeo.org/postgis/windows/pg17
-          # The OSGeo server answers 500 now and then (release check, 10 Dec): try again before giving up.
-          get() { curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 "$@"; }
-          # The newest PostGIS 3 bundle for PostgreSQL 17 (older ones move to archive/).
-          z=$(get "$base/" | grep -oE 'postgis-bundle-pg17-3\.[0-9]+\.[0-9]+x64\.zip' | sort -uV | tail -1 || true)
-          [ -n "$z" ] || { echo "no PostGIS bundle listed at $base/" >&2; get "$base/" | grep -o 'href="[^"]*"' >&2; exit 1; }
-          echo "PostGIS $z"
-          get -o postgis.zip "$base/$z"
+          echo "PostGIS $POSTGIS_ZIP"
+          # A bundle moves to archive/ once a newer one is out.
+          get -o postgis.zip "$base/$POSTGIS_ZIP" || get -o postgis.zip "$base/archive/$POSTGIS_ZIP"
+          echo "$POSTGIS_SHA256  postgis.zip" | sha256sum -c -
           7z x -y -bso0 -bsp0 -opostgis postgis.zip
           src=$(dirname "$(find postgis -maxdepth 3 -type d -name bin | head -1)")
           for d in bin lib share; do cp -r "$src/$d/." "desktop/runtime/pgsql/$d/"; done
@@ -219,12 +223,10 @@ jobs:
         working-directory: desktop
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-          GH_TOKEN: ${{ github.token }}
         run: |
           npx electron-builder --publish never -c.extraMetadata.version="${{ steps.version.outputs.version }}"
           ls -la release
-      - name: Keep the installers (pull request)
-        if: github.event_name == 'pull_request'
+      - name: Keep the installers
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: desktop-${{ matrix.name }}
@@ -237,20 +239,32 @@ jobs:
           if-no-files-found: error
           retention-days: 3
           compression-level: 0
-      - name: Attach the installers to the release
-        if: startsWith(github.ref, 'refs/tags/v')
+
+  # A job of its own, so only a tag run gets a token that can write: pull request runs execute the branch's build
+  # scripts and its npm packages.
+  attach:
+    name: Attach the installers to the release
+    # Also when one platform failed: the others' installers are still attached.
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.release.result == 'success' }}
+    needs: [release, desktop]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { pattern: desktop-*, path: installers, merge-multiple: true }
+      - name: Attach
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          for _ in $(seq 1 60); do gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && break; sleep 10; done
-          cd desktop/release
+          cd installers
           shopt -s nullglob
           files=(MobSimLab-*.exe MobSimLab-*.dmg MobSimLab-*.AppImage MobSimLab-*.deb MobSimLab-*.rpm)
           [ "${#files[@]}" -gt 0 ] || { echo "no installers" >&2; exit 1; }
           sums=()
           for f in "${files[@]}"; do
-            if command -v sha256sum >/dev/null; then sha256sum "$f" > "$f.sha256"; else shasum -a 256 "$f" > "$f.sha256"; fi
+            sha256sum "$f" > "$f.sha256"
             sums+=("$f.sha256")
           done
           gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber "${files[@]}" "${sums[@]}"

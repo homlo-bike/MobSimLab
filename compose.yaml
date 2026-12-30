@@ -116,6 +116,9 @@ services:
     restart: unless-stopped
     # When the computer is busy, the app gets the CPU first (half the weight of a container's default, 1024).
     cpu_shares: 512
+    # Time to stop its step and settle the run before Docker kills it (Docker's default is 10 s). Keep it above the
+    # worker's STOP_GRACE_S (60 s, jobs/own_process.py), which it gives a slow step before ending it and settling.
+    stop_grace_period: 90s
     deploy:
       resources:
         limits: { cpus: "${MOBSIMLAB_WORKER_CPUS:-4}", memory: "${MOBSIMLAB_WORKER_MEMORY:-8g}" }
@@ -132,6 +135,9 @@ services:
       # A path inside the container, where Docker mounts the secret: keep it as it is.
       POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
     secrets: [db_admin_password]
+    # A stop writes a shutdown checkpoint, which with a large shared_buffers takes longer than Docker's default
+    # 10 s; killed part way, the database recovers on its next start.
+    stop_grace_period: 2m
     # Timing logs (performance plan, Step 0): every statement over 0.5 s, from the API, the worker and agents
     # alike, and every wait for a lock over 1 s, go to the container's log (docker logs postgres). Parameters
     # are left out, since they can carry project data.

@@ -229,10 +229,11 @@ drain_turns() {
   log "checkpoint: $n agent turns still running after $(($(date +%s) - t0)) s; switching"
 }
 
-# Runs deploy/scripts/update, which checks for open runs again just before its switch. Sets next_wait when that
-# check held the switch.
+# Runs deploy/scripts/update for commit $1, the one checked and prebuilt here: a merge that lands meanwhile waits
+# for the next check, rather than being built and switched to unchecked. The update checks for open runs again just
+# before its switch; sets next_wait when that check held the switch.
 run_update() {
-  local cid wcid old
+  local commit=$1 cid wcid old
   cid=$(docker compose ps -q mobsimlab 2>/dev/null)
   old=$([ -n "$cid" ] && docker inspect -f '{{.Config.Image}}' "$cid" 2>/dev/null | tr ':/' '--')
   mkdir -p data/logs
@@ -244,7 +245,7 @@ run_update() {
     start_updating
     drain_turns
   fi
-  MOBSIMLAB_UPDATE_HOLD_FOR_RUNS=1 deploy/scripts/update >/dev/null 2>&1 7>&-
+  MOBSIMLAB_UPDATE_COMMIT="$commit" MOBSIMLAB_UPDATE_HOLD_FOR_RUNS=1 deploy/scripts/update >/dev/null 2>&1 7>&-
   stop_updating
   trap - EXIT
   log "update ended: $(head -1 data/updates/status 2>/dev/null)"
@@ -323,10 +324,10 @@ check() {
     next_wait=$retry_min
   elif [ "$forced" = 1 ]; then
     log "check: built $want, no run open; updating to $want although busy ($busy_why)"
-    run_update
+    run_update "$sha"
   else
     log "check: still quiet after the build ($busy_why); updating to $want"
-    run_update
+    run_update "$sha"
   fi
 }
 

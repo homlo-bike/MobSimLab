@@ -1,0 +1,170 @@
+#!/usr/bin/env bash
+# Tests deploy/scripts/update: whole runs against a throwaway git origin with a stand-in for docker on PATH.
+# Needs only bash, git, flock and GNU coreutils.
+#   deploy/scripts/test-update
+set -euo pipefail
+
+script="$(cd "$(dirname "$0")" && pwd)/update"
+tmp=$(mktemp -d)
+trap 'rm -rf -- "${tmp:?}"' EXIT
+fails=0
+
+# The origin: a release tag, then one commit after it, with a migration. The instance is its checkout.
+git init -q -b main "$tmp/work"
+(
+  cd "$tmp/work"
+  git config user.email test@example.invalid
+  git config user.name test
+  mkdir -p db/migrations deploy/scripts
+  cp "$script" deploy/scripts/update
+  : >compose.yaml
+  echo "select 1;" >db/migrations/0001_first.sql
+  git add -A && git commit -qm one && git tag v2026.1.0
+  echo two >two && git add -A && git commit -qm two
+)
+git clone -q --bare "$tmp/work" "$tmp/origin.git"
+git clone -q "$tmp/origin.git" "$tmp/root"
+sha=$(git -C "$tmp/root" rev-parse --short=7 HEAD)
+build=$(git -C "$tmp/root" describe --tags --always --match 'v*')
+image="mobsimlab:main-$sha"
+previous=mobsimlab:old-0000000
+
+# docker: $STUB/running holds the mobsimlab container's image, $STUB/revision the built image's label, and every
+# call is noted in $STUB/calls.
+mkdir -p "$tmp/bin"
+cat >"$tmp/bin/docker" <<'STUB_DOCKER'
+#!/usr/bin/env bash
+echo "docker $*" >>"$STUB/calls"
+case "$*" in
+  "compose config --services") printf 'mobsimlab\npostgres\n' ;;
+  "compose ps"*) echo cid1 ;;
+  "compose exec"*meta.migration*) cat "$STUB/applied" ;;
+  "compose exec"*pg_dump*)
+    [ -f "$STUB/dump-fails" ] && exit 1
+    echo dump ;;
+  "compose exec"*) cat >/dev/null ;;
+  "compose up"*) echo "${MOBSIMLAB_IMAGE:-}" >"$STUB/running" ;;
+  "image inspect -f {{.Id}} "*) echo "id-${*: -1}" ;;
+  "image inspect -f"*)
+    case "${*: -1}" in
+      mobsimlab:x*) echo older ;;
+      *) cat "$STUB/revision" 2>/dev/null || exit 1 ;;
+    esac ;;
+  build*) echo "$BUILD_NAME" >"$STUB/revision" ;;
+  run*) printf '{"build":"%s"}' "$BUILD_NAME" ;;
+  exec*) printf '{"build":"%s"}' "$BUILD_NAME" ;;
+  "inspect -f {{.Config.Image}} "*) cat "$STUB/running" ;;
+  "inspect -f {{.Image}} "*) echo "id-$(cat "$STUB/running")" ;;
+  "inspect -f {{if .State.Health}}"*)
+    if [ -f "$STUB/unhealthy" ] && [ "$(cat "$STUB/running")" != mobsimlab:old-0000000 ]; then
+      echo unhealthy
+    else
+      echo healthy
+    fi ;;
+  "image ls"*)
+    cat "$STUB/running"
+    for i in 1 2 3; do echo "mobsimlab:x$i-000000$i"; done
+    echo mobsimlab:by-hand ;;
+esac
+STUB_DOCKER
+chmod +x "$tmp/bin/docker"
+# The waits for a healthy container end by the clock, so a short real sleep keeps the loop from spinning.
+real_sleep=$(command -v sleep)
+printf '#!/usr/bin/env bash\nexec %q 0.2\n' "$real_sleep" >"$tmp/bin/sleep"
+chmod +x "$tmp/bin/sleep"
+
+export STUB="$tmp/stub" BUILD_NAME="$build"
+export PATH="$tmp/bin:$PATH"
+export MOBSIMLAB_UPDATE_ROOT="$tmp/root"
+backups="$tmp/root/data/backups"
+
+# A fresh instance running an older image, with the migrations named in $1 applied.
+setup() {
+  rm -rf -- "${STUB:?}" "${tmp:?}/root/data" "${tmp:?}/root/.env"
+  mkdir -p "$STUB" "$backups"
+  echo "MOBSIMLAB_IMAGE=$previous" >"$tmp/root/.env"
+  echo "$previous" >"$STUB/running"
+  printf '%s\n' "$1" >"$STUB/applied"
+}
+# A backup named $1, made $2 days ago.
+old_backup() {
+  echo old >"$backups/$1"
+  touch -d "-$2 days" "$backups/$1"
+}
+# One update. Extra NAME=value arguments are its settings.
+update() { env "$@" bash "$script" >"$tmp/out" 2>&1; }
+update_fails() { ! update "$@"; }
+
+ok() { echo "ok   $1"; }
+bad() {
+  echo "FAIL $1"
+  fails=$((fails + 1))
+  cat "$tmp/out"
+}
+expect() {
+  local what="$1"
+  shift
+  if "$@" >/dev/null 2>&1; then ok "$what"; else bad "$what"; fi
+}
+called() { grep -q -- "$1" "$STUB/calls"; }
+not_called() { ! called "$1"; }
+status_is() { grep -q -- "$1" "$tmp/root/data/updates/status"; }
+env_is() { grep -qx "MOBSIMLAB_IMAGE=$1" "$tmp/root/.env"; }
+count_backups() { [ "$(find "$backups" -name 'mobsimlab-before-*.dump' | wc -l)" = "$1" ]; }
+
+echo "# a new migration: backup, switch, prune"
+setup ""
+for n in 1 2 3; do old_backup "mobsimlab-before-old$n.dump" "$n"; done
+old_backup by-hand.dump 30
+expect "succeeds" update MOBSIMLAB_KEEP_BACKUPS=2 MOBSIMLAB_KEEP_IMAGES=1
+expect "backs up" called pg_dump
+expect "switches .env" env_is "$image"
+expect "status" status_is "succeeded: $image"
+expect "keeps two backups" count_backups 2
+expect "keeps the newer old one" test -f "$backups/mobsimlab-before-old1.dump"
+expect "leaves a backup made by hand" test -f "$backups/by-hand.dump"
+expect "removes images beyond the newest" called "image rm mobsimlab:x2-0000002"
+expect "keeps the newest other image" not_called "image rm mobsimlab:x1-0000001"
+expect "never removes one built by hand" not_called "image rm mobsimlab:by-hand"
+
+echo "# no new migration and a recent backup: none taken"
+setup 0001_first.sql
+old_backup mobsimlab-before-recent.dump 0
+expect "succeeds" update
+expect "no backup" not_called pg_dump
+
+echo "# no new migration but the newest backup is old"
+setup 0001_first.sql
+old_backup mobsimlab-before-old.dump 3
+expect "succeeds" update
+expect "backs up" called pg_dump
+
+echo "# the backup fails: nothing is switched"
+setup ""
+touch "$STUB/dump-fails"
+expect "fails" update_fails
+expect "no switch" not_called "compose up"
+expect "status" status_is "failed while Backing up the database"
+
+echo "# the new image is unhealthy: the old one is put back, nothing deleted"
+setup ""
+touch "$STUB/unhealthy"
+for n in 1 2 3; do old_backup "mobsimlab-before-old$n.dump" "$n"; done
+expect "fails" update_fails MOBSIMLAB_UPDATE_HEALTH_MINUTES=0 MOBSIMLAB_KEEP_BACKUPS=1
+expect ".env goes back" env_is "$previous"
+expect "the old image runs" grep -qx "$previous" "$STUB/running"
+expect "nothing is pruned" count_backups 4
+expect "no image removed" not_called "image rm"
+
+echo "# main moved on after auto-update's check: the named commit is installed"
+git -C "$tmp/work" commit -q --allow-empty -m three
+git -C "$tmp/work" push -q "$tmp/origin.git" main
+setup 0001_first.sql
+expect "succeeds" update MOBSIMLAB_UPDATE_COMMIT="$(git -C "$tmp/root" rev-parse HEAD)"
+expect "installs that commit" env_is "$image"
+
+if [ "$fails" != 0 ]; then
+  echo "$fails failed"
+  exit 1
+fi
+echo "all passed"

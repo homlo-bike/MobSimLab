@@ -42,8 +42,8 @@ export default tseslint.config(
     },
   },
   {
-    // The desktop app's scripts (CI) run in Node.js; its panel page runs in the app's window.
-    files: ["desktop/scripts/**/*.mjs"],
+    // The desktop app's scripts and tests (CI) run in Node.js; its panel page runs in the app's window.
+    files: ["desktop/scripts/**/*.mjs", "desktop/test/**/*.mjs"],
     languageOptions: {
       globals: { process: "readonly", console: "readonly", fetch: "readonly", setTimeout: "readonly" },
     },

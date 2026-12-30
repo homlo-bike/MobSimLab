@@ -168,3 +168,19 @@ def ignores_interrupts(reporter: Any) -> str:
 
 def test_a_signal_to_the_process_group_does_not_stop_the_step() -> None:
     assert run_apart(ignores_interrupts, (), Recorder()) == "done"
+
+
+def test_an_ended_worker_is_noticed_by_its_handle(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Windows keeps naming the first parent after it ended: the parent's handle says it is gone."""
+
+    class Parent:
+        alive = True
+
+        def is_alive(self) -> bool:
+            return self.alive
+
+    parent = Parent()
+    monkeypatch.setattr(own_process.multiprocessing, "parent_process", lambda: parent)
+    assert not own_process._worker_gone(os.getppid())
+    parent.alive = False
+    assert own_process._worker_gone(os.getppid())

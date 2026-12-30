@@ -20,6 +20,7 @@ git init -q -b main "$tmp/work"
   cat >deploy/scripts/update <<'EOF'
 #!/usr/bin/env bash
 echo "update hold-for-runs=${MOBSIMLAB_UPDATE_HOLD_FOR_RUNS:-}" >>"$STUB/calls"
+echo "update commit=${MOBSIMLAB_UPDATE_COMMIT:-}" >>"$STUB/calls"
 [ -e data/updates/UPDATING ] && echo "update while UPDATING" >>"$STUB/calls"
 if [ -f "$STUB/update-holds" ]; then echo "held: 1 runs, 0 imports and 0 background jobs open" >data/updates/status
 else echo "finished main" >data/updates/status; fi
@@ -159,6 +160,7 @@ expect_no_call "no update while a job is active" "^update"
 echo "# the update asks for the check before its switch"
 run_check "$old" "0 0 0 0 0 0"; go
 expect_call "with MOBSIMLAB_UPDATE_HOLD_FOR_RUNS=1" "^update hold-for-runs=1"
+expect_call "names the commit it checked" "^update commit=$new"
 
 echo "# the update holds its switch for a run that opened meanwhile"
 run_check "$old" "0 0 0 0 0 0"; touch "$STUB/update-holds"; go
