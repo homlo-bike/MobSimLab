@@ -17,6 +17,7 @@ import { AgentRefusal } from "./raw";
 import type { RunToolHost } from "./run.tools";
 import type { LiveHub } from "../collab/live.hub";
 import { registerLiveTools } from "./live.tools";
+import { registerWaitTools } from "./wait.tools";
 import type { AgentChatService } from "./chat.service";
 
 /**
@@ -348,6 +349,7 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
       ...(d.live ? { live: d.live } : {}),
       ...(d.chat ? { chat: d.chat } : {}),
     });
+  registerWaitTools(h, { projects: d.projects, ...(d.chat ? { chat: d.chat } : {}) });
   if (d.comments) {
     const comments = d.comments;
     server.registerTool(

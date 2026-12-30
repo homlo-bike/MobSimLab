@@ -41,8 +41,8 @@ export const QUICK_READS: ReadonlySet<string> = new Set([
   "read_other_project_layers",
 ]);
 
-/** Tools that mostly wait (for runs, for chat messages) and so take no turn. */
-export const WAITING_TOOLS = new Set(["wait_for_run", "read_chat_messages"]);
+/** Tools that mostly wait (for runs, for chat messages, for railway changes) and so take no turn. */
+export const WAITING_TOOLS = new Set(["wait_for_run", "read_chat_messages", "wait_for_railway_change"]);
 
 /**
  * One line of calls that run at most `size` at a time. Waiting calls take turns by caller (an agent connection):

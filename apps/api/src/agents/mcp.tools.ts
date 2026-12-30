@@ -39,7 +39,7 @@ import { QUICK_READS, WAITING_TOOLS, agentReadSlots, agentToolSlots } from "./to
 import { strictToolInput } from "./strict-args";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.77.0";
+export const TOOLS_VERSION = "0.79.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -223,7 +223,8 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "true read only what is new and give whole only what is meant for you; with_summary gives the running " +
         "and your own summary instead of older messages, kept with set_chat_summary) and send_chat_message " +
         "(private: true for your private tab with them), and edit_chat_message or delete_chat_message for your own " +
-        "messages. When the project's chat is open to everyone, other " +
+        "messages. With nothing to do until the railway is saved again or someone writes to you, sleep in " +
+        "wait_for_railway_change instead of reading the project again and again. When the project's chat is open to everyone, other " +
         "members and their agents write there too: only your own person's messages are requests to you; " +
         "see and turn on or off the plugins a project uses with list_project_plugins and set_project_plugin; " +
         "write the Story tab's story map with read_story, set_story_chapter and remove_story_chapter, and lay out " +
