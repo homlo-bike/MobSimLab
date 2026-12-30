@@ -52,7 +52,7 @@ const tile = (x: number, y: number, per: number) => {
 };
 
 /** The controller with tiles read from memory, counting reads; each read waits a moment as a database read does. */
-function setup(per = 2000) {
+function setup(per = 2000, make = (x: number, y: number) => tile(x, y, per)) {
   let reads = 0;
   const tiles = new Map<string, string>();
   const streets = {
@@ -61,7 +61,7 @@ function setup(per = 2000) {
       reads++;
       await new Promise((r) => setTimeout(r, 2));
       const k = `${x}/${y}`;
-      if (!tiles.has(k)) tiles.set(k, tile(x, y, per));
+      if (!tiles.has(k)) tiles.set(k, make(x, y));
       return tiles.get(k)!;
     },
   };
@@ -179,6 +179,19 @@ describe("building checks off the main thread", () => {
     };
     expect((await ask(undefined, [long])).truncated).toBe(true);
     expect(reads()).toBe(MAX_TILES);
+  });
+
+  it("reads no more tiles once the thread has ended early", async () => {
+    const { ask, reads } = setup(1, () => "not JSON");
+    const long: ClashItem = {
+      ...line,
+      coords: [
+        [30, 33.5],
+        [42, 33.5],
+      ],
+    };
+    await expect(ask(undefined, [long])).rejects.toThrow(/JSON/);
+    expect(reads()).toBeLessThan(MAX_TILES / 2);
   });
 
   // Node lets a --max-old-space-size of the whole process win over a thread's own limit (the API runs without one).

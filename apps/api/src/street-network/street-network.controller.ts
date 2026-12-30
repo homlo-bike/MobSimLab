@@ -25,13 +25,7 @@ import { NoStoreOnError } from "./no-store-on-error";
 import { EMPTY_OSM_XML, StreetNetworkService, TILE_ZOOM } from "./street-network.service";
 import { type Bbox, MAX_WATER_SPAN_DEG } from "./water";
 import { type ClashItem, clashBody, NEAR_M, tooManyPieces } from "./building-clashes";
-import {
-  type ClashAnswer,
-  ClashStoppedError,
-  ClashTooLargeError,
-  clashKey,
-  startClashThread,
-} from "./clash-runs";
+import { type ClashAnswer, ClashTooLargeError, clashKey, startClashThread } from "./clash-runs";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 import { MapRateLimit } from "../iam/rate-limit.service";
 
@@ -381,7 +375,7 @@ export class StreetNetworkController {
 
   /**
    * Purpose: read the building tiles under the items and check them in a thread of its own (clash-runs.ts), so
-   * the main thread stays free for other requests. Stops reading when `stop` is aborted.
+   * the main thread stays free for other requests. Stops reading when `stop` is aborted or the thread ends early.
    */
   private async workOutClashes(
     items: readonly ClashItem[],
@@ -396,7 +390,9 @@ export class StreetNetworkController {
       const { keys: tiles, truncated } = await thread.tiles();
       // A few tiles at a time: uncached tiles each cost an Overpass request.
       for (let i = 0; i < tiles.length; i += 6) {
-        if (stop.aborted) throw new ClashStoppedError("the building check was stopped");
+        // Stopped, or out of memory or time: no more tiles are read for it, and its turn goes to the next check.
+        const failed = thread.failure();
+        if (failed) throw failed;
         await Promise.all(
           tiles.slice(i, i + 6).map(async (key) => {
             const [x, y] = key.split("/").map(Number) as [number, number];

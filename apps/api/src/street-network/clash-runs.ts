@@ -72,6 +72,8 @@ load(workerData.module).then(
 export interface ClashThread {
   /** The building tiles to read, worked out in the thread. */
   tiles(): Promise<ClashTiles>;
+  /** Why the thread ended before its answer (out of memory, too long, stopped); null while it works. */
+  failure(): Error | null;
   /** Hands the thread one building tile's JSON `{buildings}`. */
   add(tileJson: string): void;
   /** The buildings that meet the items, once every tile was added. */
@@ -149,6 +151,7 @@ export function startClashThread(
   t.on("exit", () => end(new Error("the building check stopped")));
   return {
     tiles: () => tiles,
+    failure: () => failure,
     add: (tileJson) => {
       if (!ended) t.postMessage({ tile: tileJson });
     },

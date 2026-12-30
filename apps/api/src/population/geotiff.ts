@@ -259,7 +259,7 @@ export async function openGeoTiff(read: ByteReader): Promise<GeoTiff> {
   if (offsets.length < perPlane || counts.length < perPlane)
     throw new GeoTiffError("The TIFF chunk index is damaged");
   if (cw * ch * spp * bytesPer > MAX_CHUNK_BYTES || cw * ch > MAX_CHUNK_SAMPLES)
-    throw new GeoTiffError("The TIFF tiles or strips are too large");
+    throw new GeoTiffError("The TIFF tiles or strips are too large; save the file as a tiled GeoTIFF");
 
   /** Rows a chunk holds: strips at the bottom may hold fewer. */
   const rowsIn = (index: number) => (tiled ? ch : Math.min(ch, height - Math.floor(index / across) * ch));

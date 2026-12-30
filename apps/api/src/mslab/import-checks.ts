@@ -5,7 +5,7 @@ import type { z } from "zod";
 import { COMMENT_OBJECT_TYPES, PLACED_OBJECT_TYPES } from "../comments/comments.service";
 import type { Database } from "../db/database";
 import { BUNDLED } from "../plugins/validate";
-import { checkAreaTiles, storedPolygons } from "../projects/area-polygons";
+import { AreaTooLargeError, checkAreaTiles, storedPolygons } from "../projects/area-polygons";
 import { DRAWING_KINDS, isDrawingKind, MAX_DRAWING_BYTES } from "../projects/drawings";
 import { areaRoundDrawing } from "../projects/project-area";
 import { PROJECT_MODES } from "../projects/projects.controller";
@@ -177,14 +177,23 @@ export async function checkImport(db: Database, raw: unknown, scratch: ToolScrat
   // A file saved before projects had drawn polygons carries no area: the box round its drawing, as the
   // project area then was, so the imported project can load its map data straight away.
   const saved = storedPolygons(res.project.areaPolygons);
-  // A file may hold any area: one too large to work with would stop the server each time its project is opened.
+  // Either may be any size, and a project whose area is too large to list its tiles could not be worked with: such an
+  // area in the file is refused; such a box is left out, and the project opens without an area.
   checkAreaTiles(saved);
-  const area = saved.length
-    ? saved
-    : areaRoundDrawing(
-        Object.fromEntries(drawings.map((d) => [d.kind, JSON.parse(d.doc) as unknown])),
-        res.project.areaName ?? res.project.name,
-      );
+  let area = saved;
+  if (!saved.length) {
+    area = areaRoundDrawing(
+      Object.fromEntries(drawings.map((d) => [d.kind, JSON.parse(d.doc) as unknown])),
+      res.project.areaName ?? res.project.name,
+    );
+    try {
+      checkAreaTiles(area);
+    } catch (e) {
+      if (!(e instanceof AreaTooLargeError)) throw e;
+      area = [];
+      skipped.push("the project area: the box round the drawing is too large; draw the area in the project");
+    }
+  }
   return {
     res,
     skipped,
