@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "پرونده GeoTIFF را به‌صورت application/octet-stream بفرستید",
   "api.geodata.send_osm_pbf_file_application": "پرونده .osm.pbf را به‌صورت application/octet-stream بفرستید",
   "api.http.bad_request": "درخواست نادرست",
+  "api.http.busy": "سرور در حال حاضر مشغول است؛ کمی بعد دوباره امتحان کنید",
   "api.http.conflict": "تعارض",
   "api.http.forbidden": "دسترسی ممنوع",
   "api.http.internal": "خطای داخلی سرور",

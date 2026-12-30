@@ -25,6 +25,7 @@ import {
 import { AuditService, projectChain } from "../audit/audit.service";
 import { LiveHub } from "../collab/live.hub";
 import {
+  allowLongStatements,
   DATABASE,
   type Database,
   type InstanceRole,
@@ -260,8 +261,6 @@ export interface ProjectRow {
   archived_at: Date | null;
   owner_id: string;
   owner_name: string | null;
-  member_count: number;
-  thumb: SchematicThumb | null;
   my_role: ProjectRole | null;
 }
 
@@ -427,7 +426,7 @@ export class ProjectsService {
     // token the projects it does not reach. Filtered in the query, before the limit: filtered after it, a session's
     // projects outside the person's 500 newest were left out, and the agent got an empty list.
     const seen = narrowToToken(agentProjectFilter());
-    const rows = await this.baseQuery()
+    const rows = await this.cardQuery()
       .innerJoin("project.member as me", (j) =>
         j.onRef("me.project_id", "=", "p.id").on("me.user_id", "=", actor.userId),
       )
@@ -456,7 +455,7 @@ export class ProjectsService {
     const role = effectiveRole(actor.role, "viewer");
     if (!role) return [];
     const seen = narrowToToken(agentProjectFilter());
-    const rows = await this.baseQuery()
+    const rows = await this.cardQuery()
       .where("p.visibility", "=", "public")
       .where("p.archived_at", "is", null)
       // Held to the agent's and token's projects in the query, before the limit, as in `list`.
@@ -484,8 +483,10 @@ export class ProjectsService {
 
   /** Purpose: one project the caller may read (as a member, or any signed-in person when public). 404 otherwise. */
   async get(actor: ProjectActor, id: string): Promise<ProjectSummary> {
-    const { row, role, viaPublic } = await this.load(actor, id, "read");
-    return this.summary(row, role, viaPublic, actor.role);
+    const { role, viaPublic } = await this.load(actor, id, "read");
+    const card = await this.cardQuery().where("p.id", "=", id).executeTakeFirst();
+    if (!card) throw new NotFoundException("project not found");
+    return this.summary(card, role, viaPublic, actor.role);
   }
 
   /**
@@ -602,6 +603,7 @@ export class ProjectsService {
       .transaction()
       .setIsolationLevel("repeatable read")
       .execute(async (tx) => {
+        await allowLongStatements(tx);
         const { row, viaPublic } = await this.load(actor, id, "read", tx);
         if (viaPublic)
           throw new ForbiddenException("public projects are read-only; ask the owner for access");
@@ -741,7 +743,7 @@ export class ProjectsService {
   async listBin(actor: ProjectActor): Promise<BinnedProject[]> {
     // Held to the agent's and token's projects in the query, before the limit, as in `list`.
     const seen = narrowToToken(agentProjectFilter());
-    const rows = await this.baseQuery(this.db, true)
+    const rows = await this.cardQuery(true)
       .innerJoin("project.member as me", (j) =>
         j.onRef("me.project_id", "=", "p.id").on("me.user_id", "=", actor.userId).on("me.role", "=", "owner"),
       )
@@ -1117,7 +1119,23 @@ export class ProjectsService {
     return this.proposalService.agentProposalPart(actor, id, proposalId, kind);
   }
 
-  /** The projects with their owner and card fields; `binned` selects the ones in the bin instead of the others. */
+  /**
+   * The projects with what a summary shows besides: the member count and the schematic's thumbnail, for which the
+   * database reads the whole schematic. Only for answers that show them.
+   */
+  private cardQuery(binned = false) {
+    return this.baseQuery(this.db, binned).select([
+      sql<number>`(SELECT count(*)::int FROM project.member c WHERE c.project_id = p.id)`.as("member_count"),
+      sql<SchematicThumb | null>`(SELECT d.doc->'thumb' FROM project.drawing d WHERE d.project_id = p.id AND d.kind = 'schematic')`.as(
+        "thumb",
+      ),
+    ]);
+  }
+
+  /**
+   * The projects with their owner; `binned` selects the ones in the bin instead of the others. Every access check
+   * runs it (`load`), so it reads no drawing (code review 2026-12-30, S6).
+   */
   private baseQuery(db: Database = this.db, binned = false) {
     return db
       .selectFrom("project.project as p")
@@ -1141,12 +1159,6 @@ export class ProjectsService {
         "p.archived_at",
         "o.user_id as owner_id",
         "ou.display_name as owner_name",
-        sql<number>`(SELECT count(*)::int FROM project.member c WHERE c.project_id = p.id)`.as(
-          "member_count",
-        ),
-        sql<SchematicThumb | null>`(SELECT d.doc->'thumb' FROM project.drawing d WHERE d.project_id = p.id AND d.kind = 'schematic')`.as(
-          "thumb",
-        ),
       ])
       .where("p.deleted_at", binned ? "is not" : "is", null);
   }

@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "Envía el archivo GeoTIFF como application/octet-stream",
   "api.geodata.send_osm_pbf_file_application": "Envía el archivo .osm.pbf como application/octet-stream",
   "api.http.bad_request": "Solicitud incorrecta",
+  "api.http.busy": "el servidor está ocupado en este momento; inténtalo de nuevo en un momento",
   "api.http.conflict": "Conflicto",
   "api.http.forbidden": "Prohibido",
   "api.http.internal": "Error interno del servidor",

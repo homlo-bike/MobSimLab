@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "请以 application/octet-stream 发送 GeoTIFF 文件",
   "api.geodata.send_osm_pbf_file_application": "请以 application/octet-stream 发送 .osm.pbf 文件",
   "api.http.bad_request": "请求无效",
+  "api.http.busy": "服务器正忙；请稍后再试",
   "api.http.conflict": "冲突",
   "api.http.forbidden": "禁止访问",
   "api.http.internal": "服务器内部错误",

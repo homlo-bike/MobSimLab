@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "Hãy gửi tệp GeoTIFF dưới dạng application/octet-stream",
   "api.geodata.send_osm_pbf_file_application": "Hãy gửi tệp .osm.pbf dưới dạng application/octet-stream",
   "api.http.bad_request": "Yêu cầu không hợp lệ",
+  "api.http.busy": "máy chủ hiện đang bận; hãy thử lại sau giây lát",
   "api.http.conflict": "Xung đột",
   "api.http.forbidden": "Không có quyền",
   "api.http.internal": "Lỗi máy chủ nội bộ",

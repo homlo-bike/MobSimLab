@@ -41,31 +41,64 @@ export const QUICK_READS: ReadonlySet<string> = new Set([
   "read_other_project_layers",
 ]);
 
+/**
+ * Most calls one agent connection may have waiting in a line. An agent that times out and calls again had every
+ * call it gave up on still run before its new ones (code review 2026-12-30, L1).
+ */
+export const MAX_WAITING_CALLS = 16;
+
 /** Tools that mostly wait (for runs, for chat messages, for railway changes) and so take no turn. */
 export const WAITING_TOOLS = new Set(["wait_for_run", "read_chat_messages", "wait_for_railway_change"]);
+
+/** A call refused because its caller already has as many waiting as it may. */
+export class SlotsFullError extends Error {
+  constructor(waiting: number) {
+    super(
+      `${waiting} of your calls already wait for their turn; nothing was done. Wait for their answers, then call again`,
+    );
+  }
+}
+
+/** A waiting call: `go` starts it. */
+interface Waiting {
+  go: () => void;
+}
 
 /**
  * One line of calls that run at most `size` at a time. Waiting calls take turns by caller (an agent connection):
  * each caller's calls go in its own order, and the callers in turn, so one agent that sends many calls at once does
- * not make the others wait behind all of them.
+ * not make the others wait behind all of them. `perCaller` is the most of one caller's calls that run at once, and
+ * `maxWaiting` the most that wait; one more is refused with {@link SlotsFullError}.
  */
 export class ToolSlots {
   private running = 0;
   /** Each caller's waiting calls, oldest first; the map's order is the callers' turn order. */
-  private readonly queues = new Map<string, Array<() => void>>();
+  private readonly queues = new Map<string, Waiting[]>();
+  /** How many of each caller's calls run now. */
+  private readonly byCaller = new Map<string, number>();
   /** Whether the call running here holds a slot now, and whose call it is. */
   private readonly held = new AsyncLocalStorage<{ held: boolean; who: string }>();
 
-  constructor(private readonly size = AGENT_TOOL_SLOTS) {}
+  constructor(
+    private readonly size = AGENT_TOOL_SLOTS,
+    private readonly limits: { perCaller?: number; maxWaiting?: number } = {},
+  ) {}
 
-  /** Purpose: run `fn` for caller `who` when a slot is free and it is that caller's turn. Output: its answer. */
-  async run<T>(fn: () => Promise<T>, who = ""): Promise<T> {
-    await this.take(who);
+  /**
+   * Purpose: run `fn` for caller `who` when a slot is free and it is that caller's turn. Inputs: `signal`, aborted
+   * when the caller hangs up: a call still waiting then leaves the line and is never run. Output: its answer.
+   * Throws: SlotsFullError when too many of the caller's calls wait, and the signal's reason after a hang-up.
+   */
+  async run<T>(fn: () => Promise<T>, who = "", signal?: AbortSignal): Promise<T> {
+    signal?.throwIfAborted();
+    if (!this.free(who) && (this.queues.get(who)?.length ?? 0) >= (this.limits.maxWaiting ?? Infinity))
+      throw new SlotsFullError(this.limits.maxWaiting!);
+    await this.take(who, signal);
     const mine = { held: true, who };
     try {
       return await this.held.run(mine, fn);
     } finally {
-      if (mine.held) this.give();
+      if (mine.held) this.give(who);
     }
   }
 
@@ -79,7 +112,7 @@ export class ToolSlots {
     const mine = this.held.getStore();
     if (!mine?.held) return fn();
     mine.held = false;
-    this.give();
+    this.give(mine.who);
     try {
       return await fn();
     } finally {
@@ -88,30 +121,56 @@ export class ToolSlots {
     }
   }
 
-  private async take(who: string): Promise<void> {
-    if (this.running < this.size) {
-      this.running++;
-      return;
-    }
-    await new Promise<void>((go) => {
+  /** Purpose: whether a call of this caller may run now. */
+  private free(who: string): boolean {
+    return this.running < this.size && (this.byCaller.get(who) ?? 0) < (this.limits.perCaller ?? Infinity);
+  }
+
+  private started(who: string): void {
+    this.running++;
+    this.byCaller.set(who, (this.byCaller.get(who) ?? 0) + 1);
+  }
+
+  private async take(who: string, signal?: AbortSignal): Promise<void> {
+    if (this.free(who)) return this.started(who);
+    await new Promise<void>((go, gone) => {
+      const w: Waiting = {
+        go: () => {
+          signal?.removeEventListener("abort", hangUp);
+          go();
+        },
+      };
+      const hangUp = () => {
+        const q = this.queues.get(who)?.filter((x) => x !== w) ?? [];
+        if (q.length) this.queues.set(who, q);
+        else this.queues.delete(who);
+        gone(signal!.reason as Error);
+      };
+      signal?.addEventListener("abort", hangUp, { once: true });
       const q = this.queues.get(who);
-      if (q) q.push(go);
-      else this.queues.set(who, [go]);
+      if (q) q.push(w);
+      else this.queues.set(who, [w]);
     });
   }
 
-  /** Purpose: hand the freed slot to the next caller in turn, who then goes to the back of the turn order. */
-  private give(): void {
-    const first = this.queues.entries().next();
-    if (first.done) {
-      this.running--;
+  /**
+   * Purpose: free a slot of caller `who` and hand it to the next caller in turn that may run another call, who then
+   * goes to the back of the turn order.
+   */
+  private give(who: string): void {
+    this.running--;
+    const left = this.byCaller.get(who)! - 1;
+    if (left) this.byCaller.set(who, left);
+    else this.byCaller.delete(who);
+    for (const [next, q] of this.queues) {
+      if (!this.free(next)) continue;
+      const w = q.shift()!;
+      this.queues.delete(next);
+      if (q.length) this.queues.set(next, q);
+      this.started(next);
+      w.go();
       return;
     }
-    const [who, q] = first.value;
-    const go = q.shift()!;
-    this.queues.delete(who);
-    if (q.length) this.queues.set(who, q);
-    go();
   }
 
   /** Purpose: how many calls wait for a slot, for the logs. */
@@ -123,7 +182,7 @@ export class ToolSlots {
 }
 
 /** The instance's main line of agent tool calls: every tool but the quick reads. */
-export const agentToolSlots = new ToolSlots();
+export const agentToolSlots = new ToolSlots(AGENT_TOOL_SLOTS, { maxWaiting: MAX_WAITING_CALLS });
 
 /** The instance's line of quick reads (QUICK_READS). */
-export const agentReadSlots = new ToolSlots(AGENT_READ_SLOTS);
+export const agentReadSlots = new ToolSlots(AGENT_READ_SLOTS, { maxWaiting: MAX_WAITING_CALLS });

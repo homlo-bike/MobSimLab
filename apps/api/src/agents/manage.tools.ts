@@ -191,6 +191,8 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
     },
     run("project:write", async (a: { project_id: string; name?: string }) => {
       mayCreate();
+      // Not in the line of the page's copies (ProjectsController.copyLine): agents' own line (tool-slots.ts) already
+      // allows only a few calls at once, so both together hold at most 5 of the API's 10 connections.
       return { project: brief(await d.projects.duplicate(as("duplicate_project"), a.project_id, a.name)) };
     }),
   );

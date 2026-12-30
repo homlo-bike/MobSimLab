@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "Stuur het GeoTIFF-bestand als application/octet-stream",
   "api.geodata.send_osm_pbf_file_application": "Stuur het .osm.pbf-bestand als application/octet-stream",
   "api.http.bad_request": "Ongeldig verzoek",
+  "api.http.busy": "de server is nu druk bezet; probeer het zo opnieuw",
   "api.http.conflict": "Conflict",
   "api.http.forbidden": "Geen toegang",
   "api.http.internal": "Interne serverfout",

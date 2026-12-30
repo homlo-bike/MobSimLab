@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "የGeoTIFF ፋይሉን እንደ application/octet-stream ይላኩ",
   "api.geodata.send_osm_pbf_file_application": "የ.osm.pbf ፋይሉን እንደ application/octet-stream ይላኩ",
   "api.http.bad_request": "የተሳሳተ ጥያቄ",
+  "api.http.busy": "አገልጋዩ አሁን ሥራ በዝቶበታል፤ ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ",
   "api.http.conflict": "ግጭት",
   "api.http.forbidden": "የተከለከለ",
   "api.http.internal": "የውስጥ የአገልጋይ ስህተት",

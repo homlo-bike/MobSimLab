@@ -1,4 +1,5 @@
 import { HttpException } from "@nestjs/common";
+import { busyAnswer } from "../db/busy";
 import { withMsg } from "../i18n/api-message.filter";
 
 /**
@@ -7,9 +8,10 @@ import { withMsg } from "../i18n/api-message.filter";
  * message and the message key (`msg`) the app shows in its language.
  */
 export function jobError(
-  e: unknown,
+  error: unknown,
   fallback: string,
 ): { statusCode: number; message: string; msg?: unknown } {
+  const e = busyAnswer(error);
   if (!(e instanceof HttpException)) return { statusCode: 500, message: fallback };
   const r = withMsg(e).getResponse();
   const b = (typeof r === "string" ? { message: r } : r) as { message?: unknown; msg?: unknown };

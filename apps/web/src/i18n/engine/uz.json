@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "GeoTIFF faylini application/octet-stream sifatida yuboring",
   "api.geodata.send_osm_pbf_file_application": ".osm.pbf faylini application/octet-stream sifatida yuboring",
   "api.http.bad_request": "Notoʻgʻri soʻrov",
+  "api.http.busy": "server hozir band; birozdan keyin qayta urinib ko‘ring",
   "api.http.conflict": "Ziddiyat",
   "api.http.forbidden": "Taqiqlangan",
   "api.http.internal": "Serverning ichki xatosi",

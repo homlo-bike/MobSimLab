@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "GeoTIFF فائل application/octet-stream کے طور پر بھیجیں",
   "api.geodata.send_osm_pbf_file_application": ".osm.pbf فائل application/octet-stream کے طور پر بھیجیں",
   "api.http.bad_request": "غلط درخواست",
+  "api.http.busy": "سرور اس وقت مصروف ہے؛ تھوڑی دیر بعد دوبارہ کوشش کریں",
   "api.http.conflict": "تصادم",
   "api.http.forbidden": "ممنوع",
   "api.http.internal": "سرور کی اندرونی خرابی",

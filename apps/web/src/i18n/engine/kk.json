@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "GeoTIFF файлын application/octet-stream ретінде жіберіңіз",
   "api.geodata.send_osm_pbf_file_application": ".osm.pbf файлын application/octet-stream ретінде жіберіңіз",
   "api.http.bad_request": "Қате сұрау",
+  "api.http.busy": "сервер қазір бос емес; сәлден кейін қайталап көріңіз",
   "api.http.conflict": "Қайшылық",
   "api.http.forbidden": "Тыйым салынған",
   "api.http.internal": "Сервердің ішкі қатесі",

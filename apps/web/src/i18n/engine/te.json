@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "GeoTIFF ఫైల్‌ను application/octet-stream గా పంపండి",
   "api.geodata.send_osm_pbf_file_application": ".osm.pbf ఫైల్‌ను application/octet-stream గా పంపండి",
   "api.http.bad_request": "తప్పు అభ్యర్థన",
+  "api.http.busy": "సర్వర్ ప్రస్తుతం బిజీగా ఉంది; కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి",
   "api.http.conflict": "వైరుధ్యం",
   "api.http.forbidden": "నిషేధించబడింది",
   "api.http.internal": "అంతర్గత సర్వర్ లోపం",
