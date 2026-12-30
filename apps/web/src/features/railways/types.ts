@@ -1125,6 +1125,8 @@ export interface CornerCurveFix {
   new_radius_m: number | null;
   new_speed_kmh: number | null;
   reached: boolean;
+  /** Its corner, or a neighbour it needs, stays put: a switch stands on the stretch a change there would reshape. */
+  held_by_switch: boolean;
 }
 
 /** What `RailEngine.cornerMoves` proposes for one track. */

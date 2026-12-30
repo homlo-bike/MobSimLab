@@ -86,7 +86,7 @@ export function registerCurveFixTools(h: RunToolHost, d: CurveFixToolDeps): void
         "named or the curves in a box: the rail engine tries moving each tight curve's corner point and its " +
         "neighbours by at most max_move_m (default 50 m), lowering a neighbour's radius to the target, and raising " +
         "a corner's own radius that is below it, with the railway's own curve fitting, and keeps what lifts the " +
-        "curve without making another curve of the track tighter. Nothing is saved: the answer gives each track's " +
+        "curve without making another curve of the track tighter. A corner stays put where a switch stands on the stretch a change of it would reshape (held_by_switch), and a curve the changes cannot lift to the target is left as it is. Nothing is saved: the answer gives each track's " +
         "tight curves before and after (corner counted from 0 in the track's corner points), the moves and radius " +
         "changes, and ready change_rail_track changes for apply_rail_changes with the railway's version. The target " +
         "speed is target_speed_kmh (at most the mode's design speed) or, by default, the speed each track is " +

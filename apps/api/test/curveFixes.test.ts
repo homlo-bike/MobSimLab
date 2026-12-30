@@ -28,6 +28,7 @@ function track(id: number, over: Partial<TrackCornerMoves> = {}): TrackCornerMov
         new_radius_m: 615.87,
         new_speed_kmh: 120,
         reached: true,
+        held_by_switch: false,
       },
     ],
     moves: [{ corner: 0, from: [36.31, 33.5], to: [36.3101, 33.5002], moved_m: 25 }],
