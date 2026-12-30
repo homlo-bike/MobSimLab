@@ -390,7 +390,10 @@ describe("pins on the Create tab, where an editor's tools take the taps", () => 
     const tool = vi.fn();
     canvas.addEventListener("click", tool);
     // A pin stands at (50, 50) on the canvas, under a basemap label; a station drawn above it can stand there.
-    const above: { layer: { id: string }; properties: Record<string, unknown> }[] = [];
+    const above: {
+      layer: { id: string; type?: string; paint?: unknown };
+      properties: Record<string, unknown>;
+    }[] = [];
     const query = vi.fn((g: [number, number] | [[number, number], [number, number]]) => {
       type P = [number, number];
       const [lo, hi]: [P, P] = typeof g[0] === "number" ? [g as P, g as P] : (g as [P, P]);
@@ -472,6 +475,16 @@ describe("pins on the Create tab, where an editor's tools take the taps", () => 
     await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
     fireEvent.dblClick(canvas, { clientX: 50, clientY: 50 });
     expect(dbl).not.toHaveBeenCalled();
+    // A street line's see-through hit corridors over the pin don't hide it.
+    above.push(
+      { layer: { id: "sl-legs-hit" }, properties: {} },
+      { layer: { id: "sl-fade", type: "line", paint: { "line-opacity": 0 } }, properties: {} },
+    );
+    fireEvent.pointerDown(canvas, { clientX: 50, clientY: 50 });
+    fireEvent.click(canvas, { clientX: 50, clientY: 50 });
+    expect(heading()).toBeTruthy();
+    expect(tool).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     above.push({ layer: { id: "rd-station" }, properties: { ref: 7 } });
     fireEvent.pointerDown(canvas, { clientX: 50, clientY: 50 });
     fireEvent.click(canvas, { clientX: 50, clientY: 50 });

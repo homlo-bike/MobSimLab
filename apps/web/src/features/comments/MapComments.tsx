@@ -50,6 +50,13 @@ export function junctionCommentId(nodes: readonly number[]): string {
 
 const OPEN = "#f59e0b";
 const CLOSED = "#94a3b8";
+/** Purpose: whether a map layer is drawn only to be hit (a `-hit` layer, or one drawn fully see-through). */
+function unseen(layer: { id: string; type: string; paint?: unknown }): boolean {
+  if (layer.id.endsWith("-hit")) return true;
+  const paint = (layer.paint ?? {}) as Record<string, unknown>;
+  return paint[`${layer.type}-opacity`] === 0;
+}
+
 /** How far a press may move and still be a tap, px (MapLibre's own click tolerance). */
 const TAP_TOLERANCE_PX = 3;
 const STREET = "#1d4ed8";
@@ -282,9 +289,13 @@ export function MapComments({
           { point: { x: e.clientX - r.left, y: e.clientY - r.top } },
           touch ? TOUCH_HIT_PX : 0,
         );
-        // Topmost first, leaving out the basemap's own layers (its station names are drawn over the project's).
+        // Topmost first, leaving out the basemap's own layers (its station names are drawn over the project's)
+        // and the editors' unseen hit layers (wide see-through corridors along street lines), which would hide
+        // a pin that shows.
         const base = basemapLayers(map);
-        const top = map.queryRenderedFeatures(touch ? [lo, hi] : lo).find((f) => !base?.has(f.layer.id));
+        const top = map
+          .queryRenderedFeatures(touch ? [lo, hi] : lo)
+          .find((f) => !base?.has(f.layer.id) && !unseen(f.layer));
         return top && (MAP_COMMENT_LAYERS as readonly string[]).includes(top.layer.id) ? top : null;
       };
       const tap = (e: MouseEvent) => {
