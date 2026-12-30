@@ -155,6 +155,8 @@ const STEP_JOIN_MS = 1000;
 const SETTLE_MS = 1500;
 /** A window that is seen loads others' saves at most this often; the latest of a burst loads once. */
 export const REMOTE_EVERY_MS = 10_000;
+/** The longest a window holds edits back while it catches up on others' saves. */
+export const CATCH_UP_MS = 15_000;
 const MAX_STEPS = 100;
 
 /** Wait after the last change before saving, ms. */
@@ -517,17 +519,22 @@ export function useDrawings(
     remoteAt.current.set(kind, now);
     const mine = session.current;
     const { api: client, projectId: pid } = live.current;
-    if (catchUp) {
-      catching.current.add(kind);
-      tick();
-    }
+    let cap: ReturnType<typeof setTimeout> | undefined;
     const caughtUp = () => {
+      clearTimeout(cap);
       if (session.current !== mine || !catching.current.delete(kind)) return;
       if (refused.current.delete(kind)) entry(kind).generation++;
       tick();
       // Saves that came while it loaded.
       if (newer.current.has(kind)) loadRemoteRef.current(kind);
     };
+    if (catchUp) {
+      catching.current.add(kind);
+      // A load that never answers (say after the computer wakes) stops holding edits back after CATCH_UP_MS; a
+      // change made then on the old drawing is refused by the server and the clash banner lets the person choose.
+      cap = setTimeout(caughtUp, CATCH_UP_MS);
+      tick();
+    }
     void client.drawings(pid, kind).then((all) => {
       const d = all[kind];
       const now = entry(kind);

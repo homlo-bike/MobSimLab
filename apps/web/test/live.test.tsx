@@ -429,6 +429,26 @@ describe("drawings someone else saved", () => {
     state.mockRestore();
   });
 
+  it("stop holding edits back once a catch-up load has not answered for 15 s", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    vi.useFakeTimers();
+    const state = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    store.railway = drawing("railway", { stations: ["theirs"] }, 5);
+    act(() => h.result.current.remoteSaved("railway", 5, "Agent"));
+    api.drawings.mockImplementationOnce(() => new Promise(() => {}));
+    state.mockReturnValue("visible");
+    fireEvent(document, new Event("visibilitychange"));
+    expect(h.result.current.catchingUp).toBe(true);
+    await act(() => vi.advanceTimersByTimeAsync(14_000));
+    expect(h.result.current.catchingUp).toBe(true);
+    await act(() => vi.advanceTimersByTimeAsync(1_000));
+    expect(h.result.current.catchingUp).toBe(false);
+    act(() => h.result.current.set("railway", { stations: ["mine"] }));
+    expect(h.result.current.doc("railway")).toEqual({ stations: ["mine"] });
+    state.mockRestore();
+  });
+
   it("load others' saves at most every 10 s in a window left alone, and at once when the person uses it", async () => {
     const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
     const h = await open(api);
