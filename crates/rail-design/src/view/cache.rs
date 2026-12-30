@@ -4,7 +4,7 @@
 
 use super::{level_name, Layers};
 use crate::design::Design;
-use crate::geom::P2;
+use crate::geom::{Sample, P2};
 use serde_json::json;
 use std::collections::HashMap;
 use std::fmt::Write;
@@ -19,25 +19,90 @@ pub struct ViewCache {
     pub(super) proj: Option<crate::proj::LocalTm>,
     /// GeoJSON coordinates text by the fingerprint of the points, and the build that last used it.
     pub(super) coords: HashMap<(u64, u64), (std::rc::Rc<str>, u32)>,
+    /// Whole elements drawn (a track, a switch, a signal): their features and their entry in the view's
+    /// lists, by the fingerprint of everything they are drawn from, and the build that last used them. An
+    /// element that did not change is neither drawn nor written again: after one edit of a national network
+    /// the whole view was written out again from cached coordinates, about 0.5 s (Syria v3552).
+    pub(super) drawn: HashMap<(u64, u64), (std::rc::Rc<Drawn>, u32)>,
     /// Number of the build under way.
     pub(super) build: u32,
 }
 
 impl ViewCache {
-    /// Purpose: start a build: coordinates no feature of the build before used are forgotten.
+    /// Purpose: start a build: coordinates and elements no feature of the build before used are forgotten.
     pub(super) fn begin(&mut self, proj: crate::proj::LocalTm) {
         if self.proj != Some(proj) {
             self.coords.clear();
+            self.drawn.clear();
             self.proj = Some(proj);
         }
         let last = self.build;
         self.coords.retain(|_, v| v.1 == last);
+        self.drawn.retain(|_, v| v.1 == last);
         self.build = last.wrapping_add(1);
     }
 }
 
-/// A fingerprint under way (see [`fingerprint`]).
+/// A map feature as GeoJSON text, with the fingerprint of its text: two features with the same
+/// fingerprint are the same feature (see [`super::ViewSent`]).
+#[derive(Clone)]
+pub struct Feature {
+    pub(super) text: std::rc::Rc<str>,
+    pub(super) fp: (u64, u64),
+}
+
+impl Feature {
+    pub(super) fn new(text: String) -> Self {
+        let fp = text_fingerprint(&text);
+        Self {
+            text: text.into(),
+            fp,
+        }
+    }
+}
+
+/// What an element drew: its features by layer (index in [`super::LAYER_NAMES`]) in the order drawn,
+/// and its entry in one of the view's lists, if it has one.
+#[derive(Default)]
+pub(super) struct Drawn {
+    pub(super) features: Vec<(usize, Feature)>,
+    pub(super) entry: Option<Feature>,
+}
+
+/// A fingerprint under way (see [`fingerprint`]). As a [`std::hash::Hasher`] it takes any value
+/// that can be hashed: enums, ids, flags.
 pub(super) struct Fingerprint(pub(super) u64, pub(super) u64);
+
+impl std::hash::Hasher for Fingerprint {
+    fn finish(&self) -> u64 {
+        self.0 ^ self.1
+    }
+    fn write(&mut self, bytes: &[u8]) {
+        self.add(bytes.len() as u64);
+        let (chunks, rest) = bytes.as_chunks::<8>();
+        for c in chunks {
+            self.add(u64::from_le_bytes(*c));
+        }
+        let mut last = [0u8; 8];
+        last[..rest.len()].copy_from_slice(rest);
+        self.add(u64::from_le_bytes(last));
+    }
+    fn write_u64(&mut self, x: u64) {
+        self.add(x);
+    }
+    fn write_u32(&mut self, x: u32) {
+        self.add(u64::from(x));
+    }
+    fn write_u8(&mut self, x: u8) {
+        self.add(u64::from(x));
+    }
+    fn write_usize(&mut self, x: usize) {
+        self.add(x as u64);
+    }
+    fn write_isize(&mut self, x: isize) {
+        self.add(x as u64);
+    }
+}
 
 impl Fingerprint {
     pub(super) fn new(kind: u64) -> Self {
@@ -59,6 +124,33 @@ impl Fingerprint {
         self.add(p.x.to_bits());
         self.add(p.y.to_bits());
     }
+    pub(super) fn add_f(&mut self, x: f64) {
+        self.add(x.to_bits());
+    }
+    /// Purpose: add samples: every field, so that anything drawn from them is told apart.
+    pub(super) fn add_samples(&mut self, pts: &[Sample]) {
+        self.add(pts.len() as u64);
+        for q in pts {
+            self.add_p(q.p);
+            self.add(q.h.to_bits());
+            self.add(q.k.to_bits());
+            self.add(q.s.to_bits());
+        }
+    }
+    /// Purpose: add any value that can be hashed.
+    pub(super) fn add_h<T: std::hash::Hash + ?Sized>(&mut self, x: &T) {
+        x.hash(self);
+    }
+    pub(super) fn key(&self) -> (u64, u64) {
+        (self.0, self.1)
+    }
+}
+
+/// Purpose: the fingerprint of a text (see [`Feature`]).
+pub(super) fn text_fingerprint(text: &str) -> (u64, u64) {
+    let mut f = Fingerprint::new(TEXT_KIND);
+    std::hash::Hasher::write(&mut f, text.as_bytes());
+    f.key()
 }
 
 /// Purpose: fingerprint of points and how they are drawn (128 bits, so that two different lines
@@ -91,18 +183,98 @@ pub(super) const OFFSET_KIND: u64 = 4;
 pub(super) const BAND_KIND: u64 = 5;
 /// Fingerprint kind of a track's centre samples (see [`Layers::track_centre_text`]).
 pub(super) const TRACK_CENTRE_KIND: u64 = 6;
+/// Fingerprint kind of a feature's or an entry's text.
+pub(super) const TEXT_KIND: u64 = 7;
+/// Fingerprint kinds of the elements drawn whole (see [`ViewCache::drawn`]).
+pub(super) const TRACK_GEO_KIND: u64 = 8;
+pub(super) const TRACK_BODY_KIND: u64 = 9;
+pub(super) const SWITCH_KIND: u64 = 10;
+pub(super) const SIGNAL_KIND: u64 = 11;
+pub(super) const TRACK_ENTRY_KIND: u64 = 12;
+pub(super) const PARAMS_KIND: u64 = 13;
 
-/// Purpose: each track as JSON text for the view's `tracks` member.
+/// Purpose: each track as JSON text for the view's `tracks` member, taken from the cache when
+/// everything it is written from is the same as in the build before.
 /// Inputs: the design and the layers, whose cache gives each track's centre line and lines.
 /// Outputs: one JSON object per track, in the design's order.
-/// Side effects: the cache keeps the coordinates written.
-pub(super) fn tracks(dz: &Design, ly: &mut Layers<'_>) -> Vec<String> {
-    // Each track as JSON text: its centre line and lines in degrees, the most of it, come from the
-    // cache when the track's samples did not change (Damascus, Hijaz: every drag step wrote them all again).
-    let tracks: Vec<String> = dz
-        .tracks
+/// Side effects: the cache keeps the coordinates and the entries written.
+pub(super) fn tracks(dz: &Design, ly: &mut Layers<'_>) -> Vec<Feature> {
+    dz.tracks
         .iter()
-        .map(|g| {
+        .filter_map(|g| {
+            let key = track_entry_fp(dz, ly, g);
+            ly.drawn(key, |ly| Some(track_entry(dz, ly, g)))
+        })
+        .collect()
+}
+
+/// Purpose: the fingerprint of everything a track's entry in the view's `tracks` list is written from.
+fn track_entry_fp(dz: &Design, ly: &mut Layers<'_>, g: &crate::alignment::TrackGeo) -> (u64, u64) {
+    let mut f = Fingerprint::new(TRACK_ENTRY_KIND);
+    let geo = ly.geo_fp(g);
+    let pf = ly.params_fp(dz.track_params(g.id));
+    for x in [geo.0, geo.1, pf.0, pf.1] {
+        f.add(x);
+    }
+    let t = dz.doc_track(g.id);
+    f.add_h(&dz.track_mode(g.id));
+    f.add_h(&(t.map(|t| t.points.len()), t.is_some_and(|t| dz.embedded(t))));
+    f.add(g.curves.len() as u64);
+    for c in &g.curves {
+        f.add_h(&c.pi);
+        f.add_h(&std::mem::discriminant(&c.kind));
+        for x in [
+            c.radius,
+            c.nominal_radius,
+            c.deflection,
+            c.transition,
+            c.speed_kmh,
+            c.cant_mm,
+            c.cant_deficiency_mm,
+            c.s0,
+            c.s1,
+        ] {
+            f.add_f(x);
+        }
+    }
+    f.add_h(&g.pi_of);
+    f.add(g.vert_s.len() as u64);
+    for s in &g.vert_s {
+        f.add_f(*s);
+    }
+    match dz.speeds.get(&g.id) {
+        Some(sp) => {
+            f.add(1);
+            f.add_f(sp.vmax);
+            f.add_f(sp.time_s);
+            for list in [&sp.s, &sp.limit, &sp.v] {
+                f.add(list.len() as u64);
+                for x in list.iter() {
+                    f.add_f(*x);
+                }
+            }
+        }
+        None => f.add(0),
+    }
+    match dz.heights.tracks.get(&g.id) {
+        Some(h) => {
+            f.add(1);
+            for list in [&h.s, &h.ground_smooth, &h.rail, &h.grade_permille] {
+                f.add(list.len() as u64);
+                for x in list.iter() {
+                    f.add_f(*x);
+                }
+            }
+        }
+        None => f.add(0),
+    }
+    f.key()
+}
+
+/// Purpose: a track's entry in the view's `tracks` list, as JSON text.
+fn track_entry(dz: &Design, ly: &mut Layers<'_>, g: &crate::alignment::TrackGeo) -> String {
+    {
+        {
             let centre = ly.track_centre_text(&g.centre, g.length);
             let lines = if g.ntracks == 2 {
                 ly.lines_text(&g.lines)
@@ -163,9 +335,8 @@ pub(super) fn tracks(dz: &Design, ly: &mut Layers<'_>) -> Vec<String> {
             text.push_str(&lines);
             text.push('}');
             text
-        })
-        .collect();
-    tracks
+        }
+    }
 }
 
 /// Purpose: a track's heights from its levels and ramps, relative to street level, as
@@ -194,4 +365,61 @@ fn level_profile(g: &crate::alignment::TrackGeo, p: &crate::params::ModeParams) 
         out.push([r2(z.s1), r2(h1)]);
     }
     out
+}
+
+/// Purpose: the fingerprint of a track's geometry, all the view draws and lists of it but its curves and
+/// the chainages of its points (which only its entry in the view's `tracks` lists; see [`track_entry_fp`]).
+pub(super) fn track_geo(g: &crate::alignment::TrackGeo) -> (u64, u64) {
+    let mut f = Fingerprint::new(TRACK_GEO_KIND);
+    f.add(u64::from(g.id));
+    f.add_f(g.length);
+    f.add(u64::from(g.ntracks));
+    for x in [
+        g.spacing,
+        g.spacing_start,
+        g.spacing_end,
+        g.spread_start,
+        g.spread_end,
+    ] {
+        f.add_f(x);
+    }
+    f.add_samples(&g.centre);
+    f.add(g.lines.len() as u64);
+    for l in &g.lines {
+        f.add_samples(l);
+    }
+    f.add(g.zones.len() as u64);
+    for z in &g.zones {
+        f.add_f(z.s0);
+        f.add_f(z.s1);
+        f.add_h(&z.level);
+        f.add_h(&z.ramp);
+    }
+    f.add(g.ramps.len() as u64);
+    for r in &g.ramps {
+        for x in [r.s0, r.s1, r.dh, r.length, r.gradient_permille] {
+            f.add_f(x);
+        }
+        f.add_h(&r.from);
+        f.add_h(&r.to);
+    }
+    for list in [&g.merged, &g.dropped] {
+        f.add(list.len() as u64);
+        for d in list.iter() {
+            f.add_f(d[0]);
+            f.add_f(d[1]);
+        }
+    }
+    f.key()
+}
+
+/// Purpose: the fingerprint of a mode's design values (all of them: what a feature reads of them is
+/// not listed one by one).
+pub(super) fn params_fp(p: &crate::params::ModeParams) -> (u64, u64) {
+    let mut f = Fingerprint::new(PARAMS_KIND);
+    std::hash::Hasher::write(
+        &mut f,
+        serde_json::to_string(p).unwrap_or_default().as_bytes(),
+    );
+    f.key()
 }

@@ -3,23 +3,24 @@
 
 use super::Layers;
 use crate::design::Design;
-use crate::geom::{with_headings, Sample, P2};
+use crate::geom::{with_headings, P2};
 use crate::model::{Anchor, Level};
 use crate::station::StationGeo;
-use serde_json::{json, Value};
+use serde_json::json;
 
 /// Purpose: draw the stations (`stations`, the design's own or none when only the checks' layers
 /// are made).
 /// Inputs: the design, the layers drawn into and the stations to draw.
-/// Side effects: adds each station's features to the layers, and each station track to `pieces`,
-/// the track pieces drawn later with the tracks.
+/// Side effects: adds each station's features to the layers, then the track pieces of its tracks
+/// (broken third rails where `gaps` says).
 pub(super) fn stations(
     dz: &Design,
     ly: &mut Layers<'_>,
     stations: &[StationGeo],
-    pieces: &mut Vec<(Vec<Sample>, Value)>,
+    gaps: &super::tracks::Gaps,
 ) {
     let net = &dz.network;
+    let mut pieces: Vec<super::tracks::Piece> = Vec::new();
     for (st, doc) in stations.iter().zip(&net.stations) {
         let z = st.level.order();
         let sm = dz.station_mode(doc);
@@ -168,5 +169,9 @@ pub(super) fn stations(
             &st.offset_points(0.0),
             json!({"kind": "station", "z": z, "ref": st.id, "underground": st.level.underground()}),
         );
+    }
+    // The station tracks, after every station, as the tracks layer has always listed them.
+    for (pts, props) in &pieces {
+        super::tracks::draw_piece(ly, pts, props, gaps);
     }
 }

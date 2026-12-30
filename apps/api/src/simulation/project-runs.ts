@@ -32,6 +32,11 @@ import { ProjectRunsData } from "./project-runs/data";
 import { ProjectRunsTables } from "./project-runs/tables";
 import { ProjectRunsExports } from "./project-runs/exports";
 import { ProjectRunsEdits } from "./project-runs/edits";
+import {
+  type CornerMovesAsk,
+  type CornerMovesFound,
+  ProjectRunsCornerMoves,
+} from "./project-runs/corner-moves";
 import { type ExportedFile, type MapViewAsk, type MapView } from "./project-runs/exports";
 import {
   type StreetLineAsk,
@@ -113,6 +118,7 @@ export class ProjectRunsService {
     this.tables = new ProjectRunsTables(projects, runs, plugins, (id) => this.data(id), facts, db, results);
     this.exports = new ProjectRunsExports(projects, runs, plugins, (id) => this.data(id));
     this.edits = new ProjectRunsEdits(projects, runs, plugins, (id) => this.data(id), db, results);
+    this.corners = new ProjectRunsCornerMoves(projects, plugins, (id) => this.data(id));
   }
 
   /** The page's data calls (project-runs/data.ts). */
@@ -123,6 +129,8 @@ export class ProjectRunsService {
   private readonly exports: ProjectRunsExports;
   /** The edits (project-runs/edits.ts). */
   private readonly edits: ProjectRunsEdits;
+  /** The corner moves that lift tight curves (project-runs/corner-moves.ts). */
+  private readonly corners: ProjectRunsCornerMoves;
 
   /** Purpose: the page's data calls for one project (ProjectRunsData.data). */
   private data(projectId: string): DataCall {
@@ -320,8 +328,9 @@ export class ProjectRunsService {
     projectId: string,
     ask: Record<string, unknown> & { action: string },
     baseVersion: number | null,
+    dryRun = false,
   ): Promise<RailwaySaved> {
-    return this.edits.railwayEdit(actor, projectId, ask, baseVersion);
+    return this.edits.railwayEdit(actor, projectId, ask, baseVersion, dryRun);
   }
 
   /** See ProjectRunsEdits.projectScenarios. */
@@ -426,5 +435,14 @@ export class ProjectRunsService {
   /** See ProjectRunsTables.demandRun. */
   demandRun(actor: ProjectActor, projectId: string): Promise<DemandRunBuilt> {
     return this.tables.demandRun(actor, projectId);
+  }
+
+  /** See ProjectRunsCornerMoves.cornerMoves. */
+  railwayCornerMoves(
+    actor: ProjectActor,
+    projectId: string,
+    ask: CornerMovesAsk,
+  ): Promise<CornerMovesFound | null> {
+    return this.corners.cornerMoves(actor, projectId, ask);
   }
 }

@@ -282,6 +282,7 @@
   "rail.alignment.for_storage_track": "खड़ी करने की पटरी",
   "rail.alignment.no_room_to_ease": "{track}: पहले मोड़ से पहले घुमावदार स्टेशन से धीरे-धीरे बाहर निकलने की जगह नहीं है। मोड़ बिंदु को और दूर ले जाएँ।",
   "rail.alignment.radius_below_minimum": "वक्र त्रिज्या {radius}, {what} के लिए न्यूनतम {minimum} से कम है।",
+  "rail.alignment.radius_below_minimum_many": "इस ट्रैक के {count} मोड़ {what} के लिए न्यूनतम {minimum} से कम हैं। सबसे तीखा, {radius}, ट्रेनों को {speed} तक सीमित करता है; वह यहाँ चिह्नित है, और हर मोड़ जानकारी के रूप में सूचीबद्ध है।",
   "rail.alignment.radius_below_minimum_squeezed": "वक्र त्रिज्या {radius}, {what} के लिए न्यूनतम {minimum} से कम है (बिंदुओं के बीच पर्याप्त जगह नहीं)।",
   "rail.alignment.radius_below_recommended": "वक्र त्रिज्या {radius} अनुशंसित {recommended} से कम है; यहाँ ट्रेनें {speed} तक धीमी होती हैं।",
   "rail.alignment.radius_below_recommended_many": "इस ट्रैक के {count} मोड़ अनुशंसित त्रिज्या {recommended} से कम हैं। सबसे तीखा, {radius}, ट्रेनों को {speed} तक धीमा करता है; वह यहाँ चिह्नित है।",

@@ -380,6 +380,10 @@ const CALLS: [string, (s: Svc) => Promise<unknown>][] = [
   ["railwayExisting", (s) => s.railwayExisting(ACTOR, P, { limit: 5 })],
   ["railwayPins", (s) => s.railwayPins(ACTOR, P, { note: "the railway to save, not the saved one" })],
   ["railwayChecks", (s) => s.railwayChecks(ACTOR, P, "stage-2", { from: 0, count: 10 } as never)],
+  [
+    "railwayCornerMoves",
+    (s) => s.railwayCornerMoves(ACTOR, P, { scenario: "stage-2", tracks: [3], max_move_m: 30 }),
+  ],
   ["designChecks", (s) => s.designChecks(ACTOR, P, { parts: ["street"], line: "L1" })],
   ["railwayPublish", (s) => s.railwayPublish(ACTOR, P, VERSION("railway"), "stage-2")],
   ["fileImport", (s) => s.fileImport(ACTOR, P, { kind: "vehicles", file: "abc" })],
@@ -806,6 +810,25 @@ describe("the project runs service's contract with the bundle", () => {
     const r = await service(f).streetLineChange(ACTOR, P, { action: "change", line: "L1" }, null, true);
     expect(r).toMatchObject({ version: VERSION("street-lines"), line: { id: "L1" } });
     expect(f.log.some(([n]) => n === "projects.saveDrawing")).toBe(false);
+  });
+
+  it("checks a railway change on a dry run against the railway as saved now, and saves nothing", async () => {
+    const f = fakes();
+    threads.length = 0;
+    script = (fn, args) => ({
+      ...(answer(fn, args) as object),
+      check: { errors_before: 3, errors_after: 2 },
+    });
+    // An older version than the saved one: a dry run checks on what is saved now instead of refusing.
+    const r = await service(f).railwayEdit(ACTOR, P, { action: "batch" }, VERSION("railway") - 2, true);
+    expect(r).toMatchObject({
+      version: VERSION("railway"),
+      dry_run: true,
+      check: { errors_before: 3, errors_after: 2 },
+    });
+    expect(f.log.some(([n]) => n === "projects.saveDrawing")).toBe(false);
+    expect(threads.map((t) => t.fn)).toEqual(["railwayEdit"]);
+    expect((threads[0]!.args[2] as { check?: boolean }).check).toBe(true);
   });
 
   it("does not save a railway change that changes nothing, nor a publish that failed", async () => {

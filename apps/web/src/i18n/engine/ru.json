@@ -282,6 +282,7 @@
   "rail.alignment.for_storage_track": "отстойный путь",
   "rail.alignment.no_room_to_ease": "{track}: нет места для плавного выхода из станции на кривой до первого поворота. Отодвиньте точку поворота дальше.",
   "rail.alignment.radius_below_minimum": "Радиус кривой {radius} меньше минимального {minimum} ({what}).",
+  "rail.alignment.radius_below_minimum_many": "{count} кривых этого пути имеют радиус меньше минимального {minimum} ({what}). Самая крутая, {radius}, ограничивает поезда до {speed}; она отмечена здесь, а каждая кривая указана как информация.",
   "rail.alignment.radius_below_minimum_squeezed": "Радиус кривой {radius} меньше минимального {minimum} ({what}): между точками недостаточно места.",
   "rail.alignment.radius_below_recommended": "Радиус кривой {radius} меньше рекомендуемого {recommended}; здесь поезда замедляются до {speed}.",
   "rail.alignment.radius_below_recommended_many": "{count} кривых этого пути имеют радиус меньше рекомендуемого {recommended}. Самая крутая, {radius}, замедляет поезда до {speed}; она отмечена здесь.",

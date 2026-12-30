@@ -238,6 +238,7 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
       };
     }
     case "rail.alignment.radius_below_minimum_squeezed":
+    case "rail.alignment.radius_below_minimum_many":
     case "rail.alignment.turn_too_sharp":
     case "rail.alignment.ramps_overlap":
     case "rail.alignment.ramp_not_clear":

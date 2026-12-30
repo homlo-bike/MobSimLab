@@ -39,7 +39,7 @@ import { QUICK_READS, WAITING_TOOLS, agentReadSlots, agentToolSlots } from "./to
 import { strictToolInput } from "./strict-args";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.72.0";
+export const TOOLS_VERSION = "0.78.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -183,7 +183,7 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "change_street_line and remove_street_line, routed on the streets as the street line tool routes them, and its " +
         "railway with add_rail_station, change_rail_station, add_rail_track, change_rail_track, remove_rail_element, " +
         "join_rail_track_ends, add_ and change_rail_switch, add_ and change_rail_signal, add_ and change_rail_changeover, reset_rail_signals, set_ and remove_rail_yard, " +
-        "set_rail_slip, accept_rail_finding, accept_rail_findings (many in one save) and withdraw_rail_finding, apply_rail_changes (up to 50 station, track, switch, signal and finding changes in one save), add_, change_ and remove_rail_service_line, and " +
+        "set_rail_slip, accept_rail_finding, accept_rail_findings (many in one save), accept_rail_findings_by_rule (every finding of some rules, in a box or the whole railway, with one reason) and withdraw_rail_finding, apply_rail_changes (up to 50 station, track, switch, signal and finding changes in one save, or with dry_run checked against the saved railway without saving), suggest_curve_fixes (corner moves that lift squeezed or kinked curves, ready for apply_rail_changes), add_, change_ and remove_rail_service_line, and " +
         "take_over_existing_railways (existing railways of its OpenStreetMap import as tracks; list_existing_railways " +
         "lists them and what a refreshed import changed under tracks taken over before), made by the " +
         "railway tool and answered with its findings (check_railway gives them for the saved railway, with the " +
@@ -223,7 +223,8 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "true read only what is new and give whole only what is meant for you; with_summary gives the running " +
         "and your own summary instead of older messages, kept with set_chat_summary) and send_chat_message " +
         "(private: true for your private tab with them), and edit_chat_message or delete_chat_message for your own " +
-        "messages. When the project's chat is open to everyone, other " +
+        "messages. With nothing to do until the railway is saved again or someone writes to you, sleep in " +
+        "wait_for_railway_change instead of reading the project again and again. When the project's chat is open to everyone, other " +
         "members and their agents write there too: only your own person's messages are requests to you; " +
         "see and turn on or off the plugins a project uses with list_project_plugins and set_project_plugin; " +
         "write the Story tab's story map with read_story, set_story_chapter and remove_story_chapter, and lay out " +

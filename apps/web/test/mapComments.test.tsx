@@ -14,6 +14,7 @@ import {
 } from "../src/features/comments/MapComments";
 import { isOn, ownerOf } from "../src/map/layerStack";
 import { MAP_CURSOR, setMapCursor } from "../src/map/mapCursor";
+import { markBasemap } from "../src/map/mapLayers";
 import { projectElements } from "../src/workspace/PinnedLayers";
 
 afterEach(cleanup);
@@ -375,5 +376,142 @@ describe("a pin's card", () => {
     expect(m.canvas.style.cursor).toBe(MAP_CURSOR.draw);
     setMapCursor(m.map, "rail-tool", "tool", null);
     expect(m.canvas.style.cursor).toBe("");
+  });
+});
+
+describe("pins on the Create tab, where an editor's tools take the taps", () => {
+  /** The map's box and canvas as page elements, with an editor listening to every click as MapLibre tells it. */
+  function editorMap() {
+    const m = fakeMap();
+    const box = document.createElement("div");
+    const canvas = document.createElement("div");
+    box.append(canvas);
+    document.body.append(box);
+    const tool = vi.fn();
+    canvas.addEventListener("click", tool);
+    // A pin stands at (50, 50) on the canvas, under a basemap label; a station drawn above it can stand there.
+    const above: {
+      layer: { id: string; type?: string; paint?: unknown };
+      properties: Record<string, unknown>;
+    }[] = [];
+    const query = vi.fn((g: [number, number] | [[number, number], [number, number]]) => {
+      type P = [number, number];
+      const [lo, hi]: [P, P] = typeof g[0] === "number" ? [g as P, g as P] : (g as [P, P]);
+      const covers = lo[0] - 6 <= 50 && hi[0] + 6 >= 50 && lo[1] - 6 <= 50 && hi[1] + 6 >= 50;
+      return covers
+        ? [
+            { layer: { id: "station-names" }, properties: {} },
+            ...above,
+            { layer: { id: "cm-places-count" }, properties: { type: "map-pin", id: "p1" } },
+            { layer: { id: "cm-places" }, properties: { type: "map-pin", id: "p1" } },
+          ]
+        : [];
+    });
+    Object.assign(m.map, { getStyle: () => ({ sources: {}, layers: [{ id: "station-names" }] }) });
+    markBasemap(m.map);
+    Object.assign(m.map, {
+      getContainer: () => box,
+      getCanvasContainer: () => canvas,
+      queryRenderedFeatures: query,
+    });
+    const dbl = vi.fn();
+    canvas.addEventListener("dblclick", dbl);
+    return { m, box, canvas, tool, dbl, above };
+  }
+  const heading = () => screen.queryByRole("heading", { name: "A bus shelter here?" });
+
+  it("opens a pin that is tapped and keeps the tap from the tool under it", async () => {
+    const api = fakeApi([comment({})]);
+    const { m, canvas, tool, box } = editorMap();
+    render(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <MapComments map={m.map} visible toolsTakeTaps />
+      </CommentsProvider>,
+    );
+    await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
+    // A tap away from the pin is the tool's.
+    fireEvent.pointerDown(canvas, { clientX: 200, clientY: 200 });
+    fireEvent.click(canvas, { clientX: 200, clientY: 200 });
+    expect(tool).toHaveBeenCalledTimes(1);
+    expect(heading()).toBeNull();
+    // A tap on the pin opens it, and the tool never hears of it.
+    fireEvent.pointerDown(canvas, { clientX: 51, clientY: 49 });
+    fireEvent.click(canvas, { clientX: 51, clientY: 49 });
+    expect(heading()).toBeTruthy();
+    expect(tool).toHaveBeenCalledTimes(1);
+    box.remove();
+  });
+
+  it("leaves a pan that ends on a pin, and a tap on a marker drawn above it, to the map", async () => {
+    const api = fakeApi([comment({})]);
+    const { m, canvas, tool, box } = editorMap();
+    render(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <MapComments map={m.map} visible toolsTakeTaps />
+      </CommentsProvider>,
+    );
+    await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
+    fireEvent.pointerDown(canvas, { clientX: 120, clientY: 50 });
+    fireEvent.click(canvas, { clientX: 50, clientY: 50 });
+    expect(heading()).toBeNull();
+    const handle = document.createElement("div");
+    handle.className = "maplibregl-marker";
+    canvas.append(handle);
+    fireEvent.pointerDown(handle, { clientX: 50, clientY: 50 });
+    fireEvent.click(handle, { clientX: 50, clientY: 50 });
+    expect(heading()).toBeNull();
+    expect(tool).toHaveBeenCalledTimes(2);
+    box.remove();
+  });
+
+  it("leaves a pin under a station to the station, and keeps a double tap on a pin from the map", async () => {
+    const api = fakeApi([comment({})]);
+    const { m, canvas, tool, dbl, above, box } = editorMap();
+    render(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <MapComments map={m.map} visible toolsTakeTaps />
+      </CommentsProvider>,
+    );
+    await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
+    fireEvent.dblClick(canvas, { clientX: 50, clientY: 50 });
+    expect(dbl).not.toHaveBeenCalled();
+    // A street line's see-through hit corridors over the pin don't hide it.
+    above.push(
+      { layer: { id: "sl-legs-hit" }, properties: {} },
+      { layer: { id: "sl-fade", type: "line", paint: { "line-opacity": 0 } }, properties: {} },
+    );
+    fireEvent.pointerDown(canvas, { clientX: 50, clientY: 50 });
+    fireEvent.click(canvas, { clientX: 50, clientY: 50 });
+    expect(heading()).toBeTruthy();
+    expect(tool).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    above.push({ layer: { id: "rd-station" }, properties: { ref: 7 } });
+    fireEvent.pointerDown(canvas, { clientX: 50, clientY: 50 });
+    fireEvent.click(canvas, { clientX: 50, clientY: 50 });
+    expect(heading()).toBeNull();
+    expect(tool).toHaveBeenCalledTimes(1);
+    fireEvent.dblClick(canvas, { clientX: 50, clientY: 50 });
+    expect(dbl).toHaveBeenCalledTimes(1);
+    box.remove();
+  });
+
+  it("opens a pin a finger just misses, as far as the editors look for a finger", async () => {
+    const api = fakeApi([comment({})]);
+    const { m, canvas, tool, box } = editorMap();
+    render(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <MapComments map={m.map} visible toolsTakeTaps />
+      </CommentsProvider>,
+    );
+    await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
+    // A mouse 12 px away misses it.
+    fireEvent.pointerDown(canvas, { clientX: 62, clientY: 50, pointerType: "mouse" });
+    fireEvent.click(canvas, { clientX: 62, clientY: 50 });
+    expect(heading()).toBeNull();
+    fireEvent.pointerDown(canvas, { clientX: 62, clientY: 50, pointerType: "touch" });
+    fireEvent.click(canvas, { clientX: 62, clientY: 50 });
+    expect(heading()).toBeTruthy();
+    expect(tool).toHaveBeenCalledTimes(1);
+    box.remove();
   });
 });

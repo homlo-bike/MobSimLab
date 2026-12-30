@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException } from "@nestjs/common";
 import { sql } from "kysely";
 import { recordEdit } from "../agents/edits";
-import { agentAccess, stopIfCallerGone } from "../agents/agent-call";
+import { agentAccess, agentCall, stopIfCallerGone } from "../agents/agent-call";
 import { projectChain } from "../audit/audit.service";
 import type { Database } from "../db/database";
 import { drawing, drawingQuery, type DrawingRow, drawingTextQuery, savedBy } from "./drawing-rows";
@@ -117,6 +117,64 @@ export class ProjectDrawingsService {
         };
     }
     return out;
+  }
+
+  /**
+   * Purpose: the project's own version of one part now and who saved it, without its document or size: cheap
+   * enough to ask every few seconds (wait_for_railway_change). For an agent that proposes its changes, also the
+   * version of the part in its open proposal, when it has one.
+   * Output: version null when the part was never saved.
+   */
+  async drawingHead(
+    actor: ProjectActor,
+    id: string,
+    kind: DrawingKind,
+  ): Promise<{
+    version: number | null;
+    updatedAt?: string;
+    updatedBy?: ProjectDrawing["updatedBy"];
+    proposal?: { id: string; version: number };
+  }> {
+    await this.core.load(actor, id, "read");
+    const call = agentCall();
+    const [r, draft] = await Promise.all([
+      this.core.db
+        .selectFrom("project.drawing as d")
+        .leftJoin("iam.user as du", "du.id", "d.updated_by")
+        .leftJoin("project.drawing_version as dv", (j) =>
+          j
+            .onRef("dv.project_id", "=", "d.project_id")
+            .onRef("dv.kind", "=", "d.kind")
+            .onRef("dv.version", "=", "d.version"),
+        )
+        .select([
+          "d.version",
+          "d.updated_at",
+          "d.updated_by",
+          "du.display_name as updated_by_name",
+          "dv.agent_client",
+          "dv.agent_tool",
+        ])
+        .where("d.project_id", "=", id)
+        .where("d.kind", "=", kind)
+        .executeTakeFirst(),
+      call && agentAccess(id) === "propose"
+        ? this.core.db
+            .selectFrom("agent.proposal as p")
+            .innerJoin("agent.proposal_part as x", "x.proposal_id", "p.id")
+            .select(["p.id", "x.version"])
+            .where("p.connection_id", "=", call.connectionId)
+            .where("p.project_id", "=", id)
+            .where("p.status", "=", "open")
+            .where("x.kind", "=", kind)
+            .executeTakeFirst()
+        : undefined,
+    ]);
+    return {
+      version: r?.version ?? null,
+      ...(r ? { updatedAt: r.updated_at.toISOString(), updatedBy: savedBy(r) } : {}),
+      ...(draft ? { proposal: { id: draft.id, version: draft.version } } : {}),
+    };
   }
 
   /**

@@ -20,6 +20,8 @@ import { ObjectComments, useProjectComments } from "./Comments";
 import { useCommentFocus } from "./focus";
 import { MapToolButton, MapToolGroup } from "../../map/MapTools";
 import { MAP_CURSOR, setMapCursor, useCursorOwner, useMapCursor } from "../../map/mapCursor";
+import { hitBox, TOUCH_HIT_PX } from "../../map/mapPress";
+import { basemapLayers } from "../../map/mapLayers";
 
 /** Map layer ids of the comments placed on the map (layerStack `element:comments`). */
 export const MAP_COMMENT_LAYERS = ["cm-places", "cm-places-count"] as const;
@@ -48,6 +50,15 @@ export function junctionCommentId(nodes: readonly number[]): string {
 
 const OPEN = "#f59e0b";
 const CLOSED = "#94a3b8";
+/** Purpose: whether a map layer is drawn only to be hit (a `-hit` layer, or one drawn fully see-through). */
+function unseen(layer: { id: string; type: string; paint?: unknown }): boolean {
+  if (layer.id.endsWith("-hit")) return true;
+  const paint = (layer.paint ?? {}) as Record<string, unknown>;
+  return paint[`${layer.type}-opacity`] === 0;
+}
+
+/** How far a press may move and still be a tap, px (MapLibre's own click tolerance). */
+const TAP_TOLERANCE_PX = 3;
 const STREET = "#1d4ed8";
 
 /** One object placed on the map with comment threads: a map pin, a street or a junction. */
@@ -159,13 +170,16 @@ type Card = { kind: "object"; type: CommentObjectType; id: string } | { kind: "n
 export function MapComments({
   map,
   visible,
-  clickable = true,
+  toolsTakeTaps = false,
 }: {
   map: MapLibreMap | null;
   /** The Map layers switch: the markers show. */
   visible: boolean;
-  /** Tapping a marker opens it (off where a tool on the map takes the taps). */
-  clickable?: boolean;
+  /**
+   * An editor's tools take the taps on the map (the Create tab): a tap on a marker opens it and is kept from
+   * them, so it does not also add, pick or drop what the tool would there.
+   */
+  toolsTakeTaps?: boolean;
 }) {
   const { t } = useI18n();
   const ctx = useProjectComments();
@@ -231,24 +245,81 @@ export function MapComments({
 
   // Tap a marker to open its threads.
   useEffect(() => {
-    if (!map || !visible || !clickable || !on) return;
-    const open = (e: MapLayerMouseEvent) => {
-      const p = e.features?.[0]?.properties;
+    if (!map || !visible || !on) return;
+    const openProps = (p: Record<string, unknown> | null | undefined) => {
       if (p && typeof p.type === "string" && typeof p.id === "string")
         setCard({ kind: "object", type: p.type as CommentObjectType, id: p.id });
     };
     const enter = () => setMapCursor(map, hoverOwner, "hover", MAP_CURSOR.pointer);
     const leave = () => setMapCursor(map, hoverOwner, "hover", null);
-    map.on("click", "cm-places", open);
     map.on("mouseenter", "cm-places", enter);
     map.on("mouseleave", "cm-places", leave);
-    return () => {
-      map.off("click", "cm-places", open);
-      map.off("mouseenter", "cm-places", enter);
-      map.off("mouseleave", "cm-places", leave);
-      leave();
-    };
-  }, [map, visible, clickable, on, hoverOwner]);
+    const off: (() => void)[] = [
+      () => map.off("mouseenter", "cm-places", enter),
+      () => map.off("mouseleave", "cm-places", leave),
+      leave,
+    ];
+    if (!toolsTakeTaps) {
+      const open = (e: MapLayerMouseEvent) => openProps(e.features?.[0]?.properties);
+      map.on("click", "cm-places", open);
+      off.push(() => map.off("click", "cm-places", open));
+    } else {
+      // The editors listen to every click on the map, and MapLibre tells its listeners in the order they came,
+      // so a marker's own click listener could not keep a tap from them: the tool also acted under the marker.
+      // So the tap is looked at on its way down to the map (capture, on the box around it) and, when a marker is
+      // the topmost thing of the app's there, opens it and goes no further. A station or other tool feature drawn
+      // above the marker keeps the tap, as it is what shows. A finger looks as far as the editors do (TOUCH_HIT_PX).
+      // A press that moved the map (a pan) is no tap, as MapLibre counts it.
+      const box = map.getContainer();
+      const canvas = map.getCanvasContainer();
+      let down: { x: number; y: number; touch: boolean } | null = null;
+      const press = (e: PointerEvent) => {
+        down = { x: e.clientX, y: e.clientY, touch: e.pointerType === "touch" };
+      };
+      /** The marker a tap or double tap is on, or null when it is not (or something of the app's is above it). */
+      const markerAt = (e: MouseEvent) => {
+        const target = e.target;
+        // Taps on the card, the map's buttons and markers drawn as page elements (handles, the new pin) are theirs.
+        if (!(target instanceof Node) || !canvas.contains(target)) return null;
+        if (target instanceof Element && target.closest(".maplibregl-marker")) return null;
+        if (!map.getLayer("cm-places")) return null;
+        const r = canvas.getBoundingClientRect();
+        const touch = (e as PointerEvent).pointerType === "touch" || !!down?.touch;
+        const [lo, hi] = hitBox(
+          { point: { x: e.clientX - r.left, y: e.clientY - r.top } },
+          touch ? TOUCH_HIT_PX : 0,
+        );
+        // Topmost first, leaving out the basemap's own layers (its station names are drawn over the project's)
+        // and the editors' unseen hit layers (wide see-through corridors along street lines), which would hide
+        // a pin that shows.
+        const base = basemapLayers(map);
+        const top = map
+          .queryRenderedFeatures(touch ? [lo, hi] : lo)
+          .find((f) => !base?.has(f.layer.id) && !unseen(f.layer));
+        return top && (MAP_COMMENT_LAYERS as readonly string[]).includes(top.layer.id) ? top : null;
+      };
+      const tap = (e: MouseEvent) => {
+        if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) >= TAP_TOLERANCE_PX) return;
+        const hit = markerAt(e);
+        if (!hit) return;
+        e.stopPropagation();
+        openProps(hit.properties);
+      };
+      // A double tap on a marker opens it twice and is no double tap of the map's (zoom, or the end of a track).
+      const doubleTap = (e: MouseEvent) => {
+        if (markerAt(e)) e.stopPropagation();
+      };
+      box.addEventListener("pointerdown", press, true);
+      box.addEventListener("click", tap, true);
+      box.addEventListener("dblclick", doubleTap, true);
+      off.push(() => {
+        box.removeEventListener("pointerdown", press, true);
+        box.removeEventListener("click", tap, true);
+        box.removeEventListener("dblclick", doubleTap, true);
+      });
+    }
+    return () => off.forEach((f) => f());
+  }, [map, visible, toolsTakeTaps, on, hoverOwner]);
 
   // Dropping a pin: the next tap on the map says where.
   useEffect(() => {

@@ -282,6 +282,7 @@
   "rail.alignment.for_storage_track": "đường ray đỗ tàu",
   "rail.alignment.no_room_to_ease": "{track}: không đủ chỗ để ra dần khỏi ga cong trước khúc cua đầu tiên. Hãy dời điểm cua ra xa hơn.",
   "rail.alignment.radius_below_minimum": "Bán kính đường cong {radius} nhỏ hơn mức tối thiểu {minimum} cho {what}.",
+  "rail.alignment.radius_below_minimum_many": "{count} đường cong của đường này nhỏ hơn mức tối thiểu {minimum} cho {what}. Đường cong gắt nhất, {radius}, giới hạn tàu ở {speed}; nó được đánh dấu tại đây, và từng đường cong được liệt kê dưới dạng thông tin.",
   "rail.alignment.radius_below_minimum_squeezed": "Bán kính đường cong {radius} nhỏ hơn mức tối thiểu {minimum} cho {what} (không đủ chỗ giữa các điểm).",
   "rail.alignment.radius_below_recommended": "Bán kính đường cong {radius} nhỏ hơn mức khuyến nghị {recommended}; tàu phải giảm tốc xuống {speed} tại đây.",
   "rail.alignment.radius_below_recommended_many": "{count} đường cong của đường này có bán kính nhỏ hơn mức khuyến nghị {recommended}. Đường cong gắt nhất, {radius}, làm tàu giảm tốc còn {speed}; nó được đánh dấu tại đây.",
