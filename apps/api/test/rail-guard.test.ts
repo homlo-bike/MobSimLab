@@ -90,6 +90,44 @@ describe("agent railway guard rules", () => {
     expect(railGuardBreaches(g, before, net([track(5)], [...before.switches, sw(3, 5, 900)]))).toEqual([]);
   });
 
+  it("refuses a signal changed on a protected track or its switch, and a yard taking it in or out", () => {
+    const g = { ...NO_RAIL_GUARD, protectedTracks: [1084] };
+    const sig = (id: number, at: unknown, name = "") => ({ id, at, facing: 1, kind: "main", name });
+    const before = {
+      ...net([track(1084), track(5)], [sw(1, 1084, 100), sw(2, 5, 10)]),
+      signals: [
+        sig(1, { type: "track", track: 1084, line: 0, s: 50 }),
+        sig(2, { type: "leg", switch: 1, leg: 1, x: 5 }),
+      ],
+      yards: [{ id: 1, name: "Y", tracks: [5], charging: false, cleaning: false }],
+    };
+    const elsewhere = {
+      ...before,
+      signals: [...before.signals, sig(3, { type: "track", track: 5, line: 0, s: 1 })],
+    };
+    expect(railGuardBreaches(g, before, elsewhere)).toEqual([]);
+    const renamed = {
+      ...before,
+      signals: [before.signals[0], sig(2, { type: "leg", switch: 1, leg: 1, x: 5 }, "S2")],
+    };
+    expect(railGuardBreaches(g, before, renamed)[0]).toMatch(/signal 2 changed/);
+    expect(railGuardBreaches(g, before, { ...before, signals: [before.signals[1]] })[0]).toMatch(
+      /signal 1 removed/,
+    );
+    const yard = { ...before, yards: [{ ...before.yards[0], tracks: [5, 1084] }] };
+    expect(railGuardBreaches(g, before, yard)[0]).toMatch(/yard 1 takes protected tracks in or out/);
+  });
+
+  it("refuses a switch moved without pins onto another existing track, not onto a track new in the save", () => {
+    const g = { ...NO_RAIL_GUARD, maxSwitchMoveM: 50 };
+    const before = net([track(5), track(9)], [sw(1, 5, 100)]);
+    expect(railGuardBreaches(g, before, net([track(5), track(9)], [sw(1, 9, 3000)]))[0]).toMatch(
+      /switch 1 from track 5 to track 9 \(how far cannot be told\)/,
+    );
+    // Track 5 split into 5 and 12: the switch goes with the new half.
+    expect(railGuardBreaches(g, before, net([track(5), track(9), track(12)], [sw(1, 12, 20)]))).toEqual([]);
+  });
+
   it("checks a first save against nothing saved", () => {
     const g = { ...NO_RAIL_GUARD, protectedTracks: [7], maxSwitchMoveM: 10 };
     expect(railGuardBreaches(g, null, net([track(5)], [sw(1, 5, 0)]))).toEqual([]);
