@@ -200,6 +200,7 @@ describe("idle engines and memory (code review 2026-12-30, H5)", () => {
   it("ends the engine unused the longest of the person with the most when memory is short", async () => {
     gateway.limits = { slots: 1, heapMb: 512 };
     gateway.activeMs = 50;
+    gateway.spareMs = 50;
     let short = false;
     gateway.shortOfMemory = () => short;
     const a = await page("ana");
@@ -220,6 +221,20 @@ describe("idle engines and memory (code review 2026-12-30, H5)", () => {
     await until(() => fails.length === 3);
     expect(fails.map((f) => f.id)).toEqual(["a1", "a2", "a3"]);
     expect(fails[0]!.message).toMatch(/free memory/);
+  });
+
+  it("keeps an engine used minutes ago when memory is short: its page may still show what it built", async () => {
+    gateway.limits = { slots: 1, heapMb: 512 };
+    gateway.activeMs = 20;
+    gateway.shortOfMemory = () => true;
+    expect(gateway.spareMs).toBeGreaterThanOrEqual(2 * 60 * 1000);
+    const a = await page("ana");
+    for (let i = 0; i < 4; i++) await idleEngine(a, `a${i}`);
+    expect(threads.filter((t) => t.ended)).toHaveLength(0);
+    // Past a page's worth for each slot the one unused the longest still goes.
+    const b = await page("ben");
+    for (let i = 4; i < MAX_ENGINES + 1; i++) await idleEngine(b, `b${i}`);
+    expect(threads.filter((t) => !t.ended)).toHaveLength(MAX_ENGINES);
   });
 
   it("never keeps more threads than a page's worth for each slot", async () => {

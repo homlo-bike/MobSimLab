@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "Fi fáìlì GeoTIFF ránṣẹ́ gẹ́gẹ́ bí application/octet-stream",
   "api.geodata.send_osm_pbf_file_application": "Fi fáìlì .osm.pbf ránṣẹ́ gẹ́gẹ́ bí application/octet-stream",
   "api.http.bad_request": "Ìbéèrè kò tọ́",
+  "api.http.busy": "sẹ́fà ń ṣiṣẹ́ púpọ̀ lọ́wọ́lọ́wọ́; tún gbìyànjú láìpẹ́",
   "api.http.conflict": "Ìkọlù",
   "api.http.forbidden": "A kọ̀ ọ́",
   "api.http.internal": "Àṣìṣe inú sáfà",

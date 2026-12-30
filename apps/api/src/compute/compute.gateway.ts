@@ -44,6 +44,11 @@ export const MAX_WAITING_MESSAGES = 16;
 export const MAX_QUEUED_PER_USER = 16;
 /** Share of the server's memory past which idle engines are ended to make room; see `makeRoom`. */
 const MEMORY_PRESSURE = 0.7;
+/**
+ * An engine unused for this long may be ended when memory runs short, ms. Not sooner: a page showing what its engine
+ * built (a journey plan, the lanes) is in use while someone reads it, and does not build it again by itself.
+ */
+export const SPARE_MS = 5 * 60 * 1000;
 /** How long the server waits for a page to answer its heartbeat before it closes the connection, ms. */
 export const PING_TIMEOUT_MS = 90_000;
 
@@ -166,6 +171,8 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
   limits: ComputeLimits = computeLimits();
   /** How long an engine counts as working after its last message, ms; tests set their own. */
   activeMs = ACTIVE_MS;
+  /** How long an engine must be unused before memory running short ends it, ms; tests set their own. */
+  spareMs = SPARE_MS;
   /** Whether the API uses so much of its memory that idle engines must go; tests set their own. */
   shortOfMemory = (): boolean => process.memoryUsage.rss() > MEMORY_PRESSURE * this.memory;
   private readonly memory = memoryBytes();
@@ -373,27 +380,38 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
    * Purpose: end idle engines so that another may start or go on. An idle engine holds no slot but keeps its thread
    * and what it built for up to IDLE_MS, so a few people with a few tabs filled the container's memory (code review
    * 2026-12-30, H5). Idle engines stay while there is memory, since a page has to build theirs again; when it runs
-   * short at most twice as many engines as slots stay, and never more than MAX_ENGINES per slot. The person with the
-   * most engines gives up theirs first, the one unused the longest, so nobody's many engines end another's few.
+   * short, those unused for `spareMs` go until twice as many engines as slots are left. Past MAX_ENGINES per slot any
+   * idle one goes. The person with the most engines gives up theirs first, the one unused the longest, so nobody's
+   * many engines end another's few.
    * Inputs: the engine to make room for, new or about to be woken. Output: false when no thread may be added for it.
    */
   private makeRoom(keep: Running): boolean {
     const slots = Math.max(1, this.limits.slots);
-    const most = slots * (this.shortOfMemory() ? 2 : MAX_ENGINES);
     const add = keep.thread ? 0 : 1;
-    if (this.threads.size + add <= most) return true;
+    if (this.shortOfMemory()) this.endIdle(keep, slots * 2 - add, this.spareMs);
+    this.endIdle(keep, slots * MAX_ENGINES - add, 0);
+    return this.threads.size + add <= slots * MAX_ENGINES;
+  }
+
+  /**
+   * Purpose: end idle engines until at most `most` are left (see `makeRoom`).
+   * Inputs: the engine to keep, how many may stay, and how long one must be unused to be ended, ms.
+   */
+  private endIdle(keep: Running, most: number, unusedMs: number): void {
+    if (this.threads.size <= most) return;
     const now = Date.now();
     // One that waits to be woken was asked something: it is not idle.
-    const idle = [...this.threads].filter((e) => e !== keep && !e.waiting.length && !this.isWorking(e, now));
-    const count = new Map<string, number>([[keep.userId, add]]);
+    const idle = [...this.threads].filter(
+      (e) => e !== keep && !e.waiting.length && !this.isWorking(e, now) && now - e.active >= unusedMs,
+    );
+    const count = new Map<string, number>([[keep.userId, keep.thread ? 0 : 1]]);
     for (const e of this.threads) count.set(e.userId, (count.get(e.userId) ?? 0) + 1);
-    while (idle.length && this.threads.size + add > most) {
+    while (idle.length && this.threads.size > most) {
       idle.sort((a, b) => count.get(b.userId)! - count.get(a.userId)! || a.active - b.active);
       const e = idle.shift()!;
       count.set(e.userId, count.get(e.userId)! - 1);
       this.stop(e.socket, e.id, "the calculation was idle and was stopped to free memory on the server");
     }
-    return this.threads.size + add <= slots * MAX_ENGINES;
   }
 
   /** Purpose: whether an engine is working now: a question of its page is unanswered or it talked this recently. */

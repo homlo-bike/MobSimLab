@@ -1,4 +1,7 @@
+import { Controller, Get } from "@nestjs/common";
+import { Test } from "@nestjs/testing";
 import { sql } from "kysely";
+import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   allowLongStatements,
@@ -8,6 +11,9 @@ import {
   LONG_STATEMENT_MS,
   POOL_WAIT_MS,
 } from "../src/db/database";
+import { busyAnswer, DATABASE_BUSY } from "../src/db/busy";
+import { jobError } from "../src/http/job-error";
+import { ApiMessageFilter } from "../src/i18n/api-message.filter";
 import { testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 
@@ -63,6 +69,37 @@ describe("the API's database timeouts", () => {
     expect(await setting(api, "statement_timeout")).toBe(DB_TIMEOUTS.statement_timeout);
   });
 
+  it("are answered 503 with when to try again, not as a fault of the server", async () => {
+    const db = connect({ jobs: "queue", dbPoolMax: 1 }, { ...DB_TIMEOUTS, statement_timeout: 200 });
+    @Controller("t")
+    class Slow {
+      @Get("slow")
+      async slow() {
+        await sql`SELECT pg_sleep(5)`.execute(db);
+      }
+      @Get("wrong")
+      async wrong() {
+        await sql`SELECT 1 / 0`.execute(db);
+      }
+    }
+    const module = await Test.createTestingModule({ controllers: [Slow] }).compile();
+    const app = module.createNestApplication({ logger: false });
+    app.useGlobalFilters(new ApiMessageFilter(app.getHttpAdapter()));
+    await app.init();
+    try {
+      const busy = await request(app.getHttpServer()).get("/t/slow?x=1");
+      expect(busy.status).toBe(503);
+      expect(Number(busy.headers["retry-after"])).toBeGreaterThan(0);
+      expect(busy.body).toMatchObject({ message: DATABASE_BUSY, msg: { key: "api.http.busy" } });
+      // Any other error of the database is still a fault.
+      expect((await request(app.getHttpServer()).get("/t/wrong")).status).toBe(500);
+    } finally {
+      await app.close();
+    }
+    const e: unknown = await sql`SELECT pg_sleep(5)`.execute(db).catch((x: unknown) => x);
+    expect(jobError(e, "failed")).toMatchObject({ statusCode: 503, msg: { key: "api.http.busy" } });
+  });
+
   it("end a wait for a lock, a statement and a transaction left open, and the connection serves the next", async () => {
     const db = connect(
       { jobs: "queue", dbPoolMax: 1 },
@@ -84,7 +121,11 @@ describe("the API's database timeouts", () => {
       await new Promise((r) => setTimeout(r, 900));
       await sql`SELECT 1`.execute(tx);
     });
-    await expect(stuck).rejects.toThrow();
+    const idle: unknown = await stuck.then(
+      () => null,
+      (e: unknown) => e,
+    );
+    expect(busyAnswer(idle), String(idle)).toMatchObject({ message: DATABASE_BUSY });
     expect((await sql<{ one: number }>`SELECT 1 AS one`.execute(db)).rows).toEqual([{ one: 1 }]);
   });
 });

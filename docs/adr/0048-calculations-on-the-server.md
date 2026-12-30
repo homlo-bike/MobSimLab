@@ -28,9 +28,9 @@ client."
    Their interfaces return a value or a promise, so test fakes stay synchronous.
 4. Access: the connection needs a signed-in session with `projects.read`, from an allowed origin. The session is
    checked again every 5 minutes. A page may run at most 8 engines. An engine stops after 30 minutes idle, and all
-   of a page's engines stop when it disconnects. Idle engines are ended sooner when the API uses over 70% of its
-   memory and more than two engines per slot run, or when more than eight per slot run: the person with the most
-   engines gives up the one unused the longest (2026-12-30).
+   of a page's engines stop when it disconnects. Idle engines are ended sooner when more than eight per slot run,
+   and those unused for 5 minutes when the API uses over 70% of its memory and more than two per slot run: the
+   person with the most engines gives up the one unused the longest (2026-12-30).
 5. Plugin code runs in the server's sandboxed tool runner (`POST /api/projects/:id/plugins/:pluginId/run`).
 6. Kept in the page:
    - The static viewer, which has no server.

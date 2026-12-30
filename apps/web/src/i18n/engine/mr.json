@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "GeoTIFF फाइल application/octet-stream म्हणून पाठवा",
   "api.geodata.send_osm_pbf_file_application": ".osm.pbf फाइल application/octet-stream म्हणून पाठवा",
   "api.http.bad_request": "चुकीची विनंती",
+  "api.http.busy": "सर्व्हर सध्या व्यस्त आहे; थोड्या वेळाने पुन्हा प्रयत्न करा",
   "api.http.conflict": "विरोध (Conflict)",
   "api.http.forbidden": "परवानगी नाही",
   "api.http.internal": "अंतर्गत सर्व्हर त्रुटी",

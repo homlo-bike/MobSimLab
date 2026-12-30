@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "GeoTIFF 파일을 application/octet-stream으로 보내세요",
   "api.geodata.send_osm_pbf_file_application": ".osm.pbf 파일을 application/octet-stream으로 보내세요",
   "api.http.bad_request": "잘못된 요청",
+  "api.http.busy": "서버가 지금 바쁩니다. 잠시 후 다시 시도하세요",
   "api.http.conflict": "충돌",
   "api.http.forbidden": "접근 금지",
   "api.http.internal": "내부 서버 오류",

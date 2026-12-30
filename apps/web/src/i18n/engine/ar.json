@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "أرسل ملف GeoTIFF بصيغة application/octet-stream",
   "api.geodata.send_osm_pbf_file_application": "أرسل ملف .osm.pbf بصيغة application/octet-stream",
   "api.http.bad_request": "طلب غير صالح",
+  "api.http.busy": "الخادم مشغول الآن؛ حاول مرة أخرى بعد لحظات",
   "api.http.conflict": "تعارض",
   "api.http.forbidden": "محظور",
   "api.http.internal": "خطأ داخلي في الخادم",

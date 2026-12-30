@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "GeoTIFF கோப்பை application/octet-stream ஆக அனுப்புங்கள்",
   "api.geodata.send_osm_pbf_file_application": ".osm.pbf கோப்பை application/octet-stream ஆக அனுப்புங்கள்",
   "api.http.bad_request": "தவறான கோரிக்கை",
+  "api.http.busy": "சேவையகம் இப்போது பணிமிகுதியில் உள்ளது; சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்",
   "api.http.conflict": "முரண்பாடு",
   "api.http.forbidden": "அனுமதி மறுக்கப்பட்டது",
   "api.http.internal": "உள் சேவையகப் பிழை",

@@ -36,6 +36,7 @@ import {
   whileAnswering,
 } from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
+import { busyAnswer } from "../db/busy";
 import { QUICK_READS, SlotsFullError, WAITING_TOOLS, agentReadSlots, agentToolSlots } from "./tool-slots";
 import { strictToolInput } from "./strict-args";
 
@@ -421,9 +422,11 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
           e instanceof CallerGoneError
         )
           return { content: [{ type: "text", text: e.message }], isError: true };
-        // Refusals of the shared services (not found, role, conflict, run limit, queue down) go to the agent.
-        if (e instanceof HttpException)
-          return { content: [{ type: "text", text: httpMessage(e) }], isError: true };
+        // Refusals of the shared services (not found, role, conflict, run limit, queue down) go to the agent, and
+        // so does a query the database gave up at a timeout.
+        const refused = busyAnswer(e);
+        if (refused instanceof HttpException)
+          return { content: [{ type: "text", text: httpMessage(refused) }], isError: true };
         throw e;
       }
     };

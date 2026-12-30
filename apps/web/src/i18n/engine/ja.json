@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "GeoTIFF ファイルは application/octet-stream として送信してください。",
   "api.geodata.send_osm_pbf_file_application": ".osm.pbf ファイルは application/octet-stream として送信してください。",
   "api.http.bad_request": "不正なリクエスト",
+  "api.http.busy": "サーバーが混み合っています。しばらくしてからもう一度お試しください",
   "api.http.conflict": "競合",
   "api.http.forbidden": "アクセスが拒否されました",
   "api.http.internal": "サーバー内部エラー",

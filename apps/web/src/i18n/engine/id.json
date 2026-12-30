@@ -30,6 +30,7 @@
   "api.geodata.send_geotiff_file_application_octet": "Kirim berkas GeoTIFF sebagai application/octet-stream",
   "api.geodata.send_osm_pbf_file_application": "Kirim berkas .osm.pbf sebagai application/octet-stream",
   "api.http.bad_request": "Permintaan tidak valid",
+  "api.http.busy": "server sedang sibuk; coba lagi sebentar lagi",
   "api.http.conflict": "Konflik",
   "api.http.forbidden": "Akses ditolak",
   "api.http.internal": "Galat server internal",
