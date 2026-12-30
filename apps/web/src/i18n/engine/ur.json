@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "کھڑا کرنے کی پٹری",
   "rail.alignment.no_room_to_ease": "{track}: پہلے موڑ سے پہلے خمیدہ اسٹیشن سے آہستہ نکلنے کی جگہ نہیں۔ موڑ کا نقطہ مزید دور لے جائیں۔",
   "rail.alignment.radius_below_minimum": "موڑ کا رداس {radius}، {what} کے لیے کم از کم {minimum} سے کم ہے۔",
+  "rail.alignment.radius_below_minimum_many": "اس پٹری کے {count} موڑ {what} کے لیے کم از کم {minimum} سے کم ہیں۔ سب سے تنگ، {radius}، ٹرینوں کو {speed} تک محدود کرتا ہے؛ وہ یہاں نشان زد ہے، اور ہر موڑ معلومات کے طور پر درج ہے۔",
   "rail.alignment.radius_below_minimum_squeezed": "موڑ کا رداس {radius}، {what} کے لیے کم از کم {minimum} سے کم ہے (نقاط کے درمیان کافی جگہ نہیں)۔",
   "rail.alignment.radius_below_recommended": "موڑ کا رداس {radius} تجویز کردہ {recommended} سے کم ہے؛ یہاں ٹرینیں {speed} تک سست ہو جاتی ہیں۔",
   "rail.alignment.radius_below_recommended_many": "اس پٹری کے {count} موڑ تجویز کردہ رداس {recommended} سے کم ہیں۔ سب سے تنگ، {radius}، ٹرینوں کو {speed} تک سست کرتا ہے؛ وہ یہاں نشان زد ہے۔",

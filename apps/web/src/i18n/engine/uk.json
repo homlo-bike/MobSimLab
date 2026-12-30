@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "відстійна колія",
   "rail.alignment.no_room_to_ease": "{track}: немає місця для плавного виходу зі станції на кривій до першого повороту. Відсуньте точку повороту далі.",
   "rail.alignment.radius_below_minimum": "Радіус кривої {radius} менший за мінімум {minimum} для: {what}.",
+  "rail.alignment.radius_below_minimum_many": "{count} кривих цієї колії мають радіус, менший за мінімум {minimum} для: {what}. Найкрутіша, {radius}, обмежує поїзди до {speed}; її позначено тут, а кожну криву наведено як інформацію.",
   "rail.alignment.radius_below_minimum_squeezed": "Радіус кривої {radius} менший за мінімум {minimum} для: {what} (між точками недостатньо місця).",
   "rail.alignment.radius_below_recommended": "Радіус кривої {radius} менший за рекомендований {recommended}; поїзди тут сповільнюються до {speed}.",
   "rail.alignment.radius_below_recommended_many": "{count} кривих цієї колії мають радіус, менший за рекомендований {recommended}. Найкрутіша, {radius}, сповільнює поїзди до {speed}; її позначено тут.",

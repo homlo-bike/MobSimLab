@@ -828,6 +828,28 @@
     ],
     "out": { "built": "railwayChecks", "version": 14 }
   },
+  "railwayCornerMoves": {
+    "threads": [
+      {
+        "fn": "railwayCornerMoves",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "scenarios": null
+          },
+          ["cable-car"],
+          { "scenario": "stage-2", "tracks": [3], "max_move_m": 30 }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "built": "railwayCornerMoves", "version": 14 }
+  },
   "designChecks": {
     "threads": [
       {

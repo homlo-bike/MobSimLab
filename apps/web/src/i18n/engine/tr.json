@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "park hattı",
   "rail.alignment.no_room_to_ease": "{track}: ilk kurptan önce kavisli istasyondan yumuşakça çıkmak için yer yok. Kurp noktasını daha uzağa taşıyın.",
   "rail.alignment.radius_below_minimum": "Kurp yarıçapı {radius}, şunun için en küçük değer olan {minimum} altında: {what}.",
+  "rail.alignment.radius_below_minimum_many": "Bu hattın {count} kurbu şunun için en küçük değer olan {minimum} altında: {what}. En dar olanı, {radius}, trenleri {speed} ile sınırlıyor; burada işaretli ve her kurp bilgi olarak listelendi.",
   "rail.alignment.radius_below_minimum_squeezed": "Kurp yarıçapı {radius}, şunun için en küçük değer olan {minimum} altında: {what} (noktalar arasında yeterli yer yok).",
   "rail.alignment.radius_below_recommended": "Kurp yarıçapı {radius}, önerilen {recommended} değerinin altında; trenler burada {speed} hıza yavaşlar.",
   "rail.alignment.radius_below_recommended_many": "Bu hattın {count} kurbu önerilen {recommended} yarıçapın altında. En dar olanı, {radius}, trenleri {speed} hıza düşürüyor; burada işaretli.",

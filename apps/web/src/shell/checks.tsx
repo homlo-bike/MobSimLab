@@ -35,6 +35,8 @@ export interface CheckItem {
   rule?: string;
   /** The planner accepted the finding with a reason: it stays information whatever the rule's setting. */
   accepted?: boolean;
+  /** Counted in a grouped finding (many tight curves of one track are one error): information whatever the rule's setting. */
+  grouped?: boolean;
   /** What to do about it, when the finding itself does not say (one or two sentences). */
   advice?: string;
   /** Changes that mend it (only while its tool is open). */
@@ -188,7 +190,7 @@ export function applyCheckSettings(
     if (!g.items.some((i) => i.rule && settings[i.rule])) return g;
     const items: CheckItem[] = [];
     for (const i of g.items) {
-      const severity = ruledSeverity(i.rule, i.severity, settings, i.accepted);
+      const severity = ruledSeverity(i.rule, i.severity, settings, i.accepted || i.grouped);
       if (severity === null) continue;
       items.push(severity === i.severity ? i : { ...i, severity: severity as CheckSeverity });
     }
