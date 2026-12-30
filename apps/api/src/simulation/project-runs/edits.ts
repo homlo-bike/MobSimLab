@@ -90,7 +90,12 @@ export interface RailwayDone {
   /** New versions made for the stage worked in and the later ones (apps/web/src/features/scenarios/stages.ts). */
   versions?: { list: string; from: number | string; to: number | string; scenarios: string[] }[];
   /** A batch: what each of its changes made, in order (apps/web/src/server/railEdit.ts `RailBatchMade`). */
-  items?: { action: string; made: number | string | null; made_ids?: number[] }[];
+  items?: {
+    action: string;
+    made: number | string | null;
+    made_ids?: number[];
+  }[]; /** A dry run: what the change does to the railway's checks (apps/web/src/server/rail-edit/changeCheck.ts). */
+  check?: Record<string, unknown>;
 }
 
 /** The existing railways on offer to take over (apps/web/src/server/railEdit.ts `RailExisting`). */
@@ -125,6 +130,8 @@ export type RailwaySaved = Omit<RailwayDone, "doc"> & {
   updatedAt: string;
   /** Set when the change changed nothing, so no new version was saved: `version` is the one already saved. */
   unchanged?: boolean;
+  /** Set for a dry run: nothing was saved; `version` is the saved railway the change was checked on. */
+  dry_run?: boolean;
 };
 
 /** The railway's checks with what the railway tool offers to build with (`railEdit.ts` `railwayCheck`). */
@@ -846,6 +853,9 @@ export class ProjectRunsEdits {
    * Inputs: the caller (Owner or Editor, with the agent acting for them), the project, the change, and the version
    * of the railway the caller read (null when none was saved).
    * Output: the saved version, the id made and the railway tool's findings.
+   * `dryRun` makes the change on the railway as saved now (whatever version the caller read), compares the
+   * railway's checks before and after it, and saves nothing; it still takes the project's railway turn, since it
+   * builds the whole railway twice.
    * Throws: the projects service's refusal (404, 403, 409 when someone saved first); 400 when the change could
    * not be made; 429 when another railway change or publication of the project runs (railway-turn.ts); 503 when
    * the bundle is missing.
@@ -855,10 +865,11 @@ export class ProjectRunsEdits {
     projectId: string,
     ask: Record<string, unknown> & { action: string },
     baseVersion: number | null,
+    dryRun = false,
   ): Promise<RailwaySaved> {
     await this.projects.access(actor, projectId, "edit");
-    return oneRailwayWrite(projectId, "a railway change", () =>
-      this.railwayEditNow(actor, projectId, ask, baseVersion),
+    return oneRailwayWrite(projectId, dryRun ? "a railway dry run" : "a railway change", () =>
+      this.railwayEditNow(actor, projectId, ask, baseVersion, dryRun),
     );
   }
 
@@ -868,18 +879,25 @@ export class ProjectRunsEdits {
     projectId: string,
     ask: Record<string, unknown> & { action: string },
     baseVersion: number | null,
+    dryRun = false,
   ): Promise<RailwaySaved> {
-    const all = await this.projects.drawings(actor, projectId, undefined, {
-      kind: "railway",
-      version: baseVersion,
-    });
+    const all = await this.projects.drawings(
+      actor,
+      projectId,
+      undefined,
+      !dryRun ? { kind: "railway", version: baseVersion } : undefined,
+    );
     const have = all.railway?.version ?? null;
-    if (have !== baseVersion) throw savedSince(all.railway);
+    if (!dryRun && have !== baseVersion) throw savedSince(all.railway);
     const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     let done: RailwayDone;
     try {
-      done = await buildInThread<RailwayDone>("railwayEdit", [docs, plugins, ask], this.data(projectId));
+      done = await buildInThread<RailwayDone>(
+        "railwayEdit",
+        [docs, plugins, dryRun ? { ...ask, check: true } : ask],
+        this.data(projectId),
+      );
     } catch (e) {
       if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
@@ -889,6 +907,20 @@ export class ProjectRunsEdits {
     const doc = DRAWING_KINDS.railway.schema.parse(done.doc);
     if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
       throw new BadRequestException("the drawing is too large to save");
+    if (dryRun)
+      return {
+        version: have ?? 0,
+        updatedAt: all.railway?.updatedAt ?? "",
+        dry_run: true,
+        made: done.made,
+        ...(done.made_ids ? { made_ids: done.made_ids } : {}),
+        ...(done.items ? { items: done.items } : {}),
+        summary: done.summary,
+        findings: done.findings,
+        line_problems: done.line_problems,
+        terrain: done.terrain,
+        ...(done.check ? { check: done.check } : {}),
+      };
     // A change that changes nothing saves no new version: a join with no ends to join saved one each time, and
     // every later change had to name it (Syria, 22 Dec 2026).
     const before = all.railway;

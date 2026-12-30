@@ -1475,6 +1475,58 @@ describe("railway tools", () => {
     expect((await read.client.listTools()).tools.map((t) => t.name)).not.toContain("apply_rail_changes");
   });
 
+  it("check many railway changes without saving them (dry run)", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    // A dry run: checked on the railway as saved now (5), whatever version was named; nothing saved.
+    projectRuns.railwayEdit.mockImplementationOnce(
+      async () =>
+        ({
+          version: 5,
+          updatedAt: "2026-12-09T08:00:00.000Z",
+          dry_run: true,
+          made: null,
+          items: [{ action: "change_track", made: 3 }],
+          summary: { stations: 4, tracks: 9, lines: 1, track_km: 12, route_km: 10, errors: 1, warnings: 2 },
+          findings: [],
+          line_problems: [],
+          terrain: null,
+          check: {
+            errors_before: 2,
+            errors_after: 1,
+            adds_no_errors: true,
+            new_errors: [],
+            switches_moved: [],
+          },
+        }) as never,
+    );
+    const changes = [{ tool: "change_rail_track", track: 3, corners: [{ lonlat: [36.3, 33.48] }] }];
+    // An older version than the saved one is fine: a dry run checks on the railway as saved now.
+    const r = await call("apply_rail_changes", {
+      project_id: PROJECT,
+      base_version: 2,
+      dry_run: true,
+      changes,
+    });
+    expect(r.isError).toBe(false);
+    const last = projectRuns.railwayEdit.mock.calls.at(-1)! as unknown[];
+    expect(last[4]).toBe(true);
+    expect(last[2]).toEqual({
+      action: "batch",
+      changes: [{ action: "change_track", track: 3, corners: [{ lonlat: [36.3, 33.48] }] }],
+    });
+    expect(r.json).toMatchObject({
+      saved: false,
+      dry_run: true,
+      checked_on_version: 5,
+      check: { errors_before: 2, errors_after: 1, adds_no_errors: true },
+      changes: [{ change: 1, tool: "change_rail_track", made: 3 }],
+    });
+    expect(r.json.note).toContain("Not saved");
+    // Without dry_run the call saves as before.
+    await call("apply_rail_changes", { project_id: PROJECT, base_version: 5, changes });
+    expect((projectRuns.railwayEdit.mock.calls.at(-1)! as unknown[])[4]).toBe(false);
+  });
+
   it("publish the timetable from the railway version the agent read", async () => {
     const { call, projectRuns } = await connect(["project:write"]);
     const r = await call("publish_rail_timetable", { project_id: PROJECT, base_version: 5 });

@@ -75,6 +75,45 @@ describe("an agent's batch of railway changes", () => {
     expect(batch.doc.tracks.find((t) => t.id === 10)?.name).toBe("Main");
   });
 
+  it("compares the checks before and after when asked to (a dry run), and gives the same railway", async () => {
+    const changes: RailBatchAsk[] = [
+      { action: "add_crossovers", near: [deg(800, 0), deg(800, 5)] },
+      { action: "change_track", track: 10, name: "Main" },
+    ];
+    const plain = await railwayChange(twoTracks(), null, { action: "batch", changes }, heights);
+    const checked = await railwayChange(
+      twoTracks(),
+      null,
+      { action: "batch", changes },
+      heights,
+      undefined,
+      undefined,
+      {
+        check: true,
+      },
+    );
+    expect(plain.check).toBeUndefined();
+    expect(checked.doc).toEqual(plain.doc);
+    expect(checked.check).toMatchObject({
+      errors_after: plain.summary.errors,
+      warnings_after: plain.summary.warnings,
+    });
+    expect(checked.check!.switches_removed).toEqual([]);
+    // Moving a crossover's switches along the track is listed as a switch move.
+    const start = checked.doc;
+    const sw = start.switches[0]!;
+    const moved = await railwayChange(
+      start,
+      null,
+      { action: "batch", changes: [{ action: "change_switch", switch: sw.id, along_m: 40 }] },
+      heights,
+      undefined,
+      undefined,
+      { check: true },
+    );
+    expect(moved.check!.switches_moved.map((m) => m.id)).toContain(sw.id);
+  });
+
   it("starts a railway where its first change does", async () => {
     const changes: RailBatchAsk[] = [
       { action: "add_station", lonlat: deg(0, 0), name: "West", network_mode: "regional_rail" },
