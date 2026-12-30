@@ -54,7 +54,6 @@ export const workspaceUiBn = {
   "checks.acceptAll.reason": "সাধারণ কারণ",
   "checks.acceptAll.all": "সব {count}টি গ্রহণ করুন",
   "checks.acceptAll.inView": "দৃশ্যে থাকা গ্রহণ",
-  "checks.acceptAll.done": "গৃহীত: {count}",
   "checks.acceptAll.noneInView": "এগুলোর কোনোটিই মানচিত্রের দৃশ্যে নেই।",
   "checkRule.stop_spacing": "স্টপের মধ্যে দূরত্ব",
   "checkRule.stop_near_junction": "মোড়ের ঠিক আগে স্টপ",

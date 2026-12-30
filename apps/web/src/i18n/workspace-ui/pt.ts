@@ -55,7 +55,6 @@ export const workspaceUiPt = {
   "checks.acceptAll.reason": "Motivo comum",
   "checks.acceptAll.all": "Aceitar as {count}",
   "checks.acceptAll.inView": "Aceitar na vista",
-  "checks.acceptAll.done": "Aceites: {count}",
   "checks.acceptAll.noneInView": "Nenhuma está na vista do mapa.",
   "checkRule.stop_spacing": "Distância entre paragens",
   "checkRule.stop_near_junction": "Paragem logo antes de um cruzamento",

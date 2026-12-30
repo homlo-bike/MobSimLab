@@ -55,7 +55,6 @@ export const workspaceUiFa = {
   "checks.acceptAll.reason": "دلیل مشترک",
   "checks.acceptAll.all": "پذیرفتن همهٔ {count} مورد",
   "checks.acceptAll.inView": "پذیرفتن در نما",
-  "checks.acceptAll.done": "پذیرفته شد: {count}",
   "checks.acceptAll.noneInView": "هیچ‌کدام در نمای نقشه نیست.",
   "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",
   "checkRule.stop_near_junction": "ایستگاه درست پیش از تقاطع",

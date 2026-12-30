@@ -55,7 +55,6 @@ export const workspaceUiEn = {
   "checks.acceptAll.reason": "Shared reason",
   "checks.acceptAll.all": "Accept all {count}",
   "checks.acceptAll.inView": "Accept in view",
-  "checks.acceptAll.done": "Accepted: {count}",
   "checks.acceptAll.noneInView": "None of them is in the map view.",
   "checkRule.stop_spacing": "Stop spacing",
   "checkRule.stop_near_junction": "Stop just before a junction",

@@ -55,7 +55,6 @@ export const workspaceUiRu = {
   "checks.acceptAll.reason": "Общая причина",
   "checks.acceptAll.all": "Принять все ({count})",
   "checks.acceptAll.inView": "Принять в видимой",
-  "checks.acceptAll.done": "Принято: {count}",
   "checks.acceptAll.noneInView": "Ни одного нет в видимой части карты.",
   "checkRule.stop_spacing": "Расстояние между остановками",
   "checkRule.stop_near_junction": "Остановка прямо перед перекрёстком",

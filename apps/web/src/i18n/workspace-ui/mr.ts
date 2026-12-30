@@ -55,7 +55,6 @@ export const workspaceUiMr = {
   "checks.acceptAll.reason": "सामायिक कारण",
   "checks.acceptAll.all": "सर्व {count} स्वीकारा",
   "checks.acceptAll.inView": "दृश्यातील स्वीकारा",
-  "checks.acceptAll.done": "स्वीकारले: {count}",
   "checks.acceptAll.noneInView": "यापैकी कोणतेही नकाशा दृश्यात नाही.",
   "checkRule.stop_spacing": "थांब्यांमधील अंतर",
   "checkRule.stop_near_junction": "चौकाच्या अगदी आधी थांबा",

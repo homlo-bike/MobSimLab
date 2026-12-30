@@ -55,7 +55,6 @@ export const workspaceUiUk = {
   "checks.acceptAll.reason": "Спільна причина",
   "checks.acceptAll.all": "Прийняти всі ({count})",
   "checks.acceptAll.inView": "Прийняти у видимій",
-  "checks.acceptAll.done": "Прийнято: {count}",
   "checks.acceptAll.noneInView": "Жодного немає у видимій частині мапи.",
   "checkRule.stop_spacing": "Відстань між зупинками",
   "checkRule.stop_near_junction": "Зупинка безпосередньо перед перехрестям",

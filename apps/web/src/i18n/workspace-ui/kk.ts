@@ -55,7 +55,6 @@ export const workspaceUiKk = {
   "checks.acceptAll.reason": "Ортақ себеп",
   "checks.acceptAll.all": "Барлық {count} қабылдау",
   "checks.acceptAll.inView": "Көріністегіні қабылдау",
-  "checks.acceptAll.done": "Қабылданды: {count}",
   "checks.acceptAll.noneInView": "Олардың ешқайсысы карта көрінісінде жоқ.",
   "checkRule.stop_spacing": "Аялдамалар арасындағы қашықтық",
   "checkRule.stop_near_junction": "Қиылыстың алдындағы аялдама",

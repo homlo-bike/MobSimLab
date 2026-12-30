@@ -54,7 +54,6 @@ export const workspaceUiZh = {
   "checks.acceptAll.reason": "共同理由",
   "checks.acceptAll.all": "全部接受（{count}）",
   "checks.acceptAll.inView": "接受视图内",
-  "checks.acceptAll.done": "已接受：{count}",
   "checks.acceptAll.noneInView": "地图视图内没有此类结果。",
   "checkRule.stop_spacing": "站间距",
   "checkRule.stop_near_junction": "站点紧邻前方路口",

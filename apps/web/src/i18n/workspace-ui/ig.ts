@@ -55,7 +55,6 @@ export const workspaceUiIg = {
   "checks.acceptAll.reason": "Ihe kpatara otu",
   "checks.acceptAll.all": "Nabata ha niile {count}",
   "checks.acceptAll.inView": "Nabata n'ihe a na-ahụ",
-  "checks.acceptAll.done": "Anabatara: {count}",
   "checks.acceptAll.noneInView": "Ọ dịghị nke ọ bụla n'ihe a na-ahụ na maapụ.",
   "checkRule.stop_spacing": "Oghere n'etiti ebe nkwụsị",
   "checkRule.stop_near_junction": "Ebe nkwụsị dị nso nkwụkọ ụzọ",

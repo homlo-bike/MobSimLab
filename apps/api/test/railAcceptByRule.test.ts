@@ -1,6 +1,11 @@
 import { ConflictException } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
-import { findingsByRule, registerRailAcceptTools, type RuleFinding } from "../src/agents/rail-accept.tools";
+import {
+  findingsByRule,
+  MAX_ACCEPT_BY_RULE,
+  registerRailAcceptTools,
+  type RuleFinding,
+} from "../src/agents/rail-accept.tools";
 import { RailToolError } from "../src/agents/rail.tools";
 import type { RunToolHost } from "../src/agents/run.tools";
 
@@ -52,14 +57,14 @@ describe("findingsByRule", () => {
 });
 
 /** The tool registered on a fake server, with the railway's checks and edits mocked. */
-function tool(version: number | null = 5) {
+function tool(version: number | null = 5, findings: RuleFinding[] = FINDINGS, terrain: string | null = null) {
   let handler: ((a: Record<string, unknown>) => Promise<unknown>) | null = null;
   const projectRuns = {
     railwayChecks: vi.fn(async () => ({
       summary: {},
-      findings: FINDINGS,
+      findings,
       line_problems: [],
-      terrain: null,
+      terrain,
       catalogue: {},
       version,
     })),
@@ -129,5 +134,15 @@ describe("accept_rail_findings_by_rule", () => {
       RailToolError,
     );
     expect(projectRuns.railwayEdit).not.toHaveBeenCalled();
+  });
+
+  it("refuses more than it accepts in one call, and says when ground heights were missing", async () => {
+    const many = Array.from({ length: MAX_ACCEPT_BY_RULE + 1 }, (_, k) => curve(k + 1, [36.3, 33.5]));
+    const big = tool(5, many);
+    await expect(big.call({ ...base, rules: [REC] })).rejects.toThrow(/5001 findings match, more than 5000/);
+    expect(big.projectRuns.railwayEdit).not.toHaveBeenCalled();
+    const partial = tool(5, FINDINGS, "tiles unavailable");
+    const r = await partial.call({ ...base, rules: [REC], dry_run: true });
+    expect(r.terrain).toMatch(/without ground heights: tiles unavailable; gradient findings may be missing/);
   });
 });

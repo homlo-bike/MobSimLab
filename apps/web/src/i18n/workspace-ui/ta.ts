@@ -57,7 +57,6 @@ export const workspaceUiTa = {
   "checks.acceptAll.reason": "பொதுக் காரணம்",
   "checks.acceptAll.all": "அனைத்து {count}-ஐயும் ஏற்கவும்",
   "checks.acceptAll.inView": "காட்சியில் உள்ளவை ஏற்கவும்",
-  "checks.acceptAll.done": "ஏற்கப்பட்டது: {count}",
   "checks.acceptAll.noneInView": "அவற்றில் எதுவும் வரைபடக் காட்சியில் இல்லை.",
   "checkRule.stop_spacing": "நிறுத்தங்களுக்கு இடையிலான தூரம்",
   "checkRule.stop_near_junction": "சந்திப்புக்கு சற்று முன் நிறுத்தம்",

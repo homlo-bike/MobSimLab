@@ -54,7 +54,6 @@ export const workspaceUiUr = {
   "checks.acceptAll.reason": "مشترکہ وجہ",
   "checks.acceptAll.all": "تمام {count} قبول کریں",
   "checks.acceptAll.inView": "منظر میں قبول کریں",
-  "checks.acceptAll.done": "قبول کیے گئے: {count}",
   "checks.acceptAll.noneInView": "ان میں سے کوئی بھی نقشے کے منظر میں نہیں۔",
   "checkRule.stop_spacing": "اسٹاپوں کا درمیانی فاصلہ",
   "checkRule.stop_near_junction": "چوراہے سے بالکل پہلے اسٹاپ",

@@ -55,7 +55,6 @@ export const workspaceUiNl = {
   "checks.acceptAll.reason": "Gedeelde reden",
   "checks.acceptAll.all": "Alle {count} accepteren",
   "checks.acceptAll.inView": "In beeld accepteren",
-  "checks.acceptAll.done": "Geaccepteerd: {count}",
   "checks.acceptAll.noneInView": "Geen ervan ligt in de kaartweergave.",
   "checkRule.stop_spacing": "Halteafstand",
   "checkRule.stop_near_junction": "Halte vlak voor een kruispunt",

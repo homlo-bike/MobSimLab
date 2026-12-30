@@ -54,7 +54,6 @@ export const workspaceUiYo = {
   "checks.acceptAll.reason": "Ìdí kan náà",
   "checks.acceptAll.all": "Gba gbogbo {count}",
   "checks.acceptAll.inView": "Gba nínú ìwò",
-  "checks.acceptAll.done": "A ti gbà: {count}",
   "checks.acceptAll.noneInView": "Kò sí èyíkéyìí nínú ìwò máàpù.",
   "checkRule.stop_spacing": "Àyè láàrin ibùdó",
   "checkRule.stop_near_junction": "Ibùdó tó súnmọ́ ìkóríta",

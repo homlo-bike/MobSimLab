@@ -55,7 +55,6 @@ export const workspaceUiVi = {
   "checks.acceptAll.reason": "Lý do chung",
   "checks.acceptAll.all": "Chấp nhận cả {count}",
   "checks.acceptAll.inView": "Chấp nhận trong khung",
-  "checks.acceptAll.done": "Đã chấp nhận: {count}",
   "checks.acceptAll.noneInView": "Không có cái nào trong khung bản đồ.",
   "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",
   "checkRule.stop_near_junction": "Điểm dừng ngay trước giao lộ",

@@ -19,13 +19,14 @@ export function AcceptAllForm({
   const { t } = useI18n();
   const id = useId();
   const [reason, setReason] = useState("");
-  // What the last accept did, said under the buttons.
+  // Said under the buttons when nothing was accepted. Once findings are accepted the list shows them as accepted
+  // and this form goes with the finding it was under, so there is nothing to say then.
   const [said, setSaid] = useState<string | null>(null);
   const why = reason.trim();
   const accept = (inView: boolean) => {
     if (!why) return;
     const n = run(why, inView);
-    setSaid(n > 0 ? t("checks.acceptAll.done", { count: formatInt(n) }) : t("checks.acceptAll.noneInView"));
+    setSaid(n > 0 ? null : t("checks.acceptAll.noneInView"));
   };
   return (
     <form

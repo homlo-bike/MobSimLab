@@ -55,7 +55,6 @@ export const workspaceUiEs = {
   "checks.acceptAll.reason": "Motivo común",
   "checks.acceptAll.all": "Aceptar los {count}",
   "checks.acceptAll.inView": "Aceptar en la vista",
-  "checks.acceptAll.done": "Aceptados: {count}",
   "checks.acceptAll.noneInView": "Ninguno está en la vista del mapa.",
   "checkRule.stop_spacing": "Distancia entre paradas",
   "checkRule.stop_near_junction": "Parada justo antes de un cruce",

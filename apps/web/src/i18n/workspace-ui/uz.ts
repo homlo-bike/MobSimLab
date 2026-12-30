@@ -55,7 +55,6 @@ export const workspaceUiUz = {
   "checks.acceptAll.reason": "Umumiy sabab",
   "checks.acceptAll.all": "Barcha {count} tasini qabul qilish",
   "checks.acceptAll.inView": "Ko‘rinishdagini qabul qilish",
-  "checks.acceptAll.done": "Qabul qilindi: {count}",
   "checks.acceptAll.noneInView": "Ularning hech biri xarita ko‘rinishida emas.",
   "checkRule.stop_spacing": "Bekatlar oralig‘i",
   "checkRule.stop_near_junction": "Chorrahadan sal oldin bekat",

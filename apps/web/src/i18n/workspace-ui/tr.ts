@@ -55,7 +55,6 @@ export const workspaceUiTr = {
   "checks.acceptAll.reason": "Ortak gerekçe",
   "checks.acceptAll.all": "{count} bulgunun tümünü kabul et",
   "checks.acceptAll.inView": "Görünümdekileri kabul et",
-  "checks.acceptAll.done": "Kabul edildi: {count}",
   "checks.acceptAll.noneInView": "Hiçbiri harita görünümünde değil.",
   "checkRule.stop_spacing": "Durak aralığı",
   "checkRule.stop_near_junction": "Kavşaktan hemen önce durak",

@@ -55,7 +55,6 @@ export const workspaceUiKo = {
   "checks.acceptAll.reason": "공통 사유",
   "checks.acceptAll.all": "{count}개 모두 승인",
   "checks.acceptAll.inView": "화면 안 승인",
-  "checks.acceptAll.done": "승인됨: {count}",
   "checks.acceptAll.noneInView": "지도 화면 안에 해당 결과가 없습니다.",
   "checkRule.stop_spacing": "정류장 간격",
   "checkRule.stop_near_junction": "교차로 바로 앞 정류장",

@@ -55,7 +55,6 @@ export const workspaceUiPl = {
   "checks.acceptAll.reason": "Wspólny powód",
   "checks.acceptAll.all": "Zaakceptuj wszystkie ({count})",
   "checks.acceptAll.inView": "Akceptuj w widoku",
-  "checks.acceptAll.done": "Zaakceptowano: {count}",
   "checks.acceptAll.noneInView": "Żadne z nich nie jest w widoku mapy.",
   "checkRule.stop_spacing": "Odległość między przystankami",
   "checkRule.stop_near_junction": "Przystanek tuż przed skrzyżowaniem",

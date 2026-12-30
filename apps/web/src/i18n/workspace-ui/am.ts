@@ -54,7 +54,6 @@ export const workspaceUiAm = {
   "checks.acceptAll.reason": "የጋራ ምክንያት",
   "checks.acceptAll.all": "ሁሉንም {count} ተቀበል",
   "checks.acceptAll.inView": "በእይታ ውስጥ ተቀበል",
-  "checks.acceptAll.done": "ተቀባይነት አግኝተዋል፦ {count}",
   "checks.acceptAll.noneInView": "አንዳቸውም በካርታው እይታ ውስጥ የሉም።",
   "checkRule.stop_spacing": "በማቆሚያዎች መካከል ያለ ርቀት",
   "checkRule.stop_near_junction": "ከመገናኛ በፊት ቅርብ ያለ ማቆሚያ",

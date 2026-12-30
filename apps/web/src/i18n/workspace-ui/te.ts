@@ -55,7 +55,6 @@ export const workspaceUiTe = {
   "checks.acceptAll.reason": "ఉమ్మడి కారణం",
   "checks.acceptAll.all": "మొత్తం {count} ఆమోదించు",
   "checks.acceptAll.inView": "వీక్షణలోనివి ఆమోదించు",
-  "checks.acceptAll.done": "ఆమోదించబడ్డాయి: {count}",
   "checks.acceptAll.noneInView": "వాటిలో ఏదీ మ్యాప్ వీక్షణలో లేదు.",
   "checkRule.stop_spacing": "స్టాప్‌ల మధ్య దూరం",
   "checkRule.stop_near_junction": "కూడలికి ముందే ఉన్న స్టాప్",

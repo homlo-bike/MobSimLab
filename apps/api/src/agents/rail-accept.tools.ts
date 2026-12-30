@@ -170,6 +170,12 @@ export function registerRailAcceptTools(h: RunToolHost, d: RailAcceptToolDeps): 
           found: picked.length,
           by_rule: byRule,
           railway_version: version,
+          // Built without ground heights, the gradient findings are not all there, so neither is the count.
+          ...(checked.terrain
+            ? {
+                terrain: `checked without ground heights: ${checked.terrain}; gradient findings may be missing, so call again later for those`,
+              }
+            : {}),
         };
         if (!picked.length)
           return {

@@ -55,7 +55,6 @@ export const workspaceUiHa = {
   "checks.acceptAll.reason": "Dalili ɗaya",
   "checks.acceptAll.all": "Karɓi duka {count}",
   "checks.acceptAll.inView": "Karɓi a cikin gani",
-  "checks.acceptAll.done": "An karɓa: {count}",
   "checks.acceptAll.noneInView": "Babu ko ɗaya a cikin ganin taswira.",
   "checkRule.stop_spacing": "Tazarar tasha",
   "checkRule.stop_near_junction": "Tasha kusa da mahaɗa",

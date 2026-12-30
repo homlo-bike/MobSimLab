@@ -55,7 +55,6 @@ export const workspaceUiJa = {
   "checks.acceptAll.reason": "共通の理由",
   "checks.acceptAll.all": "{count} 件すべて承認",
   "checks.acceptAll.inView": "表示範囲内を承認",
-  "checks.acceptAll.done": "承認済み: {count}",
   "checks.acceptAll.noneInView": "地図の表示範囲内には1件もありません。",
   "checkRule.stop_spacing": "停留所間隔",
   "checkRule.stop_near_junction": "交差点直前の停留所",

@@ -54,7 +54,6 @@ export const workspaceUiSw = {
   "checks.acceptAll.reason": "Sababu ya pamoja",
   "checks.acceptAll.all": "Kubali yote {count}",
   "checks.acceptAll.inView": "Kubali yaliyoonekana",
-  "checks.acceptAll.done": "Yamekubaliwa: {count}",
   "checks.acceptAll.noneInView": "Hakuna hata moja katika mwonekano wa ramani.",
   "checkRule.stop_spacing": "Umbali kati ya vituo",
   "checkRule.stop_near_junction": "Kituo kabla tu ya makutano",

@@ -54,7 +54,6 @@ export const workspaceUiHi = {
   "checks.acceptAll.reason": "साझा कारण",
   "checks.acceptAll.all": "सभी {count} स्वीकार करें",
   "checks.acceptAll.inView": "दृश्य में स्वीकारें",
-  "checks.acceptAll.done": "स्वीकृत: {count}",
   "checks.acceptAll.noneInView": "इनमें से कोई भी मानचित्र दृश्य में नहीं है।",
   "checkRule.stop_spacing": "स्टॉप के बीच दूरी",
   "checkRule.stop_near_junction": "चौराहे से ठीक पहले स्टॉप",

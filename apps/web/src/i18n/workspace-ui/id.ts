@@ -55,7 +55,6 @@ export const workspaceUiId = {
   "checks.acceptAll.reason": "Alasan bersama",
   "checks.acceptAll.all": "Terima semua {count}",
   "checks.acceptAll.inView": "Terima di tampilan",
-  "checks.acceptAll.done": "Diterima: {count}",
   "checks.acceptAll.noneInView": "Tidak ada yang berada di tampilan peta.",
   "checkRule.stop_spacing": "Jarak antarhalte",
   "checkRule.stop_near_junction": "Halte tepat sebelum persimpangan",

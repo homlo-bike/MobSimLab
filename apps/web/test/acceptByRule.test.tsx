@@ -104,6 +104,6 @@ describe("Accept all in the Checks list", () => {
     expect(within(form).getByRole("status").textContent).toBe("None of them is in the map view.");
     fireEvent.click(all);
     expect(run).toHaveBeenLastCalledWith("kept at 80 km/h", false);
-    expect(within(form).getByRole("status").textContent).toBe("Accepted: 2");
+    expect(within(form).getByRole("status").textContent).toBe("");
   });
 });

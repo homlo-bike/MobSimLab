@@ -54,7 +54,6 @@ export const workspaceUiAr = {
   "checks.acceptAll.reason": "سبب مشترك",
   "checks.acceptAll.all": "قبول الكل ({count})",
   "checks.acceptAll.inView": "قبول ما في العرض",
-  "checks.acceptAll.done": "تم القبول: {count}",
   "checks.acceptAll.noneInView": "لا يوجد أي منها في عرض الخريطة.",
   "checkRule.stop_spacing": "المسافة بين المحطات",
   "checkRule.stop_near_junction": "محطة قبل التقاطع مباشرة",

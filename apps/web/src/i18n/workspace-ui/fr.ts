@@ -55,7 +55,6 @@ export const workspaceUiFr = {
   "checks.acceptAll.reason": "Motif commun",
   "checks.acceptAll.all": "Accepter les {count}",
   "checks.acceptAll.inView": "Accepter dans la vue",
-  "checks.acceptAll.done": "Acceptés : {count}",
   "checks.acceptAll.noneInView": "Aucun n’est dans la vue de la carte.",
   "checkRule.stop_spacing": "Interdistance des arrêts",
   "checkRule.stop_near_junction": "Arrêt juste avant un carrefour",

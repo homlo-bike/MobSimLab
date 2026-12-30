@@ -56,7 +56,6 @@ export const workspaceUiZu = {
   "checks.acceptAll.reason": "Isizathu esifanayo",
   "checks.acceptAll.all": "Yamukela konke okungu-{count}",
   "checks.acceptAll.inView": "Yamukela okubonakalayo",
-  "checks.acceptAll.done": "Kwamukelwe: {count}",
   "checks.acceptAll.noneInView": "Akukho nokukodwa okusembonweni webalazwe.",
   "checkRule.stop_spacing": "Ibanga phakathi kwezitobhi",
   "checkRule.stop_near_junction": "Isitobhi esiseduze nempambanompilo",

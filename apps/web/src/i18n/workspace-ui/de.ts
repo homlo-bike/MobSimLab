@@ -57,7 +57,6 @@ export const workspaceUiDe = {
   "checks.acceptAll.reason": "Gemeinsame Begründung",
   "checks.acceptAll.all": "Alle {count} akzeptieren",
   "checks.acceptAll.inView": "Im Ausschnitt akzeptieren",
-  "checks.acceptAll.done": "Akzeptiert: {count}",
   "checks.acceptAll.noneInView": "Keiner davon liegt im Kartenausschnitt.",
   "checkRule.stop_spacing": "Haltestellenabstand",
   "checkRule.stop_near_junction": "Haltestelle kurz vor einer Kreuzung",
