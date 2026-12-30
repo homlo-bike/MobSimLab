@@ -11,7 +11,7 @@ use crate::alignment::{
     curve_speed, fit, min_radius, radius_for_speed, squeeze, vertex_fit, Curve, FitInput, TrackGeo,
     VertexFit, VertexInfo, VertexKind,
 };
-use crate::geom::{nearest, P2};
+use crate::geom::{nearest, poly_cross, BBox, P2};
 use crate::model::{Bed, Level, Track, TrackUse};
 use crate::params::defaults;
 use crate::street::Street;
@@ -38,6 +38,11 @@ const REACH: [f64; 7] = [0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0];
 const COST_PER_M: f64 = 0.0005;
 /// What changing a corner's radius costs in the score.
 const COST_RADIUS: f64 = 0.01;
+/// How far from where a curve was accepted its track's nearest bend is still matched to the acceptance, m: the
+/// value the checks use (`findings::ACCEPTED_CURVE_MOVED_M`).
+const ACCEPTED_CURVE_MOVED_M: f64 = 300.0;
+/// How far along the track from a crossing the changes made a tight curve is held for it, m.
+const CROSSED_NEAR_M: f64 = 1500.0;
 /// How far beyond the stretch a corner's change can reshape a switch still holds the corner where it is, m.
 const HOLD_CLEAR_M: f64 = 20.0;
 /// The stretch of track a diamond crossing holds on each side of where the tracks cross, m.
@@ -308,8 +313,12 @@ impl Design {
                 lon >= w && lon <= e && lat >= s && lat <= nn
             }
         };
+        // The curves the planner accepted as they are (a speed limit on an existing line, most often): their
+        // corners, each the track's bend nearest to where it was accepted, as the checks match them.
+        let accepted = self.accepted_corners(id, g);
         let targets: Vec<usize> = (1..n - 1)
             .filter(|&i| g.kinds[i] == VertexKind::Pi && g.pi_of[i].is_some())
+            .filter(|&i| !accepted.contains(&i))
             .filter(|&i| base.sharp[i] || base_r[i].is_some_and(|r| r < target * MARGIN))
             .filter(|&i| inside(g.verts[i]))
             .collect();
@@ -332,7 +341,13 @@ impl Design {
         // radius, as far again as it may move): a switch or slip (a curve moved under a turnout or a crossover
         // puts it on a curve or in the spread towards the platforms, Syria test 30 Dec 2026), a diamond crossing,
         // a bridge or tunnel, a single-track stretch of a double track, or an end another track carries on from.
-        let fixed = self.fixed_on(id, t, g);
+        let mut fixed = self.fixed_on(id, t, g);
+        // An accepted curve stays as it is too: reshaped, it is matched to its acceptance no more and stands as
+        // an error again (live Syria railway, 30 Dec 2026).
+        for &k in &accepted {
+            let t = base.info[k].as_ref().map_or(0.0, |v| v.tangent);
+            fixed.push(([g.vert_s[k] - t, g.vert_s[k] + t], "accepted_curve"));
+        }
         let reach = |k: usize| {
             let t = base.info[k].as_ref().map_or(0.0, |v| v.tangent);
             let r = t + max_move + HOLD_CLEAR_M;
@@ -370,7 +385,8 @@ impl Design {
                 })
                 .collect();
             let tighter = tighter_in(g, &after, &active, target);
-            if short.is_empty() && tighter.is_empty() {
+            let crossed = self.new_crossings(g, &after);
+            if short.is_empty() && tighter.is_empty() && crossed.is_empty() {
                 s = found;
                 break;
             }
@@ -384,6 +400,20 @@ impl Design {
                     .filter(|&i| active[i] && i.abs_diff(k) <= WINDOW)
                     .collect();
                 let nearest = (0..n).filter(|&i| active[i]).min_by_key(|&i| i.abs_diff(k));
+                for i in near.into_iter().chain(nearest) {
+                    active[i] = false;
+                }
+            }
+            // The tight curves near where the changed track now crosses another (a move towards a track
+            // alongside made a diamond too flat to build, live Syria railway, 30 Dec 2026); failing those, the
+            // nearest to it.
+            for &c in &crossed {
+                let near: Vec<usize> = (0..n)
+                    .filter(|&i| active[i] && (g.vert_s[i] - c).abs() <= CROSSED_NEAR_M)
+                    .collect();
+                let nearest = (0..n)
+                    .filter(|&i| active[i])
+                    .min_by(|&a, &b| (g.vert_s[a] - c).abs().total_cmp(&(g.vert_s[b] - c).abs()));
                 for i in near.into_iter().chain(nearest) {
                     active[i] = false;
                 }
@@ -495,6 +525,68 @@ impl Design {
         out
     }
 
+    /// Purpose: where the changed fit `after` of built track `g` crosses another track more often than `g` did,
+    /// counted on the centre lines as the crossing check samples them (`coarse`), so a flat
+    /// crossing that check would find is counted. The crossings it had shift along a flat-angled track by far more
+    /// than a corner moves, so the extra ones are those farthest from any crossing the two had.
+    /// Output: their chainages along `after`, m.
+    fn new_crossings(&self, g: &TrackGeo, after: &TrackGeo) -> Vec<f64> {
+        let (cg, ca) = (coarse(g), coarse(after));
+        let line = |c: &[crate::geom::Sample]| -> Vec<P2> { c.iter().map(|q| q.p).collect() };
+        let (pg, pa) = (line(&cg), line(&ca));
+        let reach = BBox::of(pg.iter().chain(pa.iter()).copied());
+        let mut out = Vec::new();
+        for o in self.tracks.iter().filter(|o| o.id != g.id) {
+            if !reach.overlaps(&BBox::of(o.centre.iter().map(|q| q.p)), 0.0) {
+                continue;
+            }
+            let po = line(&coarse(o));
+            // A crossing exactly at a sample point is found on both neighbouring segments: once within a metre.
+            let hits = |p: &[P2], c: &[crate::geom::Sample]| {
+                let mut v: Vec<(P2, f64)> = Vec::new();
+                poly_cross(p, &po, |h, i, _| {
+                    if !v.iter().any(|(q, _)| q.dist(h.p) < 1.0) {
+                        v.push((h.p, c[i].s + (c[i + 1].s - c[i].s) * h.t));
+                    }
+                });
+                v
+            };
+            let (was, now) = (hits(&pg, &cg), hits(&pa, &ca));
+            if now.len() <= was.len() {
+                continue;
+            }
+            let far = |q: P2| {
+                was.iter()
+                    .map(|(w, _)| w.dist(q))
+                    .fold(f64::INFINITY, f64::min)
+            };
+            let mut now = now;
+            now.sort_by(|a, b| far(b.0).total_cmp(&far(a.0)));
+            out.extend(now.iter().take(now.len() - was.len()).map(|(_, s)| *s));
+        }
+        out
+    }
+
+    /// Purpose: the corners of built track `g` whose curves the planner accepted: for each accepted curve of the
+    /// track, its bend nearest to where it was accepted, within what the checks still match
+    /// (`ACCEPTED_CURVE_MOVED_M`).
+    fn accepted_corners(&self, id: u32, g: &TrackGeo) -> std::collections::BTreeSet<usize> {
+        let n = g.verts.len();
+        self.network
+            .accepted
+            .iter()
+            .filter(|a| a.kind == crate::model::AcceptKind::Curve && a.track == id)
+            .filter_map(|a| {
+                let q = P2::new(a.x, a.y);
+                (1..n.saturating_sub(1))
+                    .map(|i| (i, g.verts[i].dist(q)))
+                    .min_by(|a, b| a.1.total_cmp(&b.1))
+                    .filter(|&(_, d)| d <= ACCEPTED_CURVE_MOVED_M)
+                    .map(|(i, _)| i)
+            })
+            .collect()
+    }
+
     /// Purpose: a local point in degrees, to 7 decimals (about a centimetre).
     fn ll(&self, q: P2) -> [f64; 2] {
         let [lon, lat] = self.proj.to_lonlat(q);
@@ -572,6 +664,19 @@ impl Design {
             corners,
         }
     }
+}
+
+/// Purpose: a track's centre line as the crossing check samples it (`checks::crossings::between_tracks`): at most
+/// about 600 of its samples, and its last one, so a flat crossing is counted as that check will find it.
+fn coarse(g: &TrackGeo) -> Vec<crate::geom::Sample> {
+    let k = (g.centre.len() / 600).max(1);
+    let mut v: Vec<crate::geom::Sample> = g.centre.iter().step_by(k).copied().collect();
+    if let Some(l) = g.centre.last() {
+        if v.last() != Some(l) {
+            v.push(*l);
+        }
+    }
+    v
 }
 
 /// Purpose: the curve of a track's fit at its planner's point `j`.
@@ -1185,6 +1290,54 @@ mod tests {
             t.curves.iter().all(|c| c.held_by == Some("structure")),
             "{t:?}"
         );
+    }
+
+    #[test]
+    fn an_accepted_curve_is_left_as_it_is_and_holds_its_neighbours() {
+        // The planner accepted the first bend of the squeezed reverse curve: it is not lifted, and the second
+        // bend, whose fix would reshape it, stays put too.
+        let mut n = squeezed();
+        n.accepted.push(crate::model::Accepted {
+            kind: crate::model::AcceptKind::Curve,
+            track: 1,
+            x: 1000.0,
+            y: 0.0,
+            reason: "existing line, 80 km/h".into(),
+        });
+        let d = build(&n, None);
+        let r = d.corner_moves(&CornerMoveAsk::default(), &[]);
+        let t = &r.tracks[0];
+        assert!(t.moves.is_empty() && t.radius_changes.is_empty(), "{t:?}");
+        assert_eq!(t.curves.len(), 1, "{t:?}");
+        assert_eq!(t.curves[0].held_by, Some("accepted_curve"));
+    }
+
+    #[test]
+    fn a_move_that_would_cross_a_track_alongside_is_not_proposed() {
+        // A short track beside the first bend, which lifting the bend would move the line across.
+        let mut net = squeezed();
+        let mut beside = track(2, (900.0, 30.0), &[]);
+        beside.start = Anchor::Free {
+            x: 600.0,
+            y: 5.0,
+            level: None,
+        };
+        net.tracks.push(beside);
+        let d = build(&net, None);
+        assert!(d.crossings.is_empty());
+        let r = d.corner_moves(
+            &CornerMoveAsk {
+                tracks: Some(vec![1]),
+                ..Default::default()
+            },
+            &[],
+        );
+        let t = &r.tracks[0];
+        if t.corners.is_some() {
+            let after = build(&applied(&net, &d, t), None);
+            assert!(after.crossings.is_empty(), "{t:?}");
+        }
+        assert!(t.curves.iter().any(|c| !c.reached), "{t:?}");
     }
 
     #[test]

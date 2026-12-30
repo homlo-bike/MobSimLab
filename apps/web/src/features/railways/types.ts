@@ -1127,10 +1127,11 @@ export interface CornerCurveFix {
   reached: boolean;
   /**
    * Why its corner, or a neighbour it needs, stays put: what stands on the stretch a change there would reshape (a
-   * switch, a slip, a crossing, a bridge or tunnel, a single-track stretch, or a track end that meets another); null
+   * switch, a slip, a crossing, a bridge or tunnel, a single-track stretch, a track end that meets another, or a curve the planner accepted); null
    * when nothing does.
    */
-  held_by: "switch" | "slip" | "crossing" | "structure" | "single_track" | "track_end" | null;
+  held_by:
+    "switch" | "slip" | "crossing" | "structure" | "single_track" | "track_end" | "accepted_curve" | null;
 }
 
 /** What `RailEngine.cornerMoves` proposes for one track. */
