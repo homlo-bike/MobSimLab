@@ -522,8 +522,7 @@ describe("two scenarios with an object of the same key", () => {
     render(<Page />);
     const box = (name: string) => screen.getByLabelText<HTMLInputElement>(name);
     expect(box("Now").checked).toBe(true);
-    expect(box("Stage 2").disabled).toBe(true);
-    expect(box("Stage 2").closest("label")!.title).toBe("Has own setup");
+    expect(box("Stage 2 (Has own setup)").disabled).toBe(true);
     expect(box("Stage 3").disabled).toBe(false);
     fireEvent.click(box("Stage 3"));
     expect(docs["street-setups"]).toEqual([

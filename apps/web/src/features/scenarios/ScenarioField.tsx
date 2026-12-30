@@ -25,11 +25,7 @@ export function ScenarioField({ object, className = "" }: { object: ObjectRef; c
           const on = set.has(s.id);
           const own = !on && taken.has(s.id);
           return (
-            <label
-              key={s.id}
-              className="flex min-h-9 items-center gap-2 text-sm"
-              title={own ? t("scn2.ownSetup") : undefined}
-            >
+            <label key={s.id} className="flex min-h-9 items-center gap-2 text-sm">
               <input
                 type="checkbox"
                 className="h-4 w-4"
@@ -42,9 +38,10 @@ export function ScenarioField({ object, className = "" }: { object: ObjectRef; c
                   state.setMembers(object, next);
                 }}
               />
-              <span className={s.archived ? "text-slate-500" : ""}>
+              <span className={s.archived || own ? "text-slate-500" : ""}>
                 {s.name}
                 {s.archived ? ` (${t("scn2.archived")})` : ""}
+                {own ? ` (${t("scn2.ownSetup")})` : ""}
               </span>
             </label>
           );

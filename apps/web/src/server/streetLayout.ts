@@ -394,7 +394,10 @@ export async function changeLayout(
     if (!info)
       throw new Error(`no street ${ask.way} near at: read_street_layout lists the streets and their ways`);
     const old = setups.find((s) => s.way === ask.way);
-    let next: StreetSetup = ask.reset ? { way: ask.way } : { ...(old ?? { way: ask.way }) };
+    // A setup started over stays in the scenarios it belongs to.
+    const members = (old as { scenarios?: string[] } | undefined)?.scenarios;
+    const fresh: StreetSetup = { way: ask.way, ...(members ? { scenarios: members } : {}) };
+    let next: StreetSetup = ask.reset ? fresh : { ...(old ?? fresh) };
     const set = <K extends keyof StreetSetup>(k: K, v: StreetSetup[K] | undefined) => {
       if (v !== undefined) next = { ...next, [k]: v };
     };

@@ -1624,6 +1624,17 @@ describe.skipIf(!projectRunsBuilt())("the street layout an agent reads and chang
       { way: row2.way, traffic_lanes: 2, scenarios: ["s3"] },
     ]);
     const j = read.junctions.find((x) => x.nodes.includes(8))!;
+    // Started over, the only setup there stays in its scenario too.
+    const reset = await buildInThread<{ doc: { way: number }[] }>(
+      "streetLayout",
+      [
+        { "street-setups": [{ ...s2, bus_lane: true }] },
+        { action: "set_street", way: row2.way, at: row2.at, reset: true, traffic_lanes: 3 },
+      ],
+      data,
+    );
+    expect(reset.doc).toEqual([expect.objectContaining({ traffic_lanes: 3, scenarios: ["s2"] })]);
+    expect(reset.doc[0]).not.toHaveProperty("bus_lane");
     const own = { nodes: j.nodes, control: "none", signals: false, lonlat: j.at, scenarios: ["s2"] };
     const js = await buildInThread<{ doc: unknown[] }>(
       "streetLayout",
