@@ -127,7 +127,7 @@ export async function railwayEdit(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
   ask: RailEditAsk & StageAsk & { check?: boolean },
-  api: Pick<CostApi, "heights"> & Partial<RailAreaApi & TerrainTilesApi>,
+  api: Pick<CostApi, "heights"> & Partial<RailAreaApi & TerrainTilesApi & Pick<StreetTileApi, "streetTile">>,
 ): Promise<RailEditDone & Pick<StageDone, "versions">> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
@@ -146,7 +146,10 @@ export async function railwayEdit(
         railHeights(api),
         api.railArea ? () => api.railArea!() : undefined,
         undefined,
-        { check: check === true },
+        {
+          check: check === true,
+          streetTile: api.streetTile ? (x, y) => api.streetTile!(x, y) : undefined,
+        },
       ),
     ),
   );

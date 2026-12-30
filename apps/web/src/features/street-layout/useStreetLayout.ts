@@ -241,6 +241,12 @@ export function useStreetLayout(
         }
         return;
       }
+      // The view may have been zoomed out while the overview was asked for.
+      if (map.getZoom() < STREET_MIN_ZOOM) {
+        busy = false;
+        setNote(tNow("setup.zoomIn", { zoom: STREET_MIN_ZOOM }));
+        return;
+      }
       const b = map.getBounds();
       const want = tilesFor([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()])
         .map(([x, y]) => `${x}/${y}`)

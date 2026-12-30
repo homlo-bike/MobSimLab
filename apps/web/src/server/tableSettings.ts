@@ -104,7 +104,8 @@ export function tableChange(d: TableDocs, ask: TableAsk) {
       next.structure = ask.structure;
     }
     for (const [k, v] of Object.entries(ask.values ?? {})) {
-      if (!(k in FARE_PARAMS)) throw new Error(`no fare value ${k}; read_table_settings lists them`);
+      if (!Object.hasOwn(FARE_PARAMS, k))
+        throw new Error(`no fare value ${k}; read_table_settings lists them`);
       if (v === null) delete next.values![k];
       else if (!Number.isFinite(v)) throw new Error(`${k} must be a number`);
       else next.values![k] = v;
