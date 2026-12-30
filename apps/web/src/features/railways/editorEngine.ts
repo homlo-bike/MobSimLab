@@ -14,7 +14,13 @@ import { ENGINE_VERSION, initWasm, loadRailEngine, publishInWorker } from "./eng
 import { timeEngine } from "../../logging/timing";
 import { RestState } from "./editorRest";
 import { changedParts, partOf } from "./partBuild";
-import type { BuildAnswer, BuildLayers, EditAnswer, EditCall } from "./railEdit.worker";
+import {
+  CHECK_LAYERS,
+  type BuildAnswer,
+  type BuildLayers,
+  type EditAnswer,
+  type EditCall,
+} from "./railEdit.worker";
 import {
   LAYER_NAMES,
   type AlignmentFormat,
@@ -181,6 +187,11 @@ interface Lane {
   shape: { net: Network; inputs: string } | null;
   /** The view without its layers of the last whole build, which a part build keeps. */
   lastRest: Record<string, unknown> | null;
+  /**
+   * Counts the times the page could not apply an answer and started this worker's layers and view anew: an
+   * answer to a build sent before then is not applied (see `startAnew`).
+   */
+  epoch: number;
 }
 
 /**
@@ -224,6 +235,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       rest: new RestState(),
       shape: null,
       lastRest: null,
+      epoch: 0,
     };
   };
   const geometry = start("geometry");
@@ -257,6 +269,35 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
     if ("error" in a) lane.shape = null;
     return a;
   };
+  /**
+   * Purpose: after the page could not apply an answer, start this worker's part anew. The engine answers each
+   * build with what changed since the answer before (`RailDesigner.build_patch`), so later answers would be
+   * applied on the wrong base and the map stay wrong until a reload. The engine forgets what it sent, the page
+   * drops the worker's layers and view, and answers to builds sent before are not applied: the next build comes
+   * whole.
+   */
+  const startAnew = async (lane: Lane) => {
+    lane.epoch++;
+    lane.rest = new RestState();
+    lane.lastRest = null;
+    lane.shape = null;
+    lane.sent = null;
+    quiet(post(lane, { method: "forget_sent", args: [lane.layers] }));
+    const own = (name: string) =>
+      lane.layers === "all" || (lane.layers === "checks") === CHECK_LAYERS.has(name);
+    await layers.apply(
+      LAYER_NAMES.filter(own).map((layer) => ({ layer, reset: true, remove: [], ids: [], add: [] })),
+    );
+  };
+  /** Purpose: apply an answer, starting the worker's part anew when it cannot be applied (`startAnew`). */
+  const applied = async <T>(lane: Lane, apply: () => Promise<T>): Promise<T> => {
+    try {
+      return await apply();
+    } catch (err) {
+      await startAnew(lane);
+      throw err;
+    }
+  };
   const sendPart = (
     lane: Lane,
     net: Network,
@@ -279,9 +320,12 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
         lane.building--;
         if (!lane.building) sendHeld(lane);
       });
+    const epoch = lane.epoch;
     const view = Promise.all([answered, lane.drawn]).then(async ([a]) => {
       if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
-      await layers.apply((a as { part: LayerPatch[] }).part);
+      // Sent before the worker's part was started anew: answered on what the page no longer has.
+      if (lane.epoch !== epoch) return null;
+      await applied(lane, () => layers.apply((a as { part: LayerPatch[] }).part));
       // The rest of the view is that of the last whole build, also of one answered after this part was sent.
       return { ...(lane.lastRest as unknown as RailView), layers: layers.all(), quick: true };
     });
@@ -314,11 +358,16 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
         // The build that waited for this one starts now.
         if (!lane.building) sendHeld(lane);
       });
+    const epoch = lane.epoch;
     const view = Promise.all([answered, lane.drawn]).then(async ([a]) => {
       if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
+      // Sent before the worker's part was started anew: answered on what the page no longer has.
+      if (lane.epoch !== epoch) return null;
       const b = (a as { built: BuildAnswer }).built;
-      await layers.apply(b.patches);
-      const restOut = lane.rest.apply(b.rest);
+      const restOut = await applied(lane, async () => {
+        await layers.apply(b.patches);
+        return lane.rest.apply(b.rest);
+      });
       lane.lastRest = restOut;
       const rest = restOut as unknown as RailView;
       return { ...rest, layers: layers.all(), ...(quick ? { quick } : {}) };

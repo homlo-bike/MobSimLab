@@ -254,6 +254,12 @@ impl RailDesigner {
             .build(&v, send))
     }
 
+    /// Purpose: forget what the editor that is sent `layers` was sent ([`RailDesigner::build_patch`]),
+    /// for an editor that could not apply an answer: its next build is answered whole.
+    pub fn forget_sent(&mut self, layers: &str) {
+        self.sent.remove(layers);
+    }
+
     /// Purpose: [`RailDesigner::build_part_quick`], answering only what changed in the features of the
     /// tracks, stations and switches `refs` (JSON array of ids), as [`RailDesigner::build_patch`] with
     /// the same `layers` answers the layers (without the rest of the view, which stays as answered before).

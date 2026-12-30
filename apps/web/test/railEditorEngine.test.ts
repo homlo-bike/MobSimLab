@@ -109,6 +109,31 @@ describe("the railway editor's engine in a worker", () => {
     expect(e.layers.collection("tracks").features).toHaveLength(all);
   });
 
+  it("starts anew when the page cannot apply an answer, instead of applying later ones on the wrong base", async () => {
+    const inPage = await loadRailEngine();
+    await e.build(sample, null);
+    const moved = structuredClone(sample);
+    moved.tracks.find((t) => t.points.length)!.points[0]!.y += 7;
+    // The page fails to apply the answer to this edit (in either worker's lane).
+    const apply = vi.spyOn(e.layers, "apply").mockRejectedValueOnce(new Error("lost"));
+    await expect(e.build(moved, null)).rejects.toThrow("lost");
+    apply.mockRestore();
+    // The next build is sent whole: the page has every feature once, as the engine in the page draws them.
+    moved.tracks.find((t) => t.points.length)!.points[0]!.y += 3;
+    const view = (await e.build(moved, null))!;
+    const want = inPage.build(moved, null);
+    for (const [name, fc] of Object.entries(want.layers)) {
+      // Features that changed come last on the page: compared in any order.
+      const sorted = (fs: unknown[]) => fs.map((f) => JSON.stringify(f)).sort();
+      const got = view.layers[name as keyof typeof view.layers].features as LayerFeature[];
+      expect(sorted(got.map((f) => ({ ...f, id: undefined }))), name).toEqual(sorted(fc.features));
+      expect(new Set(got.map((f) => f.id)).size, name).toBe(got.length);
+    }
+    expect(view.tracks).toEqual(want.tracks);
+    expect(view.signals).toEqual(want.signals);
+    inPage.dispose();
+  });
+
   it("builds the geometry only when asked for a quick build, keeping the layers of the checks, then in full", async () => {
     const full = (await e.build(sample, null))!;
     expect(full.quick).toBeUndefined();

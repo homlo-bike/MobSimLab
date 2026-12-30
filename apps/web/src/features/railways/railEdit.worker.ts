@@ -36,13 +36,27 @@ export type EditCall =
   | { method: "takeover_lines"; args: [lon: number, lat: number, area: string, filter: string] }
   | { method: "takeover_plan"; args: [lon: number, lat: number, lines: string] }
   | { method: "takeover_changes"; args: [xml: string, tracks: string, taken: string] }
-  | { method: "export_alignments"; args: [format: string, project: string, fileName: string, stamp: string] };
+  | { method: "export_alignments"; args: [format: string, project: string, fileName: string, stamp: string] }
+  /** Forget what the editor sent `layers` was sent: its next build is answered whole (`RailDesigner.forget_sent`). */
+  | { method: "forget_sent"; args: [layers: BuildLayers] };
 
 /**
  * Which layers a build sends: all of them; those of the geometry (a quick build in the editor's geometry worker);
  * or those only the checks make (a full build in its checks worker).
  */
 export type BuildLayers = "all" | "geometry" | "checks";
+
+/**
+ * Layers only a full build makes, from its checks: the signals, level crossings and crossings of tracks, street
+ * running and the existing railways joined. The engine's `CHECK_LAYERS` (crates/rail-design/src/view/mod.rs)
+ * lists the same.
+ */
+export const CHECK_LAYERS: ReadonlySet<string> = new Set([
+  "signals",
+  "level_crossings",
+  "street_running",
+  "existing",
+]);
 
 /** A build's answer: the view without its layers as it changed (editorRest.ts), and what changed in the layers. */
 export interface BuildAnswer {
@@ -161,6 +175,9 @@ function run(d: RailDesigner, call: Exclude<EditCall, { method: "build" | "build
       return "";
     case "add_terrain_tile":
       d.add_terrain_tile(...call.args);
+      return "";
+    case "forget_sent":
+      d.forget_sent(...call.args);
       return "";
     case "export_alignments":
       // The file's text, not JSON.
