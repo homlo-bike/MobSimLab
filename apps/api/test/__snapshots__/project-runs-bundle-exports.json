@@ -22,6 +22,7 @@
   "pluginLineEdit": "function",
   "projectPreferences": "function",
   "railwayChecks": "function",
+  "railwayCornerMoves": "function",
   "railwayEdit": "function",
   "railwayExisting": "function",
   "railwayPins": "function",
