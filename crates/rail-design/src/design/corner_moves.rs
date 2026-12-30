@@ -11,9 +11,11 @@ use crate::alignment::{
     curve_speed, fit, min_radius, radius_for_speed, squeeze, vertex_fit, Curve, FitInput, TrackGeo,
     VertexFit, VertexInfo, VertexKind,
 };
-use crate::geom::P2;
+use crate::geom::{nearest, P2};
 use crate::model::{Bed, Level, Track, TrackUse};
 use crate::params::defaults;
+use crate::street::Street;
+use crate::street_running::{corner_half_widths, corner_streets, CornerStreets};
 use serde::{Deserialize, Serialize};
 
 /// Farthest a corner point may move by default, m.
@@ -37,7 +39,9 @@ const COST_PER_M: f64 = 0.0005;
 /// What changing a corner's radius costs in the score.
 const COST_RADIUS: f64 = 0.01;
 /// How far beyond the stretch a corner's change can reshape a switch still holds the corner where it is, m.
-const SWITCH_CLEAR_M: f64 = 20.0;
+const HOLD_CLEAR_M: f64 = 20.0;
+/// The stretch of track a diamond crossing holds on each side of where the tracks cross, m.
+const CROSSING_HALF_M: f64 = 10.0;
 /// What making another curve of the track tighter than it was (and than the target) costs: far more than all
 /// the tight curves lifted are worth, so no move trades one curve for another.
 const COST_WORSE: f64 = 1000.0;
@@ -83,9 +87,10 @@ pub struct CurveFix {
     pub new_speed_kmh: Option<f64>,
     /// Whether it reaches the target radius after the changes.
     pub reached: bool,
-    /// Whether its corner point, or a neighbour it needs, stays as it is because a switch stands on the stretch
-    /// of track a change there would reshape.
-    pub held_by_switch: bool,
+    /// What keeps its corner point, or a neighbour it needs, where it is: something fixed to the track on the
+    /// stretch a change there would reshape (`switch`, `slip`, `crossing`, `structure`, `single_track`,
+    /// `track_end`); none when nothing does.
+    pub held_by: Option<&'static str>,
 }
 
 /// A corner point moved.
@@ -174,7 +179,7 @@ impl Design {
     /// speed, without making any other curve of the track tighter.
     /// Output: for each track with a tight curve, the curves before and after, the moves, and the track's
     /// corner points as change_rail_track takes them. Nothing is changed.
-    pub fn corner_moves(&self, ask: &CornerMoveAsk) -> CornerMoves {
+    pub fn corner_moves(&self, ask: &CornerMoveAsk, streets: &[Street]) -> CornerMoves {
         let max_move = ask
             .max_move_m
             .filter(|m| m.is_finite())
@@ -185,14 +190,21 @@ impl Design {
             skipped: Vec::new(),
             more_tracks: Vec::new(),
         };
-        let ids: Vec<u32> = match &ask.tracks {
+        let mut ids: Vec<u32> = match &ask.tracks {
             Some(ids) => ids.clone(),
             None => self.tracks.iter().map(|g| g.id).collect(),
         };
+        // Each track once, in the order asked.
+        let mut seen = std::collections::BTreeSet::new();
+        ids.retain(|id| seen.insert(*id));
+        let corners = corner_streets(streets, &self.proj);
+        let corners = (!streets.is_empty()).then_some(&corners);
         for id in ids {
-            match self.track_corner_moves(id, ask, max_move) {
+            // Past the most one answer holds, a track is only looked at for whether it has a tight curve.
+            let full = out.tracks.len() < MAX_TRACKS;
+            match self.track_corner_moves(id, ask, max_move, corners, full) {
                 Ok(None) => {}
-                Ok(Some(r)) if out.tracks.len() < MAX_TRACKS => out.tracks.push(r),
+                Ok(Some(r)) if full => out.tracks.push(r),
                 Ok(Some(r)) => out.more_tracks.push(r.track),
                 Err(why) if ask.tracks.is_some() => out.skipped.push((id, why)),
                 Err(_) => {}
@@ -208,6 +220,8 @@ impl Design {
         id: u32,
         ask: &CornerMoveAsk,
         max_move: f64,
+        streets: Option<&CornerStreets>,
+        full: bool,
     ) -> Result<Option<TrackCornerMoves>, String> {
         let t = self
             .network
@@ -241,6 +255,11 @@ impl Design {
         };
         let (start, end, own) = continued_ends(&self.network, t, start, end, &self.tracks);
         let built = own.as_ref().unwrap_or(t);
+        // The room a curve has at a street corner, as the build gives it (O80).
+        let half_widths = match streets {
+            Some(c) if embedded && mode.street_running() => corner_half_widths(built, p, c),
+            _ => Vec::new(),
+        };
         let inp = FitInput {
             track: built,
             start,
@@ -249,7 +268,7 @@ impl Design {
             storage_radius,
             embedded,
             keep_clear: &[],
-            street_half_width: &[],
+            street_half_width: &half_widths,
         };
         let (target_speed, target) =
             match ask.target_speed_kmh.filter(|v| v.is_finite() && *v > 0.0) {
@@ -297,54 +316,81 @@ impl Design {
         if targets.is_empty() {
             return Ok(None);
         }
-        // A corner stays where it is, with its radius, when a switch stands on the stretch of track a change of it
-        // can reshape: the curves of the corner and its neighbours at their full radius, as far again as it may
-        // move. A curve moved under a turnout or a crossover puts it on a curve or in the spread towards the
-        // platforms (Syria test, 30 Dec 2026).
-        let switches: Vec<[f64; 2]> = self
-            .switches
-            .iter()
-            .filter(|sw| sw.track == id)
-            .map(|sw| [sw.s0.min(sw.s1), sw.s0.max(sw.s1)])
-            .collect();
+        if !full {
+            return Ok(Some(TrackCornerMoves {
+                track: id,
+                target_speed_kmh: target_speed,
+                curves: Vec::new(),
+                moves: Vec::new(),
+                radius_changes: Vec::new(),
+                tighter: Vec::new(),
+                corners: None,
+            }));
+        }
+        // A corner stays where it is, with its radius, when something fixed to the track by its chainage stands
+        // on the stretch a change of it can reshape (the curves of the corner and its neighbours at their full
+        // radius, as far again as it may move): a switch or slip (a curve moved under a turnout or a crossover
+        // puts it on a curve or in the spread towards the platforms, Syria test 30 Dec 2026), a diamond crossing,
+        // a bridge or tunnel, a single-track stretch of a double track, or an end another track carries on from.
+        let fixed = self.fixed_on(id, t, g);
         let reach = |k: usize| {
             let t = base.info[k].as_ref().map_or(0.0, |v| v.tangent);
-            let r = t + max_move + SWITCH_CLEAR_M;
+            let r = t + max_move + HOLD_CLEAR_M;
             [g.vert_s[k] - r, g.vert_s[k] + r]
         };
-        let held: Vec<bool> = (0..n)
+        let held_by: Vec<Option<&'static str>> = (0..n)
             .map(|i| {
-                (i.saturating_sub(1)..=(i + 1).min(n - 1)).any(|k| {
+                (i.saturating_sub(1)..=(i + 1).min(n - 1)).find_map(|k| {
                     let [a, b] = reach(k);
-                    switches.iter().any(|[s0, s1]| *s1 >= a && *s0 <= b)
+                    fixed
+                        .iter()
+                        .find(|([s0, s1], _)| *s1 >= a && *s0 <= b)
+                        .map(|(_, what)| *what)
                 })
             })
             .collect();
+        let held: Vec<bool> = held_by.iter().map(Option::is_some).collect();
         // Search with every tight curve, then without those the moves cannot lift to the target (a curve
         // moved but left short would lose its acceptance and stand as an error again) or that left another
         // curve tighter in the track's full fit, until what remains is lifted.
-        let mut active = targets.clone();
+        let mut active = vec![false; n];
+        for &i in &targets {
+            active[i] = true;
+        }
         let mut s = base.clone();
         for _ in 0..5 {
-            if active.is_empty() {
-                s = base.clone();
+            if !active.contains(&true) {
                 break;
             }
             let found = search(&inp, g, &base, &base_r, &active, &held, target, max_move);
-            let after = self.changed(t, g, &inp, &base, &found).1;
-            let short: Vec<usize> = active
-                .iter()
-                .copied()
-                .filter(|&i| g.pi_of[i].is_some_and(|j| !reached_in(&after, j, target)))
+            let after = self.changed(g, &inp, &base, &found).1;
+            let short: Vec<usize> = (0..n)
+                .filter(|&i| {
+                    active[i] && g.pi_of[i].is_some_and(|j| !reached_in(&after, j, target))
+                })
                 .collect();
             let tighter = tighter_in(g, &after, &active, target);
             if short.is_empty() && tighter.is_empty() {
                 s = found;
                 break;
             }
-            let near = |i: usize| tighter.iter().any(|&k| i.abs_diff(k) <= WINDOW);
-            active.retain(|i| !short.contains(i) && !near(*i));
-            s = base.clone();
+            let before = active.iter().filter(|a| **a).count();
+            for i in short {
+                active[i] = false;
+            }
+            // The tight curves near a curve the changes left tighter; failing those, the nearest to it.
+            for &k in &tighter {
+                let near: Vec<usize> = (0..n)
+                    .filter(|&i| active[i] && i.abs_diff(k) <= WINDOW)
+                    .collect();
+                let nearest = (0..n).filter(|&i| active[i]).min_by_key(|&i| i.abs_diff(k));
+                for i in near.into_iter().chain(nearest) {
+                    active[i] = false;
+                }
+            }
+            if active.iter().filter(|a| **a).count() == before {
+                break;
+            }
         }
         Ok(Some(self.answer(
             t,
@@ -353,7 +399,7 @@ impl Design {
             target_speed,
             target,
             &targets,
-            &held,
+            &held_by,
             &base,
             &s,
         )))
@@ -363,14 +409,15 @@ impl Design {
     /// Output: the changed track, its fit, the moves and the radius changes.
     fn changed(
         &self,
-        t: &Track,
         g: &TrackGeo,
         inp: &FitInput,
         base: &State,
         s: &State,
     ) -> (Track, TrackGeo, Vec<CornerMove>, Vec<RadiusChange>) {
         let ll = |q: P2| self.ll(q);
-        let mut changed = t.clone();
+        // The track as the build fits it (a free end carrying on another track's takes that track's leads):
+        // its corner points are the drawing's own.
+        let mut changed = inp.track.clone();
         let mut moves = Vec::new();
         let mut radius_changes = Vec::new();
         for i in 0..g.verts.len() {
@@ -402,13 +449,50 @@ impl Design {
                 }
             }
         }
-        // Fitted as the build fits it: a free end carrying on another track's takes that track's leads.
-        let (_, _, own) = continued_ends(&self.network, &changed, inp.start, inp.end, &self.tracks);
         let after = fit(&FitInput {
-            track: own.as_ref().unwrap_or(&changed),
+            track: &changed,
             ..*inp
         });
         (changed, after, moves, radius_changes)
+    }
+
+    /// Purpose: the stretches of built track `g` (drawn as `t`) where something is fixed to it by its chainage,
+    /// each with what it is: its switches and slips, its diamond crossings, its bridges and tunnels, its
+    /// single-track stretches, and an end another track carries on from.
+    fn fixed_on(&self, id: u32, t: &Track, g: &TrackGeo) -> Vec<([f64; 2], &'static str)> {
+        let mut out: Vec<([f64; 2], &'static str)> = Vec::new();
+        for sw in self.switches.iter().filter(|sw| sw.track == id) {
+            out.push(([sw.s0.min(sw.s1), sw.s0.max(sw.s1)], "switch"));
+        }
+        for sl in &self.slips {
+            for k in 0..2 {
+                if sl.tracks[k] == id {
+                    let (s, h) = (sl.s[k], sl.half_length_m);
+                    out.push(([s - h, s + h], "slip"));
+                }
+            }
+        }
+        for c in self.crossings.iter().filter(|c| c.tracks.contains(&id)) {
+            if let Some(q) = nearest(&g.centre, c.p) {
+                out.push(([q.s - CROSSING_HALF_M, q.s + CROSSING_HALF_M], "crossing"));
+            }
+        }
+        for sp in &t.structures {
+            out.push((
+                [sp.from_m.min(sp.to_m), sp.from_m.max(sp.to_m)],
+                "structure",
+            ));
+        }
+        for st in &t.single {
+            out.push(([st[0].min(st[1]), st[0].max(st[1])], "single_track"));
+        }
+        if self.ends_met.contains(&(id, 0)) {
+            out.push(([0.0, 0.0], "track_end"));
+        }
+        if self.ends_met.contains(&(id, 1)) {
+            out.push(([g.length, g.length], "track_end"));
+        }
+        out
     }
 
     /// Purpose: a local point in degrees, to 7 decimals (about a centimetre).
@@ -428,15 +512,16 @@ impl Design {
         target_speed: f64,
         target: f64,
         targets: &[usize],
-        held: &[bool],
+        held_by: &[Option<&'static str>],
         base: &State,
         s: &State,
     ) -> TrackCornerMoves {
         let ll = |q: P2| self.ll(q);
-        let (changed, after, moves, radius_changes) = self.changed(t, g, inp, base, s);
+        let (changed, after, moves, radius_changes) = self.changed(g, inp, base, s);
         // A corner is held when it or a neighbour it would need to move is.
-        let held_at =
-            |i: usize| (i.saturating_sub(1)..=(i + 1).min(held.len() - 1)).any(|k| held[k]);
+        let held_at = |i: usize| {
+            (i.saturating_sub(1)..=(i + 1).min(held_by.len() - 1)).find_map(|k| held_by[k])
+        };
         let fix = |i: usize, j: usize, at: P2| {
             let now = curve_at(g, j);
             let then = curve_at(&after, j);
@@ -450,14 +535,18 @@ impl Design {
                 new_radius_m: then.map(|c| round2(c.radius)),
                 new_speed_kmh: then.map(|c| c.speed_kmh),
                 reached: reached_in(&after, j, target),
-                held_by_switch: held_at(i),
+                held_by: held_at(i),
             }
         };
         let curves: Vec<CurveFix> = targets
             .iter()
             .filter_map(|&i| g.pi_of[i].map(|j| fix(i, j, g.verts[i])))
             .collect();
-        let tighter: Vec<CurveFix> = tighter_in(g, &after, targets, target)
+        let mut is_target = vec![false; g.verts.len()];
+        for &i in targets {
+            is_target[i] = true;
+        }
+        let tighter: Vec<CurveFix> = tighter_in(g, &after, &is_target, target)
             .into_iter()
             .filter_map(|i| g.pi_of[i].map(|j| fix(i, j, g.verts[i])))
             .collect();
@@ -512,9 +601,9 @@ fn reached_in(after: &TrackGeo, j: usize, target: f64) -> bool {
 
 /// Purpose: the corners of the built track `g` (not among `targets`) whose curve comes out of the fit `after`
 /// tighter than it was and than the target.
-fn tighter_in(g: &TrackGeo, after: &TrackGeo, targets: &[usize], target: f64) -> Vec<usize> {
+fn tighter_in(g: &TrackGeo, after: &TrackGeo, is_target: &[bool], target: f64) -> Vec<usize> {
     (0..g.verts.len())
-        .filter(|i| !targets.contains(i) && g.kinds[*i] == VertexKind::Pi)
+        .filter(|&i| !is_target[i] && g.kinds[i] == VertexKind::Pi)
         .filter(|&i| {
             let Some(j) = g.pi_of[i] else {
                 return false;
@@ -536,7 +625,7 @@ fn search(
     g: &TrackGeo,
     base: &State,
     base_r: &[Option<f64>],
-    targets: &[usize],
+    is_target: &[bool],
     held: &[bool],
     target: f64,
     max_move: f64,
@@ -546,105 +635,151 @@ fn search(
     let p = inp.params;
     let judge = Judge {
         target,
-        targets,
+        is_target,
         base_r,
         base_sharp: &base.sharp,
         origin: &g.verts,
         base_radii: &base.radii,
     };
+    // The stretch a change at corner `i` is judged on: its curves and those its room passes on to.
+    let window = |i: usize| (i.saturating_sub(WINDOW + 1), (i + WINDOW + 1).min(n - 1));
+    let targets: Vec<usize> = (0..n).filter(|&i| is_target[i]).collect();
     let mut s = base.clone();
     // A corner whose own radius is below the target asks for a tighter curve than it needs.
-    for &i in targets {
+    for &i in &targets {
         if !held[i] && s.radii[i].is_some_and(|r| r < target) {
-            let mut c = s.clone();
-            c.radii[i] = Some(target.ceil());
-            refit(inp, &mut c, pis, i, i);
-            if judge.score(&c, 0, n - 1) <= judge.score(&s, 0, n - 1) {
-                s = c;
+            let (lo, hi) = window(i);
+            let now = judge.score(&s, lo, hi);
+            let change = Change::Radius(target.ceil());
+            if trial(inp, pis, &mut s, i, change, |c| judge.score(c, lo, hi)) <= now {
+                apply(inp, pis, &mut s, i, change);
             }
         }
     }
     let movable = |i: usize| g.kinds[i] == VertexKind::Pi && g.pi_of[i].is_some() && !held[i];
-    for &i in targets {
+    for &i in &targets {
+        let (lo, hi) = window(i);
         for _ in 0..ROUNDS {
-            if reaches(&s, i, target) {
+            if reaches(&judge, &s, i, lo, hi) {
                 break;
             }
-            let (lo, hi) = (i.saturating_sub(WINDOW + 1), (i + WINDOW + 1).min(n - 1));
             let now = judge.score(&s, lo, hi);
-            let mut best: Option<(f64, State)> = None;
-            let mut consider = |c: State| {
-                let v = judge.score(&c, lo, hi);
-                if v < now - 1e-9 && best.as_ref().is_none_or(|(b, _)| v < *b) {
-                    best = Some((v, c));
-                }
-            };
+            // Each candidate is tried on the polygon itself and undone: a copy of the whole polygon for each
+            // made long tracks quadratic (review of #1185).
+            let mut best: Option<(f64, usize, Change)> = None;
             for v in i.saturating_sub(1)..=(i + 1).min(n - 2) {
                 if !movable(v) {
                     continue;
                 }
+                let mut tries: Vec<Change> = Vec::with_capacity(DIRECTIONS * REACH.len() + 1);
                 // A neighbour asking for more than the target radius can give some of its room.
                 if v != i && s.radii[v].unwrap_or(p.recommended_radius_m) > target.ceil() {
-                    let mut c = s.clone();
-                    c.radii[v] = Some(target.ceil());
-                    refit(inp, &mut c, pis, v, v);
-                    consider(c);
+                    tries.push(Change::Radius(target.ceil()));
                 }
                 for k in 0..DIRECTIONS {
                     let dir = P2::dir(k as f64 * std::f64::consts::TAU / DIRECTIONS as f64);
                     for share in REACH {
                         let to = g.verts[v].add(dir.mul(share * max_move));
-                        if to.dist(s.verts[v]) < 0.01 {
-                            continue;
+                        if to.dist(s.verts[v]) >= 0.01 {
+                            tries.push(Change::Move(to));
                         }
-                        let mut c = s.clone();
-                        c.verts[v] = to;
-                        refit(inp, &mut c, pis, v.saturating_sub(1), v + 1);
-                        consider(c);
+                    }
+                }
+                for change in tries {
+                    let score = trial(inp, pis, &mut s, v, change, |c| judge.score(c, lo, hi));
+                    if score < now - 1e-9 && best.as_ref().is_none_or(|(b, _, _)| score < *b) {
+                        best = Some((score, v, change));
                     }
                 }
             }
             match best {
-                Some((_, c)) => s = c,
+                Some((_, v, change)) => apply(inp, pis, &mut s, v, change),
                 None => break,
             }
         }
     }
     // Each move as short as it can be for the same score: the directions and distances tried are coarse.
-    let whole = |c: &State| judge.score(c, 0, n - 1);
     for i in 1..n - 1 {
         if s.verts[i].dist(g.verts[i]) < 0.01 {
             continue;
         }
+        let (lo, hi) = window(i);
         let (from, to) = (g.verts[i], s.verts[i]);
-        let (mut lo, mut hi) = (0.0, 1.0);
-        let at = |f: f64| {
-            let mut c = s.clone();
-            c.verts[i] = from.add(to.sub(from).mul(f));
-            refit(inp, &mut c, pis, i - 1, i + 1);
-            c
-        };
-        let now = whole(&s) + 1e-9;
+        let now = judge.score(&s, lo, hi) + 1e-9;
+        let (mut short, mut long) = (0.0, 1.0);
         for _ in 0..12 {
-            let m = (lo + hi) / 2.0;
-            if whole(&at(m)) <= now {
-                hi = m;
+            let m = (short + long) / 2.0;
+            let at = Change::Move(from.add(to.sub(from).mul(m)));
+            if trial(inp, pis, &mut s, i, at, |c| judge.score(c, lo, hi)) <= now {
+                long = m;
             } else {
-                lo = m;
+                short = m;
             }
         }
-        if hi < 1.0 {
-            s = at(hi);
+        if long < 1.0 {
+            apply(
+                inp,
+                pis,
+                &mut s,
+                i,
+                Change::Move(from.add(to.sub(from).mul(long))),
+            );
         }
     }
     s
+}
+
+/// A change of one corner the search tries.
+#[derive(Debug, Clone, Copy)]
+enum Change {
+    /// The corner moves here.
+    Move(P2),
+    /// The corner gets this radius.
+    Radius(f64),
+}
+
+/// Purpose: make a change at corner `v` and fit the curves it changes again.
+fn apply(inp: &FitInput, pis: &[Option<usize>], s: &mut State, v: usize, change: Change) {
+    match change {
+        Change::Move(to) => s.verts[v] = to,
+        Change::Radius(r) => s.radii[v] = Some(r),
+    }
+    let (from, to) = match change {
+        Change::Move(_) => (v.saturating_sub(1), v + 1),
+        Change::Radius(_) => (v, v),
+    };
+    refit(inp, s, pis, from, to);
+}
+
+/// Purpose: what `judge` makes of `s` with a change at corner `v`, leaving `s` as it was.
+fn trial(
+    inp: &FitInput,
+    pis: &[Option<usize>],
+    s: &mut State,
+    v: usize,
+    change: Change,
+    judge: impl FnOnce(&State) -> f64,
+) -> f64 {
+    let n = s.verts.len();
+    let (lo, hi) = (v.saturating_sub(1), (v + 1).min(n - 1));
+    let (vert, radius) = (s.verts[v], s.radii[v]);
+    let info: Vec<Option<VertexInfo>> = s.info[lo..=hi].to_vec();
+    let sharp: Vec<bool> = s.sharp[lo..=hi].to_vec();
+    apply(inp, pis, s, v, change);
+    let score = judge(s);
+    s.verts[v] = vert;
+    s.radii[v] = radius;
+    s.info[lo..=hi].clone_from_slice(&info);
+    s.sharp[lo..=hi].copy_from_slice(&sharp);
+    score
 }
 
 /// How the search scores a track's polygon: the shortfall of its tight curves below the target radius, far
 /// more for any other curve made tighter than it was, and a little for each metre moved and radius changed.
 struct Judge<'a> {
     target: f64,
-    targets: &'a [usize],
+    /// Whether each corner is a tight curve to lift.
+    is_target: &'a [bool],
     /// Each corner's fitted radius before any change.
     base_r: &'a [Option<f64>],
     base_sharp: &'a [bool],
@@ -660,7 +795,7 @@ impl Judge<'_> {
         let mut cost = 0.0;
         for (k, v) in info.iter().enumerate() {
             let i = lo + k;
-            let target = self.targets.contains(&i);
+            let target = self.is_target[i];
             if s.sharp[i] {
                 cost += if target || self.base_sharp[i] {
                     1.0
@@ -725,9 +860,16 @@ fn fitted(s: &State) -> Vec<Option<f64>> {
         .collect()
 }
 
-/// Purpose: whether corner `i` of `s` reaches the target radius once the whole polygon is squeezed.
-fn reaches(s: &State, i: usize, target: f64) -> bool {
-    !s.sharp[i] && fitted(s)[i].is_some_and(|r| r >= target * MARGIN)
+/// Purpose: whether corner `i` of `s` reaches the target radius, squeezed within corners `lo..=hi`.
+fn reaches(judge: &Judge, s: &State, i: usize, lo: usize, hi: usize) -> bool {
+    if s.sharp[i] {
+        return false;
+    }
+    let mut info: Vec<Option<VertexInfo>> = s.info[lo..=hi].to_vec();
+    squeeze(&mut info, &s.verts[lo..=hi]);
+    info[i - lo]
+        .as_ref()
+        .is_some_and(|v| v.radius * v.k >= judge.target * MARGIN)
 }
 
 fn round2(v: f64) -> f64 {
@@ -846,7 +988,7 @@ mod tests {
         let net = squeezed();
         let d = build(&net, None);
         assert_eq!(tight_curve_errors(&d), 2);
-        let r = d.corner_moves(&CornerMoveAsk::default());
+        let r = d.corner_moves(&CornerMoveAsk::default(), &[]);
         assert_eq!(r.tracks.len(), 1);
         let t = &r.tracks[0];
         assert_eq!(t.curves.len(), 2);
@@ -874,11 +1016,14 @@ mod tests {
     #[test]
     fn moves_are_no_longer_than_they_need_to_be() {
         let d = build(&squeezed(), None);
-        let short = d.corner_moves(&CornerMoveAsk::default());
-        let long = d.corner_moves(&CornerMoveAsk {
-            max_move_m: Some(150.0),
-            ..Default::default()
-        });
+        let short = d.corner_moves(&CornerMoveAsk::default(), &[]);
+        let long = d.corner_moves(
+            &CornerMoveAsk {
+                max_move_m: Some(150.0),
+                ..Default::default()
+            },
+            &[],
+        );
         let total = |r: &CornerMoves| r.tracks[0].moves.iter().map(|m| m.moved_m).sum::<f64>();
         assert!(long.tracks[0].curves.iter().all(|c| c.reached));
         assert!(
@@ -892,10 +1037,13 @@ mod tests {
     #[test]
     fn without_room_to_move_nothing_is_proposed_and_the_curves_stay_short() {
         let d = build(&squeezed(), None);
-        let r = d.corner_moves(&CornerMoveAsk {
-            max_move_m: Some(0.0),
-            ..Default::default()
-        });
+        let r = d.corner_moves(
+            &CornerMoveAsk {
+                max_move_m: Some(0.0),
+                ..Default::default()
+            },
+            &[],
+        );
         let t = &r.tracks[0];
         assert!(t.moves.is_empty() && t.radius_changes.is_empty() && t.corners.is_none());
         assert!(t.curves.iter().all(|c| !c.reached));
@@ -904,10 +1052,13 @@ mod tests {
     #[test]
     fn a_faster_target_asks_for_a_larger_radius_and_says_when_it_is_not_reached() {
         let d = build(&squeezed(), None);
-        let r = d.corner_moves(&CornerMoveAsk {
-            target_speed_kmh: Some(160.0),
-            ..Default::default()
-        });
+        let r = d.corner_moves(
+            &CornerMoveAsk {
+                target_speed_kmh: Some(160.0),
+                ..Default::default()
+            },
+            &[],
+        );
         let t = &r.tracks[0];
         assert_eq!(t.target_speed_kmh, 160.0);
         for c in &t.curves {
@@ -919,28 +1070,34 @@ mod tests {
             );
         }
         // Above the design speed the target is the design speed.
-        let r = d.corner_moves(&CornerMoveAsk {
-            target_speed_kmh: Some(300.0),
-            ..Default::default()
-        });
+        let r = d.corner_moves(
+            &CornerMoveAsk {
+                target_speed_kmh: Some(300.0),
+                ..Default::default()
+            },
+            &[],
+        );
         assert_eq!(r.tracks[0].target_speed_kmh, 160.0);
     }
 
     #[test]
     fn a_track_without_tight_curves_or_curves_outside_the_box_gives_nothing() {
         let d = build(&net(track(1, (3000.0, 500.0), &[(1500.0, 0.0)])), None);
-        assert!(d.corner_moves(&CornerMoveAsk::default()).tracks.is_empty());
+        assert!(d
+            .corner_moves(&CornerMoveAsk::default(), &[])
+            .tracks
+            .is_empty());
         let d = build(&squeezed(), None);
         let away = CornerMoveAsk {
             area: Some([36.0, 33.0, 36.1, 33.1]),
             ..Default::default()
         };
-        assert!(d.corner_moves(&away).tracks.is_empty());
+        assert!(d.corner_moves(&away, &[]).tracks.is_empty());
         let around = CornerMoveAsk {
             area: Some([36.31, 33.49, 36.32, 33.51]),
             ..Default::default()
         };
-        assert_eq!(d.corner_moves(&around).tracks.len(), 1);
+        assert_eq!(d.corner_moves(&around, &[]).tracks.len(), 1);
     }
 
     #[test]
@@ -949,7 +1106,7 @@ mod tests {
         t.points[0].radius_m = Some(300.0);
         let net = net(t);
         let d = build(&net, None);
-        let r = d.corner_moves(&CornerMoveAsk::default());
+        let r = d.corner_moves(&CornerMoveAsk::default(), &[]);
         let t = &r.tracks[0];
         assert_eq!(t.radius_changes.len(), 1);
         assert_eq!(t.radius_changes[0].from, Some(300.0));
@@ -964,10 +1121,13 @@ mod tests {
         let mut t = track(1, (3000.0, 54.6), &[(1000.0, 0.0), (1150.0, 54.6)]);
         t.usage = TrackUse::Storage;
         let d = build(&net(t), None);
-        let r = d.corner_moves(&CornerMoveAsk {
-            tracks: Some(vec![1, 9]),
-            ..Default::default()
-        });
+        let r = d.corner_moves(
+            &CornerMoveAsk {
+                tracks: Some(vec![1, 9]),
+                ..Default::default()
+            },
+            &[],
+        );
         assert!(r.tracks.is_empty());
         assert_eq!(r.skipped.len(), 2);
         assert!(r.skipped[0].1.contains("storage"));
@@ -992,17 +1152,52 @@ mod tests {
             });
         }
         let d = build(&net, None);
-        let r = d.corner_moves(&CornerMoveAsk::default());
+        let r = d.corner_moves(&CornerMoveAsk::default(), &[]);
         let t = &r.tracks[0];
         assert!(t.moves.is_empty() && t.corners.is_none(), "{t:?}");
-        assert!(t.curves.iter().all(|c| c.held_by_switch && !c.reached));
+        assert!(t
+            .curves
+            .iter()
+            .all(|c| c.held_by == Some("switch") && !c.reached));
         net.switches.retain(|sw| sw.id == 3);
         let d = build(&net, None);
-        let t = &d.corner_moves(&CornerMoveAsk::default()).tracks[0];
+        let t = &d.corner_moves(&CornerMoveAsk::default(), &[]).tracks[0];
         assert!(
-            t.curves.iter().all(|c| !c.held_by_switch && c.reached),
+            t.curves.iter().all(|c| c.held_by.is_none() && c.reached),
             "{t:?}"
         );
+    }
+
+    #[test]
+    fn a_bridge_on_the_stretch_holds_the_corners_and_says_so() {
+        let mut t = track(1, (3000.0, 54.6), &[(1000.0, 0.0), (1150.0, 54.6)]);
+        t.structures.push(crate::model::StructureSpan {
+            from_m: 1050.0,
+            to_m: 1100.0,
+            kind: crate::model::SpanKind::Bridge,
+            rail_m: None,
+        });
+        let d = build(&net(t), None);
+        let r = d.corner_moves(&CornerMoveAsk::default(), &[]);
+        let t = &r.tracks[0];
+        assert!(t.moves.is_empty());
+        assert!(
+            t.curves.iter().all(|c| c.held_by == Some("structure")),
+            "{t:?}"
+        );
+    }
+
+    #[test]
+    fn a_track_named_twice_is_looked_at_once() {
+        let d = build(&squeezed(), None);
+        let r = d.corner_moves(
+            &CornerMoveAsk {
+                tracks: Some(vec![1, 1, 1]),
+                ..Default::default()
+            },
+            &[],
+        );
+        assert_eq!(r.tracks.len(), 1);
     }
 
     #[test]
@@ -1011,7 +1206,7 @@ mod tests {
             &net(track(1, (0.0, 400.0), &[(1000.0, 0.0), (900.0, 60.0)])),
             None,
         );
-        let r = d.corner_moves(&CornerMoveAsk::default());
+        let r = d.corner_moves(&CornerMoveAsk::default(), &[]);
         let c = r.tracks[0]
             .curves
             .iter()
@@ -1028,7 +1223,7 @@ mod tests {
             .collect();
         let d = build(&net(track(1, (80_000.0, 0.0), &pts)), None);
         let t0 = std::time::Instant::now();
-        let r = d.corner_moves(&CornerMoveAsk::default());
+        let r = d.corner_moves(&CornerMoveAsk::default(), &[]);
         let t = &r.tracks[0];
         eprintln!(
             "{} curves, {} reached, {} moves in {:?}",

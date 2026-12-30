@@ -41,7 +41,7 @@ export interface CornerChange {
  * changes for apply_rail_changes (a track with more corner points than change_rail_track takes is left out of them,
  * and said so). Pure.
  */
-export function curveFixAnswer(found: CornerMovesFound): Record<string, unknown> {
+export function curveFixAnswer(found: CornerMovesFound, scenario?: string): Record<string, unknown> {
   const changes: CornerChange[] = [];
   const tooMany: number[] = [];
   for (const t of found.tracks) {
@@ -52,6 +52,7 @@ export function curveFixAnswer(found: CornerMovesFound): Record<string, unknown>
   const curves = found.tracks.flatMap((t) => t.curves);
   return {
     version: found.version,
+    ...(scenario ? { scenario } : {}),
     summary: {
       tracks: found.tracks.length,
       tight_curves: curves.length,
@@ -66,7 +67,9 @@ export function curveFixAnswer(found: CornerMovesFound): Record<string, unknown>
     ...(found.terrain ? { terrain: found.terrain } : {}),
     note:
       "Nothing was saved. To apply, send changes to apply_rail_changes with base_version set to version (at most 50 " +
-      "changes a call); each change replaces all its track's corner points. A curve with reached false is still " +
+      "changes a call)" +
+      (scenario ? ` and scenario "${scenario}", the scenario these are for` : "") +
+      "; each change replaces all its track's corner points. A curve with reached false is still " +
       "below its target radius after the changes; tighter lists other curves the changes would make tighter.",
   };
 }
@@ -86,9 +89,13 @@ export function registerCurveFixTools(h: RunToolHost, d: CurveFixToolDeps): void
         "named or the curves in a box: the rail engine tries moving each tight curve's corner point and its " +
         "neighbours by at most max_move_m (default 50 m), lowering a neighbour's radius to the target, and raising " +
         "a corner's own radius that is below it, with the railway's own curve fitting, and keeps what lifts the " +
-        "curve without making another curve of the track tighter. A corner stays put where a switch stands on the stretch a change of it would reshape (held_by_switch), and a curve the changes cannot lift to the target is left as it is. Nothing is saved: the answer gives each track's " +
+        "curve without making another curve of the track tighter. A corner stays put where a switch, slip, crossing, " +
+        "bridge or tunnel, single-track stretch or a track end that meets another stands on the stretch a change of " +
+        "it would reshape (held_by says which), and a curve the changes cannot lift to the target is left as it is. " +
+        "Nothing is saved: the answer gives each track's " +
         "tight curves before and after (corner counted from 0 in the track's corner points), the moves and radius " +
-        "changes, and ready change_rail_track changes for apply_rail_changes with the railway's version. The target " +
+        "changes, and ready change_rail_track changes for apply_rail_changes with the railway's version (in a " +
+        "scenario, apply them in the same scenario). The target " +
         "speed is target_speed_kmh (at most the mode's design speed) or, by default, the speed each track is " +
         "checked against (its own speed for an existing railway kept as it is, else the design speed). Storage " +
         "tracks are left out. Any member.",
@@ -148,7 +155,7 @@ export function registerCurveFixTools(h: RunToolHost, d: CurveFixToolDeps): void
           );
         const found = await d.projectRuns.railwayCornerMoves(actor, project_id, ask);
         if (!found) throw new RailToolError("the project has no railway");
-        return curveFixAnswer(found);
+        return curveFixAnswer(found, ask.scenario);
       },
     ),
   );

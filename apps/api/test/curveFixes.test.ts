@@ -28,7 +28,7 @@ function track(id: number, over: Partial<TrackCornerMoves> = {}): TrackCornerMov
         new_radius_m: 615.87,
         new_speed_kmh: 120,
         reached: true,
-        held_by_switch: false,
+        held_by: null,
       },
     ],
     moves: [{ corner: 0, from: [36.31, 33.5], to: [36.3101, 33.5002], moved_m: 25 }],
@@ -102,8 +102,13 @@ describe("suggest_curve_fixes", () => {
     expect(t.config.annotations).toMatchObject({ readOnlyHint: true });
     const r = (await t.call({ project_id: PROJECT, tracks: [4], max_move_m: 30, scenario: "s1" })) as {
       changes: unknown[];
+      scenario: string;
+      note: string;
     };
     expect(r.changes).toHaveLength(1);
+    // The changes are for that scenario's railway, so the agent is told to apply them there.
+    expect(r.scenario).toBe("s1");
+    expect(r.note).toMatch(/scenario "s1"/);
     expect(t.railwayCornerMoves).toHaveBeenCalledWith(expect.anything(), PROJECT, {
       tracks: [4],
       max_move_m: 30,

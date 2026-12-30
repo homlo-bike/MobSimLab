@@ -32,8 +32,12 @@ export interface CornerCurveFix {
   new_radius_m: number | null;
   new_speed_kmh: number | null;
   reached: boolean;
-  /** Its corner, or a neighbour it needs, stays put: a switch stands on the stretch a change there would reshape. */
-  held_by_switch: boolean;
+  /**
+   * Why its corner, or a neighbour it needs, stays put: what stands on the stretch a change there would reshape (a
+   * switch, a slip, a crossing, a bridge or tunnel, a single-track stretch, or a track end that meets another); null
+   * when nothing does.
+   */
+  held_by: "switch" | "slip" | "crossing" | "structure" | "single_track" | "track_end" | null;
 }
 
 /** One corner point as change_rail_track's corners take it. */
