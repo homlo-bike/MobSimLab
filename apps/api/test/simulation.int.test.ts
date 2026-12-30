@@ -717,12 +717,17 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
     const failed = await waitFor(id);
     expect(failed.status).toBe("failed");
     expect((await as("bob").post(`${runs()}/${id}/rerun`)).status).toBe(403);
-    const again = await as("alice").post(`${runs()}/${id}/rerun`);
-    expect(again.status).toBe(200);
-    expect(again.body.run).toMatchObject({ id, status: "queued", error: null, result: null });
-    // Running again while it is still going is refused.
-    const twice = await as("alice").post(`${runs()}/${id}/rerun`);
-    expect([200, 409]).toContain(twice.status);
+    // Without a worker the run stays queued: one may otherwise take it, or finish it, before the answer.
+    await stopWorker();
+    try {
+      const again = await as("alice").post(`${runs()}/${id}/rerun`);
+      expect(again.status).toBe(200);
+      expect(again.body.run).toMatchObject({ id, status: "queued", error: null, result: null });
+      // Running again while it is still going is refused.
+      expect((await as("alice").post(`${runs()}/${id}/rerun`)).status).toBe(409);
+    } finally {
+      startWorker();
+    }
     const r = await waitFor(id);
     expect(r.status).toBe("failed");
     expect((await as("alice").get(runs())).body.runs.filter((x: { id: string }) => x.id === id)).toHaveLength(
