@@ -398,6 +398,37 @@ describe("drawings someone else saved", () => {
     state.mockRestore();
   });
 
+  it("take no edits while catching up on saves made while hidden, so none is refused (code review 30 Dec)", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    const state = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    store.railway = drawing("railway", { stations: ["theirs"] }, 5);
+    act(() => h.result.current.remoteSaved("railway", 5, "Agent"));
+    await act(async () => {});
+    // The catch-up load is slow: the person clicks and edits before it is in.
+    let arrive = () => {};
+    api.drawings.mockImplementationOnce(() => new Promise((ok) => (arrive = () => ok({ ...store }))));
+    state.mockReturnValue("visible");
+    fireEvent(document, new Event("visibilitychange"));
+    expect(h.result.current.catchingUp).toBe(true);
+    const generation = h.result.current.generation("railway");
+    fireEvent.pointerDown(window);
+    act(() => h.result.current.set("railway", { stations: ["mine on the old one"] }));
+    fireEvent.pointerUp(window);
+    expect(h.result.current.doc("railway")).toEqual({ stations: [] });
+    await act(async () => arrive());
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: ["theirs"] }));
+    expect(h.result.current.catchingUp).toBe(false);
+    // The tool opens again from their drawing, and the next edit builds on it.
+    expect(h.result.current.generation("railway")).toBeGreaterThan(generation);
+    vi.useFakeTimers();
+    act(() => h.result.current.set("railway", { stations: ["theirs", "mine"] }));
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(api.saveDrawing).toHaveBeenLastCalledWith("p1", "railway", { stations: ["theirs", "mine"] }, 5);
+    expect(h.result.current.status).toBe("saved");
+    state.mockRestore();
+  });
+
   it("load others' saves at most every 10 s in a window left alone, and at once when the person uses it", async () => {
     const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
     const h = await open(api);

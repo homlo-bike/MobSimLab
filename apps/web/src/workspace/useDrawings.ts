@@ -245,6 +245,11 @@ export function useDrawings(
   const remoteWait = useRef(new Map<DrawingKind, ReturnType<typeof setTimeout>>());
   // When the person last used this window (pointer, keys, wheel, or showing it); 0 until then.
   const activeAt = useRef(0);
+  // The drawings loading the saves others made while this window was hidden or left alone: until they are in,
+  // the window takes no edits (code review 30 Dec), since an edit on the old drawing could only be refused.
+  const catching = useRef(new Set<DrawingKind>());
+  // Drawings a tool tried to change while they caught up: the tool opens again from the drawing once it is in.
+  const refused = useRef(new Set<DrawingKind>());
   const pressed = useRef(false);
   const [changed, setChanged] = useState<RemoteChange | null>(null);
   // Kinds whose last draft the device refused to keep.
@@ -447,6 +452,8 @@ export function useDrawings(
   /** Purpose: take a step off one stack, put its drawing back, and keep it on the other stack. */
   const step = (from: Step[], to: Step[], side: "before" | "after") => {
     if (!live.current.editable) return;
+    const last = from[from.length - 1];
+    if (last && catching.current.has(last.kind)) return;
     const st = from.pop();
     if (!st) return;
     to.push({ ...st, at: 0 });
@@ -470,7 +477,7 @@ export function useDrawings(
    * Purpose: load a drawing someone else saved, when this window has nothing of its own waiting for it. With
    * changes of its own, the next save is refused and the person chooses (the clash banner), as before.
    */
-  const loadRemote = (kind: DrawingKind) => {
+  const loadRemote = (kind: DrawingKind, catchUp = false) => {
     const want = newer.current.get(kind);
     if (!want) return;
     const e = entries.current.get(kind);
@@ -479,7 +486,9 @@ export function useDrawings(
       return;
     }
     if (e && (e.dirty || e.inFlight || e.clash !== undefined)) return;
-    if (held.current.has(kind) || pressed.current) return;
+    // A catch-up goes even while a button is down: the window takes no edits until it is in.
+    if (held.current.has(kind) || (pressed.current && !catchUp)) return;
+    if (catching.current.has(kind)) return;
     // A window nobody sees loads nobody's saves: the latest loads once when it is shown again (below). A tab left
     // open in the background on a project agents were editing downloaded and rebuilt the whole railway after each
     // of their saves, many a minute, for two days (Webtop, 30 Dec: about 175% of a core for two Chrome tabs).
@@ -489,7 +498,7 @@ export function useDrawings(
     // edit never starts from a drawing that is behind, which would only end in a refused save and the clash banner.
     const now = Date.now();
     const since = now - (remoteAt.current.get(kind) ?? 0);
-    if (now - activeAt.current > REMOTE_EVERY_MS && since < REMOTE_EVERY_MS) {
+    if (!catchUp && now - activeAt.current > REMOTE_EVERY_MS && since < REMOTE_EVERY_MS) {
       if (!remoteWait.current.has(kind))
         remoteWait.current.set(
           kind,
@@ -508,34 +517,43 @@ export function useDrawings(
     remoteAt.current.set(kind, now);
     const mine = session.current;
     const { api: client, projectId: pid } = live.current;
-    void client.drawings(pid, kind).then(
-      (all) => {
-        const d = all[kind];
-        const now = entry(kind);
-        if (session.current !== mine || !d || d.version <= (now.version ?? 0)) return;
-        if (now.dirty || now.inFlight || now.clash !== undefined) return;
-        if (held.current.has(kind) || pressed.current) return;
-        if ((newer.current.get(kind)?.version ?? 0) <= d.version) newer.current.delete(kind);
-        now.doc = d.doc;
-        now.json = JSON.stringify(d.doc);
-        now.saved = d.doc;
-        now.removal = null;
-        now.version = d.version;
-        now.savedAt = d.updatedAt ?? null;
-        now.error = null;
-        // The tool showing it opens again from the new drawing; undo no longer goes back over someone else's work.
-        now.generation++;
-        undoStack.current = undoStack.current.filter((x) => x.kind !== kind);
-        redoStack.current = redoStack.current.filter((x) => x.kind !== kind);
-        setChanged((c) => ({
-          kind,
-          by: d.updatedBy?.agent?.client ?? d.updatedBy?.displayName ?? want.by,
-          n: (c?.n ?? 0) + 1,
-        }));
-        tick();
-      },
-      () => undefined,
-    );
+    if (catchUp) {
+      catching.current.add(kind);
+      tick();
+    }
+    const caughtUp = () => {
+      if (session.current !== mine || !catching.current.delete(kind)) return;
+      if (refused.current.delete(kind)) entry(kind).generation++;
+      tick();
+      // Saves that came while it loaded.
+      if (newer.current.has(kind)) loadRemoteRef.current(kind);
+    };
+    void client.drawings(pid, kind).then((all) => {
+      const d = all[kind];
+      const now = entry(kind);
+      if (session.current !== mine || !d || d.version <= (now.version ?? 0)) return caughtUp();
+      if (now.dirty || now.inFlight || now.clash !== undefined) return caughtUp();
+      if (held.current.has(kind) || (pressed.current && !catching.current.has(kind))) return caughtUp();
+      if ((newer.current.get(kind)?.version ?? 0) <= d.version) newer.current.delete(kind);
+      now.doc = d.doc;
+      now.json = JSON.stringify(d.doc);
+      now.saved = d.doc;
+      now.removal = null;
+      now.version = d.version;
+      now.savedAt = d.updatedAt ?? null;
+      now.error = null;
+      // The tool showing it opens again from the new drawing; undo no longer goes back over someone else's work.
+      now.generation++;
+      undoStack.current = undoStack.current.filter((x) => x.kind !== kind);
+      redoStack.current = redoStack.current.filter((x) => x.kind !== kind);
+      setChanged((c) => ({
+        kind,
+        by: d.updatedBy?.agent?.client ?? d.updatedBy?.displayName ?? want.by,
+        n: (c?.n ?? 0) + 1,
+      }));
+      tick();
+      caughtUp();
+    }, caughtUp);
   };
   const loadRemoteRef = useRef(loadRemote);
   loadRemoteRef.current = loadRemote;
@@ -546,7 +564,7 @@ export function useDrawings(
     const active = () => {
       const idle = Date.now() - activeAt.current > REMOTE_EVERY_MS;
       activeAt.current = Date.now();
-      if (idle) for (const k of newer.current.keys()) loadRemoteRef.current(k);
+      if (idle) for (const k of newer.current.keys()) loadRemoteRef.current(k, true);
     };
     const shown = () => {
       if (document.visibilityState === "hidden") return;
@@ -612,6 +630,11 @@ export function useDrawings(
     undoStack.current = [];
     redoStack.current = [];
     settle.current = null;
+    for (const w of remoteWait.current.values()) clearTimeout(w);
+    remoteWait.current.clear();
+    remoteAt.current.clear();
+    catching.current.clear();
+    refused.current.clear();
     setLoaded(false);
     setLoadError(null);
     setRestored(0);
@@ -764,9 +787,16 @@ export function useDrawings(
     generation: (kind: DrawingKind) => entries.current.get(kind)?.generation ?? 0,
     /** Purpose: replace a document; it is saved shortly after the last change, and can be undone. */
     set: (kind: DrawingKind, doc: unknown) => {
+      // Catching up on others' saves: the tool opens again from the new drawing once it is in.
+      if (catching.current.has(kind)) {
+        refused.current.add(kind);
+        return;
+      }
       if (live.current.editable && UNDOABLE.has(kind)) record(kind, doc);
       apply(kind, doc);
     },
+    /** Others' saves made while this window was hidden or left alone are loading: it takes no edits meanwhile. */
+    catchingUp: catching.current.size > 0,
     canUndo: editable && undoStack.current.length > 0,
     canRedo: editable && redoStack.current.length > 0,
     /** Purpose: go back one change; the tool showing that drawing opens again from it. */

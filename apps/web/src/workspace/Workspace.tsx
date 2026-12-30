@@ -1119,6 +1119,13 @@ export function Workspace({
           </VehiclesOffContext.Provider>
         </WeekendContext.Provider>
       </PlannedModesProvider>
+      {/* Back after a while away: others' saves load before any click or drag can change a drawing. */}
+      {allDrawings.catchingUp && (
+        <div
+          aria-hidden="true"
+          style={{ position: "fixed", inset: 0, zIndex: 2147483000, cursor: "progress" }}
+        />
+      )}
     </ScenariosContext.Provider>
   );
 }
