@@ -7,6 +7,7 @@ import { calendarYo } from "./calendar/yo";
 import { editorsYo } from "./editors/yo";
 import { cargoBikeYo } from "./cargo-bike/yo";
 import { commentsYo } from "./comments/yo";
+import { railGuardYo } from "./rail-guard/yo";
 import { apiTokensYo } from "./api-tokens/yo";
 import { liveYo } from "./live/yo";
 import { saveStatusYo } from "./save-status/yo";
@@ -685,6 +686,7 @@ export const yo: Messages = {
   ...fleetYo,
   ...timetablesYo,
   ...commentsYo,
+  ...railGuardYo,
   ...apiTokensYo,
   ...liveYo,
   ...saveStatusYo,

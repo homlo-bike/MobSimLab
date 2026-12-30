@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Kết quả phải là JSON nén gzip",
   "api.projects.result_too_large": "Kết quả quá lớn",
   "api.projects.role_project_does_not_allow": "vai trò của bạn trong dự án này không cho phép thao tác này",
+  "api.projects.agent_may_not_change_rail_guard": "tác tử không được thay đổi các quy tắc ràng buộc tác tử",
   "api.projects.send_result_application_octet_stream": "Hãy gửi kết quả dưới dạng application/octet-stream",
   "api.projects.unknown_drawing_kind": "loại bản vẽ không xác định \"{kind}\"",
   "api.setup.setup_already_finished": "đã hoàn tất thiết lập",

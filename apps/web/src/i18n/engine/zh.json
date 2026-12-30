@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "结果必须是 gzip 压缩的 JSON",
   "api.projects.result_too_large": "结果过大",
   "api.projects.role_project_does_not_allow": "你在此项目中的角色不允许此操作",
+  "api.projects.agent_may_not_change_rail_guard": "智能体不能更改约束智能体的规则",
   "api.projects.send_result_application_octet_stream": "请以 application/octet-stream 发送结果",
   "api.projects.unknown_drawing_kind": "未知的图纸类型“{kind}”",
   "api.setup.setup_already_finished": "设置已完成",

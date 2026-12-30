@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Umphumela kumele ube yi-JSON ecindezelwe nge-gzip",
   "api.projects.result_too_large": "Umphumela mkhulu kakhulu",
   "api.projects.role_project_does_not_allow": "indima yakho kule phrojekthi ayikuvumeli lokhu",
+  "api.projects.agent_may_not_change_rail_guard": "i-ejenti ayikwazi ukushintsha imithetho ebophe ama-ejenti",
   "api.projects.send_result_application_octet_stream": "Thumela umphumela njenge-application/octet-stream",
   "api.projects.unknown_drawing_kind": "uhlobo lomdwebo olungaziwa \"{kind}\"",
   "api.setup.setup_already_finished": "ukusetha sekuvele kuqediwe",

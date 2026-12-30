@@ -7,6 +7,7 @@ import { calendarMr } from "./calendar/mr";
 import { editorsMr } from "./editors/mr";
 import { cargoBikeMr } from "./cargo-bike/mr";
 import { commentsMr } from "./comments/mr";
+import { railGuardMr } from "./rail-guard/mr";
 import { apiTokensMr } from "./api-tokens/mr";
 import { liveMr } from "./live/mr";
 import { saveStatusMr } from "./save-status/mr";
@@ -677,6 +678,7 @@ export const mr: Messages = {
   ...fleetMr,
   ...timetablesMr,
   ...commentsMr,
+  ...railGuardMr,
   ...apiTokensMr,
   ...liveMr,
   ...saveStatusMr,

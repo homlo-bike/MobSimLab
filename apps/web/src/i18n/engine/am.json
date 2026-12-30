@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "ውጤቱ በgzip የታመቀ JSON መሆን አለበት",
   "api.projects.result_too_large": "ውጤቱ በጣም ትልቅ ነው",
   "api.projects.role_project_does_not_allow": "በዚህ ፕሮጀክት ላይ ያለዎት ሚና ይህን አይፈቅድም",
+  "api.projects.agent_may_not_change_rail_guard": "ወኪል ወኪሎችን የሚገድቡ ደንቦችን መቀየር አይችልም",
   "api.projects.send_result_application_octet_stream": "ውጤቱን እንደ application/octet-stream ይላኩ",
   "api.projects.unknown_drawing_kind": "ያልታወቀ የስዕል ዓይነት \"{kind}\"",
   "api.setup.setup_already_finished": "ማዋቀሩ አስቀድሞ ተጠናቅቋል",

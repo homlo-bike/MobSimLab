@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Natija gzip bilan siqilgan JSON boʻlishi kerak",
   "api.projects.result_too_large": "Natija juda katta",
   "api.projects.role_project_does_not_allow": "bu loyihadagi rolingiz bunga ruxsat bermaydi",
+  "api.projects.agent_may_not_change_rail_guard": "agent agentlarni cheklaydigan qoidalarni o'zgartira olmaydi",
   "api.projects.send_result_application_octet_stream": "Natijani application/octet-stream sifatida yuboring",
   "api.projects.unknown_drawing_kind": "nomaʼlum chizma turi \"{kind}\"",
   "api.setup.setup_already_finished": "sozlash allaqachon tugagan",

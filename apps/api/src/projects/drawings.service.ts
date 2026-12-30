@@ -8,6 +8,7 @@ import { drawing, drawingQuery, type DrawingRow, drawingTextQuery, savedBy } fro
 import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES, sameDocument, withoutThumb } from "./drawings";
 import { hasVersion, keepVersion, lastKeptVersion } from "./drawing-versions";
 import { keepHiddenSnapshots, OTHER_PROJECTS_KIND } from "./other-projects-access";
+import { checkAgentRailSave } from "./rail-guard";
 import type { DrawingChange, ProjectActor, ProjectDrawing, ProjectsCore } from "./projects.service";
 import type { ProjectProposalsService } from "./proposals.service";
 import { VALUE_OBJECT, valueChanges } from "./value-history";
@@ -380,6 +381,10 @@ export class ProjectDrawingsService {
     // The same document again is no change: no new version, audit or change feed (opening the Schematic tab made
     // a new version, O32).
     if (cur && sameDocument(cur.doc, doc)) return { row: cur, changed: false };
+    // The project's guard rules for agents' railway saves (rail-guard.ts): protected tracks, switch moves, cool-down.
+    // An agent's call carries its connection (agent-call.ts) whether or not the actor names it.
+    if (kind === "railway" && (actor.agent || agentAccess(id) !== null))
+      await checkAgentRailSave(tx, id, cur ?? null, doc);
     // The schematic's card picture follows the network by itself: a new picture alone is kept without a new
     // version, so opening the Schematic tab on another device or after a recalculation is not a change (O32).
     if (cur && kind === "schematic" && sameDocument(withoutThumb(cur.doc), withoutThumb(doc))) {

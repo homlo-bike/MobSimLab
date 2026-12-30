@@ -31,6 +31,7 @@ export const API_MESSAGES: Record<string, string> = {
     "confirm the licence notice before making the project public",
   "api.projects.project_not_found": "project not found",
   "api.projects.role_project_does_not_allow": "your role on this project does not allow this",
+  "api.projects.agent_may_not_change_rail_guard": "an agent may not change the guard rules that hold agents",
   "api.projects.person_no_access_project": "that person has no access to this project",
   "api.projects.no_geofabrik_region_holds_project": "No Geofabrik region holds the project area",
   "api.projects.result_gzip_compressed_json": "The result must be gzip-compressed JSON",

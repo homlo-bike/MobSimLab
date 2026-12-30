@@ -7,6 +7,7 @@ import { calendarPt } from "./calendar/pt";
 import { editorsPt } from "./editors/pt";
 import { cargoBikePt } from "./cargo-bike/pt";
 import { commentsPt } from "./comments/pt";
+import { railGuardPt } from "./rail-guard/pt";
 import { apiTokensPt } from "./api-tokens/pt";
 import { livePt } from "./live/pt";
 import { saveStatusPt } from "./save-status/pt";
@@ -687,6 +688,7 @@ export const pt: Messages = {
   ...fleetPt,
   ...timetablesPt,
   ...commentsPt,
+  ...railGuardPt,
   ...apiTokensPt,
   ...livePt,
   ...saveStatusPt,

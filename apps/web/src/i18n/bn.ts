@@ -7,6 +7,7 @@ import { calendarBn } from "./calendar/bn";
 import { editorsBn } from "./editors/bn";
 import { cargoBikeBn } from "./cargo-bike/bn";
 import { commentsBn } from "./comments/bn";
+import { railGuardBn } from "./rail-guard/bn";
 import { apiTokensBn } from "./api-tokens/bn";
 import { liveBn } from "./live/bn";
 import { saveStatusBn } from "./save-status/bn";
@@ -678,6 +679,7 @@ export const bn: Messages = {
   ...fleetBn,
   ...timetablesBn,
   ...commentsBn,
+  ...railGuardBn,
   ...apiTokensBn,
   ...liveBn,
   ...saveStatusBn,

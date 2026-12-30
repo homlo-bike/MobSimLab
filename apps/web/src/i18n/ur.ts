@@ -7,6 +7,7 @@ import { calendarUr } from "./calendar/ur";
 import { editorsUr } from "./editors/ur";
 import { cargoBikeUr } from "./cargo-bike/ur";
 import { commentsUr } from "./comments/ur";
+import { railGuardUr } from "./rail-guard/ur";
 import { apiTokensUr } from "./api-tokens/ur";
 import { liveUr } from "./live/ur";
 import { saveStatusUr } from "./save-status/ur";
@@ -683,6 +684,7 @@ export const ur: Messages = {
   ...fleetUr,
   ...timetablesUr,
   ...commentsUr,
+  ...railGuardUr,
   ...apiTokensUr,
   ...liveUr,
   ...saveStatusUr,

@@ -7,6 +7,7 @@ import { calendarZh } from "./calendar/zh";
 import { editorsZh } from "./editors/zh";
 import { cargoBikeZh } from "./cargo-bike/zh";
 import { commentsZh } from "./comments/zh";
+import { railGuardZh } from "./rail-guard/zh";
 import { apiTokensZh } from "./api-tokens/zh";
 import { liveZh } from "./live/zh";
 import { saveStatusZh } from "./save-status/zh";
@@ -652,6 +653,7 @@ export const zh: Messages = {
   ...fleetZh,
   ...timetablesZh,
   ...commentsZh,
+  ...railGuardZh,
   ...apiTokensZh,
   ...liveZh,
   ...saveStatusZh,

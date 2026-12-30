@@ -7,6 +7,7 @@ import { calendarAm } from "./calendar/am";
 import { editorsAm } from "./editors/am";
 import { cargoBikeAm } from "./cargo-bike/am";
 import { commentsAm } from "./comments/am";
+import { railGuardAm } from "./rail-guard/am";
 import { apiTokensAm } from "./api-tokens/am";
 import { liveAm } from "./live/am";
 import { saveStatusAm } from "./save-status/am";
@@ -662,6 +663,7 @@ export const am: Messages = {
   ...fleetAm,
   ...timetablesAm,
   ...commentsAm,
+  ...railGuardAm,
   ...apiTokensAm,
   ...liveAm,
   ...saveStatusAm,

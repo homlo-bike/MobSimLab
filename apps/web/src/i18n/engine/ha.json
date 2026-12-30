@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Sakamakon dole ya zama JSON da aka matse da gzip",
   "api.projects.result_too_large": "Sakamakon ya yi girma da yawa",
   "api.projects.role_project_does_not_allow": "matsayinka a wannan aiki bai ba da izinin wannan ba",
+  "api.projects.agent_may_not_change_rail_guard": "wakili ba zai iya canza dokokin da ke ɗaure wakilai ba",
   "api.projects.send_result_application_octet_stream": "Aika sakamakon a matsayin application/octet-stream",
   "api.projects.unknown_drawing_kind": "nau'in zane da ba a sani ba \"{kind}\"",
   "api.setup.setup_already_finished": "an riga an gama saitawa",

@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "結果は gzip で圧縮した JSON にしてください。",
   "api.projects.result_too_large": "結果が大きすぎます。",
   "api.projects.role_project_does_not_allow": "このプロジェクトでのあなたのロールでは、この操作はできません。",
+  "api.projects.agent_may_not_change_rail_guard": "エージェントはエージェントを制限するルールを変更できません",
   "api.projects.send_result_application_octet_stream": "結果は application/octet-stream として送信してください。",
   "api.projects.unknown_drawing_kind": "不明な図面の種類「{kind}」です。",
   "api.setup.setup_already_finished": "セットアップはすでに完了しています。",

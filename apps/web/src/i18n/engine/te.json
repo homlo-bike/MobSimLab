@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "ఫలితం gzip-కంప్రెస్ చేసిన JSON అయి ఉండాలి",
   "api.projects.result_too_large": "ఫలితం చాలా పెద్దది",
   "api.projects.role_project_does_not_allow": "ఈ ప్రాజెక్టులో మీ పాత్ర దీనిని అనుమతించదు",
+  "api.projects.agent_may_not_change_rail_guard": "ఏజెంట్లను నియంత్రించే నియమాలను ఏజెంట్ మార్చలేదు",
   "api.projects.send_result_application_octet_stream": "ఫలితాన్ని application/octet-stream గా పంపండి",
   "api.projects.unknown_drawing_kind": "తెలియని డ్రాయింగ్ రకం \"{kind}\"",
   "api.setup.setup_already_finished": "సెటప్ ఇప్పటికే పూర్తయింది",

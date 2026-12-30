@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "முடிவு gzip மூலம் சுருக்கப்பட்ட JSON ஆக இருக்க வேண்டும்",
   "api.projects.result_too_large": "முடிவு மிகப் பெரியது",
   "api.projects.role_project_does_not_allow": "இந்தத் திட்டத்தில் உங்கள் பங்கு இதை அனுமதிக்கவில்லை",
+  "api.projects.agent_may_not_change_rail_guard": "முகவர்களைக் கட்டுப்படுத்தும் விதிகளை ஒரு முகவர் மாற்ற முடியாது",
   "api.projects.send_result_application_octet_stream": "முடிவை application/octet-stream ஆக அனுப்புங்கள்",
   "api.projects.unknown_drawing_kind": "அறியப்படாத வரைபட வகை \"{kind}\"",
   "api.setup.setup_already_finished": "அமைப்பு ஏற்கனவே முடிந்துவிட்டது",

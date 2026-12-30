@@ -28,6 +28,17 @@ const DUPLICATE_RUNNING =
 
 export type ProjectRole = "owner" | "editor" | "commenter" | "viewer";
 
+/**
+ * Guard rules for agents' railway saves (apps/api/src/projects/rail-guard.ts): tracks agents may not change, the
+ * most one agent save may move a switch (m) and the minutes after a person's railway save during which agents may
+ * not save it. An empty list or null: that rule is off.
+ */
+export interface AgentRailGuard {
+  protectedTracks: number[];
+  maxSwitchMoveM: number | null;
+  cooldownMin: number | null;
+}
+
 /** One project as `GET /api/projects` returns it. */
 export interface Project {
   id: string;
@@ -278,6 +289,12 @@ export function projectsApi(csrf: string) {
       send<{ project: Project }>("PUT", `${one(id)}/viewers-comment`, csrf, { allowed }).then(
         (r) => r.project,
       ),
+    /** The project's guard rules for agents' railway saves (every member reads them). */
+    agentRailGuard: (id: string) =>
+      get<{ rules: AgentRailGuard }>(`${one(id)}/agent-rail-guard`).then((r) => r.rules),
+    /** Set the project's guard rules for agents' railway saves. Owners only. */
+    setAgentRailGuard: (id: string, rules: AgentRailGuard) =>
+      send<{ rules: AgentRailGuard }>("PUT", `${one(id)}/agent-rail-guard`, csrf, rules).then((r) => r.rules),
     /** The plugins the project can use, with whether each is on (ADR-0036 §9). */
     plugins: (id: string) =>
       get<{ plugins?: ProjectPlugin[]; limits?: PluginLimits }>(`${one(id)}/plugins`).then((r) => {

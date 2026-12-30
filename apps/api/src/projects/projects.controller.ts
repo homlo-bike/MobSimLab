@@ -33,6 +33,7 @@ import {
   type ProjectSummary,
 } from "./projects.service";
 import { parse } from "../http/parse";
+import { railGuardSchema } from "./rail-guard";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 
 /** Modes a project can plan for (assumptions/parameters/modes.yaml plus the street modes). */
@@ -614,5 +615,30 @@ export class ProjectsController {
     const project = parse(uuid, id);
     await this.projects.setViewersComment(this.actor(req), project, b.allowed);
     return { project: await this.projects.get(this.actor(req), project) };
+  }
+
+  /** Purpose: the project's guard rules for agents' railway saves (every member). */
+  @Get(":id/agent-rail-guard")
+  @ApiDoc({ summary: "The project's guard rules for agents' railway saves" })
+  @Requires("projects.read")
+  async agentRailGuard(@Param("id") id: string, @Req() req: MslRequest) {
+    return { rules: await this.projects.agentRailGuard(this.actor(req), parse(uuid, id)) };
+  }
+
+  /**
+   * Purpose: set the project's guard rules for agents' railway saves (Owners, not agents). Body: `{ protectedTracks,
+   * maxSwitchMoveM, cooldownMin }`; an empty list or null turns that rule off.
+   */
+  @Put(":id/agent-rail-guard")
+  @ApiDoc({
+    summary: "Set the project's guard rules for agents' railway saves (Owners)",
+    description:
+      "Body: `{ protectedTracks, maxSwitchMoveM, cooldownMin }`: tracks agents may not change, the most one agent save may move a switch (m) and the minutes after a person's railway save during which agents may not save the railway. An empty list or null turns that rule off.",
+    body: railGuardSchema,
+  })
+  @Requires("projects.read")
+  async setAgentRailGuard(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    const rules = parse(railGuardSchema, body);
+    return { rules: await this.projects.setAgentRailGuard(this.actor(req), parse(uuid, id), rules) };
   }
 }

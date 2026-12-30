@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "نتیجه باید JSON فشرده با gzip باشد",
   "api.projects.result_too_large": "نتیجه بیش از حد بزرگ است",
   "api.projects.role_project_does_not_allow": "نقش شما در این پروژه اجازه این کار را نمی‌دهد",
+  "api.projects.agent_may_not_change_rail_guard": "عامل نمی‌تواند قواعدی را که عامل‌ها را محدود می‌کند تغییر دهد",
   "api.projects.send_result_application_octet_stream": "نتیجه را به‌صورت application/octet-stream بفرستید",
   "api.projects.unknown_drawing_kind": "نوع نقشه ناشناخته «{kind}»",
   "api.setup.setup_already_finished": "راه‌اندازی از پیش تمام شده است",

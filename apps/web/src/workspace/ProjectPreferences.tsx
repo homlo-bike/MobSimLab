@@ -1,4 +1,5 @@
 import { ViewersCommentSetting } from "../features/comments/ViewersComment";
+import { RailGuardSetting } from "../features/rail-guard/RailGuardSetting";
 import {
   type FormEvent,
   type MutableRefObject,
@@ -564,6 +565,19 @@ export function ProjectPreferences({
             title: "comments.viewersTitle",
             node: (
               <ViewersCommentSetting project={project} onChange={api.setViewersComment} onSaved={onSaved} />
+            ),
+          } as const,
+        ]
+      : []),
+    // Older servers and test doubles have no guard rules for agents' railway saves.
+    ...(typeof api.agentRailGuard === "function" && typeof api.setAgentRailGuard === "function"
+      ? [
+          {
+            id: "rail-guard",
+            group: "project",
+            title: "railGuard.title",
+            node: (
+              <RailGuardSetting project={project} load={api.agentRailGuard} save={api.setAgentRailGuard} />
             ),
           } as const,
         ]

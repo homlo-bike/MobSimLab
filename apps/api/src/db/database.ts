@@ -365,6 +365,8 @@ export interface DB {
     area_changed_at: ColumnType<Date | null, Date | null | undefined, Date | null>;
     /** When the automatic area was last worked out, or null (migration 0062). */
     auto_area_at: ColumnType<Date | null, Date | null | undefined, Date | null>;
+    /** Guard rules for agents' railway saves (projects/rail-guard.ts `RailGuard`), or null (migration 0072). */
+    agent_rail_guard: ColumnType<unknown, string | null | undefined, string | null>;
   };
   "project.data_cache": {
     project_id: string;

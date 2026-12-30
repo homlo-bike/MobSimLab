@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Результат должен быть JSON, сжатым gzip",
   "api.projects.result_too_large": "Результат слишком большой",
   "api.projects.role_project_does_not_allow": "ваша роль в этом проекте не позволяет этого",
+  "api.projects.agent_may_not_change_rail_guard": "агент не может менять правила, которые ограничивают агентов",
   "api.projects.send_result_application_octet_stream": "Отправьте результат как application/octet-stream",
   "api.projects.unknown_drawing_kind": "неизвестный тип чертежа «{kind}»",
   "api.setup.setup_already_finished": "настройка уже завершена",

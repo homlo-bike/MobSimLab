@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "نتیجہ gzip سے کمپریس شدہ JSON ہونا چاہیے",
   "api.projects.result_too_large": "نتیجہ بہت بڑا ہے",
   "api.projects.role_project_does_not_allow": "اس منصوبے پر آپ کا کردار اس کی اجازت نہیں دیتا",
+  "api.projects.agent_may_not_change_rail_guard": "کوئی ایجنٹ ان اصولوں کو نہیں بدل سکتا جو ایجنٹس پر لاگو ہوتے ہیں",
   "api.projects.send_result_application_octet_stream": "نتیجہ application/octet-stream کے طور پر بھیجیں",
   "api.projects.unknown_drawing_kind": "ڈرائنگ کی نامعلوم قسم \"{kind}\"",
   "api.setup.setup_already_finished": "ترتیب پہلے ہی مکمل ہو چکی ہے",

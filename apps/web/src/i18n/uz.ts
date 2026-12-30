@@ -7,6 +7,7 @@ import { calendarUz } from "./calendar/uz";
 import { editorsUz } from "./editors/uz";
 import { cargoBikeUz } from "./cargo-bike/uz";
 import { commentsUz } from "./comments/uz";
+import { railGuardUz } from "./rail-guard/uz";
 import { apiTokensUz } from "./api-tokens/uz";
 import { liveUz } from "./live/uz";
 import { saveStatusUz } from "./save-status/uz";
@@ -691,6 +692,7 @@ export const uz: Messages = {
   ...fleetUz,
   ...timetablesUz,
   ...commentsUz,
+  ...railGuardUz,
   ...apiTokensUz,
   ...liveUz,
   ...saveStatusUz,
