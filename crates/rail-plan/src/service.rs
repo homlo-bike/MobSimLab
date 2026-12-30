@@ -15,7 +15,7 @@ use rail_model::{Model, TrackUse};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashSet};
 
-use crate::line::resolve;
+use crate::line::{resolve, BAND_HEADWAY_S};
 use crate::path::{departure_routes, find_path, reached_stations, Candidate, Place};
 use crate::trip_names::{clock, trip_of_part, TripNames};
 use crate::{
@@ -500,7 +500,8 @@ pub fn train_params_with(
 /// in the hour before each peak, two steps from the off-peak towards the peak headway so the peak
 /// headway runs from the peak's start; in the hour after it, two steps back; and the day ends in
 /// reverse of how it started, while the trains go back to the depot. Ramps share an off-peak
-/// stretch shorter than two hours. Headways are rounded to whole minutes.
+/// stretch shorter than two hours. Headways are rounded to whole minutes, and one above the planner's
+/// longest ([`BAND_HEADWAY_S`]) becomes that: either gives a band its first departure only.
 /// The line's own bands ([`ServiceLine::bands`]) then replace the day service inside their hours.
 /// Inputs: the line. Output: the bands, in time order.
 pub fn service_bands(l: &ServiceLine) -> Vec<Band> {
@@ -529,7 +530,10 @@ pub fn service_bands(l: &ServiceLine) -> Vec<Band> {
                 });
             }
         }
-        next.push(*b);
+        next.push(Band {
+            headway_s: b.headway_s.min(BAND_HEADWAY_S[1]),
+            ..*b
+        });
         next.sort_by(|a, c| a.from_s.total_cmp(&c.from_s));
         out = next;
     }
@@ -561,7 +565,7 @@ fn day_bands(l: &ServiceLine) -> Vec<Band> {
     if l.last_s > t {
         plain.push((t, l.last_s, false));
     }
-    let round = |h: f64| ((h / 60.0).round() * 60.0).max(60.0);
+    let round = |h: f64| ((h / 60.0).round() * 60.0).clamp(60.0, BAND_HEADWAY_S[1]);
     let mut out: Vec<Band> = Vec::new();
     let mut push = |from_s: f64, to_s: f64, h: f64| {
         if to_s - from_s < 1.0 {

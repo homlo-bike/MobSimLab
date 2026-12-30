@@ -38,6 +38,9 @@ const PROBE_STEP_M: f64 = 20.0;
 const PAIR_FROM_M: f64 = 80.0;
 /// Most grid cells computed for the map picture.
 const MAX_GRID_CELLS: f64 = 40_000.0;
+/// Most cells of the box round the map, most of them empty where the lines lie far apart. Above it the
+/// cells grow: two lines 50 km apart took more than 4 GB.
+const MAX_BOX_CELLS: f64 = 2.0e6;
 /// Lateral paths are looked for until those left could add at most this share of the energy.
 const LATERAL_TOLERANCE: f64 = 0.01;
 /// Half chord used to measure a curve radius, m.
@@ -1477,10 +1480,12 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
         // Cells within reach of the sources: estimate the area as the corridor length × width.
         let corridor_area =
             cover.len() as f64 * ELEMENT_M * 2.0 * reach + std::f64::consts::PI * reach * reach;
-        let area = corridor_area.min((x1 - x0) * (y1 - y0));
+        let box_area = (x1 - x0) * (y1 - y0);
+        let area = corridor_area.min(box_area);
         let cell = lib
             .get("noise.grid_spacing_m", None, Variant::Low)
             .max((area / MAX_GRID_CELLS).sqrt())
+            .max((box_area / MAX_BOX_CELLS).sqrt())
             .max(1.0);
         let nx = ((x1 - x0) / cell).ceil() as usize;
         let ny = ((y1 - y0) / cell).ceil() as usize;
@@ -1492,7 +1497,8 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
             for j in (cj - r_cells).max(0)..=(cj + r_cells).min(ny as i64 - 1) {
                 for i in (ci - r_cells).max(0)..=(ci + r_cells).min(nx as i64 - 1) {
                     let c = [x0 + (i as f64 + 0.5) * cell, y0 + (j as f64 + 0.5) * cell];
-                    if dist(c, *p) <= reach {
+                    // The source's own cell always counts: cells wider than the reach would leave gaps.
+                    if dist(c, *p) <= reach || (i == ci && j == cj) {
                         mask[j as usize * nx + i as usize] = true;
                     }
                 }

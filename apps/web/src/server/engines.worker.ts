@@ -3,7 +3,7 @@
  * The calculations that took one call of an engine on the page (energy, depot layout, GTFS, cargo bike, the mode
  * kits), in one worker the server runs (shell/serverWorker.ts): each message is one call `"<engine>.<function>"`
  * with JSON texts, answered with the engine's JSON text (see `answerCalls`). Each engine's WebAssembly module is
- * loaded the first time it is called.
+ * loaded the first time it is called. A call that breaks its module stops the whole worker (see `runOrStop`).
  */
 import { answerCalls } from "../shell/awayCalls";
 
@@ -62,13 +62,18 @@ async function run(method: string, a: unknown[]): Promise<unknown> {
       if (method === "cargo.savings") return m.savings(str(a[0]));
       // A route over the streets of the tiles: built here, as the page built it, and freed after.
       const router = new m.CargoBikeRouter();
+      let broken = false;
       try {
         for (const xml of a[0] as string[]) router.add_osm(xml);
         router.set_street_setups(str(a[1]));
         const built = router.build();
         return JSON.stringify({ built, route: built === 0 ? null : JSON.parse(router.route(str(a[2]))) });
+      } catch (e) {
+        broken = isTrap(e);
+        throw e;
       } finally {
-        router.free();
+        // Freeing it in a broken module throws an error of its own, which would hide the first.
+        if (!broken) router.free();
       }
     }
     case "kits.buildSpanLine":
@@ -85,4 +90,29 @@ async function run(method: string, a: unknown[]): Promise<unknown> {
   throw new Error(`unknown engine call ${method}`);
 }
 
-answerCalls(self as unknown as Parameters<typeof answerCalls>[0], run);
+/** Purpose: whether a module broke: a panic or no more memory ends a call with a WebAssembly trap. */
+const isTrap = (e: unknown) => e instanceof WebAssembly.RuntimeError;
+
+/**
+ * Purpose: run one call, and stop this worker when the call breaks its module. A broken module keeps the memory
+ * it took and refuses or fails later calls, and it cannot be loaded a second time in the same worker. The error
+ * is thrown outside the call, as a worker's own error: the call and those behind it fail, and the next call of
+ * the page starts a fresh worker (shell/serverEngines.ts).
+ * Inputs and output: as `run`. Side effects: after a trap no call of this worker is answered.
+ */
+async function runOrStop(method: string, a: unknown[]): Promise<unknown> {
+  try {
+    return await run(method, a);
+  } catch (e) {
+    if (!isTrap(e)) throw e;
+    // The trap itself goes to the log only: the API reads any error that names memory as the thread's heap limit.
+    // eslint-disable-next-line no-console -- a worker's own output; the API container's log keeps it
+    console.error(`${method} broke its WebAssembly module`, e);
+    setTimeout(() => {
+      throw new Error(`${method} stopped on an internal error or ran out of room`);
+    });
+    return new Promise(() => {});
+  }
+}
+
+answerCalls(self as unknown as Parameters<typeof answerCalls>[0], runOrStop);

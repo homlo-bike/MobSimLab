@@ -15,7 +15,7 @@ use engine_msg::{msg, Msg};
 use rail_model::topology::{import_json, ImportOptions};
 use rail_model::{examples, Model};
 use rail_plan::service::layout_unusable;
-use rail_plan::{line_spec, Band, LineSpec, ServiceLine};
+use rail_plan::{check_bands, line_spec, Band, LineSpec, ServiceLine};
 use serde::{Deserialize, Serialize};
 
 /// The network name of the built-in example metro.
@@ -49,6 +49,7 @@ pub fn parse_lines(text: &str, model: &Model) -> Result<Vec<LineSpec>, Msg> {
     if lines.is_empty() {
         return Err(msg!("rail.sim.no_lines"));
     }
+    check_bands(&lines)?;
     Ok(lines)
 }
 
@@ -132,6 +133,45 @@ mod tests {
         assert!(parse_lines("{\"lines\": []}", &m).is_err());
         assert!(parse_lines("nonsense", &m).is_err());
         assert_eq!(parse_lines(&example_lines_json(), &m).unwrap().len(), 1);
+    }
+
+    #[test]
+    fn a_band_the_planner_cannot_plan_is_refused() {
+        // Each of these hung the run or used up the memory.
+        let (m, _) = compile_network(EXAMPLE_NETWORK).unwrap();
+        let file = |from_s: f64, to_s: f64, headway_s: f64, bands: usize| {
+            let mut l = rail_plan::examples::metro_m1();
+            l.bands = vec![
+                Band {
+                    from_s,
+                    to_s,
+                    headway_s
+                };
+                bands
+            ];
+            serde_json::json!({ "lines": [l] }).to_string()
+        };
+        for (from, to, h) in [
+            (0.0, 3600.0, 0.0),
+            (0.0, 3600.0, -60.0),
+            (0.0, 3600.0, 1e9),
+            (0.0, 1e12, 600.0),
+            (1e18, 1.001e18, 600.0),
+        ] {
+            let err = parse_lines(&file(from, to, h, 1), &m).unwrap_err();
+            assert_eq!(err.key, "rail.plan.band_out_of_bounds", "{err}");
+            assert!(err.english().contains("line M1"), "{err}");
+        }
+        let err = parse_lines(&file(0.0, 86_400.0, 30.0, 100), &m).unwrap_err();
+        assert_eq!(err.key, "rail.plan.too_many_departures", "{err}");
+        assert!(parse_lines(&file(0.0, 86_400.0, 120.0, 1), &m).is_ok());
+        // The frequency sweep checks its headway too.
+        let lines = [rail_plan::examples::metro_m1()];
+        let p = crate::capacity::CapacityParams::default();
+        for h in [0.0, f64::NAN, 1e9] {
+            let err = crate::capacity::sweep_point(&m, &lines, &p, 0, h).unwrap_err();
+            assert_eq!(err.key, "rail.plan.band_out_of_bounds", "{err}");
+        }
     }
 
     /// A shuttle drawn in the railway editor on the metro test design: the same line the

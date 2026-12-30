@@ -10,8 +10,11 @@ fn js(e: impl std::fmt::Display) -> JsError {
 /// Purpose: read a GTFS feed into the published timetable of one service day.
 /// Input: `gtfs::ImportInput` as JSON (file name → text, options). Output: `gtfs::Imported` as JSON.
 #[wasm_bindgen]
-pub fn import_gtfs(input: &str) -> Result<String, JsValue> {
-    let input: gtfs::ImportInput = serde_json::from_str(input).map_err(js)?;
+pub fn import_gtfs(input: String) -> Result<String, JsValue> {
+    let parsed: gtfs::ImportInput = serde_json::from_str(&input).map_err(js)?;
+    // The JSON text is as large as the feed: free it before the import.
+    drop(input);
+    let input = parsed;
     let out = gtfs::import(&input).map_err(|e| engine_msg::js_error(&e))?;
     Ok(serde_json::to_string(&out).map_err(js)?)
 }

@@ -1286,3 +1286,37 @@ fn a_ferry_route_is_heard_as_a_line_not_a_row_of_points() {
         far(&dotted)
     );
 }
+
+/// Two lines far apart: the map's box is mostly empty, and at the lines' own cell size it took more than
+/// 4 GB (code review 30 Dec 2026, M11).
+#[test]
+fn the_map_of_lines_far_apart_stays_small() {
+    for off in [5_000.0, 50_000.0, 500_000.0] {
+        let away = vec![[off, off], [off + 1000.0, off]];
+        let e = estimate(&EstimateInput {
+            lines: vec![
+                line(Mode::Tram, straight(1000.0), F, 40.0, 30.0),
+                line(Mode::Tram, away, F, 40.0, 30.0),
+            ],
+            grid: true,
+            grid_reach_m: Some(100.0),
+            ..Default::default()
+        });
+        let g = e.grid.unwrap();
+        assert!(
+            g.nx * g.ny < 2_100_000,
+            "{off} m apart: {} x {}",
+            g.nx,
+            g.ny
+        );
+        // Both lines are on the map, also where a cell is wider than the reach.
+        for (x, y) in [(500.0, 0.0), (off + 500.0, off)] {
+            let i = ((x - g.x0) / g.cell) as usize;
+            let j = ((y - g.y0) / g.cell) as usize;
+            assert!(
+                g.lden[j * g.nx + i].is_finite(),
+                "{off} m apart, at {x}, {y}"
+            );
+        }
+    }
+}

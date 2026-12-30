@@ -27,6 +27,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use engine_msg::{msg, Msg};
 use serde::{Deserialize, Serialize};
 
+use crate::model::check_track_length;
 use crate::spec::{
     DetectionSpec, Dir, Directions, End, InfraSpec, LevelCrossingSpec, NodeSpec, PlatformSpec,
     Range, SignalKind, SignalSpec, StationSpec, TrackEnd, TrackSpec, TrackUse, TrainProtection,
@@ -474,6 +475,7 @@ fn import(t: Topology, opt: &ImportOptions) -> Result<Imported, Msg> {
             errors = t.errors.join("; ")
         ));
     }
+    check_track_length(t.sections.iter().map(|s| (s.id.as_str(), s.length_m)))?;
     let mut notes = Vec::new();
     let platform_places: BTreeMap<String, PlatformPlace> = t
         .platform_edges

@@ -37,7 +37,7 @@ use std::sync::Arc;
 use rail_model::{Dir, Model, PieceId, PlatformId, RouteId, TdsId, TrackUse};
 
 use crate::blocking::{Blocking, RunTiming};
-use crate::line::{resolve, LineSpec};
+use crate::line::{check_bands, resolve, LineSpec};
 use crate::path::{departure_routes, FoundPath, Place};
 use rail_dynamics::SpeedProfile;
 
@@ -188,6 +188,7 @@ type DepotPaths = HashMap<(usize, u8, Vec<RouteId>, Vec<(Place, u64)>, bool), Op
 /// Output: the plan with every run, its blocking times and the issues found;
 /// Err for an unknown station, platform or storage track.
 pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> {
+    check_bands(lines)?;
     let mut cands = Vec::new();
     for l in lines {
         let out: Vec<Vec<PlatformId>> = l

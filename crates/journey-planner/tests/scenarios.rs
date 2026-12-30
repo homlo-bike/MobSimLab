@@ -903,3 +903,55 @@ fn park_and_ride_reaches_a_far_station_by_car() {
             .round()
     );
 }
+
+#[test]
+fn a_pattern_with_millions_of_departures_is_left_out_with_a_warning() {
+    // A saved timetable can hold one from an import made before departures were counted.
+    let mut tt = network();
+    tt.frequency_patterns.push(pattern(
+        "flood",
+        "B9",
+        &[("s1", 0), ("n", 1800)],
+        vec![period(0, 999 * H, 1, PeriodKind::OffPeak)],
+    ));
+    let p = Planner::new(&tt, Settings::default());
+    let keys: Vec<&str> = p
+        .summary()
+        .warning_msgs
+        .iter()
+        .map(|w| w.key.as_str())
+        .collect();
+    assert_eq!(keys, ["journey.pattern_too_many"]);
+    // The other lines still run.
+    let q = Query {
+        from: ll(0.0, 0.0),
+        to: ll(4000.0, 0.0),
+        time_s: 8 * H,
+        mode: TimeMode::DepartAt,
+        from_elevation_m: None,
+        to_elevation_m: None,
+    };
+    assert!(!p.plan(&q).journeys.is_empty());
+}
+
+#[test]
+fn a_profile_covers_at_most_two_days_and_ends_near_the_largest_time() {
+    let p = Planner::new(&network(), Settings::default());
+    let profile = |start_s: u32, end_s: u32| {
+        p.profile(&ProfileQuery {
+            from: ll(0.0, 0.0),
+            to: ll(4000.0, 0.0),
+            start_s,
+            end_s,
+            step_s: 1800,
+            mode: TimeMode::DepartAt,
+            from_elevation_m: None,
+            to_elevation_m: None,
+        })
+    };
+    // The time passed u32 and started again from 0: the list never ended.
+    assert!(profile(u32::MAX - 95, u32::MAX).is_empty());
+    let pts = profile(7 * H, 4_000_000_000);
+    assert_eq!(pts.len(), 97);
+    assert_eq!(pts.last().unwrap().time_s, (7 + 48) * H);
+}

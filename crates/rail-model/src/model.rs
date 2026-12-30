@@ -48,6 +48,36 @@ const MAX_ROUTE_PIECES: usize = 400;
 /// them in short sections, not one section from stop to stop (Damascus test, bug 25).
 pub const SIGHT_SECTION_M: f64 = 100.0;
 
+/// Most track of one network, metres. Long track is cut into sections and blocks, so a length typed
+/// wrong (or made up) in an export used up the memory; the whole German network has 60,000 km.
+pub const MAX_NETWORK_M: f64 = 1.0e8;
+
+/// Purpose: whether a network's track is short enough to cut up.
+/// Inputs: each track's id and length, metres. Output: an error naming the longest track when they are
+/// more than [`MAX_NETWORK_M`] together.
+pub(crate) fn check_track_length<'a>(
+    tracks: impl Iterator<Item = (&'a str, f64)>,
+) -> Result<(), Msg> {
+    let (mut total, mut longest) = (0.0, ("", 0.0));
+    for (id, m) in tracks {
+        total += m.max(0.0);
+        if m > longest.1 {
+            longest = (id, m);
+        }
+    }
+    if total <= MAX_NETWORK_M {
+        return Ok(());
+    }
+    let km = |m: f64| format!("{:.0}", m / 1000.0);
+    Err(msg!(
+        "rail.model.network_too_long",
+        km = km(total),
+        max = km(MAX_NETWORK_M),
+        track = longest.0,
+        track_km = km(longest.1)
+    ))
+}
+
 /// A part of a track between two cut points (track ends, route signals, or the short sections of
 /// track driven on sight).
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -323,6 +353,8 @@ impl Model {
     /// Inputs: the network.
     /// Output: the model, or every validation error found (ids are named).
     pub fn compile(spec: &InfraSpec) -> Result<Model, Vec<Msg>> {
+        check_track_length(spec.tracks.iter().map(|t| (t.id.as_str(), t.length_m)))
+            .map_err(|e| vec![e])?;
         let mut errors = Vec::new();
         let mut track_index = HashMap::new();
         for (i, t) in spec.tracks.iter().enumerate() {

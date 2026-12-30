@@ -1,6 +1,7 @@
 //! Rail line authoring (ADR-0032 §2): a line is an ordered list of calls,
 //! each picking a station group, one station part or platform edges.
 
+use engine_msg::{msg, Msg};
 use rail_dynamics::TrainParams;
 use rail_model::{normalise_name, Model, PlatformId};
 use serde::{Deserialize, Serialize};
@@ -92,6 +93,49 @@ pub struct LineSpec {
     /// have the same train and the same fleet. Empty for a line of one type.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub fleet: Vec<FleetPart>,
+}
+
+/// Shortest and longest headway of a service band the planner takes, s: from 30 s (no railway runs trains
+/// closer) to a day (a train a day). The planner's search takes four times as long at twice the headway.
+pub const BAND_HEADWAY_S: [f64; 2] = [30.0, 86_400.0];
+/// The times of a service band lie within this of midnight at the start of the day, s (a week).
+pub const BAND_TIME_S: f64 = 604_800.0;
+/// Most departures of all the lines planned together, each direction counted.
+pub const MAX_DEPARTURES: f64 = 200_000.0;
+
+/// Purpose: whether the planner can work with the lines' service bands. A headway of 0 or below gave
+/// trips without end, and a huge one a search grid of any size, so the run hung or used up the memory.
+/// Inputs: the lines. Output: an error naming the line whose band is out of bounds ([`BAND_HEADWAY_S`],
+/// [`BAND_TIME_S`]), or the number of departures when they are more than [`MAX_DEPARTURES`]. A band that
+/// ends before it starts is no error: it has no departures.
+pub fn check_bands(lines: &[LineSpec]) -> Result<(), Msg> {
+    let [min, max] = BAND_HEADWAY_S;
+    let mut departures = 0.0;
+    for l in lines {
+        for b in &l.bands {
+            let time_ok = |t: f64| t.abs() <= BAND_TIME_S;
+            if !(min..=max).contains(&b.headway_s) || !time_ok(b.from_s) || !time_ok(b.to_s) {
+                return Err(msg!(
+                    "rail.plan.band_out_of_bounds",
+                    line = &l.id,
+                    from = b.from_s.to_string(),
+                    to = b.to_s.to_string(),
+                    headway = b.headway_s.to_string(),
+                    min = min.to_string(),
+                    max = max.to_string()
+                ));
+            }
+            departures += 2.0 * ((b.to_s - b.from_s) / b.headway_s).ceil().max(0.0);
+        }
+    }
+    if departures > MAX_DEPARTURES {
+        return Err(msg!(
+            "rail.plan.too_many_departures",
+            departures = departures.to_string(),
+            max = MAX_DEPARTURES.to_string()
+        ));
+    }
+    Ok(())
 }
 
 /// One train type of a line with a mixed fleet ([`LineSpec::fleet`]).

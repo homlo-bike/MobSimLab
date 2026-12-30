@@ -450,6 +450,14 @@ fn through_trips(trips: &[Trip], stops: &[crate::timetable::Stop]) -> Vec<Trip> 
 /// Mean Earth radius in metres.
 const EARTH_RADIUS_M: f64 = 6_371_008.8;
 
+/// Most stop calls the frequency patterns may expand to: about 235,000 trips of 30 stops, more than a
+/// city's day. A pattern past it is left out with a warning, instead of using up the memory.
+const MAX_EXPANDED_CALLS: u64 = 8_000_000;
+/// Longest time range of a profile, s: two days.
+const MAX_PROFILE_S: u32 = 48 * 3600;
+/// Latest time a profile asks for, s after midnight (999 hours), so that journeys from it fit in u32.
+const MAX_QUERY_S: u32 = 999 * 3600;
+
 impl Planner {
     /// Purpose: compile a timetable (exact trips plus expanded frequency patterns) for routing.
     /// Output: the planner; problems that make data unusable (unknown stops or routes) are warnings.
@@ -497,7 +505,23 @@ impl Planner {
 
         // Exact trips, then frequency patterns expanded into trips.
         let mut all_trips = tt.trips.clone();
+        let mut calls = 0u64;
         for p in &tt.frequency_patterns {
+            // Trips of another service are not used: do not make them.
+            if settings
+                .service_id
+                .as_ref()
+                .is_some_and(|sid| &p.service_id != sid)
+            {
+                continue;
+            }
+            // Each trip takes memory of its own besides its calls: counted as four more calls.
+            let n = p.departure_count().saturating_mul(p.stops.len() as u64 + 4);
+            if calls.saturating_add(n) > MAX_EXPANDED_CALLS {
+                warnings.push(msg!("journey.pattern_too_many", pattern = &p.pattern_id));
+                continue;
+            }
+            calls += n;
             all_trips.extend(p.expand());
         }
         // Trips joined through an end stop come last and are not counted as trips of their own.
@@ -914,7 +938,8 @@ impl Planner {
         }
     }
 
-    /// Purpose: the fastest journey for each time of a profile query.
+    /// Purpose: the fastest journey for each time of a profile query, for at most the first 48 hours of its
+    /// range.
     pub fn profile(&self, q: &ProfileQuery) -> Vec<ProfilePoint> {
         self.profile_routed(q, None)
     }
@@ -927,8 +952,12 @@ impl Planner {
     fn profile_routed(&self, q: &ProfileQuery, routed: Option<&Routed>) -> Vec<ProfilePoint> {
         let step = q.step_s.max(60);
         let mut out = Vec::new();
-        let mut t = q.start_s;
-        while t <= q.end_s {
+        let end = q
+            .end_s
+            .min(q.start_s.saturating_add(MAX_PROFILE_S))
+            .min(MAX_QUERY_S);
+        for t in (u64::from(q.start_s)..=u64::from(end)).step_by(step as usize) {
+            let t = t as u32;
             let query = Query {
                 from: q.from,
                 to: q.to,
@@ -941,7 +970,6 @@ impl Planner {
                 time_s: t,
                 journey: self.plan_routed(&query, routed).journeys.into_iter().next(),
             });
-            t += step;
         }
         out
     }
