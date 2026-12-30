@@ -443,3 +443,6 @@ export interface StreetsJob {
 
 /** How often the jobs process looks for runs whose street tiles job ended without loading them. */
 export const LOST_STREETS_SWEEP_MS = 5 * 60_000;
+
+/** How often runs whose worker stopped are looked for and settled (`RunsQueue.settleStopped`). */
+export const STOPPED_RUNS_SWEEP_MS = 60_000;

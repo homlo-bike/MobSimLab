@@ -37,7 +37,6 @@ import json
 import math
 import os
 import shutil
-import subprocess  # noqa: S404 (runs SUMO's own netconvert with fixed arguments)
 from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
@@ -410,6 +409,10 @@ def _road_lane(lane: Any) -> bool:
     return bool(lane.allows("passenger") or lane.allows("bus"))
 
 
+#: Longest the network may take to be built again with the tram lanes, s.
+REBUILD_TIMEOUT_S = 900.0
+
+
 def patch_network(
     net_file: str,
     workdir: str,
@@ -432,6 +435,10 @@ def patch_network(
 
     Returns:
         How many edges were changed.
+
+    Raises:
+        network.Stopped: ``should_stop`` said yes while netconvert ran.
+        RuntimeError: netconvert failed or took longer than ``REBUILD_TIMEOUT_S``.
     """
     import sumolib  # noqa: PLC0415
 
@@ -546,14 +553,7 @@ def patch_network(
     args.extend(network.REBUILD_KEEPS)
     if left_hand:
         args.append("--lefthand")
-    proc = subprocess.run(  # noqa: S603 (fixed arguments)
-        args, env=network.tool_env(), capture_output=True, text=True, timeout=900, check=False
-    )
-    if proc.returncode != 0:
-        errors = [ln for ln in proc.stderr.splitlines() if ln.startswith("Error")]
-        raise RuntimeError(
-            f"netconvert could not add the tram lanes: {'; '.join(errors[:5]) or proc.stderr.strip()[-500:]}"
-        )
+    network.run_tool(args, workdir, REBUILD_TIMEOUT_S, should_stop)
     if should_stop is not None and should_stop():
         return 0
     shutil.move(out, net_file)

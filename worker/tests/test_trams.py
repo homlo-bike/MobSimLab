@@ -6,6 +6,7 @@ import gzip
 import json
 import math
 import sys
+import time
 import types
 from pathlib import Path
 from typing import Any
@@ -653,6 +654,24 @@ def test_two_tracks_side_by_side_in_a_street_get_a_lane_each(tmp_path: Path) -> 
     trams.patch_network(net, str(tmp_path), streets)
     assert [s.paths[0].lanes for s in streets] == [[1, 1], [2, 2]]
     assert sumolib.net.readNet(net).getEdge("ab").getLaneNumber() == 3
+
+
+def test_a_stop_ends_the_rebuild_with_the_tram_lanes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Code review 30 Dec 2026: Pause and Stop were not seen until netconvert had ended, up to 15 minutes.
+    pytest.importorskip("sumolib")
+    from mobsim_worker.jobs.road import network  # noqa: PLC0415
+
+    net = _net(tmp_path, 2)
+    before = Path(net).read_text()
+    slow = tmp_path / "netconvert"
+    slow.write_text("#!/bin/sh\nexec sleep 60\n")
+    slow.chmod(0o755)
+    monkeypatch.setattr(network, "sumo_binary", lambda name: str(slow))
+    started = time.monotonic()
+    with pytest.raises(network.Stopped):
+        trams.patch_network(net, str(tmp_path), _two_tracks("mixed"), should_stop=lambda: True)
+    assert time.monotonic() - started < 15
+    assert Path(net).read_text() == before
 
 
 def test_the_way_trams_are_planned_to_take_gets_the_lane_first(tmp_path: Path) -> None:

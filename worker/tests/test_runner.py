@@ -6,21 +6,30 @@ import gzip
 import json
 import threading
 import time
+from pathlib import Path
 from typing import Any
 
+import psycopg
+import pytest
 import structlog
 import structlog.testing
 
 from mobsim_worker import runner
+from mobsim_worker.db import ConnectionLost
 from mobsim_worker.queue import Job
 
 
 class Rows:
+    rowcount = 1
+
     def __init__(self, row: Any) -> None:
         self.row = row
 
     def fetchone(self) -> Any:
         return self.row
+
+    def fetchall(self) -> Any:
+        return [] if self.row is None else [self.row]
 
 
 class FakeConn:
@@ -29,7 +38,7 @@ class FakeConn:
     def execute(self, sql: str, params: Any = None) -> Rows:
         if sql == runner.TAKE:
             return Rows(("road", {"params": {}}, None, "[]", False, None))
-        return Rows((False, False))
+        return Rows((False, False, False))
 
 
 class FakeQueue:
@@ -147,7 +156,7 @@ class SimulationConn:
             return Rows(("simulation", settings, '{"rail": null}', lines, False, self.before))
         if sql == runner.PROGRESS and (params["progress"].obj or {}).get("done"):
             self.pause = True
-        return Rows((False, self.pause))
+        return Rows((False, self.pause, False))
 
 
 def simulation_road(settings: Any, scenario: Any, tiles: Any, reporter: Any) -> Any:
@@ -182,7 +191,7 @@ def test_a_resumed_simulation_goes_on_with_the_next_step(monkeypatch: Any) -> No
         if sql == runner.TAKE:
             return SimulationConn.execute(conn, sql, params)
         conn.statements.append((sql, params))
-        return Rows((False, False))
+        return Rows((False, False, False))
 
     conn.execute = never_pause  # type: ignore[method-assign]
     outcome = runner.process(conn, queue, job, threading.Event(), road=simulation_road)  # type: ignore[arg-type]
@@ -202,7 +211,7 @@ def test_a_failed_simulation_keeps_its_finished_steps(monkeypatch: Any) -> None:
         if sql == runner.TAKE:
             return SimulationConn.execute(conn, sql, params)
         conn.statements.append((sql, params))
-        return Rows((False, False))
+        return Rows((False, False, False))
 
     conn.execute = never_pause  # type: ignore[method-assign]
 
@@ -240,7 +249,7 @@ def test_a_simulation_whose_job_is_lost_is_paused_with_the_reason(monkeypatch: A
         if sql == runner.TAKE:
             return SimulationConn.execute(conn, sql, params)
         conn.statements.append((sql, params))
-        return Rows((False, False))
+        return Rows((False, False, False))
 
     conn.execute = never_pause  # type: ignore[method-assign]
 
@@ -267,7 +276,7 @@ def test_a_stopped_simulation_whose_worker_stops_stays_stopped(monkeypatch: Any)
         if sql == runner.TAKE:
             return SimulationConn.execute(conn, sql, params)
         conn.statements.append((sql, params))
-        return Rows((asked.is_set(), False))
+        return Rows((asked.is_set(), False, False))
 
     conn.execute = stop_asked  # type: ignore[method-assign]
     stopping = threading.Event()
@@ -311,7 +320,7 @@ def test_a_simulation_with_a_demand_input_runs_the_ridership_step_first(monkeypa
             lines = '{"rail": null, "road": {"lines": []}, "demand": "{\\"version\\": 1}"}'
             return Rows((row[0], settings, '{"rail": null, "road_tiles": 2}', lines, row[4], row[5]))
         conn.statements.append((sql, params))
-        return Rows((False, False))
+        return Rows((False, False, False))
 
     conn.execute = with_demand  # type: ignore[method-assign]
     job = Job(id="00000000-0000-0000-0000-000000000005", data={"runId": "r"}, attempt=0)
@@ -325,7 +334,7 @@ def test_a_simulation_with_a_demand_input_runs_the_ridership_step_first(monkeypa
     # Without an od.omx there are no car trips: the street peaks keep the streets' peak values.
     assert "ridership-cars" not in settled["result"].obj["parts"]
     # A quick model's trips are between larger zones: nothing is kept for line design.
-    assert not any(sql == runner.SAVE_FILE_ONCE for sql, _ in conn.statements)
+    assert not any(sql == runner.SAVE_FILE for sql, _ in conn.statements)
 
 
 def test_the_ridership_steps_car_trips_go_to_the_street_peaks(monkeypatch: Any) -> None:
@@ -363,7 +372,7 @@ def test_the_ridership_steps_car_trips_go_to_the_street_peaks(monkeypatch: Any) 
             lines = '{"rail": null, "road": {"lines": []}, "demand": "{\\"version\\": 1}"}'
             return Rows((row[0], settings, '{"rail": null, "road_tiles": 1}', lines, row[4], row[5]))
         conn.statements.append((sql, params))
-        return Rows((False, False))
+        return Rows((False, False, False))
 
     conn.execute = with_demand  # type: ignore[method-assign]
     job = Job(id="00000000-0000-0000-0000-000000000006", data={"runId": "r"}, attempt=0)
@@ -371,7 +380,7 @@ def test_the_ridership_steps_car_trips_go_to_the_street_peaks(monkeypatch: Any) 
     assert read[0].od == b"omx" and read[0].values == {"demand.car_occupancy": 1.2} and read[0].zones == zones
     assert all(s["traffic"]["matrix"]["periods"][0]["trips"] == [[0, 1, 5.0]] for s in scenarios)
     # The full model's trips stay with the simulation, for a line design based on it.
-    saved = [p for sql, p in conn.statements if sql == runner.SAVE_FILE_ONCE]
+    saved = [p for sql, p in conn.statements if sql == runner.SAVE_FILE]
     assert [(p["name"], p["content"]) for p in saved] == [("od.omx", b"omx")]
 
 
@@ -433,7 +442,7 @@ def test_the_ridership_steps_riders_set_the_stops_dwells_of_the_rail_lines(monke
             )
             return Rows((row[0], settings, '{"rail": "topology"}', lines, row[4], row[5]))
         conn.statements.append((sql, params))
-        return Rows((False, False))
+        return Rows((False, False, False))
 
     conn.execute = with_rail  # type: ignore[method-assign]
     job = Job(id="00000000-0000-0000-0000-000000000007", data={"runId": "r"}, attempt=0)
@@ -456,7 +465,7 @@ def test_a_run_reads_its_street_tiles_from_its_tile_set(monkeypatch: Any) -> Non
             return Rows(
                 ("road", {"params": {}}, json.dumps({}), json.dumps({"lines": []}), False, None, packed)
             )
-        return Rows((False, False))
+        return Rows((False, False, False))
 
     conn.execute = take  # type: ignore[method-assign]
 
@@ -467,3 +476,161 @@ def test_a_run_reads_its_street_tiles_from_its_tile_set(monkeypatch: Any) -> Non
     job = Job(id="00000000-0000-0000-0000-000000000008", data={"runId": "r"}, attempt=0)
     assert runner.process(conn, FakeQueue(), job, threading.Event(), road=road) == "done"  # type: ignore[arg-type]
     assert seen == [tiles]
+
+
+class OutageConn(FakeConn):
+    """A road run's connection on which chosen statements fail at first, as in a short database outage."""
+
+    def __init__(self, lost: dict[str, int]) -> None:
+        self.lost = dict(lost)
+        self.statements: list[tuple[str, Any]] = []
+
+    def execute(self, sql: str, params: Any = None) -> Rows:
+        if self.lost.get(sql, 0) > 0:
+            self.lost[sql] -= 1
+            raise ConnectionLost("server closed the connection unexpectedly")
+        self.statements.append((sql, params))
+        return super().execute(sql, params)
+
+    def settled(self) -> list[str]:
+        return [p["status"] for sql, p in self.statements if sql == runner.SETTLE]
+
+
+class NoWait(threading.Event):
+    """A stop signal that is not set and whose waits take no time."""
+
+    def wait(self, timeout: float | None = None) -> bool:
+        return self.is_set()
+
+
+def road_job(run: str = "r") -> Job:
+    return Job(id="00000000-0000-0000-0000-000000000009", data={"runId": run}, attempt=0)
+
+
+def test_a_short_outage_does_not_end_a_run_and_its_results_are_saved(monkeypatch: Any) -> None:
+    # Code review 30 Dec 2026: one lost statement ended the run, and a finished run's results were lost.
+    monkeypatch.setattr(runner, "street_tiles", lambda network: [])
+    conn = OutageConn(
+        {runner.TAKE: 1, runner.PROGRESS: 1, runner.CANCELLED: 1, runner.REPLAY: 2, runner.SETTLE: 3}
+    )
+
+    def road(settings: Any, scenario: Any, tiles: Any, reporter: Any) -> Any:
+        reporter.report({"step": "network"}, {})
+        assert not reporter.should_stop()
+        return "done", {"lines": []}, b"replay"
+
+    queue = FakeQueue()
+    assert runner.process(conn, queue, road_job(), NoWait(), road=road) == "done"  # type: ignore[arg-type]
+    assert conn.settled() == ["done"]
+    assert [p["data"] for sql, p in conn.statements if sql == runner.REPLAY] == [b"replay"]
+    assert queue.settled == ["completed"]
+
+
+def test_a_database_that_stays_away_leaves_the_run_for_the_api_to_settle(monkeypatch: Any) -> None:
+    monkeypatch.setattr(runner, "street_tiles", lambda network: [])
+    monkeypatch.setattr("mobsim_worker.db.OUTAGE_LIMIT_S", 0.0)
+    queue = FakeQueue()
+    with pytest.raises(ConnectionLost):
+        runner.process(
+            OutageConn({runner.SETTLE: 1000}),  # type: ignore[arg-type]
+            queue,  # type: ignore[arg-type]
+            road_job(),
+            NoWait(),
+            road=lambda *a: ("done", {}, None),
+        )
+    assert queue.settled == []
+
+
+def test_results_the_database_refuses_fail_the_run_with_the_reason(monkeypatch: Any) -> None:
+    monkeypatch.setattr(runner, "street_tiles", lambda network: [])
+    conn = OutageConn({})
+    execute = conn.execute
+
+    def refuses(sql: str, params: Any = None) -> Rows:
+        if sql == runner.SETTLE and params["status"] == "done":
+            raise psycopg.errors.CheckViolation("the result is too large")
+        return execute(sql, params)
+
+    conn.execute = refuses  # type: ignore[method-assign]
+    queue = FakeQueue()
+    outcome = runner.process(conn, queue, road_job(), NoWait(), road=lambda *a: ("done", {}, None))  # type: ignore[arg-type]
+    assert outcome == "failed"
+    assert conn.settled() == ["failed"]
+    assert queue.settled == ["failed: the result is too large"]
+
+
+def test_the_heartbeat_goes_on_after_a_beat_that_failed(monkeypatch: Any) -> None:
+    class Flaky(FakeQueue):
+        def touch(self, job: Job) -> bool:
+            super().touch(job)
+            if self.touches <= 2:
+                raise ConnectionLost("server closed the connection unexpectedly")
+            return True
+
+    queue = Flaky()
+    assert run(queue, 0.3, monkeypatch) == "done"
+    assert queue.touches >= 5
+
+
+def test_every_write_to_a_run_names_the_workers_job() -> None:
+    for sql in (runner.PROGRESS, runner.SETTLE, runner.PART, runner.SAVE_FILE, runner.REPLAY):
+        assert "job_id = %(job)s::uuid" in sql
+
+
+def test_a_worker_whose_run_goes_on_elsewhere_stops_and_leaves_its_checkpoints(
+    monkeypatch: Any, tmp_path: Path
+) -> None:
+    # Code review 30 Dec 2026: a worker that had lost its job paused the run that another worker had resumed,
+    # and removed the checkpoints that one goes on from.
+    monkeypatch.setattr(runner, "street_tiles", lambda network: ["tile"])
+    monkeypatch.setattr(runner, "CANCEL_CHECK_EVERY_S", 0.0)
+    (tmp_path / "r").mkdir()
+    conn = SimulationConn()
+    elsewhere = threading.Event()
+
+    class None_(Rows):
+        rowcount = 0
+
+    def execute(sql: str, params: Any = None) -> Rows:
+        if sql == runner.TAKE:
+            return SimulationConn.execute(conn, sql, params)
+        conn.statements.append((sql, params))
+        if sql == runner.KEPT_CHECKPOINTS:
+            return Rows(("r",))  # running on the other worker
+        return None_((False, False, True)) if elsewhere.is_set() else Rows((False, False, False))
+
+    conn.execute = execute  # type: ignore[method-assign]
+
+    def road(settings: Any, scenario: Any, tiles: Any, reporter: Any) -> Any:
+        elsewhere.set()
+        assert reporter.should_stop()
+        return "stopped", {}, None
+
+    queue = FakeQueue()
+    outcome = runner.process(conn, queue, road_job(), NoWait(), road=road, checkpoints=tmp_path)  # type: ignore[arg-type]
+    assert outcome == "stopped"
+    assert (tmp_path / "r").is_dir()
+    assert all(p["job"] == road_job().id for sql, p in conn.statements if sql == runner.SETTLE)
+
+
+def test_a_run_that_is_over_leaves_no_checkpoints(monkeypatch: Any, tmp_path: Path) -> None:
+    monkeypatch.setattr(runner, "street_tiles", lambda network: [])
+    (tmp_path / "r").mkdir()
+    conn = OutageConn({})
+    execute = conn.execute
+    conn.execute = lambda sql, params=None: (  # type: ignore[method-assign]
+        Rows(None) if sql == runner.KEPT_CHECKPOINTS else execute(sql, params)
+    )
+    road = lambda *a: ("done", {}, None)  # noqa: E731
+    runner.process(conn, FakeQueue(), road_job(), NoWait(), road=road, checkpoints=tmp_path)  # type: ignore[arg-type]
+    assert not (tmp_path / "r").exists()
+
+
+def test_a_step_ended_by_force_counts_as_stopped(monkeypatch: Any) -> None:
+    from mobsim_worker.jobs.own_process import StepStopped
+
+    def killed(*_: Any) -> Any:
+        raise StepStopped({"lines": [1]})
+
+    monkeypatch.setattr(runner, "run_apart", killed)
+    assert runner._run_road({}, {}, [], None) == ("stopped", {"lines": [1]}, None)

@@ -92,7 +92,13 @@ export class RunsQueue {
   async enqueue(id: string): Promise<void> {
     try {
       const jobId = await this.queue.send({ runId: id });
-      await this.db.updateTable("simulation.run").set({ job_id: jobId }).where("id", "=", id).execute();
+      // A worker that has taken the run already noted the job on it (worker/src/mobsim_worker/runner.py `TAKE`).
+      await this.db
+        .updateTable("simulation.run")
+        .set({ job_id: jobId })
+        .where("id", "=", id)
+        .where("job_id", "is", null)
+        .execute();
     } catch (e) {
       this.log.error(`could not queue run ${id}: ${e instanceof Error ? e.message : String(e)}`);
       await this.settle(id, "failed", "the run could not be queued; try again in a moment");
@@ -130,12 +136,12 @@ export class RunsQueue {
       // A completed job settled its run; read the run again rather than guess (the worker settles the run
       // before the job, so this only happens in the instant between the two writes).
       if (s === "completed") continue;
-      if (r.kind === "simulation" && r.status === "running" && (await this.pauseStopped(r.id))) {
+      if (r.kind === "simulation" && r.status === "running" && (await this.pauseStopped(r.id, r.job_id!))) {
         r.status = "paused";
         r.error = SIMULATION_STOPPED;
         continue;
       }
-      if (await this.settle(r.id, "failed", WORKER_STOPPED)) {
+      if (await this.settle(r.id, "failed", WORKER_STOPPED, r.job_id!)) {
         r.status = "failed";
         r.error = WORKER_STOPPED;
         r.finished_at = new Date();
@@ -143,25 +149,55 @@ export class RunsQueue {
     }
   }
 
-  /** Purpose: pause a running simulation whose worker stopped. Output: whether it was still running. */
-  private async pauseStopped(id: string): Promise<boolean> {
+  /**
+   * Purpose: settle every open run whose worker stopped, whether or not anyone reads it: a run left "running" by a
+   * crashed worker otherwise waited until someone opened the list of runs, and held automatic updates until then.
+   * Called every minute by the one process that keeps the runs tidy (`RunsNetworks.sweepStopped`).
+   * Side effects: settles runs (`reconcile`), and logs each.
+   */
+  async settleStopped(): Promise<void> {
+    const rows = await this.db
+      .selectFrom("simulation.run")
+      .select(["id", "kind", "status", "job_id", "error", "finished_at"])
+      .where("status", "in", ["queued", "running"])
+      .where("job_id", "is not", null)
+      .execute();
+    const before = new Map(rows.map((r) => [r.id, r.status]));
+    await this.reconcile(rows);
+    for (const r of rows)
+      if (r.status !== before.get(r.id))
+        this.log.warn(`run ${r.id}: its worker stopped without settling it; it is now ${r.status}`);
+  }
+
+  /**
+   * Purpose: pause a running simulation whose worker stopped, unless it was queued again on another job since.
+   * Output: whether it was still running.
+   */
+  private async pauseStopped(id: string, jobId: string): Promise<boolean> {
     const r = await this.db
       .updateTable("simulation.run")
       .set({ status: "paused", progress: null, pause_requested: false, error: SIMULATION_STOPPED })
       .where("id", "=", id)
       .where("status", "=", "running")
+      .where("job_id", "=", jobId)
       .executeTakeFirst();
     return Number(r.numUpdatedRows) > 0;
   }
 
-  /** Purpose: settle a run that is still open. Output: whether it was open. */
-  async settle(id: string, status: "failed" | "cancelled", error: string | null): Promise<boolean> {
-    const r = await this.db
+  /** Purpose: settle a run that is still open, with `jobId` only while it is on that job. Output: whether it was. */
+  async settle(
+    id: string,
+    status: "failed" | "cancelled",
+    error: string | null,
+    jobId?: string,
+  ): Promise<boolean> {
+    let open = this.db
       .updateTable("simulation.run")
       .set({ status, error, finished_at: new Date() })
       .where("id", "=", id)
-      .where("status", "in", ["queued", "running"])
-      .executeTakeFirst();
+      .where("status", "in", ["queued", "running"]);
+    if (jobId) open = open.where("job_id", "=", jobId);
+    const r = await open.executeTakeFirst();
     return Number(r.numUpdatedRows) > 0;
   }
 

@@ -14,7 +14,8 @@ import pytest
 from test_road import SCENARIO, H, _run, depot, line, tiles
 from test_road import Recorder as RoadRecorder
 
-from mobsim_worker.jobs.own_process import StepProcessDied, run_apart
+from mobsim_worker.jobs import own_process
+from mobsim_worker.jobs.own_process import StepProcessDied, StepStopped, run_apart
 
 
 class Recorder:
@@ -74,6 +75,22 @@ def test_returns_what_the_step_returns_from_another_process_with_its_reports_in_
 def test_a_stop_reaches_the_step() -> None:
     rec = Recorder(stop_after=1)
     assert run_apart(waits_for_stop, (), rec) == "stopped"
+
+
+def ignores_the_stop(reporter: Any) -> str:
+    reporter.report({"step": "reading"}, {"lines": [7]})
+    time.sleep(120)
+    return "not stopped"
+
+
+def test_a_step_that_ignores_the_stop_is_ended_after_a_while(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Code review 30 Dec 2026: a cancelled run held the only worker for as long as its step went on.
+    monkeypatch.setattr(own_process, "STOP_GRACE_S", 1.0)
+    started = time.monotonic()
+    with pytest.raises(StepStopped) as info:
+        run_apart(ignores_the_stop, (), Recorder(stop_after=1))
+    assert time.monotonic() - started < 20
+    assert info.value.result == {"lines": [7]}
 
 
 def test_the_steps_exception_is_raised_in_the_worker() -> None:
