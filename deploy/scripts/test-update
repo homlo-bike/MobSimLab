@@ -127,13 +127,6 @@ expect "removes images beyond the newest" called "image rm mobsimlab:x2-0000002"
 expect "keeps the newest other image" not_called "image rm mobsimlab:x1-0000001"
 expect "never removes one built by hand" not_called "image rm mobsimlab:by-hand"
 
-echo "# main moved on after auto-update's check: the named commit is installed"
-git -C "$tmp/work" commit -q --allow-empty -m three
-git -C "$tmp/work" push -q "$tmp/origin.git" main
-setup 0001_first.sql
-expect "succeeds" update MOBSIMLAB_UPDATE_COMMIT="$(git -C "$tmp/root" rev-parse HEAD)"
-expect "installs that commit" env_is "$image"
-
 echo "# no new migration and a recent backup: none taken"
 setup 0001_first.sql
 old_backup mobsimlab-before-recent.dump 0
@@ -162,6 +155,13 @@ expect ".env goes back" env_is "$previous"
 expect "the old image runs" grep -qx "$previous" "$STUB/running"
 expect "nothing is pruned" count_backups 4
 expect "no image removed" not_called "image rm"
+
+echo "# main moved on after auto-update's check: the named commit is installed"
+git -C "$tmp/work" commit -q --allow-empty -m three
+git -C "$tmp/work" push -q "$tmp/origin.git" main
+setup 0001_first.sql
+expect "succeeds" update MOBSIMLAB_UPDATE_COMMIT="$(git -C "$tmp/root" rev-parse HEAD)"
+expect "installs that commit" env_is "$image"
 
 if [ "$fails" != 0 ]; then
   echo "$fails failed"
