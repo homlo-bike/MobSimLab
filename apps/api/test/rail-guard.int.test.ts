@@ -199,6 +199,9 @@ describe("guard rules for agents' railway saves", () => {
     const scenarios = (d: unknown) => projects.saveDrawing(agent, pid, "scenarios", d, 1);
     await expect(scenarios(list(["s0", "s1"], "s1"))).rejects.toBeInstanceOf(RailGuardRefusal);
     await expect(scenarios(list(["s0"], "s0"))).rejects.toThrow(/scenario "s1".*deleted/);
+    const archived = list(["s0", "s1"], "s0");
+    archived.list = archived.list.map((s) => (s.id === "s1" ? { ...s, archived: true } : s));
+    await expect(scenarios(archived)).rejects.toThrow(/scenario "s1".*archived/);
     expect((await scenarios(list(["s0", "s1", "s2"], "s0"))).version).toBe(2);
     // The project's own base scenario written out is where track 5 was.
     const written = { ...doc, tracks: [doc.tracks[0], { ...track(5), scenarios: ["s0"] }] };
