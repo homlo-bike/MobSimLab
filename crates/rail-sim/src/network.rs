@@ -29,13 +29,15 @@
 //! point. Every step can check the five safety invariants of ADR-0032 §4; a
 //! violation stops the run with a description.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::sync::Arc;
 
 use engine_msg::{msg, Msg};
 use rail_dynamics::TrainParams;
 use rail_interlocking::{Handle, Interlocking, Params as IlParams, Refusal};
 use rail_model::{Dir, End, Model, PieceId, RouteId, Step, TdsId};
-use rail_plan::{run_timing, BlockingParams, Plan, RunKind, RunTiming};
+use rail_plan::blocking::timing_with_profile;
+use rail_plan::{run_timing, BlockingParams, Plan, RunKind, RunTiming, TrainRun};
 use serde::{Deserialize, Serialize};
 
 #[path = "cosim.rs"]
@@ -351,6 +353,79 @@ struct Train {
     street: cosim::TrainStreet,
 }
 
+/// Purpose: each vehicle's runs of a plan, in the order they depart.
+fn by_vehicle(plan: &Plan) -> BTreeMap<usize, Vec<usize>> {
+    let mut by_vehicle: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+    for (i, r) in plan.runs.iter().enumerate() {
+        by_vehicle.entry(r.vehicle).or_default().push(i);
+    }
+    for runs in by_vehicle.values_mut() {
+        runs.sort_by(|a, b| {
+            plan.runs[*a]
+                .depart_s()
+                .partial_cmp(&plan.runs[*b].depart_s())
+                .unwrap()
+        });
+    }
+    by_vehicle
+}
+
+/// Purpose: what a run's speed profile depends on, as a map key: everything but its name and
+/// departure time (as `rail_plan`'s planner keys its profiles, with the dwells in it too).
+fn profile_key(r: &TrainRun) -> String {
+    let stops: Vec<(f64, f64)> = r.stops.iter().map(|s| (s.position_m, s.dwell_s)).collect();
+    format!(
+        "{:?}|{:?}|{:?}|{:?}|{:?}|{}|{:?}",
+        r.train, r.routes, r.start_m, r.end_m, stops, r.stop_at_end, r.supplement_share
+    )
+}
+
+/// The timing of each run of a plan, by its index in the plan, for the kernel's runs of it.
+///
+/// A run's speed profile is worked out on a 1 m grid and takes about 32 bytes a metre; the
+/// runs of one shape (the same train, path, stops and dwells at other times of the day) share
+/// one. Before, each run of the kernel worked out a profile for every run of the plan: on the
+/// Damascus copy (Webtop, 29 Dec 2026) that was 0.3 GB for each of the nine runs of a check,
+/// and a calendar with three days side by side on 10 cores reached 5 GB.
+pub struct PlanTimings(Vec<RunTiming>);
+
+impl PlanTimings {
+    /// Purpose: the timings of a plan's runs, each profile worked out once per run shape.
+    /// Inputs: model and plan.
+    /// Output: the timings, or the first error, in the order [`NetworkSim::new`] meets them
+    /// (by vehicle, then by departure).
+    pub fn of(m: &Model, plan: &Plan) -> Result<Self, Msg> {
+        let bp = BlockingParams::default();
+        let mut shapes: HashMap<String, Arc<rail_dynamics::SpeedProfile>> = HashMap::new();
+        let mut out: Vec<Option<RunTiming>> = vec![None; plan.runs.len()];
+        for runs in by_vehicle(plan).values() {
+            for &i in runs {
+                let run = &plan.runs[i].run;
+                let key = profile_key(run);
+                let timing = match shapes.get(&key) {
+                    Some(profile) => timing_with_profile(m, run, Arc::clone(profile), i, &bp),
+                    None => {
+                        let t = run_timing(m, run, i, &bp)?;
+                        shapes.insert(key, Arc::clone(&t.profile));
+                        t
+                    }
+                };
+                out[i] = Some(timing);
+            }
+        }
+        Ok(PlanTimings(
+            out.into_iter()
+                .map(|t| t.expect("every run has a vehicle"))
+                .collect(),
+        ))
+    }
+
+    /// Purpose: the timing of the plan's run `run` (its index in the plan).
+    pub fn get(&self, run: usize) -> &RunTiming {
+        &self.0[run]
+    }
+}
+
 /// The kernel.
 pub struct NetworkSim<'m> {
     m: &'m Model,
@@ -487,25 +562,28 @@ impl<'m> NetworkSim<'m> {
     /// Output: the kernel at the start of the day with every train stabled
     /// as the plan's morning stabling says, or an error.
     pub fn new(m: &'m Model, plan: &Plan, p: NetParams) -> Result<Self, Msg> {
+        Self::with_timings(m, plan, p, &PlanTimings::of(m, plan)?)
+    }
+
+    /// Purpose: [`NetworkSim::new`] with the plan's run timings worked out before
+    /// ([`PlanTimings::of`] of the same plan), so the runs of one plan side by side share them.
+    /// Inputs: model, plan, kernel parameters and the plan's timings.
+    /// Output: as for [`NetworkSim::new`].
+    pub fn with_timings(
+        m: &'m Model,
+        plan: &Plan,
+        p: NetParams,
+        timings: &PlanTimings,
+    ) -> Result<Self, Msg> {
         let mut il = Interlocking::new(m, p.interlocking.clone());
-        let bp = BlockingParams::default();
-        let mut by_vehicle: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
-        for (i, r) in plan.runs.iter().enumerate() {
-            by_vehicle.entry(r.vehicle).or_default().push(i);
-        }
+        let by_vehicle = by_vehicle(plan);
         let mut infos: BTreeMap<usize, Vec<RunInfo>> = BTreeMap::new();
         let mut params: BTreeMap<usize, TrainParams> = BTreeMap::new();
-        for (&v, runs) in &mut by_vehicle {
-            runs.sort_by(|a, b| {
-                plan.runs[*a]
-                    .depart_s()
-                    .partial_cmp(&plan.runs[*b].depart_s())
-                    .unwrap()
-            });
+        for (&v, runs) in &by_vehicle {
             let mut out = Vec::new();
             for &i in runs.iter() {
                 let pr = &plan.runs[i];
-                let timing = run_timing(m, &pr.run, i, &bp)?;
+                let timing = timings.0[i].clone();
                 params.insert(v, pr.run.train.clone());
                 let stops = pr
                     .run

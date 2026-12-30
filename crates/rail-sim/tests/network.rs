@@ -3,7 +3,9 @@
 use proptest::prelude::*;
 use rail_model::{examples, InfraSpec, LevelCrossingSpec, Model, TrainProtection};
 use rail_plan::{plan, Plan, PlanParams};
-use rail_sim::network::{NetEvent, NetParams, NetworkSim};
+use std::sync::Arc;
+
+use rail_sim::network::{NetEvent, NetParams, NetworkSim, PlanTimings};
 
 #[path = "../../rail-plan/tests/common/mod.rs"]
 mod common;
@@ -70,6 +72,38 @@ fn a_planned_day_runs_on_time_through_the_interlocking() {
     let worst = d.iter().copied().fold(0.0, f64::max);
     assert!(worst < 10.0, "worst arrival delay {worst} s");
     assert!(sim.events().is_empty(), "{:?}", &sim.events()[..1]);
+}
+
+/// Purpose: the runs of one shape share one speed profile, and a day run on timings worked out
+/// before runs as one that works them out itself (the nine runs of a capacity check share them;
+/// each working out its own took 0.3 GB a run on the Damascus copy, Webtop 29 Dec 2026).
+#[test]
+fn runs_of_one_shape_share_their_profile_and_the_day_runs_the_same() {
+    let (m, p) = day(&examples::metro_line());
+    let t = PlanTimings::of(&m, &p).unwrap();
+    let shapes: Vec<*const rail_dynamics::SpeedProfile> = (0..p.runs.len())
+        .map(|i| Arc::as_ptr(&t.get(i).profile))
+        .collect();
+    let mut distinct = shapes.clone();
+    distinct.sort();
+    distinct.dedup();
+    assert!(
+        distinct.len() * 10 < p.runs.len(),
+        "{} profiles for {} runs",
+        distinct.len(),
+        p.runs.len()
+    );
+    // Each run's timing is the one it would have alone.
+    for (i, pr) in p.runs.iter().enumerate() {
+        let own =
+            rail_plan::run_timing(&m, &pr.run, i, &rail_plan::BlockingParams::default()).unwrap();
+        assert_eq!(t.get(i), &own, "run {i}");
+    }
+    let mut alone = NetworkSim::new(&m, &p, NetParams::default()).unwrap();
+    alone.run_until(30.0 * 3600.0).unwrap();
+    let mut shared = NetworkSim::with_timings(&m, &p, NetParams::default(), &t).unwrap();
+    shared.run_until(30.0 * 3600.0).unwrap();
+    assert_eq!(alone.calls(), shared.calls());
 }
 
 #[test]
