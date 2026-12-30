@@ -256,6 +256,15 @@ describe("terrain profiles", () => {
         spacingM: 5,
       })
       .expect(400);
+    // Lines round the world: refused from their lengths, not after making tens of millions of samples.
+    const around = Array.from({ length: 60 }, (_, i) => (i % 2 ? [180, 89] : [-180, -89]));
+    const t = performance.now();
+    const long = await http()
+      .post("/api/terrain/profile")
+      .send({ lines: [around], spacingM: 5 })
+      .expect(400);
+    expect(long.body.message).toMatch(/at most 20000 per request/);
+    expect(performance.now() - t).toBeLessThan(1000);
     await app.close();
   });
 

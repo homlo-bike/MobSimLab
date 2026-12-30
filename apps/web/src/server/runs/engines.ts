@@ -42,7 +42,9 @@ import { fleetFrom } from "../../features/fleet/model";
 import { setOwnVehicles } from "../../features/fleet/registry";
 import { setProjectServiceDay } from "../../features/journey-planner/network";
 import type { Timetable } from "../../features/journey-planner/types";
+import { baseOf, onePerPlace, type ScenarioListDoc } from "../../features/scenarios/model";
 import { type SavedStreetLine } from "../../features/street-lines/saved";
+import type { JunctionSetup, StreetSetup } from "../../features/street-setup/types";
 import { initSync as initStreets } from "../../wasm/street-routing/street_routing_wasm.js";
 import { initSync as initGeometry } from "../../wasm/street-geometry/street_geometry_wasm.js";
 import { lineToolId } from "../../kits/saved";
@@ -135,6 +137,21 @@ export interface ProjectDocs {
   "gtfs-network"?: unknown;
   "traffic-counts"?: unknown;
   "signal-corridors"?: unknown;
+}
+
+/**
+ * Purpose: the project's street setups for what works on the whole project: one per street, the base scenario's own
+ * where scenarios set a street up apart. Inputs: the project's documents, or one scenario's own.
+ */
+export function streetSetupsOf(docs: ProjectDocs): StreetSetup[] {
+  const all = (docs["street-setups"] ?? []) as StreetSetup[];
+  return [...onePerPlace("street-setups", all, baseOf(docs.scenarios as ScenarioListDoc | null))];
+}
+
+/** Purpose: the project's junction setups, one per junction, as `streetSetupsOf`. */
+export function junctionSetupsOf(docs: ProjectDocs): JunctionSetup[] {
+  const all = (docs["junction-setups"] ?? []) as JunctionSetup[];
+  return [...onePerPlace("junction-setups", all, baseOf(docs.scenarios as ScenarioListDoc | null))];
 }
 
 /** The riders of the latest full simulation's Ridership step, as the API has them. */

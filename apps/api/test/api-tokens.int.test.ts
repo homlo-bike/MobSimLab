@@ -166,6 +166,25 @@ describe("API tokens", () => {
     expect((await s.get("/api/admin/users")).status).toBe(403);
   });
 
+  it("does not let a read or write token take its maker out of a project (code review 2026-12-30, S10)", async () => {
+    const shared = (await as("bob").post("/api/projects", { name: "Shared by Bob" })).body.project.id;
+    await as("bob").post(`/api/projects/${shared}/members`, { email: "alice@example.org", role: "editor" });
+    const me = (await as("alice").get("/api/auth/me")).body.user.id;
+    const leave = async (permission: string) => {
+      const { token } = await makeToken("alice", {
+        name: `leaves with ${permission}`,
+        permissions: [permission],
+        projects: [shared],
+      });
+      return (await script(token).del(`/api/projects/${shared}/members/${me}`)).status;
+    };
+    expect(await leave("projects:read")).toBe(403);
+    expect(await leave("projects:write")).toBe(403);
+    expect((await as("alice").get(`/api/projects/${shared}`)).status).toBe(200);
+    expect(await leave("projects:manage")).toBe(200);
+    expect((await as("alice").get(`/api/projects/${shared}`)).status).toBe(404);
+  });
+
   it("lets a write token change its projects, and names the token in the audit trail", async () => {
     const { token, id } = await makeToken("alice", {
       name: "editor",

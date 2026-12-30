@@ -21,6 +21,7 @@ export const scenariosUiFr: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Aucun",
   "scn2.add": "Ajouter le scénario",
   "scn2.field": "Scénarios",
+  "scn2.ownSetup": "A sa propre configuration",
   "scn2.mapLabel": "Scénario",
   "scn2.compareIntro": "Chiffres de chaque scénario. Gérez les scénarios dans les préférences du projet.",
   "scn2.shownTag": "Sur la carte",

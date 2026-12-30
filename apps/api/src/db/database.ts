@@ -1,5 +1,5 @@
 import type { ColumnType, Generated } from "kysely";
-import { Kysely, PostgresDialect } from "kysely";
+import { Kysely, PostgresDialect, sql } from "kysely";
 import { Logger } from "@nestjs/common";
 import { Pool } from "pg";
 import type { AppConfig } from "../config/env";
@@ -435,6 +435,8 @@ export interface DB {
     agent_client: string | null;
     agent_tool: string | null;
     restored_from: number | null;
+    /** The API token a script saved it with, or null for a person or an agent (migration 0073). */
+    api_token_id: string | null;
     stats: ColumnType<Record<string, number> | null, string | null, string | null>;
   };
   "geo.population_layer": {
@@ -664,13 +666,44 @@ export type Database = Kysely<DB>;
 export const POOL_WAIT_MS = 60_000;
 
 /**
+ * Limits of the API's own connections, ms: without them a request behind a stuck lock waited for good, and ten of
+ * them took every connection (code review 2026-12-30, S5).
+ */
+export const DB_TIMEOUTS = {
+  /** Waiting for a lock: less than POOL_WAIT_MS, so the requests behind it still get the connection. */
+  lock_timeout: 30_000,
+  /** One statement. Longer than a reverse proxy lets anyone wait for an answer; see {@link allowLongStatements}. */
+  statement_timeout: 5 * 60_000,
+  /** A transaction left open between two statements. */
+  idle_in_transaction_session_timeout: 5 * 60_000,
+};
+/** Longest statement of work known to take long (copying or removing a large project), ms. */
+export const LONG_STATEMENT_MS = 30 * 60_000;
+
+/**
+ * Purpose: let the statements of a transaction run for up to LONG_STATEMENT_MS, for work known to take long.
+ * Inputs: the transaction. Side effects: only for the rest of the transaction.
+ */
+export async function allowLongStatements(tx: Database): Promise<void> {
+  await sql`SELECT set_config('statement_timeout', ${String(LONG_STATEMENT_MS)}, true)`.execute(tx);
+}
+
+/**
  * Purpose: create the connection pool for the app role.
- * Inputs: validated config, and (tests) how long a query waits for a connection. Output: a Kysely instance; no connection is opened until the first query.
+ * Inputs: validated config, and (tests) how long a query waits for a connection and the connections' timeouts. Output: a Kysely instance; no connection is opened until the first query.
  * Side effects: times every query (logging/timing.ts); logs errors of connections, idle or in use, such as the server closing them on a
  * restart, instead of letting them end the process; the pool opens a new connection for the next query.
  */
-export function createDatabase(config: AppConfig, poolWaitMs = POOL_WAIT_MS): Database {
+export function createDatabase(
+  config: AppConfig,
+  poolWaitMs = POOL_WAIT_MS,
+  timeouts = DB_TIMEOUTS,
+): Database {
+  // Background jobs (imports) may hold a statement for long, and have a pool of their own unless they run in this
+  // process (development, the desktop app), where one person's requests are all there is.
+  const api = config.jobs === "queue" && !config.jobsProcess;
   const pool = new Pool({
+    ...(api ? timeouts : {}),
     host: config.db.host,
     port: config.db.port,
     database: config.db.name,

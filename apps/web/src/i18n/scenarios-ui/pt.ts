@@ -19,6 +19,7 @@ export const scenariosUiPt: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Nenhum",
   "scn2.add": "Adicionar cenário",
   "scn2.field": "Cenários",
+  "scn2.ownSetup": "Tem a sua própria configuração",
   "scn2.mapLabel": "Cenário",
   "scn2.compareIntro": "Números de cada cenário. Gerencie os cenários nas preferências do projeto.",
   "scn2.shownTag": "No mapa",

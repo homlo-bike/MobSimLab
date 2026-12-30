@@ -1,5 +1,6 @@
 import { type ArgumentsHost, Catch, HttpException, HttpStatus, Logger } from "@nestjs/common";
 import { BaseExceptionFilter } from "@nestjs/core";
+import { BUSY_RETRY_S, busyAnswer, isDatabaseBusy } from "../db/busy";
 import { API_MESSAGES } from "./messages";
 
 /** A message of the API for the app: a key of {@link API_MESSAGES} and the values of its placeholders. */
@@ -44,6 +45,7 @@ export function apiMsgOf(text: string): ApiMsg | null {
  * language. Everything else about the response, and every other error, is left as it is.
  * Refused input (400) is also logged as a warning with the route and the reason, so an operator can see why the
  * app could not save something; the request body is never logged.
+ * A query the database gave up at a timeout is answered 503 with Retry-After instead of 500 (db/busy.ts).
  */
 @Catch()
 export class ApiMessageFilter extends BaseExceptionFilter {
@@ -52,24 +54,38 @@ export class ApiMessageFilter extends BaseExceptionFilter {
   override catch(exception: unknown, host: ArgumentsHost): void {
     if (exception instanceof HttpException && exception.getStatus() === HttpStatus.BAD_REQUEST)
       this.log.warn(badRequestLine(exception, host));
-    super.catch(exception instanceof HttpException ? withMsg(exception) : exception, host);
+    if (isDatabaseBusy(exception)) {
+      this.log.warn(`503 ${routeOf(host)}: ${exception.message}`);
+      if (host.getType() === "http") {
+        const res = host
+          .switchToHttp()
+          .getResponse<{ headersSent?: boolean; setHeader?: (k: string, v: string) => void }>();
+        if (!res.headersSent) res.setHeader?.("Retry-After", String(BUSY_RETRY_S));
+      }
+    }
+    const e = busyAnswer(exception);
+    super.catch(e instanceof HttpException ? withMsg(e) : e, host);
   }
 }
 
-/** Purpose: one log line for a refused request: method, path without the query, and the reason given. */
-export function badRequestLine(e: HttpException, host: ArgumentsHost): string {
+/** Purpose: a request's method and path, without the query, for the log. */
+function routeOf(host: ArgumentsHost): string {
   const req =
     host.getType() === "http"
       ? host.switchToHttp().getRequest<{ method?: string; originalUrl?: string; url?: string }>()
       : null;
-  const path = (req?.originalUrl ?? req?.url ?? "").split("?")[0]!.slice(0, 200);
+  return `${req?.method ?? "?"} ${(req?.originalUrl ?? req?.url ?? "").split("?")[0]!.slice(0, 200)}`;
+}
+
+/** Purpose: one log line for a refused request: method, path without the query, and the reason given. */
+export function badRequestLine(e: HttpException, host: ArgumentsHost): string {
   const body = e.getResponse();
   const raw = typeof body === "string" ? body : (body as { message?: unknown }).message;
   const reason = (Array.isArray(raw) ? raw.join("; ") : typeof raw === "string" ? raw : e.message).slice(
     0,
     300,
   );
-  return `400 ${req?.method ?? "?"} ${path}: ${reason}`;
+  return `400 ${routeOf(host)}: ${reason}`;
 }
 
 /** Purpose: the exception with `msg` in its response body when its message is known. */

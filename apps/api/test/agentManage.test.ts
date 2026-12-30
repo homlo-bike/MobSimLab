@@ -180,6 +180,15 @@ describe("project and comment tools", () => {
     expect(back.json.project.archived).toBe(false);
   });
 
+  it("say to try again when the database gave the call up at a timeout", async () => {
+    const { call, projects } = await connect(["project:write"]);
+    projects.duplicate.mockRejectedValueOnce(
+      Object.assign(new Error("canceling statement due to lock timeout"), { code: "55P03" }),
+    );
+    const r = await call("duplicate_project", { project_id: PROJECT });
+    expect(r).toMatchObject({ isError: true, text: "the server is busy right now; try again in a moment" });
+  });
+
   it("refuse new projects to an instance role that may not create them", async () => {
     const { call, projects } = await connect(["project:write"], { role: "viewer" });
     const r = await call("create_project", { name: "x" });

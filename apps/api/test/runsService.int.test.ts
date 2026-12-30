@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
@@ -294,6 +296,124 @@ describe("runs service", () => {
     pending.add(late);
     await service.failLost();
     expect((await row(late)).status).toBe("queued");
+  });
+
+  /** Purpose: a job of the run queue as pg-boss keeps it: `silentFor` seconds since its worker's last heartbeat. */
+  async function job(id: string, state: string, silentFor: number): Promise<void> {
+    await superuser(async (su) => {
+      await su.query(
+        `INSERT INTO pgboss.job (id, name, state, started_on, heartbeat_on)
+         VALUES ($1, 'simulation-run', $2::pgboss.job_state, now() - interval '1 hour',
+                 now() - make_interval(secs => $3))`,
+        [id, state, silentFor],
+      );
+    });
+  }
+
+  /** Purpose: the job queue's tables, which pg-boss installs when the first run is sent. */
+  async function installQueue(): Promise<void> {
+    await (app.get(RunQueue) as unknown as { started(): Promise<unknown> }).started();
+  }
+
+  it("settles a run whose worker crashed without anyone reading it, and leaves one whose worker works", async () => {
+    await installQueue();
+    vi.mocked(app.get(RunQueue).states).mockRestore();
+    const ids = [1, 2, 3, 4].map((n) => `00000000-0000-4000-8000-0000000001${n}0`);
+    await job(ids[0]!, "active", 600);
+    await job(ids[1]!, "active", 600);
+    await job(ids[2]!, "active", 5);
+    await job(ids[3]!, "created", 0);
+    const crashed = await insert("capacity", "running", { jobId: ids[0] });
+    const sim = await insert("simulation", "running", { jobId: ids[1] });
+    const going = await insert("capacity", "running", { jobId: ids[2] });
+    const waiting = await insert("capacity", "queued", { jobId: ids[3] });
+
+    const service = app.get(RunsService) as unknown as {
+      runQueue: { settleStopped(): Promise<void> };
+    };
+    await service.runQueue.settleStopped();
+    expect(await row(crashed)).toMatchObject({ status: "failed", error: WORKER_STOPPED });
+    expect(await row(sim)).toMatchObject({ status: "paused", error: SIMULATION_STOPPED });
+    expect((await row(going)).status).toBe("running");
+    expect((await row(waiting)).status).toBe("queued");
+  });
+
+  it("does not settle a run that was queued again on another job while the sweep looked", async () => {
+    await installQueue();
+    const old = "00000000-0000-4000-8000-000000000210";
+    const now = "00000000-0000-4000-8000-000000000220";
+    const run = await insert("simulation", "running", { jobId: old });
+    vi.spyOn(app.get(RunQueue), "states").mockImplementationOnce(async () => {
+      await superuser(async (su) => {
+        await su.query("UPDATE simulation.run SET job_id = $2 WHERE id = $1", [run, now]);
+      });
+      return new Map([[old, "lost" as const]]);
+    });
+    const service = app.get(RunsService) as unknown as {
+      runQueue: { settleStopped(): Promise<void> };
+    };
+    await service.runQueue.settleStopped();
+    expect(await row(run)).toMatchObject({ status: "running", job_id: now });
+  });
+
+  it("keeps the job a worker noted on the run it took before the API could", async () => {
+    const done = await insert("capacity", "done");
+    vi.spyOn(app.get(RunQueue), "send").mockImplementation(async () => {
+      await superuser(async (su) => {
+        await su.query("UPDATE simulation.run SET status = 'running', job_id = $2 WHERE id = $1", [
+          done,
+          JOB,
+        ]);
+      });
+      return "00000000-0000-4000-8000-000000000230";
+    });
+    vi.spyOn(app.get(RunQueue), "states").mockResolvedValue(new Map([[JOB, "active" as const]]));
+    expect((await as("alice").post(`${runs()}/${done}/rerun`)).status).toBe(200);
+    expect(await row(done)).toMatchObject({ status: "running", job_id: JOB });
+  });
+
+  it("the update scripts wait for a run whose worker works, not for one whose worker crashed", async () => {
+    await installQueue();
+    /** The statement a deploy script asks the database (between `<<SQL` or `<<'SQL'` and `SQL`). */
+    const question = (script: string) => {
+      const text = readFileSync(join(__dirname, "../../../deploy/scripts", script), "utf8");
+      const found = [...text.matchAll(/<<'?SQL'?\n([\s\S]*?)\nSQL\n/g)].map((m) => m[1]!);
+      const one = found.filter((q) => q.includes("simulation.run"));
+      expect(one).toHaveLength(1);
+      return one[0]!.replaceAll("$quiet_min", "30");
+    };
+    // auto-update: projects, people, agents, runs, imports, jobs; update: runs, imports, jobs.
+    const open = async () => {
+      const answers: number[][] = [];
+      await superuser(async (su) => {
+        for (const [script, first] of [
+          ["auto-update", 3],
+          ["update", 0],
+        ] as const) {
+          const { rows } = await su.query({ text: question(script), rowMode: "array" });
+          answers.push((rows[0] as unknown[]).slice(first).map(Number));
+        }
+      });
+      return answers;
+    };
+    await superuser(async (su) => {
+      await su.query("DELETE FROM pgboss.job");
+    });
+    const [silent, live] = ["00000000-0000-4000-8000-000000000310", "00000000-0000-4000-8000-000000000320"];
+    await job(silent, "active", 600);
+    await insert("capacity", "running", { jobId: silent });
+    await insert("capacity", "running", { jobId: "00000000-0000-4000-8000-000000000330" }); // its job is gone
+    expect(await open()).toEqual([
+      [0, 0, 0],
+      [0, 0, 0],
+    ]);
+    await job(live, "active", 5);
+    await insert("capacity", "running", { jobId: live });
+    await insert("road", "queued", { network: "{}", lines: "{}" }); // its streets are loading, no job yet
+    expect(await open()).toEqual([
+      [2, 0, 1],
+      [2, 0, 1],
+    ]);
   });
 
   it("settles on read a run whose job ended without it, and leaves one whose job goes on", async () => {

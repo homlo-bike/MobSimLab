@@ -32,6 +32,7 @@ import {
   type NewDemandRun,
   type RoadNetworkSummary,
   type RunNetwork,
+  STOPPED_RUNS_SWEEP_MS,
   STREET_TILES_QUEUE,
   type StoredInput,
   type StreetsJob,
@@ -54,6 +55,7 @@ export class RunsNetworks {
   private readonly loading = new Map<string, object>();
   private sweep: ReturnType<typeof setInterval> | undefined;
   private tilesSweep: ReturnType<typeof setInterval> | undefined;
+  private stoppedSweep: ReturnType<typeof setInterval> | undefined;
 
   constructor(
     private readonly db: Database,
@@ -70,10 +72,11 @@ export class RunsNetworks {
     private readonly jobs?: JobQueue,
   ) {}
 
-  /** Purpose: stop the sweeps `workQueue` and `tidyStreetTiles` started (RunsService.onModuleDestroy). */
+  /** Purpose: stop the sweeps `workQueue`, `tidyStreetTiles` and `sweepStopped` started (RunsService.onModuleDestroy). */
   stop(): void {
     clearInterval(this.sweep);
     clearInterval(this.tilesSweep);
+    clearInterval(this.stoppedSweep);
   }
 
   /**
@@ -174,6 +177,7 @@ export class RunsNetworks {
       .failLost()
       .catch((e: unknown) => this.log.warn(`looking for lost street loadings: ${String(e)}`));
     this.tidyStreetTiles();
+    this.sweepStopped();
     this.sweep = setInterval(() => {
       void this.runQueue
         .failLost()
@@ -181,6 +185,21 @@ export class RunsNetworks {
     }, LOST_STREETS_SWEEP_MS);
     this.sweep.unref?.();
     await this.jobs.work<StreetsJob>(STREET_TILES_QUEUE, (job) => this.fromQueue(job));
+  }
+
+  /**
+   * Purpose: in the one process that keeps the runs tidy (the jobs process, else the API), settle the runs whose
+   * worker stopped, at the start and every minute (`RunsQueue.settleStopped`). Started once per process.
+   */
+  sweepStopped(): void {
+    if (this.stoppedSweep) return;
+    const sweep = () =>
+      void this.runQueue
+        .settleStopped()
+        .catch((e: unknown) => this.log.warn(`looking for runs whose worker stopped: ${String(e)}`));
+    sweep();
+    this.stoppedSweep = setInterval(sweep, STOPPED_RUNS_SWEEP_MS);
+    this.stoppedSweep.unref?.();
   }
 
   /**

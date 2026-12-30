@@ -121,6 +121,19 @@ pub struct PatternStop {
     pub dwell_time: u32,
 }
 
+impl Period {
+    /// Purpose: the first departure at or after the period's start on its clock-face offset, s; may lie
+    /// after its end. In u64, as the sums can pass u32. None for a period without departures.
+    fn first(&self) -> Option<u64> {
+        if self.headway_secs == 0 || self.end_time <= self.start_time {
+            return None;
+        }
+        let (h, start) = (u64::from(self.headway_secs), u64::from(self.start_time));
+        let off = self.offset_secs.map_or(start, u64::from) % h;
+        Some(start + (off + h - start % h) % h)
+    }
+}
+
 /// A line direction run at a headway per period, for lines without exact trips yet.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FrequencyPattern {
@@ -154,20 +167,30 @@ fn default_service() -> String {
 }
 
 impl FrequencyPattern {
+    /// Purpose: how many departures the periods have, without listing them (a period may hold
+    /// billions). Departures two periods share count twice.
+    pub fn departure_count(&self) -> u64 {
+        self.periods
+            .iter()
+            .filter_map(|p| {
+                let first = p.first()?;
+                Some((u64::from(p.end_time).saturating_sub(first)).div_ceil(p.headway_secs.into()))
+            })
+            .sum()
+    }
+
     /// Purpose: departure times at the first stop over all periods, in order.
     pub fn departures(&self) -> Vec<u32> {
         let mut out = Vec::new();
         for p in &self.periods {
-            if p.headway_secs == 0 || p.end_time <= p.start_time {
+            let Some(first) = p.first() else {
                 continue;
-            }
-            let h = p.headway_secs;
-            let off = p.offset_secs.unwrap_or(p.start_time) % h;
-            let mut t = p.start_time + (off + h - p.start_time % h) % h;
-            while t < p.end_time {
-                out.push(t);
-                t += h;
-            }
+            };
+            out.extend(
+                (first..u64::from(p.end_time))
+                    .step_by(p.headway_secs as usize)
+                    .map(|t| t as u32),
+            );
         }
         out.sort_unstable();
         out.dedup();
@@ -185,8 +208,16 @@ impl FrequencyPattern {
                     .iter()
                     .enumerate()
                     .map(|(i, s)| {
-                        let arr = if i == 0 { t } else { t + s.run_time };
-                        let dep = if i == 0 { t } else { arr + s.dwell_time };
+                        let arr = if i == 0 {
+                            t
+                        } else {
+                            t.saturating_add(s.run_time)
+                        };
+                        let dep = if i == 0 {
+                            t
+                        } else {
+                            arr.saturating_add(s.dwell_time)
+                        };
                         t = dep;
                         StopTime {
                             stop_id: s.stop_id.clone(),
@@ -214,6 +245,52 @@ impl FrequencyPattern {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn periods_up_to_the_largest_time_end() {
+        // The sum passed u32 and started again from 0, so the list never ended.
+        let mut p = FrequencyPattern {
+            pattern_id: "p".into(),
+            route_id: "r".into(),
+            direction_id: 0,
+            service_id: "weekday".into(),
+            stops: vec![
+                PatternStop {
+                    stop_id: "a".into(),
+                    run_time: 0,
+                    dwell_time: 0,
+                },
+                PatternStop {
+                    stop_id: "b".into(),
+                    run_time: 600,
+                    dwell_time: 30,
+                },
+            ],
+            periods: vec![Period {
+                start_time: u32::MAX - 100,
+                end_time: u32::MAX,
+                headway_secs: 90,
+                offset_secs: None,
+                kind: PeriodKind::Peak,
+            }],
+        };
+        assert_eq!(p.departures(), [u32::MAX - 100, u32::MAX - 10]);
+        assert_eq!(p.departure_count(), 2);
+        assert_eq!(p.expand().len(), 2);
+        p.periods[0].headway_secs = u32::MAX;
+        p.periods[0].offset_secs = Some(u32::MAX - 1);
+        assert_eq!(p.departures(), [u32::MAX - 1]);
+        assert_eq!(p.departure_count(), 1);
+        // Counted without listing them.
+        p.periods[0] = Period {
+            start_time: 0,
+            end_time: u32::MAX,
+            headway_secs: 1,
+            offset_secs: None,
+            kind: PeriodKind::Peak,
+        };
+        assert_eq!(p.departure_count(), u64::from(u32::MAX));
+    }
 
     #[test]
     fn departures_follow_periods_and_clock_face_offset() {

@@ -207,6 +207,7 @@ export const API_MESSAGES: Record<string, string> = {
   "api.http.too_many_requests": "Too Many Requests",
   "api.http.internal": "Internal server error",
   "api.http.service_unavailable": "Service Unavailable",
+  "api.http.busy": "the server is busy right now; try again in a moment",
   "api.projects.already_public": "project is already public",
   "api.projects.already_private": "project is already private",
   "api.plugins.no_calculation": "the plugin has no calculation {id}",

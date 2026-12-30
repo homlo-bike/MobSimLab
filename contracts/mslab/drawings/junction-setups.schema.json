@@ -100,6 +100,14 @@
       "name": {
         "type": "string",
         "maxLength": 300
+      },
+      "scenarios": {
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 64
+        }
       }
     },
     "required": [

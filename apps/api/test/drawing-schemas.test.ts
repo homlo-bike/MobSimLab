@@ -18,7 +18,7 @@ import { DRAWING_KINDS, sameDocument, withoutThumb } from "../src/projects/drawi
 /** Stripping objects that exist today, by path in their drawing's schema, with why stripping is safe there. */
 const STRIPS_ON_PURPOSE: Record<string, string> = {
   "junction-setups[]":
-    "Lists nodes, signals, lonlat and name: every field the GIS tab writes for a junction.",
+    "Lists nodes, controls, lonlat, name and scenarios: every field the GIS tab writes for a junction.",
   "schematic.thumb": "The card picture the Schematic tab writes: w, h and lines, nothing else.",
   "schematic.thumb.lines[]": "A line of the card picture: color and points, nothing else.",
 };
@@ -82,6 +82,15 @@ describe("drawings come back as they were saved", () => {
     expect(statuses).toContain("under_construction");
     const doc = { pins: {}, labels: {}, statuses: { centraal: statuses } };
     expect(DRAWING_KINDS.schematic.schema.safeParse(doc).success).toBe(true);
+  });
+});
+
+describe("junction setups", () => {
+  it("keep the scenarios they belong to", () => {
+    const doc = [
+      { nodes: [1, 2], control: "signals", signals: true, lonlat: [36.3, 33.5], scenarios: ["s2"] },
+    ];
+    expect(DRAWING_KINDS["junction-setups"].schema.parse(doc)).toEqual(doc);
   });
 });
 

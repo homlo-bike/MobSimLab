@@ -51,13 +51,13 @@ import { factKey, ProjectDataCache } from "../projects/data-cache";
 import { JobQueue, type JobQueueSpec } from "../jobs/job-queue";
 import { type Lattice, layerLattice } from "./lattice";
 import { POPULATION_SOURCE, PopulationService } from "./population.service";
+import { readGridInThread } from "./grid-thread";
 import {
+  type FeatureList,
   type ParsedUpload,
   parseCsvPoints,
   parseCsvZones,
   parseGeoJson,
-  parseGeoTiff,
-  type PopulationFeatureIn,
   ringAreaM2,
   UploadError,
   type UploadMeta,
@@ -1003,7 +1003,7 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
   ): Promise<PopulationLayer> {
     await this.projects.access(actor, projectId, "edit");
     refuseWhenProposing(projectId);
-    const { parsed, join } = await this.parseUpload(projectId, meta, bytes);
+    const { parsed, join } = await this.parseUpload(actor, projectId, meta, bytes);
     const options: Record<string, unknown> = { ...meta, fileBytes: bytes.length };
     delete options.crs;
     if (meta.format !== "csv" || meta.mode === "points") if (meta.crs) options.crs = meta.crs.slice(0, 2000);
@@ -1070,6 +1070,7 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
    * join. 400 with a message the planner can act on when the file cannot be used.
    */
   private async parseUpload(
+    actor: ProjectActor,
     projectId: string,
     meta: UploadMeta,
     bytes: Buffer,
@@ -1086,7 +1087,10 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     const area = await projectArea(this.db, projectId);
     try {
       if (meta.format === "geotiff")
-        return { parsed: await parseGeoTiff(bytes, meta, area?.bbox ?? null, limits), join: null };
+        return {
+          parsed: await readGridInThread(actor.userId, bytes, meta, area?.bbox ?? null, limits),
+          join: null,
+        };
       if (meta.format === "geojson") return { parsed: parseGeoJson(bytes, meta, limits), join: null };
       if (meta.mode === "points") return { parsed: parseCsvPoints(bytes, meta, limits), join: null };
       const zones = await this.layer(projectId, meta.zonesLayerId);
@@ -1119,7 +1123,7 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
       throw new BadRequestException(
         `A proposed file may be at most ${MAX_PROPOSED_UPLOAD_BYTES / 1024 / 1024} MB; ask the person to upload it`,
       );
-    await this.parseUpload(projectId, meta, bytes);
+    await this.parseUpload(actor, projectId, meta, bytes);
     const r = await this.db.transaction().execute(async (tx) => {
       const part = await tx
         .selectFrom("agent.proposal_part as pp")
@@ -1615,7 +1619,7 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
   }
 
   /** Purpose: store a parsed upload's features, in batches. */
-  private async insertFeatures(db: Database, id: string, features: PopulationFeatureIn[]) {
+  private async insertFeatures(db: Database, id: string, features: FeatureList) {
     for (let k = 0; k < features.length; k += BATCH) {
       const part = features.slice(k, k + BATCH);
       await sql`

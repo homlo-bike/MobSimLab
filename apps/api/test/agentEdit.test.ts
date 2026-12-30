@@ -372,6 +372,25 @@ describe("JSON Patch", () => {
     ).toEqual({ y: "d".repeat(2000) });
   });
 
+  it("stops a patch that copies and removes a large part over and over (code review 2026-12-30, M7)", () => {
+    const big = { list: Array.from({ length: 1000 }, (_, i) => ({ id: i, name: "a".repeat(80) })) };
+    const pairs = Array.from({ length: 1000 }, () => [
+      { op: "copy" as const, from: "/list", path: "/x" },
+      { op: "remove" as const, path: "/x" },
+    ]).flat();
+    // The document never grows past its limit, but the work does.
+    expect(() => applyPatch(big, pairs, 300_000)).toThrow(
+      /copies, replaces and removes more than 2400000 bytes/,
+    );
+    // Many small changes of a large document stay well under it.
+    const small = Array.from({ length: 1000 }, (_, i) => ({
+      op: "replace" as const,
+      path: `/list/${i}/name`,
+      value: "b".repeat(80),
+    }));
+    expect((applyPatch(big, small, 300_000) as typeof big).list.at(-1)!.name).toBe("b".repeat(80));
+  });
+
   it("names the operation that fails and changes nothing", () => {
     expect(() =>
       applyPatch(doc, [

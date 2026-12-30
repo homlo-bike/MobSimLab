@@ -71,6 +71,8 @@ const junctionSetups = z
       lonlat: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
       /** Its streets' names, for the list (kept: an unknown key would be dropped). */
       name: z.string().max(300).optional(),
+      /** The scenarios it belongs to; absent: the base scenario. */
+      scenarios: z.array(z.string().max(64)).max(50).optional(),
     }),
   )
   .max(50000);

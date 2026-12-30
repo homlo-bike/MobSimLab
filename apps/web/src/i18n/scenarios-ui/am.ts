@@ -19,6 +19,7 @@ export const scenariosUiAm: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "ምንም",
   "scn2.add": "ሁኔታ አክል",
   "scn2.field": "ሁኔታዎች",
+  "scn2.ownSetup": "የራሱ ማዋቀር አለው",
   "scn2.mapLabel": "ሁኔታ",
   "scn2.compareIntro": "የእያንዳንዱ ሁኔታ አሃዞች። ሁኔታዎችን በፕሮጀክት ምርጫዎች ያስተዳድሩ።",
   "scn2.shownTag": "በካርታ ላይ",

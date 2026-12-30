@@ -20,6 +20,7 @@ export const scenariosUiKo: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "없음",
   "scn2.add": "시나리오 추가",
   "scn2.field": "시나리오",
+  "scn2.ownSetup": "자체 설정이 있음",
   "scn2.mapLabel": "시나리오",
   "scn2.compareIntro": "시나리오별 수치. 시나리오는 프로젝트 환경설정에서 관리합니다.",
   "scn2.shownTag": "지도에 표시",

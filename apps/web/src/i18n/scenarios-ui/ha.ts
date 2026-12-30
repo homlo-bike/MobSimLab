@@ -19,6 +19,7 @@ export const scenariosUiHa: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Babu",
   "scn2.add": "Ƙara yanayi",
   "scn2.field": "Yanayoyi",
+  "scn2.ownSetup": "Yana da nasa saiti",
   "scn2.mapLabel": "Yanayi",
   "scn2.compareIntro": "Alƙaluman kowane yanayi. Sarrafa yanayi a zaɓuɓɓukan aikin.",
   "scn2.shownTag": "A taswira",

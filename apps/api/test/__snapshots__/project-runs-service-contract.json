@@ -671,6 +671,7 @@
             "signal-corridors": null,
             "street-lines": "<street-lines doc>",
             "street-setups": null,
+            "scenarios": null,
             "preferences": "<preferences doc>"
           },
           { "action": "read" }
@@ -860,6 +861,7 @@
             "street-lines": "<street-lines doc>",
             "depots": "<depots doc>",
             "street-setups": null,
+            "scenarios": null,
             "preferences": "<preferences doc>",
             "fleet": null
           },
@@ -944,7 +946,12 @@
       {
         "fn": "streetLayout",
         "args": [
-          { "street-setups": null, "junction-setups": null, "preferences": "<preferences doc>" },
+          {
+            "street-setups": null,
+            "junction-setups": null,
+            "scenarios": null,
+            "preferences": "<preferences doc>"
+          },
           { "action": "read", "bbox": [36.2, 33.4, 36.3, 33.5] }
         ]
       }
@@ -989,7 +996,12 @@
       {
         "fn": "streetLayout",
         "args": [
-          { "street-setups": null, "junction-setups": null, "preferences": "<preferences doc>" },
+          {
+            "street-setups": null,
+            "junction-setups": null,
+            "scenarios": null,
+            "preferences": "<preferences doc>"
+          },
           { "action": "set_street", "street": "s" }
         ]
       }

@@ -141,6 +141,28 @@ fn a_line_s_own_bands_replace_the_day_service_inside_their_hours() {
 }
 
 #[test]
+fn a_headway_beyond_the_planners_longest_still_runs_its_train() {
+    // The editor takes any headway, and the first and last half hour run at twice the off-peak one:
+    // such a line must not have the plan of every line refused.
+    let mut l = shuttle();
+    l.peaks.clear();
+    l.offpeak_headway_s = 2000.0 * 60.0;
+    let longest = rail_plan::BAND_HEADWAY_S[1];
+    assert!(service_bands(&l).iter().all(|b| b.headway_s <= longest));
+    l.bands = vec![rail_plan::Band {
+        from_s: l.first_s,
+        to_s: l.last_s,
+        headway_s: 5000.0 * 60.0,
+    }];
+    assert_eq!(service_bands(&l)[0].headway_s, longest);
+    l.bands.clear();
+    // Not planned here: the planner's search at this headway takes a minute in a debug build.
+    let imp = rail_model::topology::import_json(&topology(), &Default::default()).unwrap();
+    let m = rail_model::Model::compile(&imp.spec).unwrap();
+    assert!(rail_plan::check_bands(&[line_spec(&l, &m)]).is_ok());
+}
+
+#[test]
 fn a_night_band_after_the_day_service_runs_its_trains_in_the_published_timetable() {
     let mut l = shuttle();
     // 10:00 to 11:00, every 15 min, after the day service ends at 10:00.

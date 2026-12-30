@@ -47,7 +47,11 @@ function setup(restore = vi.fn(async () => ({ version: 4 })), owner = false) {
     restoreVersion: restore,
     deleteOlderVersions: vi.fn(async () => 2),
   };
-  const drawings = { status: "saved", flush: vi.fn(), versionOf: vi.fn(() => 3), remoteSaved: vi.fn() };
+  const drawings = {
+    settled: vi.fn(async () => true),
+    versionOf: vi.fn(() => 3),
+    remoteSaved: vi.fn(),
+  };
   const onPreview = vi.fn();
   render(
     <VersionHistory
@@ -106,8 +110,29 @@ describe("version history panel", () => {
     fireEvent.click(screen.getAllByRole("button", { name: "Restore" })[0]!);
     await screen.findByText("Version 2 was restored as version 4.");
     expect(restore).toHaveBeenCalledWith("p1", "railway", 2, 3);
-    expect(drawings.flush).toHaveBeenCalled();
+    expect(drawings.settled).toHaveBeenCalledWith("railway");
     expect(drawings.remoteSaved).toHaveBeenCalledWith("railway", 4, null);
+  });
+
+  it("waits for the person's own save of the part, and restores from the version it made", async () => {
+    const { drawings, restore } = setup();
+    let answer: (saved: boolean) => void = () => undefined;
+    drawings.settled.mockImplementationOnce(() => new Promise<boolean>((ok) => (answer = ok)));
+    await screen.findByText("Version 2");
+    fireEvent.click(screen.getAllByRole("button", { name: "Restore" })[0]!);
+    expect(restore).not.toHaveBeenCalled();
+    drawings.versionOf.mockReturnValue(4);
+    answer(true);
+    await waitFor(() => expect(restore).toHaveBeenCalledWith("p1", "railway", 2, 4));
+  });
+
+  it("restores nothing while the person's own changes of the part are not saved", async () => {
+    const { drawings, restore } = setup();
+    drawings.settled.mockResolvedValueOnce(false);
+    await screen.findByText("Version 2");
+    fireEvent.click(screen.getAllByRole("button", { name: "Restore" })[0]!);
+    await screen.findByRole("alert");
+    expect(restore).not.toHaveBeenCalled();
   });
 
   it("says so when someone saved in between", async () => {

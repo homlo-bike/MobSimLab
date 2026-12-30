@@ -106,6 +106,7 @@ export async function keepVersion(
     savedBy: string | null;
     savedAt: Date;
     agent?: { client: string; tool: string } | null;
+    apiTokenId?: string | null;
     restoredFrom?: number | null;
   },
 ): Promise<void> {
@@ -122,6 +123,7 @@ export async function keepVersion(
       saved_at: v.savedAt,
       agent_client: v.agent?.client ?? null,
       agent_tool: v.agent?.tool ?? null,
+      api_token_id: v.apiTokenId ?? null,
       restored_from: v.restoredFrom ?? null,
       stats: stats ? JSON.stringify(stats) : null,
     })

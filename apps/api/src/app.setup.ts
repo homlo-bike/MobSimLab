@@ -11,6 +11,7 @@ import helmet from "helmet";
 import type { AppConfig } from "./config/env";
 import { compressResponses } from "./compress";
 import { requestLogContext } from "./logging/context";
+import { OAuthService } from "./agents/oauth.service";
 import { apiTokenScope, bearerApiToken, tokenAllows } from "./iam/api-tokens";
 import { ApiTokenService } from "./iam/api-token.service";
 import { LOGGER } from "./logging/logger";
@@ -126,9 +127,27 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
       "/api/projects/:id/results",
       "/api/admin/plugins",
       "/api/projects/:id/population/uploads",
+      "/api/schematic/layout",
     ],
     signedInFirst(signedIn),
   );
+  // An agent's call carries its own token, which the MCP endpoint checks only once the body is parsed.
+  if (!config.agentsDisabled) {
+    const oauth = app.get(OAuthService, { strict: false });
+    app.use(
+      "/mcp",
+      signedInFirst(
+        async (req) => {
+          const token = /^Bearer\s+(\S+)$/i.exec(req.header("authorization") ?? "")?.[1];
+          return token !== undefined && (await oauth.resolve(token)) !== null;
+        },
+        // Where the client signs in again (RFC 9728), as the endpoint itself answers.
+        () => ({
+          "WWW-Authenticate": `Bearer resource_metadata="${new URL(".well-known/oauth-protected-resource/mcp", oauth.issuer() + "/").href}", error="invalid_token"`,
+        }),
+      ),
+    );
+  }
   // Drawings are whole documents (a railway design can be a few MB), terrain requests carry every track
   // of a design, a simulation run carries the topology and lines it runs; every other route keeps the
   // 100 kB default.
@@ -144,6 +163,9 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
   app.use("/api/area/estimate", json({ limit: "8mb", verify: refuseNulInJson }));
   // The map's "Buildings near infrastructure" layer sends the drawn network (tracks, lines and stops).
   app.use("/api/street-network/building-clashes", json({ limit: "4mb", verify: refuseNulInJson }));
+  // The Schematic tab's network for LOOM: up to 5,000 stations and 20,000 sections with their lines. A network of
+  // some 700 stations was already over the 100 kB default, and never got its layout.
+  app.use("/api/schematic/layout", json({ limit: "4mb", verify: refuseNulInJson }));
   // Station catchments for the benefit tables: up to 400 areas of up to 200 corners (about 3.5 MB of JSON).
   app.use("/api/projects/:id/population/catchments", json({ limit: "4mb", verify: refuseNulInJson }));
   app.use("/api/benefits/population", json({ limit: "4mb", verify: refuseNulInJson }));

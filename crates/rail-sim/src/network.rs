@@ -159,6 +159,8 @@ pub enum NetEvent {
         t: f64,
         /// Train (vehicle).
         train: usize,
+        /// Plan run index of the run the train was on.
+        run: usize,
         /// Speed, m/s.
         speed_mps: f64,
         /// Permitted speed, m/s.
@@ -185,6 +187,8 @@ pub enum NetEvent {
         t: f64,
         /// Train.
         train: usize,
+        /// Plan run index of the run the train was on.
+        run: usize,
         /// Crossing index.
         crossing: usize,
     },
@@ -1479,6 +1483,7 @@ impl<'m> NetworkSim<'m> {
             self.events.push(NetEvent::Overspeed {
                 t,
                 train: tr.vehicle,
+                run: run.plan_index,
                 speed_mps: tr.v,
                 permitted_mps: permitted,
             });
@@ -1574,12 +1579,14 @@ impl<'m> NetworkSim<'m> {
             self.end_run(ti);
         } else if tr.v == 0.0 {
             if let Some(lc) = crossing {
+                let run = run.plan_index;
                 let tr = &mut self.trains[ti];
                 if tr.held_at != Some(lc) {
                     tr.held_at = Some(lc);
                     self.events.push(NetEvent::HeldAtCrossing {
                         t,
                         train: tr.vehicle,
+                        run,
                         crossing: lc,
                     });
                 }

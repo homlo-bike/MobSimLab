@@ -6,7 +6,7 @@ import {
   type OnApplicationBootstrap,
 } from "@nestjs/common";
 import { sql } from "kysely";
-import { DATABASE, type Database } from "../db/database";
+import { DATABASE, type Database, LONG_STATEMENT_MS } from "../db/database";
 import { geodataDirs, geodataSettings } from "../geodata/settings";
 import { type AppLogger, LOGGER } from "../logging/logger";
 import { deleteExpiredVersions, KEEP_DAYS } from "./drawing-versions";
@@ -113,13 +113,16 @@ export class StorageUpkeep implements OnApplicationBootstrap, BeforeApplicationS
       // Each statement waits at most UPKEEP_LOCK_TIMEOUT for a lock, so a sweep held up by another transaction
       // fails (and is tried the next hour) instead of waiting for good.
       await this.db.connection().execute(async (conn) => {
-        await sql`SELECT set_config('lock_timeout', ${UPKEEP_LOCK_TIMEOUT}, false)`.execute(conn);
+        // Removing a project takes its map data along, which may take longer than a request's statement may.
+        await sql`SELECT set_config('lock_timeout', ${UPKEEP_LOCK_TIMEOUT}, false),
+          set_config('statement_timeout', ${String(LONG_STATEMENT_MS)}, false)`.execute(conn);
         try {
           await this.purge(conn);
           await this.versions(conn);
           await this.sessions(conn);
         } finally {
           await sql`RESET lock_timeout`.execute(conn);
+          await sql`RESET statement_timeout`.execute(conn);
         }
       });
     } catch (e) {

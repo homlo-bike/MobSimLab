@@ -29,6 +29,10 @@ log = structlog.get_logger("mobsim_worker")
 #: Seconds between the worker's checks of ``should_stop`` while the step runs.
 STOP_CHECK_EVERY_S = 0.5
 
+#: How long a step told to stop may take to end by itself before its process is ended, s. The tools it runs
+#: stop within a second; a step that takes longer is in one long piece of work (a large network) or hangs.
+STOP_GRACE_S = 60.0
+
 
 class Reporter(Protocol):
     """Where the step reports to and learns that it should stop."""
@@ -50,6 +54,19 @@ def _worker_gone(parent: int) -> bool:
     """
     worker = multiprocessing.parent_process()
     return os.getppid() != parent or (worker is not None and not worker.is_alive())
+
+
+class StepStopped(Exception):
+    """The step was told to stop, did not in time, and its process was ended.
+
+    Attributes:
+        result: What the step had found at its last report.
+    """
+
+    def __init__(self, result: dict[str, Any]) -> None:
+        """Keep what the step had found."""
+        super().__init__("the step did not stop in time; its process was ended")
+        self.result = result
 
 
 class _PipeReporter:
@@ -117,7 +134,8 @@ def run_apart(fn: Callable[..., Any], args: tuple[Any, ...], reporter: Reporter)
     Raises:
         Whatever ``fn`` raised, with the step's traceback as a note (a ``RuntimeError`` with its text when it
         cannot be pickled);
-        ``StepProcessDied`` when the process ended without an answer.
+        ``StepProcessDied`` when the process ended without an answer;
+        ``StepStopped`` when it was told to stop and had not ended after ``STOP_GRACE_S``.
     """
     ctx = multiprocessing.get_context("spawn")
     mine, theirs = ctx.Pipe(duplex=False)
@@ -132,12 +150,20 @@ def run_apart(fn: Callable[..., Any], args: tuple[Any, ...], reporter: Reporter)
     proc.start()
     theirs.close()
     next_check = 0.0
+    kill_at: float | None = None
+    found: dict[str, Any] = {}
     try:
         while True:
             now = time.monotonic()
+            if kill_at is not None and now >= kill_at and not mine.poll():
+                log.warning("the step did not stop in time; its process is ended", pid=proc.pid)
+                proc.kill()
+                proc.join()
+                raise StepStopped(found)
             if now >= next_check:
-                if reporter.should_stop():
+                if kill_at is None and reporter.should_stop():
                     stop.set()
+                    kill_at = now + STOP_GRACE_S
                 next_check = now + STOP_CHECK_EVERY_S
             if not mine.poll(STOP_CHECK_EVERY_S):
                 if not proc.is_alive() and not mine.poll():
@@ -153,6 +179,7 @@ def run_apart(fn: Callable[..., Any], args: tuple[Any, ...], reporter: Reporter)
                     f"the step's process ended without an answer (exit code {proc.exitcode})"
                 ) from None
             if msg[0] == "report":
+                found = msg[2]
                 reporter.report(msg[1], msg[2])
             elif msg[0] == "done":
                 return msg[1]

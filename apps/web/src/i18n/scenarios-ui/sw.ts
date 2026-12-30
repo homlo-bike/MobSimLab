@@ -20,6 +20,7 @@ export const scenariosUiSw: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Hakuna",
   "scn2.add": "Ongeza hali",
   "scn2.field": "Hali",
+  "scn2.ownSetup": "Ina mpangilio wake",
   "scn2.mapLabel": "Hali",
   "scn2.compareIntro": "Takwimu za kila hali. Simamia hali katika mapendeleo ya mradi.",
   "scn2.shownTag": "Kwenye ramani",

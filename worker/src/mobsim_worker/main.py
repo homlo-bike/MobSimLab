@@ -24,9 +24,10 @@ import structlog
 
 from mobsim_worker import __version__
 from mobsim_worker.config import ConfigError, WorkerConfig, load_config
+from mobsim_worker.db import ConnectionLost, LiveConnection
 from mobsim_worker.logsink import DatabaseSink, redact_event
-from mobsim_worker.queue import Queue
-from mobsim_worker.runner import StopSignal, process, sweep_checkpoints
+from mobsim_worker.queue import Job, Queue
+from mobsim_worker.runner import StopSignal, give_up, process, sweep_checkpoints
 
 #: Seconds to wait when the queue is empty.
 IDLE_WAIT_S = 2.0
@@ -51,6 +52,12 @@ def connect(cfg: WorkerConfig) -> psycopg.Connection[tuple[object, ...]]:
         application_name="mobsimlab-worker",
         autocommit=True,
         connect_timeout=10,
+        # A database that went away without a word (its host or network is gone) is noticed within a minute or
+        # so; by default a statement would wait for an answer for a quarter of an hour, and the heartbeat too.
+        keepalives_idle=30,
+        keepalives_interval=10,
+        keepalives_count=3,
+        tcp_user_timeout=60_000,
     )
 
 
@@ -70,6 +77,34 @@ def migration_names(folder: Path | None) -> list[str]:
     if folder is None or not folder.is_dir():
         return []
     return sorted(p.name for p in folder.iterdir() if MIGRATION_FILE.fullmatch(p.name))
+
+
+def run_job(
+    conn: psycopg.Connection[tuple[object, ...]],
+    connect_again: Callable[[], psycopg.Connection[tuple[object, ...]]],
+    job: Job,
+    stop: StopSignal,
+    checkpoints: Path,
+) -> bool:
+    """Run one job, on a new connection when the database goes away meanwhile; an error ends only the job.
+
+    Returns:
+        False when ``conn`` was lost and the worker needs a new one.
+
+    Raises:
+        ConnectionLost: The database did not come back in time to settle the run.
+    """
+    live = LiveConnection(conn, connect_again)
+    queue = Queue(live)
+    try:
+        process(live, queue, job, stop, checkpoints=checkpoints)
+    except ConnectionLost:
+        raise
+    except Exception as e:  # noqa: BLE001 (the worker goes on with the next job)
+        give_up(live, queue, job, stop, e)
+    finally:
+        live.close()
+    return not live.renewed
 
 
 def work(
@@ -134,7 +169,8 @@ def work(
                     if job is None:
                         stop.wait(IDLE_WAIT_S)
                         continue
-                    process(conn, queue, job, stop, checkpoints=checkpoints)
+                    if not run_job(conn, lambda: connector(cfg), job, stop, checkpoints):
+                        break
         except psycopg.OperationalError as e:
             log.warning(
                 "database not reachable", error=str(e).splitlines()[0] if str(e) else "", retry_s=backoff

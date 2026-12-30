@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { QUICK_READS, ToolSlots } from "../src/agents/tool-slots";
+import { QUICK_READS, SlotsFullError, ToolSlots } from "../src/agents/tool-slots";
 
 describe("the quick reads' line", () => {
   // The tool list as agents see it, pinned by agentToolsContract.test.ts.
@@ -146,5 +146,58 @@ describe("ToolSlots", () => {
     await Promise.all([importing, b, c]);
     // a went back into the line behind c, which was waiting first.
     expect(order).toEqual(["c", "a import saves"]);
+  });
+
+  it("refuses a caller's call past the most that may wait, not another's (code review 2026-12-30, L1)", async () => {
+    const slots = new ToolSlots(1, { maxWaiting: 2 });
+    let release!: () => void;
+    const first = slots.run(() => new Promise<void>((r) => (release = r)), "a");
+    const waiting = [slots.run(async () => 1, "a"), slots.run(async () => 2, "a")];
+    await expect(slots.run(async () => 3, "a")).rejects.toBeInstanceOf(SlotsFullError);
+    const other = slots.run(async () => 4, "b");
+    release();
+    await first;
+    expect(await Promise.all([...waiting, other])).toEqual([1, 2, 4]);
+    expect(await slots.run(async () => 5, "a")).toBe(5);
+  });
+
+  it("never runs a call whose caller hung up while it waited (L1)", async () => {
+    const slots = new ToolSlots(1);
+    let release!: () => void;
+    const first = slots.run(() => new Promise<void>((r) => (release = r)), "a");
+    const ran: string[] = [];
+    const gone = new AbortController();
+    const dropped = slots.run(async () => void ran.push("dropped"), "a", gone.signal);
+    const kept = slots.run(async () => void ran.push("kept"), "a", new AbortController().signal);
+    gone.abort();
+    await expect(dropped).rejects.toBe(gone.signal.reason);
+    expect(slots.waiting).toBe(1);
+    release();
+    await Promise.all([first, kept]);
+    expect(ran).toEqual(["kept"]);
+    await expect(slots.run(async () => 1, "a", gone.signal)).rejects.toBe(gone.signal.reason);
+    // Every slot was given back.
+    expect(await slots.run(async () => 2, "a")).toBe(2);
+  });
+
+  it("runs only so many of one caller's calls at once, and gives the free slot to another", async () => {
+    const slots = new ToolSlots(3, { perCaller: 2 });
+    const now: string[] = [];
+    const ends: (() => void)[] = [];
+    const call = (who: string, n: string) =>
+      slots.run(() => new Promise<void>((r) => (now.push(n), ends.push(r))), who);
+    const calls = [call("a", "a1"), call("a", "a2"), call("a", "a3"), call("b", "b1"), call("b", "b2")];
+    await new Promise((r) => setTimeout(r, 1));
+    expect(now).toEqual(["a1", "a2", "b1"]);
+    ends[2]!();
+    await new Promise((r) => setTimeout(r, 1));
+    // The slot b left goes to b's next call: a already runs two.
+    expect(now).toEqual(["a1", "a2", "b1", "b2"]);
+    ends[0]!();
+    await new Promise((r) => setTimeout(r, 1));
+    expect(now.at(-1)).toBe("a3");
+    ends.forEach((e) => e());
+    await Promise.all(calls);
+    expect(slots.waiting).toBe(0);
   });
 });

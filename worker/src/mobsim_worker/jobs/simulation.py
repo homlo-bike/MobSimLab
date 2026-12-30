@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import math
 import os
 import re
 import time
@@ -52,6 +53,9 @@ from mobsim_worker.jobs.calendar import DAY_TYPES, run_calendar
 from mobsim_worker.jobs.capacity import CapacityKernel, Outcome, Reporter, run_capacity
 from mobsim_worker.jobs.ferry import run_ferries
 from mobsim_worker.jobs.sweep import VERDICTS
+
+#: One day, s.
+DAY_S = 86_400.0
 
 log = structlog.get_logger("mobsim_worker")
 
@@ -526,13 +530,22 @@ def run_simulation(
 
 
 def _peak_cars(matrix: Mapping[str, Any] | None, windows: list[tuple[float, float]]) -> dict[str, Any] | None:
-    """The car matrix's periods that overlap a street peak; None without a matrix, peak or car trip in it."""
+    """The car matrix's periods that overlap a street peak; None without a matrix, peak or car trip in it.
+
+    The periods are one day's; a peak after midnight (24:00 and later) takes the next day's, as the road run
+    does (``road/matrix.py`` ``matrix_trips``).
+    """
     if not matrix or not windows:
         return None
     periods = [
         p
         for p in matrix.get("periods") or []
-        if any(float(p["from_s"]) < b and a < float(p["to_s"]) for a, b in windows) and p.get("trips")
+        if p.get("trips")
+        and any(
+            float(p["from_s"]) + k * DAY_S < b and a < float(p["to_s"]) + k * DAY_S
+            for a, b in windows
+            for k in range(math.floor(a / DAY_S), math.ceil(b / DAY_S))
+        )
     ]
     if not periods:
         return None

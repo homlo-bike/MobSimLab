@@ -29,6 +29,13 @@ describe("AI agents switch", () => {
     try {
       const res = await request(app.getHttpServer()).post("/mcp");
       expect(res.status).toBe(401);
+      // A large body without a token is refused before it is parsed: this one is not JSON (code review, L1).
+      const large = await request(app.getHttpServer())
+        .post("/mcp")
+        .set("Content-Type", "application/json")
+        .send("{".repeat(200_000));
+      expect(large.status).toBe(401);
+      expect(large.headers["www-authenticate"]).toMatch(/oauth-protected-resource\/mcp/);
     } finally {
       await app.close();
     }

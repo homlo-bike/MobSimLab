@@ -72,8 +72,9 @@ const peer = (s: { id: string; data: unknown }): Peer => {
  * Both are checked again every five minutes and when an Owner removes the person (LiveHub.kick).
  *
  * Protocol (Socket.IO events):
- * - `join` projectId, ack → `{ ok: true, me, peers }` or `{ ok: false, error }`. Joining another project leaves
- *   the one before.
+ * - `join` projectId, ack → `{ ok: true, me, peers, versions }` or `{ ok: false, error }`. Joining another project
+ *   leaves the one before. `versions` is the version of each saved drawing by kind, so a window that was away can
+ *   load what was saved meanwhile (absent when it could not be read).
  * - `where` Where → passed on to the others as `peer`.
  * - from the server: `peer` Peer (someone joined or moved), `left` { id }, `saved` Saved, and `projects` when the
  *   person's projects list changed (LiveHub.projectsChanged).
@@ -158,7 +159,7 @@ export class LiveGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
     if (data.projectId) socket.to(projectRoom(data.projectId)).emit("left", { id: socket.id });
   }
 
-  /** Purpose: join a project the person may read, leaving the one before; answer who is there. */
+  /** Purpose: join a project the person may read, leaving the one before; answer who is there and what is saved. */
   private async join(socket: Socket, raw: unknown) {
     const data = socket.data as LiveData;
     const parsed = joinBody.safeParse(raw);
@@ -173,13 +174,29 @@ export class LiveGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
     data.where = null;
     data.report = null;
     await socket.join(projectRoom(projectId));
+    // Read once in the room, so a save is either in here or told as `saved`.
+    const versions = await this.versions(projectId).catch((e: unknown) => {
+      this.log.warn(`drawing versions not read: ${e instanceof Error ? e.message : String(e)}`);
+      return undefined;
+    });
     const sockets = await socket.nsp.in(projectRoom(projectId)).fetchSockets();
     socket.to(projectRoom(projectId)).emit("peer", peer(socket));
     return {
       ok: true,
       me: socket.id,
       peers: [...sockets.filter((s) => s.id !== socket.id).map(peer), ...this.hub.agentPeers(projectId)],
+      ...(versions ? { versions } : {}),
     };
+  }
+
+  /** Purpose: the version of each drawing saved in a project the caller may read, by kind. */
+  private async versions(projectId: string): Promise<Record<string, number>> {
+    const rows = await this.db
+      .selectFrom("project.drawing")
+      .select(["kind", "version"])
+      .where("project_id", "=", projectId)
+      .execute();
+    return Object.fromEntries(rows.map((r) => [r.kind, r.version]));
   }
 
   /** Purpose: take where the person is now and pass it on to the others in the project. */

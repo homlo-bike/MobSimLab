@@ -21,7 +21,8 @@ const NO_MODES: string[] = [];
  * Purpose: the Create tab's tools of an open project: the tool chosen (remembered in this browser), the street
  * line open in the street tool and its changes, and the line lists of the cable car and ferry tools.
  * Inputs: the project's id, the project once loaded, whether it was just created, its drawings (as the scenario
- * shows them), its saved street lines, railway and plugin lines, the plugin tools in use and the texts.
+ * shows them), its saved street lines, railway and plugin lines, the plugin tools in use, the plugin lines of every
+ * scenario and the texts.
  * Output: the tool chosen and what chooses one, the modes the project plans with which tools show, the street
  * line open with what opens, saves, deletes and adds lines, the line routed in the tool, and the plugin line
  * open with its line list.
@@ -37,6 +38,7 @@ export function useCreateTools({
   railway,
   pluginSaved,
   pluginTools,
+  allPluginLines,
   t,
 }: {
   projectId: string;
@@ -47,6 +49,8 @@ export function useCreateTools({
   railway: Network | null;
   pluginSaved: Record<string, SavedPluginLine>;
   pluginTools: PluginTool[];
+  /** The plugin lines of every scenario by key, so a new line never takes the key of one not shown. */
+  allPluginLines: Record<string, unknown>;
   t: ReturnType<typeof useI18n>["t"];
 }) {
   // The Create tool last used in this project, remembered in this browser so a reload reopens it.
@@ -196,9 +200,9 @@ export function useCreateTools({
   const toolKeys = lineTool ? toolLineKeys(pluginSaved, lineTool.id) : [];
   const picked = lineTool ? pluginLinePick[lineTool.id] : undefined;
   const lineKey = lineTool
-    ? picked && (toolKeys.includes(picked) || !(picked in pluginSaved))
+    ? picked && (toolKeys.includes(picked) || !(picked in allPluginLines))
       ? picked
-      : (toolKeys[0] ?? lineTool.id)
+      : (toolKeys[0] ?? newToolLineKey(allPluginLines, lineTool.id))
     : null;
   const lineList = (tool: PluginTool, key: string): KitLineList => ({
     lineId: key,
@@ -219,7 +223,7 @@ export function useCreateTools({
           ]),
     ],
     onPickLine: (k) => setPluginLinePick((p) => ({ ...p, [tool.id]: k })),
-    onNewLine: () => setPluginLinePick((p) => ({ ...p, [tool.id]: newToolLineKey(pluginSaved, tool.id) })),
+    onNewLine: () => setPluginLinePick((p) => ({ ...p, [tool.id]: newToolLineKey(allPluginLines, tool.id) })),
     onDeleteLine: toolKeys.includes(key)
       ? () => {
           deletePluginLine(key);

@@ -16,6 +16,7 @@ import {
   scenarioList,
   scenarioView,
   shownScenario,
+  takenScenarios,
   withObjectMembers,
   withoutScenarioIn,
 } from "./model";
@@ -35,6 +36,8 @@ export interface ScenariosState {
   editable: boolean;
   /** The scenarios an object belongs to, or null when it is not saved yet. */
   membersOf: (ref: ObjectRef) => string[] | null;
+  /** The scenarios an object cannot be put in: they have their own setup of the same street or junction. */
+  takenBy: (ref: ObjectRef) => string[];
   /** Put an object in these scenarios (at least one). */
   setMembers: (ref: ObjectRef, scenarios: readonly string[]) => void;
   /** Add a scenario, with the objects of `copyFrom` when given; returns its id. */
@@ -130,11 +133,12 @@ export function useScenarios(
       setChosen(id);
       setSwitches((n) => n + 1);
     },
-    membersOf: (ref) => objectMembers(raw.doc(ref.kind), ref, base),
+    membersOf: (ref) => objectMembers(raw.doc(ref.kind), ref, base, shown),
+    takenBy: (ref) => takenScenarios(raw.doc(ref.kind), ref, base, shown),
     setMembers: (ref, ids) => {
       if (!editable || !ids.length) return;
       const full = raw.doc(ref.kind);
-      const next = withObjectMembers(full, ref, ids, base);
+      const next = withObjectMembers(full, ref, ids, base, shown);
       if (next === full) return;
       raw.set(ref.kind, next);
       // The tools open again from the drawing, so an object taken out of the scenario shown leaves them.

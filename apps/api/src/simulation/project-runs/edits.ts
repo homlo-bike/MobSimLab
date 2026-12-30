@@ -183,8 +183,8 @@ export type RailwayPublished = Omit<RailwayPublishDone, "timetable"> & {
 /** What a file import reads: the documents it adds to, with the rules, vehicles and plugins of the project. */
 const IMPORT_DOCS = ["gtfs-network", "railway", "demand", "traffic-counts", "fleet", "preferences"] as const;
 
-/** What the street setup reads: the setups and the driving side. */
-const LAYOUT_DOCS = ["street-setups", "junction-setups", "preferences"] as const;
+/** What the street setup reads: the setups, the base scenario (its own are read and changed) and the driving side. */
+const LAYOUT_DOCS = ["street-setups", "junction-setups", "scenarios", "preferences"] as const;
 
 /** A street layout change as the bundle gives it (apps/web/src/server/streetLayout.ts `StreetLayoutChange`). */
 export interface StreetLayoutChange {
@@ -300,7 +300,15 @@ export function checksPiece(r: RailwayChecked, page?: RailFindingsPage): Railway
 }
 
 /** What the agent's design checks read: the drawings the Checks panel checks, with their settings. */
-const CHECK_DOCS = ["railway", "street-lines", "depots", "street-setups", "preferences", "fleet"] as const;
+const CHECK_DOCS = [
+  "railway",
+  "street-lines",
+  "depots",
+  "street-setups",
+  "scenarios",
+  "preferences",
+  "fleet",
+] as const;
 
 /** The drawings whose objects belong to scenarios (apps/web/src/features/scenarios/model.ts), and the list. */
 const MEMBER_DOCS = [
@@ -323,7 +331,13 @@ export interface ProjectScenariosDone {
 }
 
 /** What the signal corridors read: the corridors, the street lines a wave follows, the setups and values. */
-const CORRIDOR_DOCS = ["signal-corridors", "street-lines", "street-setups", "preferences"] as const;
+const CORRIDOR_DOCS = [
+  "signal-corridors",
+  "street-lines",
+  "street-setups",
+  "scenarios",
+  "preferences",
+] as const;
 
 /** What a snapshot of another project is taken from (features/other-projects/snapshot.ts sourceOf). */
 const SNAPSHOT_DOCS = [

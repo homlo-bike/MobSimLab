@@ -72,3 +72,64 @@ describe("mslab save when the caller hangs up", () => {
     (file as StreamableFile).getStream().destroy();
   });
 });
+
+/** Saves without `Prefer: respond-async` had no limit: thirty at once filled /tmp (code review 2026-12-30, M6). */
+describe("mslab saves of one person at the same time", () => {
+  /** A controller whose saves end when the test says so. */
+  function controller() {
+    const ends: { ok: () => void; fail: () => void }[] = [];
+    const mslab = {
+      export: () =>
+        new Promise<SavedMslab>((ok, fail) =>
+          ends.push({
+            ok: () => ok({ fileName: "a.mslab", bytes: 1, path: __filename, done: () => Promise.resolve() }),
+            fail: () => fail(new Error("no")),
+          }),
+        ),
+    } as unknown as MslabService;
+    return { c: new MslabController(mslab, {} as never, sessions), ends };
+  }
+  const as = (userId: string, prefer?: string) =>
+    ({
+      session: { actor: { userId, role: "user" } },
+      ip: "127.0.0.1",
+      headers: prefer ? { prefer } : {},
+    }) as never;
+  const save = (c: MslabController, who: unknown) =>
+    c.export(ID, {}, who as never, Object.assign(response().res, { status: vi.fn() }) as never);
+
+  it("refuses a third one, whichever way the first two were started, and not another person's", async () => {
+    const { c, ends } = controller();
+    const first = save(c, as("u"));
+    expect(await save(c, as("u", "respond-async"))).toHaveProperty("job");
+    await expect(save(c, as("u"))).rejects.toMatchObject({ status: 429 });
+    await expect(save(c, as("u", "respond-async"))).rejects.toMatchObject({ status: 429 });
+    const other = save(c, as("v"));
+    expect(ends).toHaveLength(3);
+    // One that failed makes room again.
+    ends[0]!.fail();
+    await expect(first).rejects.toThrow("no");
+    const next = save(c, as("u"));
+    expect(ends).toHaveLength(4);
+    ends.slice(1).forEach((e) => e.ok());
+    for (const f of await Promise.all([other, next])) (f as StreamableFile).getStream().destroy();
+    c.onModuleDestroy();
+  });
+
+  it("counts a file until it is sent and removed", async () => {
+    const { c, ends } = controller();
+    const files: StreamableFile[] = [];
+    for (let i = 0; i < 4; i++) {
+      const f = save(c, as("u"));
+      ends[i]!.ok();
+      files.push((await f) as StreamableFile);
+    }
+    await expect(save(c, as("u"))).rejects.toMatchObject({ status: 429 });
+    files[0]!.getStream().destroy();
+    await vi.waitFor(() => {
+      void save(c, as("u")).catch(() => undefined);
+      expect(ends).toHaveLength(5);
+    });
+    for (const f of files) f.getStream().destroy();
+  });
+});

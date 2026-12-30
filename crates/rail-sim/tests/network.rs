@@ -74,36 +74,89 @@ fn a_planned_day_runs_on_time_through_the_interlocking() {
     assert!(sim.events().is_empty(), "{:?}", &sim.events()[..1]);
 }
 
+/// Purpose: check that a plan's timings are those each run has alone, and that a day run on timings
+/// worked out before runs as one that works them out itself.
+/// Output: how many speed profiles the plan's runs share.
+fn shared_timings_are_the_same(m: &Model, p: &Plan) -> usize {
+    let t = PlanTimings::of(m, p).unwrap();
+    let mut distinct: Vec<*const rail_dynamics::SpeedProfile> = (0..p.runs.len())
+        .map(|i| Arc::as_ptr(&t.get(i).profile))
+        .collect();
+    distinct.sort();
+    distinct.dedup();
+    for (i, pr) in p.runs.iter().enumerate() {
+        let own =
+            rail_plan::run_timing(m, &pr.run, i, &rail_plan::BlockingParams::default()).unwrap();
+        assert_eq!(t.get(i), &own, "run {i}");
+    }
+    let mut alone = NetworkSim::new(m, p, NetParams::default()).unwrap();
+    alone.run_until(30.0 * 3600.0).unwrap();
+    let mut shared = NetworkSim::with_timings(m, p, NetParams::default(), &t).unwrap();
+    shared.run_until(30.0 * 3600.0).unwrap();
+    assert_eq!(alone.calls(), shared.calls());
+    distinct.len()
+}
+
 /// Purpose: the runs of one shape share one speed profile, and a day run on timings worked out
 /// before runs as one that works them out itself (the nine runs of a capacity check share them;
 /// each working out its own took 0.3 GB a run on the Damascus copy, Webtop 29 Dec 2026).
 #[test]
 fn runs_of_one_shape_share_their_profile_and_the_day_runs_the_same() {
     let (m, p) = day(&examples::metro_line());
-    let t = PlanTimings::of(&m, &p).unwrap();
-    let shapes: Vec<*const rail_dynamics::SpeedProfile> = (0..p.runs.len())
-        .map(|i| Arc::as_ptr(&t.get(i).profile))
-        .collect();
-    let mut distinct = shapes.clone();
-    distinct.sort();
-    distinct.dedup();
+    let n = shared_timings_are_the_same(&m, &p);
     assert!(
-        distinct.len() * 10 < p.runs.len(),
-        "{} profiles for {} runs",
-        distinct.len(),
+        n * 10 < p.runs.len(),
+        "{n} profiles for {} runs",
         p.runs.len()
     );
-    // Each run's timing is the one it would have alone.
-    for (i, pr) in p.runs.iter().enumerate() {
-        let own =
-            rail_plan::run_timing(&m, &pr.run, i, &rail_plan::BlockingParams::default()).unwrap();
-        assert_eq!(t.get(i), &own, "run {i}");
+}
+
+/// Runs that differ in one thing only (the train, the dwells, the stops passed, the running-time
+/// supplement) must not get each other's profile: three lines on the same track, driven by signals
+/// and on sight.
+#[test]
+fn runs_of_different_shapes_on_one_track_keep_their_own_profiles() {
+    for spec in [examples::metro_line(), on_sight()] {
+        let m = Model::compile(&spec).unwrap();
+        let line = |id: &str, from_h: f64| {
+            let mut l = common::metro_m1();
+            l.id = id.into();
+            l.name = id.into();
+            l.bands = vec![rail_plan::Band {
+                from_s: from_h * 3600.0,
+                to_s: (from_h + 2.0) * 3600.0,
+                headway_s: 1800.0,
+            }];
+            l
+        };
+        let m1 = line("M1", 6.0);
+        let mut slow = line("M2", 6.0 + 1.0 / 6.0);
+        slow.train.max_speed_mps = 60.0 / 3.6;
+        slow.dwell_s = 45.0;
+        let mut fast = line("M3", 6.0 + 1.0 / 3.0);
+        fast.calls[2].stop = false;
+        fast.supplement_share = 0.10;
+        let mut p = plan(&m, &[m1, slow, fast], &PlanParams::default()).unwrap();
+        for li in 0..3 {
+            let n = p.runs.iter().filter(|r| r.line == li).count();
+            assert!(n >= 4, "line {li} has {n} runs");
+        }
+        // One run more like another but for its train's length and weight.
+        let k = p
+            .runs
+            .iter()
+            .position(|r| r.name.starts_with("M1-0-"))
+            .unwrap();
+        p.runs[k].run.train.length_m -= 40.0;
+        p.runs[k].run.train.mass_kg += 20_000.0;
+        let n = shared_timings_are_the_same(&m, &p);
+        // Each line has its own shape in each direction, and the changed run one more.
+        assert!(
+            (7..p.runs.len()).contains(&n),
+            "{n} profiles for {} runs",
+            p.runs.len()
+        );
     }
-    let mut alone = NetworkSim::new(&m, &p, NetParams::default()).unwrap();
-    alone.run_until(30.0 * 3600.0).unwrap();
-    let mut shared = NetworkSim::with_timings(&m, &p, NetParams::default(), &t).unwrap();
-    shared.run_until(30.0 * 3600.0).unwrap();
-    assert_eq!(alone.calls(), shared.calls());
 }
 
 #[test]
@@ -136,6 +189,17 @@ fn obstacle_detection_holds_trains_until_the_road_zone_is_clear() {
         .events()
         .iter()
         .any(|e| matches!(e, NetEvent::HeldAtCrossing { .. })));
+    // Each event names the run the train was on: one along the crossing's track, not its pull-out.
+    for e in sim.events() {
+        if let NetEvent::HeldAtCrossing { train, run, .. } = e {
+            assert_eq!(p.runs[*run].vehicle, *train);
+            assert!(
+                p.runs[*run].name.starts_with("M1-0-"),
+                "{}",
+                p.runs[*run].name
+            );
+        }
+    }
     let worst = delays(&sim).into_iter().fold(0.0, f64::max);
     assert!(
         worst > 60.0,

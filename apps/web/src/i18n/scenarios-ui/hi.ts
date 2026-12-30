@@ -20,6 +20,7 @@ export const scenariosUiHi: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "कोई नहीं",
   "scn2.add": "परिदृश्य जोड़ें",
   "scn2.field": "परिदृश्य",
+  "scn2.ownSetup": "इसका अपना सेटअप है",
   "scn2.mapLabel": "परिदृश्य",
   "scn2.compareIntro": "हर परिदृश्य के आँकड़े। परिदृश्य प्रोजेक्ट वरीयताओं में संभालें।",
   "scn2.shownTag": "नक्शे पर",

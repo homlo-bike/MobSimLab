@@ -1,11 +1,14 @@
 import { createHash } from "node:crypto";
 import {
   BadRequestException,
+  HttpException,
   Inject,
   Injectable,
   NotFoundException,
   UnprocessableEntityException,
 } from "@nestjs/common";
+import { SlotsFullError, ToolSlots } from "../../agents/tool-slots";
+import { computeLimits } from "../../compute/compute.limits";
 import { DATABASE, type Database } from "../../db/database";
 import type { ProjectActor } from "../../projects/projects.service";
 import { ToolFailedError, ToolInputError, ToolRunner } from "../../tool-runner/runner";
@@ -14,6 +17,22 @@ import type { CodeItem, PluginEntry } from "../validate";
 import { pack } from "./frame.mts";
 import { pagesOf } from "./wasm-memory.mts";
 import type { World } from "./worlds.mts";
+
+/** Most runs of one person that may wait for their turn. */
+const MAX_WAITING_RUNS = 8;
+
+/**
+ * Purpose: the line the runs of plugin code wait in, for the whole API: each run is a process that may take
+ * hundreds of MB, and a Viewer could start 120 a minute (code review 2026-12-30, M5). As many run at once as page
+ * engines may (compute.limits.ts), and at most two of one person, who leaves a slot for others where there are several.
+ * Inputs: the slots there are.
+ */
+export function pluginRunLine(slots = computeLimits().slots): ToolSlots {
+  return new ToolSlots(slots, {
+    perCaller: Math.max(1, Math.min(2, slots - 1)),
+    maxWaiting: MAX_WAITING_RUNS,
+  });
+}
 
 /** One run of plugin code on the server, as the agent tools and the API return it. */
 export interface PluginRun {
@@ -35,6 +54,9 @@ export class PluginCodeError extends Error {}
  */
 @Injectable()
 export class PluginCodeService {
+  /** The runs' turns; tests set their own. */
+  line = pluginRunLine();
+
   constructor(
     @Inject(DATABASE) private readonly db: Database,
     private readonly plugins: PluginsService,
@@ -125,7 +147,7 @@ export class PluginCodeService {
    * Purpose: run a calculation, importer or exporter of an enabled plugin in the sandboxed tool-runner.
    * Inputs: the item's id, its world, and the call's data: `input` (JSON text) for a calculation or exporter,
    * `files` for an importer, `options` for an importer. Output: what the plugin returned, or its message.
-   * Throws PluginCodeError when the code crashed or ran over a limit.
+   * Throws PluginCodeError when the code crashed or ran over a limit, 429 when too many of the person's runs wait.
    */
   async run(
     actor: ProjectActor,
@@ -135,17 +157,52 @@ export class PluginCodeService {
     id: string,
     data: { input?: string; files?: { name: string; data: Buffer }[]; options?: unknown },
   ): Promise<PluginRun> {
+    const item = await this.item(actor, projectId, pluginId, world, id);
+    try {
+      return await this.line.run(() => this.runNow(item, pluginId, world, id, data), actor.userId);
+    } catch (e) {
+      if (e instanceof SlotsFullError)
+        throw new HttpException(
+          {
+            statusCode: 429,
+            message: "Other plugin calculations of yours are still waiting: try again when they are done",
+          },
+          429,
+        );
+      throw e;
+    }
+  }
+
+  /** Purpose: the enabled plugin's item to run, or 404. */
+  private async item(
+    actor: ProjectActor,
+    projectId: string,
+    pluginId: string,
+    world: World,
+    id: string,
+  ): Promise<{ entry: PluginEntry; version: string; component: string }> {
     const { entry, version } = await this.enabled(actor, projectId, pluginId);
     const list = (
       world === "calculation" ? entry.calculations : world === "importer" ? entry.importers : entry.exporters
     ) as CodeItem[] | undefined;
     const item = (list ?? []).find((x) => x.id === id && x.runtime === "component");
     if (!item?.component) throw new NotFoundException(`the plugin has no ${world} ${id}`);
-    const code = await this.codeFiles(pluginId, version, item.component);
+    return { entry, version, component: item.component };
+  }
+
+  /** Purpose: {@link run}, once it is the person's turn. */
+  private async runNow(
+    { entry, version, component }: { entry: PluginEntry; version: string; component: string },
+    pluginId: string,
+    world: World,
+    id: string,
+    data: { input?: string; files?: { name: string; data: Buffer }[]; options?: unknown },
+  ): Promise<PluginRun> {
+    const code = await this.codeFiles(pluginId, version, component);
     if (code.length === 0) throw new NotFoundException("the plugin's code is missing; install it again");
     const limits = await this.limits();
     const parts: Record<string, Uint8Array> = {};
-    for (const f of code) parts[f.path.slice(`code/${item.component}/`.length)] = f.data;
+    for (const f of code) parts[f.path.slice(`code/${component}/`.length)] = f.data;
     if (data.input !== undefined) parts.input = Buffer.from(data.input, "utf8");
     (data.files ?? []).forEach((f, i) => (parts[`file:${i}:${f.name}`] = f.data));
     const frame = pack({ world, id, maxPages: pagesOf(limits.memoryMb), options: data.options ?? {} }, parts);

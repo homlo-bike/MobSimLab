@@ -185,6 +185,68 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
     expect((await as("bob").post(`${runs()}/${done.id}/cancel`)).status).toBe(403);
   });
 
+  /** Purpose: run one statement as the database superuser. */
+  async function sql(text: string, values: unknown[] = []): Promise<Record<string, unknown>[]> {
+    const su = await db.superuser();
+    try {
+      return (await su.query(text, values)).rows;
+    } finally {
+      await su.end();
+    }
+  }
+
+  /** Purpose: a run long enough to step in while it runs; resolves once the worker works on it. */
+  async function longRun(): Promise<string> {
+    const res = await as("alice").post(runs(), {
+      kind: "capacity",
+      network: { kind: "example" },
+      params: { from_s: 6 * 3600, to_s: 14 * 3600 },
+      sweep: true,
+    });
+    const id = res.body.run.id as string;
+    await waitFor(id, (r) => r.status !== "queued");
+    return id;
+  }
+
+  it("finishes a run whose database connection was cut while it ran, and saves its result", async () => {
+    const id = await longRun();
+    const cut = await sql(
+      `SELECT pg_terminate_backend(pid) AS cut, (SELECT status FROM simulation.run WHERE id = $1) AS status
+       FROM pg_stat_activity WHERE application_name = 'mobsimlab-worker'`,
+      [id],
+    );
+    expect(cut.length).toBeGreaterThan(0);
+    expect(cut[0]).toEqual({ cut: true, status: "running" });
+    const done = await waitFor(id);
+    expect(done.error).toBeNull();
+    expect(done.status).toBe("done");
+    expect(done.result?.lines[0]?.sweep.length).toBeGreaterThan(0);
+    await as("alice").del(`${runs()}/${id}`);
+  }, 120_000);
+
+  it("leaves a run alone that goes on under another job", async () => {
+    const id = await longRun();
+    const [mine] = await sql("SELECT job_id FROM simulation.run WHERE id = $1", [id]);
+    const other = "00000000-0000-4000-8000-0000000000ff";
+    // As another worker has it after a pause and Resume.
+    await sql("UPDATE simulation.run SET job_id = $2, progress = NULL, result = NULL WHERE id = $1", [
+      id,
+      other,
+    ]);
+    for (let i = 0; i < 150; i++) {
+      const [job] = await sql("SELECT state::text FROM pgboss.job WHERE id = $1", [mine!.job_id]);
+      if (job?.state !== "active") break;
+      await new Promise((ok) => setTimeout(ok, 200));
+    }
+    const [job] = await sql("SELECT state::text FROM pgboss.job WHERE id = $1", [mine!.job_id]);
+    expect(job?.state).toBe("failed");
+    const [run] = await sql("SELECT status, job_id, progress, result FROM simulation.run WHERE id = $1", [
+      id,
+    ]);
+    expect(run).toEqual({ status: "running", job_id: other, progress: null, result: null });
+    await sql("DELETE FROM simulation.run WHERE id = $1", [id]);
+  }, 120_000);
+
   it("reports a network the kernel cannot read", async () => {
     const res = await as("alice").post(runs(), {
       kind: "capacity",

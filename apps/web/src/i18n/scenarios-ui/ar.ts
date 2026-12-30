@@ -19,6 +19,7 @@ export const scenariosUiAr: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "لا شيء",
   "scn2.add": "إضافة سيناريو",
   "scn2.field": "السيناريوهات",
+  "scn2.ownSetup": "له إعداد خاص به",
   "scn2.mapLabel": "السيناريو",
   "scn2.compareIntro": "أرقام كل سيناريو. أدِر السيناريوهات في تفضيلات المشروع.",
   "scn2.shownTag": "على الخريطة",

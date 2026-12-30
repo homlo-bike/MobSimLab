@@ -22,6 +22,7 @@ export const scenariosUiEn = {
   "scn2.copyNone": "None",
   "scn2.add": "Add scenario",
   "scn2.field": "Scenarios",
+  "scn2.ownSetup": "Has own setup",
   "scn2.mapLabel": "Scenario",
   "scn2.compareIntro": "Figures for each scenario. Manage scenarios in Project preferences.",
   "scn2.shownTag": "On map",

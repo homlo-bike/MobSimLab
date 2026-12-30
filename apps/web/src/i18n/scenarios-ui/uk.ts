@@ -20,6 +20,7 @@ export const scenariosUiUk: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Немає",
   "scn2.add": "Додати сценарій",
   "scn2.field": "Сценарії",
+  "scn2.ownSetup": "Має власне налаштування",
   "scn2.mapLabel": "Сценарій",
   "scn2.compareIntro": "Показники кожного сценарію. Сценарії налаштовуються в параметрах проєкту.",
   "scn2.shownTag": "На мапі",

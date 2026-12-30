@@ -8,6 +8,12 @@ import { z } from "zod";
 
 /** Most operations in one patch. */
 export const MAX_PATCH_OPS = 2000;
+/**
+ * Most bytes the operations of one patch may copy, replace and remove in all, as a multiple of the largest document.
+ * Each is measured and copied on the API's thread: 1,000 pairs that copied and removed the same large list left the
+ * document's size as it was and held up every page for a minute (code review 2026-12-30, M7).
+ */
+export const PATCH_WORK_FACTOR = 8;
 
 const pointer = z.string().max(2000).describe('JSON Pointer, e.g. "/lines/0/name"; "" is the whole document');
 
@@ -122,20 +128,31 @@ export function jsonBytes(v: unknown): number {
  * the caller still measures the finished document.
  * Output: the changed copy; `doc` is left as it was.
  * Errors: PatchError naming the operation (counted from 0) that could not be applied, or that made the
- * document larger than `maxBytes`.
+ * document larger than `maxBytes`, or the operations' work larger than PATCH_WORK_FACTOR times that.
  */
 export function applyPatch(doc: unknown, ops: readonly PatchOp[], maxBytes = Infinity): unknown {
   let out: unknown = structuredClone(doc);
   let size = Number.isFinite(maxBytes) ? jsonBytes(out) : 0;
+  let work = 0;
+  /** The size of a value an operation adds or takes away; refuses the patch once they add up to too much work. */
+  const measured = (v: unknown): number => {
+    const n = jsonBytes(v);
+    work += n;
+    if (work > PATCH_WORK_FACTOR * maxBytes)
+      throw new PatchError(
+        `the patch copies, replaces and removes more than ${PATCH_WORK_FACTOR * maxBytes} bytes in all; change smaller pieces, or send it in several patches`,
+      );
+    return n;
+  };
   /** Counts a value about to be added; refuses it when the document would grow past maxBytes. */
   const grow = (v: unknown): void => {
     if (!Number.isFinite(maxBytes)) return;
-    size += jsonBytes(v);
+    size += measured(v);
     if (size > maxBytes)
       throw new PatchError(`the document would grow past ${maxBytes} bytes, more than a part may hold`);
   };
   const shrink = (v: unknown): void => {
-    if (Number.isFinite(maxBytes)) size -= jsonBytes(v);
+    if (Number.isFinite(maxBytes)) size -= measured(v);
   };
   for (const [i, op] of ops.entries()) {
     try {

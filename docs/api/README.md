@@ -61,6 +61,8 @@ curl -X PATCH -H "Authorization: Bearer msl_api_…" -H "Content-Type: applicati
 - It does not work on the agent endpoint `/mcp`, and agent tokens do not work on the REST API.
 - Any Owner or Admin can revoke any token, or tick several and revoke them at once; scripts using them are refused
   from their next request. Administration shows when each token was last used.
+- A project's rules for agents' railway saves (Project preferences) hold saves made with a token too, and a token
+  cannot change those rules.
 - Every change made with a token is in the audit log under its maker, with the token's name and ID.
 - Tokens have the same rate limits as people: `MOBSIMLAB_RATE_LIMIT_WRITES` changes a minute, and
   `MOBSIMLAB_RATE_LIMIT_MAP` map-data requests a minute (tiles, water, basemap tiles, place search). When one is

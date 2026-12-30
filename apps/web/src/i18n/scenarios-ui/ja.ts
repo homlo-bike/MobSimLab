@@ -20,6 +20,7 @@ export const scenariosUiJa: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "なし",
   "scn2.add": "シナリオを追加",
   "scn2.field": "シナリオ",
+  "scn2.ownSetup": "独自の設定があります",
   "scn2.mapLabel": "シナリオ",
   "scn2.compareIntro": "シナリオごとの数値。シナリオはプロジェクト設定で管理します。",
   "scn2.shownTag": "地図に表示",

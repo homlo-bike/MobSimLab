@@ -428,15 +428,25 @@ wait_healthy() {
 
 # "none" when no simulation run is queued or running, no OSM or DEM import is queued or running and no pg-boss job
 # is active; otherwise how many of each. Fails when the database cannot be read. deploy/scripts/auto-update asks the
-# same question; keep the two in step.
+# same question; keep the two in step. A simulation run whose worker is gone is not counted: its job has not beaten its heartbeat for
+# 240 s (LOST_AFTER_SECONDS in apps/api/src/simulation/queue.ts), has failed or no longer exists.
 open_work() {
   local out
   out="$(run_timeout 1 docker compose exec -T postgres \
     sh -c 'psql -Atq -v ON_ERROR_STOP=1 -F " " -U "$POSTGRES_USER" -d mobsimlab' 2>/dev/null <<'SQL'
-select (select count(*) from simulation.run where status in ('queued', 'running')),
+select case when to_regclass('pgboss.job') is null
+         then (select count(*) from simulation.run where status in ('queued', 'running')) else
+         (xpath('/row/n/text()', query_to_xml('select count(*) as n from simulation.run r
+                 left join pgboss.job j on j.name = ''simulation-run'' and j.id = r.job_id
+                 where r.status in (''queued'', ''running'')
+                   and (r.job_id is null or j.state in (''created'', ''retry'', ''completed'') or (j.state = ''active''
+                        and coalesce(j.heartbeat_on, j.started_on) >= now() - interval ''240 seconds''))',
+                                             false, true, '')))[1]::text::int end,
        (select count(*) from geo.import where status in ('queued', 'running')),
        case when to_regclass('pgboss.job') is null then 0 else
-         (xpath('/row/n/text()', query_to_xml('select count(*) as n from pgboss.job where state = ''active''',
+         (xpath('/row/n/text()', query_to_xml('select count(*) as n from pgboss.job where state = ''active''
+                 and not (name = ''simulation-run''
+                          and coalesce(heartbeat_on, started_on) < now() - interval ''240 seconds'')',
                                              false, true, '')))[1]::text::int end;
 SQL
   )" || return 1

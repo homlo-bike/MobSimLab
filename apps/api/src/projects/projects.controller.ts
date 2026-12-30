@@ -24,7 +24,9 @@ import { z } from "zod";
 import { jobError } from "../http/job-error";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { PROJECT_VISIBILITIES } from "../db/database";
+import { checkTokenProject } from "../iam/api-tokens";
 import { Requires } from "../iam/requires";
+import { ToolSlots } from "../agents/tool-slots";
 import { DRAWING_KINDS, isDrawingKind, MAX_DRAWING_BYTES } from "./drawings";
 import {
   DUPLICATE_RUNNING,
@@ -115,14 +117,16 @@ const drawingBody = z.strictObject({
   baseVersion: z.number().int().min(1).nullable(),
 });
 
-/**
- * Projects API for the projects home and the project header: list, create, rename, duplicate, archive, delete,
- * and manage access. Project roles are checked in ProjectsService; instance roles by the global guard.
- */
-/** Most background copies one person has running at once. */
+/** Most copies one person has under way at once. */
 const MAX_COPIES_PER_PERSON = 2;
 /** The answer past MAX_COPIES_PER_PERSON (API_MESSAGES `api.projects.copies_limit`). */
 const COPIES_LIMIT = "you already have 2 projects being copied; wait until one is done";
+
+/**
+ * Most copies running at once for everyone. Each holds a database connection for minutes, and the API has 10: more
+ * wait for their turn (code review 2026-12-30, S2).
+ */
+export const MAX_COPIES = 3;
 
 /** How long a finished copy job is kept for the page to read, ms. */
 const DUPLICATE_JOB_KEEP_MS = 60 * 60 * 1000;
@@ -138,12 +142,19 @@ interface DuplicateJob {
   error?: { statusCode: number; message: string; msg?: unknown };
 }
 
+/**
+ * Projects API for the projects home and the project header: list, create, rename, duplicate, archive, delete,
+ * and manage access. Project roles are checked in ProjectsService; instance roles by the global guard.
+ */
 @ApiTag("Projects", "Projects, their members, sharing, saved drawings and value history.")
 @Controller("api/projects")
 export class ProjectsController {
   private readonly log = new Logger("ProjectsController");
   /** Copies started with `Prefer: respond-async`, by job id (this process only; kept an hour after they end). */
   private readonly copies = new Map<string, DuplicateJob>();
+  /** The source projects of each person's copies under way, waiting ones included. */
+  private readonly copying = new Map<string, string[]>();
+  private readonly copyLine = new ToolSlots(MAX_COPIES);
 
   constructor(
     private readonly projects: ProjectsService,
@@ -229,21 +240,15 @@ export class ProjectsController {
     const actor = this.actor(req);
     const source = parse(uuid, id);
     if (!/\brespond-async\b/i.test(String(req.headers["prefer"] ?? "")))
-      return { project: await this.projects.duplicate(actor, source, n) };
+      return { project: await this.copy(actor, source, n) };
     // Copying a large project takes longer than a reverse proxy waits (Syria: 75-90 s against the Webtop's 90 s),
     // so the page got a 504 while the copy went on, and a retry made a second copy. The request is answered at once
     // and the page asks how the copy is going.
-    const running = [...this.copies.values()].filter(
-      (j) => j.userId === actor.userId && j.state === "running",
-    );
-    if (running.some((j) => j.source === source)) throw new ConflictException(DUPLICATE_RUNNING);
-    // Each copy holds a database connection for minutes: a few at a time per person keeps the pool for everyone.
-    if (running.length >= MAX_COPIES_PER_PERSON) throw new ConflictException(COPIES_LIMIT);
+    const copy = this.copy(actor, source, n);
     const jobId = randomUUID();
     const job: DuplicateJob = { userId: actor.userId, source, startedAt: Date.now(), state: "running" };
     this.copies.set(jobId, job);
-    void this.projects
-      .duplicate(actor, source, n)
+    void copy
       .then(
         (project) => {
           job.state = "done";
@@ -285,6 +290,24 @@ export class ProjectsController {
     if (job.state === "done") return { state: "done", project: job.project };
     if (job.state === "failed") return { state: "failed", ...job.error };
     return { state: "running", seconds: Math.round((Date.now() - job.startedAt) / 1000) };
+  }
+
+  /**
+   * Purpose: copy a project, one of at most MAX_COPIES_PER_PERSON of the person's and MAX_COPIES of everyone's at
+   * once. Output: the copy. Throws 409 at once when the person is copying this project or too many others.
+   */
+  private copy(actor: ProjectActor, source: string, name?: string): Promise<ProjectSummary> {
+    const mine = this.copying.get(actor.userId) ?? [];
+    if (mine.includes(source)) throw new ConflictException(DUPLICATE_RUNNING);
+    if (mine.length >= MAX_COPIES_PER_PERSON) throw new ConflictException(COPIES_LIMIT);
+    this.copying.set(actor.userId, [...mine, source]);
+    return this.copyLine
+      .run(() => this.projects.duplicate(actor, source, name), actor.userId)
+      .finally(() => {
+        const left = this.copying.get(actor.userId)!.filter((s) => s !== source);
+        if (left.length) this.copying.set(actor.userId, left);
+        else this.copying.delete(actor.userId);
+      });
   }
 
   /** Purpose: archive a project for everyone. */
@@ -381,7 +404,13 @@ export class ProjectsController {
   @ApiDoc({ summary: "Remove someone's access, or leave the project (own user id)" })
   @Requires("projects.read")
   async removeMember(@Param("id") id: string, @Param("userId") userId: string, @Req() req: MslRequest) {
-    await this.projects.removeMember(this.actor(req), parse(uuid, id), parse(uuid, userId));
+    const actor = this.actor(req);
+    const pid = parse(uuid, id);
+    const member = parse(uuid, userId);
+    // Anyone who may read the project may leave it, but a token that may only read must not take its maker out of it
+    // (code review 2026-12-30, S10).
+    if (member === actor.userId) checkTokenProject(pid, "manage");
+    await this.projects.removeMember(actor, pid, member);
     return { ok: true };
   }
 
@@ -626,7 +655,7 @@ export class ProjectsController {
   }
 
   /**
-   * Purpose: set the project's guard rules for agents' railway saves (Owners, not agents). Body: `{ protectedTracks,
+   * Purpose: set the project's guard rules for agents' railway saves (Owners, not agents or API tokens). Body: `{ protectedTracks,
    * maxSwitchMoveM, cooldownMin }`; an empty list or null turns that rule off.
    */
   @Put(":id/agent-rail-guard")

@@ -1,92 +1,168 @@
 //! A small CSV reader and writer for GTFS text files (RFC 4180: quoted fields, doubled quotes, CRLF or
 //! LF line ends, an optional byte order mark).
 
+use std::borrow::Cow;
 use std::collections::HashMap;
 
-/// A parsed GTFS file: column names and rows of fields.
-#[derive(Debug, Clone, Default)]
-pub struct Table {
-    cols: HashMap<String, usize>,
-    pub rows: Vec<Vec<String>>,
-}
+/// One row's fields: parts of the file's text, copied only where a field has quotes.
+pub type Row<'a> = Vec<Cow<'a, str>>;
 
-impl Table {
-    /// Purpose: the value of column `name` in row `row`, trimmed; "" when the column is absent.
-    pub fn get<'a>(&self, row: &'a [String], name: &str) -> &'a str {
-        self.cols
+/// The column names of a GTFS file.
+#[derive(Debug, Clone, Default)]
+pub struct Columns(HashMap<String, usize>);
+
+impl Columns {
+    /// Purpose: the value of column `name` in `row`, trimmed; "" when the column is absent.
+    pub fn get<'r>(&self, row: &'r [Cow<'_, str>], name: &str) -> &'r str {
+        self.0
             .get(name)
             .and_then(|&i| row.get(i))
             .map_or("", |s| s.trim())
     }
+}
+
+/// A parsed GTFS file: column names and rows of fields.
+#[derive(Debug, Clone, Default)]
+pub struct Table<'a> {
+    cols: Columns,
+    pub rows: Vec<Row<'a>>,
+}
+
+impl Table<'_> {
+    /// Purpose: the value of column `name` in row `row`, trimmed; "" when the column is absent.
+    pub fn get<'r>(&self, row: &'r [Cow<'_, str>], name: &str) -> &'r str {
+        self.cols.get(row, name)
+    }
 
     /// Purpose: whether the file has column `name`.
     pub fn has(&self, name: &str) -> bool {
-        self.cols.contains_key(name)
+        self.cols.0.contains_key(name)
     }
 }
 
-/// Purpose: parse CSV text with a header row.
-/// Input: the file's text. Output: the table; blank lines are skipped.
-pub fn parse(text: &str) -> Table {
-    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
-    let mut records: Vec<Vec<String>> = Vec::new();
-    let mut row: Vec<String> = Vec::new();
-    let mut field = String::new();
-    let mut quoted = false;
-    let mut chars = text.chars().peekable();
-    let mut any = false;
-    while let Some(c) = chars.next() {
-        if quoted {
-            if c == '"' {
-                if chars.peek() == Some(&'"') {
+/// Reads CSV text one row at a time, so a large file (`stop_times.txt`) never stands in memory as fields.
+#[derive(Debug, Clone)]
+pub struct Reader<'a> {
+    rest: &'a str,
+}
+
+/// What ended a field.
+#[derive(PartialEq)]
+enum End {
+    Comma,
+    Line,
+    Text,
+}
+
+impl<'a> Reader<'a> {
+    /// Purpose: a reader of a file with a header row. Output: the column names and the reader, at the
+    /// first row after the header.
+    pub fn new(text: &'a str) -> (Columns, Self) {
+        let mut reader = Reader {
+            rest: text.strip_prefix('\u{feff}').unwrap_or(text),
+        };
+        let mut header = Row::new();
+        reader.read(&mut header);
+        let cols = header
+            .iter()
+            .enumerate()
+            .map(|(i, h)| (h.trim().to_string(), i))
+            .collect();
+        (Columns(cols), reader)
+    }
+
+    /// Purpose: read the next row that is not blank into `row` (its old fields go).
+    /// Output: false at the end of the text.
+    pub fn read(&mut self, row: &mut Row<'a>) -> bool {
+        while !self.rest.is_empty() {
+            row.clear();
+            // A line with a comma, a quote or any other text is a row.
+            let mut any = false;
+            loop {
+                let (field, text, end) = self.field();
+                row.push(field);
+                any |= text || end == End::Comma;
+                if end != End::Comma {
+                    break;
+                }
+            }
+            if any {
+                return true;
+            }
+        }
+        row.clear();
+        false
+    }
+
+    /// Purpose: read one field. Output: it, whether there was any text (quotes count) and what ended it.
+    fn field(&mut self) -> (Cow<'a, str>, bool, End) {
+        let text = self.rest;
+        let bytes = text.as_bytes();
+        let stop = bytes
+            .iter()
+            .position(|b| matches!(b, b',' | b'\n' | b'\r' | b'"'))
+            .unwrap_or(bytes.len());
+        // Most fields are plain: a part of the text as it is.
+        let plain = match &bytes[stop..] {
+            [] => Some((stop, End::Text)),
+            [b',', ..] => Some((stop + 1, End::Comma)),
+            [b'\n', ..] => Some((stop + 1, End::Line)),
+            [b'\r', b'\n', ..] => Some((stop + 2, End::Line)),
+            _ => None,
+        };
+        if let Some((next, end)) = plain {
+            self.rest = &text[next..];
+            return (Cow::Borrowed(&text[..stop]), stop > 0, end);
+        }
+        let mut field = text[..stop].to_string();
+        let mut any = stop > 0;
+        let mut quoted = false;
+        let mut chars = text[stop..].char_indices().peekable();
+        while let Some((i, c)) = chars.next() {
+            let next = stop + i + c.len_utf8();
+            if quoted {
+                if c != '"' {
+                    field.push(c);
+                } else if chars.peek().is_some_and(|x| x.1 == '"') {
                     field.push('"');
                     chars.next();
                 } else {
                     quoted = false;
                 }
-            } else {
-                field.push(c);
+                continue;
             }
-            continue;
-        }
-        match c {
-            '"' => {
-                quoted = true;
-                any = true;
-            }
-            ',' => {
-                row.push(std::mem::take(&mut field));
-                any = true;
-            }
-            '\r' => {}
-            '\n' => {
-                if any || !field.is_empty() {
-                    row.push(std::mem::take(&mut field));
-                    records.push(std::mem::take(&mut row));
+            match c {
+                '"' => {
+                    quoted = true;
+                    any = true;
                 }
-                any = false;
-            }
-            _ => {
-                field.push(c);
-                any = true;
+                ',' | '\n' => {
+                    self.rest = &text[next..];
+                    let end = if c == ',' { End::Comma } else { End::Line };
+                    return (Cow::Owned(field), any, end);
+                }
+                '\r' => {}
+                _ => {
+                    field.push(c);
+                    any = true;
+                }
             }
         }
+        self.rest = "";
+        (Cow::Owned(field), any, End::Text)
     }
-    if any || !field.is_empty() {
-        row.push(field);
-        records.push(row);
+}
+
+/// Purpose: parse CSV text with a header row.
+/// Input: the file's text. Output: the table; blank lines are skipped.
+pub fn parse(text: &str) -> Table<'_> {
+    let (cols, mut reader) = Reader::new(text);
+    let mut rows = Vec::new();
+    let mut row = Row::new();
+    while reader.read(&mut row) {
+        rows.push(std::mem::take(&mut row));
     }
-    let mut it = records.into_iter();
-    let header = it.next().unwrap_or_default();
-    let cols = header
-        .iter()
-        .enumerate()
-        .map(|(i, h)| (h.trim().to_string(), i))
-        .collect();
-    Table {
-        cols,
-        rows: it.collect(),
-    }
+    Table { cols, rows }
 }
 
 /// Purpose: one CSV field, quoted when it holds a comma, a quote or a line break.
@@ -123,6 +199,29 @@ mod tests {
         assert_eq!(t.get(&t.rows[1], "stop_name"), "Say \"hi\"");
         assert_eq!(t.get(&t.rows[1], "missing"), "");
         assert!(t.has("stop_id"));
+    }
+
+    #[test]
+    fn plain_fields_are_not_copied_and_odd_lines_read_as_before() {
+        let t = parse("a,b,c\n1,2,3\r\n\r\n\n,,\nx\"y,z\"w,\"\"\n\"two\nlines\",é,\n4\r,5");
+        let rows: Vec<Vec<&str>> = t
+            .rows
+            .iter()
+            .map(|r| r.iter().map(|f| f.as_ref()).collect())
+            .collect();
+        assert_eq!(
+            rows,
+            [
+                vec!["1", "2", "3"],
+                vec!["", "", ""],
+                vec!["xy,zw", ""],
+                vec!["two\nlines", "é", ""],
+                vec!["4", "5"],
+            ]
+        );
+        assert!(t.rows[0].iter().all(|f| matches!(f, Cow::Borrowed(_))));
+        assert!(parse("").rows.is_empty());
+        assert!(parse("a,b\n").rows.is_empty());
     }
 
     #[test]
