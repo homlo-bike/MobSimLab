@@ -9,11 +9,11 @@ export const railGuardEn = {
   "railGuard.tracks": "Protected tracks",
   "railGuard.tracksHelp":
     "Track ids that agents may not change or remove, nor add, change or remove a switch on. Separate them with commas; empty: none.",
-  "railGuard.move": "Most switch move in one save, m",
-  "railGuard.moveHelp": "Empty: no limit.",
-  "railGuard.cooldown": "Pause after a person's railway save, minutes",
+  "railGuard.move": "Most switch move",
+  "railGuard.moveHelp": "How far one save may move a switch, in metres. Empty: no limit.",
+  "railGuard.cooldown": "Pause after edits",
   "railGuard.cooldownHelp":
-    "Agents may not save the railway for this long after a person saved it. Empty: no pause.",
+    "Minutes after a person saves the railway during which agents may not save it. Empty: no pause.",
   "railGuard.saved": "Rules saved.",
   "railGuard.owners": "Only the project's Owners change these rules.",
   "railGuard.badTracks": "Track ids are whole numbers separated by commas.",
