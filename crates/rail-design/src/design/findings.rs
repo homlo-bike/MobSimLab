@@ -1,5 +1,6 @@
 //! Finishing the list of findings: the planner's accepted findings turned into information,
-//! gentle curves of one track grouped into one warning, errors first, and the all-OK line.
+//! the too-tight curves of one track grouped into one error and its gentle curves into one
+//! warning, errors first, and the all-OK line.
 
 use super::Design;
 use crate::geom::P2;
@@ -9,6 +10,7 @@ use std::collections::BTreeMap;
 /// Purpose: sort the findings, errors first, and say so when nothing needs attention.
 pub(super) fn finish_issues(dz: &mut Design) {
     apply_accepted(dz);
+    group_tight_curves(dz);
     group_gentle_curves(&mut dz.issues);
     let iss = &mut dz.issues;
     iss.sort_by_key(|i| i.severity);
@@ -131,6 +133,89 @@ fn apply_accepted(dz: &mut Design) {
     }
     drop(by);
     dz.network.accepted = accepted;
+}
+
+/// More curves than this below the minimum radius on one track are one error.
+const MANY_TIGHT_CURVES: usize = 3;
+
+/// Purpose: one error per track for its curves below the minimum radius, where it has many: a
+/// line drawn by hand with a point every 60 to 80 m had a curve too tight at nearly every point,
+/// 112 errors on one track (Syria, 30 Dec 2026), and the other errors were lost among them. The
+/// error stands at the tightest curve, names how many there are and the speed that curve allows.
+/// Each curve stays listed as information that can still be accepted on its own; once all are
+/// accepted, or only a few are left, the error goes. Side effects: changes `dz.issues`.
+fn group_tight_curves(dz: &mut Design) {
+    let tight = |i: &Issue| {
+        i.severity == Severity::Error
+            && i.accepted.is_none()
+            && matches!(
+                i.msg.key.as_str(),
+                "rail.alignment.radius_below_minimum"
+                    | "rail.alignment.radius_below_minimum_squeezed"
+            )
+    };
+    let mut by_track: BTreeMap<u32, Vec<usize>> = BTreeMap::new();
+    for (k, i) in dz.issues.iter().enumerate() {
+        if let (true, Some(t)) = (tight(i), i.ref_id) {
+            by_track.entry(t).or_default().push(k);
+        }
+    }
+    let mut grouped = Vec::new();
+    for (track, ks) in by_track {
+        if ks.len() <= MANY_TIGHT_CURVES {
+            continue;
+        }
+        let radius =
+            |k: usize| text_arg(&dz.issues[k], "radius").map_or(f64::INFINITY, |t| metres(&t));
+        let tightest = ks
+            .iter()
+            .copied()
+            .min_by(|&a, &b| radius(a).total_cmp(&radius(b)))
+            .unwrap_or(ks[0]);
+        let mode = dz.track_modes.get(&track).copied().unwrap_or(dz.mode);
+        let params = dz.modes.get(&mode).unwrap_or(&dz.params);
+        let speed = crate::alignment::curve_speed(radius(tightest), params, false).speed_kmh;
+        let t = &dz.issues[tightest];
+        let what = match t.msg.args.get("what") {
+            Some(engine_msg::Arg::Msg(m)) => m.clone(),
+            _ => msg!(
+                "rail.alignment.for_speed",
+                speed = format!("{} km/h", params.design_speed_kmh.round())
+            ),
+        };
+        grouped.push(Issue::error(
+            msg!(
+                "rail.alignment.radius_below_minimum_many",
+                count = ks.len().to_string(),
+                minimum = text_arg(t, "minimum").unwrap_or_default(),
+                what = what,
+                radius = text_arg(t, "radius").unwrap_or_default(),
+                speed = format!("{} km/h", speed.round())
+            ),
+            t.at,
+            track,
+        ));
+        for k in ks {
+            dz.issues[k].severity = Severity::Info;
+        }
+    }
+    dz.issues.extend(grouped);
+}
+
+/// Purpose: a finding's text argument, such as its radius (pure).
+fn text_arg(i: &Issue, k: &str) -> Option<String> {
+    match i.msg.args.get(k) {
+        Some(engine_msg::Arg::Text(t)) => Some(t.clone()),
+        _ => None,
+    }
+}
+
+/// Purpose: "350 m" or "1.25 km" back to metres (pure).
+fn metres(t: &str) -> f64 {
+    let (n, unit) = t.split_once(' ').unwrap_or((t, "m"));
+    n.replace(',', "")
+        .parse::<f64>()
+        .map_or(f64::INFINITY, |v| if unit == "km" { v * 1000.0 } else { v })
 }
 
 /// More curves than this below the recommended radius on one track are one warning.

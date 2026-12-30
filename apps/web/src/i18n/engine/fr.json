@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "une voie de garage",
   "rail.alignment.no_room_to_ease": "{track} : pas assez de place pour sortir en douceur de la station courbe avant le premier virage. Éloignez davantage le point de virage.",
   "rail.alignment.radius_below_minimum": "Le rayon de courbe {radius} est inférieur au minimum de {minimum} pour {what}.",
+  "rail.alignment.radius_below_minimum_many": "{count} courbes de cette voie sont sous le minimum de {minimum} pour {what}. La plus serrée, {radius}, limite les trains à {speed} ; elle est marquée ici, et chaque courbe figure en information.",
   "rail.alignment.radius_below_minimum_squeezed": "Le rayon de courbe {radius} est inférieur au minimum de {minimum} pour {what} (pas assez de place entre les points).",
   "rail.alignment.radius_below_recommended": "Le rayon de courbe {radius} est inférieur au rayon recommandé de {recommended} ; les trains ralentissent ici à {speed}.",
   "rail.alignment.radius_below_recommended_many": "{count} courbes de cette voie sont sous le rayon recommandé {recommended}. La plus serrée, {radius}, ralentit les trains à {speed} ; elle est marquée ici.",

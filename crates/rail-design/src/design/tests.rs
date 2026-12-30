@@ -2194,3 +2194,95 @@ fn thousands_of_accepted_curves_are_matched_quickly() {
         net.accepted.len()
     );
 }
+
+#[test]
+fn many_tight_curves_on_one_track_are_one_error() {
+    // Syria, 30 Dec 2026: a line drawn by hand with a point every 60 to 80 m had 112 curves too
+    // tight for 160 km/h, one error each.
+    use crate::model::{AcceptKind, Accepted, Pi};
+    let zigzag = |corners: usize| {
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        let n = corners as f64 + 1.0;
+        let mut t = straight(1, (0.0, 0.0), (n * 80.0, 0.0), None);
+        t.points = (1..=corners)
+            .map(|i| Pi {
+                x: i as f64 * 80.0,
+                y: if i % 2 == 0 { 8.0 } else { -8.0 },
+                radius_m: None,
+                transition_m: None,
+                level: None,
+            })
+            .collect();
+        net.tracks.push(t);
+        net
+    };
+    let tight = |i: &&Issue| {
+        matches!(
+            i.msg.key.as_str(),
+            "rail.alignment.radius_below_minimum" | "rail.alignment.radius_below_minimum_squeezed"
+        )
+    };
+    let net = zigzag(8);
+    let d = build(&net, None);
+    let curves: Vec<&Issue> = d.issues.iter().filter(tight).collect();
+    assert!(
+        curves.len() > 3,
+        "the zigzag has tight curves: {}",
+        curves.len()
+    );
+    assert!(
+        curves
+            .iter()
+            .all(|i| i.severity == Severity::Info && i.accept.is_some()),
+        "each curve stays listed as information that can be accepted"
+    );
+    let many: Vec<&Issue> = d
+        .issues
+        .iter()
+        .filter(|i| i.msg.key == "rail.alignment.radius_below_minimum_many")
+        .collect();
+    assert_eq!(many.len(), 1);
+    assert_eq!(many[0].severity, Severity::Error);
+    assert_eq!(many[0].ref_id, Some(1));
+    assert!(
+        many[0]
+            .text
+            .starts_with(&format!("{} curves", curves.len())),
+        "{}",
+        many[0].text
+    );
+    assert!(many[0].text.contains("km/h"), "{}", many[0].text);
+
+    // Every curve accepted: no error left for the track.
+    let mut all = net.clone();
+    all.accepted = curves
+        .iter()
+        .map(|i| {
+            let at = i.at.expect("a place");
+            Accepted {
+                kind: AcceptKind::Curve,
+                track: 1,
+                x: at.x,
+                y: at.y,
+                reason: "slow line".into(),
+            }
+        })
+        .collect();
+    let d = build(&all, None);
+    assert!(!d
+        .issues
+        .iter()
+        .any(|i| i.severity == Severity::Error && (i.msg.key.ends_with("_many") || tight(&i))));
+
+    // A few tight curves stay errors of their own.
+    let d = build(&zigzag(2), None);
+    assert!(d
+        .issues
+        .iter()
+        .filter(tight)
+        .all(|i| i.severity == Severity::Error));
+    assert!(!d
+        .issues
+        .iter()
+        .any(|i| i.msg.key == "rail.alignment.radius_below_minimum_many"));
+}

@@ -64,6 +64,7 @@
   messages:
     - rail.alignment.no_room_to_ease
     - rail.alignment.radius_below_minimum
+    - rail.alignment.radius_below_minimum_many
     - rail.alignment.radius_below_minimum_squeezed
     - rail.alignment.radius_below_recommended
     - rail.alignment.radius_below_recommended_many

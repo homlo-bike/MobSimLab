@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "خط توقف",
   "rail.alignment.no_room_to_ease": "{track}: پیش از نخستین پیچ جایی برای خروج تدریجی از ایستگاه قوسی نیست. نقطهٔ پیچ را دورتر ببرید.",
   "rail.alignment.radius_below_minimum": "شعاع قوس {radius} کمتر از کمینه {minimum} برای {what} است.",
+  "rail.alignment.radius_below_minimum_many": "{count} قوس این خط کمتر از کمینه {minimum} برای {what} است. تندترینِ آن‌ها، {radius}، قطارها را به {speed} محدود می‌کند؛ اینجا نشان داده شده و هر قوس به‌عنوان اطلاعات فهرست شده است.",
   "rail.alignment.radius_below_minimum_squeezed": "شعاع قوس {radius} کمتر از کمینه {minimum} برای {what} است (فضای کافی میان نقطه‌ها نیست).",
   "rail.alignment.radius_below_recommended": "شعاع قوس {radius} کمتر از مقدار توصیه‌شده {recommended} است؛ قطارها اینجا تا {speed} کند می‌شوند.",
   "rail.alignment.radius_below_recommended_many": "{count} قوس این خط کمتر از شعاع توصیه‌شدهٔ {recommended} است. تندترینِ آن‌ها، {radius}، قطارها را تا {speed} کند می‌کند؛ اینجا نشان داده شده است.",
