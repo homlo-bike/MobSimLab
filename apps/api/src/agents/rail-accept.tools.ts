@@ -24,7 +24,12 @@ export interface RuleFinding {
   rule?: string;
   /** Its engine message key, such as rail.alignment.radius_below_recommended. */
   key?: string;
+  /** A tight curve counted in its track's grouped error (TIGHT_CURVES_KEY): listed as information. */
+  grouped?: true;
 }
+
+/** The key of the error that stands for many tight curves of one track (crates/rail-design findings.rs). */
+const TIGHT_CURVES_KEY = "rail.alignment.radius_below_minimum_many";
 
 /** A finding the tool accepts: its accept field, and the rule it was picked by. */
 export type AcceptPick = NonNullable<RuleFinding["accept"]> & { by: string };
@@ -45,9 +50,18 @@ export function findingsByRule(
   const out: AcceptPick[] = [];
   for (const f of findings) {
     if (!f.accept) continue;
-    const by = f.key && wanted.has(f.key) ? f.key : f.rule && wanted.has(f.rule) ? f.rule : null;
+    // A track's grouped error of tight curves names them all: its curves are picked by its key too.
+    const by =
+      f.key && wanted.has(f.key)
+        ? f.key
+        : f.rule && wanted.has(f.rule)
+          ? f.rule
+          : f.grouped && wanted.has(TIGHT_CURVES_KEY)
+            ? TIGHT_CURVES_KEY
+            : null;
     if (!by) continue;
-    if (severities && !severities.has(f.severity)) continue;
+    // A grouped curve is listed as information, but it is an error counted in its track's grouped error.
+    if (severities && !severities.has(f.grouped ? "error" : f.severity)) continue;
     if (within) {
       if (!f.at) continue;
       const [lon, lat] = f.at;

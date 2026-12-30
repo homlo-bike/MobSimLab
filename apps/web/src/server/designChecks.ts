@@ -76,6 +76,8 @@ export interface DesignFinding {
   element?: number | null;
   /** A railway finding that may be accepted with a reason: pass it to accept_rail_finding as it is. */
   accept?: unknown;
+  /** A tight curve counted in its track's grouped error: information whatever its rule's setting. */
+  grouped?: true;
 }
 
 /** One design rule with the project's setting and how often it is found. */
@@ -304,7 +306,8 @@ export async function designChecks(
     const sev = SEVERITY[f.severity];
     if (!sev) continue;
     if (f.rule) found.set(f.rule, (found.get(f.rule) ?? 0) + 1);
-    const shown = ruledSeverity(f.rule, sev, settings) as FindingSeverity | "off" | null;
+    // A curve counted in its track's grouped error stays information, as an accepted finding does.
+    const shown = ruledSeverity(f.rule, sev, settings, !!f.grouped) as FindingSeverity | "off" | null;
     if (shown === null || shown === "off") {
       turnedOff++;
       if (ask.include_off) findings.push({ ...f, severity: sev, off: true });

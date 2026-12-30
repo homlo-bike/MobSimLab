@@ -76,6 +76,7 @@ export function railFindings(view: RailView, max = MAX_FINDINGS): (RailFinding &
       ...(ruleOfMessage(i.msg?.key) ? { rule: ruleOfMessage(i.msg?.key) } : {}),
       // The engine message key, by which accept_rail_findings_by_rule picks the findings of one rule (Syria plan B2).
       ...(i.msg?.key ? { key: i.msg.key } : {}),
+      ...(i.grouped ? { grouped: true as const } : {}),
     }));
 }
 
