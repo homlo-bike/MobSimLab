@@ -16,7 +16,7 @@ import { StreetNetworkService } from "../src/street-network/street-network.servi
 /** A tile's text that packs to about the same size whatever its number, and the bytes one takes packed. */
 const text = (n: number) => createHash("sha512").update(String(n)).digest("base64").repeat(3);
 const PACKED = gzipSync(text(1), { level: 1 }).length;
-const unpacked = (t: string | Buffer) => (typeof t === "string" ? t : gunzipSync(t).toString("utf8"));
+const unpacked = (t: string | Uint8Array) => (typeof t === "string" ? t : gunzipSync(t).toString("utf8"));
 
 /** Purpose: ask for tiles until each is answered packed, so it is known to be kept. */
 async function keepAll(p: PackedTiles, project: string, keys: number[]) {
@@ -32,7 +32,7 @@ describe("street tiles kept packed", () => {
     const xml = `<osm>${"شارع بغداد ".repeat(200)}</osm>`;
     const read = vi.fn(async () => xml);
     expect(await p.through("a", "road/1/2", read)).toBe(xml);
-    await vi.waitFor(async () => expect(await p.through("a", "road/1/2", read)).toBeInstanceOf(Buffer));
+    await vi.waitFor(async () => expect(await p.through("a", "road/1/2", read)).toBeInstanceOf(Uint8Array));
     const reads = read.mock.calls.length;
     const again = await p.through("a", "road/1/2", read);
     expect(unpacked(again)).toBe(xml);
@@ -40,6 +40,13 @@ describe("street tiles kept packed", () => {
     expect(read).toHaveBeenCalledTimes(reads);
     // Another project's tile is its own.
     expect(await p.through("b", "road/1/2", async () => "other")).toBe("other");
+  });
+
+  it("holds only a small tile's own bytes, not the pool gzip took them from", async () => {
+    const p = new PackedTiles();
+    await keepAll(p, "a", [1]);
+    const kept = (await p.through("a", "1", async () => text(1))) as Uint8Array;
+    expect(kept.buffer.byteLength).toBe(kept.length);
   });
 
   it("keeps no tile that did not load", async () => {
@@ -61,7 +68,7 @@ describe("street tiles kept packed", () => {
     await new Promise((r) => setTimeout(r, 50));
     expect(await p.through("a", "2", async () => "new")).toBe("new");
     expect(await p.through("a", "1", async () => "new")).toBe("new");
-    expect(await p.through("b", "1", async () => "new")).toBeInstanceOf(Buffer);
+    expect(await p.through("b", "1", async () => "new")).toBeInstanceOf(Uint8Array);
   });
 
   it("makes room from the project used longest ago, never from the project's own tiles", async () => {

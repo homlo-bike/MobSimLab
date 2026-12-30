@@ -15,7 +15,7 @@ export const MAX_PACKED_BYTES = 128 * 1024 * 1024;
 
 /** One project's packed tiles. */
 interface Kept {
-  tiles: Map<string, Buffer>;
+  tiles: Map<string, Uint8Array>;
   bytes: number;
 }
 
@@ -33,7 +33,7 @@ export class PackedTiles {
    * Inputs: the project, the tile's key and how to read it. Output: the gzipped UTF-8 text, or the text.
    * Throws what `read` throws. Side effects: packs and keeps a tile read, after it was answered.
    */
-  async through(projectId: string, key: string, read: () => Promise<string>): Promise<string | Buffer> {
+  async through(projectId: string, key: string, read: () => Promise<string>): Promise<string | Uint8Array> {
     const own = this.projects.get(projectId);
     const hit = own?.tiles.get(key);
     if (own && hit) {
@@ -45,7 +45,9 @@ export class PackedTiles {
     const text = await read();
     void pack(text, { level: 1 }).then(
       (packed) => {
-        if ((this.forgotten.get(projectId) ?? 0) === turn) this.keep(projectId, key, packed);
+        // A copy of its own size: gzip gives a small tile as a part of Node's shared 8 KB pool, which it would
+        // hold whole, past what is counted here, and which would be copied whole to the build's thread.
+        if ((this.forgotten.get(projectId) ?? 0) === turn) this.keep(projectId, key, new Uint8Array(packed));
       },
       // Not kept: read again next time.
       () => undefined,
@@ -68,7 +70,7 @@ export class PackedTiles {
    * Purpose: keep a packed tile, making room from the projects used longest ago. A project's own tiles are never
    * pushed out for more of its own: each build would then push out the tiles the next one asks for first.
    */
-  private keep(projectId: string, key: string, packed: Buffer): void {
+  private keep(projectId: string, key: string, packed: Uint8Array): void {
     for (const other of this.projects.keys()) {
       if (this.bytes + packed.length <= this.maxBytes) break;
       if (other !== projectId) this.drop(other);

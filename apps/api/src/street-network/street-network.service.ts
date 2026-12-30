@@ -593,7 +593,7 @@ export class StreetNetworkService {
    * Purpose: `tile` for a build on the server, which asks for every tile under a railway each time: from the
    * tiles kept packed between builds. Output: OSM XML, or its gzipped bytes. Side effects: as `tile`.
    */
-  keptTile(x: number, y: number, projectId: string, main = false): Promise<string | Buffer> {
+  keptTile(x: number, y: number, projectId: string, main = false): Promise<string | Uint8Array> {
     return this.packed.through(projectId, `${main ? "roadmain" : "road"}/${x}/${y}`, () =>
       this.tile(x, y, projectId, undefined, main),
     );
