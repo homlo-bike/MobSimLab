@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "Abstellgleise",
   "rail.alignment.no_room_to_ease": "{track}: Kein Platz, um vor dem ersten Bogen aus dem gekrümmten Bahnhof herauszuführen. Verschiebe den Bogenpunkt weiter nach außen.",
   "rail.alignment.radius_below_minimum": "Der Bogenradius {radius} liegt unter dem Minimum von {minimum} für {what}.",
+  "rail.alignment.radius_below_minimum_many": "{count} Bögen dieses Gleises liegen unter dem Minimum von {minimum} für {what}. Der engste, {radius}, lässt nur {speed} zu; er ist hier markiert, jeder Bogen steht als Information in der Liste.",
   "rail.alignment.radius_below_minimum_squeezed": "Der Bogenradius {radius} liegt unter dem Minimum von {minimum} für {what} (nicht genug Platz zwischen den Punkten).",
   "rail.alignment.radius_below_recommended": "Der Bogenradius {radius} liegt unter dem empfohlenen Wert von {recommended}; Züge verlangsamen hier auf {speed}.",
   "rail.alignment.radius_below_recommended_many": "{count} Bögen dieses Gleises liegen unter dem empfohlenen Radius {recommended}. Der engste, {radius}, bremst Züge auf {speed}; er ist hier markiert.",

@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "via de estacionamento",
   "rail.alignment.no_room_to_ease": "{track}: não há espaço para sair suavemente da estação curva antes da primeira curva. Afaste mais o ponto de curva.",
   "rail.alignment.radius_below_minimum": "O raio de curva {radius} está abaixo do mínimo de {minimum} para {what}.",
+  "rail.alignment.radius_below_minimum_many": "{count} curvas desta via estão abaixo do mínimo de {minimum} para {what}. A mais apertada, {radius}, limita os comboios a {speed}; está marcada aqui, e cada curva aparece como informação.",
   "rail.alignment.radius_below_minimum_squeezed": "O raio de curva {radius} está abaixo do mínimo de {minimum} para {what} (não há espaço suficiente entre os pontos).",
   "rail.alignment.radius_below_recommended": "O raio de curva {radius} está abaixo do recomendado de {recommended}; os trens reduzem a velocidade aqui para {speed}.",
   "rail.alignment.radius_below_recommended_many": "{count} curvas desta via estão abaixo do raio recomendado {recommended}. A mais apertada, {radius}, abranda os comboios para {speed}; está marcada aqui.",

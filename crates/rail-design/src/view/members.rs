@@ -101,6 +101,9 @@ pub(super) fn members(
             if let Some(reason) = &i.accepted {
                 v["accepted"] = json!(reason);
             }
+            if i.grouped {
+                v["grouped"] = json!(true);
+            }
             v
         })
         .collect();

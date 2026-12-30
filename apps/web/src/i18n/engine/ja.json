@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "留置線",
   "rail.alignment.no_room_to_ease": "{track}: 最初の曲がりの前に、曲線の駅から緩やかに抜ける余地がありません。曲がりの点をもっと外へ離してください。",
   "rail.alignment.radius_below_minimum": "曲線半径 {radius} は、{what} の最小値 {minimum} を下回っています。",
+  "rail.alignment.radius_below_minimum_many": "この線路の {count} か所の曲線が、{what} の最小値 {minimum} を下回っています。最も急な {radius} では列車は {speed} に制限されます。ここに示し、各曲線は情報として一覧にあります。",
   "rail.alignment.radius_below_minimum_squeezed": "曲線半径 {radius} は、{what} の最小値 {minimum} を下回っています（点と点の間に十分な余裕がありません）。",
   "rail.alignment.radius_below_recommended": "曲線半径 {radius} は推奨値 {recommended} を下回っています。列車はここで {speed} に減速します。",
   "rail.alignment.radius_below_recommended_many": "この線路の {count} か所の曲線が推奨半径 {recommended} を下回っています。最も急な {radius} では列車が {speed} に減速します。ここに示しています。",

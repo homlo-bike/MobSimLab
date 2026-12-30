@@ -4,7 +4,13 @@
  */
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { acceptableOfRule, acceptByRule } from "../src/features/railways/acceptByRule";
+import {
+  acceptableOfRule,
+  acceptByRule,
+  acceptGroupedCurves,
+  groupedCurvesOf,
+  TIGHT_CURVES_KEY,
+} from "../src/features/railways/acceptByRule";
 import type { IssueView, Network, Track } from "../src/features/railways/types";
 import { type CheckItem, ChecksProvider, usePublishChecks } from "../src/shell/checks";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
@@ -105,5 +111,35 @@ describe("Accept all in the Checks list", () => {
     fireEvent.click(all);
     expect(run).toHaveBeenLastCalledWith("kept at 80 km/h", false);
     expect(within(form).getByRole("status").textContent).toBe("");
+  });
+});
+
+describe("a track's grouped error of many tight curves", () => {
+  const SQ = "rail.alignment.radius_below_minimum_squeezed";
+  const member = (t: number, at: [number, number]): IssueView => ({
+    ...curve(t, at, SQ),
+    accept: { kind: "curve", track: t, x: at[0] * 1000, y: at[1] * 1000 },
+    severity: "info",
+    grouped: true,
+  });
+  const issues: IssueView[] = [
+    { severity: "error", text: "4 curves", msg: { key: TIGHT_CURVES_KEY }, at: [36.3, 33.5], ref_id: 1 },
+    member(1, [36.3, 33.5]),
+    member(1, [36.4, 33.6]),
+    { ...member(1, [36.5, 33.7]), accepted: "earlier" },
+    member(2, [36.3, 33.5]),
+  ];
+
+  it("lists the track's grouped curves not accepted yet, in the box when one is given", () => {
+    expect(groupedCurvesOf(issues, 1)).toHaveLength(2);
+    expect(groupedCurvesOf(issues, 1, [36.25, 33.45, 36.35, 33.55])).toHaveLength(1);
+    expect(groupedCurvesOf(issues, 2)).toHaveLength(1);
+  });
+
+  it("accepts all of them with one reason in one change", () => {
+    const r = acceptGroupedCurves(DOC, issues, 1, "  slow mountain line ");
+    expect(r.count).toBe(2);
+    expect(r.doc.accepted?.map((a) => a.reason)).toEqual(["slow mountain line", "slow mountain line"]);
+    expect(acceptGroupedCurves(DOC, issues, 1, " ").count).toBe(0);
   });
 });

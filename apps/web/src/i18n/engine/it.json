@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "binario di ricovero",
   "rail.alignment.no_room_to_ease": "{track}: non c'è spazio per uscire gradualmente dalla stazione in curva prima della prima curva. Sposta più lontano il punto di curva.",
   "rail.alignment.radius_below_minimum": "Il raggio di curva {radius} è inferiore al minimo di {minimum} per {what}.",
+  "rail.alignment.radius_below_minimum_many": "{count} curve di questo binario sono sotto il minimo di {minimum} per {what}. La più stretta, {radius}, limita i treni a {speed}; è segnata qui e ogni curva è elencata come informazione.",
   "rail.alignment.radius_below_minimum_squeezed": "Il raggio di curva {radius} è inferiore al minimo di {minimum} per {what} (spazio insufficiente tra i punti).",
   "rail.alignment.radius_below_recommended": "Il raggio di curva {radius} è inferiore al valore consigliato di {recommended}; qui i treni rallentano a {speed}.",
   "rail.alignment.radius_below_recommended_many": "{count} curve di questo binario sono sotto il raggio raccomandato {recommended}. La più stretta, {radius}, rallenta i treni a {speed}; è segnata qui.",

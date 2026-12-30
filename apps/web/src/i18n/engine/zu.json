@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "ujantshi wokugcina izitimela",
   "rail.alignment.no_room_to_ease": "{track}: asikho isikhala sokuphuma kancane esiteshini esigobile ngaphambi kwejika lokuqala. Hambisa iphuzu lejika liye kude.",
   "rail.alignment.radius_below_minimum": "I-radius yejika engu-{radius} ingaphansi kokuncane kakhulu okungu-{minimum} kwe-{what}.",
+  "rail.alignment.radius_below_minimum_many": "Amajika angu-{count} alo mzila angaphansi kokuncane kakhulu okungu-{minimum} kwe-{what}. Elincane kakhulu, {radius}, likhawulela izitimela ku-{speed}; limakwe lapha, futhi ijika ngalinye libhalwe njengolwazi.",
   "rail.alignment.radius_below_minimum_squeezed": "I-radius yejika engu-{radius} ingaphansi kokuncane kakhulu okungu-{minimum} kwe-{what} (asikho isikhala esanele phakathi kwamaphuzu).",
   "rail.alignment.radius_below_recommended": "I-radius yejika engu-{radius} ingaphansi kwenconyiwe engu-{recommended}; izitimela zehlela ku-{speed} lapha.",
   "rail.alignment.radius_below_recommended_many": "Amajika angu-{count} alo mzila angaphansi kwerediyasi enconyiwe engu-{recommended}. Elincane kakhulu, {radius}, lehlisa izitimela zibe ngu-{speed}; limakwe lapha.",

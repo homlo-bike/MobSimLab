@@ -146,3 +146,25 @@ describe("accept_rail_findings_by_rule", () => {
     expect(r.terrain).toMatch(/without ground heights: tiles unavailable; gradient findings may be missing/);
   });
 });
+
+describe("findingsByRule and a track's grouped tight curves", () => {
+  const MANY = "rail.alignment.radius_below_minimum_many";
+  const SQ = "rail.alignment.radius_below_minimum_squeezed";
+  const grouped: RuleFinding[] = [
+    { severity: "error", at: [36.3, 33.5], rule: "curve_radius", key: MANY },
+    { ...curve(7, [36.3, 33.5], SQ, "info"), grouped: true },
+    { ...curve(8, [36.4, 33.6], SQ, "info"), grouped: true },
+  ];
+
+  it("picks the grouped curves by the grouped error's key", () => {
+    expect(findingsByRule(grouped, [MANY]).map((f) => [f.track, f.by])).toEqual([
+      [7, MANY],
+      [8, MANY],
+    ]);
+  });
+
+  it("counts a grouped curve as an error for the severity filter", () => {
+    expect(findingsByRule(grouped, [SQ], undefined, ["error"]).map((f) => f.track)).toEqual([7, 8]);
+    expect(findingsByRule(grouped, [SQ], undefined, ["info"])).toEqual([]);
+  });
+});
