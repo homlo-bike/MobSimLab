@@ -20,6 +20,7 @@ export const scenariosUiId: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Tidak ada",
   "scn2.add": "Tambah skenario",
   "scn2.field": "Skenario",
+  "scn2.ownSetup": "Punya pengaturan sendiri",
   "scn2.mapLabel": "Skenario",
   "scn2.compareIntro": "Angka setiap skenario. Kelola skenario di preferensi proyek.",
   "scn2.shownTag": "Di peta",

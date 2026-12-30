@@ -1588,6 +1588,51 @@ describe.skipIf(!projectRunsBuilt())("the street layout an agent reads and chang
     );
     expect(back.doc).toEqual([]);
   });
+
+  it("changes the base scenario's setup and keeps another scenario's of the same street and junction", async () => {
+    const read = await buildInThread<{ streets: Street[]; junctions: Junction[] }>(
+      "streetLayout",
+      [{}, { action: "read", bbox: BOX }],
+      data,
+    );
+    const row2 = read.streets.find((s) => s.name === "Row 2")!;
+    const s2 = { way: row2.way, traffic_lanes: 4, scenarios: ["s2"] };
+    const st = await buildInThread<{ doc: { way: number }[]; street: Street }>(
+      "streetLayout",
+      [
+        { "street-setups": [s2, { way: row2.way, traffic_lanes: 2 }] },
+        { action: "set_street", way: row2.way, at: row2.at, traffic_lanes: 1 },
+      ],
+      data,
+    );
+    expect(st.street.effective).toMatchObject({ traffic_lanes: 1 });
+    expect(st.doc).toEqual([expect.objectContaining({ way: row2.way, traffic_lanes: 1 }), s2]);
+    // The base scenario is the project's own choice.
+    const other = await buildInThread<{ doc: { way: number }[] }>(
+      "streetLayout",
+      [
+        {
+          "street-setups": [{ way: row2.way, traffic_lanes: 2, scenarios: ["s3"] }, s2],
+          scenarios: { base: "s2" },
+        },
+        { action: "set_street", way: row2.way, at: row2.at, traffic_lanes: 1 },
+      ],
+      data,
+    );
+    expect(other.doc).toEqual([
+      expect.objectContaining({ traffic_lanes: 1, scenarios: ["s2"] }),
+      { way: row2.way, traffic_lanes: 2, scenarios: ["s3"] },
+    ]);
+    const j = read.junctions.find((x) => x.nodes.includes(8))!;
+    const own = { nodes: j.nodes, control: "none", signals: false, lonlat: j.at, scenarios: ["s2"] };
+    const js = await buildInThread<{ doc: unknown[] }>(
+      "streetLayout",
+      [{ "junction-setups": [own] }, { action: "set_junction", at: j.at, control: "all_way_stop" }],
+      data,
+    );
+    // The only setup there is the other scenario's: it is changed, and stays in that scenario.
+    expect(js.doc).toEqual([expect.objectContaining({ control: "all_way_stop", scenarios: ["s2"] })]);
+  });
 });
 
 describe.skipIf(!projectRunsBuilt())("the map an agent looks at", () => {

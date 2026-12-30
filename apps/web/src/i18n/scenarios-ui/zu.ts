@@ -20,6 +20,7 @@ export const scenariosUiZu: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Lutho",
   "scn2.add": "Engeza isimo",
   "scn2.field": "Izimo",
+  "scn2.ownSetup": "Sinokuhlelwa kwaso",
   "scn2.mapLabel": "Isimo",
   "scn2.compareIntro": "Izinombolo zesimo ngasinye. Phatha izimo kokuthandwayo kwephrojekthi.",
   "scn2.shownTag": "Emephini",

@@ -20,6 +20,7 @@ export const scenariosUiTr: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Hiçbiri",
   "scn2.add": "Senaryo ekle",
   "scn2.field": "Senaryolar",
+  "scn2.ownSetup": "Kendi düzeni var",
   "scn2.mapLabel": "Senaryo",
   "scn2.compareIntro": "Her senaryonun rakamları. Senaryoları proje tercihlerinde yönetin.",
   "scn2.shownTag": "Haritada",

@@ -50,7 +50,6 @@ import type { DepotEngine, SavedDepot } from "../../features/depots/types";
 import { passengerDwells } from "../../features/road-sim/dwells";
 import { analysedDepots, buildScenario } from "../../features/road-sim/scenario";
 import { type SavedStreetLine, type StreetLinesDoc } from "../../features/street-lines/saved";
-import type { JunctionSetup, StreetSetup } from "../../features/street-setup/types";
 import { type ProjectPlugin } from "../../plugins/registry";
 import { calendarFrom } from "../../workspace/calendar";
 import {
@@ -61,6 +60,8 @@ import {
   switchChoiceFrom,
 } from "../../workspace/preferences";
 import {
+  junctionSetupsOf,
+  streetSetupsOf,
   depotReady,
   type ProjectDocs,
   type DemandRunIn,
@@ -189,8 +190,8 @@ export async function roadRun(
     const lines = ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ??
       []) as SavedStreetLine[];
     const depots = ((docs.depots as { depots?: SavedDepot[] } | null)?.depots ?? []) as SavedDepot[];
-    const setups = (docs["street-setups"] ?? []) as StreetSetup[];
-    const junctions = (docs["junction-setups"] ?? []) as JunctionSetup[];
+    const setups = streetSetupsOf(docs);
+    const junctions = junctionSetupsOf(docs);
     const values = prefs?.values;
     const keyOf = (i: number) => lines[i]?.id ?? `#${i}`;
     const wanted = ask.lines ? new Set(ask.lines) : null;
@@ -477,7 +478,7 @@ export async function demandRun(
     const streetLines = streetLinesOf(docs);
     const doc = (docs.demand ?? null) as DemandDoc | null;
     const regions = ((docs.regions as { regions?: Region[] } | null)?.regions ?? []) as Region[];
-    const setups = (docs["street-setups"] ?? []) as StreetSetup[];
+    const setups = streetSetupsOf(docs);
     const timetable = networkTimetable(docs, streetLines);
     const stopAccess = schematicNetwork(
       railway,

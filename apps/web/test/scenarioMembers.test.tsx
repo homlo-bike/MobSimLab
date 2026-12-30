@@ -4,7 +4,10 @@ import type { DrawingKind } from "../src/projects/drawings";
 import {
   copyMembersIn,
   mergeView,
+  objectMembers,
+  onePerPlace,
   scenarioView,
+  takenScenarios,
   withObjectMembers,
   withoutScenarioIn,
 } from "../src/features/scenarios/model";
@@ -358,5 +361,174 @@ describe("the workspace's scenarios", () => {
     });
     fireEvent.click(screen.getAllByRole("button", { name: "Delete" })[1]!);
     expect(screen.getByRole("alert").textContent).toContain("Delete 2030?");
+  });
+});
+
+describe("two scenarios with an object of the same key", () => {
+  const view = (kind: DrawingKind, full: unknown, s: string) => scenarioView(kind, full, s, "default");
+  const merge = (kind: DrawingKind, full: unknown, next: unknown, s: string) =>
+    mergeView(kind, full, next, s, "default");
+
+  it("keeps another scenario's setup of a street when this one sets the street up its own way", () => {
+    const s2 = { way: 123, traffic_lanes: 2, bus_lane: true, scenarios: ["s2"] };
+    let full: unknown = [s2, { way: 7, oneway: true }];
+    expect(view("street-setups", full, "default")).toEqual([{ way: 7, oneway: true }]);
+    full = merge(
+      "street-setups",
+      full,
+      [
+        { way: 7, oneway: true },
+        { way: 123, traffic_lanes: 3 },
+      ],
+      "default",
+    );
+    expect(full).toEqual([
+      s2,
+      { way: 7, oneway: true },
+      { way: 123, traffic_lanes: 3, scenarios: ["default"] },
+    ]);
+    // Each scenario shows its own.
+    expect(view("street-setups", full, "s2")).toEqual([s2]);
+    expect(view("street-setups", full, "default")).toHaveLength(2);
+    // Changed again, on either side, each keeps its own.
+    full = merge("street-setups", full, [{ way: 123, traffic_lanes: 4 }], "default");
+    full = merge("street-setups", full, [{ way: 123, traffic_lanes: 1 }], "s2");
+    expect(full).toEqual([
+      { way: 123, traffic_lanes: 1, scenarios: ["s2"] },
+      { way: 123, traffic_lanes: 4, scenarios: ["default"] },
+    ]);
+    // Reset in one scenario, the other's stays.
+    expect(merge("street-setups", full, [], "default")).toEqual([
+      { way: 123, traffic_lanes: 1, scenarios: ["s2"] },
+    ]);
+  });
+
+  it("puts a setup of two scenarios back in this one only after its removal here is undone", () => {
+    const both = { way: 123, traffic_lanes: 2, scenarios: ["default", "s2"] };
+    const removed = merge("street-setups", [both], [], "default");
+    expect(removed).toEqual([{ ...both, scenarios: ["s2"] }]);
+    expect(merge("street-setups", removed, [both], "default")).toEqual([
+      { ...both, scenarios: ["s2"] },
+      { ...both, scenarios: ["default"] },
+    ]);
+  });
+
+  it("keeps another scenario's setup of a junction", () => {
+    const at = { nodes: [1, 2], lonlat: [0, 0] };
+    const s2 = { ...at, control: "signals", scenarios: ["s2"] };
+    const full = merge("junction-setups", [s2], [{ ...at, control: "none" }], "default");
+    expect(full).toEqual([s2, { ...at, control: "none", scenarios: ["default"] }]);
+    expect(view("junction-setups", full, "s2")).toEqual([s2]);
+  });
+
+  it("gives a tool's line a free key beside another scenario's line of that key", () => {
+    const line = (id: string, name: string) => ({ kit: "water-route", doc: { name }, line: { id, name } });
+    const s2 = { ...line("ferry", "Harbour"), scenarios: ["s2"] };
+    const two = { ...line("ferry-2", "Island"), scenarios: ["s2"] };
+    const full = merge(
+      "plugin-lines",
+      { tools: { ferry: s2, "ferry-2": two } },
+      { tools: { ferry: line("ferry", "River") } },
+      "default",
+    );
+    expect(full).toEqual({
+      tools: {
+        ferry: s2,
+        "ferry-2": two,
+        "ferry-3": { ...line("ferry-3", "River"), scenarios: ["default"] },
+      },
+    });
+  });
+
+  it("keeps street lines without ids apart by scenario, and a line with an id one line", () => {
+    const s2 = { name: "M1", color: "red", scenarios: ["s2"] };
+    const merged = merge(
+      "street-lines",
+      { lines: [s2] },
+      { lines: [{ name: "M1", color: "blue" }] },
+      "default",
+    ) as {
+      lines: { id?: string }[];
+    };
+    expect(merged.lines).toEqual([
+      s2,
+      { id: expect.any(String), name: "M1", color: "blue", scenarios: ["default"] },
+    ]);
+    // Two lines of one name in one scenario both stay.
+    const twins = { lines: [{ name: "M1" }, { name: "M1", color: "blue" }] };
+    expect(merge("street-lines", twins, structuredClone(twins), "default")).toEqual(twins);
+    // An id is the line's own: sent back while hidden, it is still that line and not a copy.
+    const own = { lines: [{ id: "a", name: "A", scenarios: ["s2"] }] };
+    expect(merge("street-lines", own, { lines: [{ id: "a", name: "A1" }] }, "default")).toEqual({
+      lines: [{ id: "a", name: "A1", scenarios: ["s2"] }],
+    });
+  });
+
+  it("finds the setup of the scenario shown, and never puts two setups of a street in one scenario", () => {
+    const ref = { kind: "street-setups" as DrawingKind, list: "setups", key: "123" };
+    const full = [
+      { way: 123, traffic_lanes: 2, scenarios: ["s2"] },
+      { way: 123, traffic_lanes: 3 },
+    ];
+    expect(objectMembers(full, ref, "default", "s2")).toEqual(["s2"]);
+    expect(objectMembers(full, ref, "default", "default")).toEqual(["default"]);
+    expect(takenScenarios(full, ref, "default", "default")).toEqual(["s2"]);
+    expect(withObjectMembers(full, ref, ["default", "s2", "s3"], "default", "default")).toEqual([
+      full[0],
+      { way: 123, traffic_lanes: 3, scenarios: ["default", "s3"] },
+    ]);
+    // Junctions are the same when they share a node.
+    const junctions = [{ nodes: [1, 2], scenarios: ["s2"] }, { nodes: [2, 3] }];
+    const junction = { kind: "junction-setups" as DrawingKind, list: "setups", key: "2,3" };
+    expect(takenScenarios(junctions, junction, "default", "default")).toEqual(["s2"]);
+  });
+
+  it("gives what reads every scenario one setup per street: the base scenario's, else the first", () => {
+    const s2 = { way: 1, traffic_lanes: 2, scenarios: ["s2"] };
+    const base = { way: 1, traffic_lanes: 3 };
+    const other = { way: 2, scenarios: ["s2"] };
+    expect(onePerPlace("street-setups", [s2, base, other, { way: 2, scenarios: ["s3"] }], "default")).toEqual(
+      [base, other],
+    );
+    const apart = [base, other];
+    expect(onePerPlace("street-setups", apart, "default")).toBe(apart);
+  });
+
+  it("greys out a scenario with its own setup of the street, and says why", () => {
+    const docs: Record<string, unknown> = {
+      scenarios: {
+        list: [
+          { id: "default", name: "Now" },
+          { id: "s2", name: "Stage 2" },
+          { id: "s3", name: "Stage 3" },
+        ],
+      },
+      "street-setups": [{ way: 123, scenarios: ["s2"] }, { way: 123 }],
+    };
+    const raw = {
+      loaded: true,
+      doc: (k: string) => docs[k] ?? null,
+      set: (k: string, d: unknown) => void (docs[k] = d),
+      generation: () => 0,
+    } as unknown as Drawings;
+    const Page = () => {
+      const { scenarios } = useScenarios(raw, "p1", true, "Default");
+      return (
+        <ScenariosContext.Provider value={scenarios}>
+          <ScenarioField object={{ kind: "street-setups", list: "setups", key: "123" }} />
+        </ScenariosContext.Provider>
+      );
+    };
+    render(<Page />);
+    const box = (name: string) => screen.getByLabelText<HTMLInputElement>(name);
+    expect(box("Now").checked).toBe(true);
+    expect(box("Stage 2").disabled).toBe(true);
+    expect(box("Stage 2").closest("label")!.title).toBe("Has own setup");
+    expect(box("Stage 3").disabled).toBe(false);
+    fireEvent.click(box("Stage 3"));
+    expect(docs["street-setups"]).toEqual([
+      { way: 123, scenarios: ["s2"] },
+      { way: 123, scenarios: ["default", "s3"] },
+    ]);
   });
 });

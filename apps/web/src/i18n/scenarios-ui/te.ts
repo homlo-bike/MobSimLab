@@ -20,6 +20,7 @@ export const scenariosUiTe: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "ఏదీ లేదు",
   "scn2.add": "సన్నివేశం జోడించు",
   "scn2.field": "సన్నివేశాలు",
+  "scn2.ownSetup": "దీనికి సొంత సెటప్ ఉంది",
   "scn2.mapLabel": "సన్నివేశం",
   "scn2.compareIntro": "ప్రతి సన్నివేశం సంఖ్యలు. సన్నివేశాలను ప్రాజెక్ట్ ప్రాధాన్యాలలో నిర్వహించండి.",
   "scn2.shownTag": "మ్యాప్‌లో",

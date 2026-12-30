@@ -20,6 +20,7 @@ export const scenariosUiPl: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Brak",
   "scn2.add": "Dodaj scenariusz",
   "scn2.field": "Scenariusze",
+  "scn2.ownSetup": "Ma własne ustawienia",
   "scn2.mapLabel": "Scenariusz",
   "scn2.compareIntro": "Dane każdego scenariusza. Scenariuszami zarządzaj w ustawieniach projektu.",
   "scn2.shownTag": "Na mapie",

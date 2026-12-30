@@ -591,6 +591,7 @@ export function Workspace({
     railway,
     pluginSaved,
     pluginTools: PLUGIN_TOOLS,
+    allPluginLines: (scenarios.fullDoc("plugin-lines") as PluginLinesDoc | null)?.tools ?? pluginSaved,
     t,
   });
   // Comments and checks chosen in the bell or the console: the labels of the objects they are on, and opening

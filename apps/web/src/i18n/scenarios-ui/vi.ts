@@ -20,6 +20,7 @@ export const scenariosUiVi: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Không",
   "scn2.add": "Thêm kịch bản",
   "scn2.field": "Kịch bản",
+  "scn2.ownSetup": "Có thiết lập riêng",
   "scn2.mapLabel": "Kịch bản",
   "scn2.compareIntro": "Số liệu của từng kịch bản. Quản lý kịch bản trong tùy chọn dự án.",
   "scn2.shownTag": "Trên bản đồ",

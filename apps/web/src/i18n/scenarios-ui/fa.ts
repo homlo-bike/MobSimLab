@@ -20,6 +20,7 @@ export const scenariosUiFa: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "هیچ",
   "scn2.add": "افزودن سناریو",
   "scn2.field": "سناریوها",
+  "scn2.ownSetup": "تنظیم خودش را دارد",
   "scn2.mapLabel": "سناریو",
   "scn2.compareIntro": "ارقام هر سناریو. سناریوها را در تنظیمات پروژه مدیریت کنید.",
   "scn2.shownTag": "روی نقشه",

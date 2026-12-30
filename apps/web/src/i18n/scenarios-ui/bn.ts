@@ -20,6 +20,7 @@ export const scenariosUiBn: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "কিছু না",
   "scn2.add": "পরিস্থিতি যোগ করুন",
   "scn2.field": "পরিস্থিতি",
+  "scn2.ownSetup": "এর নিজস্ব সেটআপ আছে",
   "scn2.mapLabel": "পরিস্থিতি",
   "scn2.compareIntro": "প্রতিটি পরিস্থিতির সংখ্যা। প্রকল্পের পছন্দে পরিস্থিতি সামলান।",
   "scn2.shownTag": "মানচিত্রে",

@@ -20,6 +20,7 @@ export const scenariosUiUr: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "کوئی نہیں",
   "scn2.add": "منظرنامہ شامل کریں",
   "scn2.field": "منظرنامے",
+  "scn2.ownSetup": "اس کی اپنی ترتیب ہے",
   "scn2.mapLabel": "منظرنامہ",
   "scn2.compareIntro": "ہر منظرنامے کے اعداد۔ منظرنامے پروجیکٹ کی ترجیحات میں سنبھالیں۔",
   "scn2.shownTag": "نقشے پر",
