@@ -45,7 +45,7 @@ use rail_plan::{
 };
 use serde::{Deserialize, Serialize};
 
-use crate::network::{NetEvent, NetParams, NetworkSim};
+use crate::network::{NetEvent, NetParams, NetworkSim, PlanTimings};
 
 /// Settings of a capacity run (assumption library keys in brackets).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -600,6 +600,7 @@ fn lateness<'a>(runs: impl Iterator<Item = &'a RunStats>) -> (f64, f64) {
 fn run_kernel(
     m: &Model,
     pl: &Plan,
+    timings: &Result<PlanTimings, Msg>,
     lines: usize,
     p: &CapacityParams,
     seed: Option<u64>,
@@ -610,7 +611,11 @@ fn run_kernel(
         check_invariants: true,
         ..NetParams::default()
     });
-    let mut sim = match NetworkSim::new(m, pl, np) {
+    let built = match timings {
+        Ok(t) => NetworkSim::with_timings(m, pl, np, t),
+        Err(e) => Err(e.clone()),
+    };
+    let mut sim = match built {
         Ok(s) => s,
         Err(e) => {
             for pr in &mut problems {
@@ -779,10 +784,12 @@ fn evaluate(
         issues.push(rail_plan::service::issue_message(i, m, &trip_names));
     }
     // The clean run (0) and the stability runs (1 …) side by side; each keeps
-    // its own seed, so the result is the same on any number of cores.
+    // its own seed, so the result is the same on any number of cores. They share
+    // the plan's run timings (worked out once, not once per run).
+    let timings = PlanTimings::of(m, &pl);
     let Some(mut runs) = crate::parallel::map_until(1 + p.stability_runs, p.threads, stop, |k| {
         let seed = (k > 0).then(|| p.seed.wrapping_mul(1_000_003).wrapping_add(k as u64 - 1));
-        run_kernel(m, &pl, lines.len(), p, seed)
+        run_kernel(m, &pl, &timings, lines.len(), p, seed)
     }) else {
         return Ok(None);
     };
