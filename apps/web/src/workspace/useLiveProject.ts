@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { peerColor, useDeviceOnline, useLive } from "../collab/live";
+import { peerColor, type Saved, useDeviceOnline, useLive } from "../collab/live";
 import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import type { ProjectsApi } from "../projects/api";
@@ -11,7 +11,7 @@ import type { Drawings } from "./useDrawings";
  * Purpose: the open project's live connection and what follows from it for the drawings. Who else has the project
  * open and where, and the drawings they save, over one WebSocket (10 §1.2); the device's network; saves waiting
  * to try again going at once when both are back; the save check mark's pulse when someone else's drawing loaded
- * here; and a refused save sent once more on a new session. Inputs: the API client (a new one is a new session),
+ * here; the saves missed while the connection was down; and a refused save sent once more on a new session. Inputs: the API client (a new one is a new session),
  * the project, whether it has loaded, the drawings as the scenario shown has them and the whole drawings.
  * Output: the live connection, whether the device is online and the pulse's note. Side effects: tells the drawings
  * of saves made elsewhere, resumes and retries saves.
@@ -33,7 +33,7 @@ export function useLiveProject({
   const { t } = useI18n();
   // Who saved each kind last, for the colour of the check mark's pulse.
   const savedBy = useRef(new Map<string, string | null>());
-  const live = useLive(projectId, !STATIC_VIEWER && open, (x) => {
+  const onSaved = (x: Saved) => {
     if (!DRAWING_KINDS.has(x.kind as DrawingKind)) return;
     savedBy.current.set(x.kind, x.by?.id ?? null);
     // A save an agent made names the agent and the person it works for.
@@ -41,7 +41,14 @@ export function useLiveProject({
       ? t("live.agentFor", { client: x.agent.client, name: x.by?.displayName || t("save.someone") })
       : (x.by?.displayName ?? null);
     drawings.remoteSaved(x.kind as DrawingKind, x.version, who);
-  });
+  };
+  // Saves made while the connection was down were never told: what the server has now says which to load.
+  const onVersions = (versions: Record<string, number>) => {
+    for (const [kind, v] of Object.entries(versions))
+      if (v > (allDrawings.versionOf(kind as DrawingKind) ?? 0)) savedBy.current.set(kind, null);
+    allDrawings.serverVersions(versions);
+  };
+  const live = useLive(projectId, !STATIC_VIEWER && open, onSaved, undefined, onVersions);
   // The device's network, which the save symbol shows at once; once it and the server are back, saves waiting to
   // try again go at once.
   const online = useDeviceOnline();

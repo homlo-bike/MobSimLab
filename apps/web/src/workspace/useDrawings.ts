@@ -1,5 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { type Drawing, DrawingConflict, type DrawingKind, DrawingSaveError } from "../projects/drawings";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type Drawing,
+  DRAWING_KINDS,
+  DrawingConflict,
+  type DrawingKind,
+  DrawingSaveError,
+} from "../projects/drawings";
 import {
   DISCARDED_MAX_AGE_MS,
   DRAFT_MAX_AGE_MS,
@@ -7,6 +13,7 @@ import {
   type DraftStore,
   type LocalDraft,
   indexedDbDrafts,
+  userDrafts,
 } from "./localDraft";
 import { engineErrorText } from "../i18n/engine";
 
@@ -26,6 +33,8 @@ interface Entry {
   json: string;
   /** The JSON of the save on its way, if any. */
   sending: string | null;
+  /** Documents sent whose save got no answer: the server may have taken one of them all the same. */
+  unanswered: unknown[];
   /** The document as the server has it (last loaded or saved), to see how much a change removes. */
   saved: unknown;
   /** A railway save held because it removes most of the railway, until the person confirms or undoes it. */
@@ -165,10 +174,33 @@ const SAVE_DELAY_MS = 800;
 const DRAFT_DELAY_MS = 250;
 const RETRY_MAX_MS = 30_000;
 
+/** At most this many unanswered saves of a drawing are remembered. */
+const MAX_UNANSWERED = 4;
+
+/**
+ * Purpose: whether two documents are the same JSON, whatever the order of their keys: the server's database keeps
+ * keys in an order of its own. Inputs: two values as JSON.stringify would write them (undefined fields are absent).
+ */
+export function sameJson(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (a == null || b == null || typeof a !== "object" || typeof b !== "object")
+    return JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  if (Array.isArray(a) || Array.isArray(b))
+    return (
+      Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => sameJson(x, b[i]))
+    );
+  const x = a as Record<string, unknown>;
+  const y = b as Record<string, unknown>;
+  const keys = (o: Record<string, unknown>) => Object.keys(o).filter((k) => o[k] !== undefined);
+  const mine = keys(x);
+  return mine.length === keys(y).length && mine.every((k) => y[k] !== undefined && sameJson(x[k], y[k]));
+}
+
 const empty = (): Entry => ({
   doc: null,
   json: "null",
   sending: null,
+  unanswered: [],
   saved: null,
   removal: null,
   allowed: null,
@@ -183,6 +215,9 @@ const empty = (): Entry => ({
   timer: undefined,
   draftTimer: undefined,
 });
+
+/** Purpose: whether the server has everything of a drawing: nothing waits, is on its way, failed or clashed. */
+const isSaved = (e: Entry) => !e.dirty && !e.inFlight && e.clash === undefined && !e.error;
 
 /** What the hook needs of the projects API. */
 export interface DrawingsApi {
@@ -209,7 +244,8 @@ export interface RemoteChange {
  * back a moment after each change (10 §1.2 optimistic locking). Saves of one kind go one at a time, each based on
  * the version the last one returned; when someone else saved first, saving that kind stops until the person
  * keeps their own drawing or takes the other one.
- * Inputs: the projects API, project id, and whether the caller may edit (viewers never save).
+ * Inputs: the projects API, project id, whether the caller may edit (viewers never save), the device's draft store,
+ * and the id of the account signed in, which the drafts on this device are kept for (null: kept for no account).
  * Output: the documents and their save status, and the actions on them.
  * Unsaved changes are also kept on this device (IndexedDB) until the server has them, and come back after a
  * reload or a crash: as unsaved changes when the server still has the version they started from, else as a
@@ -221,8 +257,13 @@ export function useDrawings(
   api: DrawingsApi,
   projectId: string,
   editable: boolean,
-  drafts: DraftStore | null = defaultDrafts(),
+  deviceDrafts: DraftStore | null = defaultDrafts(),
+  userId: string | null = null,
 ) {
+  const drafts = useMemo(
+    () => (deviceDrafts && userId ? userDrafts(deviceDrafts, userId) : deviceDrafts),
+    [deviceDrafts, userId],
+  );
   const entries = useRef(new Map<DrawingKind, Entry>());
   const session = useRef(0);
   const [loaded, setLoaded] = useState(false);
@@ -233,8 +274,8 @@ export function useDrawings(
   const undoStack = useRef<Step[]>([]);
   const redoStack = useRef<Step[]>([]);
   const settle = useRef<{ kind: DrawingKind; until: number } | null>(null);
-  const live = useRef({ api, projectId, editable, drafts });
-  live.current = { api, projectId, editable, drafts };
+  const live = useRef({ api, projectId, editable, drafts, userId });
+  live.current = { api, projectId, editable, drafts, userId };
   const [restored, setRestored] = useState(0);
   // When the server last answered a load or a save, ms.
   const okAt = useRef(0);
@@ -242,6 +283,10 @@ export function useDrawings(
   // changing (a track half drawn, a drag), which load once the tool lets go.
   const newer = useRef(new Map<DrawingKind, { version: number; by: string | null }>());
   const held = useRef(new Set<DrawingKind>());
+  // Whether the project's drawings are in; others' saves told before that load right after.
+  const ready = useRef(false);
+  // Who waits for a kind's save to be answered (`settled`).
+  const waiters = useRef(new Map<DrawingKind, ((saved: boolean) => void)[]>());
   // When each kind last loaded someone else's save, and the timer that loads the latest one once it may again.
   const remoteAt = useRef(new Map<DrawingKind, number>());
   const remoteWait = useRef(new Map<DrawingKind, ReturnType<typeof setTimeout>>());
@@ -320,6 +365,15 @@ export function useDrawings(
     return e;
   };
 
+  /** Purpose: tell those waiting for a kind's save (`settled`) how it ended, once none is on its way. */
+  const answer = useCallback((kind: DrawingKind) => {
+    const e = entries.current.get(kind);
+    if (e?.inFlight) return;
+    const all = waiters.current.get(kind) ?? [];
+    waiters.current.delete(kind);
+    for (const f of all) f(!e || isSaved(e));
+  }, []);
+
   const push = useCallback(
     (kind: DrawingKind) => {
       const e = entries.current.get(kind);
@@ -352,6 +406,7 @@ export function useDrawings(
           okAt.current = Date.now();
           e.json = json;
           e.saved = doc;
+          e.unanswered = [];
           e.allowed = null;
           e.failures = 0;
           e.error = null;
@@ -359,6 +414,7 @@ export function useDrawings(
           else keepDraftRef.current(kind, e);
           // Someone else saved meanwhile: their version is newer than this one only if they saved after.
           loadRemoteRef.current(kind);
+          answer(kind);
           tick();
         },
         (err: unknown) => {
@@ -366,21 +422,24 @@ export function useDrawings(
           e.inFlight = false;
           e.sending = null;
           e.dirty = true;
-          // Someone saved the very same drawing (this person's other tab, say): nothing to choose between, so
-          // this window takes the server's version and goes on.
-          if (err instanceof DrawingConflict && err.current && JSON.stringify(err.current.doc) === json) {
-            const cur = err.current;
+          // Someone saved the very same drawing (this person's other tab, or this window's own save whose answer
+          // never came, say): nothing to choose between, so this window takes the server's version and goes on.
+          const cur = err instanceof DrawingConflict ? err.current : null;
+          const known = cur ? [doc, ...e.unanswered].find((d) => sameJson(d, cur.doc)) : undefined;
+          if (err instanceof DrawingConflict) e.unanswered = [];
+          if (cur && known !== undefined) {
             e.version = cur.version;
             e.savedAt = cur.updatedAt ?? null;
-            e.json = json;
+            e.json = JSON.stringify(known);
             e.saved = cur.doc;
             e.failures = 0;
             e.error = null;
-            e.dirty = JSON.stringify(e.doc) !== json;
+            e.dirty = JSON.stringify(e.doc) !== e.json;
             okAt.current = Date.now();
             if (e.dirty) push(kind);
             else keepDraftRef.current(kind, e);
             loadRemoteRef.current(kind);
+            answer(kind);
             tick();
             return;
           }
@@ -389,14 +448,18 @@ export function useDrawings(
           else {
             e.failures++;
             e.error = null;
+            // The first is the likeliest to have reached the server before the connection went, so it stays.
+            if (e.unanswered.at(-1) !== doc) e.unanswered.push(doc);
+            if (e.unanswered.length > MAX_UNANSWERED) e.unanswered.splice(1, 1);
             const wait = Math.min(RETRY_MAX_MS, 2000 * 2 ** (e.failures - 1));
             e.timer = setTimeout(() => push(kind), wait);
           }
+          answer(kind);
           tick();
         },
       );
     },
-    [tick],
+    [tick, answer],
   );
 
   /** Purpose: replace a document and save it shortly after the last change. */
@@ -471,17 +534,13 @@ export function useDrawings(
     tick();
   };
 
-  const flush = useCallback(() => {
-    for (const k of entries.current.keys()) push(k);
-  }, [push]);
-
   /**
    * Purpose: load a drawing someone else saved, when this window has nothing of its own waiting for it. With
    * changes of its own, the next save is refused and the person chooses (the clash banner), as before.
    */
   const loadRemote = (kind: DrawingKind, catchUp = false) => {
     const want = newer.current.get(kind);
-    if (!want) return;
+    if (!want || !ready.current) return;
     const e = entries.current.get(kind);
     if (e && want.version <= (e.version ?? 0)) {
       newer.current.delete(kind);
@@ -631,6 +690,7 @@ export function useDrawings(
   // Load on open; on leaving the project, send what is still waiting.
   useEffect(() => {
     const mine = ++session.current;
+    ready.current = false;
     entries.current = new Map();
     newer.current = new Map();
     setChanged(null);
@@ -651,7 +711,12 @@ export function useDrawings(
     // Other tabs leave this tab's drafts of the project alone while it has the project open.
     const leave = store && live.current.editable ? store.enter(projectId) : () => undefined;
     const local: Promise<BroughtBack[]> =
-      store && live.current.editable ? leftDrafts(store, projectId).catch(() => []) : Promise.resolve([]);
+      store && live.current.editable
+        ? Promise.resolve(store.adoptUnowned?.(projectId))
+            .catch(() => undefined)
+            .then(() => leftDrafts(store, projectId))
+            .catch(() => [])
+        : Promise.resolve([]);
     // Read once the drafts are sorted, which may have kept older drafts of closed tabs as dropped changes.
     if (store && live.current.editable)
       void local
@@ -676,8 +741,7 @@ export function useDrawings(
         let back = 0;
         for (const draft of kept) {
           const e = entry(draft.kind);
-          const json = JSON.stringify(draft.doc);
-          if (Date.now() - draft.at > DRAFT_MAX_AGE_MS || json === e.json) {
+          if (Date.now() - draft.at > DRAFT_MAX_AGE_MS || sameJson(draft.doc, e.doc)) {
             store?.remove(projectId, draft.kind, draft.tab).catch(() => undefined);
             if (draft.staleTab !== undefined && draft.staleTab !== draft.tab)
               store?.remove(projectId, draft.kind, draft.staleTab ?? undefined).catch(() => undefined);
@@ -700,20 +764,28 @@ export function useDrawings(
         }
         setRestored(back);
         setLoaded(true);
+        ready.current = true;
+        // Saves told while it loaded, unless they were in it.
+        for (const k of [...newer.current.keys()]) loadRemoteRef.current(k, !pressed.current);
       },
       (err: unknown) => {
         if (session.current === mine) setLoadError(engineErrorText(err));
       },
     );
     const map = entries;
+    const waiting = waiters.current;
     return () => {
+      ready.current = false;
+      for (const all of waiting.values()) for (const f of all) f(false);
+      waiting.clear();
+      // Someone else signed in on this page: what is left unsaved stays the last person's draft, never this one's save.
+      const sameUser = live.current.userId === userId;
       const writes: Promise<void>[] = [];
       for (const [k, e] of map.current) {
         clearTimeout(e.timer);
         // The draft is written now rather than lost with the timer.
         if (e.draftTimer !== undefined && (e.dirty || e.inFlight)) {
           clearTimeout(e.draftTimer);
-          const store = live.current.drafts;
           if (store)
             writes.push(
               store
@@ -727,7 +799,14 @@ export function useDrawings(
                 .catch(() => undefined),
             );
         }
-        if (e.dirty && !e.inFlight && e.clash === undefined && !e.removal && live.current.editable)
+        if (
+          e.dirty &&
+          !e.inFlight &&
+          e.clash === undefined &&
+          !e.removal &&
+          live.current.editable &&
+          sameUser
+        )
           void live.current.api.saveDrawing(projectId, k, e.doc, e.version).catch(() => undefined);
       }
       // Other tabs may take this tab's drafts over once it has left, so only after the last ones are written.
@@ -738,7 +817,7 @@ export function useDrawings(
     // Loaded again once the project turns out to be editable (the caller cannot tell before the project has
     // loaded), so the drafts on this device come back; not again when it stops being editable.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- loaded once per project, retry and first edit right; `push` reads the entries when it runs
-  }, [projectId, attempt, editableSeen]);
+  }, [projectId, attempt, editableSeen, userId]);
 
   const unsaved = [...entries.current.values()].some((e) => e.dirty || e.inFlight);
   useEffect(() => {
@@ -810,8 +889,6 @@ export function useDrawings(
     undo: () => step(undoStack.current, redoStack.current, "before"),
     /** Purpose: make the last undone change again. */
     redo: () => step(redoStack.current, undoStack.current, "after"),
-    /** Purpose: save now instead of after the pause. */
-    flush,
     /**
      * Purpose: someone else saved a drawing (the live connection says so): load it now, or once this window's
      * own change of it is saved or settled, or once the tool lets go of it.
@@ -822,6 +899,20 @@ export function useDrawings(
       if (version <= have || version <= known) return;
       newer.current.set(kind, { version, by });
       loadRemote(kind);
+    },
+    /**
+     * Purpose: the version the server has of each drawing, told when the live connection (re)opens: load those newer
+     * than this window's, whose saves it was never told of. The window takes no edits of them until they are in,
+     * unless the person is in the middle of a drag.
+     */
+    serverVersions: (versions: Record<string, number>) => {
+      for (const [k, version] of Object.entries(versions)) {
+        if (!DRAWING_KINDS.has(k)) continue;
+        const kind = k as DrawingKind;
+        if (version <= (entries.current.get(kind)?.version ?? 0)) continue;
+        if (version > (newer.current.get(kind)?.version ?? 0)) newer.current.set(kind, { version, by: null });
+        loadRemote(kind, !pressed.current);
+      }
     },
     /** Purpose: a tool is in the middle of a change (a track half drawn): someone else's waits until it is done. */
     hold: (kind: DrawingKind, on: boolean) => {
@@ -844,6 +935,16 @@ export function useDrawings(
     },
     /** Purpose: the version of a drawing this window has (null: never saved), for a restore to be based on. */
     versionOf: (kind: DrawingKind) => entries.current.get(kind)?.version ?? null,
+    /**
+     * Purpose: save a drawing's waiting changes now and wait for the server's answer. Output: whether the server has
+     * everything (false: the save failed, clashed, or is held for the person to confirm).
+     */
+    settled: (kind: DrawingKind): Promise<boolean> => {
+      push(kind);
+      const e = entries.current.get(kind);
+      if (!e?.inFlight) return Promise.resolve(!e || isSaved(e));
+      return new Promise((ok) => waiters.current.set(kind, [...(waiters.current.get(kind) ?? []), ok]));
+    },
     /** Purpose: after a refused save (say an expired session), send every unsaved drawing again. */
     retry: () => {
       for (const [k, e] of entries.current) {
@@ -926,6 +1027,9 @@ export function useDrawings(
       e.clash = undefined;
       e.dirty = false;
       e.generation++;
+      // Undo no longer goes back over someone else's work, as when their save loads by itself.
+      undoStack.current = undoStack.current.filter((x) => x.kind !== kind);
+      redoStack.current = redoStack.current.filter((x) => x.kind !== kind);
       keepDraft(clashAt[0], e);
       tick();
     },

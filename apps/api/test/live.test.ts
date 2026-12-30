@@ -51,6 +51,14 @@ const db = {
   selectFrom: () => ({
     select: () => ({
       where: (_c: string, _o: string, id: string) => ({
+        // The saved drawings of a project, or none where they cannot be read.
+        execute: async () => {
+          if (id !== P1) throw new Error("the database is away");
+          return [
+            { kind: "railway", version: 7 },
+            { kind: "depots", version: 2 },
+          ];
+        },
         executeTakeFirst: async () => ({
           picture_hash: Object.values(users).find((u) => u.userId === id)?.picture ?? null,
         }),
@@ -120,6 +128,7 @@ const join = (c: ClientSocket, id: string) =>
     ok: boolean;
     me?: string;
     peers?: { userId: string; name: string; picture: string | null }[];
+    versions?: Record<string, number>;
   }>((r) => c.emit("join", id, r));
 const next = <T>(c: ClientSocket, event: string) => new Promise<T>((r) => c.once(event, r));
 
@@ -137,6 +146,15 @@ describe("live connection of a shared project", () => {
     expect(await join(ben, P2)).toEqual({ ok: false, error: "not found" });
     expect(await join(ben, "not-a-uuid")).toEqual({ ok: false, error: "not found" });
     expect((await join(ben, P1)).ok).toBe(true);
+  });
+
+  it("says which version of each drawing is saved, and joins all the same when it cannot tell", async () => {
+    const ana = open("ana");
+    await connected(ana);
+    expect((await join(ana, P1)).versions).toEqual({ railway: 7, depots: 2 });
+    const other = await join(ana, P2);
+    expect(other.ok).toBe(true);
+    expect(other.versions).toBeUndefined();
   });
 
   it("tells each person who is there, where they are, and when they leave", async () => {

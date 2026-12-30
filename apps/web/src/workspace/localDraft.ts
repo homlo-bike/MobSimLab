@@ -1,4 +1,5 @@
 import type { DrawingKind } from "../projects/drawings";
+import { timeoutSignal } from "../session/api";
 
 /** An unsaved drawing kept on this device, with the server version it was based on. */
 export interface LocalDraft {
@@ -56,6 +57,55 @@ export interface DraftStore {
    * has held it for 5 s.
    */
   exclusive<T>(projectId: string, fn: () => Promise<T>): Promise<T>;
+  /**
+   * Purpose: take over what was kept for a project before drafts belonged to an account (userDrafts only). Nobody
+   * can tell whose it was, so it is never saved by itself: it becomes dropped changes, to bring back by hand.
+   */
+  adoptUnowned?(projectId: string): Promise<void>;
+}
+
+/**
+ * Purpose: the part of a draft store that belongs to one account, so on a shared computer nobody's unsaved changes
+ * come back, or are saved, under the next person's name. Inputs: the device's store and the account's id. Output: a
+ * store that keeps everything under the account and the project; the other accounts' drafts stay where they are
+ * until their person signs in again.
+ */
+export function userDrafts(store: DraftStore, userId: string): DraftStore {
+  const own = (projectId: string) => `${userId}:${projectId}`;
+  return {
+    get tab() {
+      return store.tab;
+    },
+    list: (p) => store.list(own(p)),
+    put: (p, d) => store.put(own(p), d),
+    remove: (p, kind, tab) => store.remove(own(p), kind, tab),
+    enter: (p) => store.enter(own(p)),
+    openTabs: (p) => store.openTabs(own(p)),
+    discarded: (p) => store.discarded(own(p)),
+    putDiscarded: (p, d) => store.putDiscarded(own(p), d),
+    removeDiscarded: (p, d) => store.removeDiscarded(own(p), d),
+    exclusive: (p, fn) => store.exclusive(own(p), fn),
+    adoptUnowned: (p) =>
+      store.exclusive(p, async () => {
+        const [drafts, dropped, open] = await Promise.all([
+          store.list(p),
+          store.discarded(p),
+          store.openTabs(p),
+        ]);
+        const now = Date.now();
+        for (const d of drafts) {
+          // A tab still open on the version of the app before this one keeps its own.
+          if (d.tab && d.tab !== store.tab && open?.has(d.tab)) continue;
+          if (now - d.at <= DRAFT_MAX_AGE_MS)
+            await store.putDiscarded(own(p), { kind: d.kind, doc: d.doc, at: d.at, keptAt: now, left: true });
+          await store.remove(p, d.kind, d.tab);
+        }
+        for (const d of dropped) {
+          await store.putDiscarded(own(p), d);
+          await store.removeDiscarded(p, d);
+        }
+      }),
+  };
 }
 
 const DB = "mobsimlab-drafts";
@@ -108,14 +158,6 @@ function storeTabId(tab: string): void {
   } catch {
     // A tab that cannot keep its id gets a new one on reload; its drafts are then taken over as a closed tab's.
   }
-}
-
-/** Purpose: a signal that aborts after `ms` (AbortSignal.timeout, or a timer where the browser lacks it). */
-function timeoutSignal(ms: number): AbortSignal {
-  if (typeof AbortSignal.timeout === "function") return AbortSignal.timeout(ms);
-  const c = new AbortController();
-  setTimeout(() => c.abort(new DOMException("Timed out", "TimeoutError")), ms);
-  return c.signal;
 }
 
 /** What this page needs of the browser's Web Locks. */

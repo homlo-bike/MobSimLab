@@ -1,4 +1,4 @@
-import { get } from "../session/api";
+import { get, timeoutSignal } from "../session/api";
 import { withApiMsg } from "../i18n/engine";
 
 /** What a project keeps drawings of (apps/api/src/projects/drawings.ts). */
@@ -89,19 +89,44 @@ export class DrawingSaveError extends Error {
 
 const path = (projectId: string) => `/api/projects/${encodeURIComponent(projectId)}/drawings`;
 
-/** Purpose: every drawing saved in a project, by kind, or only the one of `kind`. Kinds never saved are absent. */
+/** A load of a project's drawings that has not finished by then counts as failed, ms. */
+export const LOAD_TIMEOUT_MS = 120_000;
+/** A save that has no answer by then counts as failed, ms, on top of the time a slow connection needs to send it. */
+const SAVE_TIMEOUT_MS = 60_000;
+/** The slowest upload a save still waits for, bytes per ms (32 kB/s), so a large railway on a poor line gets through. */
+const SLOWEST_BYTES_PER_MS = 32;
+
+/**
+ * Purpose: how long a save may take before it counts as failed. Input: the length of its JSON text. Output: ms.
+ * A connection that died without saying so (the computer slept, the network changed) never answers.
+ */
+export const saveTimeoutMs = (length: number) => SAVE_TIMEOUT_MS + Math.ceil(length / SLOWEST_BYTES_PER_MS);
+
+/**
+ * Purpose: every drawing saved in a project, by kind, or only the one of `kind`. Kinds never saved are absent.
+ * Throws when the server refuses or has not answered in LOAD_TIMEOUT_MS.
+ */
 export async function loadDrawings(
   projectId: string,
   kind?: DrawingKind,
 ): Promise<Partial<Record<DrawingKind, Drawing>>> {
   const q = kind ? `?kind=${encodeURIComponent(kind)}` : "";
-  const r = await get<{ drawings?: Partial<Record<DrawingKind, Drawing>> }>(`${path(projectId)}${q}`);
-  return r.drawings ?? {};
+  const signal = timeoutSignal(LOAD_TIMEOUT_MS);
+  try {
+    const r = await get<{ drawings?: Partial<Record<DrawingKind, Drawing>> }>(
+      `${path(projectId)}${q}`,
+      signal,
+    );
+    return r.drawings ?? {};
+  } catch (err) {
+    throw signal.aborted ? new Error("no connection to the server") : err;
+  }
 }
 
 /**
  * Purpose: save one drawing. Inputs: the whole document and the version it was based on (null if none was
- * saved yet). Output: the saved drawing. Throws DrawingConflict on 409 and DrawingSaveError otherwise.
+ * saved yet). Output: the saved drawing. Throws DrawingConflict on 409 and DrawingSaveError otherwise; a save the
+ * server did not answer in time (saveTimeoutMs) can be tried again, although the server may have taken it.
  */
 export async function saveDrawing<T>(
   csrf: string,
@@ -110,18 +135,26 @@ export async function saveDrawing<T>(
   doc: T,
   baseVersion: number | null,
 ): Promise<Drawing<T>> {
+  const text = JSON.stringify({ doc, baseVersion });
   let res: Response;
   try {
     res = await fetch(`${path(projectId)}/${kind}`, {
       method: "PUT",
       credentials: "same-origin",
       headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
-      body: JSON.stringify({ doc, baseVersion }),
+      body: text,
+      signal: timeoutSignal(saveTimeoutMs(text.length)),
     });
   } catch {
     throw new DrawingSaveError("no connection to the server", true);
   }
-  const body = (await res.json().catch(() => ({}))) as {
+  const body = (await res.json().catch((err: unknown) => {
+    // An answer cut short (the connection dropped, or the time ran out) says nothing of the save: try again. One
+    // that is not JSON is a proxy's error page, judged by its status below.
+    if (res.ok && !(err instanceof SyntaxError))
+      throw new DrawingSaveError("no connection to the server", true);
+    return {};
+  })) as {
     drawing?: Drawing<T>;
     current?: Drawing | null;
     message?: string | string[];

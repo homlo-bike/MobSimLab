@@ -121,12 +121,25 @@ export function backgroundHeaders(): { headers?: Record<string, string> } {
   return personActive() ? {} : { headers: { [BACKGROUND_HEADER]: "1" } };
 }
 
+/** Purpose: a signal that aborts after `ms` (AbortSignal.timeout, or a timer where the browser lacks it). */
+export function timeoutSignal(ms: number): AbortSignal {
+  if (typeof AbortSignal.timeout === "function") return AbortSignal.timeout(ms);
+  const c = new AbortController();
+  setTimeout(() => c.abort(new DOMException("Timed out", "TimeoutError")), ms);
+  return c.signal;
+}
+
 /**
  * Purpose: GET a JSON resource with the session cookie. While the person is away from the page (`personActive`),
  * the request is marked as the page's own, so polls do not keep the session alive.
+ * Inputs: the path and a signal that cancels the request. Output: the parsed JSON response.
  */
-export async function get<T>(path: string): Promise<T> {
-  const res = await fetch(path, { credentials: "same-origin", ...backgroundHeaders() });
+export async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(path, {
+    credentials: "same-origin",
+    ...backgroundHeaders(),
+    ...(signal ? { signal } : {}),
+  });
   if (!res.ok) throw await apiError(res, `GET ${path}`);
   return (await res.json()) as T;
 }
