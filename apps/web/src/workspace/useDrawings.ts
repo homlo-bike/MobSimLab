@@ -153,6 +153,8 @@ function withoutThumb(doc: unknown): unknown {
 const STEP_JOIN_MS = 1000;
 /** After an undo or redo the tool opens again from the drawing; what it sends back meanwhile is not a new step, ms. */
 const SETTLE_MS = 1500;
+/** A window that is seen loads others' saves at most this often; the latest of a burst loads once. */
+export const REMOTE_EVERY_MS = 10_000;
 const MAX_STEPS = 100;
 
 /** Wait after the last change before saving, ms. */
@@ -238,6 +240,11 @@ export function useDrawings(
   // changing (a track half drawn, a drag), which load once the tool lets go.
   const newer = useRef(new Map<DrawingKind, { version: number; by: string | null }>());
   const held = useRef(new Set<DrawingKind>());
+  // When each kind last loaded someone else's save, and the timer that loads the latest one once it may again.
+  const remoteAt = useRef(new Map<DrawingKind, number>());
+  const remoteWait = useRef(new Map<DrawingKind, ReturnType<typeof setTimeout>>());
+  // When the person last used this window (pointer, keys, wheel, or showing it); 0 until then.
+  const activeAt = useRef(0);
   const pressed = useRef(false);
   const [changed, setChanged] = useState<RemoteChange | null>(null);
   // Kinds whose last draft the device refused to keep.
@@ -473,6 +480,32 @@ export function useDrawings(
     }
     if (e && (e.dirty || e.inFlight || e.clash !== undefined)) return;
     if (held.current.has(kind) || pressed.current) return;
+    // A window nobody sees loads nobody's saves: the latest loads once when it is shown again (below). A tab left
+    // open in the background on a project agents were editing downloaded and rebuilt the whole railway after each
+    // of their saves, many a minute, for two days (Webtop, 30 Dec: about 175% of a core for two Chrome tabs).
+    if (document.visibilityState === "hidden") return;
+    // One that is seen but left alone loads others' saves at most every REMOTE_EVERY_MS: the latest of a burst
+    // loads once. While the person uses the window (or has just come back to it) each save loads at once, so an
+    // edit never starts from a drawing that is behind, which would only end in a refused save and the clash banner.
+    const now = Date.now();
+    const since = now - (remoteAt.current.get(kind) ?? 0);
+    if (now - activeAt.current > REMOTE_EVERY_MS && since < REMOTE_EVERY_MS) {
+      if (!remoteWait.current.has(kind))
+        remoteWait.current.set(
+          kind,
+          setTimeout(() => {
+            remoteWait.current.delete(kind);
+            loadRemoteRef.current(kind);
+          }, REMOTE_EVERY_MS - since),
+        );
+      return;
+    }
+    const waiting = remoteWait.current.get(kind);
+    if (waiting !== undefined) {
+      clearTimeout(waiting);
+      remoteWait.current.delete(kind);
+    }
+    remoteAt.current.set(kind, now);
     const mine = session.current;
     const { api: client, projectId: pid } = live.current;
     void client.drawings(pid, kind).then(
@@ -506,6 +539,31 @@ export function useDrawings(
   };
   const loadRemoteRef = useRef(loadRemote);
   loadRemoteRef.current = loadRemote;
+
+  // Shown again, or used again after being left alone: the latest of the saves others made meanwhile loads at
+  // once, for each drawing, before the person can change anything.
+  useEffect(() => {
+    const active = () => {
+      const idle = Date.now() - activeAt.current > REMOTE_EVERY_MS;
+      activeAt.current = Date.now();
+      if (idle) for (const k of newer.current.keys()) loadRemoteRef.current(k);
+    };
+    const shown = () => {
+      if (document.visibilityState === "hidden") return;
+      activeAt.current = 0;
+      active();
+    };
+    const events = ["pointerdown", "pointermove", "keydown", "wheel", "focus"] as const;
+    for (const e of events) window.addEventListener(e, active, { capture: true, passive: true });
+    document.addEventListener("visibilitychange", shown);
+    const waits = remoteWait.current;
+    return () => {
+      for (const e of events) window.removeEventListener(e, active, { capture: true });
+      document.removeEventListener("visibilitychange", shown);
+      for (const t of waits.values()) clearTimeout(t);
+      waits.clear();
+    };
+  }, []);
 
   // A drag on the map or a panel is never cut short by someone else's change: it loads once the button is up.
   // A button let go outside the window sends no pointerup here, which left the window loading nobody's saves
