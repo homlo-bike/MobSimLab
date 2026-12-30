@@ -123,12 +123,13 @@ import { type WaterApi } from "./exports";
 export async function railwayEdit(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
-  ask: RailEditAsk & StageAsk,
+  ask: RailEditAsk & StageAsk & { check?: boolean },
   api: Pick<CostApi, "heights"> & Partial<RailAreaApi & TerrainTilesApi>,
 ): Promise<RailEditDone & Pick<StageDone, "versions">> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
-  const { scenario, scenarios, ...change } = ask;
+  // check: also compare the railway's checks before and after the change (a dry run of apply_rail_changes).
+  const { scenario, scenarios, check, ...change } = ask;
   // In a stage, the tool works on what that scenario shows, and the change is merged into the whole railway.
   const where = stageOf(docs.scenarios, { scenario, scenarios });
   const full = (docs.railway ?? null) as Network | null;
@@ -141,6 +142,8 @@ export async function railwayEdit(
         change as RailEditAsk,
         railHeights(api),
         api.railArea ? () => api.railArea!() : undefined,
+        undefined,
+        { check: check === true },
       ),
     ),
   );
