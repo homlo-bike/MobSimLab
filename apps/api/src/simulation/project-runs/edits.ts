@@ -79,6 +79,8 @@ export interface RailwayDone {
   findings: { severity: string; text: string; element: number | null; at: [number, number] | null }[];
   line_problems: { line: string; problem: string }[];
   terrain: string | null;
+  /** Why some street tiles did not load, so level crossings may be missing there; absent when they all did. */
+  streets?: string | null;
   /** Set when the findings were cut to the first 60: the summary still counts them all. */
   truncated?: boolean;
   /** Every track a take-over made, when it made several. */
@@ -923,6 +925,7 @@ export class ProjectRunsEdits {
         findings: done.findings,
         line_problems: done.line_problems,
         terrain: done.terrain,
+        ...(done.streets ? { streets: done.streets } : {}),
         ...(done.check ? { check: done.check } : {}),
       };
     // A change that changes nothing saves no new version: a join with no ends to join saved one each time, and
@@ -947,6 +950,7 @@ export class ProjectRunsEdits {
       findings: done.findings,
       line_problems: done.line_problems,
       terrain: done.terrain,
+      ...(done.streets ? { streets: done.streets } : {}),
     };
   }
 

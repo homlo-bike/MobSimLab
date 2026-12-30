@@ -293,4 +293,24 @@ describe.skipIf(!projectRunsBuilt())("the noise map an agent works out", () => {
       ),
     ).rejects.toThrow(/no scenario nope/);
   });
+
+  it("keeps the scenarios of a ferry or cable car line it changes", async () => {
+    const set = (saved: Done["doc"], ask: Record<string, unknown>) =>
+      buildInThread<Done>("pluginLineEdit", [docs(saved), [], ask], data([]));
+    for (const ask of [
+      {
+        action: "set_cable_car",
+        tool: "cable-car",
+        terrain: false,
+        stations: [{ lonlat: [8.5, 47.37] }, { lonlat: [8.51, 47.375] }],
+      },
+      { action: "set_ferry", tool: "ferry", piers: [{ lonlat: [8.55, 47.33] }, { lonlat: [8.56, 47.34] }] },
+    ]) {
+      const first = await set(null, ask);
+      const [key, line] = Object.entries(first.doc!.tools)[0]!;
+      const staged = { tools: { [key]: { ...line, scenarios: ["stage-2"] } } };
+      const changed = await set(staged, { action: ask.action, tool: ask.tool, name: "Renamed" });
+      expect(changed.doc!.tools[key]).toMatchObject({ scenarios: ["stage-2"] });
+    }
+  });
 });

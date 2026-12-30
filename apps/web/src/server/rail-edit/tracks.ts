@@ -30,7 +30,12 @@ import {
 } from "../../features/railways/merges";
 import { needsPins, pinSwitches } from "../../features/railways/switchPins";
 import { lineKey, takeOver } from "../../features/railways/takeover";
-import { freeTrackEnds, joinAtFreeEnds, tracksMeetingAt } from "../../features/railways/trackEnds";
+import {
+  withTrackCount,
+  freeTrackEnds,
+  joinAtFreeEnds,
+  tracksMeetingAt,
+} from "../../features/railways/trackEnds";
 import { MAX_TIDY_M, tidyTrack } from "../../features/railways/tidyPoints";
 import type { Anchor, Pi, RailView, Track, Yard } from "../../features/railways/types";
 import type { RailEditAsk, TrackEndAsk } from "../railEdit";
@@ -320,15 +325,23 @@ export function changeTrackChange(ch: Change, ask: Extract<RailEditAsk, { action
   };
   // A single track has nothing to merge: its merges go, the tracks from their legs ending where they were.
   if (ask.tracks === 1 && old.tracks === 2) ch.doc = withoutMerges(ch.doc, ask.track);
-  const start = rejoin(old.start, ask.start_station_tracks, "start");
-  const finish = rejoin(old.end, ask.end_station_tracks, "end");
-  ch.doc = update(ch.doc, "tracks", ask.track, (t) => ({
-    ...withConstruction(setProps(t, pickKeys(ask, TRACK_KEYS) as Partial<Track>), ask.construction),
-    ...(ask.via ? { points: points(ch, ask.via, ask.level ?? old.level) } : {}),
-    ...(corners ? { points: corners } : {}),
-    start,
-    end: finish,
-  }));
+  // A new number of tracks refits the station ends to connections of that number, as the track inspector does.
+  const recount = ask.tracks !== undefined && ask.tracks !== old.tracks;
+  const refit = recount ? withTrackCount(old, ask.tracks!, ch.e.build(ch.doc, null).connections) : old;
+  const start = ask.start_station_tracks ? rejoin(old.start, ask.start_station_tracks, "start") : refit.start;
+  const finish = ask.end_station_tracks ? rejoin(old.end, ask.end_station_tracks, "end") : refit.end;
+  ch.doc = update(ch.doc, "tracks", ask.track, (t) => {
+    const out = {
+      ...withConstruction(setProps(t, pickKeys(ask, TRACK_KEYS) as Partial<Track>), ask.construction),
+      ...(ask.via ? { points: points(ch, ask.via, ask.level ?? old.level) } : {}),
+      ...(corners ? { points: corners } : {}),
+      start,
+      end: finish,
+    };
+    // A single track has no single-track stretches.
+    if (recount && ask.tracks === 1) delete out.single;
+    return out;
+  });
   if (ask.tidy_m !== undefined) {
     if (!(ask.tidy_m > 0 && ask.tidy_m <= MAX_TIDY_M))
       throw new Error(`tidy_m must be more than 0 and at most ${MAX_TIDY_M}`);
@@ -362,6 +375,10 @@ export function removeChange(ch: Change, ask: Extract<RailEditAsk, { action: "re
 /** Purpose: make or change a yard of storage tracks. Side effects: sets the change's railway and the yard made. */
 export function setYardChange(ch: Change, ask: Extract<RailEditAsk, { action: "set_yard" }>): void {
   const yards = ch.doc.yards ?? [];
+  if (ask.yard !== undefined && ask.tracks && !ask.tracks.length)
+    throw new Error(
+      "tracks is empty: leave tracks out to keep the yard's tracks, or use remove_yard to remove the yard",
+    );
   for (const id of ask.tracks ?? []) {
     const t = track(ch, id);
     if (t.use !== "storage")
@@ -406,6 +423,10 @@ export function acceptFindingChange(
   ask: Extract<RailEditAsk, { action: "accept_finding" }>,
 ): void {
   if (!ask.reason.trim()) throw new Error("say why the finding is accepted");
+  if (!findingTarget(ch.doc)(ask.finding)) {
+    const what = ask.finding.kind === "switch" ? "switch" : "track";
+    throw new Error(`the railway has no ${what} ${ask.finding.track}; nothing was accepted`);
+  }
   ch.doc = acceptFinding(ch.doc, ask.finding, ask.reason.trim());
 }
 

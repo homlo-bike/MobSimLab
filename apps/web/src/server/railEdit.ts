@@ -7,7 +7,7 @@
 import { needsPins, pinSwitches } from "../features/railways/switchPins";
 import { tNow } from "../i18n/i18n";
 import { engineTextNow, type EngineText } from "../i18n/engine";
-import { emptyNetwork, rememberIds } from "../features/railways/doc";
+import { emptyNetwork, rememberIds, kindOf } from "../features/railways/doc";
 import type { JoinMade } from "../features/railways/joinEnds";
 import { loadRailEngine, loadRailEngineUnmapped } from "../features/railways/engine";
 import { trainsFor } from "../features/railways/serviceLines";
@@ -354,6 +354,8 @@ export interface RailEditDone {
   line_problems: { line: string; problem: string }[];
   /** Why the ground heights did not load, or null: gradients and levels are then checked without them. */
   terrain: string | null;
+  /** Why some street tiles did not load, so level crossings may be missing there; left out when they all did. */
+  streets?: string | null;
   /** Every track a take-over made, or every track between the turnouts of a crossover ladder, when it made several. */
   made_ids?: number[];
   /** Keys a take-over was given that no line on offer has (taken over since they were listed): left out. */
@@ -482,7 +484,7 @@ export async function railwayChange(
   heights: HeightsSource,
   railArea?: () => Promise<RailArea | null>,
   clock: () => number = Date.now,
-  opts: { check?: boolean } = {},
+  opts: { check?: boolean; streetTile?: StreetTileFetcher } = {},
 ): Promise<RailEditDone> {
   const began = clock();
   // Its builds draw no map: the change reads the view's lists and findings only (SYR-B10).
@@ -542,13 +544,15 @@ export async function railwayChange(
     let viewBefore: RailView | null = null;
     let checkMs = 0;
     if (!movesNothing && !pinsItself && needsPins(doc)) {
-      viewBefore = (await buildIt(e, doc, heights)).view;
+      viewBefore = (await buildIt(e, doc, heights, opts.streetTile)).view;
       doc = pinSwitches(doc, viewBefore);
-    } else if (opts.check && hasRailway) {
+    } else if (hasRailway && (opts.check || (opts.streetTile && namesGeneratedSignal(doc, ask)))) {
+      // A generated signal is named by its id, which depends on the streets (level crossings): build with them
+      // first, so the change sees the signals check_railway listed.
       // The build for the check counts against the batch's time like any other (the worker's 5-minute limit
       // covers the whole call); a batch it stops says so.
       const from = clock();
-      viewBefore = (await buildIt(e, doc, heights)).view;
+      viewBefore = (await buildIt(e, doc, heights, opts.streetTile)).view;
       checkMs = clock() - from;
     }
     if (!hasRailway) viewBefore = null;
@@ -603,7 +607,7 @@ export async function railwayChange(
     } else await applyChange(ch, ask);
     const { made, madeIds, skipped, joinMade, tidied } = ch;
     doc = rememberIds(before, ch.doc);
-    const { view, terrain } = await buildIt(e, doc, heights);
+    const { view, terrain, streets } = await buildIt(e, doc, heights, opts.streetTile);
     // Switches the change placed or moved pinned where they were built, and pinned ones at the chainage a
     // reshaped track gives them now, so the saved chainages match the build.
     doc = pinSwitches(doc, view);
@@ -612,6 +616,7 @@ export async function railwayChange(
     const out = done(doc, view, terrain, made, changed ? unreachable(e, doc, changed) : []);
     return {
       ...out,
+      ...(streets ? { streets } : {}),
       ...(madeIds && madeIds.length > 1 ? { made_ids: madeIds } : {}),
       ...(skipped.length ? { skipped } : {}),
       ...(joinMade ? { joined: joinMade } : {}),
@@ -622,6 +627,16 @@ export async function railwayChange(
   } finally {
     e.dispose();
   }
+}
+
+/** Whether a change names a signal the engine placed: one that is not in the document. */
+function namesGeneratedSignal(doc: Network, ask: RailEditAsk): boolean {
+  const asks = ask.action === "batch" ? ask.changes : [ask];
+  return asks.some(
+    (a) =>
+      (a.action === "change_signal" && !doc.signals?.some((s) => s.id === a.signal)) ||
+      (a.action === "remove" && !kindOf(doc, a.id)),
+  );
 }
 
 /**
@@ -936,7 +951,8 @@ export async function railwayPublishing(
     throw new Error("the railway has no tracks or no service lines to publish");
   const cal = calendarFrom(prefs);
   const values = prefs?.values;
-  const e = naming(await loadRailEngine());
+  // Publishing reads no map layer.
+  const e = naming(await loadRailEngineUnmapped());
   const out: RailPublishDone = { timetable: null, error: null, lines: [], checks: [], days: [] };
   try {
     e.build(railway, null);

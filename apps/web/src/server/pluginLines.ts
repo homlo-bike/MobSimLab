@@ -235,6 +235,15 @@ function lineKeyOf(tools: Record<string, SavedPluginLine>, tool: PluginTool, lin
   return { key: line, fresh: false, count: keys.length };
 }
 
+/**
+ * Purpose: a rebuilt line with the scenarios the saved one belongs to: without them a line of another scenario
+ * would move to the base scenario. Only the line's Scenarios setting changes them.
+ */
+function inSameScenarios(old: SavedPluginLine | undefined, line: SavedPluginLine): SavedPluginLine {
+  const { scenarios } = (old ?? {}) as { scenarios?: string[] };
+  return scenarios ? ({ ...line, scenarios } as SavedPluginLine) : line;
+}
+
 /** Purpose: the stops of the tool's other lines, which a new stop within SHARED_STOP_M becomes. */
 function otherStops(tools: Record<string, SavedPluginLine>, tool: PluginTool, key: string) {
   return toolLineKeys(tools, tool.id)
@@ -595,7 +604,7 @@ export async function pluginLineChange(
     if (cur?.cabinId && cur.system === doc.system) doc.cabinId = cur.cabinId;
     const built = await buildSpan(doc, fns, notes);
     const line = spanSaved(doc, built.view, built.system, mode.colour ?? SPAN_COLOR, key);
-    all[key] = line;
+    all[key] = inSameScenarios(all[key], line);
     return { doc: { tools: all }, line: spanOut(key, tool.id, doc, built), notes };
   }
 
@@ -666,6 +675,6 @@ export async function pluginLineChange(
   // Keep the catalogue vessel the planner picked while the line keeps its vessel type.
   if (cur?.vesselId && cur.vessel === doc.vessel) doc.vesselId = cur.vesselId;
   const built = await buildWater(doc, fns, notes);
-  all[key] = waterSaved(doc, built.view, mode.colour ?? WATER_COLOR, key);
+  all[key] = inSameScenarios(all[key], waterSaved(doc, built.view, mode.colour ?? WATER_COLOR, key));
   return { doc: { tools: all }, line: waterOut(key, tool.id, doc, built), notes };
 }

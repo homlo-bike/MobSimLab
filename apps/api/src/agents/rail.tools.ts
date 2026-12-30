@@ -943,6 +943,9 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         ...(r.truncated ? { findings_truncated: true } : {}),
         line_problems: r.line_problems,
         ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
+        ...(r.streets
+          ? { streets: `checked without some streets, so level crossings may be missing: ${r.streets}` }
+          : {}),
         note:
           "Not saved: a dry run. The changes were made on the railway as saved now and built by the railway tool's " +
           "engine; check compares its Checks before and after them (errors and warnings, the rules whose count " +
@@ -990,9 +993,12 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       ...(r.truncated ? { findings_truncated: true } : {}),
       line_problems: r.line_problems,
       ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
+      ...(r.streets
+        ? { streets: `checked without some streets, so level crossings may be missing: ${r.streets}` }
+        : {}),
       note: r.unchanged
-        ? "Built by the railway tool's engine; findings are its Checks, errors first, without the level crossings with streets (check_railway gives those). Nothing changed, so nothing was saved."
-        : "Saved and built by the railway tool's engine; findings are its Checks, errors first, without the level crossings with streets (check_railway gives those). Everyone with the project open sees the change; it is in the project's audit trail.",
+        ? "Built by the railway tool's engine; findings are its Checks, errors first. Nothing changed, so nothing was saved."
+        : "Saved and built by the railway tool's engine; findings are its Checks, errors first. Everyone with the project open sees the change; it is in the project's audit trail.",
     };
   };
   /** The arguments of a tool without the project and version, as the change the bundle takes. */

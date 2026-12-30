@@ -117,6 +117,19 @@ export interface DepotEditDone {
 const round = (v: number, d = 7) => Math.round(v * 10 ** d) / 10 ** d;
 const pt = (p: LonLat): LonLat => [round(p[0]), round(p[1])];
 
+/** The largest depot an agent may draw or lay out, m² (the same as area_m2): the engine's time grows with it. */
+export const MAX_AGENT_DEPOT_M2 = 1_000_000;
+
+/** Purpose: refuse an outline too large to lay out, before the engine is called. */
+function checkArea(ring: LonLat[]): void {
+  const area = ringArea(ring);
+  if (!(area <= MAX_AGENT_DEPOT_M2))
+    throw new Error(
+      `the outline covers ${Math.round(area).toLocaleString("en-US")} m²; a depot laid out here is at most ` +
+        `${MAX_AGENT_DEPOT_M2.toLocaleString("en-US")} m² (check the coordinates)`,
+    );
+}
+
 /** Purpose: an outline as the tool keeps it: open (no repeated last point), at least three corners. */
 function openRing(ring: readonly LonLat[]): LonLat[] {
   const r = ring.map(pt);
@@ -294,7 +307,9 @@ export function depotChange(
   }
   let shaped = false;
   if (ask.outline) {
-    d = withOutline(d, openRing(ask.outline));
+    const ring = openRing(ask.outline);
+    checkArea(ring);
+    d = withOutline(d, ring);
     shaped = true;
   }
   if (ask.area_m2 !== undefined) {
@@ -324,6 +339,7 @@ export function depotChange(
   let layoutIssues: { severity: string; message: string }[] | undefined;
   if (layout === "clear") d = { ...d, layout: null };
   else if (layout === "auto") {
+    checkArea(d.boundary);
     if (!d.gates.length)
       throw new Error("a depot needs at least one gate before Auto layout; give gates, or layout keep");
     const g = fns.generate({ ...depotInput(d, lines, prefs?.values), layout: null });

@@ -47,11 +47,18 @@ export function tileSpan(
  * Purpose: tiles covering a view, nearest to the centre first.
  * Inputs: bounds `[west, south, east, north]`. Output: `[x, y]` pairs, at most MAX_TILES_PER_VIEW.
  */
-export function tilesFor([w, s, e, n]: [number, number, number, number]): [number, number][] {
-  const [x0, x1, y0, y1] = [tileX(w), tileX(e), tileY(n), tileY(s)];
+export function tilesFor(bounds: [number, number, number, number]): [number, number][] {
+  const { range, count } = tileSpan(bounds);
+  if (!count) return [];
+  const [x0, x1, y0, y1] = range;
   const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
+  // Only the window around the centre is listed: the nearest tiles are all within it, and listing a whole
+  // zoomed-out view (millions of tiles) freezes the tab.
+  const r = MAX_TILES_PER_VIEW;
   const out: [number, number][] = [];
-  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) out.push([x, y]);
+  for (let x = Math.max(x0, Math.floor(cx) - r); x <= Math.min(x1, Math.ceil(cx) + r); x++)
+    for (let y = Math.max(y0, Math.floor(cy) - r); y <= Math.min(y1, Math.ceil(cy) + r); y++)
+      out.push([x, y]);
   out.sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy));
   return out.slice(0, MAX_TILES_PER_VIEW);
 }
