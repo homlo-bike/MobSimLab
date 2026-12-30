@@ -215,6 +215,11 @@ export function useRailPanelActions({
         { padding: 60, maxZoom: 16 },
       );
     },
+    viewBox: (): [number, number, number, number] | null => {
+      if (!map) return null;
+      const b = map.getBounds();
+      return [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+    },
     fit: () => {
       const b = view?.bbox;
       if (b && map) fitBox(map, b, { padding: 60 });
