@@ -57,6 +57,7 @@ export type FromThread =
 export const THREAD = `
 const { parentPort, workerData } = require("node:worker_threads");
 const { readFileSync } = require("node:fs");
+const { gunzipSync } = require("node:zlib");
 let next = 1;
 const asked = new Map();
 parentPort.on("message", (m) => {
@@ -89,7 +90,11 @@ const api = {
   profiles: call("profiles"),
   depths: call("depths"),
   populationGrid: call("populationGrid"),
-  streetTile: call("streetTile"),
+  // A tile the API keeps comes packed, and is unpacked here instead of on the API's thread.
+  streetTile: async (x, y) => {
+    const t = await call("streetTile")(x, y);
+    return t instanceof Uint8Array ? gunzipSync(t).toString("utf8") : t;
+  },
   railArea: call("railArea"),
 };
 // An engine comes compiled (a WebAssembly.Module shared with the API's thread) or as the path of its file.

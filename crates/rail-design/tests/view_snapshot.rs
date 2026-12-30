@@ -8,12 +8,13 @@ mod snapshot;
 
 use std::collections::BTreeMap;
 
-use rail_design::design::{build, build_with_terrain, Design};
+use rail_design::design::{build, build_geometry, build_with_terrain, Design};
 use rail_design::model::{
     AcceptKind, Accepted, Anchor, Changeover, ExistingTrack, Level, Network, Pi, StationEnd, Track,
 };
 use rail_design::sample::sample;
 use rail_design::terrain::{missing_tiles, Terrain};
+use rail_design::view::{track_lines_json, view, ViewCache};
 use rail_design::RailMode;
 
 /// Purpose: a straight single track between two free ends, of the network's own mode or `mode`.
@@ -171,4 +172,29 @@ fn an_empty_network() {
         "empty",
         &build(&Network::new(RailMode::Tram, [7.0, 50.9]), None),
     );
+}
+
+#[test]
+fn the_track_lines_of_a_geometry_build_are_those_of_the_whole_view() {
+    for mode in [RailMode::Tram, RailMode::RegionalRail] {
+        let net = sample(mode, 7.0, 50.9);
+        let geometry = build_geometry(
+            &net,
+            None,
+            &[],
+            &BTreeMap::new(),
+            &Default::default(),
+            &Terrain::default(),
+        );
+        let lines: serde_json::Value =
+            serde_json::from_str(&track_lines_json(&geometry, &mut ViewCache::default())).unwrap();
+        let whole = view(&build(&net, None));
+        let tracks = whole["tracks"].as_array().unwrap();
+        assert!(!tracks.is_empty());
+        let want: Vec<_> = tracks
+            .iter()
+            .map(|t| serde_json::json!({"id": t["id"], "centre": t["centre"]}))
+            .collect();
+        assert_eq!(lines, serde_json::json!({ "tracks": want }));
+    }
 }

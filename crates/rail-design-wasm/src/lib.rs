@@ -186,6 +186,29 @@ impl RailDesigner {
         Ok(self.build_design(doc, draft, false, true, true)?.json())
     }
 
+    /// Purpose: build only the geometry and return where the tracks lie, as JSON
+    /// (`rail_design::view::track_lines_json`): for a caller that loads the terrain and street tiles under a
+    /// railway before the build it wants. The server built the whole Syria railway with its checks once for
+    /// that on every call (SYR-B11). Side effects: the design is kept, so
+    /// [`RailDesigner::missing_terrain_tiles`] answers for it.
+    pub fn build_lines(&mut self, doc: &str) -> Result<String, JsError> {
+        self.refresh_lists();
+        let net: Network = serde_json::from_str(doc).map_err(js)?;
+        let d = build_geometry(
+            &net,
+            None,
+            &self.street_list,
+            &self.values,
+            &self.switch_choice,
+            &self.terrain,
+        );
+        let out = rail_design::view::track_lines_json(&d, &mut self.part_cache);
+        self.design = Some(d);
+        self.topology_json = OnceCell::new();
+        self.reach_model = OnceCell::new();
+        Ok(out)
+    }
+
     /// Purpose: [`RailDesigner::build`] of the geometry only, without the checks, terrain profiles,
     /// street running and level crossings (`rail_design::design::build_geometry`): what the editor
     /// shows while something is dragged or a track is drawn, followed by a full build.

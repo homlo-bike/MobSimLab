@@ -1,6 +1,6 @@
 import { sql } from "kysely";
 import type { Client } from "pg";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createDatabase, type Database } from "../src/db/database";
 import {
   FREED_GRACE_MS,
@@ -9,6 +9,7 @@ import {
   removeUnheldRows,
   tileChange,
 } from "../src/geodata/area-tiles";
+import { importsMissed, importsMoved, type ImportQueueHost } from "../src/geodata/queue";
 import { type AreaPolygon, ESTIMATE_ZOOM, tileBox, tileOf } from "../src/projects/area-polygons";
 import { testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
@@ -151,5 +152,46 @@ describe("map data tiles of an import", () => {
   it("removes the tiles with their import", async () => {
     await sql`DELETE FROM geo.import WHERE id = ${imp}`.execute(db);
     expect((await su.query(`SELECT count(*)::int AS n FROM geo.osm_tile`)).rows[0].n).toBe(0);
+  });
+
+  it("tells the readers when an import followed its area in another process, and not of its progress", async () => {
+    const changed: string[] = [];
+    const host = {
+      db,
+      moving: new Map(),
+      finished: new Map(),
+      changed: (id: string) => changed.push(id),
+      log: { warn: (m: string) => expect.unreachable(m) },
+    } as unknown as ImportQueueHost;
+    // Announced by the database; looked at a second later.
+    const announced = async () => {
+      importsMoved(host, project);
+      await vi.waitFor(() => expect(host.moving.size).toBe(0), 3_000);
+      await new Promise((r) => setTimeout(r, 100));
+      return changed.length;
+    };
+    // Finished an hour ago.
+    const old = (
+      await su.query(
+        `INSERT INTO geo.import (project_id, kind, method, status, bbox, buffer_km, source, finished_at)
+         VALUES ($1, 'osm', 'overpass', 'done', ARRAY[36, 33, 37, 34], 0, '{}', now() - interval '1 hour')
+         RETURNING id`,
+        [project],
+      )
+    ).rows[0].id as string;
+    expect(await announced()).toBe(1);
+    await sql`UPDATE geo.import SET progress = '{"step":"database"}'::jsonb WHERE id = ${old}`.execute(db);
+    expect(await announced()).toBe(1);
+    // What `followArea` records (osm-tiles.ts): the import and the time it finished stay.
+    await sql`
+      UPDATE geo.import SET stats = COALESCE(stats, '{}'::jsonb) || ${JSON.stringify({ followedAt: new Date().toISOString() })}::jsonb
+      WHERE id = ${old}`.execute(db);
+    expect(await announced()).toBe(2);
+    expect(await announced()).toBe(2);
+    // Also when the announcement itself was missed.
+    await importsMissed(host, new Date());
+    expect(changed).toEqual([project, project, project]);
+    await importsMissed(host, new Date(Date.now() + 3600_000));
+    expect(changed).toHaveLength(3);
   });
 });

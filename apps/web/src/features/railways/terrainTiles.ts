@@ -180,6 +180,9 @@ export async function loadAllTerrain(
   return { failed: null, added };
 }
 
+/** Engines that were given the tiles under a railway before their first whole build. */
+const tilesLoaded = new WeakSet<RailEngine>();
+
 /**
  * Purpose: build a railway with every terrain height it needs, before trains are planned on it; with `streets`,
  * also with the streets under it, so it has the level crossings the railway editor finds.
@@ -196,6 +199,26 @@ export async function buildWithTerrain(
   // Platforms checked against the trains of the service lines, as in the editor.
   railway = withLineTrains(railway);
   await addKeptTiles(engine, fetchHeights);
+  // The first build of an engine on the server is only to learn which tiles lie under the tracks, so it builds the
+  // geometry alone: built with its checks too, a dry run built the whole Syria railway three times (SYR-B11). A
+  // later build of the same engine has nearly all its tiles, so it builds at once.
+  if (typeof fetchHeights !== "function" && engine.buildLines && !tilesLoaded.has(engine)) {
+    const lines = engine.buildLines(railway);
+    const want = engine.missingTerrainTiles?.() ?? [];
+    if (want.length) {
+      const { failed } = await loadTerrainTiles(engine, want, fetchHeights);
+      if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
+    }
+    if (streets) {
+      const r = await addStreetsUnder(engine, lines, streets.fetch, streets.budgetMs);
+      if (r.failed) {
+        // Asked for again by the next build, not by this one: the time to wait for them is spent.
+        streets.failed?.(r.failed);
+        streets = undefined;
+      }
+    }
+    tilesLoaded.add(engine);
+  }
   let view = engine.build(railway, null);
   const { failed } = await loadAllTerrain(engine, () => (view = engine.build(railway, null)), fetchHeights);
   if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));

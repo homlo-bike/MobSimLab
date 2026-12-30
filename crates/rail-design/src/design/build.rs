@@ -128,11 +128,11 @@ pub(super) fn build_used(
             .unwrap_or(p.min_radius_m)
     };
     // Streets at ground level, for the room a curve at a street corner has (O80).
-    let corners =
-        crate::street_running::corner_streets(streets, &LocalTm::new(net.origin[0], net.origin[1]));
+    let on_ground =
+        crate::street::GroundStreets::new(streets, LocalTm::new(net.origin[0], net.origin[1]));
     let half_widths = |t: &Track, tm: RailMode, tp: &ModeParams, embedded: bool| {
         if embedded && tm.street_running() && !streets.is_empty() {
-            crate::street_running::corner_half_widths(t, tp, &corners)
+            crate::street_running::corner_half_widths(t, tp, &on_ground)
         } else {
             Vec::new()
         }
@@ -502,8 +502,8 @@ pub(super) fn build_used(
     crate::slip::check(&mut design);
     // Street running first: the street's speed limit caps the tram's speed, which the level
     // crossings' approach distances use.
-    crate::street_running::street_running(&mut design, streets);
-    crate::street::level_crossings(&mut design, streets);
+    crate::street_running::street_running(&mut design, &on_ground);
+    crate::street::level_crossings(&mut design, &on_ground);
     crate::terrain::profiles(&mut design, terrain);
     join_levels(&mut design);
     crate::signal::check(&mut design);

@@ -178,7 +178,7 @@ function fakes() {
     water: note("streets.water", async () => JSON.stringify({ areas: [] })),
     waterCrossings: note("streets.waterCrossings", async () => JSON.stringify({ crossings: [] })),
     railAreaWithImport: note("streets.railAreaWithImport", async () => ({ ways: [] })),
-    tile: note("streets.tile", async () => ({ streets: [] })),
+    keptTile: note("streets.keptTile", async () => ({ streets: [] })),
     buildingTile: note("streets.buildingTile", async () => JSON.stringify({ buildings: [{ id: 1 }] })),
     placeTile: note("streets.placeTile", async () => JSON.stringify({ places: [{ id: 2 }] })),
   };

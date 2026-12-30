@@ -14,8 +14,8 @@ use crate::alignment::{
 use crate::geom::{nearest, poly_cross, BBox, P2};
 use crate::model::{Bed, Level, Track, TrackUse};
 use crate::params::defaults;
-use crate::street::Street;
-use crate::street_running::{corner_half_widths, corner_streets, CornerStreets};
+use crate::street::{GroundStreets, Street};
+use crate::street_running::corner_half_widths;
 use serde::{Deserialize, Serialize};
 
 /// Farthest a corner point may move by default, m.
@@ -202,7 +202,7 @@ impl Design {
         // Each track once, in the order asked.
         let mut seen = std::collections::BTreeSet::new();
         ids.retain(|id| seen.insert(*id));
-        let corners = corner_streets(streets, &self.proj);
+        let corners = GroundStreets::new(streets, self.proj);
         let corners = (!streets.is_empty()).then_some(&corners);
         for id in ids {
             // Past the most one answer holds, a track is only looked at for whether it has a tight curve.
@@ -225,7 +225,7 @@ impl Design {
         id: u32,
         ask: &CornerMoveAsk,
         max_move: f64,
-        streets: Option<&CornerStreets>,
+        streets: Option<&GroundStreets>,
         full: bool,
     ) -> Result<Option<TrackCornerMoves>, String> {
         let t = self

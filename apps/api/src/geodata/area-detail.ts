@@ -20,7 +20,7 @@ const MAX_PROJECTS = 200;
  */
 @Injectable()
 export class AreaDetailService {
-  private readonly cache = new Map<string, { until: number } & AreaTileDetails>();
+  private readonly cache = new Map<string, { until: number; details: Promise<AreaTileDetails> }>();
 
   constructor(@Inject(DATABASE) private readonly db: Database) {}
 
@@ -45,7 +45,22 @@ export class AreaDetailService {
    */
   async tiles(projectId: string): Promise<AreaTileDetails> {
     const hit = this.cache.get(projectId);
-    if (hit && hit.until > Date.now()) return { main: hit.main, full: hit.full };
+    if (hit && hit.until > Date.now()) return hit.details;
+    // Kept while it is read too, so tiles asked for together read the area once: a railway build asks for 48
+    // street tiles at once, and each read and tiled the whole area whenever the minute was up (SYR-B11).
+    const details = this.read(projectId);
+    if (this.cache.size > MAX_PROJECTS) this.cache.clear();
+    const mine = { until: Date.now() + TTL_MS, details };
+    this.cache.set(projectId, mine);
+    // One that failed is read again by the next call.
+    details.catch(() => {
+      if (this.cache.get(projectId) === mine) this.cache.delete(projectId);
+    });
+    return details;
+  }
+
+  /** Purpose: `tiles` worked out from the project's saved area. */
+  private async read(projectId: string): Promise<AreaTileDetails> {
     const area = await projectArea(this.db, projectId);
     let details: AreaTileDetails = { main: null, full: new Set() };
     if (area && area.polygons.some((p) => p.detail === "main")) {
@@ -53,8 +68,6 @@ export class AreaDetailService {
       const keys = (d: AreaDetail) => new Set(all.filter((t) => t.detail === d).map((t) => `${t.x}/${t.y}`));
       details = { main: keys("main"), full: keys("full") };
     }
-    if (this.cache.size > MAX_PROJECTS) this.cache.clear();
-    this.cache.set(projectId, { until: Date.now() + TTL_MS, ...details });
     return details;
   }
 

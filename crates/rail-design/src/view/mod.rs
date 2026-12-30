@@ -76,7 +76,19 @@ struct Layers<'a> {
     geo: std::collections::HashMap<u32, (u64, u64)>,
 }
 
-impl Layers<'_> {
+impl<'a> Layers<'a> {
+    /// Purpose: layers with nothing drawn yet.
+    fn new(proj: crate::proj::LocalTm, cache: &'a mut ViewCache, checks_only: bool) -> Self {
+        Self {
+            proj,
+            out: vec![Vec::new(); LAYER_NAMES.len()],
+            cache,
+            checks_only,
+            recording: None,
+            params: Vec::new(),
+            geo: std::collections::HashMap::new(),
+        }
+    }
     fn ll(&self, p: P2) -> Value {
         let [lon, lat] = self.proj.to_lonlat(p);
         json!([(lon * 1e8).round() / 1e8, (lat * 1e8).round() / 1e8])
@@ -530,15 +542,7 @@ pub fn view_parts_checks(dz: &Design, cache: &mut ViewCache) -> ViewParts {
 /// Purpose: the view in parts, with every layer or only those of the checks (`checks_only`).
 fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
     cache.begin(dz.proj);
-    let mut ly = Layers {
-        proj: dz.proj,
-        out: vec![Vec::new(); LAYER_NAMES.len()],
-        cache,
-        checks_only,
-        recording: None,
-        params: Vec::new(),
-        geo: std::collections::HashMap::new(),
-    };
+    let mut ly = Layers::new(dz.proj, cache, checks_only);
     // The elements the geometry layers are drawn from: none when only the checks' layers are made.
     fn drawn<T>(checks_only: bool, all: &[T]) -> &[T] {
         if checks_only {
@@ -595,6 +599,26 @@ fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
         .map(|(k, fs)| (*k, fs))
         .collect();
     ViewParts { members, layers }
+}
+
+/// Purpose: only the tracks' centre lines of a design, as JSON text `{"tracks":[{"centre":[[lon, lat], ...],
+/// "id":n}, ...]}`, each as the whole view gives it: for a caller that needs to know where the tracks lie (the
+/// map tiles under them) before the build it wants.
+/// Side effects: `cache` afterwards holds the coordinates written.
+pub fn track_lines_json(dz: &Design, cache: &mut ViewCache) -> String {
+    cache.begin(dz.proj);
+    let mut ly = Layers::new(dz.proj, cache, true);
+    let mut out = String::from("{\"tracks\":[");
+    for (i, g) in dz.tracks.iter().enumerate() {
+        if i > 0 {
+            out.push(',');
+        }
+        out.push_str("{\"centre\":");
+        out.push_str(&ly.track_centre_text(&g.centre, g.length));
+        out.push_str(&format!(",\"id\":{}}}", g.id));
+    }
+    out.push_str("]}");
+    out
 }
 
 /// Purpose: the railway system a connection point belongs to.
