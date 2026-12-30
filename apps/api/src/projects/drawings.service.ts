@@ -119,6 +119,40 @@ export class ProjectDrawingsService {
   }
 
   /**
+   * Purpose: the project's own version of one part now and who saved it, without its document or size: cheap
+   * enough to ask every few seconds (wait_for_railway_change). An agent's open proposal does not count here.
+   * Output: null when the part was never saved.
+   */
+  async drawingHead(
+    actor: ProjectActor,
+    id: string,
+    kind: DrawingKind,
+  ): Promise<{ version: number; updatedAt: string; updatedBy: ProjectDrawing["updatedBy"] } | null> {
+    await this.core.load(actor, id, "read");
+    const r = await this.core.db
+      .selectFrom("project.drawing as d")
+      .leftJoin("iam.user as du", "du.id", "d.updated_by")
+      .leftJoin("project.drawing_version as dv", (j) =>
+        j
+          .onRef("dv.project_id", "=", "d.project_id")
+          .onRef("dv.kind", "=", "d.kind")
+          .onRef("dv.version", "=", "d.version"),
+      )
+      .select([
+        "d.version",
+        "d.updated_at",
+        "d.updated_by",
+        "du.display_name as updated_by_name",
+        "dv.agent_client",
+        "dv.agent_tool",
+      ])
+      .where("d.project_id", "=", id)
+      .where("d.kind", "=", kind)
+      .executeTakeFirst();
+    return r ? { version: r.version, updatedAt: r.updated_at.toISOString(), updatedBy: savedBy(r) } : null;
+  }
+
+  /**
    * Purpose: which drawings a project the caller may read has saved, without their documents: kind, version,
    * when and by whom last saved, and size of the document as JSON text. Kinds never saved are absent.
    */

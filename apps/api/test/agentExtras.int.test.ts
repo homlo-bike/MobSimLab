@@ -5,6 +5,7 @@ import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { NOT_PROPOSABLE, OTHER_PROJECT, READ_ONLY } from "../src/agents/agent-call";
 import { waitPoll } from "../src/agents/extras.tools";
+import { railwayPoll } from "../src/agents/wait.tools";
 import type { AppConfig } from "../src/config/env";
 import { type AppLogger, LOGGER } from "../src/logging/logger";
 import { ProjectsService } from "../src/projects/projects.service";
@@ -332,6 +333,48 @@ describe("agent connection settings", () => {
     });
     expect(unknown.error).toBe(true);
     expect(unknown.text).toContain("no such run");
+  });
+
+  it("sleeps until the railway is saved again (wait_for_railway_change)", async () => {
+    railwayPoll.everyMs = 100;
+    const pid = await project("Waiting for the railway");
+    const a = await agent([pid]);
+    const railway = (y: number) => ({
+      origin: [36.3, 33.5],
+      mode: "regional_rail",
+      stations: [
+        { id: 1, name: "A", x: 0, y: 0 },
+        { id: 2, name: "B", x: 0, y },
+      ],
+      tracks: [],
+      switches: [],
+    });
+    const put = (y: number, baseVersion: number | null) =>
+      as("alice").put(`/api/projects/${pid}/drawings/railway`, { doc: railway(y), baseVersion });
+    // Never saved: nothing changed by the timeout.
+    const none = await tool(a.token, "wait_for_railway_change", {
+      project_id: pid,
+      since_version: null,
+      timeout_s: 1,
+    });
+    expect(none.json.changed).toBe(false);
+    expect(none.json.railway).toEqual({ changed: false, version: null, since_version: null });
+    expect(none.json.chat).toMatchObject({ changed: false, new_messages: 0 });
+    expect((await put(1000, null)).status).toBe(200);
+    // A save while the agent waits answers at once, with who saved it.
+    const waiting = tool(a.token, "wait_for_railway_change", {
+      project_id: pid,
+      since_version: 1,
+      timeout_s: 30,
+    });
+    await new Promise((ok) => setTimeout(ok, 300));
+    expect((await put(2000, 1)).status).toBe(200);
+    const done = await waiting;
+    expect(done.error).toBe(false);
+    expect(done.json.changed).toBe(true);
+    expect(done.json.waited_s).toBeLessThan(10);
+    expect(done.json.railway).toMatchObject({ changed: true, version: 2, since_version: 1 });
+    expect(done.json.railway.saved_by).toBeTruthy();
   });
 
   it("keeps what an agent changed and undoes a whole session in one go", async () => {
