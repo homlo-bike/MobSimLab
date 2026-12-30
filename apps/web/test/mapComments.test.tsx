@@ -14,6 +14,7 @@ import {
 } from "../src/features/comments/MapComments";
 import { isOn, ownerOf } from "../src/map/layerStack";
 import { MAP_CURSOR, setMapCursor } from "../src/map/mapCursor";
+import { markBasemap } from "../src/map/mapLayers";
 import { projectElements } from "../src/workspace/PinnedLayers";
 
 afterEach(cleanup);
@@ -388,16 +389,31 @@ describe("pins on the Create tab, where an editor's tools take the taps", () => 
     document.body.append(box);
     const tool = vi.fn();
     canvas.addEventListener("click", tool);
-    // A pin stands at (50, 50) on the canvas.
-    const query = vi.fn((p: [number, number]) =>
-      Math.hypot(p[0] - 50, p[1] - 50) < 8 ? [{ properties: { type: "map-pin", id: "p1" } }] : [],
-    );
+    // A pin stands at (50, 50) on the canvas, under a basemap label; a station drawn above it can stand there.
+    const above: { layer: { id: string }; properties: Record<string, unknown> }[] = [];
+    const query = vi.fn((g: [number, number] | [[number, number], [number, number]]) => {
+      type P = [number, number];
+      const [lo, hi]: [P, P] = typeof g[0] === "number" ? [g as P, g as P] : (g as [P, P]);
+      const covers = lo[0] - 6 <= 50 && hi[0] + 6 >= 50 && lo[1] - 6 <= 50 && hi[1] + 6 >= 50;
+      return covers
+        ? [
+            { layer: { id: "station-names" }, properties: {} },
+            ...above,
+            { layer: { id: "cm-places-count" }, properties: { type: "map-pin", id: "p1" } },
+            { layer: { id: "cm-places" }, properties: { type: "map-pin", id: "p1" } },
+          ]
+        : [];
+    });
+    Object.assign(m.map, { getStyle: () => ({ sources: {}, layers: [{ id: "station-names" }] }) });
+    markBasemap(m.map);
     Object.assign(m.map, {
       getContainer: () => box,
       getCanvasContainer: () => canvas,
       queryRenderedFeatures: query,
     });
-    return { m, box, canvas, tool };
+    const dbl = vi.fn();
+    canvas.addEventListener("dblclick", dbl);
+    return { m, box, canvas, tool, dbl, above };
   }
   const heading = () => screen.queryByRole("heading", { name: "A bus shelter here?" });
 
@@ -442,6 +458,47 @@ describe("pins on the Create tab, where an editor's tools take the taps", () => 
     fireEvent.click(handle, { clientX: 50, clientY: 50 });
     expect(heading()).toBeNull();
     expect(tool).toHaveBeenCalledTimes(2);
+    box.remove();
+  });
+
+  it("leaves a pin under a station to the station, and keeps a double tap on a pin from the map", async () => {
+    const api = fakeApi([comment({})]);
+    const { m, canvas, tool, dbl, above, box } = editorMap();
+    render(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <MapComments map={m.map} visible toolsTakeTaps />
+      </CommentsProvider>,
+    );
+    await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
+    fireEvent.dblClick(canvas, { clientX: 50, clientY: 50 });
+    expect(dbl).not.toHaveBeenCalled();
+    above.push({ layer: { id: "rd-station" }, properties: { ref: 7 } });
+    fireEvent.pointerDown(canvas, { clientX: 50, clientY: 50 });
+    fireEvent.click(canvas, { clientX: 50, clientY: 50 });
+    expect(heading()).toBeNull();
+    expect(tool).toHaveBeenCalledTimes(1);
+    fireEvent.dblClick(canvas, { clientX: 50, clientY: 50 });
+    expect(dbl).toHaveBeenCalledTimes(1);
+    box.remove();
+  });
+
+  it("opens a pin a finger just misses, as far as the editors look for a finger", async () => {
+    const api = fakeApi([comment({})]);
+    const { m, canvas, tool, box } = editorMap();
+    render(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <MapComments map={m.map} visible toolsTakeTaps />
+      </CommentsProvider>,
+    );
+    await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
+    // A mouse 12 px away misses it.
+    fireEvent.pointerDown(canvas, { clientX: 62, clientY: 50, pointerType: "mouse" });
+    fireEvent.click(canvas, { clientX: 62, clientY: 50 });
+    expect(heading()).toBeNull();
+    fireEvent.pointerDown(canvas, { clientX: 62, clientY: 50, pointerType: "touch" });
+    fireEvent.click(canvas, { clientX: 62, clientY: 50 });
+    expect(heading()).toBeTruthy();
+    expect(tool).toHaveBeenCalledTimes(1);
     box.remove();
   });
 });
