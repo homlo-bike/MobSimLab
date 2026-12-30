@@ -595,6 +595,38 @@ fn lateness<'a>(runs: impl Iterator<Item = &'a RunStats>) -> (f64, f64) {
     (mean, (sq / n as f64 - mean * mean).max(0.0).sqrt())
 }
 
+/// Purpose: the problem an event of the kernel is, and the line that has it: the line of the run the train
+/// was on, as a train may serve several lines in a day.
+/// Inputs: the event and the plan's runs. Output: the line's index and the message; None for an event that
+/// is no problem of a line.
+fn event_problem(ev: &NetEvent, runs: &[rail_plan::PlannedRun]) -> Option<(usize, Msg)> {
+    match ev {
+        NetEvent::Overspeed { t, train, run, .. } => Some((
+            runs[*run].line,
+            msg!(
+                "rail.sim.overspeed_braking",
+                train = train.to_string(),
+                t = format!("{t:.0}")
+            ),
+        )),
+        NetEvent::HeldAtCrossing {
+            t,
+            train,
+            run,
+            crossing,
+        } => Some((
+            runs[*run].line,
+            msg!(
+                "rail.sim.held_at_crossing",
+                train = train.to_string(),
+                crossing = crossing.to_string(),
+                t = format!("{t:.0}")
+            ),
+        )),
+        NetEvent::Deadlock { .. } | NetEvent::Swapped { .. } => None,
+    }
+}
+
 /// Purpose: run the plan through the kernel, optionally with primary delays.
 /// Output: per line statistics and problems (events, kernel errors).
 fn run_kernel(
@@ -652,28 +684,8 @@ fn run_kernel(
         }
     }
     for ev in sim.events() {
-        let line_of = |train: usize| {
-            pl.runs
-                .iter()
-                .find(|r| r.vehicle == train)
-                .map(|r| r.line)
-                .unwrap_or(0)
-        };
-        match ev {
-            NetEvent::Overspeed { t, train, .. } => problems[line_of(*train)].push(msg!(
-                "rail.sim.overspeed_braking",
-                train = train.to_string(),
-                t = format!("{t:.0}")
-            )),
-            NetEvent::HeldAtCrossing { t, train, crossing } => {
-                problems[line_of(*train)].push(msg!(
-                    "rail.sim.held_at_crossing",
-                    train = train.to_string(),
-                    crossing = crossing.to_string(),
-                    t = format!("{t:.0}")
-                ))
-            }
-            NetEvent::Deadlock { .. } | NetEvent::Swapped { .. } => {}
+        if let Some((line, problem)) = event_problem(ev, &pl.runs) {
+            problems[line].push(problem);
         }
     }
     // Per trip: the latest arrival delay at its destination.
@@ -1380,6 +1392,34 @@ fn terminal_names(m: &Model, l: &LineSpec) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_event_counts_against_the_line_the_train_was_running() {
+        // A train shared by two lines: its first run is of line 0, the event happens on one of line 1.
+        let m = Model::compile(&rail_model::examples::metro_line()).unwrap();
+        let lines = [rail_plan::examples::metro_m1()];
+        let mut p = plan(&m, &lines, &PlanParams::default()).unwrap();
+        let train = p.runs[0].vehicle;
+        let later = p.runs.iter().rposition(|r| r.vehicle == train).unwrap();
+        assert!(later > 0);
+        p.runs[later].line = 1;
+        let held = NetEvent::HeldAtCrossing {
+            t: 60.0,
+            train,
+            run: later,
+            crossing: 0,
+        };
+        let braked = NetEvent::Overspeed {
+            t: 60.0,
+            train,
+            run: later,
+            speed_mps: 20.0,
+            permitted_mps: 15.0,
+        };
+        for ev in [held, braked] {
+            assert_eq!(event_problem(&ev, &p.runs).unwrap().0, 1);
+        }
+    }
 
     #[test]
     fn a_line_with_no_train_in_the_period_names_its_terminals() {

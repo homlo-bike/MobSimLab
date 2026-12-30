@@ -308,3 +308,28 @@ fn a_signal_just_inside_an_area_at_a_section_end_stands_at_that_end() {
     assert_eq!(e2.position_m, t2.length_m);
     Model::compile(&imp.spec).unwrap_or_else(|e| panic!("{e:?}"));
 }
+
+/// A section with a length no railway has: cut into sections of 100 m and signal blocks it used up the
+/// memory (code review 30 Dec 2026, M9).
+#[test]
+fn a_network_longer_than_any_railway_is_refused() {
+    let path = format!("{}/tests/data/tram.json", env!("CARGO_MANIFEST_DIR"));
+    let mut t: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let id = t["sections"][0]["id"].as_str().unwrap().to_string();
+    t["sections"][0]["length_m"] = 1e10.into();
+    let err = import_json(&t.to_string(), &ImportOptions::default()).unwrap_err();
+    assert_eq!(err.key, "rail.model.network_too_long");
+    assert!(err.english().contains(&id), "{err}");
+    // Many long sections are as bad as one.
+    for s in t["sections"].as_array_mut().unwrap() {
+        s["length_m"] = 9e7.into();
+    }
+    let err = import_json(&t.to_string(), &ImportOptions::default()).unwrap_err();
+    assert_eq!(err.key, "rail.model.network_too_long");
+    // A network compiled without the import is checked too.
+    let mut spec = rail_model::examples::metro_line();
+    spec.tracks[0].length_m = 1e10;
+    let errs = Model::compile(&spec).unwrap_err();
+    assert_eq!(errs[0].key, "rail.model.network_too_long");
+}

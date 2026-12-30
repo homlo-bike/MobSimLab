@@ -486,3 +486,50 @@ fn export_runs_no_saturday_service_on_a_one_day_weekend() {
     assert_eq!(days("saturday"), "0000000");
     assert_eq!(days("sunday"), "0000100");
 }
+
+#[test]
+fn frequencies_count_towards_the_most_trips() {
+    // One row of a departure a second for 999 hours became 3.6 million trips in the journey planner.
+    let mut files = feed();
+    let with = |files: &mut BTreeMap<String, String>, row: &str| {
+        files.insert(
+            "frequencies.txt".into(),
+            format!("trip_id,start_time,end_time,headway_secs\n{row}\n"),
+        );
+        import(&ImportInput {
+            files: files.clone(),
+            date: None,
+            bbox: None,
+        })
+    };
+    let err = with(&mut files, "f1,00:00:00,999:00:00,1").unwrap_err();
+    assert_eq!(err.key, "gtfs.error.too_many_trips");
+    assert!(err.english().contains("3596404"), "{err}");
+    let got = with(&mut files, "f1,00:00:00,24:00:00,60").unwrap();
+    assert_eq!(got.summary.patterns, 1);
+    // Hours that do not fit in the seconds of a day's times are no time: the trip runs once.
+    assert_eq!(parse_time("1193047:00:00"), None);
+    assert_eq!(parse_time("999:00:00"), Some(3_596_400));
+}
+
+#[test]
+fn stops_with_no_place_on_earth_are_left_out() {
+    let mut files = feed();
+    let stops = files.get_mut("stops.txt").unwrap();
+    *stops = stops.replace("s2,Market,52.01,", "s2,Market,NaN,");
+    stops.push_str("odd,Odd,52.0,inf,0,\nfar_off,Far off,95.0,13.0,0,\nblank,Blank,,,3,\n");
+    let got = import(&ImportInput {
+        files,
+        date: None,
+        bbox: None,
+    })
+    .unwrap();
+    assert!(got.timetable.stops.iter().all(|s| s.stop_id != "s2"));
+    // The blank place of an entrance or a generic node is allowed and not counted.
+    let w = &got.summary.warning_msgs;
+    let m = w.iter().find(|m| m.key == "gtfs.misplaced_stops").unwrap();
+    assert!(m.english().starts_with("3 stops"), "{m}");
+    // The timetable can be read back: with NaN written as null it could not.
+    let json = serde_json::to_string(&got.timetable).unwrap();
+    serde_json::from_str::<Timetable>(&json).unwrap();
+}

@@ -64,10 +64,14 @@ pub struct Imported {
     pub summary: ImportSummary,
 }
 
-/// Purpose: seconds after midnight from GTFS `H:MM:SS` (hours may pass 24). None when empty or bad.
+/// The latest hour of a time in a feed (a trip of six weeks); a later one is not read as a time.
+const MAX_HOURS: u32 = 999;
+
+/// Purpose: seconds after midnight from GTFS `H:MM:SS` (hours may pass 24, up to [`MAX_HOURS`]). None when
+/// empty or bad.
 pub fn parse_time(s: &str) -> Option<u32> {
     let mut it = s.trim().split(':');
-    let h: u32 = it.next()?.trim().parse().ok()?;
+    let h: u32 = it.next()?.trim().parse().ok().filter(|h| *h <= MAX_HOURS)?;
     let m: u32 = it.next()?.parse().ok()?;
     let sec: u32 = it.next()?.parse().ok()?;
     (m < 60 && sec < 61 && it.next().is_none()).then_some(h * 3600 + m * 60 + sec)
@@ -149,7 +153,7 @@ struct Calendar {
 }
 
 impl Calendar {
-    fn new(cal: Option<&Table>, dates: Option<&Table>) -> Self {
+    fn new(cal: Option<&Table<'_>>, dates: Option<&Table<'_>>) -> Self {
         const DAYS: [&str; 7] = [
             "monday",
             "tuesday",
@@ -215,24 +219,30 @@ impl Calendar {
     }
 }
 
-fn table(files: &BTreeMap<String, String>, name: &str) -> Option<Table> {
+/// The text of a feed's file, in whatever folder it is.
+fn text<'a>(files: &'a BTreeMap<String, String>, name: &str) -> Option<&'a str> {
     files
         .iter()
         .find(|(k, _)| k.rsplit('/').next() == Some(name))
-        .map(|(_, v)| csv::parse(v))
+        .map(|(_, v)| v.as_str())
+}
+
+fn table<'a>(files: &'a BTreeMap<String, String>, name: &str) -> Option<Table<'a>> {
+    text(files, name).map(csv::parse)
 }
 
 /// Purpose: read a GTFS feed into the published timetable of one service day.
 /// Input: the feed's text files, the day (or none for the busiest Wednesday) and an optional box.
 /// Output: the timetable with ids as in the feed, and a summary; an error when a required file is
-/// missing, no service runs that day or the day has more than [`MAX_TRIPS`] trips in the box.
+/// missing, no service runs that day or the day has more than [`MAX_TRIPS`] trips in the box, those that
+/// `frequencies.txt` repeats counted.
 pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
     let f = &input.files;
-    let need = |n: &str| table(f, n).ok_or_else(|| msg!("gtfs.error.no_file", file = n));
-    let stops_t = need("stops.txt")?;
-    let routes_t = need("routes.txt")?;
-    let trips_t = need("trips.txt")?;
-    let times_t = need("stop_times.txt")?;
+    let need = |n: &str| text(f, n).ok_or_else(|| msg!("gtfs.error.no_file", file = n));
+    let stops_t = csv::parse(need("stops.txt")?);
+    let routes_t = csv::parse(need("routes.txt")?);
+    let trips_t = csv::parse(need("trips.txt")?);
+    let times = need("stop_times.txt")?;
     let cal_t = table(f, "calendar.txt");
     let dates_t = table(f, "calendar_dates.txt");
     if cal_t.is_none() && dates_t.is_none() {
@@ -274,7 +284,7 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
     };
 
     // Stops. A stop whose `wheelchair_boarding` is empty or 0 takes its station's (GTFS).
-    let wheelchair = |r| match stops_t.get(r, "wheelchair_boarding") {
+    let wheelchair = |r: &csv::Row| match stops_t.get(r, "wheelchair_boarding") {
         "1" => Some(1u8),
         "2" => Some(2u8),
         _ => None,
@@ -287,6 +297,7 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
         .collect();
     let mut stop_xy: HashMap<String, (f64, f64)> = HashMap::new();
     let mut stop_rows: HashMap<String, Stop> = HashMap::new();
+    let mut misplaced = 0usize;
     for r in &stops_t.rows {
         let id = stops_t.get(r, "stop_id").to_string();
         let (Ok(lat), Ok(lon)) = (
@@ -295,6 +306,11 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
         ) else {
             continue;
         };
+        // "NaN" and "inf" read as numbers, but a timetable with one cannot be read back.
+        if !((-90.0..=90.0).contains(&lat) && (-180.0..=180.0).contains(&lon)) {
+            misplaced += 1;
+            continue;
+        }
         stop_xy.insert(id.clone(), (lon, lat));
         let lt = stops_t.get(r, "location_type");
         if !(lt.is_empty() || lt == "0") {
@@ -316,6 +332,9 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
                     .or_else(|| station_wheelchair.get(parent).copied()),
             },
         );
+    }
+    if misplaced > 0 {
+        warnings.push(msg!("gtfs.misplaced_stops", count = misplaced.to_string()));
     }
     let inside = |id: &str| match (input.bbox, stop_xy.get(id)) {
         (None, _) => true,
@@ -345,19 +364,24 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
         return Err(msg!("gtfs.error.no_trips_on", date = date_of(day)));
     }
 
-    // Stop times of those trips: (sequence, stop, arrival, departure).
-    type Call = (u32, String, Option<u32>, Option<u32>);
-    let mut calls: HashMap<String, Vec<Call>> = HashMap::new();
-    for r in &times_t.rows {
-        let trip = times_t.get(r, "trip_id");
-        if !trip_meta.contains_key(trip) {
+    // Stop times of those trips at stops that are kept: (sequence, stop, arrival, departure). Read a row
+    // at a time: this is by far the largest file of a feed, and most of it is other days.
+    type Call<'a> = (u32, &'a str, Option<u32>, Option<u32>);
+    let mut calls: HashMap<&str, Vec<Call>> = HashMap::new();
+    let (cols, mut reader) = csv::Reader::new(times);
+    let mut r = csv::Row::new();
+    while reader.read(&mut r) {
+        let (Some((trip, _)), Some((stop, _))) = (
+            trip_meta.get_key_value(cols.get(&r, "trip_id")),
+            stop_rows.get_key_value(cols.get(&r, "stop_id")),
+        ) else {
             continue;
-        }
-        calls.entry(trip.to_string()).or_default().push((
-            times_t.get(r, "stop_sequence").parse().unwrap_or(0),
-            times_t.get(r, "stop_id").to_string(),
-            parse_time(times_t.get(r, "arrival_time")),
-            parse_time(times_t.get(r, "departure_time")),
+        };
+        calls.entry(trip).or_default().push((
+            cols.get(&r, "stop_sequence").parse().unwrap_or(0),
+            stop,
+            parse_time(cols.get(&r, "arrival_time")),
+            parse_time(cols.get(&r, "departure_time")),
         ));
     }
 
@@ -393,16 +417,14 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
     let mut used_routes: BTreeSet<String> = BTreeSet::new();
     let mut outside = 0usize;
     let mut untimed = 0usize;
-    let mut ids: Vec<&String> = calls.keys().collect();
-    ids.sort();
-    for trip_id in ids {
-        let mut c = calls[trip_id].clone();
+    let mut by_id: Vec<(&str, Vec<Call>)> = calls.into_iter().collect();
+    by_id.sort_by_key(|x| x.0);
+    for (trip_id, mut c) in by_id {
         c.sort_by_key(|x| x.0);
-        c.retain(|x| stop_rows.contains_key(&x.1));
         if c.len() < 2 {
             continue;
         }
-        if !c.iter().any(|x| inside(&x.1)) {
+        if !c.iter().any(|x| inside(x.1)) {
             outside += 1;
             continue;
         }
@@ -419,7 +441,7 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
             .map(|(i, x)| {
                 let (arr, dep) = times[i];
                 StopTime {
-                    stop_id: x.1.clone(),
+                    stop_id: x.1.to_string(),
                     stop_sequence: i as u32,
                     arrival_time: arr,
                     departure_time: dep,
@@ -446,7 +468,7 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
                 })
                 .collect();
             patterns.push(FrequencyPattern {
-                pattern_id: trip_id.clone(),
+                pattern_id: trip_id.to_string(),
                 route_id: route,
                 direction_id: dir,
                 service_id: service,
@@ -455,7 +477,7 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
             });
         } else {
             trips.push(Trip {
-                trip_id: trip_id.clone(),
+                trip_id: trip_id.to_string(),
                 route_id: route,
                 direction_id: dir,
                 service_id: service,
@@ -474,10 +496,13 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
             msg!("gtfs.error.no_timed_trips")
         });
     }
-    if trips.len() > MAX_TRIPS {
+    // A pattern is as many trips as it has departures: the journey planner makes each of them.
+    let departures: u64 = patterns.iter().map(FrequencyPattern::departure_count).sum();
+    let day_trips = trips.len() as u64 + departures;
+    if day_trips > MAX_TRIPS as u64 {
         return Err(msg!(
             "gtfs.error.too_many_trips",
-            trips = trips.len().to_string(),
+            trips = day_trips.to_string(),
             max = MAX_TRIPS.to_string()
         ));
     }

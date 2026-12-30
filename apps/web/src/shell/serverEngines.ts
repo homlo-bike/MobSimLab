@@ -4,7 +4,7 @@ import { startEngine } from "./serverWorker";
 /**
  * The calculations that take one call of an engine (energy, depot layout, GTFS, cargo bike, the mode kits), run on
  * the server (server/engines.worker.ts) through one engine the page keeps open. When that engine stops (the
- * connection was lost, or it was idle too long), the next call starts another.
+ * connection was lost, it was idle too long, or a call broke it), the next call starts another.
  */
 
 let calls: AwayCalls | null = null;
@@ -28,6 +28,8 @@ export function serverCall(method: string, ...args: unknown[]): Promise<string> 
     worker.onerror = (e) => {
       if (calls === c) calls = null;
       failed?.(e);
+      // A worker of the page is still there after its error; the server's engine is gone already.
+      c.end();
     };
     calls = c;
   }

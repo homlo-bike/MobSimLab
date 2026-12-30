@@ -50,7 +50,7 @@ pub use demand::{
     FrequencySuggestion, Period, PeriodKind, CLOCK_FACE_HEADWAYS_S,
 };
 pub use journeys::{journey_timetable, JourneyTimetable, RouteInfo};
-pub use line::{resolve, Call, Chain, FleetPart, LineSpec, Pick, Short, ShortTrips};
+pub use line::{check_bands, resolve, Call, Chain, FleetPart, LineSpec, Pick, Short, ShortTrips};
 pub use network::{check_lines, plan_findings, Finding};
 pub use path::{find_path, reached_stations, FoundPath, Place};
 pub use plan::{plan, CallTime, Issue, Plan, PlanParams, PlannedRun, RunKind, TripStart};
