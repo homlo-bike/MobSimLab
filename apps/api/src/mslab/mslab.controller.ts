@@ -56,7 +56,7 @@ interface ImportJob {
 const EXPORT_JOB_KEEP_MS = 15 * 60 * 1000;
 /** Longest a save may take before it is reported as failed, ms (a map-data save takes minutes, not this long). */
 const EXPORT_JOB_MAX_MS = 30 * 60 * 1000;
-/** Most saves one person may be waiting for at the same time. */
+/** Most saves one person may be waiting for at the same time, with or without `Prefer: respond-async`. */
 const EXPORTS_PER_USER = 2;
 /**
  * Most files made for one person at the same time, cancelled saves included: a cancelled save cannot be stopped
@@ -195,6 +195,9 @@ export class MslabController implements OnModuleDestroy {
       );
     if (/\brespond-async\b/i.test(String(req.headers["prefer"] ?? "")))
       return this.startExport(actor.userId, pid.data, make, res);
+    // The same limits as a save that answers first: thirty at once filled /tmp (code review 2026-12-30, M6). It is
+    // waited for until its file is made, and counts as being made until the file is removed.
+    const place = this.takePlace(actor.userId, res);
     // A caller that hangs up (a reverse proxy giving up after 90 s) stops the save; before, each retry left a full
     // save running and its file behind in /tmp, which is memory in the container (Webtop, 2026-12-23).
     const hungUp = new AbortController();
@@ -206,6 +209,8 @@ export class MslabController implements OnModuleDestroy {
     try {
       saved = await make(hungUp.signal);
     } catch (e) {
+      place.stopWaiting();
+      place.made();
       res.off("close", onClose);
       if (hungUp.signal.aborted) {
         this.log.warn(`export of ${pid.data} stopped: the caller hung up`);
@@ -213,17 +218,51 @@ export class MslabController implements OnModuleDestroy {
       }
       throw e;
     }
+    place.stopWaiting();
     res.off("close", onClose);
     if (hungUp.signal.aborted || res.destroyed) {
       // Hung up as the file was finished: nobody will read it.
       this.log.warn(`export of ${pid.data} not sent: the caller hung up`);
-      await saved.done();
+      await saved.done().finally(place.made);
       return;
     }
     // Sent from disk; the file is removed once the answer is finished or the download stopped.
     const stream = sendSaved(saved, res);
-    stream.on("close", () => void saved.done());
+    stream.on("close", () => void saved.done().finally(place.made));
     return new StreamableFile(stream);
+  }
+
+  /**
+   * Purpose: count a save of a person who may have at most EXPORTS_PER_USER waited for and EXPORTS_RUNNING_PER_USER
+   * being made. Output: what to call once it is no longer waited for, and once its file is made or gone; each counts
+   * once. Throws 429 when the person has as many already.
+   */
+  private takePlace(userId: string, res: Response): { stopWaiting: () => void; made: () => void } {
+    if (
+      (this.waiting.get(userId) ?? 0) >= EXPORTS_PER_USER ||
+      (this.making.get(userId) ?? 0) >= EXPORTS_RUNNING_PER_USER
+    ) {
+      res.setHeader("Retry-After", "10");
+      throw new HttpException(
+        {
+          statusCode: 429,
+          message: "Other project files of yours are still being saved: wait until they are done",
+        },
+        429,
+      );
+    }
+    const count = (m: Map<string, number>) => {
+      m.set(userId, (m.get(userId) ?? 0) + 1);
+      let counted = true;
+      return () => {
+        if (!counted) return;
+        counted = false;
+        const n = m.get(userId)! - 1;
+        if (n > 0) m.set(userId, n);
+        else m.delete(userId);
+      };
+    };
+    return { stopWaiting: count(this.waiting), made: count(this.making) };
   }
 
   /**
@@ -239,34 +278,17 @@ export class MslabController implements OnModuleDestroy {
     make: (signal: AbortSignal) => Promise<SavedMslab>,
     res: Response,
   ): { job: string } {
-    if (
-      (this.waiting.get(userId) ?? 0) >= EXPORTS_PER_USER ||
-      (this.making.get(userId) ?? 0) >= EXPORTS_RUNNING_PER_USER
-    ) {
-      res.setHeader("Retry-After", "10");
-      throw new HttpException(
-        {
-          statusCode: 429,
-          message: "Other project files of yours are still being saved: wait until they are done",
-        },
-        429,
-      );
-    }
+    const place = this.takePlace(userId, res);
     const id = randomUUID();
     const stop = new AbortController();
     let dropped = false;
     let waited = true;
     let keep: NodeJS.Timeout | undefined;
-    const bump = (m: Map<string, number>, by: number) => {
-      const n = (m.get(userId) ?? 0) + by;
-      if (n > 0) m.set(userId, n);
-      else m.delete(userId);
-    };
     // No longer waited for: made, failed, timed out or cancelled.
     const stopWaiting = () => {
       if (!waited) return;
       waited = false;
-      bump(this.waiting, -1);
+      place.stopWaiting();
       clearTimeout(limit);
     };
     const job: ExportJob = {
@@ -305,8 +327,6 @@ export class MslabController implements OnModuleDestroy {
       keepFor();
     }, EXPORT_JOB_MAX_MS).unref();
     this.exportJobs.set(id, job);
-    bump(this.waiting, 1);
-    bump(this.making, 1);
     const took = () => Math.round((Date.now() - job.startedAt) / 1000);
     void make(stop.signal)
       .then(
@@ -329,7 +349,7 @@ export class MslabController implements OnModuleDestroy {
         },
       )
       .finally(() => {
-        bump(this.making, -1);
+        place.made();
         if (waited) {
           stopWaiting();
           keepFor();

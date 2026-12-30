@@ -3,7 +3,13 @@ import type { AddressInfo } from "node:net";
 import { Server } from "socket.io";
 import { io as connect, type Socket as ClientSocket } from "socket.io-client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { COMPUTE_PATH, ComputeGateway, MAX_WAITING_MESSAGES } from "../src/compute/compute.gateway";
+import {
+  COMPUTE_PATH,
+  ComputeGateway,
+  MAX_ENGINES,
+  MAX_WAITING_MESSAGES,
+  messageBytes,
+} from "../src/compute/compute.gateway";
 import { createLogger } from "../src/logging/logger";
 
 /** The engine threads started, by worker name, each with what it was sent and how it answers. */
@@ -24,9 +30,13 @@ vi.mock("../src/compute/compute.threads", () => ({
 }));
 
 const ORIGIN = "https://plans.example.org";
+/** The cookie names the person, so a test can have several. */
 const sessions = {
   cookieName: "msl_session",
-  resolve: async () => ({ actor: { userId: "u1", role: "user", status: "active" }, displayName: "Ana" }),
+  resolve: async (token: string) => ({
+    actor: { userId: token, role: "user", status: "active" },
+    displayName: token,
+  }),
 };
 
 let http: HttpServer;
@@ -59,11 +69,11 @@ afterEach(async () => {
 });
 
 /** Purpose: a signed-in page's connection. */
-async function page(): Promise<ClientSocket> {
+async function page(who = "ana"): Promise<ClientSocket> {
   const c = connect(url, {
     path: COMPUTE_PATH,
     transports: ["websocket"],
-    extraHeaders: { origin: ORIGIN, cookie: "msl_session=ana" },
+    extraHeaders: { origin: ORIGIN, cookie: `msl_session=${who}` },
     reconnection: false,
   });
   clients.push(c);
@@ -172,5 +182,119 @@ describe("engine slots", () => {
     expect(threads[0]!.sent).toEqual(Array.from({ length: MAX_WAITING_MESSAGES + 2 }, (_, i) => i));
     expect(threads[0]!.ended).toBe(false);
     expect(fails).toEqual([]);
+  });
+});
+
+describe("idle engines and memory (code review 2026-12-30, H5)", () => {
+  /** Purpose: start an engine, ask it once and let it answer, so it is idle with what it built. */
+  async function idleEngine(c: ClientSocket, id: string) {
+    const n = threads.length;
+    c.emit("open", { id, worker: "engines" });
+    c.emit("msg", { id, data: id });
+    await until(() => threads.length === n + 1 && threads[n]!.sent.length === 1);
+    threads[n]!.answer("built");
+    await sleep(80);
+    return threads[n]!;
+  }
+
+  it("ends the engine unused the longest of the person with the most when memory is short", async () => {
+    gateway.limits = { slots: 1, heapMb: 512 };
+    gateway.activeMs = 50;
+    let short = false;
+    gateway.shortOfMemory = () => short;
+    const a = await page("ana");
+    const b = await page("ben");
+    const fails: { id: string; message: string }[] = [];
+    a.on("fail", (f: { id: string; message: string }) => fails.push(f));
+    const bens = await idleEngine(b, "b1");
+    const first = await idleEngine(a, "a1");
+    const second = await idleEngine(a, "a2");
+    // With memory to spare every idle engine stays.
+    const third = await idleEngine(a, "a3");
+    expect(threads.filter((t) => t.ended)).toHaveLength(0);
+    short = true;
+    // Room for two engines with one slot: the new one and one more. Ben's was unused the longest, but Ana holds most.
+    await idleEngine(a, "a4");
+    expect([first.ended, second.ended, third.ended]).toEqual([true, true, true]);
+    expect(bens.ended).toBe(false);
+    await until(() => fails.length === 3);
+    expect(fails.map((f) => f.id)).toEqual(["a1", "a2", "a3"]);
+    expect(fails[0]!.message).toMatch(/free memory/);
+  });
+
+  it("never keeps more threads than a page's worth for each slot", async () => {
+    gateway.limits = { slots: 1, heapMb: 512 };
+    gateway.activeMs = 20;
+    gateway.shortOfMemory = () => false;
+    const pages = [await page(), await page()];
+    for (let i = 0; i < MAX_ENGINES + 2; i++) await idleEngine(pages[i % 2]!, `e${i}`);
+    expect(threads.filter((t) => !t.ended)).toHaveLength(MAX_ENGINES);
+    expect(threads.slice(0, 2).every((t) => t.ended)).toBe(true);
+  });
+
+  it("keeps an engine that waits to be woken, and lets it go on when no thread may be added", async () => {
+    gateway.limits = { slots: 1, heapMb: 512 };
+    gateway.activeMs = 50;
+    gateway.shortOfMemory = () => false;
+    const a = await page("ana");
+    const b = await page("ben");
+    for (let i = 0; i < MAX_ENGINES - 1; i++) await idleEngine(a, `a${i}`);
+    b.emit("open", { id: "busy", worker: "engines" });
+    b.emit("msg", { id: "busy", data: 0 });
+    await until(() => threads[MAX_ENGINES - 1]?.sent.length === 1);
+    // A new engine waits first in line, then every idle one is asked again: none may be ended for it.
+    b.emit("open", { id: "new", worker: "engines" });
+    b.emit("msg", { id: "new", data: 0 });
+    await sleep(50);
+    for (let i = 0; i < MAX_ENGINES - 1; i++) a.emit("msg", { id: `a${i}`, data: "again" });
+    await sleep(100);
+    // The busy engine is asked on, so it is not idle either when its answer frees the slot for a moment.
+    threads[MAX_ENGINES - 1]!.answer("done");
+    await until(() => threads.some((t) => t.sent.includes("again")) || threads.length > MAX_ENGINES);
+    expect(threads.slice(0, MAX_ENGINES - 1).some((t) => t.ended)).toBe(false);
+  });
+
+  it("does not hold a slot for the street tiles the lane engine keeps without an answer", async () => {
+    gateway.limits = { slots: 1, heapMb: 512 };
+    gateway.activeMs = 50;
+    const a = await page("ana");
+    const b = await page("ben");
+    a.emit("open", { id: "lanes", worker: "lanes" });
+    a.emit("msg", { id: "lanes", data: { kind: "tile", key: "1/1", xml: "<osm/>" } });
+    a.emit("msg", { id: "lanes", data: { kind: "build", id: 0 } });
+    await until(() => threads[0]?.sent.length === 2);
+    threads[0]!.answer({ id: 0, json: null });
+    a.emit("msg", { id: "lanes", data: { kind: "tile", key: "1/2", xml: "<osm/>" } });
+    await sleep(100);
+    b.emit("open", { id: "plan", worker: "engines" });
+    b.emit("msg", { id: "plan", data: 1 });
+    await until(() => threads[1]?.sent.length === 1);
+  });
+
+  it("stops an engine sent more than it can hold before it answers", async () => {
+    gateway.limits = { slots: 1, heapMb: 512 };
+    // As if a message could only be this large: 200 MB would make the test slow.
+    (gateway as unknown as { maxHeldBytes: () => number }).maxHeldBytes = () => 1000;
+    const a = await page();
+    const fails: { id: string; message: string }[] = [];
+    a.on("fail", (f: { id: string; message: string }) => fails.push(f));
+    a.emit("open", { id: "x", worker: "engines" });
+    // One message of any size is let through; answered ones no longer count.
+    a.emit("msg", { id: "x", data: "a".repeat(5000) });
+    await until(() => threads[0]?.sent.length === 1);
+    threads[0]!.answer("ok");
+    a.emit("msg", { id: "x", data: "b".repeat(600) });
+    await until(() => threads[0]!.sent.length === 2);
+    expect(fails).toEqual([]);
+    a.emit("msg", { id: "x", data: "c".repeat(600) });
+    await until(() => fails.length === 1);
+    expect(fails[0]!.message).toMatch(/too much data/);
+    expect(threads[0]!.ended).toBe(true);
+  });
+
+  it("counts texts and binary data at any depth", () => {
+    expect(messageBytes("abc")).toBe(3);
+    expect(messageBytes({ a: ["abcd", { b: new Float64Array(10) }] })).toBeGreaterThanOrEqual(84);
+    expect(messageBytes(null)).toBeLessThan(20);
   });
 });

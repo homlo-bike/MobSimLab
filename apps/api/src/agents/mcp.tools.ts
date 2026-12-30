@@ -28,6 +28,7 @@ import { ScenarioError, type ScenariosService } from "./scenarios.service";
 import { WasmMissingError } from "./wasm";
 import { HttpException } from "@nestjs/common";
 import {
+  agentCall,
   CallerGoneError,
   OTHER_PROJECT,
   type ProposedPart,
@@ -35,7 +36,7 @@ import {
   whileAnswering,
 } from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
-import { QUICK_READS, WAITING_TOOLS, agentReadSlots, agentToolSlots } from "./tool-slots";
+import { QUICK_READS, SlotsFullError, WAITING_TOOLS, agentReadSlots, agentToolSlots } from "./tool-slots";
 import { strictToolInput } from "./strict-args";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
@@ -346,8 +347,26 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         a.length > 2 ? (a[1] as { annotations?: { readOnlyHint?: boolean } } | undefined) : undefined;
       const quick = QUICK_READS.has(a[0] as string) && config?.annotations?.readOnlyHint === true;
       const line = quick ? agentReadSlots : agentToolSlots;
-      const slotted = (...x: unknown[]) =>
-        line.run(async () => (handler as (...y: unknown[]) => unknown)(...x), p.connectionId);
+      const slotted = async (...x: unknown[]) => {
+        // A call whose agent hung up while it waited is not run (code review 2026-12-30, L1).
+        const gone = agentCall()?.signal;
+        try {
+          return await line.run(
+            async () => (handler as (...y: unknown[]) => unknown)(...x),
+            p.connectionId,
+            gone,
+          );
+        } catch (e) {
+          const text =
+            e instanceof SlotsFullError
+              ? e.message
+              : gone?.aborted && e === gone.reason
+                ? new CallerGoneError().message
+                : null;
+          if (text === null) throw e;
+          return { content: [{ type: "text" as const, text }], isError: true };
+        }
+      };
       const s = scopeOf.get(handler);
       if (s) scopeOf.set(slotted, s);
       return inner(...a.slice(0, -1), slotted);

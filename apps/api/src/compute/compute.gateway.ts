@@ -13,7 +13,7 @@ import { APP_CONFIG } from "../config/config.module";
 import type { AppConfig } from "../config/env";
 import { can } from "../iam/policy";
 import { type AppLogger, LOGGER } from "../logging/logger";
-import { type ComputeLimits, computeLimits } from "./compute.limits";
+import { type ComputeLimits, computeLimits, memoryBytes } from "./compute.limits";
 import { type EngineThread, startEngineThread } from "./compute.threads";
 
 /** Where the browser connects: under /api, so reverse proxies that pass the API pass this too. */
@@ -42,6 +42,8 @@ const MAX_MESSAGE = 200 * 1024 * 1024;
  */
 export const MAX_WAITING_MESSAGES = 16;
 export const MAX_QUEUED_PER_USER = 16;
+/** Share of the server's memory past which idle engines are ended to make room; see `makeRoom`. */
+const MEMORY_PRESSURE = 0.7;
 /** How long the server waits for a page to answer its heartbeat before it closes the connection, ms. */
 export const PING_TIMEOUT_MS = 90_000;
 
@@ -64,16 +66,29 @@ const openBody = z.object({ id: z.string().min(1).max(100), worker: z.enum(ENGIN
 const msgBody = z.object({ id: z.string().min(1).max(100), data: z.unknown() });
 const closeBody = z.object({ id: z.string().min(1).max(100) });
 
+/** A message of the page, with about how many bytes it holds and whether the engine answers it. */
+interface Message {
+  data: unknown;
+  bytes: number;
+  answered: boolean;
+}
+
 /** An engine of a page: running in a thread, or waiting for a free slot (`thread` null) with its messages. */
 interface Running {
+  socket: Socket;
+  id: string;
+  userId: string;
   thread: EngineThread | null;
   worker: string;
   idle: ReturnType<typeof setTimeout> | null;
   started: number;
   /** The page's messages while it waits for a slot, sent in order once it runs. */
-  waiting: unknown[];
-  /** Messages of the page the engine has not answered yet (each message the engine sends answers one). */
-  pending: number;
+  waiting: Message[];
+  /**
+   * Bytes of each message the engine has not answered yet, oldest first (each message the engine sends answers
+   * one). A message without an answer counts with the one before it.
+   */
+  pending: number[];
   /** When it last sent or got a message, ms. */
   active: number;
 }
@@ -82,6 +97,32 @@ interface Running {
 interface Queued {
   socket: Socket;
   id: string;
+}
+
+/**
+ * Purpose: whether an engine answers a message. The lane engine keeps the street tiles it is sent and answers
+ * nothing (apps/web/src/features/street-setup/lanes.worker.ts): counted as unanswered, one tile had it hold a slot
+ * for as long as its page was open.
+ */
+function isAnswered(worker: string, data: unknown): boolean {
+  return !(worker === "lanes" && (data as { kind?: unknown } | null)?.kind === "tile");
+}
+
+/** Purpose: about how many bytes a message holds: its texts and binary data, and a few for every other value. */
+export function messageBytes(data: unknown): number {
+  let n = 0;
+  const left: unknown[] = [data];
+  while (left.length) {
+    const v = left.pop();
+    if (typeof v === "string") n += v.length;
+    else if (typeof v !== "object" || v === null) n += 8;
+    else if (ArrayBuffer.isView(v) || v instanceof ArrayBuffer) n += v.byteLength;
+    else {
+      n += 8;
+      for (const x of Array.isArray(v) ? v : Object.values(v)) left.push(x);
+    }
+  }
+  return n;
 }
 
 /** What the server keeps on each connection. */
@@ -98,7 +139,8 @@ interface ComputeData {
  * in a thread of its own (./compute.threads.ts) and ends when the page ends it, the page goes away, or it is
  * idle for 30 minutes. Only so many engines run at once for all pages together, each with a heap that fits the
  * server's memory (./compute.limits.ts); the others wait their turn, first come first served (B108: four
- * railway publications and a train test had the API killed at its 8 GB limit).
+ * railway publications and a train test had the API killed at its 8 GB limit). An idle engine holds no slot but
+ * keeps its thread and memory, so idle ones are ended when memory runs short (`makeRoom`).
  *
  * Access: the browser's session cookie and the instance's own origin, as the live connection; the session is
  * checked again every five minutes. Engines only calculate on what the page sends them: they read no project data.
@@ -124,6 +166,9 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
   limits: ComputeLimits = computeLimits();
   /** How long an engine counts as working after its last message, ms; tests set their own. */
   activeMs = ACTIVE_MS;
+  /** Whether the API uses so much of its memory that idle engines must go; tests set their own. */
+  shortOfMemory = (): boolean => process.memoryUsage.rss() > MEMORY_PRESSURE * this.memory;
+  private readonly memory = memoryBytes();
   /** Engine threads running now, for all pages. */
   private readonly threads = new Set<Running>();
   /** Looks at the waiting engines again while some wait (an engine stops working without a message). */
@@ -210,16 +255,20 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       });
       return;
     }
-    data.engines.set(id, {
+    const e: Running = {
+      socket,
+      id,
+      userId: data.userId,
       thread: null,
       worker,
       started: Date.now(),
       idle: null,
       waiting: [],
-      pending: 0,
+      pending: [],
       active: Date.now(),
-    });
-    if (this.working() < this.limits.slots && !this.queue.length) this.start(socket, id);
+    };
+    data.engines.set(id, e);
+    if (this.working() < this.limits.slots && !this.queue.length && this.makeRoom(e)) this.start(socket, id);
     else this.enqueue(socket, id);
   }
 
@@ -271,11 +320,11 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       e.thread = startEngineThread(
         e.worker,
         (out) => {
-          e.pending = Math.max(0, e.pending - 1);
+          e.pending.shift();
           e.active = Date.now();
           socket.emit("msg", { id, data: out });
           // An answered question may free the slot for an engine that waits.
-          if (this.queue.length && e.pending === 0) this.startWaiting();
+          if (this.queue.length && e.pending.length === 0) this.startWaiting();
         },
         (why) => this.end(socket, id, why),
         undefined,
@@ -284,9 +333,8 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       this.threads.add(e);
       e.started = Date.now();
       e.active = Date.now();
-      e.pending = e.waiting.length;
       e.idle = this.idle(socket, id);
-      for (const m of e.waiting.splice(0)) e.thread.send(m);
+      for (const m of e.waiting.splice(0)) this.send(e, m);
       this.log.info(`engine ${e.worker} started`, { module: "compute", userId: data.userId, channel: id });
     } catch (err) {
       data.engines.delete(id);
@@ -302,16 +350,55 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
   /** Purpose: send a woken engine the messages its page sent while it waited for a slot. */
   private wake(e: Running): void {
     if (!e.thread) return;
+    // The engine may grow with what it is asked, so idle ones make room for it as for a new one.
+    this.makeRoom(e);
+    for (const m of e.waiting.splice(0)) this.send(e, m);
+  }
+
+  /** Purpose: hand a message to a running engine, and count it until the engine answers it. */
+  private send(e: Running, m: Message): void {
     e.active = Date.now();
-    for (const m of e.waiting.splice(0)) {
-      e.pending++;
-      e.thread.send(m);
+    if (m.answered) e.pending.push(m.bytes);
+    // Read by the engine before it answers the message before it, so held until then.
+    else if (e.pending.length) e.pending[e.pending.length - 1]! += m.bytes;
+    e.thread?.send(m.data);
+  }
+
+  /** Purpose: the most bytes of unanswered messages one engine may hold: at least one message of any size. */
+  private maxHeldBytes(): number {
+    return Math.max(MAX_MESSAGE, (this.limits.heapMb * 1024 * 1024) / 4);
+  }
+
+  /**
+   * Purpose: end idle engines so that another may start or go on. An idle engine holds no slot but keeps its thread
+   * and what it built for up to IDLE_MS, so a few people with a few tabs filled the container's memory (code review
+   * 2026-12-30, H5). Idle engines stay while there is memory, since a page has to build theirs again; when it runs
+   * short at most twice as many engines as slots stay, and never more than MAX_ENGINES per slot. The person with the
+   * most engines gives up theirs first, the one unused the longest, so nobody's many engines end another's few.
+   * Inputs: the engine to make room for, new or about to be woken. Output: false when no thread may be added for it.
+   */
+  private makeRoom(keep: Running): boolean {
+    const slots = Math.max(1, this.limits.slots);
+    const most = slots * (this.shortOfMemory() ? 2 : MAX_ENGINES);
+    const add = keep.thread ? 0 : 1;
+    if (this.threads.size + add <= most) return true;
+    const now = Date.now();
+    // One that waits to be woken was asked something: it is not idle.
+    const idle = [...this.threads].filter((e) => e !== keep && !e.waiting.length && !this.isWorking(e, now));
+    const count = new Map<string, number>([[keep.userId, add]]);
+    for (const e of this.threads) count.set(e.userId, (count.get(e.userId) ?? 0) + 1);
+    while (idle.length && this.threads.size + add > most) {
+      idle.sort((a, b) => count.get(b.userId)! - count.get(a.userId)! || a.active - b.active);
+      const e = idle.shift()!;
+      count.set(e.userId, count.get(e.userId)! - 1);
+      this.stop(e.socket, e.id, "the calculation was idle and was stopped to free memory on the server");
     }
+    return this.threads.size + add <= slots * MAX_ENGINES;
   }
 
   /** Purpose: whether an engine is working now: a question of its page is unanswered or it talked this recently. */
   private isWorking(e: Running, now = Date.now()): boolean {
-    return e.pending > 0 || now - e.active < this.activeMs;
+    return e.pending.length > 0 || now - e.active < this.activeMs;
   }
 
   /** Purpose: how many engines are working now: one has a question unanswered or a message this recently. */
@@ -324,8 +411,15 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
 
   /** Purpose: give a freed slot to the engines waiting, oldest first. */
   private startWaiting(): void {
-    while (this.queue.length && this.working() < this.limits.slots) {
-      const q = this.queue.shift()!;
+    for (let i = 0; i < this.queue.length && this.working() < this.limits.slots;) {
+      const q = this.queue[i]!;
+      const e = (q.socket.data as ComputeData).engines.get(q.id);
+      // No thread may be added: an engine that has one and waits to be woken goes first, or none ever would.
+      if (q.socket.connected && e && !e.thread && !this.makeRoom(e)) {
+        i++;
+        continue;
+      }
+      this.queue.splice(i, 1);
       if (q.socket.connected) this.start(q.socket, q.id);
     }
     if (!this.queue.length && this.queueTimer) {
@@ -352,6 +446,18 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       socket.emit("fail", { id, message: "the calculation was stopped on the server" });
       return;
     }
+    const m: Message = {
+      data: b.data.data,
+      bytes: messageBytes(b.data.data),
+      answered: isAnswered(e.worker, b.data.data),
+    };
+    // Messages an engine has not read yet stay in the API's memory: a page that sends faster than its engine
+    // answers is stopped before it fills it (code review 2026-12-30, H5).
+    const held = e.waiting.reduce((n, w) => n + w.bytes, 0) + e.pending.reduce((n, w) => n + w, 0);
+    if (held > 0 && held + m.bytes > this.maxHeldBytes()) {
+      this.end(socket, id, "too much data was sent before the calculation could answer");
+      return;
+    }
     // An engine that is not working holds no slot (B110), so a new question wakes it only when a slot is free and
     // no engine waits for one; otherwise it waits its turn as a new engine does. Woken without a slot, 4 to 6
     // engines worked at once where 3 may (Syria, 22 Dec: "4 of 3 busy" 343 times in a day).
@@ -365,7 +471,7 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       queued = this.enqueue(socket, id);
     if (!e.thread || queued) {
       if (e.waiting.length < MAX_WAITING_MESSAGES) {
-        e.waiting.push(b.data.data);
+        e.waiting.push(m);
         // A running engine that waits to be woken is not idle: its page asked something.
         if (e.thread) {
           if (e.idle) clearTimeout(e.idle);
@@ -391,9 +497,7 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     }
     if (e.idle) clearTimeout(e.idle);
     e.idle = this.idle(socket, id);
-    e.pending++;
-    e.active = Date.now();
-    e.thread.send(b.data.data);
+    this.send(e, m);
   }
 
   /** Purpose: the timer that stops an engine its page has left alone. */
@@ -406,8 +510,14 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     return t;
   }
 
-  /** Purpose: end an engine; with a reason, tell the page it stopped. */
+  /** Purpose: end an engine, and give the slot it may have held to one that waits. */
   private end(socket: Socket, id: string, why: string | null): void {
+    this.stop(socket, id, why);
+    this.startWaiting();
+  }
+
+  /** Purpose: stop an engine and forget it; with a reason, tell the page it stopped. */
+  private stop(socket: Socket, id: string, why: string | null): void {
     const data = socket.data as ComputeData;
     const e = data.engines.get(id);
     if (!e) return;
@@ -420,7 +530,6 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     // A running engine may wait in line too, to be woken (`message`).
     const k = this.queue.findIndex((q) => q.socket === socket && q.id === id);
     if (k >= 0) this.queue.splice(k, 1);
-    this.startWaiting();
     const ms = Date.now() - e.started;
     if (why) {
       this.log.warn(`engine ${e.worker} stopped after ${ms} ms: ${why}`, {

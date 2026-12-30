@@ -498,6 +498,21 @@ describe("projects service", () => {
     expect(await actions(src)).toEqual(["project.created", "project.updated", "project.duplicated"]);
   });
 
+  it("reads the network of a large project for its schematic layout (code review 2026-12-30, M8)", async () => {
+    const stations = Array.from({ length: 3000 }, (_, i) => ({
+      id: `Station number ${i}`,
+      lonLat: [36.123456, 33.123456],
+    }));
+    // No sections: refused for that, not for its size.
+    const r = await as("alice").post("/api/schematic/layout", { stations, edges: [] });
+    expect(JSON.stringify({ stations }).length).toBeGreaterThan(150_000);
+    expect(r.status).toBe(400);
+    const stranger = await request(app.getHttpServer())
+      .post("/api/schematic/layout")
+      .send({ stations, edges: [] });
+    expect(stranger.status).toBe(401);
+  });
+
   it("copies in the background when asked to, and tells how it goes", async () => {
     const src = (await projects.create(alice(), { name: "Copied in the background" })).id;
     const b = users.alice!;
