@@ -94,7 +94,8 @@ export interface Report {
 }
 
 /** What `join` answers. */
-type Joined = { ok: true; me: string; peers: Peer[] } | { ok: false; error: string };
+type Joined =
+  { ok: true; me: string; peers: Peer[]; versions?: Record<string, number> } | { ok: false; error: string };
 
 /** Purpose: open a connection (a test passes its own). */
 export type Connect = () => Socket;
@@ -193,7 +194,8 @@ export function useLiveChange(kind: LiveChangeKind): { pings: number; up: boolea
 /**
  * Purpose: the live connection of one open project.
  * Inputs: the project id, whether to connect at all (not in the static viewer), and what to do when someone saves
- * a drawing. Output: the others in the project, whether the connection is up, how it stands (`link`) and since
+ * a drawing; `onVersions` gets the version the server has of each drawing on every (re)connection, since saves made
+ * while the connection was down are never told. Output: the others in the project, whether the connection is up, how it stands (`link`) and since
  * when it is not up (`downSince`), and `send` for where this person is.
  * Side effects: one WebSocket while the project is open; it reconnects by itself after a drop.
  */
@@ -202,6 +204,7 @@ export function useLive(
   enabled: boolean,
   onSaved: (s: Saved) => void,
   connect: Connect = connectDefault,
+  onVersions?: (versions: Record<string, number>) => void,
 ) {
   const [peers, setPeers] = useState<Peer[]>([]);
   const [connected, setConnected] = useState(false);
@@ -215,6 +218,8 @@ export function useLive(
   const socket = useRef<Socket | null>(null);
   const saved = useRef(onSaved);
   saved.current = onSaved;
+  const versions = useRef(onVersions);
+  versions.current = onVersions;
   const last = useRef<{ where: Where | null; json: string; sentJson: string; timer?: number; at: number }>({
     where: null,
     json: "null",
@@ -281,6 +286,7 @@ export function useLive(
         report.current.sentJson = "null";
         flush();
         flushReport();
+        if (r.versions) versions.current?.(r.versions);
       });
     });
     s.on("disconnect", () => {

@@ -21,8 +21,8 @@ export interface VersionsApi {
 
 /** What the panel needs of the project's drawings. */
 export interface VersionsDrawings {
-  status: string;
-  flush(): void;
+  /** Save a part's waiting changes now; whether the server has them all. */
+  settled(kind: DrawingKind): Promise<boolean>;
   versionOf(kind: DrawingKind): number | null;
   remoteSaved(kind: DrawingKind, version: number, by: string | null): void;
 }
@@ -103,13 +103,13 @@ export function VersionHistory({
   const restore = async (v: DrawingVersion) => {
     setError(null);
     setStatus(null);
-    drawings.flush();
-    if (drawings.status !== "saved") {
-      setError(t("history.unsaved"));
-      return;
-    }
     setBusy(true);
     try {
+      // The person's own save of the part is in first, so the restore starts from it and not from the one before.
+      if (!(await drawings.settled(kind))) {
+        setError(t("history.unsaved"));
+        return;
+      }
       const saved = await api.restoreVersion(projectId, kind, v.version, drawings.versionOf(kind));
       drawings.remoteSaved(kind, saved.version, null);
       setStatus(t("history.restored", { n: v.version, m: saved.version }));

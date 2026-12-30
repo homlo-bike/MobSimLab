@@ -1,8 +1,8 @@
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type Drawing, DrawingConflict, type DrawingKind, DrawingSaveError } from "../src/projects/drawings";
-import { memoryDrafts } from "../src/workspace/localDraft";
-import { useDrawings } from "../src/workspace/useDrawings";
+import { memoryDrafts, userDrafts } from "../src/workspace/localDraft";
+import { sameJson, useDrawings } from "../src/workspace/useDrawings";
 
 afterEach(() => {
   cleanup();
@@ -632,5 +632,181 @@ describe("unsaved changes kept on this device (#136.2)", () => {
     expect(drafts.all.get("p1/railway@tab-2")).toMatchObject({ doc: { stations: ["closed"] } });
     expect(drafts.all.has("p1/railway@tab-1")).toBe(false);
     await waitFor(() => expect(h.result.current.discarded).toHaveLength(1));
+  });
+});
+
+describe("undo after Use theirs (code review 30 Dec, H7)", () => {
+  it("never puts back this person's drawing over the other person's", async () => {
+    const { api, store } = fakeApi({
+      railway: drawing("railway", { stations: [] }, 4),
+      depots: drawing("depots", { depots: [] }, 1),
+    });
+    const h = await open(api);
+    vi.useFakeTimers();
+    act(() => h.result.current.set("depots", { depots: [1] }));
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    act(() => h.result.current.set("railway", { stations: [1] }));
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    act(() => h.result.current.set("railway", { stations: [1, 2] }));
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    act(() => h.result.current.undo());
+    // The undo is refused: someone saved since.
+    store.railway = drawing("railway", { stations: ["theirs"] }, 9);
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(h.result.current.status).toBe("conflict");
+    act(() => h.result.current.takeTheirs());
+    expect(h.result.current.canRedo).toBe(false);
+    // Only the step of the other drawing is left to undo.
+    act(() => h.result.current.undo());
+    expect(h.result.current.doc("depots")).toEqual({ depots: [] });
+    expect(h.result.current.canUndo).toBe(false);
+    await act(() => vi.advanceTimersByTimeAsync(5000));
+    expect(store.railway).toMatchObject({ version: 9, doc: { stations: ["theirs"] } });
+  });
+});
+
+describe("a save the server never answered (code review 30 Dec, M3)", () => {
+  it("goes on without a clash when the server had taken it, though the person changed more since", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    vi.useFakeTimers();
+    let giveUp = () => {};
+    api.saveDrawing.mockImplementationOnce(async () => {
+      // Taken, with the keys in the database's order, but the answer never comes.
+      store.railway = drawing("railway", { mode: "rail", stations: [{ id: 1, name: "A" }] }, 5, "Alice");
+      return new Promise((_, fail) => {
+        giveUp = () => fail(new DrawingSaveError("no connection to the server", true));
+      });
+    });
+    act(() => h.result.current.set("railway", { stations: [{ name: "A", id: 1 }], mode: "rail" }));
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    act(() => h.result.current.set("railway", { stations: [{ name: "B", id: 1 }], mode: "rail" }));
+    await act(async () => giveUp());
+    expect(h.result.current.status).toBe("offline");
+    await act(() => vi.advanceTimersByTimeAsync(3000));
+    expect(h.result.current.clash).toBeNull();
+    expect(h.result.current.status).toBe("saved");
+    expect(store.railway).toMatchObject({ version: 6, doc: { stations: [{ name: "B", id: 1 }] } });
+  });
+
+  it("still asks when someone else saved something different meanwhile", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    vi.useFakeTimers();
+    api.saveDrawing.mockRejectedValueOnce(new DrawingSaveError("no connection to the server", true));
+    act(() => h.result.current.set("railway", { stations: ["mine"] }));
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    store.railway = drawing("railway", { stations: ["theirs"] }, 5);
+    await act(() => vi.advanceTimersByTimeAsync(3000));
+    expect(h.result.current.status).toBe("conflict");
+  });
+
+  it("compares documents whatever the order of their keys", () => {
+    expect(sameJson({ a: 1, b: [{ c: 2, d: null }] }, { b: [{ d: null, c: 2 }], a: 1 })).toBe(true);
+    expect(sameJson({ a: 1, b: undefined }, { a: 1 })).toBe(true);
+    expect(sameJson({ a: 1 }, { b: 1 })).toBe(false);
+    expect(sameJson({ a: null }, {})).toBe(false);
+    expect(sameJson([1, 2], [2, 1])).toBe(false);
+    expect(sameJson([], {})).toBe(false);
+    expect(sameJson(null, {})).toBe(false);
+  });
+});
+
+describe("waiting for a drawing's own save (code review 30 Dec, L2)", () => {
+  it("answers once the waiting change is saved, with the version it made", async () => {
+    const { api } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    act(() => h.result.current.set("railway", { stations: [1] }));
+    let saved: boolean | null = null;
+    await act(async () => {
+      saved = await h.result.current.settled("railway");
+    });
+    expect(saved).toBe(true);
+    expect(h.result.current.versionOf("railway")).toBe(5);
+    expect(await h.result.current.settled("depots")).toBe(true);
+  });
+
+  it("answers no when the save fails, or the project closes first", async () => {
+    const { api } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    api.saveDrawing.mockRejectedValueOnce(new DrawingSaveError("no connection to the server", true));
+    act(() => h.result.current.set("railway", { stations: [1] }));
+    let saved: boolean | null = null;
+    await act(async () => {
+      saved = await h.result.current.settled("railway");
+    });
+    expect(saved).toBe(false);
+    api.saveDrawing.mockImplementationOnce(() => new Promise(() => {}));
+    let late!: Promise<boolean>;
+    act(() => {
+      late = h.result.current.settled("railway");
+    });
+    h.unmount();
+    expect(await late).toBe(false);
+  });
+});
+
+describe("unsaved changes on a shared computer (code review 30 Dec, M4)", () => {
+  const openAs = async (
+    api: ReturnType<typeof fakeApi>["api"],
+    device: ReturnType<typeof memoryDrafts>,
+    user: string,
+  ) => {
+    const h = renderHook(({ u }) => useDrawings(api, "p1", true, device, u), { initialProps: { u: user } });
+    await waitFor(() => expect(h.result.current.loaded).toBe(true));
+    return h;
+  };
+
+  it("come back only for the person who made them", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const device = memoryDrafts();
+    api.saveDrawing.mockRejectedValue(new DrawingSaveError("Session expired", false));
+    const ana = await openAs(api, device, "ana");
+    act(() => ana.result.current.set("railway", { stations: ["ana"] }));
+    await waitFor(() => expect(device.all.size).toBe(1));
+    ana.unmount();
+    api.saveDrawing.mockClear();
+
+    const ben = await openAs(api, device, "ben");
+    expect(ben.result.current.doc("railway")).toEqual({ stations: [] });
+    expect(ben.result.current.restored).toBe(0);
+    expect(ben.result.current.discarded).toEqual([]);
+    ben.unmount();
+    expect(api.saveDrawing).not.toHaveBeenCalled();
+    expect(store.railway?.version).toBe(4);
+
+    const again = await openAs(api, device, "ana");
+    expect(again.result.current.doc("railway")).toEqual({ stations: ["ana"] });
+    expect(again.result.current.restored).toBe(1);
+  });
+
+  it("are not saved under the next account when it signs in on the open page", async () => {
+    const { api } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const device = memoryDrafts();
+    const h = await openAs(api, device, "ana");
+    act(() => h.result.current.set("railway", { stations: ["ana"] }));
+    h.rerender({ u: "ben" });
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [] }));
+    expect(api.saveDrawing).not.toHaveBeenCalled();
+    expect(await userDrafts(device, "ana").list("p1")).toMatchObject([{ doc: { stations: ["ana"] } }]);
+    expect(await userDrafts(device, "ben").list("p1")).toEqual([]);
+  });
+
+  it("kept before drafts had an owner are offered to bring back, never saved by themselves", async () => {
+    const { api } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const device = memoryDrafts("tab-2");
+    device.others = new Set(["tab-3"]);
+    const at = Date.now() - 1000;
+    await device.put("p1", { kind: "railway", doc: { stations: ["?"] }, baseVersion: 4, at, tab: "tab-1" });
+    await device.put("p1", { kind: "depots", doc: { depots: [] }, baseVersion: 1, at, tab: "tab-3" });
+    await device.putDiscarded("p1", { kind: "fleet", doc: {}, at });
+    const h = await openAs(api, device, "ana");
+    expect(h.result.current.doc("railway")).toEqual({ stations: [] });
+    await waitFor(() =>
+      expect(h.result.current.discarded.map((d) => d.kind).sort()).toEqual(["fleet", "railway"]),
+    );
+    // A tab still open on the older app keeps its own.
+    expect([...device.all.keys()]).toEqual(["p1/depots@tab-3"]);
+    expect(api.saveDrawing).not.toHaveBeenCalled();
   });
 });

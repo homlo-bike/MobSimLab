@@ -271,7 +271,7 @@ export function Workspace({
   const sim: SimView = simChosen === "journey" && !fullSim ? "test" : simChosen;
 
   // What is drawn in the project, saved with it a moment after each change.
-  const allDrawings = useDrawings(api, projectId, editable);
+  const allDrawings = useDrawings(api, projectId, editable, undefined, userId);
   // The drawings as the scenario chosen under Map layers shows them: the map, the tools and the tables see only
   // its objects, and their changes are merged back into the whole drawings (features/scenarios).
   const { drawings, scenarios } = useScenarios(allDrawings, projectId, editable, t("scn2.default"));

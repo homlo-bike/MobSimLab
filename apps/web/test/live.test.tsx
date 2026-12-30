@@ -498,6 +498,69 @@ describe("drawings someone else saved", () => {
   });
 });
 
+describe("saves made while the live connection was down (code review 30 Dec, M2)", () => {
+  it("load once it is back, so the next edit builds on them", async () => {
+    const { api, store } = fakeApi({
+      railway: drawing("railway", { stations: [] }, 4),
+      depots: drawing("depots", { depots: [] }, 2),
+    });
+    const handlers: Record<string, (...a: unknown[]) => void> = {};
+    const socket = {
+      connected: true,
+      on: (e: string, f: (...a: unknown[]) => void) => (handlers[e] = f),
+      emit: vi.fn((event: string, _id: unknown, ack?: (r: unknown) => void) => {
+        const versions = Object.fromEntries(Object.values(store).map((d) => [d.kind, d.version]));
+        if (event === "join") ack?.({ ok: true, me: "s1", peers: [], versions });
+      }),
+      removeAllListeners: vi.fn(),
+      disconnect: vi.fn(),
+    };
+    const connect = () => socket as never;
+    const device = memoryDrafts();
+    const h = renderHook(() => {
+      const d = useDrawings(api, "p1", true, device);
+      useLive("p1", true, () => {}, connect, d.serverVersions);
+      return d;
+    });
+    await waitFor(() => expect(h.result.current.loaded).toBe(true));
+    const calls = api.drawings.mock.calls.length;
+    act(() => handlers.connect!());
+    expect(api.drawings.mock.calls.length).toBe(calls);
+
+    act(() => handlers.disconnect!());
+    store.railway = drawing("railway", { stations: ["theirs"] }, 5);
+    act(() => handlers.connect!());
+    // No edits on the old drawing meanwhile.
+    expect(h.result.current.catchingUp).toBe(true);
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: ["theirs"] }));
+    // Only what changed was loaded.
+    expect(api.drawings.mock.calls.slice(calls)).toEqual([["p1", "railway"]]);
+    vi.useFakeTimers();
+    act(() => h.result.current.set("railway", { stations: ["theirs", "mine"] }));
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(h.result.current.status).toBe("saved");
+    expect(store.railway?.version).toBe(6);
+  });
+
+  it("told while the project still loads are loaded after it, and only when they are newer", async () => {
+    const { api, store } = fakeApi({
+      railway: drawing("railway", { stations: [] }, 4),
+      depots: drawing("depots", { depots: [] }, 2),
+    });
+    let arrive = () => {};
+    const old = { ...store };
+    api.drawings.mockImplementationOnce(() => new Promise((ok) => (arrive = () => ok(old))));
+    const h = renderHook(() => useDrawings(api, "p1", true, memoryDrafts()));
+    await act(async () => {});
+    store.railway = drawing("railway", { stations: [5] }, 5);
+    act(() => h.result.current.serverVersions({ railway: 5, depots: 2, "not-a-kind": 7 }));
+    expect(api.drawings).toHaveBeenCalledTimes(1);
+    await act(async () => arrive());
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [5] }));
+    expect(api.drawings.mock.calls.slice(1)).toEqual([["p1", "railway"]]);
+  });
+});
+
 describe("the live connection's chat pings", () => {
   it("counts each ping that the agents chat changed", () => {
     const handlers: Record<string, (...a: unknown[]) => void> = {};
