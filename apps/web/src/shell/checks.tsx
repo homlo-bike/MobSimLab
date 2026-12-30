@@ -40,6 +40,11 @@ export interface CheckItem {
   /** Changes that mend it (only while its tool is open). */
   fixes?: CheckFix[];
   /**
+   * Accept every finding of its rule with one reason, in the whole drawing or in the map's view (only while its
+   * tool is open): how many there are now, and the change, which says how many it accepted.
+   */
+  acceptAll?: { count: number; run: (reason: string, inView: boolean) => number };
+  /**
    * A finding of building the drawing itself (the railway's design checks), which a run that builds the drawing
    * finds again: its errors are what `useReportChecks` replaces.
    */

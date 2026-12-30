@@ -2,6 +2,7 @@ import { useState } from "react";
 import { formatInt, useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import { checkRule } from "../workspace/checkRules";
+import { AcceptAllForm } from "./AcceptAllForm";
 import {
   type CheckGroup,
   type CheckItem,
@@ -136,7 +137,7 @@ export function CheckList({
     // opens the line).
     const show = i.onShow ?? (reopen ? () => reopen(g, i) : null);
     // Under a check, once clicked: what to do about it and the changes that mend it.
-    const fixable = !menu && (Boolean(i.advice) || (i.fixes?.length ?? 0) > 0);
+    const fixable = !menu && (Boolean(i.advice) || (i.fixes?.length ?? 0) > 0 || Boolean(i.acceptAll));
     const key = `${g.source}\u0000${i.text}`;
     const open = fixable && opened === key;
     return (
@@ -170,6 +171,7 @@ export function CheckList({
                 ))}
               </div>
             )}
+            {i.acceptAll && <AcceptAllForm key={key} {...i.acceptAll} />}
           </div>
         )}
       </li>
