@@ -24,6 +24,7 @@ export const workspaceUiKo = {
   "fix.deleteTrack": "선로 삭제",
   "fix.selectTrack": "선로 선택",
   "fix.removeExtraPoints": "불필요한 점 제거",
+  "fix.tidyPoints": "선로 전체 정리 (점 {count}개 삭제)",
   "fix.addChangeover": "시스템 전환점 추가",
   "fix.matchLevel": "연결된 층에 맞추기",
   "fix.deleteChangeover": "시스템 전환점 삭제",

@@ -26,6 +26,7 @@ export const workspaceUiDe = {
   "fix.deleteTrack": "Gleis löschen",
   "fix.selectTrack": "Gleis auswählen",
   "fix.removeExtraPoints": "Überzählige Punkte entfernen",
+  "fix.tidyPoints": "Ganzes Gleis bereinigen ({count} Punkte weg)",
   "fix.addChangeover": "Systemwechselpunkt hinzufügen",
   "fix.matchLevel": "Ebene des Anschlusses angleichen",
   "fix.deleteChangeover": "Systemwechselpunkt löschen",

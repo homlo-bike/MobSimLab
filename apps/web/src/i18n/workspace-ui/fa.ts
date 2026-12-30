@@ -24,6 +24,7 @@ export const workspaceUiFa = {
   "fix.deleteTrack": "حذف ریل",
   "fix.selectTrack": "انتخاب ریل",
   "fix.removeExtraPoints": "حذف نقطه‌های اضافی",
+  "fix.tidyPoints": "مرتب‌کردن کل خط (حذف {count} نقطه)",
   "fix.addChangeover": "افزودن نقطهٔ تغییر سامانه",
   "fix.matchLevel": "هم‌ترازکردن با تراز متصل",
   "fix.deleteChangeover": "حذف نقطهٔ تغییر سامانه",

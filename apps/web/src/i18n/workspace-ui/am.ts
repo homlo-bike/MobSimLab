@@ -23,6 +23,7 @@ export const workspaceUiAm = {
   "fix.deleteTrack": "ሐዲዱን ሰርዝ",
   "fix.selectTrack": "ሐዲዱን ምረጥ",
   "fix.removeExtraPoints": "ተጨማሪ ነጥቦችን አስወግድ",
+  "fix.tidyPoints": "ሙሉውን መስመር አስተካክል ({count} ነጥቦች ይወገዳሉ)",
   "fix.addChangeover": "የሥርዓት መቀየሪያ ነጥብ ጨምር",
   "fix.matchLevel": "ከተገናኘው ደረጃ ጋር አመሳስል",
   "fix.deleteChangeover": "የሥርዓት መቀየሪያ ነጥብን ሰርዝ",

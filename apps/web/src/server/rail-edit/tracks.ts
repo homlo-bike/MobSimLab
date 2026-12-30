@@ -31,6 +31,7 @@ import {
 import { needsPins, pinSwitches } from "../../features/railways/switchPins";
 import { lineKey, takeOver } from "../../features/railways/takeover";
 import { freeTrackEnds, joinAtFreeEnds, tracksMeetingAt } from "../../features/railways/trackEnds";
+import { MAX_TIDY_M, tidyTrack } from "../../features/railways/tidyPoints";
 import type { Anchor, Pi, RailView, Track, Yard } from "../../features/railways/types";
 import type { RailEditAsk, TrackEndAsk } from "../railEdit";
 import {
@@ -328,6 +329,20 @@ export function changeTrackChange(ch: Change, ask: Extract<RailEditAsk, { action
     start,
     end: finish,
   }));
+  if (ask.tidy_m !== undefined) {
+    if (!(ask.tidy_m > 0 && ask.tidy_m <= MAX_TIDY_M))
+      throw new Error(`tidy_m must be more than 0 and at most ${MAX_TIDY_M}`);
+    // Its bridges, tunnels, single stretches and signals are saved by chainage: measured on the track as built now.
+    const built = ch.e.build(ch.doc, null).tracks.find((t) => t.id === ask.track);
+    const centre = built?.centre.map((ll) => local(ch, ll)) ?? [];
+    const done = tidyTrack(ch.doc, ask.track, ask.tidy_m, centre);
+    if (done) ch.doc = done.doc;
+    ch.tidied = {
+      track: ask.track,
+      dropped: done?.dropped ?? 0,
+      moved_m: Math.round((done?.moved_m ?? 0) * 10) / 10,
+    };
+  }
   ch.made = ask.track;
 }
 

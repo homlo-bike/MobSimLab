@@ -24,6 +24,7 @@ export const workspaceUiId = {
   "fix.deleteTrack": "Hapus rel",
   "fix.selectTrack": "Pilih rel",
   "fix.removeExtraPoints": "Hapus titik berlebih",
+  "fix.tidyPoints": "Rapikan seluruh jalur (hapus {count} titik)",
   "fix.addChangeover": "Tambah titik pergantian sistem",
   "fix.matchLevel": "Samakan tingkat sambungan",
   "fix.deleteChangeover": "Hapus titik pergantian sistem",

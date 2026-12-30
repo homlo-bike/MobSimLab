@@ -23,6 +23,7 @@ export const workspaceUiUr = {
   "fix.deleteTrack": "پٹری حذف کریں",
   "fix.selectTrack": "پٹری منتخب کریں",
   "fix.removeExtraPoints": "فالتو نقطے ہٹائیں",
+  "fix.tidyPoints": "پوری پٹری درست کریں ({count} نقاط ہٹائیں)",
   "fix.addChangeover": "نظام بدلنے کا نقطہ شامل کریں",
   "fix.matchLevel": "جڑی سطح سے ملائیں",
   "fix.deleteChangeover": "نظام بدلنے کا نقطہ حذف کریں",

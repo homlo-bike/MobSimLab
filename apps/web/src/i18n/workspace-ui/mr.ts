@@ -24,6 +24,7 @@ export const workspaceUiMr = {
   "fix.deleteTrack": "रूळ हटवा",
   "fix.selectTrack": "रूळ निवडा",
   "fix.removeExtraPoints": "जादा बिंदू काढा",
+  "fix.tidyPoints": "संपूर्ण मार्ग नीट करा ({count} बिंदू काढा)",
   "fix.addChangeover": "प्रणाली बदल बिंदू जोडा",
   "fix.matchLevel": "जोडलेल्या पातळीशी जुळवा",
   "fix.deleteChangeover": "प्रणाली बदल बिंदू हटवा",

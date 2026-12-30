@@ -24,6 +24,7 @@ export const workspaceUiTe = {
   "fix.deleteTrack": "పట్టాను తొలగించు",
   "fix.selectTrack": "పట్టాను ఎంచుకో",
   "fix.removeExtraPoints": "అదనపు బిందువులను తొలగించు",
+  "fix.tidyPoints": "మొత్తం ట్రాక్ సరిచేయి ({count} బిందువులు తొలగింపు)",
   "fix.addChangeover": "వ్యవస్థ మార్పు బిందువును జోడించు",
   "fix.matchLevel": "అనుసంధాన స్థాయికి సరిపెట్టు",
   "fix.deleteChangeover": "వ్యవస్థ మార్పు బిందువును తొలగించు",

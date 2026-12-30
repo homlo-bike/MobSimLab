@@ -61,6 +61,10 @@ export function useRailDrawingChecks(props: Props) {
           remove: (id) => latestActions.current.remove(id),
           signals: view.signals,
           stations: view.stations,
+          centreOf: (id) => {
+            const tr = view.tracks.find((x) => x.id === id);
+            return tr && tr.centre.length > 1 ? tr.centre.map((ll) => local(ll)) : null;
+          },
         },
         {
           setRadius: (radius) => t("fix.setRadius", { radius }),
@@ -75,6 +79,7 @@ export function useRailDrawingChecks(props: Props) {
           deleteTrack: t("fix.deleteTrack"),
           selectTrack: t("fix.selectTrack"),
           removeExtraPoints: t("fix.removeExtraPoints"),
+          tidyPoints: (count) => t("fix.tidyPoints", { count }),
           addChangeover: t("fix.addChangeover"),
           matchLevel: t("fix.matchLevel"),
           deleteChangeover: t("fix.deleteChangeover"),
@@ -160,6 +165,7 @@ export function useRailDrawingChecks(props: Props) {
     doc,
     view.signals,
     view.stations,
+    view.tracks,
     a.local,
     t,
     issueText,

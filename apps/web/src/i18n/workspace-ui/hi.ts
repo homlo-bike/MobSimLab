@@ -23,6 +23,7 @@ export const workspaceUiHi = {
   "fix.deleteTrack": "पटरी हटाएँ",
   "fix.selectTrack": "पटरी चुनें",
   "fix.removeExtraPoints": "फालतू बिंदु हटाएँ",
+  "fix.tidyPoints": "पूरा ट्रैक साफ़ करें ({count} बिंदु हटें)",
   "fix.addChangeover": "प्रणाली बदलने का बिंदु जोड़ें",
   "fix.matchLevel": "जुड़े स्तर से मिलाएँ",
   "fix.deleteChangeover": "प्रणाली बदलने का बिंदु हटाएँ",
