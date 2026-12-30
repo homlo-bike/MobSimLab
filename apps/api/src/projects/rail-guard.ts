@@ -474,7 +474,7 @@ export function railGuardBreaches(
 
 /**
  * Purpose: what in a save of the project's scenarios takes protected tracks out of one: another base scenario, to
- * which every object without a list of its own belongs, or a scenario deleted that a protected track is in.
+ * which every object without a list of its own belongs, or a scenario deleted or archived (hidden from the map) that a protected track is in.
  * Inputs: the rules, the saved railway, and the `scenarios` drawing before and after (null: none). Output: one line
  * per breach. Pure.
  */
@@ -495,8 +495,17 @@ export function scenarioGuardBreaches(
     return new Set(all.length ? all : [DEFAULT_SCENARIO]);
   };
   const [had, has] = [ids(before), ids(after)];
+  const archived = (doc: unknown) =>
+    new Set(
+      (list(doc, "list") as ({ id?: unknown; archived?: unknown } | null)[])
+        .filter((s) => s?.archived)
+        .map((s) => s!.id),
+    );
+  const [wasArchived, isArchived] = [archived(before), archived(after)];
   for (const s of new Set(tracks.flatMap((t) => scenariosOf(t, base))))
     if (had.has(s) && !has.has(s)) out.push(`scenario "${s}", which protected tracks are in, deleted`);
+    else if (!wasArchived.has(s) && isArchived.has(s))
+      out.push(`scenario "${s}", which protected tracks are in, archived`);
   return out;
 }
 
@@ -581,7 +590,7 @@ export async function checkAgentScenariosSave(
     throw new RailGuardRefusal({
       message:
         `this change to the scenarios was not saved: the project protects tracks ${listed(g.protectedTracks.map(String), ", ")} ` +
-        `from agents' changes, and this takes them out of a scenario: ${listed(breaches)}. Leave the base scenario ` +
+        `from agents' changes, and this takes them out of a scenario or hides one they are in: ${listed(breaches)}. Leave the base scenario ` +
         "and the scenarios those tracks are in as they are, or ask a person to change them",
       guard: "rules",
     });

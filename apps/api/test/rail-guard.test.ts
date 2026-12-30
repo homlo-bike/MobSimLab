@@ -247,7 +247,7 @@ describe("agent railway guard rules", () => {
     ).toEqual([]);
   });
 
-  it("refuses another base scenario, and deleting a scenario a protected track is in", () => {
+  it("refuses another base scenario, and deleting or archiving a scenario a protected track is in", () => {
     const g = { ...NO_RAIL_GUARD, protectedTracks: [1084] };
     const railway = net([track(1084, { scenarios: ["s1"] }), track(5)]);
     const doc = (ids: string[], base?: string) => ({
@@ -266,6 +266,15 @@ describe("agent railway guard rules", () => {
     expect(scenarioGuardBreaches(g, railway, before, doc(["default", "s1", "s2"], "s2"))[0]).toMatch(
       /base scenario changed from "default" to "s2"/,
     );
+    // Archived, it is hidden from the map; one already archived, or without a protected track, is free.
+    const archive = (...ids: string[]) => ({
+      ...before,
+      list: before.list.map((s) => (ids.includes(s.id) ? { ...s, archived: true } : s)),
+    });
+    expect(scenarioGuardBreaches(g, railway, before, archive("s1"))[0]).toMatch(/scenario "s1".*archived/);
+    expect(scenarioGuardBreaches(g, railway, before, archive("s2"))).toEqual([]);
+    expect(scenarioGuardBreaches(g, railway, archive("s1"), archive("s1", "s2"))).toEqual([]);
+    expect(scenarioGuardBreaches(g, railway, archive("s1"), before)).toEqual([]);
     // Without a list the project has the default scenario only.
     expect(scenarioGuardBreaches(g, net([track(1084)]), null, doc(["s9"]))[0]).toMatch(/"default".*deleted/);
     // No protected track drawn, or none set: free.
