@@ -97,7 +97,7 @@
     ["people.gridFor", [36.2, 33.4, 36.3, 33.5], "p1"],
     ["streets.railAreaWithImport", "p1"],
     ["details.isMain", "p1", 4, 5],
-    ["streets.tile", 4, 5, "p1", null, false],
+    ["streets.keptTile", 4, 5, "p1", false],
     ["benefits.population", [{ "id": "z", "ring": [] }]],
     ["details.isMain", "p1", 4, 5],
     ["streets.buildingTile", 4, 5, "p1", null],

@@ -129,6 +129,15 @@ export function naming(e: RailEngine): RailEngine {
       throw new Error(namedReadError(doc, err), { cause: err });
     }
   };
+  const lines = e.buildLines?.bind(e);
+  if (lines)
+    e.buildLines = (doc) => {
+      try {
+        return lines(doc);
+      } catch (err) {
+        throw new Error(namedReadError(doc, err), { cause: err });
+      }
+    };
   return e;
 }
 

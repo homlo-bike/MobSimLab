@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { inflateRawSync } from "node:zlib";
+import { gzipSync, inflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { buildInThread, projectRunsBuilt, svgToPng } from "../src/simulation/project-runs";
 import { calendarParams, calendarPlan } from "../src/simulation/calendar";
@@ -111,9 +111,12 @@ describe.skipIf(!projectRunsBuilt())(
       let sent = false;
       const streets = (calls: string[]) => async (name: string, args: unknown[]) => {
         if (name !== "streetTile") return offline(calls)(name, args);
+        // The API answers a tile it keeps packed, and the build's thread unpacks it.
+        const packed = !sent;
         const body = sent ? "" : `${nodes}${ways}`;
         sent = true;
-        return `<?xml version="1.0"?><osm version="0.6">${body}</osm>`;
+        const xml = `<?xml version="1.0"?><osm version="0.6">${body}</osm>`;
+        return packed ? gzipSync(xml) : xml;
       };
       const r = await buildInThread<Built & { scenario: { trams?: Record<string, unknown> } }>(
         "roadRun",

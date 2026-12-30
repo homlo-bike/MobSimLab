@@ -237,12 +237,12 @@ export async function failLost(host: ImportQueueHost, jobs: JobQueue): Promise<v
 
 /**
  * Purpose: in the API, after announcements may have been missed (the listening connection was lost): read again
- * the projects whose imports finished since, so readers drop what they kept of them.
+ * the projects whose imports finished or followed their area since, so readers drop what they kept of them.
  */
 export async function importsMissed(host: ImportQueueHost, since: Date): Promise<void> {
   const { rows } = await sql<{ project_id: string }>`
     SELECT DISTINCT project_id FROM geo.import
-    WHERE finished_at >= ${new Date(since.getTime() - 60_000)}`
+    WHERE GREATEST(finished_at, (stats->>'followedAt')::timestamptz) >= ${new Date(since.getTime() - 60_000)}`
     .execute(host.db)
     .catch((e: unknown) => {
       host.log.warn(`could not read the imports finished meanwhile: ${String(e)}`);
@@ -256,14 +256,16 @@ export async function importsMissed(host: ImportQueueHost, since: Date): Promise
 
 /**
  * Purpose: in the API, when the database announces a change to a project's imports, drop what readers kept of its
- * data if an import finished or went away (an import the jobs process ran). Changes of progress pass by.
+ * data if an import finished, went away or followed its project's area (in the jobs process). Changes of progress
+ * pass by. An import that follows its area keeps its ID, so the time it did is compared too (`stats.followedAt`,
+ * osm-tiles.ts): by the IDs alone the API kept the street tiles of the old area.
  */
 export function importsMoved(host: ImportQueueHost, projectId: string): void {
   if (host.moving.has(projectId)) return;
   const t = setTimeout(() => {
     host.moving.delete(projectId);
     sql<{ ids: string | null }>`
-      SELECT string_agg(id::text, ',' ORDER BY id) AS ids FROM geo.import
+      SELECT string_agg(concat_ws('@', id::text, stats->>'followedAt'), ',' ORDER BY id) AS ids FROM geo.import
       WHERE project_id = ${projectId} AND status = 'done'`
       .execute(host.db)
       .then(({ rows }) => {

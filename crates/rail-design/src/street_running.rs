@@ -22,7 +22,7 @@ use crate::design::Design;
 use crate::geom::{at_s, BBox, P2};
 use crate::issue::{msg, Issue, Msg};
 use crate::model::{Level, Track};
-use crate::street::{street_class, Street, TramShare};
+use crate::street::{street_class, GroundStreets, Local, Street, TramShare};
 use serde::Serialize;
 
 /// Spacing of the samples along the track, m.
@@ -109,12 +109,6 @@ pub struct StreetRunning {
 /// A speed cap on a stretch of chainage: from, to, km/h.
 type Cap = (f64, f64, f64);
 
-struct Local<'a> {
-    st: &'a Street,
-    pts: Vec<P2>,
-    bbox: BBox,
-}
-
 /// Purpose: distance from `q` to a polyline and the unit direction of its nearest segment.
 fn near(pts: &[P2], q: P2) -> Option<(f64, P2)> {
     near_point(pts, q).map(|(d, _, dir)| (d, dir))
@@ -184,24 +178,7 @@ fn line_angle(a: P2, b: P2) -> f64 {
 /// the streets, cap its speed at the street's limit and add one line of information per stretch
 /// (a warning where the tram runs in the traffic of a main road).
 /// Side effects: fills `dz.street_running`, lowers `dz.speeds` there, appends to `dz.issues`.
-pub fn street_running(dz: &mut Design, streets: &[Street]) {
-    let local: Vec<Local> = streets
-        .iter()
-        .filter(|s| s.path.is_none())
-        .filter(|s| s.layer == 0)
-        .map(|st| {
-            let pts: Vec<P2> = st
-                .coords
-                .iter()
-                .map(|c| dz.proj.to_xy(c[0], c[1]))
-                .collect();
-            let bbox = BBox::of(pts.iter().copied());
-            Local { st, pts, bbox }
-        })
-        .collect();
-    if local.is_empty() {
-        return;
-    }
+pub(crate) fn street_running(dz: &mut Design, streets: &GroundStreets) {
     let mut out: Vec<StreetRunning> = Vec::new();
     let mut iss: Vec<Issue> = Vec::new();
     let mut caps: Vec<(u32, Vec<Cap>)> = Vec::new();
@@ -216,8 +193,10 @@ pub fn street_running(dz: &mut Design, streets: &[Street]) {
         let p = dz.params_for(mode);
         let min_angle = p.level_crossing_min_angle_deg.to_radians();
         let tb = BBox::of(g.centre.iter().map(|q| q.p));
+        // Asked for only here: most national railways have no track in a street.
+        let local = streets.local();
         let near_streets: Vec<usize> = (0..local.len())
-            .filter(|&i| tb.overlaps(&local[i].bbox, 40.0))
+            .filter(|&i| local[i].st.path.is_none() && tb.overlaps(&local[i].bbox, 40.0))
             .collect();
         if near_streets.is_empty() {
             continue;
@@ -232,16 +211,20 @@ pub fn street_running(dz: &mut Design, streets: &[Street]) {
                 continue;
             }
             let q = at_s(&g.centre, s);
+            let here = BBox::of([q.p]);
             let dir = P2::dir(q.h);
             let half_track = g.spacing_at(s) * f64::from(g.ntracks.max(1) - 1) / 2.0;
             let mut best: Option<(f64, usize)> = None;
             for &i in &near_streets {
                 let l = &local[i];
+                let reach = (street_width(l.st, p) / 2.0).max(3.0) + half_track;
+                if !l.bbox.overlaps(&here, reach) {
+                    continue;
+                }
                 let Some((d, sd)) = near(&l.pts, q.p) else {
                     continue;
                 };
-                let width = street_width(l.st, p);
-                if d <= (width / 2.0).max(3.0) + half_track
+                if d <= reach
                     && line_angle(dir, sd) < min_angle
                     && best.is_none_or(|b: (f64, usize)| d < b.0)
                 {
@@ -270,7 +253,7 @@ pub fn street_running(dz: &mut Design, streets: &[Street]) {
             let mid = (a + b) / 2.0;
             // A dual carriageway is mapped as two one-way streets: measure the whole street,
             // both halves and the median between them, with traffic both ways.
-            let dual = dual_partner(&local, &near_streets, i, at_s(&g.centre, mid).p, min_angle);
+            let dual = dual_partner(local, &near_streets, i, at_s(&g.centre, mid).p, min_angle);
             let (width, lanes, oneway) = match dual {
                 Some((j, sep)) => {
                     let other = local[j].st;
@@ -490,29 +473,6 @@ pub fn street_running(dz: &mut Design, streets: &[Street]) {
 /// A planner's point this close to a street's centre line is on that street, m.
 const CORNER_NEAR_M: f64 = 12.0;
 
-/// Streets at ground level as local polylines, for [`corner_half_widths`].
-pub(crate) struct CornerStreets<'a> {
-    streets: Vec<(&'a Street, Vec<P2>, BBox)>,
-}
-
-/// Purpose: the streets (not footpaths) at ground level in the design's local metres (pure).
-pub(crate) fn corner_streets<'a>(
-    streets: &'a [Street],
-    proj: &crate::proj::LocalTm,
-) -> CornerStreets<'a> {
-    CornerStreets {
-        streets: streets
-            .iter()
-            .filter(|s| s.path.is_none() && s.layer == 0)
-            .map(|st| {
-                let pts: Vec<P2> = st.coords.iter().map(|c| proj.to_xy(c[0], c[1])).collect();
-                let bbox = BBox::of(pts.iter().copied());
-                (st, pts, bbox)
-            })
-            .collect(),
-    }
-}
-
 /// Purpose: for each planner's point of a track embedded in the street, half the carriageway width of the
 /// narrowest street it lies on (within `CORNER_NEAR_M` of its centre line), where the point is at street
 /// level; `None` elsewhere. The fitting keeps a curve without a radius of its own inside the street there
@@ -520,7 +480,7 @@ pub(crate) fn corner_streets<'a>(
 pub(crate) fn corner_half_widths(
     t: &Track,
     p: &crate::params::ModeParams,
-    near_streets: &CornerStreets,
+    streets: &GroundStreets,
 ) -> Vec<Option<f64>> {
     t.points
         .iter()
@@ -530,12 +490,12 @@ pub(crate) fn corner_half_widths(
             }
             let at = P2::new(q.x, q.y);
             let probe = BBox::of([at]);
-            near_streets
-                .streets
+            streets
+                .local()
                 .iter()
-                .filter(|(_, _, b)| b.overlaps(&probe, CORNER_NEAR_M))
-                .filter(|(_, pts, _)| near(pts, at).is_some_and(|(d, _)| d <= CORNER_NEAR_M))
-                .map(|(st, _, _)| street_width(st, p) / 2.0)
+                .filter(|l| l.st.path.is_none() && l.bbox.overlaps(&probe, CORNER_NEAR_M))
+                .filter(|l| near(&l.pts, at).is_some_and(|(d, _)| d <= CORNER_NEAR_M))
+                .map(|l| street_width(l.st, p) / 2.0)
                 .fold(None, |m: Option<f64>, w| Some(m.map_or(w, |m| m.min(w))))
         })
         .collect()

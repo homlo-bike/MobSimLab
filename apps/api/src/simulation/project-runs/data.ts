@@ -177,7 +177,7 @@ export class ProjectRunsData {
         case "streetTile": {
           const [x, y] = [Number(args[0]), Number(args[1])];
           const main = (await this.details?.isMain(projectId, x, y)) ?? false;
-          return await this.streets.tile(x, y, projectId, undefined, main);
+          return await this.streets.keptTile(x, y, projectId, main);
         }
         case "population":
           return this.benefits.population(args[0] as { id: string; ring: [number, number][] }[]);

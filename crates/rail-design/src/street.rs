@@ -18,7 +18,8 @@ use crate::model::Level;
 use crate::params::defaults;
 use crate::params::{ModeParams, RailMode};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::cell::OnceCell;
+use std::collections::{BTreeMap, HashMap};
 
 /// A street from OpenStreetMap (one OSM way).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
@@ -403,11 +404,131 @@ impl RoadClosure {
 }
 
 /// Street drawn in local metres.
-struct Local<'a> {
-    st: &'a Street,
-    pts: Vec<P2>,
-    cum: Vec<f64>,
-    bbox: BBox,
+pub(crate) struct Local<'a> {
+    pub(crate) st: &'a Street,
+    pub(crate) pts: Vec<P2>,
+    pub(crate) bbox: BBox,
+}
+
+/// The streets at ground level in the design's local metres, worked out once a build on first use: the
+/// curves at street corners, street running and the level crossings each projected every street of a
+/// national network again (SYR-B11).
+pub(crate) struct GroundStreets<'a> {
+    streets: &'a [Street],
+    proj: crate::proj::LocalTm,
+    local: OnceCell<Vec<Local<'a>>>,
+}
+
+impl<'a> GroundStreets<'a> {
+    /// Purpose: the streets of a build with this projection; nothing is worked out yet.
+    pub(crate) fn new(streets: &'a [Street], proj: crate::proj::LocalTm) -> Self {
+        Self {
+            streets,
+            proj,
+            local: OnceCell::new(),
+        }
+    }
+    /// Purpose: the streets and paths at ground level, in the order given.
+    pub(crate) fn local(&self) -> &[Local<'a>] {
+        self.local.get_or_init(|| {
+            self.streets
+                .iter()
+                .filter(|s| s.layer == 0)
+                .map(|st| {
+                    let pts: Vec<P2> = st
+                        .coords
+                        .iter()
+                        .map(|c| self.proj.to_xy(c[0], c[1]))
+                        .collect();
+                    let bbox = BBox::of(pts.iter().copied());
+                    Local { st, pts, bbox }
+                })
+                .collect()
+        })
+    }
+}
+
+/// Side of a [`BoxGrid`] cell, m.
+const GRID_CELL_M: f64 = 1000.0;
+/// A box over more cells than this is looked at by every query instead of being put in each of them.
+const GRID_MAX_CELLS: i64 = 64;
+/// Segments of a track looked up together in the grid.
+const GRID_SEGMENTS: usize = 8;
+
+/// Boxes by the grid cells they lie over, to find those near a place without looking at all of them.
+struct BoxGrid {
+    cells: HashMap<(i64, i64), Vec<u32>>,
+    /// Boxes over too many cells.
+    wide: Vec<u32>,
+}
+
+impl BoxGrid {
+    /// Purpose: the cells a box lies over, first and last; None for the box of no points.
+    fn span(b: &BBox) -> Option<[i64; 4]> {
+        let at = |v: f64| (v / GRID_CELL_M).floor() as i64;
+        [b.min.x, b.min.y, b.max.x, b.max.y]
+            .iter()
+            .all(|v| v.is_finite())
+            .then(|| [at(b.min.x), at(b.min.y), at(b.max.x), at(b.max.y)])
+    }
+    /// Purpose: whether a span has more cells than are listed one by one.
+    fn is_wide([x0, y0, x1, y1]: [i64; 4]) -> bool {
+        (x1 - x0 + 1).saturating_mul(y1 - y0 + 1) > GRID_MAX_CELLS
+    }
+    /// Purpose: the grid of boxes, each known by its place in the list.
+    fn new<'b>(boxes: impl IntoIterator<Item = &'b BBox>) -> Self {
+        let mut g = Self {
+            cells: HashMap::new(),
+            wide: Vec::new(),
+        };
+        for (i, b) in boxes.into_iter().enumerate() {
+            let Some(span) = Self::span(b) else {
+                continue;
+            };
+            if Self::is_wide(span) {
+                g.wide.push(i as u32);
+                continue;
+            }
+            for x in span[0]..=span[2] {
+                for y in span[1]..=span[3] {
+                    g.cells.entry((x, y)).or_default().push(i as u32);
+                }
+            }
+        }
+        g
+    }
+    /// Purpose: the boxes that may touch a polyline (every one that does is among them), in the order of
+    /// the list, each once.
+    fn near_line(&self, line: &[P2]) -> Vec<u32> {
+        let mut out = self.wide.clone();
+        // Stretches share their end point, so the segment between them is in one of them.
+        for from in (0..line.len().saturating_sub(1)).step_by(GRID_SEGMENTS) {
+            let to = (from + GRID_SEGMENTS).min(line.len() - 1);
+            let Some(span) = Self::span(&BBox::of(line[from..=to].iter().copied())) else {
+                continue;
+            };
+            let [x0, y0, x1, y1] = span;
+            if (x1 - x0 + 1).saturating_mul(y1 - y0 + 1) > self.cells.len() as i64 {
+                // A stretch over more cells than have boxes: look through those that have.
+                for (&(x, y), v) in &self.cells {
+                    if x >= x0 && x <= x1 && y >= y0 && y <= y1 {
+                        out.extend(v);
+                    }
+                }
+                continue;
+            }
+            for x in x0..=x1 {
+                for y in y0..=y1 {
+                    if let Some(v) = self.cells.get(&(x, y)) {
+                        out.extend(v);
+                    }
+                }
+            }
+        }
+        out.sort_unstable();
+        out.dedup();
+        out
+    }
 }
 
 fn coarse(c: &[Sample]) -> Vec<Sample> {
@@ -424,24 +545,16 @@ fn coarse(c: &[Sample]) -> Vec<Sample> {
 /// Purpose: find the level crossings between the design's tracks and the streets, add them to
 /// the design with their checks (errors, warnings and one line of information each).
 /// Side effects: fills `dz.level_crossings` and appends to `dz.issues`.
-pub fn level_crossings(dz: &mut Design, streets: &[Street]) {
-    let local: Vec<Local> = streets
+pub(crate) fn level_crossings(dz: &mut Design, streets: &GroundStreets) {
+    let local: Vec<&Local> = streets
+        .local()
         .iter()
-        .filter(|s| s.layer == 0 && s.class != PEDESTRIAN)
-        .map(|st| {
-            let pts: Vec<P2> = st
-                .coords
-                .iter()
-                .map(|c| dz.proj.to_xy(c[0], c[1]))
-                .collect();
-            let mut cum = vec![0.0];
-            for w in pts.windows(2) {
-                cum.push(cum.last().unwrap() + w[0].dist(w[1]));
-            }
-            let bbox = BBox::of(pts.iter().copied());
-            Local { st, pts, cum, bbox }
-        })
+        .filter(|l| l.st.class != PEDESTRIAN)
         .collect();
+    // Only the streets near a track are compared with it: the box of a long track lies over a large part of
+    // the country, and comparing the track with every street in it took most of each build of the Syria
+    // railway (SYR-B11).
+    let grid = BoxGrid::new(local.iter().map(|l| &l.bbox));
     let mut out: Vec<LevelCrossing> = Vec::new();
     let mut iss: Vec<Issue> = Vec::new();
     let supply = &defaults().supply_systems;
@@ -458,7 +571,10 @@ pub fn level_crossings(dz: &mut Design, streets: &[Street]) {
         let tb = BBox::of(cp.iter().copied());
         let min_angle = p.level_crossing_min_angle_deg.to_radians();
         let speeds = dz.speeds.get(&g.id);
-        for l in &local {
+        // Where this track's crossings start in `out`.
+        let own = out.len();
+        for i in grid.near_line(&cp) {
+            let l = local[i as usize];
             if !tb.overlaps(&l.bbox, 1.0) {
                 continue;
             }
@@ -471,7 +587,7 @@ pub fn level_crossings(dz: &mut Design, streets: &[Street]) {
                     continue;
                 }
                 // A street split into two ways at the crossing gives the same point twice.
-                if out.iter().any(|x| x.track == g.id && x.p.dist(h.p) < 2.0) {
+                if out[own..].iter().any(|x| x.p.dist(h.p) < 2.0) {
                     continue;
                 }
                 let order = g.order_at(s);
@@ -671,11 +787,9 @@ pub fn level_crossings(dz: &mut Design, streets: &[Street]) {
                     };
                     iss.push(Issue::info(text, Some(h.p), Some(g.id)));
                 }
-                let n = out
-                    .iter()
-                    .filter(|x| x.track == g.id && x.way == st.way)
-                    .count();
-                let off = l.cum[j] + l.pts[j].dist(h.p);
+                let n = out[own..].iter().filter(|x| x.way == st.way).count();
+                let along = l.pts[..=j].windows(2);
+                let off = along.fold(0.0, |s, w| s + w[0].dist(w[1])) + l.pts[j].dist(h.p);
                 out.push(LevelCrossing {
                     id: format!("lc{}-{}-{n}", g.id, st.way),
                     track: g.id,
@@ -986,5 +1100,93 @@ mod tests {
             vec![[7.0, 50.9], [7.001, 50.9]]
         )
         .is_none());
+    }
+
+    #[test]
+    fn the_grid_finds_every_box_a_line_touches() {
+        // Repeatable places over 30 km, with boxes from a few metres to longer than a grid cell's 64.
+        let mut seed = 7_u64;
+        let mut next = |to: f64| {
+            seed = seed.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1);
+            (seed >> 33) as f64 / (1_u64 << 31) as f64 * to
+        };
+        let boxes: Vec<BBox> = (0..600)
+            .map(|i| {
+                let a = P2::new(next(30_000.0) - 15_000.0, next(30_000.0) - 15_000.0);
+                let size = if i % 50 == 0 { 20_000.0 } else { 900.0 };
+                BBox::of([a, a.add(P2::new(next(size), next(size)))])
+            })
+            .chain([BBox::of([])])
+            .collect();
+        let grid = BoxGrid::new(&boxes);
+        assert!(!grid.wide.is_empty());
+        // A winding line, one straight across everything, one within a cell and one of no length.
+        let winding: Vec<P2> = (0..200)
+            .map(|i| f64::from(i) * 140.0 - 14_000.0)
+            .map(|x| P2::new(x, 6_000.0 * (x / 3_000.0).sin()))
+            .collect();
+        let at = |v: f64| P2::new(v, v);
+        for line in [
+            winding,
+            vec![at(-20_000.0), at(20_000.0)],
+            vec![at(10.0), at(20.0)],
+            vec![at(5.0)],
+        ] {
+            let found = grid.near_line(&line);
+            assert!(found.windows(2).all(|w| w[0] < w[1]), "in order, each once");
+            for (i, b) in boxes.iter().enumerate() {
+                let touches = line
+                    .windows(2)
+                    .any(|w| BBox::of([w[0], w[1]]).overlaps(b, 0.0));
+                assert!(!touches || found.contains(&(i as u32)), "box {i}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_long_line_has_the_crossings_of_each_street_in_their_order() {
+        let proj = LocalTm::new(ORIGIN[0], ORIGIN[1]);
+        let mut net = line(RailMode::RegionalRail, Level::Street);
+        net.tracks[0].start = Anchor::Free {
+            x: -9_000.0,
+            y: -4_000.0,
+            level: None,
+        };
+        net.tracks[0].end = Some(Anchor::Free {
+            x: 9_000.0,
+            y: 4_000.0,
+            level: None,
+        });
+        // A street far off the line, one 40 km long, and short ones along the line, last one first.
+        let tags: BTreeMap<String, String> =
+            [("highway".to_string(), "residential".to_string())].into();
+        let way = |id: i64, pts: [(f64, f64); 2]| {
+            let ll = pts.map(|(x, y)| proj.to_lonlat(P2::new(x, y)));
+            street_from_osm(id, &tags, ll.to_vec()).expect("a road")
+        };
+        let mut streets = vec![
+            way(1, [(-8_000.0, 3_900.0), (-7_900.0, 3_800.0)]),
+            way(2, [(500.0, -20_000.0), (450.0, 20_000.0)]),
+        ];
+        for (i, x) in [8_100.0, 3_333.0, -2_000.0, -7_000.0]
+            .into_iter()
+            .enumerate()
+        {
+            let y = x * 4.0 / 9.0;
+            streets.push(way(3 + i as i64, [(x, y - 60.0), (x, y + 60.0)]));
+        }
+        let ids = |s: &[Street]| -> Vec<String> {
+            let dz = build_with_streets(&net, None, s);
+            dz.level_crossings.iter().map(|x| x.id.clone()).collect()
+        };
+        let mut all = ids(&streets);
+        let mut alone: Vec<String> = streets
+            .iter()
+            .flat_map(|s| ids(std::slice::from_ref(s)))
+            .collect();
+        assert_eq!(all.len(), 5, "{all:?}");
+        all.sort();
+        alone.sort();
+        assert_eq!(all, alone);
     }
 }

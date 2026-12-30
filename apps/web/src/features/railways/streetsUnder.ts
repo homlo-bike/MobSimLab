@@ -5,7 +5,7 @@
  * the same tiles, so it finds the same level crossings and the run's trains close the streets at them.
  */
 import { drawingTiles } from "./drawingTiles";
-import type { RailView } from "./types";
+import type { TrackLines } from "./types";
 
 /** OSM XML of the streets of tile x/y at zoom 14, as the street line tool loads it. */
 export type StreetTileFetcher = (x: number, y: number) => Promise<string>;
@@ -38,7 +38,7 @@ const held = new WeakMap<object, Set<string>>();
  */
 export async function addStreetsUnder(
   engine: { addStreetTile(xml: string): unknown },
-  view: Pick<RailView, "tracks">,
+  view: TrackLines,
   fetchTile: StreetTileFetcher,
   budgetMs?: number,
   now: () => number = Date.now,

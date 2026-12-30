@@ -730,6 +730,11 @@ export interface CurveView {
   s1_m?: number;
 }
 
+/** Where the tracks of a railway lie (`RailEngine.buildLines`). */
+export interface TrackLines {
+  tracks: Pick<TrackView, "id" | "centre">[];
+}
+
 export interface TrackView {
   id: number;
   length_m: number;
@@ -1004,6 +1009,11 @@ export interface ExistingSnap {
 /** The railway engine (WebAssembly), injectable for tests. */
 export interface RailEngine {
   build(doc: Network, draft: number | null): RailView;
+  /**
+   * Builds only the geometry, without the checks, and gives where the tracks lie: what `missingTerrainTiles` and
+   * the street tiles under the drawing are worked out from before the first whole build.
+   */
+  buildLines?(doc: Network): TrackLines;
   nearestTrack(at: LonLat, maxM: number): TrackHit | null;
   /**
    * The abandoned track nearest to `at` within `maxM` metres, or null. Abandoned tracks are drawn only, so

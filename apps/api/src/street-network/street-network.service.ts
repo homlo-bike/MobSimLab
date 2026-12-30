@@ -12,6 +12,7 @@ import { polygonsBox } from "../projects/area-polygons";
 import { projectArea } from "../projects/project-area";
 import { runtimeError } from "../geodata/overpass-import";
 
+import { PackedTiles } from "./packed-tiles";
 import { TILE_ZOOM } from "./tiles";
 
 export { MAX_TILE_LIST, TILE_ZOOM, TooManyTilesError, tileCount, tileRange, tilesFor } from "./tiles";
@@ -541,6 +542,10 @@ export class StreetNetworkService {
   private readonly waiting = new Waiting();
   /** Project keys in `cache` that came from the project's data cache (fetched live before), not its import. */
   private readonly fromCache = new Set<string>();
+  /** How many times each project was forgotten: an answer read before that is not cached after it. */
+  private readonly forgotten = new Map<string, number>();
+  /** Street tiles kept between the server's railway builds (packed-tiles.ts). */
+  private readonly packed = new PackedTiles();
   /** The "Buildings near infrastructure" checks under way and their answers (clash-runs.ts). */
   readonly clashes = new ClashRuns();
 
@@ -581,6 +586,16 @@ export class StreetNetworkService {
       projectId && (() => this.imported!.tileXml(projectId, "road", tileBox(x, y))),
       projectId,
       source,
+    );
+  }
+
+  /**
+   * Purpose: `tile` for a build on the server, which asks for every tile under a railway each time: from the
+   * tiles kept packed between builds. Output: OSM XML, or its gzipped bytes. Side effects: as `tile`.
+   */
+  keptTile(x: number, y: number, projectId: string, main = false): Promise<string | Buffer> {
+    return this.packed.through(projectId, `${main ? "roadmain" : "road"}/${x}/${y}`, () =>
+      this.tile(x, y, projectId, undefined, main),
     );
   }
 
@@ -734,8 +749,9 @@ export class StreetNetworkService {
     const key = `${projectId}:street-overview/${b.join(",")}`;
     const hit = this.cache.get(key);
     if (hit !== undefined) return hit;
+    const turn = this.turn(projectId);
     const xml = await this.imported.roadOverview(projectId, b);
-    if (xml !== null) this.remember(key, xml);
+    if (xml !== null && turn === this.turn(projectId)) this.remember(key, xml);
     return xml;
   }
 
@@ -791,11 +807,18 @@ export class StreetNetworkService {
   /** Purpose: forget what was cached from a project's import (called when the import changes). */
   forgetProject(projectId: string): void {
     this.clashes.forgetProject(projectId);
+    this.forgotten.set(projectId, this.turn(projectId) + 1);
+    this.packed.forget(projectId);
     for (const k of [...this.cache.keys()])
       if (k.startsWith(`${projectId}:`)) {
         this.cache.delete(k);
         this.fromCache.delete(k);
       }
+  }
+
+  /** Purpose: how many times a project was forgotten so far. */
+  private turn(projectId: string): number {
+    return this.forgotten.get(projectId) ?? 0;
   }
 
   /**
@@ -811,6 +834,14 @@ export class StreetNetworkService {
     source?: (s: DataSource) => void,
   ): Promise<string> {
     const projectKey = projectId ? `${projectId}:${liveKey}` : null;
+    // Read from an import that changed meanwhile: answered, but not cached. `keptTile` would keep the old tile
+    // until the import changes again (SYR-B11).
+    const turn = projectId ? this.turn(projectId) : 0;
+    const rememberOwn = (value: string, fromCache: boolean) => {
+      if (!projectId || !projectKey || turn !== this.turn(projectId)) return;
+      this.remember(projectKey, value);
+      if (fromCache) this.fromCache.add(projectKey);
+    };
     if (fromImport && projectId && projectKey) {
       const hit = this.cache.get(projectKey);
       if (hit !== undefined) {
@@ -820,15 +851,14 @@ export class StreetNetworkService {
       const body = await fromImport();
       if (body !== null) {
         const out = convert(body);
-        this.remember(projectKey, out);
+        rememberOwn(out, false);
         source?.("import");
         return out;
       }
       // Outside the import: what was fetched live for the project before (#140 step 4).
       const kept = await this.kept?.get(projectId, "osm", liveKey);
       if (kept != null) {
-        this.remember(projectKey, kept);
-        this.fromCache.add(projectKey);
+        rememberOwn(kept, true);
         source?.("cache");
         return kept;
       }
@@ -871,8 +901,7 @@ export class StreetNetworkService {
     if (fromImport && projectId && projectKey) {
       // Kept for the project, so every tool reads it from there next time.
       await this.kept?.put(projectId, "osm", liveKey, xml);
-      this.remember(projectKey, xml);
-      this.fromCache.add(projectKey);
+      rememberOwn(xml, true);
     }
     source?.("live");
     return xml;

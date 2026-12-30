@@ -13,6 +13,8 @@ export interface Designer {
   build(doc: string, draft: number): string;
   /** `build` with only the map layers of the checks (the engine's `build_checks`). */
   build_checks?(doc: string, draft: number): string;
+  /** The geometry only, kept as the last build; where the tracks lie (the engine's `build_lines`). */
+  build_lines?(doc: string): string;
   publish_lines(lines: string, serviceId: string): string;
   publish_lines_with(lines: string, serviceId: string, options: string): string;
   missing_terrain_tiles(): string;
@@ -166,6 +168,16 @@ export class CachedDesigner<D extends Designer> {
     const out = run(this.catchUp());
     this.built = key;
     remember(key, out);
+    return out;
+  }
+
+  /**
+   * Purpose: build only the geometry (the engine's `build_lines`), always on the engine: it is quick, and what is
+   * asked of it next (the missing terrain tiles) is answered for this build.
+   */
+  buildLines(doc: string): string {
+    const out = this.catchUp().build_lines!(doc);
+    this.built = hashText(`${this.inputs}\u0000build-lines\u0000${doc}`);
     return out;
   }
 

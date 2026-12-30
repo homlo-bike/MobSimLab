@@ -18,6 +18,7 @@ import type {
   OsmChange,
   TakeoverLine,
   TakeoverPlan,
+  TrackLines,
 } from "./types";
 import { fetchTileWithRetry } from "../../geodata/tileFetch";
 import { withProject } from "../../geodata/projectData";
@@ -91,6 +92,7 @@ async function startRailEngine(mapped: boolean): Promise<RailEngine> {
   const d = () => c.catchUp();
   const engine: RailEngine = {
     build: (doc, draft) => JSON.parse(c.build(JSON.stringify(doc), draft ?? 0, !mapped)) as RailView,
+    buildLines: (doc) => JSON.parse(c.buildLines(JSON.stringify(doc))) as TrackLines,
     nearestTrack: ([lon, lat], maxM) => JSON.parse(d().nearest_track(lon, lat, maxM)),
     nearestAbandoned: ([lon, lat], maxM) => JSON.parse(d().nearest_abandoned(lon, lat, maxM)),
     chainage: (track, [lon, lat]) => d().chainage(track, lon, lat),

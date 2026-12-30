@@ -3,7 +3,7 @@
  * the checks against existing railways and streets give the same findings for the same drawing (Syria B082).
  */
 import { tileX, tileY } from "../street-lines/tiles";
-import type { LonLat, RailView } from "./types";
+import type { LonLat, TrackLines } from "./types";
 
 /** A track this close to a tile's edge also takes the tile beyond, m (an existing railway alongside). */
 const EDGE_M = 150;
@@ -46,9 +46,9 @@ function centreTiles(c: LonLat[]): string[] {
 
 /**
  * Purpose: the tiles under the built tracks of a drawing, with those within `EDGE_M` of them.
- * Input: the built drawing. Output: tile keys "x/y", sorted, each once.
+ * Input: the built drawing, or where its tracks lie. Output: tile keys "x/y", sorted, each once.
  */
-export function drawingTiles(view: Pick<RailView, "tracks"> | null | undefined): string[] {
+export function drawingTiles(view: TrackLines | null | undefined): string[] {
   const keys = new Set<string>();
   for (const tr of view?.tracks ?? []) for (const k of centreTiles(tr.centre)) keys.add(k);
   return [...keys].sort();

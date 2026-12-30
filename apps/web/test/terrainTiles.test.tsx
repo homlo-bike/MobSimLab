@@ -137,13 +137,62 @@ describe("building a railway with its terrain heights", () => {
     expect(asked).toEqual([kept.size]);
     e.dispose();
 
-    // A listing that fails costs nothing but the first build, as before.
+    // A listing that fails costs only a build of the geometry, to learn which tiles the railway needs.
     const failing = { ...listed, kept: () => Promise.reject(new Error("gone")) };
     const again = await loadRailEngine();
     const builds = vi.spyOn(again, "build");
+    const lines = vi.spyOn(again, "buildLines");
     expect(await buildWithTerrain(again, net, failing)).toEqual(want);
-    expect(builds).toHaveBeenCalledTimes(2);
+    expect(builds).toHaveBeenCalledTimes(1);
+    expect(lines).toHaveBeenCalledTimes(1);
     again.dispose();
+  });
+
+  it("builds an engine's first railway once on the server, with the streets under it, as in two builds", async () => {
+    const net = JSON.parse(wasm.RailDesigner.sample("regional_rail", ORIGIN[0], ORIGIN[1])) as Network;
+    const heights = {
+      tiles: async (asks: TerrainTileAsk[]) => asks.map((a) => a.points?.map(() => 60) ?? null),
+    };
+    // A street across the whole drawing, in every tile asked for.
+    const street = async () =>
+      `<osm version="0.6"><node id="1" lat="50.8" lon="7.0021"/><node id="2" lat="51" lon="7.0022"/>` +
+      `<way id="9"><nd ref="1"/><nd ref="2"/><tag k="highway" v="residential"/></way></osm>`;
+    // Without the geometry build, as before: a whole build to learn the tiles, then one with them.
+    const before = await loadRailEngine();
+    delete before.buildLines;
+    const twice = vi.spyOn(before, "build");
+    const want = await buildWithTerrain(before, net, heights, { fetch: street });
+    expect(twice.mock.calls.length).toBeGreaterThan(1);
+    expect(want.layers.level_crossings.features.length).toBeGreaterThan(0);
+    before.dispose();
+
+    const e = await loadRailEngine();
+    const build = vi.spyOn(e, "build");
+    const lines = vi.spyOn(e, "buildLines");
+    expect(await buildWithTerrain(e, net, heights, { fetch: street })).toEqual(want);
+    expect(build).toHaveBeenCalledTimes(1);
+    // A later build of the same engine has its tiles: it builds at once.
+    expect(await buildWithTerrain(e, net, heights, { fetch: street })).toEqual(want);
+    expect(build).toHaveBeenCalledTimes(2);
+    expect(lines).toHaveBeenCalledTimes(1);
+    e.dispose();
+  });
+
+  it("asks once for streets that do not load, says why, and asks again on the next build", async () => {
+    const net = metro();
+    const heights = {
+      tiles: async (asks: TerrainTileAsk[]) => asks.map((a) => a.points?.map(() => 60) ?? null),
+    };
+    const fetch = vi.fn(() => Promise.reject(new Error("no streets today")));
+    const failed = vi.fn();
+    const e = await loadRailEngine();
+    await buildWithTerrain(e, net, heights, { fetch, failed });
+    const asked = fetch.mock.calls.length;
+    expect(new Set(fetch.mock.calls.map((c) => JSON.stringify(c))).size).toBe(asked);
+    expect(failed.mock.calls).toEqual([["no streets today"]]);
+    await buildWithTerrain(e, net, heights, { fetch, failed });
+    expect(fetch).toHaveBeenCalledTimes(2 * asked);
+    e.dispose();
   });
 
   it("names the stall in the capacity run and on the noise map", async () => {
