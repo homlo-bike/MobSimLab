@@ -48,6 +48,7 @@ import type {
 } from "../features/railways/types";
 import { vehiclesOffFrom, type PreferencesDoc } from "../workspace/preferences";
 import { buildIt, type Change, done, linesOnOffer, MAX_FINDINGS, naming, round } from "./rail-edit/common";
+import { type ChangeCheck, changeCheck } from "./rail-edit/changeCheck";
 import { addStationChange, changeStationChange } from "./rail-edit/stations";
 import { addLineChange, changeLineChange, removeLineChange } from "./rail-edit/serviceLines";
 import {
@@ -344,6 +345,8 @@ export interface RailEditDone {
   joined?: JoinMade;
   /** A batch: what each of its changes made, in order. */
   items?: RailBatchMade[];
+  /** Asked with `check`: what the change does to the railway's checks, compared with the railway before it. */
+  check?: ChangeCheck;
 }
 
 /** An existing line on offer to take over, for an agent. */
@@ -460,6 +463,7 @@ export async function railwayChange(
   heights: HeightsSource,
   railArea?: () => Promise<RailArea | null>,
   clock: () => number = Date.now,
+  opts: { check?: boolean } = {},
 ): Promise<RailEditDone> {
   const began = clock();
   // Its builds draw no map: the change reads the view's lists and findings only (SYR-B10).
@@ -511,7 +515,22 @@ export async function railwayChange(
       ask.action === "accept_finding" ||
       ask.action === "accept_findings" ||
       ask.action === "withdraw_finding";
-    if (!movesNothing && needsPins(doc)) doc = pinSwitches(doc, (await buildIt(e, doc, heights)).view);
+    // Checked without saving: the railway's checks before the change, from the same build as the pins when there
+    // is one (an empty railway has none).
+    const hasRailway = !!railway && railway.stations.length + railway.tracks.length > 0;
+    let viewBefore: RailView | null = null;
+    let checkMs = 0;
+    if (!movesNothing && needsPins(doc)) {
+      viewBefore = (await buildIt(e, doc, heights)).view;
+      doc = pinSwitches(doc, viewBefore);
+    } else if (opts.check && hasRailway) {
+      // The build for the check counts against the batch's time like any other (the worker's 5-minute limit
+      // covers the whole call); a batch it stops says so.
+      const from = clock();
+      viewBefore = (await buildIt(e, doc, heights)).view;
+      checkMs = clock() - from;
+    }
+    if (!hasRailway) viewBefore = null;
     const before = railway;
     // The change the handlers in rail-edit/ read and set: the railway as changed so far, and what was made.
     const ch: Change = { e, prefs, osm, doc, made: null, madeIds: undefined, skipped: [], joinMade: null };
@@ -524,7 +543,11 @@ export async function railwayChange(
           throw new Error(
             `change ${i + 1} of ${ask.changes.length} (${one.action}): the batch stopped, because this railway is ` +
               `too large to make all its changes in one call (${i} took ${Math.round((clock() - began) / 1000)} s). ` +
-              `Nothing was saved: send at most ${Math.max(1, i - 1)} changes per batch`,
+              `Nothing was saved: send at most ${Math.max(1, i - 1)} changes per batch` +
+              (checkMs
+                ? ` (this dry run first built the railway as it is, which took ${Math.round(checkMs / 1000)} s, so ` +
+                  "a save without dry_run fits more)"
+                : ""),
           );
         // Switches an earlier change placed stay where they were when a later one reshapes their track, as
         // between two calls.
@@ -564,6 +587,7 @@ export async function railwayChange(
       ...(skipped.length ? { skipped } : {}),
       ...(joinMade ? { joined: joinMade } : {}),
       ...(items ? { items } : {}),
+      ...(opts.check ? { check: changeCheck(viewBefore, view) } : {}),
     };
   } finally {
     e.dispose();
