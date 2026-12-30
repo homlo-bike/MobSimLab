@@ -338,13 +338,13 @@ export function WorkspaceMap({
             }
           />
         )}
-        {/* Map pins and comments on streets, on every map tab (Map layers switches them). Tapping one opens it,
-          except on the Create tab's editors, which take the taps. */}
+        {/* Map pins and comments on streets, on every map tab (Map layers switches them). Tapping one opens it;
+          on the Create tab's editors the tap is kept from the tool under it. */}
         {project && drawings.loaded && onMap && (
           <MapComments
             map={map}
             visible={isOn(stack, "element:comments")}
-            clickable={!(tab === "create" && editable)}
+            toolsTakeTaps={tab === "create" && editable}
           />
         )}
         {project && drawings.loaded && pinned.size > 0 && (
