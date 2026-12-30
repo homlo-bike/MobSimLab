@@ -120,7 +120,8 @@ export function RailPanel(props: Props) {
         <p className="text-xs text-slate-500">{t("rail.multi.shiftHint")}</p>
       )}
 
-      {network && !draft && props.osmChanges}
+      {/* OSM changes under taken-over tracks only with "Select and move" and nothing selected, like the lists (Homlo). */}
+      {lists && props.osmChanges}
 
       {tool === "takeover" && !inspecting && props.takeover}
 

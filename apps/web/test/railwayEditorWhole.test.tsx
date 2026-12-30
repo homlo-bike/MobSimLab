@@ -257,6 +257,11 @@ describe("Railway editor wiring", () => {
     expect(
       await screen.findByText(/OpenStreetMap changed under taken-over tracks \(1\)/, {}, { timeout: 10_000 }),
     ).toBeTruthy();
+    // Only with "Select and move" and nothing selected: another tool hides it.
+    fireEvent.click(screen.getByRole("button", { name: /OSM rail/ }));
+    expect(screen.queryByText(/OpenStreetMap changed under taken-over tracks/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    expect(screen.getByText(/OpenStreetMap changed under taken-over tracks \(1\)/)).toBeTruthy();
     const list = screen.getByTestId("osm-changes");
     expect(within(list).getByText("OSM speed: 70 km/h")).toBeTruthy();
     const calls = onDocChange.mock.calls.length;
