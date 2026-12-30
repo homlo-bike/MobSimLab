@@ -272,7 +272,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
     lane.building++;
     const answered = post(lane, {
       method: "build_part",
-      args: [JSON.stringify(part.doc), draft, part.refs],
+      args: [JSON.stringify(part.doc), draft, part.refs, lane.layers],
     })
       .then(failedWhole(lane))
       .finally(() => {

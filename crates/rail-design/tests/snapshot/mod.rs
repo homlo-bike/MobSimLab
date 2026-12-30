@@ -90,8 +90,9 @@ pub fn render_view(dz: &Design) -> String {
 
 /// Purpose: the snapshot lines of a view's layers: each layer's name, feature count and hash.
 fn layers(title: &str, parts: &ViewParts) -> String {
-    let mut out = format!("{title} {}\n", parts.layers.len());
-    for (k, f) in &parts.layers {
+    let layers = parts.layers();
+    let mut out = format!("{title} {}\n", layers.len());
+    for (k, f) in &layers {
         let n = if f.is_empty() {
             0
         } else {

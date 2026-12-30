@@ -11,12 +11,12 @@ use crate::geom::{slice, Sample, P2};
 use crate::model::{Anchor, Level, Network};
 use crate::params::{defaults, Element};
 use serde_json::{json, Value};
-use std::collections::BTreeMap;
 
 mod cache;
 mod crossings;
 mod handles;
 mod members;
+mod patch;
 mod signals;
 mod stations;
 mod tracks;
@@ -28,17 +28,52 @@ const MAST_OFFSET_M: f64 = 2.8;
 
 pub use cache::ViewCache;
 use cache::{
-    fingerprint, write_number, Fingerprint, BAND_KIND, CENTRE_KIND, LINES_KIND, OFFSET_KIND,
-    TRACK_CENTRE_KIND,
+    fingerprint, write_number, Drawn, Feature, Fingerprint, BAND_KIND, CENTRE_KIND, LINES_KIND,
+    OFFSET_KIND, TRACK_CENTRE_KIND,
 };
+use members::Member;
+pub use patch::{SendLayers, ViewSent, PART_LAYERS};
+
+/// The map layers of a view, in the order it writes them (alphabetical).
+pub const LAYER_NAMES: [&str; 15] = [
+    "abandoned",
+    "connections",
+    "corridors",
+    "edges",
+    "existing",
+    "level_crossings",
+    "markers",
+    "masts",
+    "platforms",
+    "rails",
+    "signals",
+    "street_running",
+    "structures",
+    "tracks",
+    "wires",
+];
+
+/// Purpose: the index of a layer in [`LAYER_NAMES`].
+fn layer_index(layer: &str) -> usize {
+    LAYER_NAMES
+        .iter()
+        .position(|l| *l == layer)
+        .unwrap_or_else(|| panic!("no map layer {layer}"))
+}
 
 struct Layers<'a> {
     proj: crate::proj::LocalTm,
-    /// The features of each layer as JSON text, one per line (JSON text has no line breaks).
-    out: BTreeMap<String, String>,
+    /// The features of each layer of [`LAYER_NAMES`], in the order drawn.
+    out: Vec<Vec<Feature>>,
     cache: &'a mut ViewCache,
     /// Only the layers a full build adds from its checks ([`CHECK_LAYERS`]): see [`view_parts_checks`].
     checks_only: bool,
+    /// What the element drawn whole drew so far (see [`Layers::drawn`]).
+    recording: Option<Vec<(usize, Feature)>>,
+    /// Fingerprints of the design values of the modes, by where they are, worked out once a build.
+    params: Vec<(*const crate::params::ModeParams, (u64, u64))>,
+    /// Fingerprints of the tracks' geometry by track id, worked out once a build.
+    geo: std::collections::HashMap<u32, (u64, u64)>,
 }
 
 impl Layers<'_> {
@@ -64,13 +99,8 @@ impl Layers<'_> {
         if self.checks_only && !CHECK_LAYERS.contains(&layer) {
             return;
         }
-        let fc = match self.out.get_mut(layer) {
-            Some(fc) => fc,
-            None => self.out.entry(layer.to_string()).or_default(),
-        };
-        if !fc.is_empty() {
-            fc.push('\n');
-        }
+        let i = layer_index(layer);
+        let mut fc = String::with_capacity(coordinates.len() + props.len() + kind.len() + 64);
         // Keys in alphabetical order, as `serde_json` writes an object.
         fc.push_str("{\"geometry\":{\"coordinates\":");
         fc.push_str(coordinates);
@@ -79,6 +109,58 @@ impl Layers<'_> {
         fc.push_str("\"},\"properties\":");
         fc.push_str(props);
         fc.push_str(",\"type\":\"Feature\"}");
+        let f = Feature::new(fc);
+        if let Some(r) = self.recording.as_mut() {
+            r.push((i, f.clone()));
+        }
+        self.out[i].push(f);
+    }
+    /// Purpose: draw an element whole (a track, a switch, a signal), or take what it drew in the build
+    /// before when everything it is drawn from is the same: `key` is the fingerprint of all of that, and
+    /// `draw` draws it and gives its entry in one of the view's lists, if it has one.
+    /// Output: its entry. Side effects: adds its features to the layers; the cache keeps them.
+    fn drawn(
+        &mut self,
+        key: (u64, u64),
+        draw: impl FnOnce(&mut Self) -> Option<String>,
+    ) -> Option<Feature> {
+        // What only the checks' layers keep of an element is not the element whole.
+        let key = (key.0 ^ u64::from(self.checks_only), key.1);
+        let build = self.cache.build;
+        if let Some((d, used)) = self.cache.drawn.get_mut(&key) {
+            *used = build;
+            for (i, f) in &d.features {
+                self.out[*i].push(f.clone());
+            }
+            return d.entry.clone();
+        }
+        debug_assert!(
+            self.recording.is_none(),
+            "an element drawn whole inside another"
+        );
+        self.recording = Some(Vec::new());
+        let entry = draw(self).map(Feature::new);
+        let features = self.recording.take().unwrap_or_default();
+        let d = Drawn {
+            features,
+            entry: entry.clone(),
+        };
+        self.cache.drawn.insert(key, (std::rc::Rc::new(d), build));
+        entry
+    }
+    /// Purpose: the fingerprint of a mode's design values, worked out once a build.
+    fn params_fp(&mut self, p: &crate::params::ModeParams) -> (u64, u64) {
+        let at = p as *const crate::params::ModeParams;
+        if let Some((_, f)) = self.params.iter().find(|(q, _)| *q == at) {
+            return *f;
+        }
+        let f = cache::params_fp(p);
+        self.params.push((at, f));
+        f
+    }
+    /// Purpose: the fingerprint of a track's geometry (see [`cache::track_geo`]), worked out once a build.
+    fn geo_fp(&mut self, g: &crate::alignment::TrackGeo) -> (u64, u64) {
+        *self.geo.entry(g.id).or_insert_with(|| cache::track_geo(g))
     }
     /// Purpose: the coordinates text of a line or a polygon's ring, from the cache when these
     /// points were drawn in the last build.
@@ -333,42 +415,85 @@ fn level_name(l: Option<Level>) -> Value {
     l.map_or(json!("ramp"), |l| json!(l))
 }
 
-/// A view in parts: the map layers apart from the rest, so that an editor can compare each layer
-/// with the one before and redraw only the features that changed.
+/// A view in parts: the map layers apart from the rest, feature by feature, and the rest member by
+/// member, so that an editor can be sent only what changed since the build before ([`ViewSent`]).
 pub struct ViewParts {
-    /// The view's JSON text up to the value of its `layers` member.
-    pub head: String,
-    /// The view's JSON text after the value of its `layers` member.
-    pub tail: String,
-    /// The layers by name, in alphabetical order: each one's GeoJSON features as JSON text, one
-    /// feature per line.
-    pub layers: Vec<(String, String)>,
+    /// The view's members other than `layers`, in alphabetical order.
+    members: Vec<(&'static str, Member)>,
+    /// The layers made, in alphabetical order, each one's features in the order drawn.
+    layers: Vec<(&'static str, Vec<Feature>)>,
 }
 
 impl ViewParts {
+    /// Purpose: the view's JSON text up to the value of its `layers` member.
+    pub fn head(&self) -> String {
+        let mut head = String::from("{");
+        for (k, v) in self.members.iter().filter(|(k, _)| *k < "layers") {
+            if head.len() > 1 {
+                head.push(',');
+            }
+            members::write_member(&mut head, k, v);
+        }
+        if head.len() > 1 {
+            head.push(',');
+        }
+        head.push_str("\"layers\":");
+        head
+    }
+    /// Purpose: the view's JSON text after the value of its `layers` member.
+    pub fn tail(&self) -> String {
+        let mut tail = String::new();
+        for (k, v) in self.members.iter().filter(|(k, _)| *k > "layers") {
+            tail.push(',');
+            members::write_member(&mut tail, k, v);
+        }
+        tail.push('}');
+        tail
+    }
+    /// Purpose: the layers by name, in alphabetical order: each one's GeoJSON features as JSON text, one
+    /// feature per line.
+    pub fn layers(&self) -> Vec<(String, String)> {
+        self.layers
+            .iter()
+            .map(|(k, fs)| {
+                let mut text = String::with_capacity(fs.iter().map(|f| f.text.len() + 1).sum());
+                for (i, f) in fs.iter().enumerate() {
+                    if i > 0 {
+                        text.push('\n');
+                    }
+                    text.push_str(&f.text);
+                }
+                (k.to_string(), text)
+            })
+            .collect()
+    }
     /// Purpose: the whole view as JSON text (see [`view`]).
     pub fn json(&self) -> String {
-        let n: usize = self.layers.iter().map(|l| l.1.len() + l.0.len() + 48).sum();
-        let mut out = String::with_capacity(self.head.len() + self.tail.len() + n + 2);
-        out.push_str(&self.head);
+        let n: usize = self
+            .layers
+            .iter()
+            .map(|l| l.1.iter().map(|f| f.text.len() + 1).sum::<usize>() + l.0.len() + 48)
+            .sum();
+        let (head, tail) = (self.head(), self.tail());
+        let mut out = String::with_capacity(head.len() + tail.len() + n + 2);
+        out.push_str(&head);
         out.push('{');
         for (i, (k, v)) in self.layers.iter().enumerate() {
             if i > 0 {
                 out.push(',');
             }
-            out.push_str(&Value::String(k.clone()).to_string());
+            out.push_str(&Value::String(k.to_string()).to_string());
             out.push_str(":{\"features\":[");
-            // One feature per line becomes the members of a JSON array.
-            for (j, f) in v.split('\n').enumerate() {
+            for (j, f) in v.iter().enumerate() {
                 if j > 0 {
                     out.push(',');
                 }
-                out.push_str(f);
+                out.push_str(&f.text);
             }
             out.push_str("],\"type\":\"FeatureCollection\"}");
         }
         out.push('}');
-        out.push_str(&self.tail);
+        out.push_str(&tail);
         out
     }
 }
@@ -387,7 +512,7 @@ pub fn view_json(dz: &Design, cache: &mut ViewCache) -> String {
 
 /// The map layers a full build adds to the quick build's, from its checks: the signals, level crossings and
 /// crossings of tracks, street running and the existing railways joined. Every other layer is the same in a
-/// quick build (with the streets). The railway editor's `CHECK_LAYERS` (railEdit.worker.ts) lists the same.
+/// quick build (with the streets). A build for the railway editor's checks worker sends only these (`SendLayers::Checks`).
 pub const CHECK_LAYERS: [&str; 4] = ["existing", "level_crossings", "signals", "street_running"];
 
 /// Purpose: [`view_json`] with the map layers apart from the rest (see [`ViewParts`]).
@@ -407,9 +532,12 @@ fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
     cache.begin(dz.proj);
     let mut ly = Layers {
         proj: dz.proj,
-        out: BTreeMap::new(),
+        out: vec![Vec::new(); LAYER_NAMES.len()],
         cache,
         checks_only,
+        recording: None,
+        params: Vec::new(),
+        geo: std::collections::HashMap::new(),
     };
     // The elements the geometry layers are drawn from: none when only the checks' layers are made.
     fn drawn<T>(checks_only: bool, all: &[T]) -> &[T] {
@@ -419,37 +547,17 @@ fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
             all
         }
     }
-    for k in [
-        "structures",
-        "edges",
-        "tracks",
-        "rails",
-        "platforms",
-        "wires",
-        "masts",
-        "markers",
-        "level_crossings",
-        "signals",
-        "street_running",
-        "existing",
-        "corridors",
-        "connections",
-        "abandoned",
-    ] {
-        if !checks_only || CHECK_LAYERS.contains(&k) {
-            ly.out.insert(k.into(), String::new());
-        }
-    }
-    let mut pieces: Vec<(Vec<Sample>, Value)> = Vec::new();
+    // Where a third rail is broken: at each switch, and at diamond crossings (see [`tracks::draw_piece`]).
+    let gaps = tracks::Gaps::of(dz);
 
-    // Stations.
-    stations::stations(dz, &mut ly, drawn(checks_only, &dz.stations), &mut pieces);
+    // Stations, each with its station tracks.
+    stations::stations(dz, &mut ly, drawn(checks_only, &dz.stations), &gaps);
 
-    // Tracks.
-    tracks::tracks(dz, &mut ly, drawn(checks_only, &dz.tracks), &mut pieces);
+    // Tracks, each with its track pieces (centre lines, rails, wires and third rail).
+    tracks::tracks(dz, &mut ly, drawn(checks_only, &dz.tracks), &gaps);
 
-    // Switch paths.
-    tracks::switch_paths(dz, &mut ly, drawn(checks_only, &dz.switches), &mut pieces);
+    // Switch paths, each with its track pieces.
+    tracks::switch_paths(dz, &mut ly, drawn(checks_only, &dz.switches), &gaps);
     // Crossings of two tracks.
     crossings::crossings(dz, &mut ly);
     // System changeover points.
@@ -467,8 +575,8 @@ fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
     // Signals of the effective plan.
     let signal_list = signals::signals(dz, &mut ly);
 
-    // Track pieces.
-    tracks::track_pieces(dz, &mut ly, drawn(checks_only, &dz.slips), pieces);
+    // Slip curves in diamond crossings, drawn as track.
+    tracks::slips(dz, &mut ly, drawn(checks_only, &dz.slips), &gaps);
 
     // Connection points.
     let conn_out = tracks::connections(dz, &mut ly);
@@ -479,12 +587,14 @@ fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
     // Edit handles.
     let handles = handles::handles(dz, &ly);
 
-    let (head, tail) = members::members(dz, &mut ly, conn_out, changeovers, signal_list, handles);
-    ViewParts {
-        head,
-        tail,
-        layers: ly.out.into_iter().collect(),
-    }
+    let members = members::members(dz, &mut ly, conn_out, changeovers, signal_list, handles);
+    let layers = LAYER_NAMES
+        .iter()
+        .zip(std::mem::take(&mut ly.out))
+        .filter(|(k, _)| !checks_only || CHECK_LAYERS.contains(k))
+        .map(|(k, fs)| (*k, fs))
+        .collect();
+    ViewParts { members, layers }
 }
 
 /// Purpose: the railway system a connection point belongs to.

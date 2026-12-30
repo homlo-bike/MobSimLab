@@ -3,20 +3,25 @@
  * The rail engine of the railway editor in a Web Worker (see `loadEditorEngine` in editorEngine.ts): every
  * build and every question about the last build runs here, so the page keeps painting and answering input
  * while a large railway is built. Each message is one engine call, answered in the order they arrived. A
- * build is answered with the view without its map layers and with what changed in each layer since the build
- * before (editorLayers.ts); the other calls with their answer as JSON text ("" for a call without one). An
- * engine error comes back with its message, so the page can show it in its language.
+ * build is answered with only what changed since the build before, as the engine works it out
+ * (`RailDesigner.build_patch`): the members of the view without its map layers that changed (editorRest.ts),
+ * and the features of each layer that came and went (editorLayers.ts). The other calls are answered with their
+ * answer as JSON text ("" for a call without one). An engine error comes back with its message, so the page can
+ * show it in its language.
  */
 import init, { RailDesigner } from "../../wasm/rail-design/rail_design_wasm.js";
-import { LayerDiffer, type LayerPatch } from "./editorLayers";
-import { viewPieces, type RestPieces } from "./editorRest";
+import type { LayerPatch } from "./editorLayers";
+import type { RestPatch } from "./editorRest";
 import type { LayerName } from "./types";
 
 /** The engine calls of the editor, by the engine's own names. */
 export type EditCall =
   | { method: "build"; args: [doc: string, draft: number, quick?: boolean, layers?: BuildLayers] }
-  /** A quick build of part of the drawing, redrawing the features of `refs` only (partBuild.ts). */
-  | { method: "build_part"; args: [doc: string, draft: number, refs: number[]] }
+  /**
+   * A quick build of part of the drawing, redrawing the features of `refs` only (partBuild.ts), for the editor
+   * that is sent `layers` (those of its whole builds).
+   */
+  | { method: "build_part"; args: [doc: string, draft: number, refs: number[], layers: BuildLayers] }
   | {
       method: "nearest_track" | "existing_snap" | "signal_anchor";
       args: [lon: number, lat: number, maxM: number];
@@ -39,21 +44,9 @@ export type EditCall =
  */
 export type BuildLayers = "all" | "geometry" | "checks";
 
-/**
- * Layers only a full build makes, from its checks: the signals, level crossings and crossings of tracks, street
- * running and the existing railways joined. Every other layer is the same in a quick build (with the streets).
- * The engine's `CHECK_LAYERS` (crates/rail-design/src/view.rs) lists the same: `build_parts_checks` makes only these.
- */
-export const CHECK_LAYERS: ReadonlySet<string> = new Set([
-  "signals",
-  "level_crossings",
-  "street_running",
-  "existing",
-]);
-
-/** A build's answer: the view without its layers in pieces (editorRest.ts), and what changed in the layers. */
+/** A build's answer: the view without its layers as it changed (editorRest.ts), and what changed in the layers. */
 export interface BuildAnswer {
-  rest: RestPieces;
+  rest: RestPatch;
   patches: LayerPatch[];
 }
 
@@ -62,14 +55,38 @@ export type EditAnswer = { id: number } & (
 );
 
 let designer: Promise<RailDesigner> | null = null;
-const differ = new LayerDiffer();
 /** Calls run one after the other, in the order they arrived. */
 let queue: Promise<unknown> = Promise.resolve();
 
+/** Purpose: numbers from the engine's comma-separated list (none from ""). */
+function numbers(list: string): number[] {
+  return list === "" ? [] : list.split(",").map(Number);
+}
+
 /**
- * Purpose: build, and compare the layers with the build before. A quick build (`quick`) builds the geometry only,
- * for a drag, a track being drawn or the editor's geometry worker; it leaves the layers it does not make as they
- * were. `layers` says which layers to send.
+ * Purpose: the layer differences of an engine answer: from `from` on, for each layer that changed, its name, the
+ * numbers of its features gone and of those new, and the new features' JSON text, one per line.
+ */
+function layerPatches(parts: string[], from: number): LayerPatch[] {
+  const patches: LayerPatch[] = [];
+  for (let i = from; i + 3 < parts.length; i += 4) {
+    const ids = numbers(parts[i + 2]!);
+    patches.push({
+      layer: parts[i] as LayerName,
+      reset: false,
+      remove: numbers(parts[i + 1]!),
+      ids,
+      add: ids.length ? parts[i + 3]!.split("\n") : [],
+    });
+  }
+  return patches;
+}
+
+/**
+ * Purpose: build, and answer what changed since the build before. A quick build (`quick`) builds the geometry
+ * only, for a drag, a track being drawn or the editor's geometry worker; it leaves the layers it does not make as
+ * they were. `layers` says which layers to send; a full build that sends only the checks' layers makes only those:
+ * making every layer took seconds on a national network, and all but these were thrown away here (Syria, SYR-2).
  */
 function build(
   d: RailDesigner,
@@ -78,56 +95,25 @@ function build(
   quick = false,
   layers: BuildLayers = "all",
 ): BuildAnswer {
-  // The view's text before and after its layers, then each layer's name and features (one per line). A full
-  // build that sends only the checks' layers makes only those: making every layer took seconds on a national
-  // network, and all but these were thrown away here (Syria, SYR-2).
-  const parts = quick
-    ? d.build_parts_quick(doc, draft)
-    : layers === "checks"
-      ? d.build_parts_checks(doc, draft)
-      : d.build_parts(doc, draft);
-  const send = quick && layers === "all" ? "geometry" : layers;
-  const patches: LayerPatch[] = [];
-  for (let i = 2; i + 1 < parts.length; i += 2) {
-    const check = CHECK_LAYERS.has(parts[i]!);
-    if ((send === "geometry" && check) || (send === "checks" && !check)) continue;
-    const p = differ.diff(parts[i] as LayerName, parts[i + 1]!);
-    if (p) patches.push(p);
-  }
-  return { rest: viewPieces(`${parts[0]}{}${parts[1]}`), patches };
+  const parts = d.build_patch(doc, draft, quick, layers);
+  return { rest: parts[0]!, patches: layerPatches(parts, 1) };
 }
 
 /**
  * Purpose: a quick build of part of the drawing (partBuild.ts): only the features of `refs` in the layers of the
- * geometry change; every other feature stays as the build before drew it.
+ * geometry change; every other feature stays as the build before drew it. Not the masts, which stand where
+ * neighbouring tracks share them: they follow when the whole network is built (the engine's `PART_LAYERS`).
  */
-function buildPart(d: RailDesigner, doc: string, draft: number, refs: number[]): LayerPatch[] {
+function buildPart(
+  d: RailDesigner,
+  doc: string,
+  draft: number,
+  refs: number[],
+  layers: BuildLayers,
+): LayerPatch[] {
   // Not kept: what is under the pointer is still found on the last whole build.
-  const parts = d.build_part_quick(doc, draft);
-  const want = new Set(refs);
-  const patches: LayerPatch[] = [];
-  for (let i = 2; i + 1 < parts.length; i += 2) {
-    if (!PART_LAYERS.has(parts[i]!)) continue;
-    const p = differ.replace(parts[i] as LayerName, want, parts[i + 1]!);
-    if (p) patches.push(p);
-  }
-  return patches;
+  return layerPatches(d.build_part_patch(doc, draft, JSON.stringify(refs), layers), 0);
 }
-
-/**
- * The layers whose features a part build redraws: those with a `ref` to the track, station or switch drawn. Not
- * the masts, which stand where neighbouring tracks share them: they follow when the whole network is built.
- */
-export const PART_LAYERS: ReadonlySet<string> = new Set([
-  "tracks",
-  "rails",
-  "structures",
-  "corridors",
-  "wires",
-  "markers",
-  "platforms",
-  "edges",
-]);
 
 /** Purpose: run one call other than a build on the engine; its answer as JSON text. */
 function run(d: RailDesigner, call: Exclude<EditCall, { method: "build" | "build_part" }>): string {

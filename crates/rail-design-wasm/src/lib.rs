@@ -104,6 +104,10 @@ pub struct RailDesigner {
     /// The view cache of part builds ([`RailDesigner::build_part_quick`]): one of their own, so a part
     /// does not make the whole build's cache forget the coordinates of every track outside it.
     part_cache: rail_design::view::ViewCache,
+    /// What the editor was sent of the views before ([`RailDesigner::build_patch`]), by the layers it is
+    /// sent: whole builds and part builds of one editor's layers share it, and an engine that answers
+    /// two editors (the geometry and the checks of one page, in tests) keeps them apart.
+    sent: BTreeMap<String, rail_design::view::ViewSent>,
 }
 
 impl Default for RailDesigner {
@@ -135,6 +139,7 @@ impl RailDesigner {
             reach_model: OnceCell::new(),
             view_cache: rail_design::view::ViewCache::default(),
             part_cache: rail_design::view::ViewCache::default(),
+            sent: BTreeMap::new(),
         }
     }
 
@@ -215,6 +220,58 @@ impl RailDesigner {
         let v = self.build_design(doc, draft, true, false, false)?;
         Ok(Self::flat(v))
     }
+
+    /// Purpose: build, and answer only what changed since the views this engine answered before,
+    /// for an editor that applies every answer in order (`rail_design::view::ViewSent::build`): the
+    /// rest of the view as its members that changed, then for each layer that changed its name, the
+    /// numbers of the features gone and of those new (comma-separated) and the new features' JSON
+    /// text, one per line. `quick` builds the geometry only ([`RailDesigner::build_quick`]); `layers`
+    /// says which layers the editor is sent: "all" (those of the geometry after a quick build),
+    /// "geometry" (all but those of the checks) or "checks" (only those, which a full build then makes
+    /// alone, as [`RailDesigner::build_parts_checks`]). What was sent is kept by `layers`.
+    pub fn build_patch(
+        &mut self,
+        doc: &str,
+        draft: u32,
+        quick: bool,
+        layers: &str,
+    ) -> Result<Vec<String>, JsError> {
+        use rail_design::view::SendLayers;
+        let send =
+            SendLayers::from_name(layers).ok_or_else(|| js(format!("no such layers: {layers}")))?;
+        // A quick build makes no checks: of all layers it sends those of the geometry.
+        let send = if quick && send == SendLayers::All {
+            SendLayers::Geometry
+        } else {
+            send
+        };
+        let checks_only = !quick && send == rail_design::view::SendLayers::Checks;
+        let v = self.build_design(doc, draft, quick, true, checks_only)?;
+        Ok(self
+            .sent
+            .entry(layers.to_string())
+            .or_default()
+            .build(&v, send))
+    }
+
+    /// Purpose: [`RailDesigner::build_part_quick`], answering only what changed in the features of the
+    /// tracks, stations and switches `refs` (JSON array of ids), as [`RailDesigner::build_patch`] with
+    /// the same `layers` answers the layers (without the rest of the view, which stays as answered before).
+    pub fn build_part_patch(
+        &mut self,
+        doc: &str,
+        draft: u32,
+        refs: &str,
+        layers: &str,
+    ) -> Result<Vec<String>, JsError> {
+        let refs: Vec<u64> = serde_json::from_str(refs).map_err(js)?;
+        let v = self.build_design(doc, draft, true, false, false)?;
+        Ok(self
+            .sent
+            .entry(layers.to_string())
+            .or_default()
+            .part(&v, &refs))
+    }
 }
 
 impl RailDesigner {
@@ -226,8 +283,8 @@ impl RailDesigner {
 
     /// Purpose: a view's parts in the order [`RailDesigner::build_parts`] answers them.
     fn flat(v: rail_design::view::ViewParts) -> Vec<String> {
-        let mut out = vec![v.head, v.tail];
-        for (name, features) in v.layers {
+        let mut out = vec![v.head(), v.tail()];
+        for (name, features) in v.layers() {
             out.push(name);
             out.push(features);
         }
