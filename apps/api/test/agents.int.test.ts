@@ -278,6 +278,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "accept_rail_findings",
         "accept_rail_findings_by_rule",
         "apply_rail_changes",
+        "suggest_curve_fixes",
         "withdraw_rail_finding",
         "publish_rail_timetable",
         "list_existing_railways",

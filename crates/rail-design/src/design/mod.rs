@@ -14,6 +14,7 @@ use std::collections::BTreeMap;
 mod anchors;
 mod build;
 mod checks;
+mod corner_moves;
 mod findings;
 mod joins;
 mod speeds;
@@ -21,6 +22,10 @@ mod speeds;
 use anchors::{continued_ends, mode_of, refers_to_missing, resolve};
 pub use anchors::{pinned_s, PIN_REACH_M, PIN_WINDOW_M, PIN_WINDOW_SHARE};
 use build::{build_used, without_abandoned};
+pub use corner_moves::{
+    CornerMove, CornerMoveAsk, CornerMoves, CornerOut, CurveFix, RadiusChange, TrackCornerMoves,
+    DEFAULT_MAX_MOVE_M, MAX_MOVE_M, MAX_TRACKS as MAX_CORNER_MOVE_TRACKS,
+};
 use joins::end_sample;
 pub(crate) use joins::{changeover_at, system_joins, ENDS_MEET_M};
 pub use joins::{changeover_modes, ends_met, line_end_met, merge_at, JoinWhat, SystemJoin};

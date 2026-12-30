@@ -454,13 +454,160 @@ fn template(r: f64, ls: f64, d: f64) -> Template {
     }
 }
 
-struct VertexInfo {
-    a: P2,
-    deflection: f64,
-    radius: f64,
-    transition: f64,
-    tangent: f64,
-    k: f64,
+/// A corner's curve as fitted: its direction in, deflection, radius and transitions as asked, tangent length,
+/// and the share of the radius it keeps where it is squeezed between its neighbours (`k`, 1 when it fits).
+#[derive(Debug, Clone)]
+pub(crate) struct VertexInfo {
+    pub(crate) a: P2,
+    pub(crate) deflection: f64,
+    pub(crate) radius: f64,
+    pub(crate) transition: f64,
+    pub(crate) tangent: f64,
+    pub(crate) k: f64,
+}
+
+/// What one corner of a track's polygon gets, before curves are tightened to fit between their
+/// neighbours ([`squeeze`]).
+pub(crate) enum VertexFit {
+    /// The track runs straight on through it.
+    Straight,
+    /// It turns too sharply for a curve (`rail.alignment.turn_too_sharp`).
+    TooSharp,
+    /// A curve of the radius and transitions the planner or the design gives it.
+    Curve(VertexInfo),
+}
+
+/// Purpose: the curve corner `i` of a track's polygon (`verts`, with each corner's own radius in `radii` and
+/// its planner's point in `pis`) gets before the curves are tightened to fit ([`squeeze`]): what [`fit`] fits
+/// there, and what a search for better corners (`design::corner_moves`) tries again for a corner it moves.
+/// Inputs: `i` from 1 to the polygon's last corner but one.
+pub(crate) fn vertex_fit(
+    inp: &FitInput,
+    verts: &[P2],
+    radii: &[Option<f64>],
+    pis: &[Option<usize>],
+    i: usize,
+) -> VertexFit {
+    let (t, p) = (inp.track, inp.params);
+    let storage = t.usage == TrackUse::Storage;
+    let (a0, a1, a2) = (verts[i - 1], verts[i], verts[i + 1]);
+    let da = a1.sub(a0).unit();
+    let db = a2.sub(a1).unit();
+    let d = da.cross(db).atan2(da.dot(db));
+    if d.abs() < 1e-5 {
+        return VertexFit::Straight;
+    }
+    if d.abs() > 2.6 {
+        return VertexFit::TooSharp;
+    }
+    let mut r = radii[i]
+        .unwrap_or(if storage {
+            inp.storage_radius
+        } else {
+            p.recommended_radius_m
+        })
+        .max(1.0);
+    // The planner's transition length where the curve point has one, else the one speed and cant need.
+    let own_ls = pis[i]
+        .and_then(|j| t.points[j].transition_m)
+        .filter(|l| l.is_finite())
+        .map(|l| l.max(0.0));
+    let ls_for = |r: f64| match own_ls {
+        Some(l) => l,
+        None if storage => 0.0,
+        None => transition_length(r, p, inp.embedded),
+    };
+    // A point without its own radius at a street corner: the largest radius (down to the mode's
+    // minimum) whose curve keeps off the corner of the block.
+    // The inside corner of the block lies h / cos(d/2) from the point (h: half the street's width); the
+    // curve's middle stays the tram's half width (half the clearance marker distance), and on double track
+    // half the track spacing more, short of it.
+    let room = pis[i]
+        .filter(|_| radii[i].is_none() && !storage)
+        .and_then(|j| inp.street_half_width.get(j).copied().flatten())
+        .map(|h| {
+            let inner = if t.tracks >= 2 {
+                p.track_centre_m / 2.0
+            } else {
+                0.0
+            };
+            h / (d.abs() / 2.0).cos() - p.clearance_marker_m / 2.0 - inner
+        });
+    if let Some(room) = room {
+        let lo = p.min_radius_m.max(1.0);
+        if r > lo && external_distance(r, ls_for(r), d.abs()) > room {
+            let (mut a, mut b) = (lo, r);
+            if external_distance(lo, ls_for(lo), d.abs()) > room {
+                b = lo;
+            } else {
+                for _ in 0..30 {
+                    let m = (a + b) / 2.0;
+                    if external_distance(m, ls_for(m), d.abs()) > room {
+                        b = m;
+                    } else {
+                        a = m;
+                    }
+                }
+                b = a;
+            }
+            r = b;
+        }
+    }
+    let ls = ls_for(r);
+    let tp = template(r, ls, d.abs());
+    VertexFit::Curve(VertexInfo {
+        a: da,
+        deflection: d,
+        radius: r,
+        transition: ls,
+        tangent: tp.tangent,
+        k: 1.0,
+    })
+}
+
+/// Purpose: tighten the curves whose tangents do not fit between their corners (each curve's `k`, the share
+/// of its radius it keeps), as [`fit`] fits them.
+pub(crate) fn squeeze(info: &mut [Option<VertexInfo>], verts: &[P2]) {
+    let n = verts.len();
+    let seg_len: Vec<f64> = (0..n.saturating_sub(1))
+        .map(|j| verts[j + 1].dist(verts[j]))
+        .collect();
+    for _ in 0..8 {
+        for j in 0..seg_len.len() {
+            let tl = info[j].as_ref().map_or(0.0, |v| v.tangent * v.k);
+            let tr = info[j + 1].as_ref().map_or(0.0, |v| v.tangent * v.k);
+            if tl + tr > seg_len[j] {
+                let f = seg_len[j] / (tl + tr) * 0.999;
+                if let Some(v) = info[j].as_mut() {
+                    v.k *= f;
+                }
+                if let Some(v) = info[j + 1].as_mut() {
+                    v.k *= f;
+                }
+            }
+        }
+    }
+}
+
+/// Purpose: the smallest radius a curve of the track may have without an error: a storage track's
+/// (the default turnout's radius), an existing railway kept as it is the radius whose curve speed reaches
+/// its own speed from OSM (R = 11.8 v² / (D + I)), else the mode's minimum for new track, m.
+pub(crate) fn min_radius(inp: &FitInput) -> f64 {
+    let (t, p) = (inp.track, inp.params);
+    if t.usage == TrackUse::Storage {
+        inp.storage_radius
+    } else if let Some(v) = t.kept_speed_kmh() {
+        radius_for_speed(v, p, inp.embedded)
+    } else {
+        p.min_radius_m
+    }
+}
+
+/// Purpose: the radius whose curve speed reaches `v` km/h with the mode's most cant and cant deficiency
+/// (none of the cant on embedded street track): R = 11.8 v² / (D + I), m.
+pub fn radius_for_speed(v: f64, p: &ModeParams, embedded: bool) -> f64 {
+    let emax = if embedded { 0.0 } else { p.max_cant_mm };
+    11.8 * v * v / (emax + p.max_cant_deficiency_mm).max(1.0)
 }
 
 /// Inputs to fit one alignment.
@@ -1091,104 +1238,21 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     let kept_speed = t.kept_speed_kmh();
     let mut info: Vec<Option<VertexInfo>> = (0..n).map(|_| None).collect();
     for i in 1..n.saturating_sub(1) {
-        let (a0, a1, a2) = (verts[i - 1], verts[i], verts[i + 1]);
-        let da = a1.sub(a0).unit();
-        let db = a2.sub(a1).unit();
-        let d = da.cross(db).atan2(da.dot(db));
-        if d.abs() < 1e-5 {
-            continue;
-        }
-        if d.abs() > 2.6 {
-            issues.push(Issue::error(
+        match vertex_fit(inp, &verts, &radii, &pis, i) {
+            VertexFit::Straight => {}
+            VertexFit::TooSharp => issues.push(Issue::error(
                 msg!("rail.alignment.turn_too_sharp"),
-                Some(a1),
+                Some(verts[i]),
                 t.id,
-            ));
-            continue;
+            )),
+            VertexFit::Curve(v) => info[i] = Some(v),
         }
-        let mut r = radii[i]
-            .unwrap_or(if storage {
-                inp.storage_radius
-            } else {
-                p.recommended_radius_m
-            })
-            .max(1.0);
-        // The planner's transition length where the curve point has one, else the one speed and cant need.
-        let own_ls = pis[i]
-            .and_then(|j| t.points[j].transition_m)
-            .filter(|l| l.is_finite())
-            .map(|l| l.max(0.0));
-        let ls_for = |r: f64| match own_ls {
-            Some(l) => l,
-            None if storage => 0.0,
-            None => transition_length(r, p, inp.embedded),
-        };
-        // A point without its own radius at a street corner: the largest radius (down to the mode's
-        // minimum) whose curve keeps off the corner of the block.
-        // The inside corner of the block lies h / cos(d/2) from the point (h: half the street's width); the
-        // curve's middle stays the tram's half width (half the clearance marker distance), and on double track
-        // half the track spacing more, short of it.
-        let room = pis[i]
-            .filter(|_| radii[i].is_none() && !storage)
-            .and_then(|j| inp.street_half_width.get(j).copied().flatten())
-            .map(|h| {
-                let inner = if t.tracks >= 2 {
-                    p.track_centre_m / 2.0
-                } else {
-                    0.0
-                };
-                h / (d.abs() / 2.0).cos() - p.clearance_marker_m / 2.0 - inner
-            });
-        if let Some(room) = room {
-            let lo = p.min_radius_m.max(1.0);
-            if r > lo && external_distance(r, ls_for(r), d.abs()) > room {
-                let (mut a, mut b) = (lo, r);
-                if external_distance(lo, ls_for(lo), d.abs()) > room {
-                    b = lo;
-                } else {
-                    for _ in 0..30 {
-                        let m = (a + b) / 2.0;
-                        if external_distance(m, ls_for(m), d.abs()) > room {
-                            b = m;
-                        } else {
-                            a = m;
-                        }
-                    }
-                    b = a;
-                }
-                r = b;
-            }
-        }
-        let ls = ls_for(r);
-        let tp = template(r, ls, d.abs());
-        info[i] = Some(VertexInfo {
-            a: da,
-            deflection: d,
-            radius: r,
-            transition: ls,
-            tangent: tp.tangent,
-            k: 1.0,
-        });
     }
     // Tighten curves whose tangents do not fit between their vertices.
+    squeeze(&mut info, &verts);
     let seg_len: Vec<f64> = (0..n.saturating_sub(1))
         .map(|j| verts[j + 1].dist(verts[j]))
         .collect();
-    for _ in 0..8 {
-        for j in 0..seg_len.len() {
-            let tl = info[j].as_ref().map_or(0.0, |v| v.tangent * v.k);
-            let tr = info[j + 1].as_ref().map_or(0.0, |v| v.tangent * v.k);
-            if tl + tr > seg_len[j] {
-                let f = seg_len[j] / (tl + tr) * 0.999;
-                if let Some(v) = info[j].as_mut() {
-                    v.k *= f;
-                }
-                if let Some(v) = info[j + 1].as_mut() {
-                    v.k *= f;
-                }
-            }
-        }
-    }
     let total_poly: f64 = seg_len.iter().sum();
     let step = (total_poly / 2500.0).clamp(0.5, 10.0);
     let mut centre: Vec<Sample> = Vec::new();
@@ -1313,14 +1377,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
         // whose curve speed reaches it (R = 11.8 v² / (D + I)), not the minimum for new track at
         // the mode's design speed (Syria test: 472 errors on five main lines taken over).
         let kept = kept_speed.filter(|_| !storage);
-        let min_r = if storage {
-            inp.storage_radius
-        } else if let Some(v) = kept {
-            let emax = if inp.embedded { 0.0 } else { p.max_cant_mm };
-            11.8 * v * v / (emax + p.max_cant_deficiency_mm).max(1.0)
-        } else {
-            p.min_radius_m
-        };
+        let min_r = min_radius(inp);
         if r < min_r * 0.995 {
             let what = if storage {
                 msg!("rail.alignment.for_storage_track")

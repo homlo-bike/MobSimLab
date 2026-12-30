@@ -838,6 +838,20 @@ impl RailDesigner {
         nearest(&g.centre, d.proj.to_xy(lon, lat)).map_or(f64::NAN, |r| r.s)
     }
 
+    /// Purpose: corner moves (and radius changes) that lift the last build's tight curves to a target speed
+    /// (`rail_design::design::Design::corner_moves`; JSON `CornerMoveAsk` in, JSON `CornerMoves` out). Nothing
+    /// is changed. Errors when nothing was built yet or the ask cannot be read.
+    pub fn corner_moves(&mut self, ask: &str) -> Result<String, JsError> {
+        // The streets the build had, for the room a tram curve has at a street corner.
+        self.refresh_lists();
+        let d = self
+            .design
+            .as_ref()
+            .ok_or_else(|| js("the railway was not built yet"))?;
+        let ask: rail_design::design::CornerMoveAsk = serde_json::from_str(ask).map_err(js)?;
+        serde_json::to_string(&d.corner_moves(&ask, &self.street_list)).map_err(js)
+    }
+
     /// Purpose: degrees to local metres `[x, y]` around an origin.
     pub fn to_local(origin_lon: f64, origin_lat: f64, lon: f64, lat: f64) -> Vec<f64> {
         let p = LocalTm::new(origin_lon, origin_lat).to_xy(lon, lat);
