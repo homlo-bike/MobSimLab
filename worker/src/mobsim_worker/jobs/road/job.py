@@ -21,7 +21,6 @@ import dataclasses
 import json
 import math
 import os
-import subprocess  # noqa: S404 (only for netconvert's timeout error)
 import tempfile
 import time
 from collections.abc import Callable, Mapping
@@ -476,7 +475,7 @@ def _tram_streets(
     try:
         planned = [(int(k), int(e)) for k, e in json.loads(first.planned_entries())]
         changed = trams.patch_network(net_file, workdir, streets, left_hand, should_stop, planned)
-    except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
+    except (RuntimeError, OSError) as e:
         why = str(e)
         result["notes"].append(note(f"Trams are not in this run: {why}.", "road.note.tramsLeftOut", why=why))
         return None

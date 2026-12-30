@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from mobsim_worker.jobs.simulation import StepFailed, run_simulation, steps_of
+from mobsim_worker.jobs.simulation import StepFailed, _peak_cars, run_simulation, steps_of
 
 
 class FakeKernel:
@@ -663,3 +663,24 @@ def test_day_types_with_the_same_service_share_one_movement_run() -> None:
     ]
     assert json.loads(gzip.decompress(parts["movement-saturday"]))["own"] == '{"own": "saturday"}'
     assert all(f"movement:{d}" in result["steps_done"] for d in ("weekday", "saturday", "sunday", "holiday"))
+
+
+def test_a_street_peak_after_midnight_takes_the_nights_cars_of_the_next_day() -> None:
+    # Code review 30 Dec 2026: a period from 24:30 matched no car period, so the peak ran without them.
+    h = 3600.0
+    periods = [
+        {"from_s": a * h, "to_s": b * h, "trips": [[0, 1, n]]}
+        for n, (a, b) in enumerate([(7, 9), (9, 16), (16, 19), (19, 23), (23, 24), (0, 7)], start=1)
+    ]
+    matrix = {"zones": ["z"], "periods": periods}
+
+    def cars(from_h: float, to_h: float) -> list[int]:
+        found = _peak_cars(matrix, [(from_h * h, to_h * h)])
+        return [p["trips"][0][2] for p in found["periods"]] if found else []
+
+    assert cars(24.5, 26) == [6]
+    assert cars(23, 25.5) == [5, 6]
+    assert cars(30, 32) == [1, 6]
+    assert cars(6.5, 8) == [1, 6]
+    # The warm-up of a peak from midnight starts on the evening before.
+    assert cars(-0.5, 1) == [5, 6]

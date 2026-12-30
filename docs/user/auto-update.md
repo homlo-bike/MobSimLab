@@ -8,7 +8,7 @@ It is meant for a test or staging instance that should always show the newest wo
 
 An update restarts the app: open pages reload, a simulation run that is working stops (Resume starts its current step again from the beginning), and imports and background jobs fail. So the script holds an update while:
 
-- **a simulation run, an OSM or DEM import or a background job is queued or running** (background jobs are population, map data and street tile work and the like). It waits for as long as they take, with no time limit.
+- **a simulation run, an OSM or DEM import or a background job is queued or running** (background jobs are population, map data and street tile work and the like). It waits for as long as they take, with no time limit. A run whose worker crashed is not waited for: it counts as stopped after 4 minutes without a sign of life.
 - **someone is working**: in the last 30 minutes a project was saved, a person used the app (an open tab that polls counts), or an agent called `/mcp`. It waits until it has been quiet for 30 minutes, but at most 6 hours, because agents can keep saving around the clock. After 6 hours it updates anyway, though still never while a run, import or job is open.
 - **`data/updates/PAUSE` exists.** Create the file to stop updates (`touch data/updates/PAUSE`), and delete it to let them go on.
 - **it cannot read the database.** A failed check counts as busy and as an open run, so it holds rather than update without knowing.

@@ -138,8 +138,9 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
   async onApplicationBootstrap(): Promise<void> {
     // On the queue the jobs process loads them, and a restart of the API does not touch them (`failLost`).
     if (this.jobs?.queued) return;
-    // Without the jobs process, this process keeps the street tile sets tidy.
+    // Without the jobs process, this process keeps the street tile sets tidy and settles runs whose worker stopped.
     this.tidyStreetTiles();
+    this.networks.sweepStopped();
     try {
       await this.db
         .updateTable("simulation.run")

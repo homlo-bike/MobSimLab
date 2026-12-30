@@ -1,8 +1,9 @@
 """Runs one simulation run job: takes the run, runs it, writes progress and the result, settles the job.
 
 The run's row in ``simulation.run`` is the source of truth. The worker only starts a run that is still
-``queued`` (a planner may have cancelled it), writes only while it is ``running``, and settles the run
-before the job, so the API never shows a finished job with an open run.
+``queued`` (a planner may have cancelled it), writes only while it is ``running`` on the worker's own job (a
+run may have been resumed on another worker meanwhile), and settles the run before the job, so the API never
+shows a finished job with an open run. A short database outage does not end a run (``db.py``).
 """
 
 from __future__ import annotations
@@ -17,14 +18,16 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
 
+import psycopg
 import structlog
 from psycopg.types.json import Jsonb
 
+from mobsim_worker.db import ConnectionLost, until_back
 from mobsim_worker.jobs.calendar import run_calendar
 from mobsim_worker.jobs.capacity import KernelLoader, load_kernel, run_capacity
 from mobsim_worker.jobs.demand import RunFile, run_demand_job, street_tiles, with_tiles
 from mobsim_worker.jobs.dwells import plan_dwells, with_stop_dwells
-from mobsim_worker.jobs.own_process import run_apart
+from mobsim_worker.jobs.own_process import StepStopped, run_apart
 from mobsim_worker.jobs.simulation import StepFailed
 from mobsim_worker.jobs.sweep import run_sweep
 from mobsim_worker.queue import Connection, Job, Queue
@@ -64,23 +67,30 @@ SLOW_QUEUE_S = 10.0
 
 STOPPED = "the background worker was stopped before the run finished; start it again"
 
-# A resumed simulation keeps when it first started, and reads the steps it has done from its result.
+# A resumed simulation keeps when it first started, and reads the steps it has done from its result. The run
+# is noted as on this job (the API writes the job's id too, but maybe only after the worker took it); a run
+# queued again on another job is left to that one. A run already running on this very job was taken by this
+# worker, whose connection was lost before the answer came.
 TAKE = """
-UPDATE simulation.run SET status = 'running', started_at = COALESCE(started_at, now())
-WHERE id = %(id)s::uuid AND status = 'queued'
+UPDATE simulation.run
+SET status = 'running', started_at = COALESCE(started_at, now()), job_id = %(job)s::uuid
+WHERE id = %(id)s::uuid
+  AND ((status = 'queued' AND job_id IS NULL)
+    OR (status IN ('queued', 'running') AND job_id = %(job)s::uuid))
 RETURNING kind, input, network, lines, cancel_requested, result,
   (SELECT data FROM simulation.street_tiles t WHERE t.id = tiles_id)
 """
 
 PROGRESS = """
 UPDATE simulation.run SET progress = %(progress)s, result = %(result)s
-WHERE id = %(id)s::uuid AND status = 'running'
+WHERE id = %(id)s::uuid AND status = 'running' AND job_id = %(job)s::uuid
 """
 
+# Settling twice the same way changes nothing (the connection may be lost after the first).
 SETTLE = """
 UPDATE simulation.run
 SET status = %(status)s, progress = NULL, result = %(result)s, error = %(error)s, finished_at = now()
-WHERE id = %(id)s::uuid AND status = 'running'
+WHERE id = %(id)s::uuid AND status IN ('running', %(status)s) AND job_id = %(job)s::uuid
 """
 
 
@@ -92,20 +102,26 @@ class StopSignal(Protocol):
     def wait(self, timeout: float | None = None) -> bool: ...  # noqa: D102
 
 
+# A file already there is kept: it was saved just before the connection was lost, or, for the Ridership step's
+# trips (``od.omx``, saved with the simulation for line design), before a pause.
 SAVE_FILE = """
 INSERT INTO simulation.run_file (run_id, name, media_type, content)
 SELECT id, %(name)s, %(media_type)s, %(content)s FROM simulation.run
-WHERE id = %(id)s::uuid AND status = 'running'
+WHERE id = %(id)s::uuid AND status = 'running' AND job_id = %(job)s::uuid
+ON CONFLICT DO NOTHING
 """
 
-# The Ridership step's trips (``od.omx``), saved with the simulation for line design; a step run again after a
-# pause keeps the first.
-SAVE_FILE_ONCE = SAVE_FILE + " ON CONFLICT (run_id, name) DO NOTHING"
+REPLAY = """
+INSERT INTO simulation.run_replay (run_id, data)
+SELECT id, %(data)s FROM simulation.run
+WHERE id = %(id)s::uuid AND status = 'running' AND job_id = %(job)s::uuid
+ON CONFLICT DO NOTHING
+"""
 
-REPLAY = "INSERT INTO simulation.run_replay (run_id, data) VALUES (%(id)s::uuid, %(data)s)"
-
+# Whether to stop, whether to pause, and whether the run is on another job now (it was resumed elsewhere).
 CANCELLED = """
-SELECT cancel_requested OR status <> 'running', pause_requested FROM simulation.run WHERE id = %(id)s::uuid
+SELECT cancel_requested OR status <> 'running', pause_requested, job_id IS DISTINCT FROM %(job)s::uuid
+FROM simulation.run WHERE id = %(id)s::uuid
 """
 
 # A part of a simulation's replay; a step run again after a pause replaces its part.
@@ -115,7 +131,8 @@ SELECT data FROM simulation.run_replay_part WHERE run_id = %(id)s::uuid AND part
 
 PART = """
 INSERT INTO simulation.run_replay_part (run_id, part, data)
-SELECT id, %(part)s, %(data)s FROM simulation.run WHERE id = %(id)s::uuid AND status = 'running'
+SELECT id, %(part)s, %(data)s FROM simulation.run
+WHERE id = %(id)s::uuid AND status = 'running' AND job_id = %(job)s::uuid
 ON CONFLICT (run_id, part) DO UPDATE SET data = EXCLUDED.data, created_at = now()
 """
 
@@ -177,27 +194,49 @@ class RunReporter:
         while not self._closed.wait(every_s) and not self.lost:
             try:
                 self.beat()
-            except Exception as e:  # noqa: BLE001 (a lost connection also fails the run's own statements)
+            except Exception as e:  # noqa: BLE001 (one failed beat is not the last: the next may get through)
                 log.warning("heartbeat failed", job=self.job.id, error=str(e) or type(e).__name__)
-                return
 
     def report(self, step: dict[str, Any], result: dict[str, Any]) -> None:
-        """Save the current step and what the run has found so far, and keep the job while it progresses."""
-        self.conn.execute(PROGRESS, {"id": self.run_id, "progress": Jsonb(step), "result": Jsonb(result)})
-        now = self.clock()
-        if now - self._extended >= EXTEND_EVERY_S:
-            self._extended = now
-            if not self.queue.extend(self.job, NO_PROGRESS_LIMIT_S):
-                self.lost = True
+        """Save the current step and what the run has found so far, and keep the job while it progresses.
+
+        While the database is away the run goes on, and the next report says where it is.
+        """
+        try:
+            self.conn.execute(
+                PROGRESS,
+                {
+                    "id": self.run_id,
+                    "job": self.job.id,
+                    "progress": Jsonb(step),
+                    "result": Jsonb(result),
+                },
+            )
+            now = self.clock()
+            if now - self._extended >= EXTEND_EVERY_S:
+                if not self.queue.extend(self.job, NO_PROGRESS_LIMIT_S):
+                    self.lost = True
+                self._extended = now
+        except ConnectionLost as e:
+            log.warning("progress not saved", run=self.run_id, error=str(e))
 
     def should_stop(self) -> bool:
-        """Whether to stop: the worker is stopping, the job was lost, or a planner cancelled or paused it."""
+        """Whether to stop: the worker is stopping, the job was lost, or a planner cancelled or paused it.
+
+        While the database is away the last answer holds.
+        """
         if self.stop.is_set() or self.lost:
             return True
         now = self.clock()
         if now - self._checked >= CANCEL_CHECK_EVERY_S:
             self._checked = now
-            row = self.conn.execute(CANCELLED, {"id": self.run_id}).fetchone()
+            try:
+                row = self.conn.execute(CANCELLED, {"id": self.run_id, "job": self.job.id}).fetchone()
+            except ConnectionLost:
+                return self.cancelled or self.paused
+            if row is not None and row[2]:
+                self.lost = True
+                return True
             self.cancelled = bool(row is None or row[0])
             self.paused = bool(row is not None and row[1])
         return self.cancelled or self.paused
@@ -230,17 +269,77 @@ def sweep_checkpoints(conn: Connection, checkpoints: Path) -> int:
     return len(gone)
 
 
-def settle(conn: Connection, run_id: str, status: str, result: Any, error: str | None) -> None:
-    """Settle a running run: done, paused, cancelled or failed."""
-    conn.execute(
-        SETTLE,
-        {
-            "id": run_id,
-            "status": status,
-            "result": None if result is None else Jsonb(result),
-            "error": None if error is None else error[:2000],
-        },
+def drop_checkpoints(conn: Connection, checkpoints: Path, run_id: str) -> None:
+    """Remove a run's checkpoint folder unless the run may go on from it.
+
+    What the run's row says counts, not how this worker's part of it ended: the run may be paused, or running
+    on another worker by now. When the row cannot be read the folder stays, for ``sweep_checkpoints``.
+    """
+    folder = checkpoints / run_id
+    if not folder.is_dir():
+        return
+    try:
+        kept = conn.execute(KEPT_CHECKPOINTS, {"ids": [run_id]}).fetchall()
+    except psycopg.Error as e:
+        log.warning("checkpoints kept", run=run_id, error=str(e))
+        return
+    if not kept:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def settle(
+    conn: Connection, run_id: str, job: Job, stop: StopSignal, status: str, result: Any, error: str | None
+) -> bool:
+    """Settle the run the worker has on this job: done, paused, cancelled or failed.
+
+    Tried again while the database is away (``until_back``).
+
+    Returns:
+        False when the run is no longer on this job (settled or queued again meanwhile): nothing changed.
+    """
+    params = {
+        "id": run_id,
+        "job": job.id,
+        "status": status,
+        "result": None if result is None else Jsonb(result),
+        "error": None if error is None else error[:2000],
+    }
+    settled = bool(until_back(lambda: conn.execute(SETTLE, params), stop).rowcount)
+    if not settled:
+        log.warning("run not settled: it is no longer this worker's", run=run_id, job=job.id, status=status)
+    return settled
+
+
+def give_up(conn: Connection, queue: Queue, job: Job, stop: StopSignal, error: Exception) -> None:
+    """Fail a job, and its run if the worker has it, after an error ``process`` could not settle itself."""
+    message = str(error) or type(error).__name__
+    log.error(
+        "run job failed",
+        job=job.id,
+        error=message,
+        error_type=type(error).__name__,
+        traceback="".join(traceback.format_exception(error))[-4000:],
     )
+    try:
+        settle(conn, str(job.data.get("runId", "")), job, stop, "failed", None, message)
+    except ConnectionLost:
+        raise
+    except psycopg.Error as e:  # not a run at all, or a message the database does not take
+        log.warning("run not settled", job=job.id, error=str(e))
+    # Without its message, so that this always goes through; the API fails a run whose job failed.
+    until_back(lambda: queue.fail(job, "the worker could not finish this job"), stop)
+
+
+def save_file(conn: Connection, run_id: str, job: Job, stop: StopSignal, file: RunFile) -> None:
+    """Save a file of the run, unless the run has one of that name; tried again while the database is away."""
+    params = {
+        "id": run_id,
+        "job": job.id,
+        "name": file.name,
+        "media_type": file.media_type,
+        "content": file.content,
+    }
+    until_back(lambda: conn.execute(SAVE_FILE, params), stop)
 
 
 def _run_road(
@@ -253,13 +352,19 @@ def _run_road(
     """
     from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (SUMO is only needed for road runs)
 
-    out: tuple[str, dict[str, Any], bytes | None] = run_apart(run_road, (settings, scenario, tiles), reporter)
+    try:
+        out: tuple[str, dict[str, Any], bytes | None] = run_apart(
+            run_road, (settings, scenario, tiles), reporter
+        )
+    except StepStopped as e:
+        return "stopped", e.result, None
     return out
 
 
 def _simulation(
     conn: Connection,
     run_id: str,
+    job: Job,
     settings: Any,
     network: str,
     lines: str,
@@ -281,6 +386,7 @@ def _simulation(
     """
     from mobsim_worker.jobs.simulation import RIDERSHIP_PART, run_simulation  # noqa: PLC0415
 
+    stop = reporter.stop
     net = json.loads(network or "{}")
     own = json.loads(lines or "{}")
     rail: str | None = net.get("rail") or None
@@ -292,16 +398,18 @@ def _simulation(
     if scenario is not None:
         from mobsim_worker.jobs.road import demand_matrix  # noqa: PLC0415
 
-        scenario = demand_matrix.resolve(scenario, road_matrices or demand_matrix.db_loader(conn))
+        matrices = road_matrices or demand_matrix.db_loader(conn)
+        scenario = demand_matrix.resolve(scenario, lambda i: until_back(lambda: matrices(i), stop))
         tiles = street_tiles(network)
         if isinstance(road_tiles, int):
             tiles = tiles[:road_tiles]
 
     def save_part(name: str, data: bytes) -> None:
-        conn.execute(PART, {"id": run_id, "part": name, "data": data})
+        params = {"id": run_id, "job": job.id, "part": name, "data": data}
+        until_back(lambda: conn.execute(PART, params), stop)
 
     def load_part(name: str) -> bytes | None:
-        row = conn.execute(LOAD_PART, {"id": run_id, "part": name}).fetchone()
+        row = until_back(lambda: conn.execute(LOAD_PART, {"id": run_id, "part": name}).fetchone(), stop)
         return bytes(row[0]) if row is not None else None
 
     demand = settings.get("demand") or {}
@@ -353,15 +461,7 @@ def _simulation(
             if outcome == "done" and od_file is not None and not demand.get("quick"):
                 # The full model's trips, for a line design based on this simulation (``line_design.py``).
                 try:
-                    conn.execute(
-                        SAVE_FILE_ONCE,
-                        {
-                            "id": run_id,
-                            "name": od_file.name,
-                            "media_type": od_file.media_type,
-                            "content": od_file.content,
-                        },
-                    )
+                    save_file(conn, run_id, job, stop, od_file)
                 except Exception as e:  # noqa: BLE001 - the trips are extra: the simulation stands without them
                     log.warning("simulation_ridership_trips_failed", run_id=run_id, error=str(e))
             cars = None
@@ -426,12 +526,17 @@ def process(
 
     Returns:
         How the run ended: ``done``, ``paused``, ``cancelled``, ``failed``, ``stopped`` or ``skipped``.
+
+    Raises:
+        ConnectionLost: The database went away and did not come back in time; the run and the job stay open,
+            and the API settles them (``RunsQueue.settleStopped``).
     """
     run_id = str(job.data.get("runId", ""))
-    row = conn.execute(TAKE, {"id": run_id}).fetchone() if run_id else None
+    taken = {"id": run_id, "job": job.id}
+    row = until_back(lambda: conn.execute(TAKE, taken).fetchone(), stop) if run_id else None
     if row is None:
         # Cancelled while queued, or not a run at all: nothing to do.
-        queue.complete(job, {"skipped": "the run is not queued"})
+        until_back(lambda: queue.complete(job, {"skipped": "the run is not queued"}), stop)
         log.info("run skipped", run=run_id, job=job.id)
         return "skipped"
     kind, settings, network, lines, cancel_requested, before, *more = row
@@ -448,17 +553,38 @@ def process(
         """Seconds since the run started, for its last log line."""
         return round(time.monotonic() - started, 1)
 
+    def end(status: str, result: Any, error: str | None = None) -> bool:
+        return settle(conn, run_id, job, stop, status, result, error)
+
+    def complete(output: dict[str, Any]) -> bool:
+        return until_back(lambda: queue.complete(job, output), stop)
+
+    def failed(e: Exception) -> str:
+        """Settle the run and the job as failed with this error."""
+        message = str(e) or type(e).__name__
+        # The traceback says where it failed; the run's own error (in the app) keeps only the message.
+        bound.warning(
+            "run failed",
+            error=message,
+            error_type=type(e).__name__,
+            seconds=took(),
+            traceback="".join(traceback.format_exception(e))[-4000:],
+        )
+        # A simulation keeps the steps it finished before the failed one (``failed_step`` names it), so
+        # its results stay readable and Resume runs only what is left; other runs keep nothing.
+        end("failed", e.result if isinstance(e, StepFailed) else None, message)
+        until_back(lambda: queue.fail(job, message), stop)
+        return "failed"
+
     reporter = RunReporter(conn, queue, job, run_id, stop)
     reporter.start()
-    # A paused simulation keeps its street peaks' checkpoints for Resume; any other end removes them.
-    paused = False
     try:
         try:
             if kind not in ("capacity", "sweep", "road", "demand", "calendar", "line_design", "simulation"):
                 raise ValueError(f"this worker cannot run {kind!r} runs")
             if cancel_requested:
-                settle(conn, run_id, "cancelled", None, None)
-                queue.complete(job, {"status": "cancelled"})
+                end("cancelled", None)
+                complete({"status": "cancelled"})
                 return "cancelled"
             outcome: str
             files: list[RunFile] = []
@@ -469,6 +595,7 @@ def process(
                 outcome, result = _simulation(
                     conn,
                     run_id,
+                    job,
                     settings,
                     network,
                     lines,
@@ -486,19 +613,24 @@ def process(
                     run_line_design_job,
                 )
 
+                designs = demand_runs or db_loader(conn)
                 outcome, result = run_line_design_job(
-                    dict(settings.get("lineDesign") or {}), reporter, demand_runs or db_loader(conn)
+                    dict(settings.get("lineDesign") or {}),
+                    reporter,
+                    lambda i: until_back(lambda: designs(i), stop),
                 )
             elif kind == "road":
                 from mobsim_worker.jobs.road import demand_matrix  # noqa: PLC0415
 
                 # A car matrix from a demand run is read here, where the database is (#286).
+                matrices = road_matrices or demand_matrix.db_loader(conn)
                 scenario = demand_matrix.resolve(
-                    json.loads(lines), road_matrices or demand_matrix.db_loader(conn)
+                    json.loads(lines), lambda i: until_back(lambda: matrices(i), stop)
                 )
                 outcome, result, replay = road(settings, scenario, street_tiles(network), reporter)
                 if replay is not None and outcome == "done":
-                    conn.execute(REPLAY, {"id": run_id, "data": replay})
+                    saved = {"id": run_id, "job": job.id, "data": replay}
+                    until_back(lambda: conn.execute(REPLAY, saved), stop)
             elif kind == "calendar":
                 # A project without rail service lines has no network: only the expansion runs.
                 outcome, result = run_calendar(
@@ -515,28 +647,17 @@ def process(
                     kernel, dict(settings["params"]), bool(settings["sweep"]), reporter
                 )
         except Exception as e:  # noqa: BLE001 (any failure of the run is reported on the run)
-            message = str(e) or type(e).__name__
-            # The traceback says where it failed; the run's own error (in the app) keeps only the message.
-            bound.warning(
-                "run failed",
-                error=message,
-                error_type=type(e).__name__,
-                seconds=took(),
-                traceback="".join(traceback.format_exception(e))[-4000:],
-            )
-            # A simulation keeps the steps it finished before the failed one (``failed_step`` names it), so
-            # its results stay readable and Resume runs only what is left; other runs keep nothing.
-            settle(conn, run_id, "failed", e.result if isinstance(e, StepFailed) else None, message)
-            queue.fail(job, message)
-            return "failed"
+            return failed(e)
         if outcome == "done":
-            for f in files:
-                conn.execute(
-                    SAVE_FILE,
-                    {"id": run_id, "name": f.name, "media_type": f.media_type, "content": f.content},
-                )
-            settle(conn, run_id, "done", result, None)
-            queue.complete(job, {"status": "done"})
+            try:
+                for f in files:
+                    save_file(conn, run_id, job, stop, f)
+                end("done", result)
+            except ConnectionLost:
+                raise
+            except psycopg.Error as e:  # results the database does not take (too large): the run says so
+                return failed(e)
+            complete({"status": "done"})
             bound.info(
                 "run done",
                 seconds=took(),
@@ -552,29 +673,28 @@ def process(
             )
             return "done"
         if reporter.paused and not reporter.cancelled and not stop.is_set() and not reporter.lost:
-            paused = True  # before the settle: a pause that cannot be recorded keeps its checkpoints
-            settle(conn, run_id, "paused", result, None)
-            queue.complete(job, {"status": "paused"})
+            end("paused", result)
+            complete({"status": "paused"})
             bound.info("run paused", seconds=took(), steps_done=len(result.get("steps_done") or []))
             return "paused"
         if reporter.cancelled and not stop.is_set() and not reporter.lost:
-            settle(conn, run_id, "cancelled", result, None)
-            queue.complete(job, {"status": "cancelled"})
+            end("cancelled", result)
+            complete({"status": "cancelled"})
             bound.info("run cancelled", seconds=took())
             return "cancelled"
         # A simulation keeps its finished steps and is paused, with the reason, so Resume goes on from there;
         # one its person stopped stays stopped.
         if kind == "simulation" and reporter.cancelled:
-            settle(conn, run_id, "cancelled", result, None)
+            end("cancelled", result)
         elif kind == "simulation":
-            paused = True
-            settle(conn, run_id, "paused", result, PAUSED_STOPPED)
+            end("paused", result, PAUSED_STOPPED)
         else:
-            settle(conn, run_id, "failed", result, STOPPED)
-        queue.fail(job, STOPPED)
+            end("failed", result, STOPPED)
+        until_back(lambda: queue.fail(job, STOPPED), stop)
         bound.warning("run stopped", seconds=took(), lost=reporter.lost, worker_stopping=stop.is_set())
         return "stopped"
     finally:
         reporter.close()
-        if checkpoints is not None and not paused:
-            shutil.rmtree(checkpoints / run_id, ignore_errors=True)
+        # A paused simulation keeps its street peaks' checkpoints for Resume; a run that is over does not.
+        if checkpoints is not None:
+            drop_checkpoints(conn, checkpoints, run_id)
