@@ -61,7 +61,7 @@ export function lineAngleDeg(a: number, b: number): number {
 const listed = (i: RailView["issues"][number]) => !i.accepted && i.severity !== "ok";
 
 /** Purpose: the findings of a build, errors first, then warnings, then information, accepted ones left out. */
-export function railFindings(view: RailView, max = MAX_FINDINGS): RailFinding[] {
+export function railFindings(view: RailView, max = MAX_FINDINGS): (RailFinding & { key?: string })[] {
   const rank: Record<string, number> = { error: 0, warning: 1, info: 2, ok: 3 };
   return [...view.issues]
     .filter(listed)
@@ -74,6 +74,8 @@ export function railFindings(view: RailView, max = MAX_FINDINGS): RailFinding[] 
       at: i.at,
       ...(i.accept ? { accept: i.accept } : {}),
       ...(ruleOfMessage(i.msg?.key) ? { rule: ruleOfMessage(i.msg?.key) } : {}),
+      // The engine message key, by which accept_rail_findings_by_rule picks the findings of one rule (Syria plan B2).
+      ...(i.msg?.key ? { key: i.msg.key } : {}),
     }));
 }
 

@@ -183,7 +183,7 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "change_street_line and remove_street_line, routed on the streets as the street line tool routes them, and its " +
         "railway with add_rail_station, change_rail_station, add_rail_track, change_rail_track, remove_rail_element, " +
         "join_rail_track_ends, add_ and change_rail_switch, add_ and change_rail_signal, add_ and change_rail_changeover, reset_rail_signals, set_ and remove_rail_yard, " +
-        "set_rail_slip, accept_rail_finding, accept_rail_findings (many in one save) and withdraw_rail_finding, apply_rail_changes (up to 50 station, track, switch, signal and finding changes in one save, or with dry_run checked against the saved railway without saving), add_, change_ and remove_rail_service_line, and " +
+        "set_rail_slip, accept_rail_finding, accept_rail_findings (many in one save), accept_rail_findings_by_rule (every finding of some rules, in a box or the whole railway, with one reason) and withdraw_rail_finding, apply_rail_changes (up to 50 station, track, switch, signal and finding changes in one save, or with dry_run checked against the saved railway without saving), suggest_curve_fixes (corner moves that lift squeezed or kinked curves, ready for apply_rail_changes), add_, change_ and remove_rail_service_line, and " +
         "take_over_existing_railways (existing railways of its OpenStreetMap import as tracks; list_existing_railways " +
         "lists them and what a refreshed import changed under tracks taken over before), made by the " +
         "railway tool and answered with its findings (check_railway gives them for the saved railway, with the " +
