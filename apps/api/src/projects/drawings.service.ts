@@ -324,7 +324,9 @@ export class ProjectDrawingsService {
     // a new version, O32).
     if (cur && sameDocument(cur.doc, doc)) return { row: cur, changed: false };
     // The project's guard rules for agents' railway saves (rail-guard.ts): protected tracks, switch moves, cool-down.
-    if (actor.agent && kind === "railway") await checkAgentRailSave(tx, id, cur ?? null, doc);
+    // An agent's call carries its connection (agent-call.ts) whether or not the actor names it.
+    if (kind === "railway" && (actor.agent || agentAccess(id) !== null))
+      await checkAgentRailSave(tx, id, cur ?? null, doc);
     // The schematic's card picture follows the network by itself: a new picture alone is kept without a new
     // version, so opening the Schematic tab on another device or after a recalculation is not a change (O32).
     if (cur && kind === "schematic" && sameDocument(withoutThumb(cur.doc), withoutThumb(doc))) {

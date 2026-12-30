@@ -28,7 +28,6 @@ const DUPLICATE_RUNNING =
 
 export type ProjectRole = "owner" | "editor" | "commenter" | "viewer";
 
-/** One project as `GET /api/projects` returns it. */
 /**
  * Guard rules for agents' railway saves (apps/api/src/projects/rail-guard.ts): tracks agents may not change, the
  * most one agent save may move a switch (m) and the minutes after a person's railway save during which agents may
@@ -40,6 +39,7 @@ export interface AgentRailGuard {
   cooldownMin: number | null;
 }
 
+/** One project as `GET /api/projects` returns it. */
 export interface Project {
   id: string;
   name: string;

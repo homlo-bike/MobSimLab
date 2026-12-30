@@ -56,7 +56,7 @@ type Pin = { x: number; y: number; s: number };
 /** How far a switch's chainage and its pin's may differ and still be one, m (web `switchPins.ts` SAME_M). */
 const SAME_M = 0.01;
 
-function elements(doc: unknown, key: "tracks" | "switches" | "signals" | "yards"): El[] {
+function elements(doc: unknown, key: "tracks" | "switches" | "signals" | "yards" | "stations"): El[] {
   const list = doc && typeof doc === "object" ? (doc as Record<string, unknown>)[key] : null;
   return Array.isArray(list)
     ? list.filter((e): e is El => !!e && typeof e === "object" && typeof (e as El).id === "number")
@@ -99,11 +99,183 @@ export function switchMoveM(before: El, after: El): number | null {
   return null;
 }
 
-/** A switch without its pin: a pin taken again where the switch already is changes nothing on the map. */
-function withoutPin(w: El): El {
-  const rest: El = { ...w };
-  delete rest.pin;
+/** An element without the fields that change nothing on the map: a pin taken again, scenarios, names and notes. */
+function shape(e: El | undefined, drop: readonly string[]): El | undefined {
+  if (!e) return e;
+  const rest: El = { ...e };
+  for (const k of drop) delete rest[k];
   return rest;
+}
+const TRACK_FREE = ["scenarios", "note", "name"] as const;
+const SWITCH_FREE = ["scenarios", "note", "pin"] as const;
+const STATION_FREE = ["scenarios", "note", "name"] as const;
+const SIGNAL_FREE = ["scenarios", "note", "name"] as const;
+
+/** Purpose: a JSON value as text whatever the order of its objects' keys, to compare entries of a list. */
+function canonical(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
+  if (v && typeof v === "object")
+    return `{${Object.keys(v)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${canonical((v as Record<string, unknown>)[k])}`)
+      .join(",")}}`;
+  return JSON.stringify(v) ?? "null";
+}
+
+function list(doc: unknown, key: string): unknown[] {
+  const v = doc && typeof doc === "object" ? (doc as Record<string, unknown>)[key] : null;
+  return Array.isArray(v) ? v : [];
+}
+
+/** The ids of the stations and switches a track starts or ends at (its anchors). */
+function anchors(t: El | undefined): { stations: number[]; switches: number[] } {
+  const out = { stations: [] as number[], switches: [] as number[] };
+  for (const a of [t?.start, t?.end] as ({ type?: unknown; station?: unknown; switch?: unknown } | null)[]) {
+    if (a?.type === "station" && typeof a.station === "number") out.stations.push(a.station);
+    if (a?.type === "switch" && typeof a.switch === "number") out.switches.push(a.switch);
+  }
+  return out;
+}
+
+/**
+ * Purpose: what in a railway save touches the protected tracks: each track itself, the stations and switches it
+ * starts or ends at (moving one reshapes the track without changing its own data), the switches, signals and
+ * removed signals on it or on a switch on it, the slips of its diamond crossings and the yards it belongs to.
+ * Scenario membership, names and notes are no change. Output: one short line per element touched. Pure.
+ */
+function protectedTouched(prot: Set<number>, before: unknown, after: unknown): string[] {
+  const touched: string[] = [];
+  const byId = (doc: unknown, key: "tracks" | "switches" | "signals" | "yards" | "stations") =>
+    new Map(elements(doc, key).map((e) => [e.id, e]));
+  const [tb, ta] = [byId(before, "tracks"), byId(after, "tracks")];
+  const [wb, wa] = [byId(before, "switches"), byId(after, "switches")];
+  const [sb, sa] = [byId(before, "stations"), byId(after, "stations")];
+  const changed = (a: El | undefined, b: El | undefined, drop: readonly string[]) =>
+    !same(shape(a, drop), shape(b, drop));
+  const anchorStations = new Set<number>();
+  const anchorSwitches = new Set<number>();
+  for (const id of prot) {
+    const a = tb.get(id);
+    const b = ta.get(id);
+    if (a && !b) touched.push(`track ${id} removed (or split)`);
+    else if (!a && b) touched.push(`track ${id} added`);
+    else if (a && b && changed(a, b, TRACK_FREE)) touched.push(`track ${id} changed`);
+    for (const t of [a, b]) {
+      const x = anchors(t);
+      x.stations.forEach((s) => anchorStations.add(s));
+      x.switches.forEach((w) => anchorSwitches.add(w));
+    }
+  }
+  for (const id of anchorStations)
+    if (changed(sb.get(id), sa.get(id), STATION_FREE))
+      touched.push(
+        `station ${id}, which a protected track starts or ends at, ${sa.has(id) ? "changed" : "removed"}`,
+      );
+  const onProt = (w: El | undefined) => !!w && prot.has(w.track as number);
+  for (const id of new Set([...wb.keys(), ...wa.keys()])) {
+    const a = wb.get(id);
+    const b = wa.get(id);
+    if (onProt(a) || onProt(b)) {
+      if (!a) touched.push(`switch ${id} added on track ${String(b!.track)}`);
+      else if (!b) touched.push(`switch ${id} removed from track ${String(a.track)}`);
+      else if (changed(a, b, SWITCH_FREE)) touched.push(`switch ${id} on track ${String(a.track)} changed`);
+    } else if (anchorSwitches.has(id) && changed(a, b, SWITCH_FREE))
+      touched.push(`switch ${id}, which a protected track starts or ends at, ${b ? "changed" : "removed"}`);
+  }
+  // A signal (or a generated signal removed) on a protected track or on a leg of a switch on one.
+  const signalOnProt = (at: unknown, switches: Map<number, El>) => {
+    const x = at as { type?: unknown; track?: unknown; switch?: unknown } | undefined;
+    if (x?.type === "track") return prot.has(x.track as number);
+    if (x?.type === "leg") return onProt(switches.get(x.switch as number));
+    return false;
+  };
+  const [gb, ga] = [byId(before, "signals"), byId(after, "signals")];
+  for (const id of new Set([...gb.keys(), ...ga.keys()])) {
+    const a = gb.get(id);
+    const b = ga.get(id);
+    if (!signalOnProt(a?.at, wb) && !signalOnProt(b?.at, wa)) continue;
+    if (!a) touched.push(`signal ${id} added`);
+    else if (!b) touched.push(`signal ${id} removed`);
+    else if (changed(a, b, SIGNAL_FREE)) touched.push(`signal ${id} changed`);
+  }
+  const keys = (doc: unknown, switches: Map<number, El>) =>
+    new Set(
+      list(doc, "signals_removed")
+        .filter((k) => signalOnProt((k as { at?: unknown } | null)?.at, switches))
+        .map(canonical),
+    );
+  const [rb, ra] = [keys(before, wb), keys(after, wa)];
+  if (rb.size !== ra.size || [...rb].some((k) => !ra.has(k)))
+    touched.push("generated signals on them removed or put back (signals_removed)");
+  // Slips by their crossing id `x{trackA}-{trackB}-{n}` (crates/rail-design slip.rs).
+  const slips = (doc: unknown) =>
+    new Set(
+      list(doc, "slips")
+        .filter((s) => {
+          const m = /^x(\d+)-(\d+)-/.exec(String((s as { crossing?: unknown } | null)?.crossing ?? ""));
+          return !!m && (prot.has(Number(m[1])) || prot.has(Number(m[2])));
+        })
+        .map(canonical),
+    );
+  const [lb, la] = [slips(before), slips(after)];
+  if (lb.size !== la.size || [...lb].some((k) => !la.has(k)))
+    touched.push("slips in their diamond crossings added, changed or removed");
+  // A yard that takes a protected track in or out.
+  const [yb, ya] = [byId(before, "yards"), byId(after, "yards")];
+  const yardTracks = (y: El | undefined) =>
+    new Set(Array.isArray(y?.tracks) ? (y.tracks as unknown[]).filter((t) => prot.has(t as number)) : []);
+  for (const id of new Set([...yb.keys(), ...ya.keys()])) {
+    const a = yardTracks(yb.get(id));
+    const b = yardTracks(ya.get(id));
+    if (a.size !== b.size || [...a].some((t) => !b.has(t)))
+      touched.push(`yard ${id} takes protected tracks in or out`);
+  }
+  return touched;
+}
+
+/**
+ * Purpose: switches the save moved further than `max` m: those kept (by id), and a switch removed and another
+ * added in the same save (the same switch under a new id) when no switch added lies within `max` of it.
+ */
+function switchMoves(max: number, before: unknown, after: unknown): string[] {
+  const moved: string[] = [];
+  const tb = new Set(elements(before, "tracks").map((t) => t.id));
+  const wb = new Map(elements(before, "switches").map((w) => [w.id, w]));
+  const wa = new Map(elements(after, "switches").map((w) => [w.id, w]));
+  for (const [id, b] of wa) {
+    const a = wb.get(id);
+    if (!a) continue;
+    const m = switchMoveM(a, b);
+    if (m !== null) {
+      if (m > max) moved.push(`switch ${id} by ${Math.round(m)} m`);
+    }
+    // Onto a track the railway had before, with no pin to tell how far: refused, as it may be any distance. Onto
+    // a track new in this save (its track split or redrawn), the switch most likely stayed where it was.
+    else if (tb.has(b.track as number))
+      moved.push(
+        `switch ${id} from track ${String(a.track)} to track ${String(b.track)} (how far cannot be told)`,
+      );
+  }
+  const removed = [...wb.values()].filter((w) => !wa.has(w.id) && w.kind !== "merge");
+  const added = [...wa.values()].filter((w) => !wb.has(w.id) && w.kind !== "merge");
+  if (removed.length && added.length)
+    for (const r of removed) {
+      const near = added.some((n) => {
+        const p = heldPin(r);
+        const q = heldPin(n);
+        if (p && q) return Math.hypot(q.x - p.x, q.y - p.y) <= max;
+        if (r.track === n.track && typeof r.s === "number" && typeof n.s === "number")
+          return Math.abs(n.s - r.s) <= max;
+        // A switch added onto a track new in this save (a split): taken as where the removed one was.
+        return !tb.has(n.track as number);
+      });
+      if (!near)
+        moved.push(
+          `switch ${r.id} removed while switch ${added.map((n) => n.id).join(", ")} added more than ${max} m from it ` +
+            "(remove and add switches in separate saves when one is not the other moved)",
+        );
+    }
+  return moved;
 }
 
 /**
@@ -113,83 +285,17 @@ function withoutPin(w: El): El {
  */
 export function railGuardBreaches(g: RailGuard, before: unknown, after: unknown): string[] {
   const out: string[] = [];
-  const tracksBefore = new Map(elements(before, "tracks").map((t) => [t.id, t]));
-  const tracksAfter = new Map(elements(after, "tracks").map((t) => [t.id, t]));
-  const switchesBefore = new Map(elements(before, "switches").map((w) => [w.id, w]));
-  const switchesAfter = new Map(elements(after, "switches").map((w) => [w.id, w]));
   if (g.protectedTracks.length) {
-    const prot = new Set(g.protectedTracks);
-    const touched: string[] = [];
-    for (const id of prot) {
-      const a = tracksBefore.get(id);
-      const b = tracksAfter.get(id);
-      if (a && !b) touched.push(`track ${id} removed (or split)`);
-      else if (!a && b) touched.push(`track ${id} added`);
-      else if (a && b && !same(a, b)) touched.push(`track ${id} changed`);
-    }
-    // The switches on a protected track, before or after.
-    const onProt = (w: El | undefined) => !!w && prot.has(w.track as number);
-    for (const id of new Set([...switchesBefore.keys(), ...switchesAfter.keys()])) {
-      const a = switchesBefore.get(id);
-      const b = switchesAfter.get(id);
-      if (!onProt(a) && !onProt(b)) continue;
-      if (!a) touched.push(`switch ${id} added on track ${String(b!.track)}`);
-      else if (!b) touched.push(`switch ${id} removed from track ${String(a.track)}`);
-      else if (!same(withoutPin(a), withoutPin(b)))
-        touched.push(`switch ${id} on track ${String(a.track)} changed`);
-    }
-    // The signals on a protected track or on a leg of a switch on one, before or after.
-    const signalOnProt = (sg: El | undefined, switches: Map<number, El>) => {
-      const at = sg?.at as { type?: unknown; track?: unknown; switch?: unknown } | undefined;
-      if (!at) return false;
-      if (at.type === "track") return prot.has(at.track as number);
-      if (at.type === "leg") return onProt(switches.get(at.switch as number));
-      return false;
-    };
-    const signalsBefore = new Map(elements(before, "signals").map((x) => [x.id, x]));
-    const signalsAfter = new Map(elements(after, "signals").map((x) => [x.id, x]));
-    for (const id of new Set([...signalsBefore.keys(), ...signalsAfter.keys()])) {
-      const a = signalsBefore.get(id);
-      const b = signalsAfter.get(id);
-      if (!signalOnProt(a, switchesBefore) && !signalOnProt(b, switchesAfter)) continue;
-      if (!a) touched.push(`signal ${id} added`);
-      else if (!b) touched.push(`signal ${id} removed`);
-      else if (!same(a, b)) touched.push(`signal ${id} changed`);
-    }
-    // A yard that takes a protected track in or out.
-    const yardsBefore = new Map(elements(before, "yards").map((x) => [x.id, x]));
-    const yardsAfter = new Map(elements(after, "yards").map((x) => [x.id, x]));
-    const yardTracks = (y: El | undefined) =>
-      new Set(Array.isArray(y?.tracks) ? (y.tracks as unknown[]).filter((t) => prot.has(t as number)) : []);
-    for (const id of new Set([...yardsBefore.keys(), ...yardsAfter.keys()])) {
-      const a = yardTracks(yardsBefore.get(id));
-      const b = yardTracks(yardsAfter.get(id));
-      if (a.size !== b.size || [...a].some((t) => !b.has(t)))
-        touched.push(`yard ${id} takes protected tracks in or out`);
-    }
+    const touched = protectedTouched(new Set(g.protectedTracks), before, after);
     if (touched.length)
       out.push(
         `the project protects tracks ${g.protectedTracks.join(", ")} from agents' changes, and this change touches them: ` +
           listed(touched) +
-          ". Leave those tracks, their switches and signals as they are, or ask the project's Owner to change the protected tracks in Project preferences",
+          ". Leave those tracks, the stations and switches they start or end at, and their switches and signals as they are, or ask the project's Owner to change the protected tracks in Project preferences",
       );
   }
   if (g.maxSwitchMoveM !== null) {
-    const moved: string[] = [];
-    for (const [id, b] of switchesAfter) {
-      const a = switchesBefore.get(id);
-      if (!a) continue;
-      const m = switchMoveM(a, b);
-      if (m !== null) {
-        if (m > g.maxSwitchMoveM) moved.push(`switch ${id} by ${Math.round(m)} m`);
-      }
-      // Onto a track the railway had before, with no pin to tell how far: refused, as it may be any distance. Onto
-      // a track new in this save (its track split or redrawn), the switch most likely stayed where it was.
-      else if (tracksBefore.has(b.track as number))
-        moved.push(
-          `switch ${id} from track ${String(a.track)} to track ${String(b.track)} (how far cannot be told)`,
-        );
-    }
+    const moved = switchMoves(g.maxSwitchMoveM, before, after);
     if (moved.length)
       out.push(
         `the project lets agents move a switch at most ${g.maxSwitchMoveM} m in one save, and this change moves ` +

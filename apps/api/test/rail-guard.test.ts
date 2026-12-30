@@ -48,7 +48,7 @@ describe("agent railway guard rules", () => {
     expect(
       railGuardBreaches(g, before, net([{ points: [{ y: 0, x: 0 }], name: "", id: 1084 }, track(5)])),
     ).toEqual([]);
-    const changed = railGuardBreaches(g, before, net([track(1084, { name: "X" }), track(5)]));
+    const changed = railGuardBreaches(g, before, net([track(1084, { points: [{ x: 5, y: 0 }] }), track(5)]));
     expect(changed).toHaveLength(1);
     expect(changed[0]).toMatch(/protects tracks 1084.*track 1084 changed/);
     expect(railGuardBreaches(g, before, net([track(5)]))[0]).toMatch(/track 1084 removed/);
@@ -108,7 +108,7 @@ describe("agent railway guard rules", () => {
     expect(railGuardBreaches(g, before, elsewhere)).toEqual([]);
     const renamed = {
       ...before,
-      signals: [before.signals[0], sig(2, { type: "leg", switch: 1, leg: 1, x: 5 }, "S2")],
+      signals: [before.signals[0], sig(2, { type: "leg", switch: 1, leg: 1, x: 9 })],
     };
     expect(railGuardBreaches(g, before, renamed)[0]).toMatch(/signal 2 changed/);
     expect(railGuardBreaches(g, before, { ...before, signals: [before.signals[1]] })[0]).toMatch(
@@ -116,6 +116,73 @@ describe("agent railway guard rules", () => {
     );
     const yard = { ...before, yards: [{ ...before.yards[0], tracks: [5, 1084] }] };
     expect(railGuardBreaches(g, before, yard)[0]).toMatch(/yard 1 takes protected tracks in or out/);
+  });
+
+  it("refuses a change to the stations and switches a protected track starts or ends at", () => {
+    const g = { ...NO_RAIL_GUARD, protectedTracks: [1084] };
+    const st = (id: number, x: number, name = "") => ({ id, name, x, y: 0, rotation_deg: 0 });
+    const t = track(1084, {
+      start: { type: "station", station: 1, end: 1, tracks: [0] },
+      end: { type: "switch", switch: 7, leg: 1 },
+    });
+    const before = { ...net([t, track(5)], [sw(7, 5, 100)]), stations: [st(1, 0), st(2, 0)] };
+    // Renamed, or another station moved: no change to the track.
+    expect(railGuardBreaches(g, before, { ...before, stations: [st(1, 0, "Homs"), st(2, 99)] })).toEqual([]);
+    expect(railGuardBreaches(g, before, { ...before, stations: [st(1, 40), st(2, 0)] })[0]).toMatch(
+      /station 1, which a protected track starts or ends at, changed/,
+    );
+    const moved = { ...before, switches: [sw(7, 5, 160)] };
+    expect(railGuardBreaches(g, before, moved)[0]).toMatch(
+      /switch 7, which a protected track starts or ends at, changed/,
+    );
+    expect(railGuardBreaches(g, before, { ...before, switches: [] })[0]).toMatch(/switch 7.*removed/);
+  });
+
+  it("refuses generated signals removed and slips changed on a protected track", () => {
+    const g = { ...NO_RAIL_GUARD, protectedTracks: [1084] };
+    const before = net([track(1084), track(5)]);
+    const removed = {
+      ...before,
+      signals_removed: [{ at: { type: "track", track: 1084, line: 0, s: 10 }, facing: 1 }],
+    };
+    expect(railGuardBreaches(g, before, removed)[0]).toMatch(/signals_removed/);
+    const elsewhere = {
+      ...before,
+      signals_removed: [{ at: { type: "track", track: 5, line: 0, s: 10 }, facing: 1 }],
+    };
+    expect(railGuardBreaches(g, before, elsewhere)).toEqual([]);
+    expect(
+      railGuardBreaches(g, before, {
+        ...before,
+        slips: [{ crossing: "x5-1084-0", element: "single_slip_1_9" }],
+      })[0],
+    ).toMatch(/slips/);
+    expect(
+      railGuardBreaches(g, before, { ...before, slips: [{ crossing: "x5-6-0", element: "s" }] }),
+    ).toEqual([]);
+  });
+
+  it("takes no change of scenario membership, name or note as a change of a protected track", () => {
+    const g = { ...NO_RAIL_GUARD, protectedTracks: [1084] };
+    const before = net([track(1084)], [sw(1, 1084, 10)]);
+    const staged = net(
+      [track(1084, { scenarios: ["s1"], name: "Main", note: "kept" })],
+      [{ ...sw(1, 1084, 10), scenarios: ["s1"] }],
+    );
+    expect(railGuardBreaches(g, before, staged)).toEqual([]);
+  });
+
+  it("refuses a switch removed and added again under a new id far from where it was", () => {
+    const g = { ...NO_RAIL_GUARD, maxSwitchMoveM: 50 };
+    const before = net([track(5)], [sw(1, 5, 100, { x: 0, y: 0, s: 100 })]);
+    const far = net([track(5)], [sw(2, 5, 800, { x: 700, y: 0, s: 800 })]);
+    expect(railGuardBreaches(g, before, far)[0]).toMatch(
+      /switch 1 removed while switch 2 added more than 50 m from it/,
+    );
+    const near = net([track(5)], [sw(2, 5, 120, { x: 20, y: 0, s: 120 })]);
+    expect(railGuardBreaches(g, before, near)).toEqual([]);
+    // Only removed, or only added: no move.
+    expect(railGuardBreaches(g, before, net([track(5)]))).toEqual([]);
   });
 
   it("refuses a switch moved without pins onto another existing track, not onto a track new in the save", () => {

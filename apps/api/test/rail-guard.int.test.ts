@@ -134,7 +134,7 @@ describe("guard rules for agents' railway saves", () => {
       agent,
       pid,
       "railway",
-      net([track(1084, "X"), track(5)], [sw(1, 5, 100)]),
+      net([{ ...track(1084), points: [{ x: 1, y: 0 }] }, track(5)], [sw(1, 5, 100)]),
       1,
     );
     await expect(touched).rejects.toBeInstanceOf(RailGuardRefusal);
