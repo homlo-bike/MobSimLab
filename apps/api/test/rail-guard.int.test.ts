@@ -3,6 +3,7 @@ import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { withAgentCall } from "../src/agents/agent-call";
 import type { AppConfig } from "../src/config/env";
+import { type ApiTokenCall, withApiTokenCall } from "../src/iam/api-tokens";
 import { type ProjectActor, ProjectsService } from "../src/projects/projects.service";
 import { NO_RAIL_GUARD, RailGuardRefusal } from "../src/projects/rail-guard";
 import { createApp, testConfig } from "./support/app";
@@ -177,5 +178,80 @@ describe("guard rules for agents' railway saves", () => {
     );
     await su.end();
     expect((await projects.saveDrawing(agent, pid, "railway", net([track(5, "c")]), 3)).version).toBe(4);
+  });
+
+  it("refuses an agent moving the railway's origin or a protected track's scenarios", async () => {
+    const pid = (await projects.create(alice, { name: "Origin and scenarios" })).id;
+    const doc = net([{ ...track(1084), scenarios: ["s1"] }, track(5)]);
+    await projects.saveDrawing(alice, pid, "railway", doc, null);
+    const list = (ids: string[], base: string) => ({
+      scenarios: [],
+      list: ids.map((id) => ({ id, name: id })),
+      base,
+    });
+    await projects.saveDrawing(alice, pid, "scenarios", list(["s0", "s1"], "s0"), null);
+    await projects.setAgentRailGuard(alice, pid, { ...NO_RAIL_GUARD, protectedTracks: [1084, 5] });
+    const save = (d: unknown) => projects.saveDrawing(agent, pid, "railway", d, 1);
+    await expect(save({ ...doc, origin: [0.01, 0] })).rejects.toThrow(/railway's origin changed/);
+    await expect(
+      save({ ...doc, tracks: [{ ...track(1084), scenarios: ["unused"] }, track(5)] }),
+    ).rejects.toThrow(/track 1084 taken into or out of a scenario/);
+    const scenarios = (d: unknown) => projects.saveDrawing(agent, pid, "scenarios", d, 1);
+    await expect(scenarios(list(["s0", "s1"], "s1"))).rejects.toBeInstanceOf(RailGuardRefusal);
+    await expect(scenarios(list(["s0"], "s0"))).rejects.toThrow(/scenario "s1".*deleted/);
+    expect((await scenarios(list(["s0", "s1", "s2"], "s0"))).version).toBe(2);
+    // The project's own base scenario written out is where track 5 was.
+    const written = { ...doc, tracks: [doc.tracks[0], { ...track(5), scenarios: ["s0"] }] };
+    expect((await save(written)).version).toBe(2);
+    // The person is never held.
+    expect((await projects.saveDrawing(alice, pid, "scenarios", list(["s0"], "s0"), 2)).version).toBe(3);
+  });
+
+  it("holds saves with an API token, starts no cool-down by them, and lets no token change the rules", async () => {
+    const pid = (await projects.create(alice, { name: "Token" })).id;
+    const call: ApiTokenCall = {
+      id: "00000000-0000-4000-8000-000000000001",
+      name: "script",
+      createdBy: alice.userId,
+      permissions: new Set(["projects:read", "projects:write", "projects:manage"]),
+      projects: null,
+    };
+    const byToken = <T>(fn: () => Promise<T>) => withApiTokenCall(call, fn);
+    await byToken(() => projects.saveDrawing(alice, pid, "railway", net([track(1084), track(5)]), null));
+    await projects.setAgentRailGuard(alice, pid, {
+      protectedTracks: [1084],
+      maxSwitchMoveM: null,
+      cooldownMin: 15,
+    });
+    await expect(byToken(() => projects.setAgentRailGuard(alice, pid, NO_RAIL_GUARD))).rejects.toThrow(
+      /API token may not change/,
+    );
+    await expect(
+      byToken(() => projects.saveDrawing(alice, pid, "railway", net([track(5)]), 1)),
+    ).rejects.toThrow(/track 1084 removed/);
+    await expect(byToken(() => projects.removeDrawing(alice, pid, "railway", 1))).rejects.toBeInstanceOf(
+      RailGuardRefusal,
+    );
+    // Neither the token's own saves nor an agent wait for the token's saves.
+    const changed = (name: string) => net([track(1084), track(5, name)]);
+    expect((await byToken(() => projects.saveDrawing(alice, pid, "railway", changed("a"), 1))).version).toBe(
+      2,
+    );
+    expect((await projects.saveDrawing(agent, pid, "railway", changed("b"), 2)).version).toBe(3);
+    // A person's save holds the token too.
+    await projects.saveDrawing(alice, pid, "railway", changed("c"), 3);
+    await expect(byToken(() => projects.saveDrawing(alice, pid, "railway", changed("d"), 4))).rejects.toThrow(
+      /keeps agents from saving the railway for 15 minutes/,
+    );
+  });
+
+  it("copies the rules with the project", async () => {
+    const pid = (await projects.create(alice, { name: "Copied" })).id;
+    const plain = await projects.duplicate(alice, pid);
+    expect(await projects.agentRailGuard(alice, plain.id)).toEqual(NO_RAIL_GUARD);
+    const rules = { protectedTracks: [567, 1084], maxSwitchMoveM: 50, cooldownMin: 15 };
+    await projects.setAgentRailGuard(alice, pid, rules);
+    const copy = await projects.duplicate(alice, pid);
+    expect(await projects.agentRailGuard(alice, copy.id)).toEqual(rules);
   });
 });

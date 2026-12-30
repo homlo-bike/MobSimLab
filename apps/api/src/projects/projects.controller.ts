@@ -626,7 +626,7 @@ export class ProjectsController {
   }
 
   /**
-   * Purpose: set the project's guard rules for agents' railway saves (Owners, not agents). Body: `{ protectedTracks,
+   * Purpose: set the project's guard rules for agents' railway saves (Owners, not agents or API tokens). Body: `{ protectedTracks,
    * maxSwitchMoveM, cooldownMin }`; an empty list or null turns that rule off.
    */
   @Put(":id/agent-rail-guard")

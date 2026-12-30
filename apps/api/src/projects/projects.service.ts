@@ -624,6 +624,7 @@ export class ProjectsService {
             "area_station_m",
             "area_line_m",
             "area_changed_at",
+            "agent_rail_guard",
           ])
           .where("id", "=", id)
           .executeTakeFirstOrThrow();
@@ -643,6 +644,8 @@ export class ProjectsService {
             area_station_m: area.area_station_m,
             area_line_m: area.area_line_m,
             area_changed_at: area.area_changed_at,
+            // The guard rules hold agents in the copy too: its railway has the same protected tracks.
+            agent_rail_guard: area.agent_rail_guard ? JSON.stringify(area.agent_rail_guard) : null,
             copied_from: id,
             updated_at: new Date(),
             archived_at: null,
