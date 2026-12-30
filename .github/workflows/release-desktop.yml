@@ -174,26 +174,31 @@ jobs:
           fi
           rm -rf desktop/runtime/conda/{include,man,share/doc,share/man,share/info,conda-meta/*.json.bak}
           rm -rf desktop/runtime/conda/Library/{include,share/doc,share/man}
+      # Pinned versions and SHA-256 sums: a release holds what was reviewed. To take newer ones, change both.
       - name: PostgreSQL and PostGIS for Windows
         if: runner.os == 'Windows'
+        env:
+          PG_VERSION: "17.12.0"
+          PG_SHA256: bebadbe868ed53adb1c12033a381e41005915205ea9fedaa2349f5467fa7016b
+          POSTGIS_ZIP: postgis-bundle-pg17-3.7.0x64.zip
+          POSTGIS_SHA256: 719f633cb69fc847edb8caed5bf2e90e6c2c5f41dad198272ab9e1f4aadaeb76
         run: |
           set -euo pipefail
+          # Maven Central and the OSGeo server answer 429 or 500 now and then (release check, 10 Dec): try again.
+          get() { curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 "$@"; }
           maven=https://repo1.maven.org/maven2/io/zonky/test/postgres/embedded-postgres-binaries-windows-amd64
-          v=$(curl -fsSL "$maven/maven-metadata.xml" | grep -o '<version>17\.[0-9.]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
-          echo "PostgreSQL $v (EDB build, packaged by zonky)"
-          curl -fsSLo pg.jar "$maven/$v/embedded-postgres-binaries-windows-amd64-$v.jar"
+          echo "PostgreSQL $PG_VERSION (EDB build, packaged by zonky)"
+          get -o pg.jar "$maven/$PG_VERSION/embedded-postgres-binaries-windows-amd64-$PG_VERSION.jar"
+          echo "$PG_SHA256  pg.jar" | sha256sum -c -
           # The Windows runner has no unzip any more (release 2026.12.3 and 2026.12.4); 7-Zip is part of its image.
           7z x -y -bso0 -bsp0 pg.jar postgres-windows-x86_64.txz
           mkdir -p desktop/runtime/pgsql
           tar -xJf postgres-windows-x86_64.txz -C desktop/runtime/pgsql
           base=https://download.osgeo.org/postgis/windows/pg17
-          # The OSGeo server answers 500 now and then (release check, 10 Dec): try again before giving up.
-          get() { curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 "$@"; }
-          # The newest PostGIS 3 bundle for PostgreSQL 17 (older ones move to archive/).
-          z=$(get "$base/" | grep -oE 'postgis-bundle-pg17-3\.[0-9]+\.[0-9]+x64\.zip' | sort -uV | tail -1 || true)
-          [ -n "$z" ] || { echo "no PostGIS bundle listed at $base/" >&2; get "$base/" | grep -o 'href="[^"]*"' >&2; exit 1; }
-          echo "PostGIS $z"
-          get -o postgis.zip "$base/$z"
+          echo "PostGIS $POSTGIS_ZIP"
+          # A bundle moves to archive/ once a newer one is out.
+          get -o postgis.zip "$base/$POSTGIS_ZIP" || get -o postgis.zip "$base/archive/$POSTGIS_ZIP"
+          echo "$POSTGIS_SHA256  postgis.zip" | sha256sum -c -
           7z x -y -bso0 -bsp0 -opostgis postgis.zip
           src=$(dirname "$(find postgis -maxdepth 3 -type d -name bin | head -1)")
           for d in bin lib share; do cp -r "$src/$d/." "desktop/runtime/pgsql/$d/"; done
