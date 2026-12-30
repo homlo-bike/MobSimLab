@@ -20,6 +20,7 @@ export const scenariosUiNl: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Geen",
   "scn2.add": "Scenario toevoegen",
   "scn2.field": "Scenario's",
+  "scn2.ownSetup": "Heeft een eigen inrichting",
   "scn2.mapLabel": "Scenario",
   "scn2.compareIntro": "Cijfers per scenario. Beheer scenario's in de projectvoorkeuren.",
   "scn2.shownTag": "Op kaart",

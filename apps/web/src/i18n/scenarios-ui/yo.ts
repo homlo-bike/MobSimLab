@@ -19,6 +19,7 @@ export const scenariosUiYo: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Kò sí",
   "scn2.add": "Ṣàfikún ìṣẹ̀lẹ̀",
   "scn2.field": "Àwọn ìṣẹ̀lẹ̀",
+  "scn2.ownSetup": "Ó ní ètò tirẹ̀",
   "scn2.mapLabel": "Ìṣẹ̀lẹ̀",
   "scn2.compareIntro": "Àwọn nọ́mbà ìṣẹ̀lẹ̀ kọ̀ọ̀kan. Ṣàkóso ìṣẹ̀lẹ̀ nínú ààyò iṣẹ́ àkànṣe.",
   "scn2.shownTag": "Lórí máàpù",

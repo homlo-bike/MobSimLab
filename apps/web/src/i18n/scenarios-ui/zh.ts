@@ -19,6 +19,7 @@ export const scenariosUiZh: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "无",
   "scn2.add": "添加情景",
   "scn2.field": "情景",
+  "scn2.ownSetup": "已有自己的设置",
   "scn2.mapLabel": "情景",
   "scn2.compareIntro": "每个情景的数据。在项目偏好中管理情景。",
   "scn2.shownTag": "在地图上",

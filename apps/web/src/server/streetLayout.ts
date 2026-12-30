@@ -7,6 +7,7 @@
  * street geometry engine (osm2streets), as in the editor.
  */
 import { tileSpan, tileX, tileY } from "../features/street-lines/tiles";
+import { DEFAULT_ID, onePerPlace } from "../features/scenarios/model";
 import { loadStreetInfos } from "../features/street-lines/engine";
 import type { LonLat } from "../features/street-lines/types";
 import type { JunctionGeometry, LaneGeometry, LaneProfile } from "../features/street-setup/lanes";
@@ -365,15 +366,25 @@ export async function readLayout(
 
 /**
  * Purpose: change a street's or a junction's setup as the editor does. Output: the whole setups document to save,
- * and the street or junction as it is now. Throws with a message for the agent.
+ * and the street or junction as it is now. Where scenarios set up the same street or junction apart, the base
+ * scenario's setup is changed. Throws with a message for the agent.
  */
 export async function changeLayout(
   ask: Exclude<StreetLayoutAsk, { action: "read" }>,
-  setups: readonly StreetSetup[],
-  junctions: readonly JunctionSetup[],
+  allSetups: readonly StreetSetup[],
+  allJunctions: readonly JunctionSetup[],
   side: "right" | "left",
   api: StreetTileSource,
+  base: string = DEFAULT_ID,
 ): Promise<StreetLayoutChange> {
+  // One setup per street and junction, as the read shows them; the other scenarios' own are saved as they were.
+  const setups = onePerPlace("street-setups", allSetups, base);
+  const junctions = onePerPlace("junction-setups", allJunctions, base);
+  const withOthers = <T>(doc: T[], all: readonly T[], used: readonly T[]): T[] => {
+    if (all === used) return doc;
+    const kept = new Set(used);
+    return [...doc, ...all.filter((x) => !kept.has(x))];
+  };
   const [x, y] = [tileX(ask.at[0]), tileY(ask.at[1])];
   const tiles: [number, number][] = [];
   for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) tiles.push([x + dx, y + dy]);
@@ -383,7 +394,10 @@ export async function changeLayout(
     if (!info)
       throw new Error(`no street ${ask.way} near at: read_street_layout lists the streets and their ways`);
     const old = setups.find((s) => s.way === ask.way);
-    let next: StreetSetup = ask.reset ? { way: ask.way } : { ...(old ?? { way: ask.way }) };
+    // A setup started over stays in the scenarios it belongs to.
+    const members = (old as { scenarios?: string[] } | undefined)?.scenarios;
+    const fresh: StreetSetup = { way: ask.way, ...(members ? { scenarios: members } : {}) };
+    let next: StreetSetup = ask.reset ? fresh : { ...(old ?? fresh) };
     const set = <K extends keyof StreetSetup>(k: K, v: StreetSetup[K] | undefined) => {
       if (v !== undefined) next = { ...next, [k]: v };
     };
@@ -415,12 +429,16 @@ export async function changeLayout(
     next = { ...next, name: info.name, at: info.coords[Math.floor(info.coords.length / 2)] ?? ask.at };
     const doc = upsert(setups, next);
     const l = isEmpty(next) && !old ? l0 : await load(tiles, doc, side, api);
-    return { target: "street-setups", doc, street: streetOf(info, l, doc, true) };
+    return {
+      target: "street-setups",
+      doc: withOthers(doc, allSetups, setups),
+      street: streetOf(info, l, doc, true),
+    };
   }
   const l0 = await load(tiles, setups, side, api);
   const j = nearestJunction(l0, ask.at);
   const names = [...new Set(j.ways.map((w) => l0.infos.get(w)?.name ?? "").filter(Boolean))];
-  const base = {
+  const place = {
     nodes: j.nodes,
     lonlat: middle(j.ring),
     ...(names.length ? { name: names.join(" / ") } : {}),
@@ -447,6 +465,14 @@ export async function changeLayout(
         ...(ask.pedestrians_per_hour !== undefined ? { pedestrians_per_hour: ask.pedestrians_per_hour } : {}),
         ...(ask.signal_priority !== undefined ? { signal_priority: ask.signal_priority } : {}),
       };
-  const doc = setJunction(junctions, base, patch);
-  return { target: "junction-setups", doc, junction: junctionOf(j, l0, doc) };
+  // The setup changed stays in the scenarios it belongs to.
+  const own = (junctionSetupOf(junctions, j.nodes) as { scenarios?: string[] } | undefined)?.scenarios;
+  const doc = setJunction(junctions, place, patch).map((x) =>
+    own && x.nodes === place.nodes ? { ...x, scenarios: own } : x,
+  );
+  return {
+    target: "junction-setups",
+    doc: withOthers(doc, allJunctions, junctions),
+    junction: junctionOf(j, l0, doc),
+  };
 }

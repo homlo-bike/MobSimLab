@@ -20,6 +20,7 @@ export const scenariosUiTa: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "எதுவுமில்லை",
   "scn2.add": "சூழ்நிலையைச் சேர்",
   "scn2.field": "சூழ்நிலைகள்",
+  "scn2.ownSetup": "இதற்கு சொந்த அமைப்பு உள்ளது",
   "scn2.mapLabel": "சூழ்நிலை",
   "scn2.compareIntro": "ஒவ்வொரு சூழ்நிலையின் எண்கள். சூழ்நிலைகளைத் திட்ட விருப்பங்களில் நிர்வகிக்கவும்.",
   "scn2.shownTag": "வரைபடத்தில்",

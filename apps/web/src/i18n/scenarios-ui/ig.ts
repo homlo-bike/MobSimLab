@@ -19,6 +19,7 @@ export const scenariosUiIg: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Ọ dịghị",
   "scn2.add": "Tinye ọnọdụ",
   "scn2.field": "Ọnọdụ",
+  "scn2.ownSetup": "O nwere nhazi nke ya",
   "scn2.mapLabel": "Ọnọdụ",
   "scn2.compareIntro": "Ọnụọgụ nke ọnọdụ ọ bụla. Jikwaa ọnọdụ na mmasị ọrụ.",
   "scn2.shownTag": "Na maapụ",

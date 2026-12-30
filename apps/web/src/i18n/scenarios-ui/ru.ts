@@ -20,6 +20,7 @@ export const scenariosUiRu: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Нет",
   "scn2.add": "Добавить сценарий",
   "scn2.field": "Сценарии",
+  "scn2.ownSetup": "Есть своя настройка",
   "scn2.mapLabel": "Сценарий",
   "scn2.compareIntro": "Показатели каждого сценария. Сценарии настраиваются в параметрах проекта.",
   "scn2.shownTag": "На карте",

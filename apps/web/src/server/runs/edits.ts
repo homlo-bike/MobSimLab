@@ -94,6 +94,7 @@ import { type FleetDoc } from "../../features/fleet/model";
 import { type FleetHomes, fleetInput } from "../../features/depots/fleetHomes";
 import { type SavedStreetLine, type StreetLinesDoc } from "../../features/street-lines/saved";
 import { StreetGeometry } from "../../wasm/street-geometry/street_geometry_wasm.js";
+import { baseOf, type ScenarioListDoc } from "../../features/scenarios/model";
 import type { SweptOutput } from "../../features/street-setup/lanes";
 import type { JunctionSetup, StreetSetup } from "../../features/street-setup/types";
 import { pluginTools, type ProjectPlugin, projectValues } from "../../plugins/registry";
@@ -106,7 +107,9 @@ import {
   geometryReady,
   kitsReady,
   noiseReady,
+  junctionSetupsOf,
   type ProjectDocs,
+  streetSetupsOf,
   inProject,
   type CostApi,
   pluginLinesOn,
@@ -357,7 +360,7 @@ export async function designChecks(
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   const lines = ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ??
     []) as SavedStreetLine[];
-  const setups = (docs["street-setups"] ?? []) as StreetSetup[];
+  const setups = streetSetupsOf(docs);
   const side = streetRulesFrom(prefs).traffic_side;
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
@@ -523,7 +526,7 @@ export async function signalCorridors(
   return corridorChange(
     (docs["signal-corridors"] ?? null) as SignalCorridorsDoc | null,
     ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ?? []) as SavedStreetLine[],
-    (docs["street-setups"] ?? []) as StreetSetup[],
+    streetSetupsOf(docs),
     prefs,
     streetRulesFrom(prefs).traffic_side,
     api,
@@ -547,9 +550,10 @@ export async function streetLayout(
   const side = streetRulesFrom(prefs).traffic_side;
   const setups = (docs["street-setups"] ?? []) as StreetSetup[];
   const junctions = (docs["junction-setups"] ?? []) as JunctionSetup[];
+  const base = baseOf(docs.scenarios as ScenarioListDoc | null);
   return ask.action === "read"
-    ? readLayout(ask, setups, junctions, side, api)
-    : changeLayout(ask, setups, junctions, side, api);
+    ? readLayout(ask, streetSetupsOf(docs), junctionSetupsOf(docs), side, api)
+    : changeLayout(ask, setups, junctions, side, api, base);
 }
 
 /** The page's data calls the plugin line tools make: terrain profiles, water and its crossings, depths. */

@@ -85,6 +85,7 @@ function setup(start: SavedStreetLine[]) {
       railway: null,
       pluginSaved: {},
       pluginTools: [],
+      allPluginLines: {},
       t: ((k: string) => k) as never,
     }),
   );
@@ -143,5 +144,40 @@ describe("Line panel section notes", () => {
     fireEvent.click(help);
     expect(help.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByText("Vehicles start and end the day in the depot.").hidden).toBe(false);
+  });
+});
+
+describe("a new line of a plugin tool", () => {
+  it("takes a key no scenario's line has", () => {
+    localStorage.setItem("msl.create.tool.p2", "ferry");
+    const ferry = { id: "ferry", kit: "water-route", modes: ["ferry"] } as never;
+    const saved = { kit: "water-route", doc: {}, line: null, noise: null } as const;
+    let shown: Record<string, typeof saved> = {};
+    const hook = renderHook(() =>
+      useCreateTools({
+        projectId: "p2",
+        project: null,
+        fresh: false,
+        drawings: { doc: () => ({ tools: shown }), set: vi.fn() } as never,
+        savedStreet: [],
+        railway: null,
+        pluginSaved: shown,
+        pluginTools: [ferry],
+        // Another scenario's line, not shown here.
+        allPluginLines: { ferry: saved, ...shown },
+        t: ((k: string) => k) as never,
+      }),
+    );
+    expect(hook.result.current.lineKey).toBe("ferry-2");
+    shown = { "ferry-2": saved };
+    hook.rerender();
+    // Saved, it stays the line that is open, and another one takes the next key.
+    expect(hook.result.current.lineKey).toBe("ferry-2");
+    act(() => hook.result.current.lineList(ferry, "ferry-2").onNewLine!());
+    expect(hook.result.current.lineKey).toBe("ferry-3");
+    // The hidden line's key, picked in the other scenario, opens nothing of it here.
+    act(() => hook.result.current.lineList(ferry, "ferry-3").onPickLine!("ferry"));
+    expect(hook.result.current.lineKey).toBe("ferry-2");
+    localStorage.clear();
   });
 });

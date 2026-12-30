@@ -20,6 +20,7 @@ export const scenariosUiKk: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.copyNone": "Жоқ",
   "scn2.add": "Сценарий қосу",
   "scn2.field": "Сценарийлер",
+  "scn2.ownSetup": "Өз баптауы бар",
   "scn2.mapLabel": "Сценарий",
   "scn2.compareIntro": "Әр сценарийдің көрсеткіштері. Сценарийлерді жоба баптауларында басқарыңыз.",
   "scn2.shownTag": "Картада",

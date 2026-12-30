@@ -12,6 +12,8 @@
 import type { DrawingKind } from "../../projects/drawings";
 import { highestId } from "../railways/doc";
 import type { Network } from "../railways/types";
+import { newToolLineKey } from "../../kits/saved";
+import { newLineId } from "../street-lines/saved";
 
 /** One scenario of the project. */
 export interface ScenarioDef {
@@ -78,6 +80,14 @@ interface Collection {
   get(doc: unknown): [string, unknown][];
   /** The drawing with these objects instead. */
   put(doc: unknown, items: [string, unknown][]): unknown;
+  /**
+   * For lists whose keys are not ids of their own objects (a street's OSM way, a tool's line number, a name): two
+   * scenarios can each have an object of the same key. Gives the [key, object] a new object is kept under beside
+   * another scenario's, or null when the object does carry an id of its own, so the same key is the same object.
+   */
+  apart?(key: string, item: unknown, taken: ReadonlySet<string>): [string, unknown] | null;
+  /** What an object takes up on the map (an OSM way, a junction's nodes), of which a scenario shows one setup. */
+  places?(item: unknown): readonly string[];
 }
 
 const obj = (doc: unknown): Record<string, unknown> =>
@@ -114,6 +124,27 @@ function record(name: string): Collection {
   };
 }
 
+/** Purpose: a list of setups by what they are on, which each scenario can set up its own way. */
+function setups(key: (item: Record<string, unknown>, i: number) => string, places: Collection["places"]) {
+  return { ...root(key), apart: (k: string, x: unknown): [string, unknown] => [k, x], places };
+}
+
+/** Purpose: a plugin tool's line under a key no other line has (`ferry` to `ferry-2`), also in the line itself. */
+function lineApart(key: string, item: unknown, taken: ReadonlySet<string>): [string, unknown] {
+  const next = newToolLineKey(
+    Object.fromEntries([...taken].map((k) => [k, true])),
+    key.replace(/-[0-9]+$/, ""),
+  );
+  const line = obj(item).line;
+  return [next, line ? { ...obj(item), line: { ...obj(line), id: next } } : item];
+}
+
+/** Purpose: the OSM nodes of a junction setup. */
+const nodesOf = (x: unknown): string[] => {
+  const nodes = obj(x).nodes;
+  return Array.isArray(nodes) ? nodes.map(String) : [];
+};
+
 const byId = (x: Record<string, unknown>, i: number) => String(x.id ?? `#${i}`);
 
 /** The railway's lists of objects, in the order they are checked. */
@@ -122,12 +153,27 @@ const RAIL_FIELDS = ["stations", "tracks", "switches", "signals", "yards", "line
 /** The drawings whose objects belong to scenarios, and their lists of objects. */
 const SCOPED: Partial<Record<DrawingKind, Record<string, Collection>>> = {
   railway: Object.fromEntries(RAIL_FIELDS.map((f) => [f, field(f, byId)])),
-  "street-lines": { lines: field("lines", (x, i) => String(x.id ?? x.name ?? `#${i}`)) },
+  "street-lines": {
+    lines: {
+      ...field("lines", (x, i) => String(x.id ?? x.name ?? `#${i}`)),
+      // Lines saved before they had ids are known by their name.
+      apart: (k, x) => {
+        if (obj(x).id != null) return null;
+        const id = newLineId();
+        return [id, { ...obj(x), id }];
+      },
+    },
+  },
   depots: { depots: field("depots", byId) },
-  "plugin-lines": { tools: record("tools") },
-  "street-setups": { setups: root((x, i) => String(x.way ?? `#${i}`)) },
+  "plugin-lines": { tools: { ...record("tools"), apart: lineApart } },
+  "street-setups": {
+    setups: setups(
+      (x, i) => String(x.way ?? `#${i}`),
+      (x) => (obj(x).way == null ? [] : [String(obj(x).way)]),
+    ),
+  },
   "junction-setups": {
-    setups: root((x, i) => (Array.isArray(x.nodes) ? (x.nodes as unknown[]).join(",") : `#${i}`)),
+    setups: setups((x, i) => (Array.isArray(x.nodes) ? (x.nodes as unknown[]).join(",") : `#${i}`), nodesOf),
   },
 };
 
@@ -197,18 +243,14 @@ function railShown(doc: unknown, scenario: string, base: string): Shown {
   };
 }
 
-/** Purpose: which objects of a scoped drawing a scenario shows. */
-function shownIn(kind: DrawingKind, doc: unknown, scenario: string, base: string): Shown {
-  if (kind === "railway") return railShown(doc, scenario, base);
-  const out: Shown = {};
-  for (const [name, c] of Object.entries(SCOPED[kind] ?? {}))
-    out[name] = new Set(
-      c
-        .get(doc)
-        .filter(([, x]) => inScenario(x, scenario, base))
-        .map(([k]) => k),
-    );
-  return out;
+/**
+ * Purpose: tells which objects of a scoped drawing a scenario shows. By the object, not by its key alone: another
+ * scenario can have an object of the same key.
+ */
+function showsIn(kind: DrawingKind, doc: unknown, scenario: string, base: string) {
+  const rail = kind === "railway" ? railShown(doc, scenario, base) : null;
+  return (list: string, key: string, item: unknown): boolean =>
+    rail ? rail[list]!.has(key) : inScenario(item, scenario, base);
 }
 
 /** Purpose: the highest railway id given so far, so a tool never gives a hidden object's id again. */
@@ -240,25 +282,24 @@ const yardTracks = (y: unknown): unknown[] => {
 export function scenarioView(kind: DrawingKind, doc: unknown, scenario: string, base: string): unknown {
   const lists = SCOPED[kind];
   if (!lists || doc === null || doc === undefined) return doc;
-  const shown = shownIn(kind, doc, scenario, base);
+  const shows = showsIn(kind, doc, scenario, base);
   let out: unknown = doc;
   let changed = false;
   for (const [name, c] of Object.entries(lists)) {
     const items = c.get(out);
-    const keep = items.filter(([k]) => shown[name]!.has(k));
+    const keep = items.filter(([k, x]) => shows(name, k, x));
     if (keep.length === items.length) continue;
     changed = true;
     out = c.put(out, keep);
   }
   if (!changed) return doc;
   if (kind === "railway") {
-    const tracks = shown.tracks!;
     const d = obj(out);
     // A yard lists only the tracks the scenario shows; the others come back when it is saved (`mergeView`).
     const yards = Array.isArray(d.yards)
       ? (d.yards as unknown[]).map((y) => ({
           ...obj(y),
-          tracks: yardTracks(y).filter((t) => tracks.has(String(t))),
+          tracks: yardTracks(y).filter((t) => shows("tracks", String(t), null)),
         }))
       : d.yards;
     out = { ...d, yards, last_id: lastRailId(doc) };
@@ -270,7 +311,8 @@ export function scenarioView(kind: DrawingKind, doc: unknown, scenario: string, 
  * Purpose: the whole drawing after a tool changed what one scenario shows of it. Objects the scenario does not
  * show are kept as they are. Objects the tool removed leave this scenario only: one that belongs to other
  * scenarios too stays in those. New objects belong to the scenario shown. Objects keep the scenarios they belong
- * to in the whole drawing.
+ * to in the whole drawing. A new object whose key another scenario's object has (a setup of the same street, a
+ * tool's first line) is kept beside that one, never in its place.
  * Inputs: the kind, the whole document before, the document the tool sent, the scenario shown and the base.
  */
 export function mergeView(
@@ -282,18 +324,24 @@ export function mergeView(
 ): unknown {
   const lists = SCOPED[kind];
   if (!lists || full === null || full === undefined || next === null || next === undefined) return next;
-  const shown = shownIn(kind, full, scenario, base);
+  const shows = showsIn(kind, full, scenario, base);
   let out: unknown = next;
   for (const [name, c] of Object.entries(lists)) {
     const before = c.get(full);
-    const sent = new Map(c.get(next));
+    const sent = new Map<string, unknown[]>();
+    for (const [k, x] of c.get(next)) sent.set(k, [...(sent.get(k) ?? []), x]);
     const had = new Set(before.map(([k]) => k));
+    const taken = new Set([...had, ...sent.keys()]);
+    /** Whether an object sent is another one than the hidden object of its key. */
+    const isApart = (k: string, x: unknown) => !!c.apart?.(k, x, taken);
     const items: [string, unknown][] = [];
     for (const [k, old] of before) {
-      const now = sent.get(k);
+      const shown = shows(name, k, old);
+      const same = sent.get(k);
+      const now = same?.length && (shown || !isApart(k, same[0])) ? same.shift() : undefined;
       if (now !== undefined) {
         items.push([k, withMembers(now, old)]);
-      } else if (!shown[name]!.has(k)) {
+      } else if (!shown) {
         items.push([k, old]);
       } else {
         // Removed here: it stays in the other scenarios it belongs to.
@@ -301,11 +349,17 @@ export function mergeView(
         if (rest.length) items.push([k, { ...obj(old), scenarios: rest }]);
       }
     }
-    for (const [k, x] of sent) {
-      if (had.has(k)) continue;
-      const own = (x as Member).scenarios;
-      items.push([k, Array.isArray(own) && own.length ? x : { ...obj(x), scenarios: [scenario] }]);
-    }
+    for (const [k, left] of sent)
+      for (const x of left) {
+        // Beside another scenario's object of its key it belongs to this scenario alone, also when it was sent with
+        // a list (put back by an undo): the others have their own.
+        const beside = had.has(k) ? c.apart?.(k, x, taken) : null;
+        const [key, item] = beside ?? [k, x];
+        taken.add(key);
+        const own = (item as Member).scenarios;
+        const keeps = !beside && Array.isArray(own) && own.length;
+        items.push([key, keeps ? item : { ...obj(item), scenarios: [scenario] }]);
+      }
     out = c.put(out, items);
   }
   if (kind === "railway") {
@@ -313,7 +367,7 @@ export function mergeView(
     const hiddenTracks = new Set(
       (Array.isArray(obj(full).tracks) ? (obj(full).tracks as unknown[]) : [])
         .map((t) => String(obj(t).id))
-        .filter((id) => !shown.tracks!.has(id)),
+        .filter((id) => !shows("tracks", id, null)),
     );
     const oldYards = new Map(
       (Array.isArray(obj(full).yards) ? (obj(full).yards as unknown[]) : []).map((y) => [
@@ -373,11 +427,65 @@ export interface ObjectRef {
   key: string;
 }
 
-/** Purpose: the scenarios one object belongs to, or null when it is not in the drawing. */
-export function objectMembers(doc: unknown, ref: ObjectRef, base: string): string[] | null {
-  const c = SCOPED[ref.kind]?.[ref.list];
-  const hit = c?.get(doc).find(([k]) => k === ref.key);
+/**
+ * Purpose: where an object is in its list, or -1. Of several with its key, the one the scenario shown has, else the
+ * first.
+ */
+function indexOfRef(items: [string, unknown][], ref: ObjectRef, base: string, shown?: string): number {
+  const own = items.findIndex(([k, x]) => k === ref.key && shown !== undefined && inScenario(x, shown, base));
+  return own >= 0 ? own : items.findIndex(([k]) => k === ref.key);
+}
+
+/**
+ * Purpose: the scenarios one object belongs to, or null when it is not in the drawing.
+ * Inputs: the whole drawing, the object, the base scenario, and the scenario shown (its own object of that key is
+ * meant).
+ */
+export function objectMembers(doc: unknown, ref: ObjectRef, base: string, shown?: string): string[] | null {
+  const items = SCOPED[ref.kind]?.[ref.list]?.get(doc) ?? [];
+  const hit = items[indexOfRef(items, ref, base, shown)];
   return hit ? membersOf(hit[1], base) : null;
+}
+
+/**
+ * Purpose: the scenarios one object cannot be put in, because they have their own setup of the same street or
+ * junction: a scenario shows one of them only, and the other's design would be lost.
+ * Inputs: as `objectMembers`. Output: scenario ids, none for other objects.
+ */
+export function takenScenarios(doc: unknown, ref: ObjectRef, base: string, shown?: string): string[] {
+  const c = SCOPED[ref.kind]?.[ref.list];
+  if (!c?.places) return [];
+  const items = c.get(doc);
+  const at = indexOfRef(items, ref, base, shown);
+  if (at < 0) return [];
+  const own = new Set(c.places(items[at]![1]));
+  const out = new Set<string>();
+  items.forEach(([, x], i) => {
+    if (i !== at && c.places!(x).some((p) => own.has(p))) for (const s of membersOf(x, base)) out.add(s);
+  });
+  return [...out];
+}
+
+/**
+ * Purpose: a list of street or junction setups with one per street or junction, for what reads the whole drawing
+ * and not one scenario (server runs, agents): the base scenario's own, else the first.
+ * Inputs: the drawing's kind, its setups and the base scenario. Output: the same list when nothing is left out.
+ */
+export function onePerPlace<T>(
+  kind: "street-setups" | "junction-setups",
+  list: readonly T[],
+  base: string,
+): readonly T[] {
+  const places = SCOPED[kind]!.setups!.places!;
+  const claimed = new Set(list.filter((x) => inScenario(x, base, base)).flatMap(places));
+  const out = list.filter((x) => {
+    if (inScenario(x, base, base)) return true;
+    const own = places(x);
+    if (own.some((p) => claimed.has(p))) return false;
+    for (const p of own) claimed.add(p);
+    return true;
+  });
+  return out.length === list.length ? list : out;
 }
 
 /**
@@ -389,24 +497,30 @@ export function objectMembers(doc: unknown, ref: ObjectRef, base: string): strin
  * hang on (the station or switch at a track's ends, the track a switch sits on, and on to what that hangs on), since
  * a stage shows a track only with them (Homlo, 17 Dec: tracks ticked into stages 2 to 4 were not all seen on stage
  * 4). What an object hangs on does not take along the rest that hangs on it. Scenarios taken off are not taken off
- * what hangs on it: the map leaves those out there anyway, and they show again if the object comes back.
- * Inputs: the whole drawing, the object, its scenarios, and the base scenario.
+ * what hangs on it: the map leaves those out there anyway, and they show again if the object comes back. A
+ * scenario with its own setup of the same street or junction is not added (`takenScenarios`).
+ * Inputs: the whole drawing, the object, its scenarios, the base scenario, and the scenario shown.
  */
 export function withObjectMembers(
   doc: unknown,
   ref: ObjectRef,
-  scenarios: readonly string[],
+  asked: readonly string[],
   base: string,
+  shown?: string,
 ): unknown {
   const c = SCOPED[ref.kind]?.[ref.list];
-  if (!c || !scenarios.length) return doc;
+  if (!c) return doc;
   const items = c.get(doc);
-  const hit = items.find(([k]) => k === ref.key);
-  if (!hit) return doc;
-  const added = scenarios.filter((s) => !membersOf(hit[1], base).includes(s));
+  const at = indexOfRef(items, ref, base, shown);
+  if (at < 0) return doc;
+  const was = membersOf(items[at]![1], base);
+  const taken = takenScenarios(doc, ref, base, shown);
+  const scenarios = asked.filter((s) => was.includes(s) || !taken.includes(s));
+  if (!scenarios.length) return doc;
+  const added = scenarios.filter((s) => !was.includes(s));
   const out = c.put(
     doc,
-    items.map(([k, x]) => [k, k === ref.key ? { ...obj(x), scenarios: [...scenarios] } : x]),
+    items.map(([k, x], i) => [k, i === at ? { ...obj(x), scenarios: [...scenarios] } : x]),
   );
   if (ref.kind !== "railway" || !added.length) return out;
   return withHangersIn(out, ref.list, ref.key, added, base);

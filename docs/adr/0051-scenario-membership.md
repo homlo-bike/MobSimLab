@@ -29,6 +29,9 @@ new objects belong to the chosen scenario; an object keeps its scenarios whateve
 railway engine drops fields it does not know). A railway object that hangs on one the scenario does not show (a
 switch on a hidden track, a track ending at a hidden switch or station, a signal at one) is not shown either.
 The tools never see hidden objects, so the railway's `last_id` is kept at the highest id in the whole drawing.
+Two scenarios can each have their own setup of the same street or junction: each keeps its own, and a setup cannot
+be put in a scenario that has one of its own. What reads the whole drawing takes the base scenario's setup, else the
+first. A new cable car or ferry line takes a key no scenario's line has.
 
 Deleting a scenario deletes the objects that belonged to it alone, and railway objects no remaining scenario can
 show. The last scenario cannot be deleted, and one scenario stays open (not archived). A new scenario starts
