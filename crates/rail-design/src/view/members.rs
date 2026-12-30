@@ -2,6 +2,7 @@
 //! findings, crossings, signals and the rest the side panels and the editor read, and the view's JSON
 //! text before and after its layers.
 
+use super::cache::Feature;
 use super::{cache, Layers};
 use crate::design::Design;
 use crate::geom::P2;
@@ -10,20 +11,56 @@ use crate::model::TrackUse;
 use crate::params::defaults;
 use serde_json::{json, Map, Value};
 
-/// Purpose: the view's members outside its layers, as the JSON text before and after the value of
-/// its `layers` member.
+/// A member of the view outside its layers: its value as JSON text, or a list's entries as JSON
+/// text each (sent entry by entry, see [`super::ViewSent`]).
+pub(super) enum Member {
+    Whole(String),
+    List(Vec<Feature>),
+}
+
+/// Purpose: write a member as `"key":value`.
+pub(super) fn write_member(out: &mut String, key: &str, v: &Member) {
+    out.push_str(&Value::String(key.to_string()).to_string());
+    out.push(':');
+    match v {
+        Member::Whole(text) => out.push_str(text),
+        Member::List(entries) => {
+            out.push('[');
+            for (i, e) in entries.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                out.push_str(&e.text);
+            }
+            out.push(']');
+        }
+    }
+}
+
+/// Purpose: a list member's entries from JSON values.
+fn list(values: Vec<Value>) -> Member {
+    Member::List(
+        values
+            .into_iter()
+            .map(|v| Feature::new(v.to_string()))
+            .collect(),
+    )
+}
+
+/// Purpose: the view's members outside its layers.
 /// Inputs: the design, the layers drawn (for the projection and the cache of the tracks' text),
 /// and the connection points, changeover points, signals and edit handles the drawing listed.
-/// Outputs: the text up to the value of `layers`, and the text after it.
-/// Side effects: the cache keeps the coordinates of the tracks' text.
+/// Outputs: the members in alphabetical order (the order `serde_json` writes an object in), each
+/// list entry by entry.
+/// Side effects: the cache keeps the coordinates and entries of the tracks' text.
 pub(super) fn members(
     dz: &Design,
     ly: &mut Layers<'_>,
     conn_out: Vec<Value>,
     changeovers: Vec<Value>,
-    signal_list: Vec<Value>,
+    signal_list: Vec<Feature>,
     handles: Vec<Value>,
-) -> (String, String) {
+) -> Vec<(&'static str, Member)> {
     let net = &dz.network;
     let stations: Vec<Value> = dz
         .stations
@@ -188,66 +225,54 @@ pub(super) fn members(
         })
         .collect();
 
-    let rest = json!({
-        "connections": conn_out,
-        "handles": handles,
-        "stations": stations,
-        // Written as text below.
-        "tracks": Value::Null,
-        "switches": switches,
-        "issues": issues,
-        "params": dz.params,
-        "train_length_m": dz.train_length,
-        "turnouts": turnouts(dz.mode, &dz.switch_choice),
-        "modes": dz.modes.iter().map(|(m, p)| (m.id().to_string(), json!({"params": p, "turnouts": turnouts(*m, &dz.switch_choice)}))).collect::<Map<String, Value>>(),
-        "crossings": crossings,
-        "changeovers": changeovers,
-        "level_crossings": level_crossings,
-        "signals": signal_list,
-        "street_running": street_running,
-        "existing_joins": existing_joins,
-        "slips": slips,
-        "slip_elements": slip_elements,
-        "existing_count": existing_count,
-        "signals_edited": net.signals.as_ref().is_some_and(|l| !l.is_empty()) || !net.signals_removed.is_empty(),
-        "signals_removed": net.signals_removed.len(),
-        "counts": counts,
-        "bbox": bbox,
-    });
-    // The layers are text already: their place is between the other members, in alphabetical
-    // order as `serde_json` writes an object.
-    let (mut head, mut tail) = (String::from("{"), String::new());
-    if let Value::Object(m) = &rest {
-        for (k, v) in m {
-            let out = if k.as_str() < "layers" {
-                &mut head
-            } else {
-                &mut tail
-            };
-            if k.as_str() < "layers" {
-                if out.len() > 1 {
-                    out.push(',');
-                }
-            } else {
-                out.push(',');
-            }
-            out.push_str(&Value::String(k.clone()).to_string());
-            out.push(':');
-            if k == "tracks" {
-                out.push('[');
-                out.push_str(&tracks.join(","));
-                out.push(']');
-            } else {
-                out.push_str(&v.to_string());
-            }
-        }
-    }
-    if head.len() > 1 {
-        head.push(',');
-    }
-    head.push_str("\"layers\":");
-    tail.push('}');
-    (head, tail)
+    let whole = |v: Value| Member::Whole(v.to_string());
+    let mut out: Vec<(&'static str, Member)> = vec![
+        ("connections", list(conn_out)),
+        ("handles", list(handles)),
+        ("stations", list(stations)),
+        ("tracks", Member::List(tracks)),
+        ("switches", list(switches)),
+        ("issues", list(issues)),
+        ("params", whole(json!(dz.params))),
+        ("train_length_m", whole(json!(dz.train_length))),
+        (
+            "turnouts",
+            whole(json!(turnouts(dz.mode, &dz.switch_choice))),
+        ),
+        (
+            "modes",
+            whole(json!(dz
+                .modes
+                .iter()
+                .map(|(m, p)| (
+                    m.id().to_string(),
+                    json!({"params": p, "turnouts": turnouts(*m, &dz.switch_choice)})
+                ))
+                .collect::<Map<String, Value>>())),
+        ),
+        ("crossings", list(crossings)),
+        ("changeovers", list(changeovers)),
+        ("level_crossings", list(level_crossings)),
+        ("signals", Member::List(signal_list)),
+        ("street_running", list(street_running)),
+        ("existing_joins", list(existing_joins)),
+        ("slips", list(slips)),
+        ("slip_elements", list(slip_elements)),
+        ("existing_count", whole(json!(existing_count))),
+        (
+            "signals_edited",
+            whole(json!(
+                net.signals.as_ref().is_some_and(|l| !l.is_empty())
+                    || !net.signals_removed.is_empty()
+            )),
+        ),
+        ("signals_removed", whole(json!(net.signals_removed.len()))),
+        ("counts", whole(counts)),
+        ("bbox", whole(bbox)),
+    ];
+    // In alphabetical order, as `serde_json` writes an object.
+    out.sort_by(|a, b| a.0.cmp(b.0));
+    out
 }
 
 /// Purpose: a mode's catalogue turnouts the project uses, for the panel.
