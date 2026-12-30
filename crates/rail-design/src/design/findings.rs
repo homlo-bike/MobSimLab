@@ -29,6 +29,7 @@ pub(super) fn finish_issues(dz: &mut Design) {
                 ref_id: None,
                 accept: None,
                 accepted: None,
+                grouped: false,
             },
         );
     }
@@ -165,8 +166,22 @@ fn group_tight_curves(dz: &mut Design) {
         if ks.len() <= MANY_TIGHT_CURVES {
             continue;
         }
-        let radius =
-            |k: usize| text_arg(&dz.issues[k], "radius").map_or(f64::INFINITY, |t| metres(&t));
+        // Each curve's fitted radius and the speed it allows, from the track's geometry (the text
+        // has them rounded; the curve's speed allows for street track without cant).
+        let geo = dz.tracks.iter().find(|g| g.id == track);
+        let curve = |k: usize| {
+            let at = dz.issues[k].at?;
+            let g = geo?;
+            g.curves
+                .iter()
+                .find(|c| g.verts.get(c.vertex).is_some_and(|v| v.dist(at) < 1e-6))
+        };
+        let radius = |k: usize| {
+            curve(k).map_or_else(
+                || text_arg(&dz.issues[k], "radius").map_or(f64::INFINITY, |t| metres(&t)),
+                |c| c.radius,
+            )
+        };
         let tightest = ks
             .iter()
             .copied()
@@ -174,7 +189,10 @@ fn group_tight_curves(dz: &mut Design) {
             .unwrap_or(ks[0]);
         let mode = dz.track_modes.get(&track).copied().unwrap_or(dz.mode);
         let params = dz.modes.get(&mode).unwrap_or(&dz.params);
-        let speed = crate::alignment::curve_speed(radius(tightest), params, false).speed_kmh;
+        let speed = curve(tightest).map_or_else(
+            || crate::alignment::curve_speed(radius(tightest), params, false).speed_kmh,
+            |c| c.speed_kmh,
+        );
         let t = &dz.issues[tightest];
         let what = match t.msg.args.get("what") {
             Some(engine_msg::Arg::Msg(m)) => m.clone(),
@@ -197,6 +215,7 @@ fn group_tight_curves(dz: &mut Design) {
         ));
         for k in ks {
             dz.issues[k].severity = Severity::Info;
+            dz.issues[k].grouped = true;
         }
     }
     dz.issues.extend(grouped);

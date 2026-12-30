@@ -899,12 +899,13 @@ export function issuesToGeoJson(issues: IssueView[]): FeatureCollection {
     type: "FeatureCollection",
     // `n` is the finding's place in `issues`, so a click on its marker finds its text again.
     features: issues.flatMap((i, n) =>
-      i.at && (i.severity === "error" || i.severity === "warning")
+      i.at && (i.severity === "error" || i.severity === "warning" || i.grouped)
         ? [
             {
               type: "Feature" as const,
               geometry: { type: "Point" as const, coordinates: i.at },
-              properties: { severity: i.severity, ref: i.ref_id, n },
+              // A curve counted in its track's grouped error keeps its error marker (only errors are grouped).
+              properties: { severity: i.grouped ? "error" : i.severity, ref: i.ref_id, n },
             },
           ]
         : [],

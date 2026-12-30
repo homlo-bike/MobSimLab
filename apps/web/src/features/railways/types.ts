@@ -649,6 +649,11 @@ export interface IssueView {
   accept?: AcceptAt;
   /** The planner's reason once they accepted it; the finding is then information. */
   accepted?: string;
+  /**
+   * Counted in a grouped error of its track (many tight curves are one error): listed as information, still drawn on
+   * the map and still accepted on its own, and a project's rule setting does not raise it again.
+   */
+  grouped?: boolean;
   /** A finding of the network check: its layer (2 operation of the lines, 3 capacity). */
   layer?: 2 | 3;
   /** Id of the service line it is about, which choosing the check opens. */
