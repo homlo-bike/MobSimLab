@@ -11,6 +11,11 @@ ARG NODE_VERSION=24
 ARG PYTHON_VERSION=3.12
 ARG RUST_VERSION=1.97
 ARG S6_OVERLAY_VERSION=3.2.1.0
+# SHA-256 of that version's archives, kept here so that a replaced release asset stops the build. Change them with
+# the version.
+ARG S6_NOARCH_SHA256=42e038a9a00fc0fef70bf0bc42f625a9c14f8ecdfe77d4ad93281edf717e10c5
+ARG S6_X86_64_SHA256=8bcbc2cada58426f976b159dcc4e06cbb1454d5f39252b3bb0c778ccf71c9435
+ARG S6_AARCH64_SHA256=c8fd6b1f0380d399422fc986a1e6799f6a287e2cfa24813ad0b6a4fb4fa755cc
 # Base images are pinned by digest as well as tag (security review), so a re-pushed tag cannot change a release
 # build. To update one, change the version above and its digest here together:
 #   docker buildx imagetools inspect <image>:<tag>   (the first "Digest:" line, the multi-platform index)
@@ -132,6 +137,9 @@ RUN git clone https://github.com/ad-freiburg/loom.git /loom \
 # ---- 4. Runtime ----------------------------------------------------------------
 FROM python:${PYTHON_VERSION}-slim-bookworm@${PYTHON_DIGEST} AS runtime
 ARG S6_OVERLAY_VERSION
+ARG S6_NOARCH_SHA256
+ARG S6_X86_64_SHA256
+ARG S6_AARCH64_SHA256
 ARG TARGETARCH
 # Which commit the image was built from, so deploy/scripts/update can reuse an image and check what runs.
 ARG MOBSIMLAB_BUILD=""
@@ -151,14 +159,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
       libgomp1 libbz2-1.0 libatomic1 libx11-6 libxext6 libxrender1 libgl1 libexpat1 fonts-dejavu-core \
  && rm -rf /var/lib/apt/lists/*
 
-# s6-overlay (ISC). Each archive is checked against the checksum published with the release.
+# s6-overlay (ISC). Each archive is checked against the SHA-256 pinned above.
 RUN set -eu; \
-    case "${TARGETARCH:-amd64}" in amd64) a=x86_64 ;; arm64) a=aarch64 ;; *) echo "unsupported arch" >&2; exit 1 ;; esac; \
+    case "${TARGETARCH:-amd64}" in \
+      amd64) a=x86_64; sum="$S6_X86_64_SHA256" ;; arm64) a=aarch64; sum="$S6_AARCH64_SHA256" ;; \
+      *) echo "unsupported arch" >&2; exit 1 ;; \
+    esac; \
     base="https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}"; \
     cd /tmp; \
-    for f in s6-overlay-noarch.tar.xz "s6-overlay-${a}.tar.xz"; do \
-      curl -fsSLO "$base/$f"; curl -fsSLO "$base/$f.sha256"; sha256sum -c "$f.sha256"; \
-      tar -C / -Jxpf "$f"; rm "$f" "$f.sha256"; \
+    for f in "noarch $S6_NOARCH_SHA256" "$a $sum"; do \
+      name="s6-overlay-${f% *}.tar.xz"; \
+      curl -fsSLO "$base/$name"; echo "${f#* }  $name" | sha256sum -c -; \
+      tar -C / -Jxpf "$name"; rm "$name"; \
     done; \
     apt-get purge -y curl xz-utils && apt-get autoremove -y
 

@@ -39,15 +39,30 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.7 -color
+      - run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.7@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 -color
 
   deploy-scripts:
-    name: Deploy scripts (auto-update)
+    name: Deploy scripts
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - run: shellcheck -S warning deploy/scripts/auto-update deploy/scripts/test-auto-update
+      - run: >-
+          shellcheck -S warning deploy/scripts/auto-update deploy/scripts/test-auto-update deploy/scripts/update
+          deploy/scripts/test-update deploy/scripts/init-secrets deploy/bin/migrate
       - run: deploy/scripts/test-auto-update
+      - run: deploy/scripts/test-update
+
+  desktop:
+    name: Desktop app (typecheck, test)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        # An npm project: no automatic pnpm package-manager cache.
+        with: { node-version-file: .nvmrc, package-manager-cache: false }
+      - name: Typecheck and test
+        working-directory: desktop
+        run: npm ci --ignore-scripts && npm run typecheck && npm test
 
   node:
     name: Web and API (lint, typecheck, test, build)
@@ -111,7 +126,7 @@ jobs:
       - name: Screenshot tests
         run: |
           docker run --rm --ipc=host -e CI=true -v "$PWD:/work" -w /work/apps/web \
-            mcr.microsoft.com/playwright:v1.63.0-noble npx playwright test
+            mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27 npx playwright test
       - name: Differences, and screenshots taken where none was kept
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -436,8 +451,8 @@ jobs:
       - name: SBOM (CycloneDX)
         uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
         with: { image: "mobsimlab:ci", format: cyclonedx-json, output-file: sbom.cdx.json }
-      - name: Vulnerability scan (report only in Phase 0)
+      - name: Vulnerability scan (a CRITICAL with a fix available fails the job)
         run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.0 \
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.0@sha256:b88012e2a0a309d6a8a00463d4e63e5e513377fb74eccbc8f9b0f8f81940ebeb \
             image --db-repository ghcr.io/aquasecurity/trivy-db:2,mirror.gcr.io/aquasec/trivy-db:2 \
-            --severity CRITICAL --ignore-unfixed --exit-code 0 mobsimlab:ci
+            --severity CRITICAL --ignore-unfixed --exit-code 1 mobsimlab:ci

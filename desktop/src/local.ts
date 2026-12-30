@@ -15,6 +15,7 @@ import {
 import { createServer } from "node:net";
 import { delimiter, join } from "node:path";
 import { pgProgram, type Runtime } from "./runtime";
+import { stopChild } from "./stop-child";
 
 /** Default ports; another free port is used when one is taken. */
 export const DEFAULT_API_PORT = 47800;
@@ -444,19 +445,6 @@ GRANT USAGE ON SCHEMA public TO mobsimlab_app, mobsimlab_worker;
       child.stdin.end(o.input ?? "");
     });
   }
-}
-
-/** Purpose: stop a child process and wait for it (killed after 10 s). */
-function stopChild(child: ChildProcess | undefined): Promise<void> {
-  if (!child || child.exitCode !== null || child.signalCode !== null) return Promise.resolve();
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => child.kill("SIGKILL"), 10_000);
-    child.once("exit", () => {
-      clearTimeout(timer);
-      resolve();
-    });
-    child.kill("SIGTERM");
-  });
 }
 
 /** Purpose: `preferred` when it is free on 127.0.0.1 (and not `avoid`), else a free port the system picks. */

@@ -42,6 +42,16 @@ class StepProcessDied(RuntimeError):
     """The step's process ended without an answer (killed, for example for want of memory)."""
 
 
+def _worker_gone(parent: int) -> bool:
+    """Whether the worker that started this process has ended.
+
+    ``os.getppid`` alone is not enough: on Windows it keeps naming the first parent after it has ended
+    (the desktop app's quit ends the worker without running its handlers), so the parent's handle is asked.
+    """
+    worker = multiprocessing.parent_process()
+    return os.getppid() != parent or (worker is not None and not worker.is_alive())
+
+
 class _PipeReporter:
     """The step's reporter in its own process: progress goes down the pipe; a stop comes as an event."""
 
@@ -55,7 +65,7 @@ class _PipeReporter:
 
     def should_stop(self) -> bool:
         # A worker that is gone cannot take the result: stop as if it had asked.
-        return self._stop.is_set() or os.getppid() != self._parent
+        return self._stop.is_set() or _worker_gone(self._parent)
 
 
 def _main(
