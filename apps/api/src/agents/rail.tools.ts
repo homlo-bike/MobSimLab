@@ -888,6 +888,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     tool: string,
     a: { project_id: string; base_version: number | null } & Record<string, unknown>,
     ask: Record<string, unknown> & { action: string },
+    dryRun = false,
   ) => {
     let r;
     try {
@@ -896,6 +897,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         a.project_id,
         ask,
         a.base_version,
+        dryRun,
       );
     } catch (e) {
       const stale = staleBaseText("railway", a.base_version, e);
@@ -910,6 +912,35 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         );
       throw e;
     }
+    if (r.dry_run)
+      return {
+        saved: false,
+        dry_run: true,
+        kind: "railway",
+        // The saved railway the changes were made on: the one saved now, whichever version was named.
+        checked_on_version: r.updatedAt ? r.version : null,
+        ...(r.items
+          ? {
+              changes: r.items.map((it, i) => ({
+                change: i + 1,
+                tool: TOOL_OF_ACTION[it.action] ?? it.action,
+                made: it.made,
+                ...(it.made_ids ? { made_ids: it.made_ids } : {}),
+              })),
+            }
+          : {}),
+        check: r.check,
+        railway: r.summary,
+        findings: r.findings,
+        ...(r.truncated ? { findings_truncated: true } : {}),
+        line_problems: r.line_problems,
+        ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
+        note:
+          "Not saved: a dry run. The changes were made on the railway as saved now and built by the railway tool's " +
+          "engine; check compares its Checks before and after them (errors and warnings, the rules whose count " +
+          "changes, the errors they add, the switches they move). To save them, send the same changes again " +
+          "without dry_run, with base_version = checked_on_version (if someone saved since, check again).",
+      };
     return {
       // Nothing changed (a join with no ends to join): no new version; version is the one already saved.
       saved: !r.unchanged,
@@ -1777,7 +1808,12 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "at the end. All or nothing: when one change cannot be made, nothing is saved and the answer names that " +
         "change (change n of m) and why. On a very large railway a batch that would take too long stops the same " +
         "way and says how many changes to send at once. changes in the answer gives each change's made id in order. A change " +
-        "cannot name an element an earlier change of the same batch makes: use two batches. Owners and Editors.",
+        "cannot name an element an earlier change of the same batch makes: use two batches. With dry_run the changes " +
+        "are made on the railway as saved now and checked, and nothing is saved: check gives the errors and " +
+        "warnings before and after, the rules whose count changes, the errors added and the switches moved, so a " +
+        "change can be checked before it is saved. A dry run builds the whole railway twice (before and after), so " +
+        "on a large railway it takes up to twice as long as the save and holds the project's railway turn meanwhile: " +
+        "check a few changes at a time, then save them. Owners and Editors.",
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
@@ -1802,6 +1838,12 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
           .describe(
             `the changes in order, at most ${MAX_RAIL_CHANGES}: each {"tool": name, ...that tool's fields}`,
           ),
+        dry_run: z
+          .boolean()
+          .optional()
+          .describe(
+            "true: make and check the changes on the railway as saved now, compare its checks before and after, and save nothing (base_version is then not needed to match)",
+          ),
       },
       annotations: write,
     },
@@ -1812,17 +1854,23 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         base_version: number | null;
         scenario?: string;
         changes: ({ tool: BatchTool } & Record<string, unknown>)[];
+        dry_run?: boolean;
       }) =>
-        edit("apply_rail_changes", a, {
-          action: "batch",
-          ...inStage(a),
-          changes: a.changes.map(({ tool, ...fields }) => {
-            // Never trust the name alone: the schema already refused any other tool.
-            const action = BATCH_TOOLS[tool];
-            if (!action) throw new RailToolError(`${String(tool)} cannot be in a batch`);
-            return { ...fields, action };
-          }),
-        }),
+        edit(
+          "apply_rail_changes",
+          a,
+          {
+            action: "batch",
+            ...inStage(a),
+            changes: a.changes.map(({ tool, ...fields }) => {
+              // Never trust the name alone: the schema already refused any other tool.
+              const action = BATCH_TOOLS[tool];
+              if (!action) throw new RailToolError(`${String(tool)} cannot be in a batch`);
+              return { ...fields, action };
+            }),
+          },
+          a.dry_run === true,
+        ),
     ),
   );
 

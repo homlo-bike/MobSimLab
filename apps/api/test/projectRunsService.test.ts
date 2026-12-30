@@ -812,6 +812,25 @@ describe("the project runs service's contract with the bundle", () => {
     expect(f.log.some(([n]) => n === "projects.saveDrawing")).toBe(false);
   });
 
+  it("checks a railway change on a dry run against the railway as saved now, and saves nothing", async () => {
+    const f = fakes();
+    threads.length = 0;
+    script = (fn, args) => ({
+      ...(answer(fn, args) as object),
+      check: { errors_before: 3, errors_after: 2 },
+    });
+    // An older version than the saved one: a dry run checks on what is saved now instead of refusing.
+    const r = await service(f).railwayEdit(ACTOR, P, { action: "batch" }, VERSION("railway") - 2, true);
+    expect(r).toMatchObject({
+      version: VERSION("railway"),
+      dry_run: true,
+      check: { errors_before: 3, errors_after: 2 },
+    });
+    expect(f.log.some(([n]) => n === "projects.saveDrawing")).toBe(false);
+    expect(threads.map((t) => t.fn)).toEqual(["railwayEdit"]);
+    expect((threads[0]!.args[2] as { check?: boolean }).check).toBe(true);
+  });
+
   it("does not save a railway change that changes nothing, nor a publish that failed", async () => {
     const f = fakes();
     script = (fn, args) =>

@@ -328,8 +328,9 @@ export class ProjectRunsService {
     projectId: string,
     ask: Record<string, unknown> & { action: string },
     baseVersion: number | null,
+    dryRun = false,
   ): Promise<RailwaySaved> {
-    return this.edits.railwayEdit(actor, projectId, ask, baseVersion);
+    return this.edits.railwayEdit(actor, projectId, ask, baseVersion, dryRun);
   }
 
   /** See ProjectRunsEdits.projectScenarios. */
