@@ -58,8 +58,13 @@ describe("changeCheck: what a railway change does to the checks", () => {
     expect(c.new_errors).toHaveLength(1);
     expect(c.new_errors[0]).toMatchObject({ element: 3, at: [36.25, 33.1] });
     expect(c.changed_rules).toEqual([
-      { rule: "rail.alignment.radius_below_minimum", severity: "error", before: 2, after: 1 },
-      { rule: "rail.switch.on_curve", severity: "error", before: 0, after: 1 },
+      expect.objectContaining({
+        message: "rail.alignment.radius_below_minimum",
+        severity: "error",
+        before: 2,
+        after: 1,
+      }),
+      expect.objectContaining({ message: "rail.switch.on_curve", severity: "error", before: 0, after: 1 }),
     ]);
     // Switch 1 moved 0.4 m (built in the same place); switch 2 moved 20 m along its track.
     expect(c.switches_moved).toEqual([
@@ -75,6 +80,21 @@ describe("changeCheck: what a railway change does to the checks", () => {
       new_errors_total: 1,
       adds_no_errors: false,
     });
+  });
+
+  it("counts an error whose point moves with its track as the same error, not one gone and one new", () => {
+    const k = "rail.alignment.radius_below_minimum";
+    const before = view([issue("error", k, 7, [36.1, 33.1]), issue("error", k, 7, [36.5, 33.1])]);
+    // The first curve moved 30 m along with an eased corner; the second is gone.
+    const after = view([issue("error", k, 7, [36.1003, 33.1])]);
+    expect(changeCheck(before, after)).toMatchObject({
+      new_errors_total: 0,
+      errors_gone: 1,
+      adds_no_errors: true,
+    });
+    // Another element's error of the same rule is new.
+    const other = view([issue("error", k, 7, [36.1003, 33.1]), issue("error", k, 8, [36.1, 33.1])]);
+    expect(changeCheck(before, other)).toMatchObject({ new_errors_total: 1, errors_gone: 1 });
   });
 
   it("finds no new errors when the same finding repeats in the same place", () => {

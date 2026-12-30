@@ -94,7 +94,8 @@ export interface RailwayDone {
     action: string;
     made: number | string | null;
     made_ids?: number[];
-  }[]; /** A dry run: what the change does to the railway's checks (apps/web/src/server/rail-edit/changeCheck.ts). */
+  }[];
+  /** A dry run: what the change does to the railway's checks (apps/web/src/server/rail-edit/changeCheck.ts). */
   check?: Record<string, unknown>;
 }
 

@@ -20,10 +20,19 @@ export interface ChangeCheck {
   errors_after: number;
   warnings_before: number;
   warnings_after: number;
-  /** The rules whose count of open findings changes, with the counts before and after. */
-  changed_rules: { rule: string; severity: string; before: number; after: number }[];
-  /** Errors the change adds (not open before at the same place), at most {@link MAX_NEW_ERRORS}. */
-  new_errors: { rule: string | null; text: string; element: number | null; at: [number, number] | null }[];
+  /**
+   * The findings whose count changes, by engine message, with the check rule it belongs to (the message when it
+   * has none) and the counts before and after.
+   */
+  changed_rules: { rule: string; message: string; severity: string; before: number; after: number }[];
+  /** Errors the change adds (none of the same rule on the same element open before), at most {@link MAX_NEW_ERRORS}. */
+  new_errors: {
+    rule: string | null;
+    message: string | null;
+    text: string;
+    element: number | null;
+    at: [number, number] | null;
+  }[];
   /** How many errors the change adds in all. */
   new_errors_total: number;
   /** How many errors open before are gone after it. */
@@ -47,17 +56,39 @@ type Issue = RailView["issues"][number];
 /** Purpose: whether a build lists the issue as an open finding (as the Checks list: not accepted, not a pass). */
 const open = (i: Issue) => !i.accepted && i.severity !== "ok";
 
-/** Purpose: the key of a finding: its rule (or text), what it is about and where, to tell the same finding apart. */
-function key(i: Issue): string {
-  const at = i.at ? `${i.at[0].toFixed(5)},${i.at[1].toFixed(5)}` : "-";
-  return `${i.severity}|${i.msg?.key ?? i.text}|${i.ref_id ?? "-"}|${at}`;
+/** Purpose: what a finding is about: its severity, rule (or text) and element, without where it is. */
+const about = (i: Issue) => `${i.severity}|${i.msg?.key ?? i.text}|${i.ref_id ?? "-"}`;
+
+/** Purpose: the squared distance between two findings' places, in degrees (0 when either has none). */
+function apart(a: Issue, b: Issue): number {
+  if (!a.at || !b.at) return 0;
+  return (a.at[0] - b.at[0]) ** 2 + (a.at[1] - b.at[1]) ** 2;
 }
 
-/** Purpose: count each key's findings, so a finding that repeats at one place is compared as often as it occurs. */
-function tally(issues: readonly Issue[]): Map<string, number> {
-  const m = new Map<string, number>();
-  for (const i of issues) m.set(key(i), (m.get(key(i)) ?? 0) + 1);
-  return m;
+/**
+ * Purpose: pair the errors after a change with those before it: same severity, rule and element, the nearest
+ * place first, so an error whose point moves a little with the track counts as the same error, not as one gone
+ * and one new. Output: the errors after that have no partner before (new), and how many before have none (gone).
+ */
+function pairErrors(was: Issue[], now: Issue[]): { added: Issue[]; gone: number } {
+  const pool = new Map<string, Issue[]>();
+  for (const i of was) {
+    const k = about(i);
+    pool.set(k, [...(pool.get(k) ?? []), i]);
+  }
+  const added: Issue[] = [];
+  for (const i of now) {
+    const left = pool.get(about(i));
+    if (!left?.length) {
+      added.push(i);
+      continue;
+    }
+    let best = 0;
+    for (let n = 1; n < left.length; n++) if (apart(left[n]!, i) < apart(left[best]!, i)) best = n;
+    left.splice(best, 1);
+  }
+  const gone = [...pool.values()].reduce((a, l) => a + l.length, 0);
+  return { added, gone };
 }
 
 const round = (v: number) => Math.round(v * 10) / 10;
@@ -87,24 +118,24 @@ export function changeCheck(before: RailView | null, after: RailView): ChangeChe
   const changed_rules = [...new Set([...rb.keys(), ...ra.keys()])]
     .filter((k) => (rb.get(k) ?? 0) !== (ra.get(k) ?? 0))
     .map((k) => {
-      const [severity, rule] = [k.slice(0, k.indexOf("|")), k.slice(k.indexOf("|") + 1)];
-      return { rule, severity, before: rb.get(k) ?? 0, after: ra.get(k) ?? 0 };
+      const [severity, message] = [k.slice(0, k.indexOf("|")), k.slice(k.indexOf("|") + 1)];
+      return {
+        rule: ruleOfMessage(message) ?? message,
+        message,
+        severity,
+        before: rb.get(k) ?? 0,
+        after: ra.get(k) ?? 0,
+      };
     })
     .sort((a, b) =>
       a.severity === b.severity ? a.rule.localeCompare(b.rule) : a.severity === "error" ? -1 : 1,
     );
 
-  // Errors after that were not open before at the same place, and errors before that are gone.
-  const left = tally(was.filter((i) => i.severity === "error"));
-  const added: Issue[] = [];
-  for (const i of now) {
-    if (i.severity !== "error") continue;
-    const k = key(i);
-    const n = left.get(k) ?? 0;
-    if (n > 0) left.set(k, n - 1);
-    else added.push(i);
-  }
-  const errors_gone = [...left.values()].reduce((a, b) => a + b, 0);
+  // Errors after that were not open before, and errors before that are gone.
+  const { added, gone: errors_gone } = pairErrors(
+    was.filter((i) => i.severity === "error"),
+    now.filter((i) => i.severity === "error"),
+  );
 
   // Switches: where their start was built before and after.
   const sb = new Map((before?.switches ?? []).map((w) => [w.id, w]));
@@ -135,6 +166,7 @@ export function changeCheck(before: RailView | null, after: RailView): ChangeChe
     changed_rules,
     new_errors: added.slice(0, MAX_NEW_ERRORS).map((i) => ({
       rule: ruleOfMessage(i.msg?.key) ?? i.msg?.key ?? null,
+      message: i.msg?.key ?? null,
       text: engineTextNow({ text: i.text, msg: i.msg }),
       element: i.ref_id,
       at: i.at,

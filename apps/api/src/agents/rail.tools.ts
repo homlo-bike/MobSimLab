@@ -1811,7 +1811,9 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "cannot name an element an earlier change of the same batch makes: use two batches. With dry_run the changes " +
         "are made on the railway as saved now and checked, and nothing is saved: check gives the errors and " +
         "warnings before and after, the rules whose count changes, the errors added and the switches moved, so a " +
-        "change can be checked before it is saved. Owners and Editors.",
+        "change can be checked before it is saved. A dry run builds the whole railway twice (before and after), so " +
+        "on a large railway it takes up to twice as long as the save and holds the project's railway turn meanwhile: " +
+        "check a few changes at a time, then save them. Owners and Editors.",
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,

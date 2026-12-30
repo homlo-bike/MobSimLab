@@ -465,7 +465,7 @@ export async function railwayChange(
   clock: () => number = Date.now,
   opts: { check?: boolean } = {},
 ): Promise<RailEditDone> {
-  const began = clock();
+  let began = clock();
   // Its builds draw no map: the change reads the view's lists and findings only (SYR-B10).
   const e = naming(await loadRailEngineUnmapped());
   try {
@@ -522,7 +522,12 @@ export async function railwayChange(
     if (!movesNothing && needsPins(doc)) {
       viewBefore = (await buildIt(e, doc, heights)).view;
       doc = pinSwitches(doc, viewBefore);
-    } else if (opts.check && hasRailway) viewBefore = (await buildIt(e, doc, heights)).view;
+    } else if (opts.check && hasRailway) {
+      viewBefore = (await buildIt(e, doc, heights)).view;
+      // The build for the check is not part of the batch's time: its advice on how many changes to send is for
+      // the changes themselves.
+      began = clock();
+    }
     if (!hasRailway) viewBefore = null;
     const before = railway;
     // The change the handlers in rail-edit/ read and set: the railway as changed so far, and what was made.
