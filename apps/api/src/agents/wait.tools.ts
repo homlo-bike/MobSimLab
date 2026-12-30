@@ -46,7 +46,8 @@ export function registerWaitTools(h: RunToolHost, d: WaitToolDeps): void {
         "arrives in the Agents chat, and then answers with what changed, so an agent with nothing to do sleeps " +
         "instead of reading the project again and again. since_version is the railway version you last worked " +
         "on (railway_version or version from the rail tools, get_project or read_project_data; null when none " +
-        "was saved); the project's own railway counts, not an open proposal. With chat for_me (default) a " +
+        "was saved). An agent that proposes its changes may give its proposal's version or the project's own " +
+        "(live_version): a change to either ends the wait, and the answer gives your_proposal. With chat for_me (default) a " +
         "message from your person or one that @-mentions you ends the wait, with any every message but your " +
         "own, with off none. chat_after_id is the last chat message you know of: give the chat_last_id of the " +
         "previous answer so nothing is missed between calls; without it only messages after the call starts " +
@@ -90,57 +91,74 @@ export function registerWaitTools(h: RunToolHost, d: WaitToolDeps): void {
         const head = () => d.projects.drawingHead(actor, a.project_id, "railway");
         let watchChat = chat && a.chat !== "off" ? chat : null;
         let chatClosed: string | null = null;
+        /** Only members have the Agents chat: anyone else waits for the railway alone. */
+        const closeChat = (e: unknown) => {
+          if (!(e instanceof ForbiddenException)) throw e;
+          watchChat = null;
+          chatClosed = e.message;
+        };
         // Where the chat stands: the id given, else the newest message when the call starts.
         let after: string | null = a.chat_after_id ?? null;
-        if (watchChat)
+        if (watchChat && after === null)
           try {
-            if (after === null)
-              after = (await watchChat.page(actor, a.project_id, {}, reader)).messages.at(-1)?.id ?? "0";
+            after = (await watchChat.page(actor, a.project_id, {}, reader)).messages.at(-1)?.id ?? "0";
           } catch (e) {
-            // Only members have the Agents chat: anyone else waits for the railway alone.
-            if (!(e instanceof ForbiddenException)) throw e;
-            watchChat = null;
-            chatClosed = e.message;
+            closeChat(e);
           }
-        const fresh: ChatMessage[] = [];
+        // Counts only, so a long wait on a busy chat keeps no message text.
+        let newMessages = 0;
+        let forYou = 0;
+        let woken = false;
         const wakes = (m: ChatMessage) => (a.chat === "any" ? !own(m) : forMe(m));
-        let now = await head();
-        const railwayChanged = () => (now?.version ?? null) !== a.since_version;
+        /** One page (at most 200 messages) after `after` per look: a far-back chat_after_id reads on next time. */
         const readChat = async () => {
           if (!watchChat || after === null) return;
-          // Up to a page at a time, until no newer messages remain.
-          for (;;) {
+          try {
             const page = await watchChat.page(actor, a.project_id, { after }, reader);
-            if (!page.messages.length) return;
-            fresh.push(...page.messages);
-            after = page.messages.at(-1)!.id;
-            if (!page.hasNewer) return;
+            for (const m of page.messages) {
+              if (!own(m)) newMessages++;
+              if (forMe(m)) forYou++;
+              if (wakes(m)) woken = true;
+            }
+            if (page.messages.length) after = page.messages.at(-1)!.id;
+          } catch (e) {
+            closeChat(e);
           }
         };
+        const first = await head();
+        let now = first;
+        // The versions the agent may hold: the project's own and, for an agent that proposes, its proposal's.
+        const known = [first.version, first.proposal?.version].filter((v) => v !== undefined);
+        const railwayChanged = () =>
+          !known.includes(a.since_version) ||
+          now.version !== first.version ||
+          now.proposal?.version !== first.proposal?.version;
         await readChat();
-        const chatChanged = () => fresh.some(wakes);
-        while (!railwayChanged() && !chatChanged() && Date.now() < deadline && !signal?.aborted) {
+        while (!railwayChanged() && !woken && Date.now() < deadline && !signal?.aborted) {
           await pause(Math.min(railwayPoll.everyMs, Math.max(0, deadline - Date.now())), signal);
           now = await head();
           await readChat();
         }
-        const changed = railwayChanged() || chatChanged();
+        const changed = railwayChanged() || woken;
         return {
           changed,
           waited_s: Math.round((Date.now() - started) / 100) / 10,
           railway: {
             changed: railwayChanged(),
-            version: now?.version ?? null,
+            version: now.version,
             since_version: a.since_version,
-            ...(now ? { saved_at: now.updatedAt, saved_by: savedByName(now.updatedBy) } : {}),
+            ...(now.updatedAt ? { saved_at: now.updatedAt, saved_by: savedByName(now.updatedBy) } : {}),
+            ...(now.proposal
+              ? { your_proposal: { id: now.proposal.id, version: now.proposal.version } }
+              : {}),
           },
           ...(chatClosed ? { chat: { watched: false, why: chatClosed } } : {}),
           ...(watchChat
             ? {
                 chat: {
-                  changed: chatChanged(),
-                  new_messages: fresh.filter((m) => !own(m)).length,
-                  for_you: fresh.filter(forMe).length,
+                  changed: woken,
+                  new_messages: newMessages,
+                  for_you: forYou,
                   chat_last_id: after,
                 },
               }

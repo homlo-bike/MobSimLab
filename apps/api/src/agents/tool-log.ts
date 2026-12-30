@@ -2,7 +2,7 @@ import { begin } from "../logging/activity";
 import type { AppLogger } from "../logging/logger";
 import { agentCall } from "./agent-call";
 
-/** A tool call that takes longer than this, besides any time it was asked to wait (wait_s), is a WARN line (ms). */
+/** A tool call that takes longer than this, besides any time it was asked to wait (wait_s or timeout_s), is a WARN line (ms). */
 export const SLOW_TOOL_MS = 60_000;
 
 /** The longest error text a log line keeps of a tool's answer. */
@@ -63,7 +63,9 @@ export function loggedTool<H extends (...a: never[]) => unknown>(
     // Under way until it answers, so a block of the API's thread names the tool (activity.ts).
     const ended = begin(`MCP tool ${tool}${caller.clientName ? ` (${caller.clientName.slice(0, 40)})` : ""}`);
     const args = a.length > 1 ? (a[0] as unknown) : undefined;
-    const waitS = Number((args as { wait_s?: unknown } | undefined)?.wait_s);
+    // The time it was asked to wait: wait_s, or timeout_s of the tools that wait (wait_for_run and the others).
+    const asked = args as { wait_s?: unknown; timeout_s?: unknown } | undefined;
+    const waitS = Number(asked?.wait_s ?? asked?.timeout_s);
     const allowedMs = SLOW_TOOL_MS + (Number.isFinite(waitS) && waitS > 0 ? waitS * 1000 : 0);
     const signal = agentCall()?.signal;
     const fields = () => ({

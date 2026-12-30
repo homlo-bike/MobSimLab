@@ -343,8 +343,26 @@ describe("agent connection settings", () => {
       origin: [36.3, 33.5],
       mode: "regional_rail",
       stations: [
-        { id: 1, name: "A", x: 0, y: 0 },
-        { id: 2, name: "B", x: 0, y },
+        {
+          id: 1,
+          name: "A",
+          x: 0,
+          y: 0,
+          level: "street",
+          side_platforms: 2,
+          island_platforms: 0,
+          platform_length_m: 100,
+        },
+        {
+          id: 2,
+          name: "B",
+          x: 0,
+          y,
+          level: "street",
+          side_platforms: 2,
+          island_platforms: 0,
+          platform_length_m: 100,
+        },
       ],
       tracks: [],
       switches: [],
@@ -375,6 +393,25 @@ describe("agent connection settings", () => {
     expect(done.json.waited_s).toBeLessThan(10);
     expect(done.json.railway).toMatchObject({ changed: true, version: 2, since_version: 1 });
     expect(done.json.railway.saved_by).toBeTruthy();
+    // An agent that proposes may give its proposal's version, or the project's own: neither wakes it at once.
+    const b = await agent([pid]);
+    expect((await settings(b.id, { projects: [{ projectId: pid, access: "propose" }] })).status).toBe(200);
+    const proposed = await agentEdit(b.token, pid, "railway", 2, railway(3000));
+    expect(proposed.json).toMatchObject({ proposed: true, version: 3 });
+    for (const since of [3, 2]) {
+      const w = await tool(b.token, "wait_for_railway_change", {
+        project_id: pid,
+        since_version: since,
+        chat: "off",
+        timeout_s: 1,
+      });
+      expect(w.json.changed).toBe(false);
+      expect(w.json.railway).toMatchObject({ version: 2, your_proposal: { version: 3 } });
+    }
+    // Leave no open proposal behind for the tests that count them.
+    expect((await as("alice").post(`/api/agents/proposals/${proposed.json.proposal_id}/reject`)).status).toBe(
+      200,
+    );
   });
 
   it("keeps what an agent changed and undoes a whole session in one go", async () => {
