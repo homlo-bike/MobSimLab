@@ -923,6 +923,13 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
     spacingM: number,
     projectId?: string,
   ): Promise<{ profiles: ProfileSample[][]; sources: HeightSource[] }> {
+    // From the lines' lengths first: a line round the world every 5 m is millions of samples.
+    let atLeast = 0;
+    for (const l of lines)
+      for (let i = 1; i < l.length; i++) atLeast += distanceM(l[i - 1]!, l[i]!) / spacingM;
+    // Each line may round down to one sample less than its length holds.
+    if (atLeast - lines.length > MAX_SAMPLES)
+      throw new RangeError(`About ${Math.round(atLeast)} samples; at most ${MAX_SAMPLES} per request`);
     const positions = lines.map((l) => samplePositions(l, spacingM));
     const total = positions.reduce((s, p) => s + p.length, 0);
     if (total > MAX_SAMPLES) throw new RangeError(`${total} samples; at most ${MAX_SAMPLES} per request`);

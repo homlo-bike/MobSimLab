@@ -48,6 +48,12 @@ export interface GeoTiff {
   noData: number | null;
   /** Number of bands; the first is read. */
   bands: number;
+  /**
+   * Purpose: how many samples reading a window decodes, rows `band` at a time from the top: every chunk it touches
+   * is decoded whole (chunks the file leaves out cost nothing), and again for each band when a row of chunks is
+   * more than is kept. Known from the file's directory, before anything is decoded.
+   */
+  samplesDecoded(x0: number, y0: number, x1: number, y1: number, band: number): number;
   /** Purpose: the values of columns `[x0, x1)` and rows `[y0, y1)`, row by row from the top; no data is NaN. */
   window(x0: number, y0: number, x1: number, y1: number): Promise<Float64Array>;
 }
@@ -72,6 +78,10 @@ const TYPE_SIZE: Record<number, number> = {
 
 /** Largest decoded chunk (tile or strip), bytes, so a damaged file cannot ask for gigabytes. */
 const MAX_CHUNK_BYTES = 256 * 1024 * 1024;
+/** Most samples of the band read in one chunk: each takes 8 bytes decoded, whatever its size in the file. */
+const MAX_CHUNK_SAMPLES = 64 * 1024 * 1024;
+/** Decoded chunks kept, samples (512 MB); at least the last one is kept. */
+const MAX_KEPT_SAMPLES = 64 * 1024 * 1024;
 
 type Tags = Map<number, number[] | string>;
 
@@ -175,6 +185,12 @@ export async function openGeoTiff(read: ByteReader): Promise<GeoTiff> {
   const predictor = num(317, 1);
   const planar = num(284, 1);
   if (width < 1 || height < 1) throw new GeoTiffError("The GeoTIFF file has no pixels");
+  // The tags may hold any number (or none): a size that is not a whole number would read chunks without end.
+  const whole = (...ns: number[]) => {
+    if (!ns.every((n) => Number.isSafeInteger(n) && n > 0))
+      throw new GeoTiffError("The GeoTIFF file has a size that is not a whole number");
+  };
+  whole(width, height, bands);
   if (![8, 16, 32, 64].includes(bits) || nums(258).some((b) => b !== bits))
     throw new GeoTiffError(`Samples of ${bits} bits are not supported`);
   if (![1, 2, 3].includes(format)) throw new GeoTiffError("The GeoTIFF samples are not numbers");
@@ -232,6 +248,7 @@ export async function openGeoTiff(read: ByteReader): Promise<GeoTiff> {
   const tiled = tags.has(322);
   const cw = tiled ? num(322) : width;
   const ch = tiled ? num(323) : Math.min(num(278, height), height);
+  whole(cw, ch);
   const offsets = tiled ? nums(324) : nums(273);
   const counts = tiled ? nums(325) : nums(279);
   const across = Math.ceil(width / cw);
@@ -241,28 +258,28 @@ export async function openGeoTiff(read: ByteReader): Promise<GeoTiff> {
   const bytesPer = bits / 8;
   if (offsets.length < perPlane || counts.length < perPlane)
     throw new GeoTiffError("The TIFF chunk index is damaged");
-  if (cw * ch * spp * bytesPer > MAX_CHUNK_BYTES)
+  if (cw * ch * spp * bytesPer > MAX_CHUNK_BYTES || cw * ch > MAX_CHUNK_SAMPLES)
     throw new GeoTiffError("The TIFF tiles or strips are too large");
 
+  /** Rows a chunk holds: strips at the bottom may hold fewer. */
+  const rowsIn = (index: number) => (tiled ? ch : Math.min(ch, height - Math.floor(index / across) * ch));
+  /** What every cell of a chunk with no bytes in the file holds (a sparse file leaves out empty chunks). */
+  const absent = noData === 0 ? NaN : 0;
+
   const decodeChunk = async (index: number): Promise<Float64Array> => {
-    // Strips at the bottom may hold fewer rows.
-    const rows = tiled ? ch : Math.min(ch, height - Math.floor(index / across) * ch);
+    const rows = rowsIn(index);
     const n = cw * rows;
     const size = n * spp * bytesPer;
-    const len = counts[index]!;
     let bytes: Uint8Array;
-    if (len === 0) bytes = new Uint8Array(size);
+    const raw = await read(offsets[index]!, counts[index]!);
+    if (compression === 1) bytes = raw;
+    else if (compression === 5) bytes = lzwDecode(raw, size);
+    else if (compression === 32773) bytes = packBitsDecode(raw, size);
     else {
-      const raw = await read(offsets[index]!, len);
-      if (compression === 1) bytes = raw;
-      else if (compression === 5) bytes = lzwDecode(raw, size);
-      else if (compression === 32773) bytes = packBitsDecode(raw, size);
-      else {
-        try {
-          bytes = inflateSync(raw, { maxOutputLength: Math.max(size, 1) });
-        } catch {
-          throw new GeoTiffError("The GeoTIFF file has damaged Deflate data");
-        }
+      try {
+        bytes = inflateSync(raw, { maxOutputLength: Math.max(size, 1) });
+      } catch {
+        throw new GeoTiffError("The GeoTIFF file has damaged Deflate data");
       }
     }
     if (bytes.length < size) {
@@ -343,14 +360,15 @@ export async function openGeoTiff(read: ByteReader): Promise<GeoTiff> {
     return out;
   };
 
-  // A few decoded chunks are kept, since windows usually walk along rows of chunks.
+  // A few decoded chunks are kept, since windows usually walk along rows of chunks, but no more than fit in memory.
+  const keptChunks = Math.max(1, Math.min(Math.max(8, across + 1), Math.floor(MAX_KEPT_SAMPLES / (cw * ch))));
   const cache = new Map<number, Promise<Float64Array>>();
   const chunk = (i: number) => {
     let p = cache.get(i);
     if (!p) {
       p = decodeChunk(i);
       cache.set(i, p);
-      if (cache.size > Math.max(8, across + 1)) cache.delete(cache.keys().next().value!);
+      if (cache.size > keptChunks) cache.delete(cache.keys().next().value!);
     }
     return p;
   };
@@ -362,6 +380,18 @@ export async function openGeoTiff(read: ByteReader): Promise<GeoTiff> {
     crs: { epsg, geographic, citation: citation ?? null },
     noData,
     bands,
+    samplesDecoded(x0, y0, x1, y1, band) {
+      const [tx0, tx1] = [Math.floor(x0 / cw), Math.ceil(x1 / cw)];
+      let n = 0;
+      for (let ty = Math.floor(y0 / ch); ty * ch < y1; ty++) {
+        let row = 0;
+        for (let tx = tx0; tx < tx1; tx++) if (counts[ty * across + tx]! > 0) row++;
+        // A row of chunks that is not kept whole is decoded again for every band that reads it.
+        const times = row > keptChunks ? Math.ceil(ch / band) + 1 : 1;
+        n += row * cw * ch * spp * times;
+      }
+      return n;
+    },
     async window(x0, y0, x1, y1) {
       x0 = Math.max(0, Math.floor(x0));
       y0 = Math.max(0, Math.floor(y0));
@@ -372,11 +402,12 @@ export async function openGeoTiff(read: ByteReader): Promise<GeoTiff> {
       const out = new Float64Array(w * h).fill(NaN);
       for (let ty = Math.floor(y0 / ch); ty * ch < y1; ty++)
         for (let tx = Math.floor(x0 / cw); tx * cw < x1; tx++) {
-          const data = await chunk(ty * across + tx);
-          const rows = data.length / cw;
+          const index = ty * across + tx;
+          const rows = rowsIn(index);
+          const data = counts[index]! > 0 ? await chunk(index) : null;
           for (let y = Math.max(y0, ty * ch); y < Math.min(y1, ty * ch + rows); y++)
             for (let x = Math.max(x0, tx * cw); x < Math.min(x1, (tx + 1) * cw); x++)
-              out[(y - y0) * w + (x - x0)] = data[(y - ty * ch) * cw + (x - tx * cw)]!;
+              out[(y - y0) * w + (x - x0)] = data ? data[(y - ty * ch) * cw + (x - tx * cw)]! : absent;
         }
       return out;
     },

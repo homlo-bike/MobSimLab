@@ -27,10 +27,16 @@ export interface PopulationFeatureIn {
   spreadM?: number;
 }
 
+/** Features read a part at a time: an array, or a grid's cells, which are kept as plain numbers (`GridCells`). */
+export interface FeatureList {
+  readonly length: number;
+  slice(from: number, to: number): PopulationFeatureIn[];
+}
+
 /** What a parsed upload holds. */
-export interface ParsedUpload {
+export interface ParsedUpload<F extends FeatureList = FeatureList> {
   kind: "grid" | "zones" | "points";
-  features: PopulationFeatureIn[];
+  features: F;
   /** Nominal cell size of a grid, metres. */
   resolutionM: number | null;
   /** Notes for the planner (cells outside the area left out, rows skipped…). */
@@ -147,16 +153,57 @@ export function peopleValue(v: unknown, decimalComma = false): number | null {
 // GeoTIFF
 
 /**
+ * Most cells of the part of a grid that is read, and most samples decoded for it (chunks at its edge are decoded
+ * whole). A country of 1,000,000 km² has 100 million cells of 100 m; a file may declare any size, and hold next to
+ * nothing for it.
+ */
+export const MAX_GRID_CELLS = 500_000_000;
+export const MAX_GRID_SAMPLES = 1_000_000_000;
+/** Most cells held at once while a grid is read row by row (256 MB). */
+const BAND_CELLS = 32 * 1024 * 1024;
+/** Numbers per cell in `GridCells`: its four corners (lon, lat) and its people. */
+const PER_CELL = 9;
+
+/** What a grid upload holds, as plain numbers that a thread can hand over without copying. */
+export interface GridCells {
+  /** PER_CELL numbers a cell. */
+  cells: Float64Array<ArrayBuffer>;
+  resolutionM: number;
+  notes: string[];
+}
+
+/** Purpose: a grid's cells as the parsed upload the layers store; a cell's polygon is made when it is asked for. */
+export function gridUpload(g: GridCells): ParsedUpload {
+  const cell = (i: number): PopulationFeatureIn => {
+    const v = g.cells.subarray(i * PER_CELL, (i + 1) * PER_CELL);
+    const ring = [0, 2, 4, 6, 0].map((k): [number, number] => [v[k]!, v[k + 1]!]);
+    return { geom: { type: "Polygon", coordinates: [ring] }, people: v[8]!, zoneId: null };
+  };
+  const length = g.cells.length / PER_CELL;
+  return {
+    kind: "grid",
+    features: {
+      length,
+      slice: (from, to) =>
+        Array.from({ length: Math.max(0, Math.min(to, length) - from) }, (_, k) => cell(from + k)),
+    },
+    resolutionM: g.resolutionM,
+    notes: g.notes,
+  };
+}
+
+/**
  * Purpose: the cells with people of a GeoTIFF population grid, as polygons in WGS 84.
  * Inputs: the file, the planner's choices, the project area (cells whose centre lies outside are left out
- * when clipping) and the limits. Throws UploadError with a message for the planner.
+ * when clipping) and the limits. Throws UploadError with a message for the planner. The API runs it in a thread
+ * (grid-thread.ts): a large grid takes many seconds.
  */
-export async function parseGeoTiff(
+export async function readGrid(
   buf: Uint8Array,
   meta: Extract<UploadMeta, { format: "geotiff" }>,
   area: Bbox | null,
   limits: UploadLimits,
-): Promise<ParsedUpload> {
+): Promise<GridCells> {
   let tiff;
   try {
     tiff = await openGeoTiff(bufferReader(buf));
@@ -215,15 +262,24 @@ export async function parseGeoTiff(
   const resolutionM = distanceM(corner(midC + 0.5, midR + 0.5), corner(midC + 1.5, midR + 0.5));
   if (!Number.isFinite(resolutionM) || resolutionM <= 0)
     throw new UploadError("The grid's coordinate system does not match its coordinates");
-  const features: PopulationFeatureIn[] = [];
+  const w = px1 - px0;
+  const band = Math.max(1, Math.min(256, Math.floor(BAND_CELLS / w)));
+  if (
+    w > BAND_CELLS ||
+    w * (py1 - py0) > MAX_GRID_CELLS ||
+    tiff.samplesDecoded(px0, py0, px1, py1, band) > MAX_GRID_SAMPLES
+  )
+    throw new UploadError(
+      `The grid is too large to read${clip ? "" : " whole"}: at most ${MAX_GRID_CELLS.toLocaleString("en")} cells; use a coarser grid or cut the file to the project area`,
+    );
+  let cells = new Float64Array(PER_CELL * Math.min(4096, limits.maxFeatures));
+  let count = 0;
   let outside = 0;
-  const band = 256;
   for (let ya = py0; ya < py1; ya += band) {
     const yb = Math.min(py1, ya + band);
     const vals = await tiff.window(px0, ya, px1, yb).catch((err: unknown) => {
       throw new UploadError(err instanceof Error ? err.message : "The grid cannot be read");
     });
-    const w = px1 - px0;
     for (let y = ya; y < yb; y++)
       for (let x = px0; x < px1; x++) {
         const v = vals[(y - ya) * w + (x - px0)]!;
@@ -240,18 +296,25 @@ export async function parseGeoTiff(
         const ring = [corner(x, y), corner(x + 1, y), corner(x + 1, y + 1), corner(x, y + 1)];
         ring.push(ring[0]!);
         const people = meta.values === "density_km2" ? (v * ringAreaM2(ring)) / 1e6 : v;
-        features.push({ geom: { type: "Polygon", coordinates: [ring] }, people, zoneId: null });
-        if (features.length > limits.maxFeatures)
+        if (count >= limits.maxFeatures)
           throw new UploadError(
             `The grid has more than ${limits.maxFeatures.toLocaleString("en")} cells with people in the area; use a coarser grid or a smaller area`,
           );
+        const at = count++ * PER_CELL;
+        if (at >= cells.length) {
+          const more = new Float64Array(PER_CELL * Math.min(2 * (at / PER_CELL), limits.maxFeatures));
+          more.set(cells);
+          cells = more;
+        }
+        for (let k = 0; k < 4; k++) cells.set(ring[k]!, at + 2 * k);
+        cells[at + 8] = people;
       }
   }
   const notes: string[] = [];
   if (tiff.bands > 1) notes.push(`The file has ${tiff.bands} bands; the first was read.`);
   if (outside) notes.push(`${outside.toLocaleString("en")} cells outside the project area were left out.`);
-  if (!features.length) throw new UploadError("The grid has no cells with people in the project area");
-  return { kind: "grid", features, resolutionM, notes };
+  if (!count) throw new UploadError("The grid has no cells with people in the project area");
+  return { cells: cells.slice(0, count * PER_CELL), resolutionM, notes };
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -274,7 +337,7 @@ export function parseGeoJson(
   buf: Uint8Array,
   meta: Extract<UploadMetaIn, { format: "geojson" }>,
   limits: UploadLimits,
-): ParsedUpload {
+): ParsedUpload<PopulationFeatureIn[]> {
   let json: Record<string, unknown>;
   try {
     json = JSON.parse(new TextDecoder().decode(buf)) as Record<string, unknown>;
@@ -414,7 +477,7 @@ export function parseCsvPoints(
   buf: Uint8Array,
   meta: Extract<UploadMetaIn, { format: "csv"; mode: "points" }>,
   limits: UploadLimits,
-): ParsedUpload {
+): ParsedUpload<PopulationFeatureIn[]> {
   const { header, rows, delimiter } = parseCsv(new TextDecoder().decode(buf));
   const col = (name: string) => {
     const i = header.indexOf(name);

@@ -1,6 +1,7 @@
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { setDataLimitOverrides } from "../src/config/data-limits";
 import type { AppConfig } from "../src/config/env";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { GeodataService } from "../src/geodata/geodata.service";
@@ -137,6 +138,37 @@ describe("project area polygons", () => {
     expect(
       (await as("bob").put(`/api/projects/${p.id}/area`, { polygons: regions, import: false })).status,
     ).toBe(200);
+  });
+
+  it("estimates an area round the world, and refuses to save it however high the limit is", async () => {
+    const world = {
+      id: "a1",
+      name: "World",
+      detail: "main",
+      ring: [
+        [-180, -85],
+        [180, -85],
+        [180, 85],
+        [-180, -85],
+      ],
+    };
+    const est = await as("bob").post("/api/area/estimate", { polygons: [world] });
+    expect(est.status).toBe(200);
+    expect(est.body.overLimit).toBe(true);
+    const p = (await as("bob").post("/api/projects", { name: "World" })).body.project;
+    const save = () => as("bob").put(`/api/projects/${p.id}/area`, { polygons: [world], import: false });
+    const over = await save();
+    expect(over.status).toBe(400);
+    expect(over.body.message).toMatch(/more than the/);
+    const large = { ...world, ring: world.ring.map(([x, y]) => [x! / 6, y! / 6]) };
+    setDataLimitOverrides({ areaMaxMb: 1_000_000 });
+    try {
+      const listed = await as("bob").put(`/api/projects/${p.id}/area`, { polygons: [large], import: false });
+      expect(listed.status).toBe(400);
+      expect(listed.body.message).toMatch(/covers more than 1,000,000 map tiles/);
+    } finally {
+      setDataLimitOverrides({});
+    }
   });
 
   it("saves polygons as the area, which alone set the box imports cover", async () => {

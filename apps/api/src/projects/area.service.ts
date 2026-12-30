@@ -11,6 +11,7 @@ import {
   type AreaEstimate,
   type AreaPolygon,
   areaLimitMb,
+  checkAreaTiles,
   areaPolygons,
   estimateArea,
   largestPolygon,
@@ -199,6 +200,8 @@ export class ProjectAreaService {
       throw new BadRequestException(
         `${tooLarge(est)} Make it smaller, or set polygons along routes to main roads and railways only.`,
       );
+    // An Admin may raise the limit past what the server can list tile by tile.
+    checkAreaTiles(body.polygons);
     await this.db.transaction().execute(async (tx) => {
       await this.projects.access(actor, projectId, "edit", tx, true);
       const cur = await tx
