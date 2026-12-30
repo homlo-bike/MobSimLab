@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Èsì náà gbọ́dọ̀ jẹ́ JSON tí a fún pọ̀ pẹ̀lú gzip",
   "api.projects.result_too_large": "Èsì náà tóbi jù",
   "api.projects.role_project_does_not_allow": "ipa rẹ lórí iṣẹ́ àkànṣe yìí kò gba èyí láàyè",
+  "api.projects.agent_may_not_change_rail_guard": "aṣojú kò lè yí àwọn òfin tí ó dè àwọn aṣojú padà",
   "api.projects.send_result_application_octet_stream": "Fi èsì náà ránṣẹ́ gẹ́gẹ́ bí application/octet-stream",
   "api.projects.unknown_drawing_kind": "irú àwòrán tí a kò mọ̀, \"{kind}\"",
   "api.setup.setup_already_finished": "ìṣètò ti parí tẹ́lẹ̀",

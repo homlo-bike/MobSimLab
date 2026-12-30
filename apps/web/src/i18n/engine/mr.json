@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "निकाल gzip ने संकुचित केलेला JSON असणे आवश्यक आहे",
   "api.projects.result_too_large": "निकाल खूप मोठा आहे",
   "api.projects.role_project_does_not_allow": "या प्रकल्पातील तुमची भूमिका याची परवानगी देत नाही",
+  "api.projects.agent_may_not_change_rail_guard": "एजंट एजंटांवर लागू असलेले नियम बदलू शकत नाही",
   "api.projects.send_result_application_octet_stream": "निकाल application/octet-stream म्हणून पाठवा",
   "api.projects.unknown_drawing_kind": "अज्ञात रेखाटन प्रकार \"{kind}\"",
   "api.setup.setup_already_finished": "सेटअप आधीच पूर्ण झाला आहे",

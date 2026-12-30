@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Sonuç gzip ile sıkıştırılmış JSON olmalıdır",
   "api.projects.result_too_large": "Sonuç çok büyük",
   "api.projects.role_project_does_not_allow": "bu projedeki rolünüz buna izin vermiyor",
+  "api.projects.agent_may_not_change_rail_guard": "bir ajan, ajanları sınırlayan kuralları değiştiremez",
   "api.projects.send_result_application_octet_stream": "Sonucu application/octet-stream olarak gönderin",
   "api.projects.unknown_drawing_kind": "bilinmeyen çizim türü \"{kind}\"",
   "api.setup.setup_already_finished": "kurulum zaten tamamlandı",

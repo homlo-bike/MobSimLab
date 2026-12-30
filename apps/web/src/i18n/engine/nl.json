@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Het resultaat moet met gzip gecomprimeerde JSON zijn",
   "api.projects.result_too_large": "Het resultaat is te groot",
   "api.projects.role_project_does_not_allow": "je rol in dit project staat dit niet toe",
+  "api.projects.agent_may_not_change_rail_guard": "een agent mag de regels die voor agenten gelden niet wijzigen",
   "api.projects.send_result_application_octet_stream": "Stuur het resultaat als application/octet-stream",
   "api.projects.unknown_drawing_kind": "onbekende soort tekening \"{kind}\"",
   "api.setup.setup_already_finished": "de installatie is al voltooid",

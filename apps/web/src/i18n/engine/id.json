@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Hasil harus berupa JSON yang dikompresi gzip",
   "api.projects.result_too_large": "Hasil terlalu besar",
   "api.projects.role_project_does_not_allow": "peran Anda di proyek ini tidak mengizinkan hal ini",
+  "api.projects.agent_may_not_change_rail_guard": "agen tidak boleh mengubah aturan yang membatasi agen",
   "api.projects.send_result_application_octet_stream": "Kirim hasil sebagai application/octet-stream",
   "api.projects.unknown_drawing_kind": "jenis gambar tidak dikenal \"{kind}\"",
   "api.setup.setup_already_finished": "penyiapan sudah selesai",

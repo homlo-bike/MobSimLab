@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "يجب أن تكون النتيجة JSON مضغوطًا بـ gzip",
   "api.projects.result_too_large": "النتيجة كبيرة جدًا",
   "api.projects.role_project_does_not_allow": "دورك في هذا المشروع لا يسمح بذلك",
+  "api.projects.agent_may_not_change_rail_guard": "لا يجوز لوكيل تغيير القواعد التي تقيّد الوكلاء",
   "api.projects.send_result_application_octet_stream": "أرسل النتيجة بصيغة application/octet-stream",
   "api.projects.unknown_drawing_kind": "نوع رسم غير معروف \"{kind}\"",
   "api.setup.setup_already_finished": "اكتمل الإعداد بالفعل",

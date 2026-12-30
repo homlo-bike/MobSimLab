@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "परिणाम gzip से संपीड़ित JSON होना चाहिए",
   "api.projects.result_too_large": "परिणाम बहुत बड़ा है",
   "api.projects.role_project_does_not_allow": "इस प्रोजेक्ट में आपकी भूमिका इसकी अनुमति नहीं देती",
+  "api.projects.agent_may_not_change_rail_guard": "कोई एजेंट उन नियमों को नहीं बदल सकता जो एजेंटों पर लागू होते हैं",
   "api.projects.send_result_application_octet_stream": "परिणाम application/octet-stream के रूप में भेजें",
   "api.projects.unknown_drawing_kind": "अज्ञात चित्र प्रकार \"{kind}\"",
   "api.setup.setup_already_finished": "सेटअप पहले ही पूरा हो चुका है",

@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Das Ergebnis muss gzip-komprimiertes JSON sein",
   "api.projects.result_too_large": "Das Ergebnis ist zu groß",
   "api.projects.role_project_does_not_allow": "Ihre Rolle in diesem Projekt erlaubt das nicht",
+  "api.projects.agent_may_not_change_rail_guard": "Ein Agent darf die Regeln, die für Agenten gelten, nicht ändern",
   "api.projects.send_result_application_octet_stream": "Senden Sie das Ergebnis als application/octet-stream",
   "api.projects.unknown_drawing_kind": "unbekannte Zeichnungsart „{kind}“",
   "api.setup.setup_already_finished": "die Einrichtung ist bereits abgeschlossen",

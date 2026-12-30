@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Nsonaazụ ahụ ga-abụrịrị JSON e jiri gzip pịkọta",
   "api.projects.result_too_large": "Nsonaazụ ahụ buru ibu nke ukwuu",
   "api.projects.role_project_does_not_allow": "ọrụ gị n'ọrụ a anaghị ekwe nke a",
+  "api.projects.agent_may_not_change_rail_guard": "onye nnọchiteanya enweghị ike ịgbanwe iwu na-ejikọ ndị nnọchiteanya",
   "api.projects.send_result_application_octet_stream": "Zipu nsonaazụ ahụ dị ka application/octet-stream",
   "api.projects.unknown_drawing_kind": "ụdị ihe e sere a na-amaghị \"{kind}\"",
   "api.setup.setup_already_finished": "nhazi emechaala",

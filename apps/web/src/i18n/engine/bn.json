@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "ফলাফল gzip-সংকুচিত JSON হতে হবে",
   "api.projects.result_too_large": "ফলাফল খুব বড়",
   "api.projects.role_project_does_not_allow": "এই প্রকল্পে আপনার ভূমিকা এটি অনুমোদন করে না",
+  "api.projects.agent_may_not_change_rail_guard": "কোনো এজেন্ট এজেন্টদের উপর প্রযোজ্য নিয়ম বদলাতে পারে না",
   "api.projects.send_result_application_octet_stream": "ফলাফল application/octet-stream হিসেবে পাঠান",
   "api.projects.unknown_drawing_kind": "অজানা অঙ্কনের ধরন \"{kind}\"",
   "api.setup.setup_already_finished": "সেটআপ ইতিমধ্যে শেষ হয়েছে",

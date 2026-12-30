@@ -125,6 +125,7 @@
   "api.projects.result_gzip_compressed_json": "Нәтиже gzip арқылы сығылған JSON болуы керек",
   "api.projects.result_too_large": "Нәтиже тым үлкен",
   "api.projects.role_project_does_not_allow": "бұл жобадағы рөліңіз бұған рұқсат бермейді",
+  "api.projects.agent_may_not_change_rail_guard": "агент агенттерді шектейтін ережелерді өзгерте алмайды",
   "api.projects.send_result_application_octet_stream": "Нәтижені application/octet-stream ретінде жіберіңіз",
   "api.projects.unknown_drawing_kind": "белгісіз сызба түрі \"{kind}\"",
   "api.setup.setup_already_finished": "баптау бұрыннан аяқталған",
