@@ -380,6 +380,10 @@ const CALLS: [string, (s: Svc) => Promise<unknown>][] = [
   ["railwayExisting", (s) => s.railwayExisting(ACTOR, P, { limit: 5 })],
   ["railwayPins", (s) => s.railwayPins(ACTOR, P, { note: "the railway to save, not the saved one" })],
   ["railwayChecks", (s) => s.railwayChecks(ACTOR, P, "stage-2", { from: 0, count: 10 } as never)],
+  [
+    "railwayCornerMoves",
+    (s) => s.railwayCornerMoves(ACTOR, P, { scenario: "stage-2", tracks: [3], max_move_m: 30 }),
+  ],
   ["designChecks", (s) => s.designChecks(ACTOR, P, { parts: ["street"], line: "L1" })],
   ["railwayPublish", (s) => s.railwayPublish(ACTOR, P, VERSION("railway"), "stage-2")],
   ["fileImport", (s) => s.fileImport(ACTOR, P, { kind: "vehicles", file: "abc" })],

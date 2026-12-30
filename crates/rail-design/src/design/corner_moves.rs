@@ -1,0 +1,883 @@
+//! Corner moves that lift a track's tight curves to a target speed: for each curve below the radius its
+//! speed needs (most often one squeezed between corner points too close together to fit it, or a corner that
+//! turns too sharply for any curve), the engine tries moving that corner point and its neighbours by at most
+//! a set distance, and the radii the planner set, with the track's own curve fitting (`alignment::vertex_fit`,
+//! `alignment::squeeze`), and keeps the moves that lift the curve without making another curve of the track
+//! tighter. Nothing is saved: the answer is the track's corner points as `change_rail_track` takes them.
+
+use super::Design;
+use crate::alignment::{
+    curve_speed, fit, min_radius, radius_for_speed, squeeze, vertex_fit, Curve, FitInput, TrackGeo,
+    VertexFit, VertexInfo, VertexKind,
+};
+use crate::geom::P2;
+use crate::model::{Bed, Level, Track, TrackUse};
+use crate::params::defaults;
+use serde::{Deserialize, Serialize};
+
+/// Farthest a corner point may move by default, m.
+pub const DEFAULT_MAX_MOVE_M: f64 = 50.0;
+/// Farthest a corner point may move at all, m.
+pub const MAX_MOVE_M: f64 = 500.0;
+/// Most tracks one answer proposes changes for (apply_rail_changes takes 50 changes in one call).
+pub const MAX_TRACKS: usize = 50;
+/// Corners on each side of a moved one whose curves a candidate move is judged on: a move changes the
+/// curves of the corner and its two neighbours, and their room passes on along tight stretches.
+const WINDOW: usize = 8;
+/// Rounds of moves tried for each tight curve.
+const ROUNDS: usize = 6;
+/// Directions a corner is tried in.
+const DIRECTIONS: usize = 16;
+/// Distances tried in each direction, as shares of the farthest move.
+const REACH: [f64; 7] = [0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0];
+/// What a metre of moving costs in the search's score: small, so that of two moves that do as well the
+/// shorter wins.
+const COST_PER_M: f64 = 0.0005;
+/// What changing a corner's radius costs in the score.
+const COST_RADIUS: f64 = 0.01;
+/// What making another curve of the track tighter than it was costs, per share of its target radius lost:
+/// far more than a tight curve lifted is worth, so no move trades one curve for another.
+const COST_WORSE: f64 = 10.0;
+/// A curve this close to its target radius reaches it (the checks' own margin).
+const MARGIN: f64 = 0.995;
+
+/// What to look for.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct CornerMoveAsk {
+    /// The tracks to look at; none: every track (with `area`, those with a tight curve in it).
+    #[serde(default)]
+    pub tracks: Option<Vec<u32>>,
+    /// Only curves at corner points inside this box, `[west, south, east, north]` in degrees.
+    #[serde(default)]
+    pub area: Option<[f64; 4]>,
+    /// Farthest a corner point may move, m (default [`DEFAULT_MAX_MOVE_M`]).
+    #[serde(default)]
+    pub max_move_m: Option<f64>,
+    /// The speed the curves should allow, km/h; none: the speed each track is checked against (its own
+    /// speed from OSM for an existing railway kept as it is, else the mode's design speed).
+    #[serde(default)]
+    pub target_speed_kmh: Option<f64>,
+}
+
+/// A tight curve, as it is and as the moves leave it.
+#[derive(Debug, Clone, Serialize)]
+pub struct CurveFix {
+    /// The corner point it is at, from 0 in the track's corner points.
+    pub corner: usize,
+    /// Where that corner point is now, [longitude, latitude].
+    pub lonlat: [f64; 2],
+    /// The radius the target speed needs, m.
+    pub target_radius_m: f64,
+    /// Its radius now, m (null where the corner turns too sharply for a curve).
+    pub radius_m: Option<f64>,
+    /// Its speed now, km/h.
+    pub speed_kmh: Option<f64>,
+    /// Whether it is squeezed now: its corner points are too close together for the radius it asks for.
+    pub squeezed: bool,
+    /// Its radius after the changes, m.
+    pub new_radius_m: Option<f64>,
+    /// Its speed after the changes, km/h.
+    pub new_speed_kmh: Option<f64>,
+    /// Whether it reaches the target radius after the changes.
+    pub reached: bool,
+}
+
+/// A corner point moved.
+#[derive(Debug, Clone, Serialize)]
+pub struct CornerMove {
+    /// The corner point, from 0.
+    pub corner: usize,
+    /// Where it is, [longitude, latitude].
+    pub from: [f64; 2],
+    /// Where it goes.
+    pub to: [f64; 2],
+    /// How far, m.
+    pub moved_m: f64,
+}
+
+/// A corner point's radius changed.
+#[derive(Debug, Clone, Serialize)]
+pub struct RadiusChange {
+    /// The corner point, from 0.
+    pub corner: usize,
+    /// Its radius now, m (null: the design's).
+    pub from: Option<f64>,
+    /// Its radius after the change, m.
+    pub to: f64,
+}
+
+/// A corner point as change_rail_track's `corners` take it.
+#[derive(Debug, Clone, Serialize)]
+pub struct CornerOut {
+    /// [longitude, latitude].
+    pub lonlat: [f64; 2],
+    /// Its radius, m; null: the design's.
+    pub radius_m: Option<f64>,
+    /// Its transitions, m; null: the design's.
+    pub transition_m: Option<f64>,
+    /// Its level; null: the track's.
+    pub level: Option<Level>,
+}
+
+/// What the search proposes for one track.
+#[derive(Debug, Clone, Serialize)]
+pub struct TrackCornerMoves {
+    /// The track's id.
+    pub track: u32,
+    /// The speed its curves were lifted to, km/h.
+    pub target_speed_kmh: f64,
+    /// Its tight curves, as they are and as the changes leave them.
+    pub curves: Vec<CurveFix>,
+    /// The corner points moved.
+    pub moves: Vec<CornerMove>,
+    /// The corner points whose radius changes.
+    pub radius_changes: Vec<RadiusChange>,
+    /// Other curves of the track that come out tighter than they were (none when the search could help it):
+    /// look at them before applying.
+    pub tighter: Vec<CurveFix>,
+    /// All the track's corner points after the changes, for change_rail_track (it replaces them all); none
+    /// when nothing would change.
+    pub corners: Option<Vec<CornerOut>>,
+}
+
+/// The search's answer.
+#[derive(Debug, Clone, Serialize)]
+pub struct CornerMoves {
+    /// The tracks with a tight curve, at most [`MAX_TRACKS`], each with what would lift it.
+    pub tracks: Vec<TrackCornerMoves>,
+    /// Tracks asked for that could not be looked at, with why.
+    pub skipped: Vec<(u32, String)>,
+    /// More tracks have tight curves than one answer holds: ask again for these.
+    pub more_tracks: Vec<u32>,
+}
+
+/// One track's polygon as the search changes it.
+#[derive(Clone)]
+struct State {
+    verts: Vec<P2>,
+    radii: Vec<Option<f64>>,
+    /// Each corner's curve before the squeeze; None for the ends and straight corners.
+    info: Vec<Option<VertexInfo>>,
+    /// Corners that turn too sharply for a curve.
+    sharp: Vec<bool>,
+}
+
+impl Design {
+    /// Purpose: propose corner moves of at most `max_move_m` (and radius changes) that lift the tight curves
+    /// of the tracks asked for (or of every track, or of those with a tight curve in the box) to the target
+    /// speed, without making any other curve of the track tighter.
+    /// Output: for each track with a tight curve, the curves before and after, the moves, and the track's
+    /// corner points as change_rail_track takes them. Nothing is changed.
+    pub fn corner_moves(&self, ask: &CornerMoveAsk) -> CornerMoves {
+        let max_move = ask
+            .max_move_m
+            .filter(|m| m.is_finite())
+            .unwrap_or(DEFAULT_MAX_MOVE_M)
+            .clamp(0.0, MAX_MOVE_M);
+        let mut out = CornerMoves {
+            tracks: Vec::new(),
+            skipped: Vec::new(),
+            more_tracks: Vec::new(),
+        };
+        let ids: Vec<u32> = match &ask.tracks {
+            Some(ids) => ids.clone(),
+            None => self.tracks.iter().map(|g| g.id).collect(),
+        };
+        for id in ids {
+            match self.track_corner_moves(id, ask, max_move) {
+                Ok(None) => {}
+                Ok(Some(r)) if out.tracks.len() < MAX_TRACKS => out.tracks.push(r),
+                Ok(Some(r)) => out.more_tracks.push(r.track),
+                Err(why) if ask.tracks.is_some() => out.skipped.push((id, why)),
+                Err(_) => {}
+            }
+        }
+        out
+    }
+
+    /// Purpose: [`Design::corner_moves`] for one track. Output: None when it has no tight curve (in the box);
+    /// Err with why when it cannot be looked at.
+    fn track_corner_moves(
+        &self,
+        id: u32,
+        ask: &CornerMoveAsk,
+        max_move: f64,
+    ) -> Result<Option<TrackCornerMoves>, String> {
+        let t = self
+            .network
+            .track(id)
+            .ok_or_else(|| format!("track {id} is not in the railway"))?;
+        let g = self
+            .track(id)
+            .ok_or_else(|| format!("track {id} is not built (its start joins nothing that is)"))?;
+        if t.usage == TrackUse::Storage {
+            return Err(format!(
+                "track {id} is a storage track: its curves follow its turnouts, not a speed"
+            ));
+        }
+        let mode = self.track_modes.get(&id).copied().unwrap_or(self.mode);
+        let p = self.modes.get(&mode).unwrap_or(&self.params);
+        let embedded = match t.bed {
+            Bed::Embedded => true,
+            Bed::Ballast => false,
+            Bed::Auto => mode.street_running(),
+        };
+        let storage_radius = defaults()
+            .switch(&p.default_turnout)
+            .and_then(|s| s.radius_m)
+            .unwrap_or(p.min_radius_m);
+        let inp = FitInput {
+            track: t,
+            start: g.start,
+            end: g.end,
+            params: p,
+            storage_radius,
+            embedded,
+            keep_clear: &[],
+            street_half_width: &[],
+        };
+        let (target_speed, target) =
+            match ask.target_speed_kmh.filter(|v| v.is_finite() && *v > 0.0) {
+                Some(v) => {
+                    let v = v.min(p.design_speed_kmh);
+                    (v, radius_for_speed(v, p, embedded))
+                }
+                None => {
+                    let r = min_radius(&inp);
+                    (curve_speed(r, p, embedded).speed_kmh, r)
+                }
+            };
+        let n = g.verts.len();
+        if n < 3 {
+            return Ok(None);
+        }
+        let radius_of = |i: usize, t: &Track| match g.kinds[i] {
+            VertexKind::Pi => g.pi_of[i]
+                .and_then(|j| t.points.get(j))
+                .and_then(|q| q.radius_m),
+            VertexKind::LeadStart => t.radius_start_m,
+            VertexKind::LeadEnd => t.radius_end_m,
+            _ => None,
+        };
+        let pis = &g.pi_of;
+        let base = state(
+            &inp,
+            g.verts.clone(),
+            (0..n).map(|i| radius_of(i, t)).collect(),
+            pis,
+        );
+        let base_r = fitted(&base);
+        let inside = |q: P2| match ask.area {
+            None => true,
+            Some([w, s, e, nn]) => {
+                let [lon, lat] = self.proj.to_lonlat(q);
+                lon >= w && lon <= e && lat >= s && lat <= nn
+            }
+        };
+        let targets: Vec<usize> = (1..n - 1)
+            .filter(|&i| g.kinds[i] == VertexKind::Pi && g.pi_of[i].is_some())
+            .filter(|&i| base.sharp[i] || base_r[i].is_some_and(|r| r < target * MARGIN))
+            .filter(|&i| inside(g.verts[i]))
+            .collect();
+        if targets.is_empty() {
+            return Ok(None);
+        }
+        let judge = Judge {
+            target,
+            targets: &targets,
+            base_r: &base_r,
+            base_sharp: &base.sharp,
+            origin: &g.verts,
+            base_radii: &base.radii,
+        };
+        let mut s = base.clone();
+        // A corner whose own radius is below the target asks for a tighter curve than it needs.
+        for &i in &targets {
+            if s.radii[i].is_some_and(|r| r < target) {
+                let mut c = s.clone();
+                c.radii[i] = Some(target.ceil());
+                refit(&inp, &mut c, pis, i, i);
+                if judge.score(&c, 0, n - 1) <= judge.score(&s, 0, n - 1) {
+                    s = c;
+                }
+            }
+        }
+        let movable = |i: usize| g.kinds[i] == VertexKind::Pi && g.pi_of[i].is_some();
+        for &i in &targets {
+            for _ in 0..ROUNDS {
+                if reaches(&s, i, target) {
+                    break;
+                }
+                let (lo, hi) = (i.saturating_sub(WINDOW + 1), (i + WINDOW + 1).min(n - 1));
+                let now = judge.score(&s, lo, hi);
+                let mut best: Option<(f64, State)> = None;
+                let mut consider = |c: State| {
+                    let v = judge.score(&c, lo, hi);
+                    if v < now - 1e-9 && best.as_ref().is_none_or(|(b, _)| v < *b) {
+                        best = Some((v, c));
+                    }
+                };
+                for v in i.saturating_sub(1)..=(i + 1).min(n - 2) {
+                    if !movable(v) {
+                        continue;
+                    }
+                    // A neighbour asking for more than the target radius can give some of its room.
+                    if v != i && s.radii[v].unwrap_or(p.recommended_radius_m) > target.ceil() {
+                        let mut c = s.clone();
+                        c.radii[v] = Some(target.ceil());
+                        refit(&inp, &mut c, pis, v, v);
+                        consider(c);
+                    }
+                    for k in 0..DIRECTIONS {
+                        let dir = P2::dir(k as f64 * std::f64::consts::TAU / DIRECTIONS as f64);
+                        for share in REACH {
+                            let to = g.verts[v].add(dir.mul(share * max_move));
+                            if to.dist(s.verts[v]) < 0.01 {
+                                continue;
+                            }
+                            let mut c = s.clone();
+                            c.verts[v] = to;
+                            refit(&inp, &mut c, pis, v.saturating_sub(1), v + 1);
+                            consider(c);
+                        }
+                    }
+                }
+                match best {
+                    Some((_, c)) => s = c,
+                    None => break,
+                }
+            }
+        }
+        // Each move as short as it can be for the same score: the directions and distances tried are coarse.
+        let whole = |c: &State| judge.score(c, 0, n - 1);
+        for i in 1..n - 1 {
+            if s.verts[i].dist(g.verts[i]) < 0.01 {
+                continue;
+            }
+            let (from, to) = (g.verts[i], s.verts[i]);
+            let (mut lo, mut hi) = (0.0, 1.0);
+            let at = |f: f64| {
+                let mut c = s.clone();
+                c.verts[i] = from.add(to.sub(from).mul(f));
+                refit(&inp, &mut c, pis, i - 1, i + 1);
+                c
+            };
+            let now = whole(&s) + 1e-9;
+            for _ in 0..12 {
+                let m = (lo + hi) / 2.0;
+                if whole(&at(m)) <= now {
+                    hi = m;
+                } else {
+                    lo = m;
+                }
+            }
+            if hi < 1.0 {
+                s = at(hi);
+            }
+        }
+        Ok(Some(self.answer(
+            t,
+            g,
+            &inp,
+            target_speed,
+            target,
+            &targets,
+            &base,
+            &s,
+        )))
+    }
+
+    /// Purpose: the search's result for one track, from a full fit of the track with the changes (so the
+    /// curves after are the engine's own, leads and all).
+    #[allow(clippy::too_many_arguments)]
+    fn answer(
+        &self,
+        t: &Track,
+        g: &TrackGeo,
+        inp: &FitInput,
+        target_speed: f64,
+        target: f64,
+        targets: &[usize],
+        base: &State,
+        s: &State,
+    ) -> TrackCornerMoves {
+        let ll = |q: P2| {
+            let [lon, lat] = self.proj.to_lonlat(q);
+            [round7(lon), round7(lat)]
+        };
+        let mut changed = t.clone();
+        let mut moves = Vec::new();
+        let mut radius_changes = Vec::new();
+        for i in 0..g.verts.len() {
+            let Some(j) = g.pi_of[i].filter(|_| g.kinds[i] == VertexKind::Pi) else {
+                continue;
+            };
+            let Some(q) = changed.points.get_mut(j) else {
+                continue;
+            };
+            let moved = s.verts[i].dist(g.verts[i]);
+            if moved >= 0.01 {
+                q.x = s.verts[i].x;
+                q.y = s.verts[i].y;
+                moves.push(CornerMove {
+                    corner: j,
+                    from: ll(g.verts[i]),
+                    to: ll(s.verts[i]),
+                    moved_m: round2(moved),
+                });
+            }
+            if s.radii[i] != base.radii[i] {
+                if let Some(to) = s.radii[i] {
+                    q.radius_m = Some(to);
+                    radius_changes.push(RadiusChange {
+                        corner: j,
+                        from: base.radii[i],
+                        to,
+                    });
+                }
+            }
+        }
+        let after = fit(&FitInput {
+            track: &changed,
+            ..*inp
+        });
+        fn curve_at(geo: &TrackGeo, j: usize) -> Option<&Curve> {
+            geo.curves
+                .iter()
+                .find(|c| c.pi == Some(j) && c.kind == VertexKind::Pi)
+        }
+        let new_at = |j: usize| P2::new(changed.points[j].x, changed.points[j].y);
+        let sharp_after = |j: usize| {
+            after.issues.iter().any(|x| {
+                x.msg.key == "rail.alignment.turn_too_sharp"
+                    && x.at.is_some_and(|q| q.dist(new_at(j)) < 0.5)
+            })
+        };
+        let fix = |j: usize, at: P2| {
+            let now = curve_at(g, j);
+            let then = curve_at(&after, j);
+            CurveFix {
+                corner: j,
+                lonlat: ll(at),
+                target_radius_m: round2(target),
+                radius_m: now.map(|c| round2(c.radius)),
+                speed_kmh: now.map(|c| c.speed_kmh),
+                squeezed: now.is_some_and(|c| c.radius < c.nominal_radius * 0.999),
+                new_radius_m: then.map(|c| round2(c.radius)),
+                new_speed_kmh: then.map(|c| c.speed_kmh),
+                // No curve after the changes: the track runs straight on there, unless it turns too sharply.
+                reached: match then {
+                    Some(c) => c.radius >= target * MARGIN,
+                    None => !sharp_after(j),
+                },
+            }
+        };
+        let curves: Vec<CurveFix> = targets
+            .iter()
+            .filter_map(|&i| g.pi_of[i].map(|j| fix(j, g.verts[i])))
+            .collect();
+        let tighter: Vec<CurveFix> = (0..t.points.len())
+            .filter(|j| !curves.iter().any(|c| c.corner == *j))
+            .filter_map(|j| {
+                let then = curve_at(&after, j)?;
+                let was = curve_at(g, j).map_or(f64::INFINITY, |c| c.radius);
+                (then.radius < was.min(target) * MARGIN).then(|| {
+                    let at = g
+                        .pi_of
+                        .iter()
+                        .position(|x| *x == Some(j))
+                        .map_or(P2::new(t.points[j].x, t.points[j].y), |i| g.verts[i]);
+                    fix(j, at)
+                })
+            })
+            .collect();
+        let corners = (!moves.is_empty() || !radius_changes.is_empty()).then(|| {
+            changed
+                .points
+                .iter()
+                .map(|q| CornerOut {
+                    lonlat: ll(P2::new(q.x, q.y)),
+                    radius_m: q.radius_m,
+                    transition_m: q.transition_m,
+                    level: q.level,
+                })
+                .collect()
+        });
+        TrackCornerMoves {
+            track: t.id,
+            target_speed_kmh: target_speed,
+            curves,
+            moves,
+            radius_changes,
+            tighter,
+            corners,
+        }
+    }
+}
+
+/// How the search scores a track's polygon: the shortfall of its tight curves below the target radius, far
+/// more for any other curve made tighter than it was, and a little for each metre moved and radius changed.
+struct Judge<'a> {
+    target: f64,
+    targets: &'a [usize],
+    /// Each corner's fitted radius before any change.
+    base_r: &'a [Option<f64>],
+    base_sharp: &'a [bool],
+    origin: &'a [P2],
+    base_radii: &'a [Option<f64>],
+}
+
+impl Judge<'_> {
+    /// Purpose: the score of corners `lo..=hi` of `s` (lower is better), squeezed within that stretch.
+    fn score(&self, s: &State, lo: usize, hi: usize) -> f64 {
+        let mut info: Vec<Option<VertexInfo>> = s.info[lo..=hi].to_vec();
+        squeeze(&mut info, &s.verts[lo..=hi]);
+        let mut cost = 0.0;
+        for (k, v) in info.iter().enumerate() {
+            let i = lo + k;
+            let target = self.targets.contains(&i);
+            if s.sharp[i] {
+                cost += if target || self.base_sharp[i] {
+                    1.0
+                } else {
+                    COST_WORSE
+                };
+            }
+            if let Some(v) = v {
+                let r = v.radius * v.k;
+                if target {
+                    cost += ((self.target - r) / self.target).max(0.0);
+                } else {
+                    let was = self.base_r[i].unwrap_or(f64::INFINITY).min(self.target);
+                    cost += COST_WORSE * ((was - r) / self.target).max(0.0);
+                }
+            }
+            cost += COST_PER_M * s.verts[i].dist(self.origin[i]);
+            if s.radii[i] != self.base_radii[i] {
+                cost += COST_RADIUS;
+            }
+        }
+        cost
+    }
+}
+
+/// Purpose: a polygon with each corner's curve fitted (before the squeeze).
+fn state(inp: &FitInput, verts: Vec<P2>, radii: Vec<Option<f64>>, pis: &[Option<usize>]) -> State {
+    let n = verts.len();
+    let mut s = State {
+        verts,
+        radii,
+        info: (0..n).map(|_| None).collect(),
+        sharp: vec![false; n],
+    };
+    refit(inp, &mut s, pis, 1, n.saturating_sub(2));
+    s
+}
+
+/// Purpose: fit the curves of corners `from..=to` again (each from 1 to the last corner but one). `pis`: each
+/// corner's planner's point, whose own transitions it keeps (the search changes no transition).
+fn refit(inp: &FitInput, s: &mut State, pis: &[Option<usize>], from: usize, to: usize) {
+    let n = s.verts.len();
+    for i in from.max(1)..=to.min(n.saturating_sub(2)) {
+        let (info, sharp) = match vertex_fit(inp, &s.verts, &s.radii, pis, i) {
+            VertexFit::Straight => (None, false),
+            VertexFit::TooSharp => (None, true),
+            VertexFit::Curve(v) => (Some(v), false),
+        };
+        s.info[i] = info;
+        s.sharp[i] = sharp;
+    }
+}
+
+/// Purpose: each corner's radius after the squeeze; None for straight corners and the ends.
+fn fitted(s: &State) -> Vec<Option<f64>> {
+    let mut info = s.info.clone();
+    squeeze(&mut info, &s.verts);
+    info.iter()
+        .map(|v| v.as_ref().map(|v| v.radius * v.k))
+        .collect()
+}
+
+/// Purpose: whether corner `i` of `s` reaches the target radius once the whole polygon is squeezed.
+fn reaches(s: &State, i: usize, target: f64) -> bool {
+    !s.sharp[i] && fitted(s)[i].is_some_and(|r| r >= target * MARGIN)
+}
+
+fn round2(v: f64) -> f64 {
+    (v * 100.0).round() / 100.0
+}
+
+fn round7(v: f64) -> f64 {
+    (v * 1e7).round() / 1e7
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::design::build;
+    use crate::model::{Anchor, Network, Pi, Power};
+    use crate::params::RailMode;
+
+    /// A regional railway track from (0, 0) to `end` bending at `points` (local metres).
+    fn track(id: u32, end: (f64, f64), points: &[(f64, f64)]) -> Track {
+        Track {
+            id,
+            name: String::new(),
+            start: Anchor::Free {
+                x: 0.0,
+                y: 0.0,
+                level: None,
+            },
+            end: Some(Anchor::Free {
+                x: end.0,
+                y: end.1,
+                level: None,
+            }),
+            points: points
+                .iter()
+                .map(|&(x, y)| Pi {
+                    x,
+                    y,
+                    radius_m: None,
+                    transition_m: None,
+                    level: None,
+                })
+                .collect(),
+            tracks: 1,
+            level: Level::Street,
+            power: Power::Auto,
+            usage: TrackUse::Running,
+            bed: Bed::Auto,
+            tunnel: Default::default(),
+            structure: Default::default(),
+            lead_start_m: 30.0,
+            lead_end_m: 30.0,
+            radius_start_m: None,
+            radius_end_m: None,
+            station_curve_start_m: None,
+            station_curve_end_m: None,
+            directions: vec![],
+            mode: None,
+            storage_role: None,
+            renews_existing: false,
+            osm_ways: Vec::new(),
+            existing_track: None,
+            osm_source: None,
+            single: Vec::new(),
+            design_profile: None,
+            structures: Vec::new(),
+        }
+    }
+
+    fn net(t: Track) -> Network {
+        let mut net = Network::new(RailMode::RegionalRail, [36.3, 33.5]);
+        net.tracks.push(t);
+        net
+    }
+
+    /// A reverse curve whose two bends of 20° stand 160 m apart: each curve is squeezed to about 360 m.
+    fn squeezed() -> Network {
+        net(track(1, (3000.0, 54.6), &[(1000.0, 0.0), (1150.0, 54.6)]))
+    }
+
+    /// The track's corner points as the answer gives them, back in the drawing.
+    fn applied(net: &Network, d: &Design, r: &TrackCornerMoves) -> Network {
+        let mut net = net.clone();
+        let t = net
+            .tracks
+            .iter_mut()
+            .find(|t| t.id == r.track)
+            .expect("the track");
+        t.points = r
+            .corners
+            .as_ref()
+            .expect("changes")
+            .iter()
+            .map(|c| {
+                let q = d.proj.to_xy(c.lonlat[0], c.lonlat[1]);
+                Pi {
+                    x: q.x,
+                    y: q.y,
+                    radius_m: c.radius_m,
+                    transition_m: c.transition_m,
+                    level: c.level,
+                }
+            })
+            .collect();
+        net
+    }
+
+    fn tight_curve_errors(d: &Design) -> usize {
+        d.issues
+            .iter()
+            .filter(|i| i.msg.key.starts_with("rail.alignment.radius_below_minimum"))
+            .count()
+    }
+
+    #[test]
+    fn a_squeezed_reverse_curve_is_lifted_by_moves_within_the_limit() {
+        let net = squeezed();
+        let d = build(&net, None);
+        assert_eq!(tight_curve_errors(&d), 2);
+        let r = d.corner_moves(&CornerMoveAsk::default());
+        assert_eq!(r.tracks.len(), 1);
+        let t = &r.tracks[0];
+        assert_eq!(t.curves.len(), 2);
+        assert!(t
+            .curves
+            .iter()
+            .all(|c| c.squeezed && c.radius_m.unwrap() < 600.0));
+        assert!(
+            t.curves
+                .iter()
+                .all(|c| c.reached && c.new_radius_m.unwrap() >= 597.0),
+            "{t:?}"
+        );
+        assert!(!t.moves.is_empty());
+        assert!(t
+            .moves
+            .iter()
+            .all(|m| m.moved_m <= DEFAULT_MAX_MOVE_M + 0.01));
+        assert!(t.tighter.is_empty());
+        // Saved as change_rail_track would save it, the railway has no tight curve left.
+        let after = build(&applied(&net, &d, t), None);
+        assert_eq!(tight_curve_errors(&after), 0, "{:?}", after.issues);
+    }
+
+    #[test]
+    fn moves_are_no_longer_than_they_need_to_be() {
+        let d = build(&squeezed(), None);
+        let short = d.corner_moves(&CornerMoveAsk::default());
+        let long = d.corner_moves(&CornerMoveAsk {
+            max_move_m: Some(150.0),
+            ..Default::default()
+        });
+        let total = |r: &CornerMoves| r.tracks[0].moves.iter().map(|m| m.moved_m).sum::<f64>();
+        assert!(long.tracks[0].curves.iter().all(|c| c.reached));
+        assert!(
+            total(&long) <= total(&short) * 1.5,
+            "{} vs {}",
+            total(&long),
+            total(&short)
+        );
+    }
+
+    #[test]
+    fn without_room_to_move_nothing_is_proposed_and_the_curves_stay_short() {
+        let d = build(&squeezed(), None);
+        let r = d.corner_moves(&CornerMoveAsk {
+            max_move_m: Some(0.0),
+            ..Default::default()
+        });
+        let t = &r.tracks[0];
+        assert!(t.moves.is_empty() && t.radius_changes.is_empty() && t.corners.is_none());
+        assert!(t.curves.iter().all(|c| !c.reached));
+    }
+
+    #[test]
+    fn a_faster_target_asks_for_a_larger_radius_and_says_when_it_is_not_reached() {
+        let d = build(&squeezed(), None);
+        let r = d.corner_moves(&CornerMoveAsk {
+            target_speed_kmh: Some(160.0),
+            ..Default::default()
+        });
+        let t = &r.tracks[0];
+        assert_eq!(t.target_speed_kmh, 160.0);
+        for c in &t.curves {
+            assert!((c.target_radius_m - 11.8 * 160.0 * 160.0 / 290.0).abs() < 0.1);
+            assert_eq!(
+                c.reached,
+                c.new_radius_m
+                    .is_some_and(|r| r >= c.target_radius_m * MARGIN)
+            );
+        }
+        // Above the design speed the target is the design speed.
+        let r = d.corner_moves(&CornerMoveAsk {
+            target_speed_kmh: Some(300.0),
+            ..Default::default()
+        });
+        assert_eq!(r.tracks[0].target_speed_kmh, 160.0);
+    }
+
+    #[test]
+    fn a_track_without_tight_curves_or_curves_outside_the_box_gives_nothing() {
+        let d = build(&net(track(1, (3000.0, 500.0), &[(1500.0, 0.0)])), None);
+        assert!(d.corner_moves(&CornerMoveAsk::default()).tracks.is_empty());
+        let d = build(&squeezed(), None);
+        let away = CornerMoveAsk {
+            area: Some([36.0, 33.0, 36.1, 33.1]),
+            ..Default::default()
+        };
+        assert!(d.corner_moves(&away).tracks.is_empty());
+        let around = CornerMoveAsk {
+            area: Some([36.31, 33.49, 36.32, 33.51]),
+            ..Default::default()
+        };
+        assert_eq!(d.corner_moves(&around).tracks.len(), 1);
+    }
+
+    #[test]
+    fn a_corner_asking_for_too_small_a_radius_gets_the_target_radius() {
+        let mut t = track(1, (3000.0, 800.0), &[(1500.0, 0.0)]);
+        t.points[0].radius_m = Some(300.0);
+        let net = net(t);
+        let d = build(&net, None);
+        let r = d.corner_moves(&CornerMoveAsk::default());
+        let t = &r.tracks[0];
+        assert_eq!(t.radius_changes.len(), 1);
+        assert_eq!(t.radius_changes[0].from, Some(300.0));
+        assert_eq!(t.radius_changes[0].to, 600.0);
+        assert!(t.moves.is_empty());
+        assert!(t.curves[0].reached && !t.curves[0].squeezed);
+        assert_eq!(tight_curve_errors(&build(&applied(&net, &d, t), None)), 0);
+    }
+
+    #[test]
+    fn a_storage_track_or_an_unknown_one_asked_for_is_skipped_with_why() {
+        let mut t = track(1, (3000.0, 54.6), &[(1000.0, 0.0), (1150.0, 54.6)]);
+        t.usage = TrackUse::Storage;
+        let d = build(&net(t), None);
+        let r = d.corner_moves(&CornerMoveAsk {
+            tracks: Some(vec![1, 9]),
+            ..Default::default()
+        });
+        assert!(r.tracks.is_empty());
+        assert_eq!(r.skipped.len(), 2);
+        assert!(r.skipped[0].1.contains("storage"));
+        assert!(r.skipped[1].1.contains("not in the railway"));
+    }
+
+    #[test]
+    fn a_kink_too_sharp_for_any_curve_is_reported_without_a_radius() {
+        let d = build(
+            &net(track(1, (0.0, 400.0), &[(1000.0, 0.0), (900.0, 60.0)])),
+            None,
+        );
+        let r = d.corner_moves(&CornerMoveAsk::default());
+        let c = r.tracks[0]
+            .curves
+            .iter()
+            .find(|c| c.corner == 0)
+            .expect("the kink");
+        assert!(c.radius_m.is_none() && !c.reached);
+    }
+
+    #[test]
+    #[ignore]
+    fn timing_of_a_long_zigzag() {
+        let pts: Vec<(f64, f64)> = (1..400)
+            .map(|k| (k as f64 * 200.0, if k % 2 == 0 { 0.0 } else { 40.0 }))
+            .collect();
+        let d = build(&net(track(1, (80_000.0, 0.0), &pts)), None);
+        let t0 = std::time::Instant::now();
+        let r = d.corner_moves(&CornerMoveAsk::default());
+        let t = &r.tracks[0];
+        eprintln!(
+            "{} curves, {} reached, {} moves in {:?}",
+            t.curves.len(),
+            t.curves.iter().filter(|c| c.reached).count(),
+            t.moves.len(),
+            t0.elapsed()
+        );
+    }
+}

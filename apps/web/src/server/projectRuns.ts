@@ -98,5 +98,8 @@ export {
 export { fitReportBuilt } from "./runs/fit";
 export type { FitReport } from "../features/fit/report";
 
+/** Corner moves that lift the railway's tight curves, for an agent (`railCornerMoves.ts`). */
+export { type CornerMovesAsk, type CornerMovesDone, railwayCornerMoves } from "./railCornerMoves";
+
 /** The project's scenarios for an agent: list, create and rename them (`scenarioEdit.ts`). */
 export { scenarioEdit } from "./scenarioEdit";

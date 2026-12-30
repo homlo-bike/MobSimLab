@@ -1093,7 +1093,61 @@ export interface RailEngine {
    * alignments. Absent from older engines.
    */
   readLandXml?(xml: string, origin: LonLat | null): LandXmlImport;
+  /**
+   * Corner moves (and radius changes) that lift the last build's tight curves to a target speed, without making
+   * another curve tighter; nothing is changed. Throws before a build. Absent from older engines.
+   */
+  cornerMoves?(ask: CornerMoveAsk): CornerMoves;
   dispose(): void;
+}
+
+/** What to look for with `RailEngine.cornerMoves` (crates/rail-design `design::CornerMoveAsk`). */
+export interface CornerMoveAsk {
+  /** The tracks to look at; absent: every track (with `area`, those with a tight curve in it). */
+  tracks?: number[];
+  /** Only curves at corner points inside this box, [west, south, east, north] in degrees. */
+  area?: [number, number, number, number];
+  /** Farthest a corner point may move, m (default 50). */
+  max_move_m?: number;
+  /** The speed the curves should allow, km/h; absent: the speed each track is checked against. */
+  target_speed_kmh?: number;
+}
+
+/** A tight curve as it is and as the proposed changes leave it. */
+export interface CornerCurveFix {
+  /** Its corner point, from 0. */
+  corner: number;
+  lonlat: LonLat;
+  target_radius_m: number;
+  radius_m: number | null;
+  speed_kmh: number | null;
+  squeezed: boolean;
+  new_radius_m: number | null;
+  new_speed_kmh: number | null;
+  reached: boolean;
+}
+
+/** What `RailEngine.cornerMoves` proposes for one track. */
+export interface TrackCornerMoves {
+  track: number;
+  target_speed_kmh: number;
+  curves: CornerCurveFix[];
+  moves: { corner: number; from: LonLat; to: LonLat; moved_m: number }[];
+  radius_changes: { corner: number; from: number | null; to: number }[];
+  /** Other curves of the track that come out tighter than they were. */
+  tighter: CornerCurveFix[];
+  /** All the track's corner points after the changes, as change_rail_track takes them; null when none change. */
+  corners:
+    { lonlat: LonLat; radius_m: number | null; transition_m: number | null; level: Level | null }[] | null;
+}
+
+/** What `RailEngine.cornerMoves` gives. */
+export interface CornerMoves {
+  tracks: TrackCornerMoves[];
+  /** Tracks asked for that could not be looked at: [id, why]. */
+  skipped: [number, string][];
+  /** More tracks have tight curves than one answer holds. */
+  more_tracks: number[];
 }
 
 /** A track read from a LandXML file (`RailEngine.readLandXml`): ends and curve points in local metres. */
