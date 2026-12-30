@@ -75,6 +75,7 @@ export function useRailDrawingChecks(props: Props) {
           deleteTrack: t("fix.deleteTrack"),
           selectTrack: t("fix.selectTrack"),
           removeExtraPoints: t("fix.removeExtraPoints"),
+          tidyPoints: (count, distance) => t("fix.tidyPoints", { count, distance }),
           addChangeover: t("fix.addChangeover"),
           matchLevel: t("fix.matchLevel"),
           deleteChangeover: t("fix.deleteChangeover"),

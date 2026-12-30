@@ -24,6 +24,7 @@ export const workspaceUiFr = {
   "fix.deleteTrack": "Supprimer la voie",
   "fix.selectTrack": "Sélectionner la voie",
   "fix.removeExtraPoints": "Supprimer les points en trop",
+  "fix.tidyPoints": "Épurer les points de la voie : en retirer {count}, à {distance} au plus",
   "fix.addChangeover": "Ajouter un point de changement de système",
   "fix.matchLevel": "Aligner sur le niveau joint",
   "fix.deleteChangeover": "Supprimer le point de changement de système",

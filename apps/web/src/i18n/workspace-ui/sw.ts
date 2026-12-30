@@ -23,6 +23,7 @@ export const workspaceUiSw = {
   "fix.deleteTrack": "Futa reli",
   "fix.selectTrack": "Chagua reli",
   "fix.removeExtraPoints": "Ondoa nukta za ziada",
+  "fix.tidyPoints": "Panga vituo vya njia: ondoa {count}, umbali usiozidi {distance}",
   "fix.addChangeover": "Ongeza nukta ya kubadilisha mfumo",
   "fix.matchLevel": "Linganisha na kiwango kilichounganishwa",
   "fix.deleteChangeover": "Futa nukta ya kubadilisha mfumo",

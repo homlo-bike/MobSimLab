@@ -24,6 +24,7 @@ export const workspaceUiRu = {
   "fix.deleteTrack": "Удалить путь",
   "fix.selectTrack": "Выбрать путь",
   "fix.removeExtraPoints": "Убрать лишние точки",
+  "fix.tidyPoints": "Упростить точки пути: убрать {count}, отклонение не более {distance}",
   "fix.addChangeover": "Добавить точку смены системы",
   "fix.matchLevel": "Выровнять по уровню стыка",
   "fix.deleteChangeover": "Удалить точку смены системы",

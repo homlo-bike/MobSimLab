@@ -24,6 +24,7 @@ export const workspaceUiPl = {
   "fix.deleteTrack": "Usuń tor",
   "fix.selectTrack": "Zaznacz tor",
   "fix.removeExtraPoints": "Usuń zbędne punkty",
+  "fix.tidyPoints": "Uporządkuj punkty toru: usuń {count}, najwyżej {distance} odchylenia",
   "fix.addChangeover": "Dodaj punkt zmiany systemu",
   "fix.matchLevel": "Dopasuj poziom połączenia",
   "fix.deleteChangeover": "Usuń punkt zmiany systemu",

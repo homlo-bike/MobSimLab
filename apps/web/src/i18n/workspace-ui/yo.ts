@@ -23,6 +23,7 @@ export const workspaceUiYo = {
   "fix.deleteTrack": "Pa ojú irin rẹ́",
   "fix.selectTrack": "Yan ojú irin",
   "fix.removeExtraPoints": "Yọ àwọn àmì tó pọ̀ jù kúrò",
+  "fix.tidyPoints": "Ṣe ètò àwọn ojú àmì ojú irin: yọ {count} kúrò, kò ju {distance} lọ",
   "fix.addChangeover": "Fi àmì ìyípadà ètò kún un",
   "fix.matchLevel": "Mú ìpele bá èyí tí a so mọ́ mu",
   "fix.deleteChangeover": "Pa àmì ìyípadà ètò rẹ́",

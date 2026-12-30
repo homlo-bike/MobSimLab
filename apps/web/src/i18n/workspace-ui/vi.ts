@@ -24,6 +24,7 @@ export const workspaceUiVi = {
   "fix.deleteTrack": "Xóa đường ray",
   "fix.selectTrack": "Chọn đường ray",
   "fix.removeExtraPoints": "Bỏ điểm thừa",
+  "fix.tidyPoints": "Làm gọn các điểm của đường: bỏ {count}, lệch tối đa {distance}",
   "fix.addChangeover": "Thêm điểm chuyển hệ thống",
   "fix.matchLevel": "Khớp cao độ chỗ nối",
   "fix.deleteChangeover": "Xóa điểm chuyển hệ thống",

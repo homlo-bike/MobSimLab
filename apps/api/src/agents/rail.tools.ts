@@ -430,6 +430,14 @@ const changeTrackArgs = {
       "where the track starts at a station: join these station tracks of the same station end instead, numbered from 1 (one for a single track, two adjacent ones for a double track)",
     ),
   end_station_tracks: stationTracks.optional().describe("the same where the track ends at a station"),
+  tidy_m: z
+    .number()
+    .min(1)
+    .max(50)
+    .optional()
+    .describe(
+      "tidy the track's corner points (after via or corners): drop those that lie within this many metres (20 is a good start) of the line through the points kept, so curves fitted round the rest have room; the ends, corners with their own radius or transition and level changes stay",
+    ),
   ...trackFields,
 };
 const addSwitchArgs = {
@@ -1314,6 +1322,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "the curve radius and level at each corner (corners), the leads and their radii at the ends, the direction " +
         "trains run on each track, its storage role, stretches built as one track, its bridges, viaducts and " +
         "tunnels on stretches (structures, from_m to to_m), and the station tracks its ends join. " +
+        "tidy_m tidies a line drawn with many close points, whose curves are too tight for its speed. " +
         "Owners and Editors.",
       inputSchema: {
         project_id: projectId,

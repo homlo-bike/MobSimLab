@@ -25,6 +25,7 @@ export const workspaceUiIt = {
   "fix.deleteTrack": "Elimina binario",
   "fix.selectTrack": "Seleziona binario",
   "fix.removeExtraPoints": "Rimuovi punti in più",
+  "fix.tidyPoints": "Riordina i punti del binario: togline {count}, al massimo a {distance}",
   "fix.addChangeover": "Aggiungi punto di cambio sistema",
   "fix.matchLevel": "Allinea al livello unito",
   "fix.deleteChangeover": "Elimina punto di cambio sistema",

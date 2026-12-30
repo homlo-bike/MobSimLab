@@ -30,6 +30,7 @@ import {
 } from "../../features/railways/merges";
 import { lineKey, takeOver } from "../../features/railways/takeover";
 import { freeTrackEnds, joinAtFreeEnds, tracksMeetingAt } from "../../features/railways/trackEnds";
+import { MAX_TIDY_M, tidyPoints } from "../../features/railways/tidyPoints";
 import type { Anchor, Pi, Track, Yard } from "../../features/railways/types";
 import type { RailEditAsk, TrackEndAsk } from "../railEdit";
 import {
@@ -327,6 +328,11 @@ export function changeTrackChange(ch: Change, ask: Extract<RailEditAsk, { action
     start,
     end: finish,
   }));
+  if (ask.tidy_m !== undefined) {
+    if (!(ask.tidy_m > 0 && ask.tidy_m <= MAX_TIDY_M))
+      throw new Error(`tidy_m must be more than 0 and at most ${MAX_TIDY_M}`);
+    ch.doc = update(ch.doc, "tracks", ask.track, (t) => ({ ...t, points: tidyPoints(t, ask.tidy_m).points }));
+  }
   ch.made = ask.track;
 }
 

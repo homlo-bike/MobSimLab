@@ -2,6 +2,7 @@ import type { EngineMsg } from "../../i18n/engine";
 import type { CheckFix } from "../../shell/checks";
 import type { Selection } from "./editorState";
 import { addChangeover, kindOf, updateSignal } from "./doc";
+import { TIDY_M, tidyPoints } from "./tidyPoints";
 import type { IssueView, Level, LonLat, Network, Pi, SignalView, StationView, Track } from "./types";
 
 /** How far from a finding's place a track's corner point may be and still be the one it is about, m. */
@@ -21,6 +22,8 @@ export interface FixTexts {
   deleteTrack: string;
   selectTrack: string;
   removeExtraPoints: string;
+  /** "Tidy the track's points: drop {count}, at most {distance} off" */
+  tidyPoints: (count: string, distance: string) => string;
   addChangeover: string;
   matchLevel: string;
   deleteChangeover: string;
@@ -155,6 +158,18 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
           },
         ]
       : [];
+  // A track drawn by hand with many close points: drop those that only add small kinks (at most TIDY_M off).
+  const tidy: CheckFix[] = (() => {
+    if (!track) return [];
+    const t = tidyPoints(track, TIDY_M);
+    if (!t.dropped) return [];
+    return [
+      {
+        label: tx.tidyPoints(String(t.dropped), metres(TIDY_M)),
+        run: () => a.setDoc(withPoints(a.doc, track.id, () => t.points)),
+      },
+    ];
+  })();
   const selectTrack = (id: number): CheckFix => ({
     label: tx.selectTrack,
     run: () => {
@@ -212,7 +227,7 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
   switch (key) {
     case "rail.alignment.radius_below_minimum": {
       const min = metresArg(i.msg, "minimum");
-      return { fixes: min ? setRadius(Math.ceil(min)) : showPoint };
+      return { fixes: [...(min ? setRadius(Math.ceil(min)) : showPoint), ...tidy] };
     }
     case "rail.alignment.radius_below_recommended": {
       const rec = metresArg(i.msg, "recommended");
@@ -239,6 +254,7 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
     }
     case "rail.alignment.radius_below_minimum_squeezed":
     case "rail.alignment.radius_below_minimum_many":
+      return { fixes: [...showPoint, ...tidy] };
     case "rail.alignment.turn_too_sharp":
     case "rail.alignment.ramps_overlap":
     case "rail.alignment.ramp_not_clear":

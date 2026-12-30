@@ -24,6 +24,7 @@ export const workspaceUiKk = {
   "fix.deleteTrack": "Жолды жою",
   "fix.selectTrack": "Жолды таңдау",
   "fix.removeExtraPoints": "Артық нүктелерді алып тастау",
+  "fix.tidyPoints": "Жол нүктелерін реттеу: {count} алып тастау, ең көбі {distance} ауытқу",
   "fix.addChangeover": "Жүйе ауысу нүктесін қосу",
   "fix.matchLevel": "Қосылған деңгейге теңестіру",
   "fix.deleteChangeover": "Жүйе ауысу нүктесін жою",

@@ -24,6 +24,7 @@ export const workspaceUiEs = {
   "fix.deleteTrack": "Eliminar vía",
   "fix.selectTrack": "Seleccionar vía",
   "fix.removeExtraPoints": "Quitar puntos sobrantes",
+  "fix.tidyPoints": "Ordenar los puntos de la vía: quitar {count}, como mucho a {distance}",
   "fix.addChangeover": "Añadir punto de cambio de sistema",
   "fix.matchLevel": "Igualar el nivel unido",
   "fix.deleteChangeover": "Eliminar punto de cambio de sistema",

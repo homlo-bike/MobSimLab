@@ -23,6 +23,7 @@ export const workspaceUiAr = {
   "fix.deleteTrack": "حذف السكة",
   "fix.selectTrack": "تحديد السكة",
   "fix.removeExtraPoints": "إزالة النقاط الزائدة",
+  "fix.tidyPoints": "ترتيب نقاط المسار: حذف {count}، بانحراف لا يزيد على {distance}",
   "fix.addChangeover": "إضافة نقطة تبديل النظام",
   "fix.matchLevel": "مطابقة المستوى المتصل",
   "fix.deleteChangeover": "حذف نقطة تبديل النظام",

@@ -24,6 +24,8 @@ export const workspaceUiUz = {
   "fix.deleteTrack": "Yo‘lni o‘chirish",
   "fix.selectTrack": "Yo‘lni tanlash",
   "fix.removeExtraPoints": "Ortiqcha nuqtalarni olib tashlash",
+  "fix.tidyPoints":
+    "Yoʻl nuqtalarini tartiblash: {count} tasini olib tashlash, koʻpi bilan {distance} siljish",
   "fix.addChangeover": "Tizim almashish nuqtasini qo‘shish",
   "fix.matchLevel": "Ulangan sathga moslash",
   "fix.deleteChangeover": "Tizim almashish nuqtasini o‘chirish",

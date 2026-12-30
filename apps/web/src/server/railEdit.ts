@@ -171,6 +171,8 @@ export type RailEditAsk =
       corners?: CornerAsk[];
       start_station_tracks?: number[];
       end_station_tracks?: number[];
+      /** Drop the corner points within this many metres of the line through the rest (tidyPoints). */
+      tidy_m?: number;
     } & TrackProps)
   | { action: "remove"; id: number }
   | { action: "add_switch"; kind: SwitchKind; near: LonLat; element?: string; side?: 1 | -1; note?: string }

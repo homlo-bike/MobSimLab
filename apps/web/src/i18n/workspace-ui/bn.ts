@@ -23,6 +23,7 @@ export const workspaceUiBn = {
   "fix.deleteTrack": "লাইন মুছুন",
   "fix.selectTrack": "লাইন নির্বাচন",
   "fix.removeExtraPoints": "বাড়তি বিন্দু সরান",
+  "fix.tidyPoints": "ট্র্যাকের বিন্দু গোছান: {count}টি বাদ দিন, সর্বোচ্চ {distance} সরে",
   "fix.addChangeover": "ব্যবস্থা বদলের বিন্দু যোগ করুন",
   "fix.matchLevel": "যুক্ত স্তরের সঙ্গে মেলান",
   "fix.deleteChangeover": "ব্যবস্থা বদলের বিন্দু মুছুন",

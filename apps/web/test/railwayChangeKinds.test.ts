@@ -410,6 +410,16 @@ describe("tracks", () => {
     expect(Math.abs(t.points[0]!.y - 200)).toBeLessThan(5);
   });
 
+  it("change_track tidies a hand-drawn line's close points within tidy_m", async () => {
+    const via = Array.from({ length: 9 }, (_, i) => deg(300 * (i + 1), i % 2 ? 8 : -8));
+    const r = await change(oneTrack(), { action: "change_track", track: 10, via, tidy_m: 20 });
+    const t = r.doc.tracks[0]!;
+    expect(t.points).toHaveLength(2);
+    await expect(change(oneTrack(), { action: "change_track", track: 10, via, tidy_m: 80 })).rejects.toThrow(
+      /tidy_m must be more than 0 and at most 50/,
+    );
+  });
+
   it("change_track changes a track's properties and refuses an unknown track", async () => {
     const r = await change(line2.doc, {
       action: "change_track",
