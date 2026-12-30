@@ -361,7 +361,7 @@ describe("drawings someone else saved", () => {
     await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [1] }));
   });
 
-  it("load once the window is hidden, after a button let go outside it (D8)", async () => {
+  it("count hiding the window as letting go, after a button let go outside it: it loads once shown (D8)", async () => {
     const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
     const h = await open(api);
     fireEvent.pointerDown(window);
@@ -370,8 +370,117 @@ describe("drawings someone else saved", () => {
     await act(async () => {});
     const state = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
     fireEvent(document, new Event("visibilitychange"));
+    await act(async () => {});
+    expect(h.result.current.doc("railway")).toEqual({ stations: [] });
+    // Shown again with no pointerup ever coming: the button counts as let go, and the save loads.
+    state.mockReturnValue("visible");
+    fireEvent(document, new Event("visibilitychange"));
     await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [1] }));
     state.mockRestore();
+  });
+
+  it("load nobody's saves while hidden, and only the latest once it is shown again", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    const state = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    const calls = api.drawings.mock.calls.length;
+    for (let v = 5; v <= 9; v++) {
+      store.railway = drawing("railway", { stations: [v] }, v);
+      act(() => h.result.current.remoteSaved("railway", v, "Agent"));
+    }
+    await act(async () => {});
+    expect(api.drawings.mock.calls.length).toBe(calls);
+    expect(h.result.current.doc("railway")).toEqual({ stations: [] });
+    state.mockReturnValue("visible");
+    fireEvent(document, new Event("visibilitychange"));
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [9] }));
+    expect(api.drawings.mock.calls.length).toBe(calls + 1);
+    state.mockRestore();
+  });
+
+  it("take no edits while catching up on saves made while hidden, so none is refused (code review 30 Dec)", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    const state = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    store.railway = drawing("railway", { stations: ["theirs"] }, 5);
+    act(() => h.result.current.remoteSaved("railway", 5, "Agent"));
+    await act(async () => {});
+    // The catch-up load is slow: the person clicks and edits before it is in.
+    let arrive = () => {};
+    api.drawings.mockImplementationOnce(() => new Promise((ok) => (arrive = () => ok({ ...store }))));
+    state.mockReturnValue("visible");
+    fireEvent(document, new Event("visibilitychange"));
+    expect(h.result.current.catchingUp).toBe(true);
+    const generation = h.result.current.generation("railway");
+    fireEvent.pointerDown(window);
+    act(() => h.result.current.set("railway", { stations: ["mine on the old one"] }));
+    fireEvent.pointerUp(window);
+    expect(h.result.current.doc("railway")).toEqual({ stations: [] });
+    await act(async () => arrive());
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: ["theirs"] }));
+    expect(h.result.current.catchingUp).toBe(false);
+    // The tool opens again from their drawing, and the next edit builds on it.
+    expect(h.result.current.generation("railway")).toBeGreaterThan(generation);
+    vi.useFakeTimers();
+    act(() => h.result.current.set("railway", { stations: ["theirs", "mine"] }));
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(api.saveDrawing).toHaveBeenLastCalledWith("p1", "railway", { stations: ["theirs", "mine"] }, 5);
+    expect(h.result.current.status).toBe("saved");
+    state.mockRestore();
+  });
+
+  it("stop holding edits back once a catch-up load has not answered for 15 s", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    vi.useFakeTimers();
+    const state = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    store.railway = drawing("railway", { stations: ["theirs"] }, 5);
+    act(() => h.result.current.remoteSaved("railway", 5, "Agent"));
+    api.drawings.mockImplementationOnce(() => new Promise(() => {}));
+    state.mockReturnValue("visible");
+    fireEvent(document, new Event("visibilitychange"));
+    expect(h.result.current.catchingUp).toBe(true);
+    await act(() => vi.advanceTimersByTimeAsync(14_000));
+    expect(h.result.current.catchingUp).toBe(true);
+    await act(() => vi.advanceTimersByTimeAsync(1_000));
+    expect(h.result.current.catchingUp).toBe(false);
+    act(() => h.result.current.set("railway", { stations: ["mine"] }));
+    expect(h.result.current.doc("railway")).toEqual({ stations: ["mine"] });
+    state.mockRestore();
+  });
+
+  it("load others' saves at most every 10 s in a window left alone, and at once when the person uses it", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    vi.useFakeTimers();
+    store.railway = drawing("railway", { stations: [5] }, 5);
+    act(() => h.result.current.remoteSaved("railway", 5, "Agent"));
+    await act(() => vi.advanceTimersByTimeAsync(10));
+    expect(h.result.current.doc("railway")).toEqual({ stations: [5] });
+    // A burst of saves right after: none loads until 10 s have passed, then only the latest.
+    const calls = api.drawings.mock.calls.length;
+    for (let v = 6; v <= 8; v++) {
+      store.railway = drawing("railway", { stations: [v] }, v);
+      act(() => h.result.current.remoteSaved("railway", v, "Agent"));
+    }
+    await act(() => vi.advanceTimersByTimeAsync(5000));
+    expect(h.result.current.doc("railway")).toEqual({ stations: [5] });
+    await act(() => vi.advanceTimersByTimeAsync(5000));
+    expect(h.result.current.doc("railway")).toEqual({ stations: [8] });
+    expect(api.drawings.mock.calls.length).toBe(calls + 1);
+    // Another one is waiting; the person moves the mouse: it loads at once, before they can change anything.
+    store.railway = drawing("railway", { stations: [9] }, 9);
+    act(() => h.result.current.remoteSaved("railway", 9, "Agent"));
+    await act(() => vi.advanceTimersByTimeAsync(10));
+    expect(h.result.current.doc("railway")).toEqual({ stations: [8] });
+    fireEvent.pointerMove(window, { buttons: 0 });
+    await act(() => vi.advanceTimersByTimeAsync(10));
+    expect(h.result.current.doc("railway")).toEqual({ stations: [9] });
+    // While they use it, each save loads at once.
+    store.railway = drawing("railway", { stations: [10] }, 10);
+    act(() => h.result.current.remoteSaved("railway", 10, "Agent"));
+    await act(() => vi.advanceTimersByTimeAsync(10));
+    expect(h.result.current.doc("railway")).toEqual({ stations: [10] });
   });
 
   it("drop undo steps of that drawing, so undo never takes back someone else's work", async () => {
