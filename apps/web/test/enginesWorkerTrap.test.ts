@@ -14,7 +14,7 @@ vi.mock("../src/wasm/cargo-bike/cargo_bike_wasm.js", () => ({
     add_osm() {}
     set_street_setups() {}
     build(): number {
-      throw new WebAssembly.RuntimeError("unreachable");
+      throw new WebAssembly.RuntimeError("memory access out of bounds");
     }
     free() {
       routerFree();
@@ -28,6 +28,7 @@ let answers: { id: number; out?: unknown; error?: string }[] = [];
 /** What the worker left to run outside its calls (its timers). */
 let later: (() => void)[] = [];
 const runLater = () => later.forEach((f) => f());
+let logged: ReturnType<typeof vi.spyOn>;
 /** Asks the worker's module, as a message from the page does. */
 let ask: (id: number, method: string, ...args: unknown[]) => void;
 
@@ -35,6 +36,7 @@ beforeEach(async () => {
   vi.resetModules();
   answers = [];
   later = [];
+  logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
   vi.stubGlobal("setTimeout", (f: () => void) => void later.push(f));
   const scope = {
     onmessage: null as ((e: { data: AwayMessage }) => void) | null,
@@ -46,6 +48,7 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
   importGtfs.mockReset();
   routerFree.mockReset();
@@ -54,12 +57,15 @@ afterEach(() => {
 describe("the engines worker after a call that broke its module (code review 30 Dec 2026, M13)", () => {
   it("stops with an error of its own instead of answering later calls from the broken module", async () => {
     importGtfs.mockImplementation(() => {
-      throw new WebAssembly.RuntimeError("unreachable");
+      throw new WebAssembly.RuntimeError("memory access out of bounds");
     });
     ask(1, "gtfs.import", "{}");
     ask(2, "gtfs.export", "{}");
     // Thrown outside the call: the worker's own error, which ends it on the server and in the page.
-    await vi.waitFor(() => expect(runLater).toThrow(/gtfs\.import stopped .*unreachable/));
+    await vi.waitFor(() => expect(runLater).toThrow(/gtfs\.import stopped on an internal error/));
+    // Not read as the server's heap limit (compute.threads.ts); the trap itself is in the log.
+    expect(runLater).not.toThrow(/memory/i);
+    expect(logged).toHaveBeenCalledWith(expect.any(String), expect.any(WebAssembly.RuntimeError));
     expect(answers).toEqual([]);
   });
 
@@ -77,7 +83,7 @@ describe("the engines worker after a call that broke its module (code review 30 
 
   it("does not hide a trap behind the error of freeing a broken router", async () => {
     ask(1, "cargo.route", [], "{}", "{}");
-    await vi.waitFor(() => expect(runLater).toThrow(/cargo\.route stopped .*unreachable/));
+    await vi.waitFor(() => expect(runLater).toThrow(/cargo\.route stopped on an internal error/));
     expect(routerFree).not.toHaveBeenCalled();
   });
 });

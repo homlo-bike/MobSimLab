@@ -105,9 +105,11 @@ async function runOrStop(method: string, a: unknown[]): Promise<unknown> {
     return await run(method, a);
   } catch (e) {
     if (!isTrap(e)) throw e;
-    const why = `${method} stopped on an internal error or ran out of room (${(e as Error).message})`;
+    // The trap itself goes to the log only: the API reads any error that names memory as the thread's heap limit.
+    // eslint-disable-next-line no-console -- a worker's own output; the API container's log keeps it
+    console.error(`${method} broke its WebAssembly module`, e);
     setTimeout(() => {
-      throw new Error(why);
+      throw new Error(`${method} stopped on an internal error or ran out of room`);
     });
     return new Promise(() => {});
   }

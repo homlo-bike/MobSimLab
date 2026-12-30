@@ -96,8 +96,8 @@ pub struct LineSpec {
 }
 
 /// Shortest and longest headway of a service band the planner takes, s: from 30 s (no railway runs trains
-/// closer) to two days (a train a day, whose first and last hours run at twice its headway).
-pub const BAND_HEADWAY_S: [f64; 2] = [30.0, 172_800.0];
+/// closer) to a day (a train a day). The planner's search takes four times as long at twice the headway.
+pub const BAND_HEADWAY_S: [f64; 2] = [30.0, 86_400.0];
 /// The times of a service band lie within this of midnight at the start of the day, s (a week).
 pub const BAND_TIME_S: f64 = 604_800.0;
 /// Most departures of all the lines planned together, each direction counted.
