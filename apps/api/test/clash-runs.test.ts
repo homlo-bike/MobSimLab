@@ -2,11 +2,19 @@ import { describe, expect, it } from "vitest";
 import {
   buildingClashes,
   type ClashItem,
+  MAX_TILES,
   NEAR_M,
   TOUCH_M,
   tilesFor,
+  tooManyPieces,
 } from "../src/street-network/building-clashes";
-import { ClashRuns, ClashStoppedError, clashKey, startClashThread } from "../src/street-network/clash-runs";
+import {
+  ClashRuns,
+  ClashStoppedError,
+  ClashTooLargeError,
+  clashKey,
+  startClashThread,
+} from "../src/street-network/clash-runs";
 import { StreetNetworkController } from "../src/street-network/street-network.controller";
 import type { BuildingFootprint } from "../src/street-network/street-network.service";
 
@@ -44,7 +52,7 @@ const tile = (x: number, y: number, per: number) => {
 };
 
 /** The controller with tiles read from memory, counting reads; each read waits a moment as a database read does. */
-function setup(per = 2000) {
+function setup(per = 2000, make = (x: number, y: number) => tile(x, y, per)) {
   let reads = 0;
   const tiles = new Map<string, string>();
   const streets = {
@@ -53,7 +61,7 @@ function setup(per = 2000) {
       reads++;
       await new Promise((r) => setTimeout(r, 2));
       const k = `${x}/${y}`;
-      if (!tiles.has(k)) tiles.set(k, tile(x, y, per));
+      if (!tiles.has(k)) tiles.set(k, make(x, y));
       return tiles.get(k)!;
     },
   };
@@ -65,10 +73,10 @@ function setup(per = 2000) {
     }
   };
   const c = new StreetNetworkController(streets as never);
-  const ask = (signal?: AbortSignal) => {
+  const ask = (signal?: AbortSignal, items: ClashItem[] = [line]) => {
     const closers: (() => void)[] = [];
     signal?.addEventListener("abort", () => closers.forEach((f) => f()));
-    return c.buildingClashes({ items: [line] }, undefined, {} as never, {
+    return c.buildingClashes({ items }, undefined, {} as never, {
       on: (_: "close", f: () => void) => closers.push(f),
       writableFinished: false,
     });
@@ -145,6 +153,79 @@ describe("building checks off the main thread", () => {
     c.abort();
     await expect(pc).rejects.toBeInstanceOf(ClashStoppedError);
     expect((await pd).features.length).toBeGreaterThan(0);
+  });
+
+  it("refuses items round the world at once, before a check starts", async () => {
+    const { ask, reads } = setup(1);
+    const around: ClashItem = {
+      ...line,
+      coords: Array.from({ length: 20_000 }, (_, i) => (i % 2 ? [180, 89] : [-180, -89]) as [number, number]),
+    };
+    const t = performance.now();
+    await expect(ask(undefined, [around, around, around])).rejects.toThrow(/too long to check/);
+    expect(performance.now() - t).toBeLessThan(1000);
+    expect(reads()).toBe(0);
+    expect(tooManyPieces([line])).toBe(false);
+  });
+
+  it("reads at most MAX_TILES tiles of a long network and says so", async () => {
+    const { ask, reads } = setup(1);
+    const long: ClashItem = {
+      ...line,
+      coords: [
+        [30, 33.5],
+        [42, 33.5],
+      ],
+    };
+    expect((await ask(undefined, [long])).truncated).toBe(true);
+    expect(reads()).toBe(MAX_TILES);
+  });
+
+  it("reads no more tiles once the thread has ended early", async () => {
+    const { ask, reads } = setup(1, () => "not JSON");
+    const long: ClashItem = {
+      ...line,
+      coords: [
+        [30, 33.5],
+        [42, 33.5],
+      ],
+    };
+    await expect(ask(undefined, [long])).rejects.toThrow(/JSON/);
+    expect(reads()).toBeLessThan(MAX_TILES / 2);
+  });
+
+  // Node lets a --max-old-space-size of the whole process win over a thread's own limit (the API runs without one).
+  const noHeapLimit = process.env.NODE_OPTIONS?.includes("max-old-space-size") ?? false;
+  it.skipIf(noHeapLimit)("fails a check that needs more memory than its thread may use", async () => {
+    const wide: ClashItem = {
+      ...line,
+      coords: [
+        [-170, -60],
+        [170, 60],
+      ],
+    };
+    const t = startClashThread([wide, wide, wide], 5, 16);
+    await expect(t.tiles().then(() => t.finish())).rejects.toBeInstanceOf(ClashTooLargeError);
+  });
+
+  it("works on one check of a person at a time and two in all", async () => {
+    const runs = new ClashRuns();
+    let now = 0;
+    let most = 0;
+    const seen: string[] = [];
+    const work = (name: string) => async () => {
+      seen.push(name);
+      most = Math.max(most, ++now);
+      await new Promise((r) => setTimeout(r, 10));
+      now--;
+      return { type: "FeatureCollection" as const, features: [], truncated: false };
+    };
+    const all = ["a1", "a2", "b1", "c1"].map((k) => runs.get(k, work(k), undefined, k[0]));
+    await Promise.all(all);
+    expect(most).toBe(2);
+    // The second check of `a` waits for the first; `b` goes ahead of it.
+    expect(seen.slice(0, 2)).toEqual(["a1", "b1"]);
+    expect(new Set(seen).size).toBe(4);
   });
 
   it("fails a check whose thread was stopped", async () => {

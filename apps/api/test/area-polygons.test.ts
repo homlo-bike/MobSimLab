@@ -7,6 +7,8 @@ import {
   areaTiles,
   BYTES_PER_TILE,
   closeRing,
+  AreaTooLargeError,
+  checkAreaTiles,
   estimateArea,
   largestPolygon,
   pointInRing,
@@ -188,6 +190,61 @@ describe("project area polygons (large-area projects, step 1)", () => {
     expect(est.tiles.full + est.tiles.main).toBe(areaTiles(area).length);
     expect(est.tiles.full).toBeGreaterThan(500);
     expect(est.added).toEqual({ tiles: 0, bytes: 0 });
+  });
+
+  it("estimates an area round the world by counting its tiles, and refuses to list them", () => {
+    const world = poly("a1", [
+      [-180, -85],
+      [180, -85],
+      [180, 85],
+      [-180, 85],
+      [-180, -85],
+    ]);
+    const t = performance.now();
+    const est = estimateArea([world], 5000, [world], { preview: true });
+    expect(performance.now() - t).toBeLessThan(3000);
+    // Every column, and every row but the few between 85° and the map's edge at 85.05°.
+    expect(est.tiles.full).toBeGreaterThan(16_384 * 16_300);
+    expect(est.tiles.full).toBeLessThanOrEqual(16_384 * 16_384);
+    expect(est.overLimit).toBe(true);
+    expect(est.added).toEqual({ tiles: 0, bytes: 0 });
+    expect(() => areaTiles([world])).toThrow(AreaTooLargeError);
+    expect(() => checkAreaTiles([world])).toThrow(/more than 1,000,000 map tiles/);
+    expect(() => checkAreaTiles([poly("a1", square(36, 33, 1))])).not.toThrow();
+  });
+
+  it("refuses an area whose sides cross millions of tile rows", () => {
+    const zigzag: [number, number][] = Array.from({ length: 1999 }, (_, i) => [i * 0.01, i % 2 ? 84 : -84]);
+    zigzag.push(zigzag[0]!);
+    const t = performance.now();
+    expect(() => estimateArea([poly("a1", zigzag)], 5000)).toThrow(AreaTooLargeError);
+    expect(performance.now() - t).toBeLessThan(500);
+  });
+
+  it("counts an edited area of overlapping polygons as listing their tiles does", () => {
+    const now = [
+      poly("a1", square(36.2, 33.4, 0.3), "main"),
+      poly("a2", square(36.3, 33.5, 0.1), "full"),
+      poly("a3", square(36.45, 33.35, 0.2), "full"),
+    ];
+    const had = [
+      poly("a1", square(36.25, 33.45, 0.12), "main"),
+      poly("a2", square(36.5, 33.4, 0.05), "full"),
+      poly("a3", square(36.1, 33.3, 0.15), "full"),
+    ];
+    const est = estimateArea(now, 1000, had);
+    const tiles = areaTiles(now);
+    expect(est.tiles.full).toBe(tiles.filter((t) => t.detail === "full").length);
+    expect(est.tiles.main).toBe(tiles.filter((t) => t.detail === "main").length);
+    const held = new Map(areaTiles(had).map((t) => [`${t.x}/${t.y}`, t.detail]));
+    const fresh = tiles.filter((t) => {
+      const d = held.get(`${t.x}/${t.y}`);
+      return !d || (d === "main" && t.detail === "full");
+    });
+    expect(est.added).toEqual({
+      tiles: fresh.length,
+      bytes: fresh.reduce((s, t) => s + BYTES_PER_TILE[t.detail], 0),
+    });
   });
 
   it("holds a tile at the highest detail of the polygons touching it", () => {

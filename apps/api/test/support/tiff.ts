@@ -12,6 +12,8 @@ export interface TiffSpec {
   /** Tile size; absent writes strips of `rowsPerStrip` rows. */
   tile?: number;
   rowsPerStrip?: number;
+  /** Leave out every chunk (byte count 0), as a sparse file does: the file declares its size and holds nothing. */
+  empty?: boolean;
   compression?: "none" | "deflate";
   predictor?: 1 | 2 | 3;
   /** Model coordinates of the top-left corner and the pixel size. */
@@ -39,7 +41,7 @@ export function buildTiff(spec: TiffSpec): Uint8Array {
   const chunks: Uint8Array[] = [];
   for (let ty = 0; ty < down; ty++)
     for (let tx = 0; tx < across; tx++) {
-      const rows = spec.tile ? ch : Math.min(ch, spec.height - ty * ch);
+      const rows = spec.empty ? 0 : spec.tile ? ch : Math.min(ch, spec.height - ty * ch);
       const raw = new Uint8Array(cw * rows * bps);
       const dv = new DataView(raw.buffer);
       for (let r = 0; r < rows; r++)
@@ -78,7 +80,7 @@ export function buildTiff(spec: TiffSpec): Uint8Array {
           out.set(row, r * rowBytes);
         }
       }
-      chunks.push(spec.compression === "deflate" ? new Uint8Array(deflateSync(out)) : out);
+      chunks.push(spec.compression === "deflate" && !spec.empty ? new Uint8Array(deflateSync(out)) : out);
     }
   // Layout: header, chunks, directory, tag values.
   const parts: Uint8Array[] = [new Uint8Array(8)];

@@ -6,23 +6,31 @@ import { GhslClient, nearestEpoch, tilesFor, tileUrl } from "../src/gateway/ghsl
 import { extractEntry, zipEntries } from "../src/gateway/zipfile";
 import { converterFor, CrsError, epsgDefinition } from "../src/population/crs";
 import { bufferReader, openGeoTiff, packBitsDecode } from "../src/population/geotiff";
+import { readGridInThread } from "../src/population/grid-thread";
 import { addFeature, inPolygon, latticeOver, spreadPoint } from "../src/population/lattice";
 import { boxAreaKm2, cellDegrees, isTemporary } from "../src/population/layers.service";
 import { OverpassError } from "../src/gateway/overpass.client";
 import { WorldPopError } from "../src/gateway/worldpop.client";
 import {
+  gridUpload,
   parseCsv,
   parseCsvPoints,
   parseCsvZones,
   parseGeoJson,
-  parseGeoTiff,
+  readGrid,
   peopleValue,
   ringAreaM2,
+  UploadError,
 } from "../src/population/uploads";
 import { boxOf, drawnPoints } from "../src/projects/project-area";
 import { buildTiff, buildZip } from "./support/tiff";
 
 const LIMITS = { maxFeatures: 100_000 };
+/** A grid read in place, as the API reads it in its thread. */
+const parseGeoTiff = async (...a: Parameters<typeof readGrid>) => {
+  const g = gridUpload(await readGrid(...a));
+  return { ...g, features: g.features.slice(0, g.features.length) };
+};
 const enc = (s: string) => new TextEncoder().encode(s);
 
 describe("GeoTIFF reader", () => {
@@ -154,6 +162,89 @@ describe("uploads", () => {
     );
     // 4 people per km² over 0.01 km² cells.
     expect(density.features[0]!.people).toBeCloseTo(0.04, 3);
+  });
+
+  it("refuses a small file that declares more cells than can be read, before reading them", async () => {
+    const huge = buildTiff({
+      width: 1_000_000,
+      height: 1_000_000,
+      tile: 4096,
+      empty: true,
+      value: () => 0,
+      origin: [6, 50],
+      pixel: [1e-6, 1e-6],
+    });
+    expect(huge.length).toBeLessThan(600_000);
+    const t = performance.now();
+    const meta = { format: "geotiff" as const, values: "count" as const, clipToArea: false };
+    await expect(parseGeoTiff(huge, meta, null, LIMITS)).rejects.toThrow(/too large to read whole/);
+    expect(performance.now() - t).toBeLessThan(1000);
+    // Clipped to a small area, only its few cells are read: none has people.
+    await expect(
+      parseGeoTiff(huge, { ...meta, clipToArea: true }, [6.1, 49.9, 6.1001, 49.9001], LIMITS),
+    ).rejects.toThrow(/no cells with people/);
+  });
+
+  it("counts the samples a window decodes, and reads chunks the file leaves out as empty", async () => {
+    const spec = { width: 64, height: 64, tile: 16, origin: [6, 50] as [number, number] };
+    const o = { ...spec, value: () => 5, pixel: [0.01, 0.01] as [number, number] };
+    const g = await openGeoTiff(bufferReader(buildTiff(o)));
+    expect(g.samplesDecoded(0, 0, 64, 64, 256)).toBe(64 * 64);
+    // One cell across a tile border each way: four tiles, whole.
+    expect(g.samplesDecoded(15, 15, 17, 17, 256)).toBe(4 * 16 * 16);
+    const none = await openGeoTiff(bufferReader(buildTiff({ ...o, empty: true })));
+    expect(none.samplesDecoded(0, 0, 64, 64, 256)).toBe(0);
+    expect([...(await none.window(0, 0, 2, 2))]).toEqual([0, 0, 0, 0]);
+  });
+
+  it("refuses tiles that would take gigabytes decoded", async () => {
+    const buf = buildTiff({
+      width: 16_384,
+      height: 16_384,
+      tile: 16_384,
+      type: "uint8",
+      empty: true,
+      value: () => 0,
+      origin: [6, 50],
+      pixel: [0.001, 0.001],
+    });
+    await expect(openGeoTiff(bufferReader(buf))).rejects.toThrow(/tiles or strips are too large/);
+  });
+
+  it("reads a grid in a thread as it does in place, with the API answering meanwhile", async () => {
+    const buf = buildTiff({
+      width: 1500,
+      height: 1500,
+      tile: 256,
+      compression: "deflate",
+      value: (c, r) => (c + r) % 40,
+      origin: [6, 50],
+      pixel: [0.001, 0.001],
+    });
+    const meta = { format: "geotiff" as const, values: "count" as const, clipToArea: false };
+    const many = { maxFeatures: 3_000_000 };
+    let ticks = 0;
+    const tick = setInterval(() => ticks++, 5);
+    const got = await readGridInThread("a", buf, meta, null, many);
+    clearInterval(tick);
+    expect(ticks).toBeGreaterThan(5);
+    const here = await parseGeoTiff(buf, meta, null, many);
+    expect(got.features.length).toBe(here.features.length);
+    expect(got.resolutionM).toBe(here.resolutionM);
+    const last = here.features.length;
+    expect(got.features.slice(last - 3, last + 10)).toEqual(here.features.slice(-3));
+    expect(got.features.slice(0, 500)).toEqual(here.features.slice(0, 500));
+  });
+
+  it("passes on why a file is refused in the thread, and stops one that takes too long", async () => {
+    const meta = { format: "geotiff" as const, values: "count" as const, clipToArea: false };
+    await expect(readGridInThread("a", enc("hello world, not a tiff"), meta, null, LIMITS)).rejects.toThrow(
+      new UploadError("The file is not a TIFF file"),
+    );
+    const buf = buildTiff({ width: 4, height: 4, value: () => 1, origin: [6, 50], pixel: [0.01, 0.01] });
+    await expect(readGridInThread("a", buf, meta, null, LIMITS, 1)).rejects.toThrow(/took too long/);
+    // The next file is read as usual.
+    expect((await readGridInThread("a", buf, meta, null, LIMITS)).features.length).toBe(16);
   });
 
   it("reads GeoJSON zones and points with a people field", () => {

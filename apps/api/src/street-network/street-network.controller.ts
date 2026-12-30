@@ -24,8 +24,8 @@ import { Requires } from "../iam/requires";
 import { NoStoreOnError } from "./no-store-on-error";
 import { EMPTY_OSM_XML, StreetNetworkService, TILE_ZOOM } from "./street-network.service";
 import { type Bbox, MAX_WATER_SPAN_DEG } from "./water";
-import { type ClashItem, clashBody, MAX_TILES, NEAR_M, TOUCH_M, tilesFor } from "./building-clashes";
-import { type ClashAnswer, ClashStoppedError, clashKey, startClashThread } from "./clash-runs";
+import { type ClashItem, clashBody, NEAR_M, tooManyPieces } from "./building-clashes";
+import { type ClashAnswer, ClashTooLargeError, clashKey, startClashThread } from "./clash-runs";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 import { MapRateLimit } from "../iam/rate-limit.service";
 
@@ -38,6 +38,8 @@ import { MapRateLimit } from "../iam/rate-limit.service";
 const RAIL_OVERVIEW_SPAN_DEG = 12;
 /** Largest street overview box: a view at zoom 13 on a wide screen, with room to spare. */
 const STREET_OVERVIEW_SPAN_DEG = 1;
+/** Why a building check is refused. */
+const TOO_LONG = "The network is too long to check its buildings in one go";
 
 @ApiTag("Map data", "Streets, railways, buildings, places and water from OpenStreetMap.")
 @Controller("api/street-network")
@@ -324,7 +326,8 @@ export class StreetNetworkController {
    * Inputs: JSON `{items: [{kind: "line" | "point" | "route", level: "below" | "street" | "above", coords}], near_m?}`
    * (building-clashes.ts) and `?project=` for the project's import. Output: a GeoJSON FeatureCollection of the
    * buildings with `clash` ("through", "touching", "under" or "near"), and `truncated` when the items span more
-   * than MAX_TILES tiles (only the first are read). 400 for a malformed body, 502/504 when OSM is unavailable.
+   * than MAX_TILES tiles (only the first are read). 400 for a malformed body or items too long to check
+   * (MAX_PIECES), 429 when too many checks wait, 502/504 when OSM is unavailable.
    */
   @Post("building-clashes")
   @ApiDoc({
@@ -348,6 +351,7 @@ export class StreetNetworkController {
     if (!parsed.success) throw new BadRequestException(z.prettifyError(parsed.error));
     const { items } = parsed.data;
     const near = parsed.data.near_m ?? NEAR_M;
+    if (tooManyPieces(items)) throw new BadRequestException(TOO_LONG);
     const projectId = await this.gate?.readable(req, project);
     // Stopped for this caller when it hangs up; the check itself goes on while others wait for it.
     const ended = new AbortController();
@@ -359,8 +363,10 @@ export class StreetNetworkController {
         clashKey(projectId, items, near),
         (stop) => this.workOutClashes(items, near, projectId, stop),
         ended.signal,
+        req.session?.actor.userId,
       );
     } catch (e) {
+      if (e instanceof ClashTooLargeError) throw new BadRequestException(TOO_LONG);
       if (e instanceof OverpassError)
         throw new HttpException("OpenStreetMap buildings are unavailable right now", e.status);
       throw e;
@@ -369,7 +375,7 @@ export class StreetNetworkController {
 
   /**
    * Purpose: read the building tiles under the items and check them in a thread of its own (clash-runs.ts), so
-   * the main thread stays free for other requests. Stops reading when `stop` is aborted.
+   * the main thread stays free for other requests. Stops reading when `stop` is aborted or the thread ends early.
    */
   private async workOutClashes(
     items: readonly ClashItem[],
@@ -377,15 +383,16 @@ export class StreetNetworkController {
     projectId: string | undefined,
     stop: AbortSignal,
   ): Promise<ClashAnswer> {
-    const all = tilesFor(items, near + TOUCH_M);
-    const tiles = all.slice(0, MAX_TILES);
     const thread = startClashThread(items, near);
     const end = () => thread.stop();
     stop.addEventListener("abort", end, { once: true });
     try {
+      const { keys: tiles, truncated } = await thread.tiles();
       // A few tiles at a time: uncached tiles each cost an Overpass request.
       for (let i = 0; i < tiles.length; i += 6) {
-        if (stop.aborted) throw new ClashStoppedError("the building check was stopped");
+        // Stopped, or out of memory or time: no more tiles are read for it, and its turn goes to the next check.
+        const failed = thread.failure();
+        if (failed) throw failed;
         await Promise.all(
           tiles.slice(i, i + 6).map(async (key) => {
             const [x, y] = key.split("/").map(Number) as [number, number];
@@ -394,7 +401,7 @@ export class StreetNetworkController {
           }),
         );
       }
-      return { ...(await thread.finish()), truncated: all.length > tiles.length };
+      return { ...(await thread.finish()), truncated };
     } finally {
       stop.removeEventListener("abort", end);
       thread.stop();

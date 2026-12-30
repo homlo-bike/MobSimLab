@@ -40,6 +40,12 @@ export const clashBody = z.strictObject({
   near_m: z.number().min(0).max(50).optional(),
 });
 
+/**
+ * Most pieces the items of one check are cut into (stretches of up to 200 m, or CELL * 4 degrees where that is
+ * shorter): about 80,000 km of lines. The pieces are what a check costs in time and memory, so it is refused above.
+ */
+export const MAX_PIECES = 400_000;
+
 /** Metres per degree of latitude (WGS 84 mean). */
 const M_PER_DEG = 111_320;
 
@@ -54,6 +60,28 @@ interface Seg {
 /** Grid cell for the segment index, degrees (about 100 m). */
 const CELL = 0.001;
 
+/** Metres between the points a segment is sampled at for the tiles it lies in. */
+const SAMPLE_M = 200;
+
+/** Purpose: how many parts a segment is cut into for the grid (`indexSegments`). */
+const partsOf = (a: LonLat, b: LonLat) =>
+  Math.max(1, Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) / (CELL * 4)));
+
+/**
+ * Purpose: whether the items come to more than MAX_PIECES pieces, worked out from their segments' lengths without
+ * cutting them up: a segment round the world is 200,000 pieces on its own.
+ */
+export function tooManyPieces(items: readonly ClashItem[]): boolean {
+  let n = 0;
+  for (const { coords: c } of items) {
+    n++;
+    for (let i = 1; i < c.length; i++)
+      n += Math.max(Math.ceil(distM(c[i - 1]!, c[i]!) / SAMPLE_M), partsOf(c[i - 1]!, c[i]!));
+    if (n > MAX_PIECES) return true;
+  }
+  return false;
+}
+
 /** Purpose: the zoom-14 tile holding a point. */
 export function tileOf([lon, lat]: LonLat, zoom = 14): [number, number] {
   const n = 2 ** zoom;
@@ -65,7 +93,7 @@ export function tileOf([lon, lat]: LonLat, zoom = 14): [number, number] {
 
 /**
  * Purpose: the zoom-14 tiles the items lie in, with a margin of `margin_m` around each point and along each
- * segment (sampled every 200 m), so a building near a tile edge is read too.
+ * segment (sampled every SAMPLE_M), so a building near a tile edge is read too.
  * Output: tile keys `x/y`, sorted.
  */
 export function tilesFor(items: readonly ClashItem[], margin_m: number, zoom = 14): string[] {
@@ -87,7 +115,7 @@ export function tilesFor(items: readonly ClashItem[], margin_m: number, zoom = 1
     for (let i = 1; i < c.length; i++) {
       const [a, b] = [c[i - 1]!, c[i]!];
       const len = distM(a, b);
-      const steps = Math.ceil(len / 200);
+      const steps = Math.ceil(len / SAMPLE_M);
       for (let k = 1; k <= steps; k++) add(lerp(a, b, k / steps));
     }
   }
@@ -127,10 +155,7 @@ function indexSegments(items: readonly ClashItem[]): Map<string, Seg[]> {
     for (let i = 1; i < c.length; i++) {
       // Long segments are split so the grid stays small around them.
       const [a, b] = [c[i - 1]!, c[i]!];
-      const parts = Math.max(
-        1,
-        Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) / (CELL * 4)),
-      );
+      const parts = partsOf(a, b);
       for (let k = 0; k < parts; k++)
         put({ a: lerp(a, b, k / parts), b: lerp(a, b, (k + 1) / parts), kind: it.kind, level: it.level });
     }
@@ -229,8 +254,16 @@ export interface ClashFeature {
   geometry: { type: "Polygon"; coordinates: LonLat[][] };
 }
 
+/** The building tiles a check reads (`x/y`), and whether there were more than it reads. */
+export interface ClashTiles {
+  keys: string[];
+  truncated: boolean;
+}
+
 /** Buildings checked one batch at a time (each tile's as it is read), and the answer once all are in. */
 export interface ClashCollector {
+  /** The tiles whose buildings to read, at most MAX_TILES, and whether the items lie in more. */
+  tiles(): ClashTiles;
   add(buildings: Iterable<BuildingFootprint>): void;
   result(): { type: "FeatureCollection"; features: ClashFeature[] };
 }
@@ -246,6 +279,10 @@ export function clashCollector(items: readonly ClashItem[], near_m = NEAR_M): Cl
   const seen = new Set<string>();
   const features: ClashFeature[] = [];
   return {
+    tiles() {
+      const all = tilesFor(items, near_m + TOUCH_M);
+      return { keys: all.slice(0, MAX_TILES), truncated: all.length > MAX_TILES };
+    },
     add(buildings) {
       for (const bld of buildings) {
         if (seen.has(bld.id) || bld.ring.length < 4) continue;

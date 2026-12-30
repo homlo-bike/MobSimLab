@@ -197,6 +197,34 @@ describe("mslab project files: safety net for the refactor", () => {
       expect(versionOf(withArea)).toBe("1.3.0");
       expect(JSON.parse(withArea.get("project.json")!.toString()).areaPolygons).toHaveLength(1);
 
+      // A file whose area was made larger than the server can work with is refused, not saved.
+      const project = JSON.parse(withArea.get("project.json")!.toString()) as {
+        areaPolygons: { ring: [number, number][] }[];
+      };
+      project.areaPolygons[0]!.ring = [
+        [-180, -85],
+        [180, -85],
+        [180, 85],
+        [-180, -85],
+      ];
+      const world = await open(resign(new Map(withArea).set("project.json", json(project)), () => {}));
+      expect(world.status).toBe(400);
+      expect(world.body.message).toMatch(/covers more than 1,000,000 map tiles/);
+      // Without an area, the box round the drawing takes its place: too large, the project opens without one.
+      const noArea = { ...project, areaPolygons: undefined };
+      const rail = JSON.parse(withArea.get("data/railway.json")!.toString());
+      const far = { ...railway, stations: [{ id: 1, name: "Far", x: 5_000_000, y: -5_000_000 }] };
+      const opened = await open(
+        resign(
+          new Map(withArea)
+            .set("project.json", json(noArea))
+            .set("data/railway.json", json({ ...rail, doc: far })),
+        ),
+      );
+      expect(opened.status, JSON.stringify(opened.body)).toBe(201);
+      expect(JSON.stringify(opened.body.skipped)).toMatch(/box round the drawing is too large/);
+      expect((await as("bob").get(`/api/projects/${opened.body.project.id}/area`)).body.polygons).toEqual([]);
+
       // A demand run's saved file needs 1.5, even with no comments and no history.
       const [run] = await sql(
         `INSERT INTO simulation.run (project_id, kind, status, input, network, lines, result, created_by, finished_at)
