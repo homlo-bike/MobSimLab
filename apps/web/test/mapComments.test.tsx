@@ -377,3 +377,71 @@ describe("a pin's card", () => {
     expect(m.canvas.style.cursor).toBe("");
   });
 });
+
+describe("pins on the Create tab, where an editor's tools take the taps", () => {
+  /** The map's box and canvas as page elements, with an editor listening to every click as MapLibre tells it. */
+  function editorMap() {
+    const m = fakeMap();
+    const box = document.createElement("div");
+    const canvas = document.createElement("div");
+    box.append(canvas);
+    document.body.append(box);
+    const tool = vi.fn();
+    canvas.addEventListener("click", tool);
+    // A pin stands at (50, 50) on the canvas.
+    const query = vi.fn((p: [number, number]) =>
+      Math.hypot(p[0] - 50, p[1] - 50) < 8 ? [{ properties: { type: "map-pin", id: "p1" } }] : [],
+    );
+    Object.assign(m.map, {
+      getContainer: () => box,
+      getCanvasContainer: () => canvas,
+      queryRenderedFeatures: query,
+    });
+    return { m, box, canvas, tool };
+  }
+  const heading = () => screen.queryByRole("heading", { name: "A bus shelter here?" });
+
+  it("opens a pin that is tapped and keeps the tap from the tool under it", async () => {
+    const api = fakeApi([comment({})]);
+    const { m, canvas, tool, box } = editorMap();
+    render(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <MapComments map={m.map} visible toolsTakeTaps />
+      </CommentsProvider>,
+    );
+    await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
+    // A tap away from the pin is the tool's.
+    fireEvent.pointerDown(canvas, { clientX: 200, clientY: 200 });
+    fireEvent.click(canvas, { clientX: 200, clientY: 200 });
+    expect(tool).toHaveBeenCalledTimes(1);
+    expect(heading()).toBeNull();
+    // A tap on the pin opens it, and the tool never hears of it.
+    fireEvent.pointerDown(canvas, { clientX: 51, clientY: 49 });
+    fireEvent.click(canvas, { clientX: 51, clientY: 49 });
+    expect(heading()).toBeTruthy();
+    expect(tool).toHaveBeenCalledTimes(1);
+    box.remove();
+  });
+
+  it("leaves a pan that ends on a pin, and a tap on a marker drawn above it, to the map", async () => {
+    const api = fakeApi([comment({})]);
+    const { m, canvas, tool, box } = editorMap();
+    render(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <MapComments map={m.map} visible toolsTakeTaps />
+      </CommentsProvider>,
+    );
+    await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
+    fireEvent.pointerDown(canvas, { clientX: 120, clientY: 50 });
+    fireEvent.click(canvas, { clientX: 50, clientY: 50 });
+    expect(heading()).toBeNull();
+    const handle = document.createElement("div");
+    handle.className = "maplibregl-marker";
+    canvas.append(handle);
+    fireEvent.pointerDown(handle, { clientX: 50, clientY: 50 });
+    fireEvent.click(handle, { clientX: 50, clientY: 50 });
+    expect(heading()).toBeNull();
+    expect(tool).toHaveBeenCalledTimes(2);
+    box.remove();
+  });
+});
