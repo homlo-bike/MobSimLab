@@ -4,6 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import * as wasm from "../src/wasm/rail-design/rail_design_wasm.js";
 import { emptyNetwork, newTrack } from "../src/features/railways/doc";
 import { loadRailEngine } from "../src/features/railways/engine";
+import { pinSwitches } from "../src/features/railways/switchPins";
 import type { Network } from "../src/features/railways/types";
 import {
   railwayChange,
@@ -488,6 +489,39 @@ describe("tracks", () => {
     await expect(
       railwayChange(null, null, { action: "take_over", lines: [123456] }, heights, railArea),
     ).rejects.toThrow(/no line on offer has the key 123456/);
+  });
+
+  it("take_over pins the switches drawn before where a build of the railway before it puts them", async () => {
+    // The switches without their pins, as a railway saved without pins has them.
+    const drawn = (await withLine()).doc;
+    const unpinned: Network = { ...drawn, switches: drawn.switches.map((w) => ({ ...w, pin: undefined })) };
+    const e = await loadRailEngine();
+    let expected: Network;
+    try {
+      expected = pinSwitches(unpinned, e.build(unpinned, null));
+    } finally {
+      e.dispose();
+    }
+    // A line well clear of the drawn one, so the take-over leaves its tracks as they were.
+    const pts: [number, number][] = [
+      [0, 3000],
+      [1500, 3000],
+    ];
+    const nodes = pts.map((p, i) => {
+      const [lon, lat] = deg(p[0], p[1]);
+      return `<node id="${200 + i}" lat="${lat}" lon="${lon}"/>`;
+    });
+    const xml = `<osm version="0.6">${nodes.join("")}<way id="7"><nd ref="200"/><nd ref="201"/><tag k="railway" v="rail"/></way></osm>`;
+    const area = [[deg(-2000, -2000), deg(4000, -2000), deg(4000, 5000), deg(-2000, 5000)]];
+    const r = await railwayChange(unpinned, null, { action: "take_over" }, heights, async () => ({
+      xml,
+      importId: "imp-2",
+      area,
+    }));
+    expect(r.doc.tracks).toHaveLength(unpinned.tracks.length + 1);
+    const before = new Set(unpinned.switches.map((w) => w.id));
+    expect(r.doc.switches.filter((w) => before.has(w.id))).toEqual(expected.switches);
+    expect(expected.switches.every((w) => w.pin)).toBe(true);
   });
 
   it("set_yard makes a yard of storage tracks, and remove_yard takes it away", async () => {

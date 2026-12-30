@@ -28,9 +28,10 @@ import {
   stubLengthM,
   withoutMerges,
 } from "../../features/railways/merges";
+import { needsPins, pinSwitches } from "../../features/railways/switchPins";
 import { lineKey, takeOver } from "../../features/railways/takeover";
 import { freeTrackEnds, joinAtFreeEnds, tracksMeetingAt } from "../../features/railways/trackEnds";
-import type { Anchor, Pi, Track, Yard } from "../../features/railways/types";
+import type { Anchor, Pi, RailView, Track, Yard } from "../../features/railways/types";
 import type { RailEditAsk, TrackEndAsk } from "../railEdit";
 import {
   type Change,
@@ -466,8 +467,19 @@ export async function takeOverChange(
     new Date().toISOString().slice(0, 10),
     ch.osm!.importId,
   );
+  // The switches already drawn are pinned where they are now, from the build the ends are joined on: the lines
+  // taken over leave the tracks drawn before as they were, so that build puts these switches where a build of the
+  // railway before the change does. A build of its own for the pins was one of four full builds of the Syria
+  // railway in each take-over (30 Dec). The switches the take-over made are pinned after the change, as before.
+  let taken = r.doc;
+  let built: RailView | null = null;
+  if (needsPins(ch.doc)) {
+    built = ch.e.build(taken, null);
+    const drawn = new Set(ch.doc.switches.map((w) => w.id));
+    taken = pinSwitches(taken, { ...built, switches: built.switches.filter((w) => drawn.has(w.id)) });
+  }
   // Ends that meet become one track, and lines that end on another leave it by a turnout.
-  const j = await joinEnds(r.doc, ch.e, r.ids);
+  const j = await joinEnds(taken, ch.e, r.ids, built);
   ch.doc = j.doc;
   ch.made = j.ids[0] ?? null;
   ch.madeIds = j.ids;
