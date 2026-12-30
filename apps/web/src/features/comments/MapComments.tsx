@@ -188,6 +188,10 @@ export function MapComments({
   const placed = useMemo(() => placedObjects(comments ?? []), [comments]);
   const [card, setCard] = useState<Card | null>(null);
   const [placing, setPlacing] = useState(false);
+  const placingNow = useRef(false);
+  useEffect(() => {
+    placingNow.current = placing;
+  }, [placing]);
   const hoverOwner = useCursorOwner();
 
   const data = useMemo(
@@ -299,6 +303,8 @@ export function MapComments({
         return top && (MAP_COMMENT_LAYERS as readonly string[]).includes(top.layer.id) ? top : null;
       };
       const tap = (e: MouseEvent) => {
+        // While a pin is being dropped, the tap drops it, wherever it is.
+        if (placingNow.current) return;
         if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) >= TAP_TOLERANCE_PX) return;
         const hit = markerAt(e);
         if (!hit) return;
@@ -324,18 +330,46 @@ export function MapComments({
   // Dropping a pin: the next tap on the map says where.
   useEffect(() => {
     if (!map || !placing) return;
-    const drop = (e: MapMouseEvent) => {
-      setCard({ kind: "new", at: [e.lngLat.lng, e.lngLat.lat] });
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setPlacing(false);
+    window.addEventListener("keydown", esc);
+    if (!toolsTakeTaps) {
+      const drop = (e: MapMouseEvent) => {
+        setCard({ kind: "new", at: [e.lngLat.lng, e.lngLat.lat] });
+        setPlacing(false);
+      };
+      map.once("click", drop);
+      return () => {
+        map.off("click", drop);
+        window.removeEventListener("keydown", esc);
+      };
+    }
+    // The editors listen to every click on the map too, so a map click listener dropped the pin and the tool
+    // also placed a station or a point there. The tap is taken on its way down to the map instead, as a tap on
+    // a marker is (above), and goes no further. A press that moved the map (a pan) drops nothing.
+    const box = map.getContainer();
+    const canvas = map.getCanvasContainer();
+    let down: { x: number; y: number } | null = null;
+    const press = (e: PointerEvent) => {
+      down = { x: e.clientX, y: e.clientY };
+    };
+    const drop = (e: MouseEvent) => {
+      const target = e.target;
+      if (!(target instanceof Node) || !canvas.contains(target)) return;
+      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) >= TAP_TOLERANCE_PX) return;
+      e.stopPropagation();
+      const r = canvas.getBoundingClientRect();
+      const ll = map.unproject([e.clientX - r.left, e.clientY - r.top]);
+      setCard({ kind: "new", at: [ll.lng, ll.lat] });
       setPlacing(false);
     };
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setPlacing(false);
-    map.once("click", drop);
-    window.addEventListener("keydown", esc);
+    box.addEventListener("pointerdown", press, true);
+    box.addEventListener("click", drop, true);
     return () => {
-      map.off("click", drop);
+      box.removeEventListener("pointerdown", press, true);
+      box.removeEventListener("click", drop, true);
       window.removeEventListener("keydown", esc);
     };
-  }, [map, placing]);
+  }, [map, placing, toolsTakeTaps]);
   useMapCursor(map, "pick", placing ? MAP_CURSOR.pin : null);
 
   // The pin being written stands on the map from the tap until its first comment is added, and can be dragged

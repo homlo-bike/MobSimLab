@@ -413,6 +413,7 @@ describe("pins on the Create tab, where an editor's tools take the taps", () => 
       getContainer: () => box,
       getCanvasContainer: () => canvas,
       queryRenderedFeatures: query,
+      unproject: (p: [number, number]) => ({ lng: 36 + p[0] / 1000, lat: 33 + p[1] / 1000 }),
     });
     const dbl = vi.fn();
     canvas.addEventListener("dblclick", dbl);
@@ -512,6 +513,38 @@ describe("pins on the Create tab, where an editor's tools take the taps", () => 
     fireEvent.click(canvas, { clientX: 62, clientY: 50 });
     expect(heading()).toBeTruthy();
     expect(tool).toHaveBeenCalledTimes(1);
+    box.remove();
+  });
+
+  it("drops a new pin where the map is tapped, without the tool also acting there", async () => {
+    const api = fakeApi([comment({})]);
+    const { m, canvas, tool, box } = editorMap();
+    render(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <MapComments map={m.map} visible toolsTakeTaps />
+      </CommentsProvider>,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Add a comment pin" }));
+    // A pan drops nothing and is the map's.
+    fireEvent.pointerDown(canvas, { clientX: 300, clientY: 200 });
+    fireEvent.click(canvas, { clientX: 200, clientY: 200 });
+    expect(screen.queryByRole("heading", { name: "New comment pin" })).toBeNull();
+    expect(tool).toHaveBeenCalledTimes(1);
+    // A tap drops it, even on an existing pin, and the tool never hears of it.
+    fireEvent.pointerDown(canvas, { clientX: 50, clientY: 50 });
+    fireEvent.click(canvas, { clientX: 50, clientY: 50 });
+    expect(screen.getByRole("heading", { name: "New comment pin" })).toBeTruthy();
+    expect(heading()).toBeNull();
+    expect(tool).toHaveBeenCalledTimes(1);
+    fireEvent.change(screen.getByPlaceholderText("Write a comment…"), { target: { value: "Here" } });
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+    await waitFor(() =>
+      expect(api.add).toHaveBeenCalledWith(expect.objectContaining({ at: [36.05, 33.05] })),
+    );
+    // Dropped, the next tap is the tool's again.
+    fireEvent.pointerDown(canvas, { clientX: 200, clientY: 200 });
+    fireEvent.click(canvas, { clientX: 200, clientY: 200 });
+    expect(tool).toHaveBeenCalledTimes(2);
     box.remove();
   });
 });
