@@ -95,9 +95,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Linux, runner: ubuntu-24.04, conda: "postgresql=18 postgis=3.7 osmium-tool osm2pgsql" }
-          - { name: macOS, runner: macos-15, conda: "postgresql=18 postgis=3.7 osmium-tool osm2pgsql" }
-          - { name: Windows, runner: windows-2022, conda: "osmium-tool osm2pgsql postgresql" }
+          - { name: Linux, runner: ubuntu-24.04, lock: linux-64 }
+          - { name: macOS, runner: macos-15, lock: osx-arm64 }
+          - { name: Windows, runner: windows-2022, lock: win-64 }
     defaults:
       run:
         shell: bash
@@ -137,15 +137,16 @@ jobs:
       # is exactly as long as that placeholder; otherwise it looks in the install folder itself, which does not exist
       # on the user's computer ("postgres.bki does not exist"). So on Linux and macOS the environment is installed in a
       # 255-character folder and then moved; pg_config checks that PostgreSQL follows the move.
+      # From the lock files (desktop/conda/lock.sh): the same packages on every build, each checked by SHA-256.
       - name: PostgreSQL with PostGIS (Linux, macOS) and the OpenStreetMap tools, from conda-forge
         run: |
           set -euo pipefail
           if [ "$RUNNER_OS" = Windows ]; then
-            "$MAMBA_EXE" create -y -p desktop/runtime/conda -c conda-forge --override-channels ${{ matrix.conda }}
+            "$MAMBA_EXE" create -y -p desktop/runtime/conda -f desktop/conda/${{ matrix.lock }}.lock
           else
             base="$RUNNER_TEMP/conda"
             prefix="$base/$(printf '%*s' $((255 - ${#base} - 1)) '' | tr ' ' _)"
-            "$MAMBA_EXE" create -y -p "$prefix" -c conda-forge --override-channels ${{ matrix.conda }}
+            "$MAMBA_EXE" create -y -p "$prefix" -f desktop/conda/${{ matrix.lock }}.lock
             mkdir -p desktop/runtime
             mv "$prefix" desktop/runtime/conda
             rm -rf "$base"
