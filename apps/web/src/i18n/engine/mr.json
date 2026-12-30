@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "उभे करण्याचा रूळ",
   "rail.alignment.no_room_to_ease": "{track}: पहिल्या वळणाआधी वक्र स्थानकातून हळूहळू बाहेर पडायला जागा नाही. वळणाचा बिंदू आणखी दूर हलवा.",
   "rail.alignment.radius_below_minimum": "वळणाची त्रिज्या {radius} ही {what} साठीच्या किमान {minimum} पेक्षा कमी आहे.",
+  "rail.alignment.radius_below_minimum_many": "या मार्गाची {count} वळणे {what} साठीच्या किमान {minimum} पेक्षा कमी आहेत. सर्वात तीव्र, {radius}, गाड्यांना {speed} पर्यंत मर्यादित करते; ते येथे चिन्हांकित आहे, आणि प्रत्येक वळण माहिती म्हणून सूचीत आहे.",
   "rail.alignment.radius_below_minimum_squeezed": "वळणाची त्रिज्या {radius} ही {what} साठीच्या किमान {minimum} पेक्षा कमी आहे (बिंदूंमध्ये पुरेशी जागा नाही).",
   "rail.alignment.radius_below_recommended": "वळणाची त्रिज्या {radius} ही शिफारस केलेल्या {recommended} पेक्षा कमी आहे; येथे गाड्या {speed} पर्यंत मंदावतात.",
   "rail.alignment.radius_below_recommended_many": "या मार्गाची {count} वळणे शिफारस केलेल्या त्रिज्या {recommended} पेक्षा कमी आहेत. सर्वात तीव्र, {radius}, गाड्यांना {speed} पर्यंत मंद करते; ते येथे चिन्हांकित आहे.",

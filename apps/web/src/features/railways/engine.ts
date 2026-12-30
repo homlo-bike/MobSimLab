@@ -154,6 +154,7 @@ async function startRailEngine(mapped: boolean): Promise<RailEngine> {
     exportAlignments: (format, project, fileName, stamp) =>
       d().export_alignments(format, project, fileName, stamp),
     readLandXml: (xml, origin) => JSON.parse(wasm.RailDesigner.read_landxml(xml, JSON.stringify(origin))),
+    cornerMoves: (ask) => JSON.parse(d().corner_moves(JSON.stringify(ask))),
     publishLines: (lines, serviceId, options) =>
       JSON.parse(
         c.publishLines(JSON.stringify(lines), serviceId, options ? JSON.stringify(options) : undefined),

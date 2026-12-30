@@ -310,6 +310,11 @@ export interface RailFinding {
   accept?: AcceptAt;
   /** The design rule it belongs to (checkRules.ts), when it is one: the project can turn it off in Checks. */
   rule?: string;
+  /**
+   * A tight curve counted in its track's grouped error (rail.alignment.radius_below_minimum_many): listed as
+   * information, and a project's rule setting does not raise it again; it can still be accepted.
+   */
+  grouped?: true;
 }
 
 // check_railway's findings in pieces are paged by the API, from one build it keeps (SYR-B1).

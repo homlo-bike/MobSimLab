@@ -983,6 +983,11 @@ export class ProjectsService {
     return this.drawingService.drawingList(actor, id);
   }
 
+  /** Purpose: the project's own version of one part now, without its document (ProjectDrawingsService.drawingHead). */
+  drawingHead(actor: ProjectActor, id: string, kind: DrawingKind) {
+    return this.drawingService.drawingHead(actor, id, kind);
+  }
+
   /** Purpose: save one drawing of a project (ProjectDrawingsService.saveDrawing). */
   saveDrawing(
     actor: ProjectActor,

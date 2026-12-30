@@ -281,6 +281,7 @@
   "rail.alignment.for_storage_track": "నిలిపే పట్టా",
   "rail.alignment.no_room_to_ease": "{track}: మొదటి వంపుకు ముందు వంపు స్టేషన్ నుండి నెమ్మదిగా బయటకు రావడానికి స్థలం లేదు. వంపు బిందువును ఇంకా దూరం జరపండి.",
   "rail.alignment.radius_below_minimum": "వంపు వ్యాసార్ధం {radius}, {what} కోసం కనిష్ఠం {minimum} కంటే తక్కువ.",
+  "rail.alignment.radius_below_minimum_many": "ఈ ట్రాక్‌లోని {count} వంపులు {what} కోసం కనిష్ఠం {minimum} కంటే తక్కువ. అత్యంత ఇరుకైనది, {radius}, రైళ్లను {speed} కు పరిమితం చేస్తుంది; అది ఇక్కడ గుర్తించబడింది, ప్రతి వంపు సమాచారంగా జాబితాలో ఉంది.",
   "rail.alignment.radius_below_minimum_squeezed": "వంపు వ్యాసార్ధం {radius}, {what} కోసం కనిష్ఠం {minimum} కంటే తక్కువ (బిందువుల మధ్య తగినంత స్థలం లేదు).",
   "rail.alignment.radius_below_recommended": "వంపు వ్యాసార్ధం {radius}, సిఫార్సు చేసిన {recommended} కంటే తక్కువ; ఇక్కడ రైళ్లు {speed}కు నెమ్మదిస్తాయి.",
   "rail.alignment.radius_below_recommended_many": "ఈ ట్రాక్‌లోని {count} వంపులు సిఫార్సు చేసిన వ్యాసార్ధం {recommended} కంటే తక్కువ. అత్యంత ఇరుకైనది, {radius}, రైళ్లను {speed} కు నెమ్మదిస్తుంది; అది ఇక్కడ గుర్తించబడింది.",

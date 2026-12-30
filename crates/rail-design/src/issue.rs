@@ -38,6 +38,11 @@ pub struct Issue {
     /// The planner's reason when they accepted it; it then counts as information.
     #[serde(skip)]
     pub accepted: Option<String>,
+    /// Counted in a grouped finding of its element (many tight curves of one track are one error), so it
+    /// is listed as information and its rule's setting does not raise it again; it is still shown and can
+    /// still be accepted.
+    #[serde(skip)]
+    pub grouped: bool,
 }
 
 impl Issue {
@@ -51,6 +56,7 @@ impl Issue {
             ref_id: Some(ref_id),
             accept: None,
             accepted: None,
+            grouped: false,
         }
     }
     /// Purpose: a warning at a place on an element.
@@ -63,6 +69,7 @@ impl Issue {
             ref_id: Some(ref_id),
             accept: None,
             accepted: None,
+            grouped: false,
         }
     }
     /// Purpose: information at a place on an element.
@@ -75,6 +82,7 @@ impl Issue {
             ref_id,
             accept: None,
             accepted: None,
+            grouped: false,
         }
     }
 }

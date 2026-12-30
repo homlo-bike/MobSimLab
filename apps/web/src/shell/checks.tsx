@@ -35,10 +35,17 @@ export interface CheckItem {
   rule?: string;
   /** The planner accepted the finding with a reason: it stays information whatever the rule's setting. */
   accepted?: boolean;
+  /** Counted in a grouped finding (many tight curves of one track are one error): information whatever the rule's setting. */
+  grouped?: boolean;
   /** What to do about it, when the finding itself does not say (one or two sentences). */
   advice?: string;
   /** Changes that mend it (only while its tool is open). */
   fixes?: CheckFix[];
+  /**
+   * Accept every finding of its rule with one reason, in the whole drawing or in the map's view (only while its
+   * tool is open): how many there are now, and the change, which says how many it accepted.
+   */
+  acceptAll?: { count: number; run: (reason: string, inView: boolean) => number };
   /**
    * A finding of building the drawing itself (the railway's design checks), which a run that builds the drawing
    * finds again: its errors are what `useReportChecks` replaces.
@@ -183,7 +190,7 @@ export function applyCheckSettings(
     if (!g.items.some((i) => i.rule && settings[i.rule])) return g;
     const items: CheckItem[] = [];
     for (const i of g.items) {
-      const severity = ruledSeverity(i.rule, i.severity, settings, i.accepted);
+      const severity = ruledSeverity(i.rule, i.severity, settings, i.accepted || i.grouped);
       if (severity === null) continue;
       items.push(severity === i.severity ? i : { ...i, severity: severity as CheckSeverity });
     }

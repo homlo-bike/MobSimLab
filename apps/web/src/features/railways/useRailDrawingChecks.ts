@@ -3,6 +3,7 @@ import { focusCommentObject } from "../comments/focus";
 import { ruleOfMessage } from "../../workspace/checkRules";
 import { useEngineText } from "../../i18n/engine";
 import { useI18n } from "../../i18n/i18n";
+import { acceptByRule, acceptGroupedCurves, groupedCurvesOf, TIGHT_CURVES_KEY } from "./acceptByRule";
 import { railIssueFix } from "./railFixes";
 import type { RailPanelProps as Props } from "./railPanelTypes";
 
@@ -94,6 +95,45 @@ export function useRailDrawingChecks(props: Props) {
         ...(f.fixes?.length ? { fixes: f.fixes } : {}),
       };
     };
+    // How many findings of each rule can still be accepted, for "accept all like this" under each of them.
+    const acceptable = new Map<string, number>();
+    for (const i of published)
+      if (i.accept && i.accepted === undefined && i.msg?.key)
+        acceptable.set(i.msg.key, (acceptable.get(i.msg.key) ?? 0) + 1);
+    const acceptAllOf = (i: (typeof published)[number]) => {
+      const key = i.msg?.key;
+      // A track's grouped error of many tight curves: accept all its curves with one reason.
+      if (a.local && key === TIGHT_CURVES_KEY && i.ref_id !== null && i.accepted === undefined) {
+        const track = i.ref_id;
+        const count = groupedCurvesOf(published, track).length;
+        if (!count) return {};
+        return {
+          acceptAll: {
+            count,
+            run: (reason: string, inView: boolean) => {
+              const box = inView ? (latestActions.current.viewBox?.() ?? null) : null;
+              if (inView && !box) return 0;
+              const r = acceptGroupedCurves(doc, published, track, reason, box);
+              if (r.count) latestActions.current.setDoc(r.doc);
+              return r.count;
+            },
+          },
+        };
+      }
+      if (!a.local || !i.accept || i.accepted !== undefined || !key) return {};
+      return {
+        acceptAll: {
+          count: acceptable.get(key) ?? 0,
+          run: (reason: string, inView: boolean) => {
+            const box = inView ? (latestActions.current.viewBox?.() ?? null) : null;
+            if (inView && !box) return 0;
+            const r = acceptByRule(doc, published, key, reason, box);
+            if (r.count) latestActions.current.setDoc(r.doc);
+            return r.count;
+          },
+        },
+      };
+    };
     return published.map((i, k) => ({
       severity: i.severity,
       // The drawing's own findings, which a run that builds it finds again (SIM-1).
@@ -107,8 +147,10 @@ export function useRailDrawingChecks(props: Props) {
         : {}),
       ...(ruleOfMessage(i.msg?.key) ? { rule: ruleOfMessage(i.msg?.key) } : {}),
       ...(i.accepted !== undefined ? { accepted: true } : {}),
+      ...(i.grouped ? { grouped: true } : {}),
       ...(i.trips_lost ? { tripsLost: i.trips_lost } : {}),
       ...fixOf(i),
+      ...acceptAllOf(i),
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the findings and the drawing they are of, see above
   }, [

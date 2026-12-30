@@ -62,6 +62,8 @@ export interface RailPanelActions {
   fit: () => void;
   /** Bring the map onto these places (a service line's stations), close in on one. */
   fitPlaces: (points: LonLat[]) => void;
+  /** The map's view as [west, south, east, north] in degrees; null before the map has loaded. */
+  viewBox?: () => [number, number, number, number] | null;
   /** Drop the planner's signal changes, so the plan is the generated one again. */
   resetSignals: () => void;
   /** Make a double track into two single tracks side by side. */
