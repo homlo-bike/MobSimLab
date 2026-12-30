@@ -177,6 +177,18 @@ describe("an agent's batch of railway changes", () => {
     );
     expect(ok.items).toHaveLength(4);
     expect(BATCH_BUDGET_MS).toBeLessThan(5 * 60_000);
+    // With streets still to load in the final build, their wait comes out of the batch's time.
+    t = 0;
+    const streets = await railwayChange(
+      twoTracks(),
+      null,
+      { action: "batch", changes },
+      heights,
+      undefined,
+      clock,
+      { streetTile: async () => "<osm/>" },
+    ).catch((e) => e);
+    expect(streets.message).toMatch(/^change 3 of 4 \(add_signal\): the batch stopped/);
     // A dry run's build of the railway as it is counts too, and the advice says a save fits more.
     t = 0;
     const dry = await railwayChange(

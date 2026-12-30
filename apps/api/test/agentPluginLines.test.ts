@@ -293,7 +293,9 @@ describe.skipIf(!projectRunsBuilt())("the noise map an agent works out", () => {
       ),
     ).rejects.toThrow(/no scenario nope/);
   });
+});
 
+describe.skipIf(!projectRunsBuilt())("an agent's change to a plugin line in a scenario", () => {
   it("keeps the scenarios of a ferry or cable car line it changes", async () => {
     const set = (saved: Done["doc"], ask: Record<string, unknown>) =>
       buildInThread<Done>("pluginLineEdit", [docs(saved), [], ask], data([]));

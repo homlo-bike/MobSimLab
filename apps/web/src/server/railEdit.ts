@@ -47,7 +47,16 @@ import type {
   Yard,
 } from "../features/railways/types";
 import { vehiclesOffFrom, type PreferencesDoc } from "../workspace/preferences";
-import { buildIt, type Change, done, linesOnOffer, MAX_FINDINGS, naming, round } from "./rail-edit/common";
+import {
+  buildIt,
+  type Change,
+  done,
+  linesOnOffer,
+  MAX_FINDINGS,
+  naming,
+  round,
+  STREETS_BUDGET_MS,
+} from "./rail-edit/common";
 import { type ChangeCheck, changeCheck } from "./rail-edit/changeCheck";
 import { addStationChange, changeStationChange } from "./rail-edit/stations";
 import { addLineChange, changeLineChange, removeLineChange } from "./rail-edit/serviceLines";
@@ -543,8 +552,15 @@ export async function railwayChange(
     const hasRailway = !!railway && railway.stations.length + railway.tracks.length > 0;
     let viewBefore: RailView | null = null;
     let checkMs = 0;
+    // Whether the final build may still wait for street tiles: there was no build before it that read them all.
+    let streetsPending = !!opts.streetTile;
+    const buildBefore = async () => {
+      const built = await buildIt(e, doc, heights, opts.streetTile);
+      streetsPending &&= !!(built.streets || built.terrain);
+      return built.view;
+    };
     if (!movesNothing && !pinsItself && needsPins(doc)) {
-      viewBefore = (await buildIt(e, doc, heights, opts.streetTile)).view;
+      viewBefore = await buildBefore();
       doc = pinSwitches(doc, viewBefore);
     } else if (hasRailway && (opts.check || (opts.streetTile && namesGeneratedSignal(doc, ask)))) {
       // A generated signal is named by its id, which depends on the streets (level crossings): build with them
@@ -552,7 +568,7 @@ export async function railwayChange(
       // The build for the check counts against the batch's time like any other (the worker's 5-minute limit
       // covers the whole call); a batch it stops says so.
       const from = clock();
-      viewBefore = (await buildIt(e, doc, heights, opts.streetTile)).view;
+      viewBefore = await buildBefore();
       checkMs = clock() - from;
     }
     if (!hasRailway) viewBefore = null;
@@ -563,8 +579,10 @@ export async function railwayChange(
     let items: RailBatchMade[] | undefined;
     if (ask.action === "batch") {
       items = [];
+      // The final build's wait for street tiles comes out of the batch's time, so the whole call still fits.
+      const budget = BATCH_BUDGET_MS - (streetsPending ? STREETS_BUDGET_MS : 0);
       for (const [i, one] of ask.changes.entries()) {
-        if (i > 0 && clock() - began > BATCH_BUDGET_MS)
+        if (i > 0 && clock() - began > budget)
           throw new Error(
             `change ${i + 1} of ${ask.changes.length} (${one.action}): the batch stopped, because this railway is ` +
               `too large to make all its changes in one call (${i} took ${Math.round((clock() - began) / 1000)} s). ` +

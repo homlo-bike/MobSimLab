@@ -250,6 +250,9 @@ export function registerRailAcceptTools(h: RunToolHost, d: RailAcceptToolDeps): 
           previous_version: a.base_version,
           updated_at: r.updatedAt,
           railway: r.summary,
+          ...(r.streets
+            ? { streets: `checked without some streets, so level crossings may be missing: ${r.streets}` }
+            : {}),
           note:
             "Accepted with your reason and saved as one new version; the accepted findings no longer show in " +
             "check_railway. Withdraw one with withdraw_rail_finding. Everyone with the project open sees the change; " +

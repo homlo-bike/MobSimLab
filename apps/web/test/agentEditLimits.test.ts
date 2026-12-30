@@ -14,7 +14,7 @@ import { addLine } from "../src/features/railways/serviceLines";
 import type { Network } from "../src/features/railways/types";
 import { MAX_TILES_PER_VIEW, tilesFor, tileX, tileY } from "../src/features/street-lines/tiles";
 import { depotChange, MAX_AGENT_DEPOT_M2 } from "../src/server/depotEdit";
-import { railwayChange, railwayPublishing } from "../src/server/railEdit";
+import { railwayChange, railwayCheck, railwayPublishing } from "../src/server/railEdit";
 import { tableChange } from "../src/server/tableSettings";
 
 vi.mock("../src/features/railways/engine", async (original) => {
@@ -66,6 +66,29 @@ describe("an agent's railway change is built with the streets (S8)", () => {
     expect(r.streets).toBeUndefined();
     // Before and after are built alike: the crossing is not reported as new.
     expect(JSON.stringify(r.check)).not.toContain("Station Road");
+  });
+
+  it("changes a signal the engine placed, by the id check_railway lists", async () => {
+    const sample = JSON.parse(wasm.RailDesigner.sample("regional_rail", ORIGIN[0], ORIGIN[1])) as Network;
+    let fetched = 0;
+    const streetTile = async () => {
+      fetched++;
+      return STREET;
+    };
+    const listed = await railwayCheck(sample, null, heights, undefined, streetTile);
+    const id = listed!.catalogue.signals.find((s) => !sample.signals?.some((x) => x.id === s.id))!.id;
+    fetched = 0;
+    const r = await railwayChange(
+      sample,
+      null,
+      { action: "change_signal", signal: id, name: "S-1" },
+      heights,
+      undefined,
+      undefined,
+      { streetTile },
+    );
+    expect(fetched).toBeGreaterThan(0);
+    expect(r.doc.signals?.find((s) => s.name === "S-1")).toBeDefined();
   });
 
   it("says when the streets did not load", async () => {

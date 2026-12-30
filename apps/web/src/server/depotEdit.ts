@@ -307,9 +307,7 @@ export function depotChange(
   }
   let shaped = false;
   if (ask.outline) {
-    const ring = openRing(ask.outline);
-    checkArea(ring);
-    d = withOutline(d, ring);
+    d = withOutline(d, openRing(ask.outline));
     shaped = true;
   }
   if (ask.area_m2 !== undefined) {
@@ -317,6 +315,8 @@ export function depotChange(
     d = withOutline(d, scaledOutline(d.boundary, ask.area_m2).map(pt));
     shaped = true;
   }
+  // After area_m2, which may have shrunk a large outline.
+  if (ask.outline) checkArea(d.boundary);
   if (ask.gates) {
     if (d.boundary.length < 3) throw new Error("draw the outline before the gates");
     d = {
