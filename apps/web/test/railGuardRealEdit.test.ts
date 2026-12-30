@@ -76,4 +76,22 @@ describe("guard rules against real railway changes", () => {
       new RegExp(`track ${r.west} changed`),
     );
   });
+
+  it("sees no change of scenarios or design values in an edit elsewhere", async () => {
+    const r = await railway();
+    const rules = { ...NO_RAIL_GUARD, protectedTracks: [r.west] };
+    const staged = {
+      ...r.doc,
+      tracks: r.doc.tracks.map((t) => (t.id === r.west ? { ...t, scenarios: ["default", "s1"] } : t)),
+      stations: r.doc.stations.map((s) => ({ ...s, scenarios: ["default", "s1"] })),
+    } as Network;
+    const radius = await change(staged, {
+      action: "change_track",
+      track: r.east,
+      corners: [{ lonlat: deg(3000, 150), radius_m: 3000 }],
+    });
+    expect(railGuardBreaches(rules, staged, radius.doc)).toEqual([]);
+    const station = await change(staged, { action: "add_station", lonlat: deg(6000, 0), name: "Far" });
+    expect(railGuardBreaches(rules, staged, station.doc)).toEqual([]);
+  });
 });

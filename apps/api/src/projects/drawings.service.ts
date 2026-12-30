@@ -4,11 +4,12 @@ import { recordEdit } from "../agents/edits";
 import { agentAccess, agentCall, stopIfCallerGone } from "../agents/agent-call";
 import { projectChain } from "../audit/audit.service";
 import type { Database } from "../db/database";
+import { apiTokenCall } from "../iam/api-tokens";
 import { drawing, drawingQuery, type DrawingRow, drawingTextQuery, savedBy } from "./drawing-rows";
 import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES, sameDocument, withoutThumb } from "./drawings";
 import { hasVersion, keepVersion, lastKeptVersion } from "./drawing-versions";
 import { keepHiddenSnapshots, OTHER_PROJECTS_KIND } from "./other-projects-access";
-import { checkAgentRailSave } from "./rail-guard";
+import { checkAgentRailSave, checkAgentScenariosSave, heldByRailGuard, savedDoc } from "./rail-guard";
 import type { DrawingChange, ProjectActor, ProjectDrawing, ProjectsCore } from "./projects.service";
 import type { ProjectProposalsService } from "./proposals.service";
 import { VALUE_OBJECT, valueChanges } from "./value-history";
@@ -382,9 +383,10 @@ export class ProjectDrawingsService {
     // a new version, O32).
     if (cur && sameDocument(cur.doc, doc)) return { row: cur, changed: false };
     // The project's guard rules for agents' railway saves (rail-guard.ts): protected tracks, switch moves, cool-down.
-    // An agent's call carries its connection (agent-call.ts) whether or not the actor names it.
-    if (kind === "railway" && (actor.agent || agentAccess(id) !== null))
-      await checkAgentRailSave(tx, id, cur ?? null, doc);
+    if (heldByRailGuard(actor, id)) {
+      if (kind === "railway") await checkAgentRailSave(tx, id, cur ?? null, doc);
+      if (kind === "scenarios") await checkAgentScenariosSave(tx, id, cur?.doc ?? null, doc);
+    }
     // The schematic's card picture follows the network by itself: a new picture alone is kept without a new
     // version, so opening the Schematic tab on another device or after a recalculation is not a change (O32).
     if (cur && kind === "schematic" && sameDocument(withoutThumb(cur.doc), withoutThumb(doc))) {
@@ -450,6 +452,7 @@ export class ProjectDrawingsService {
       savedBy: actor.userId,
       savedAt: now,
       agent: actor.agent ? { client: actor.agent.client, tool: actor.agent.tool } : null,
+      apiTokenId: apiTokenCall()?.id ?? null,
       restoredFrom: opts.restoredFrom ?? null,
     });
     await tx.updateTable("project.project").set({ updated_at: now }).where("id", "=", id).execute();
@@ -542,6 +545,11 @@ export class ProjectDrawingsService {
       .executeTakeFirst();
     if (!cur) return true;
     if (expectedVersion !== null && cur.version !== expectedVersion) return false;
+    // Taking the railway or the scenarios away changes the protected tracks as a save does.
+    if (heldByRailGuard(actor, id)) {
+      if (kind === "railway") await checkAgentRailSave(tx, id, { doc: await savedDoc(tx, id, kind) }, null);
+      if (kind === "scenarios") await checkAgentScenariosSave(tx, id, await savedDoc(tx, id, kind), null);
+    }
     await tx.deleteFrom("project.drawing").where("project_id", "=", id).where("kind", "=", kind).execute();
     await tx.updateTable("project.project").set({ updated_at: new Date() }).where("id", "=", id).execute();
     await this.core.log(actor, id, "project.drawing_removed", { kind, version: cur.version }, null, tx);

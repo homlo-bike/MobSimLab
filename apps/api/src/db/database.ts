@@ -435,6 +435,8 @@ export interface DB {
     agent_client: string | null;
     agent_tool: string | null;
     restored_from: number | null;
+    /** The API token a script saved it with, or null for a person or an agent (migration 0073). */
+    api_token_id: string | null;
     stats: ColumnType<Record<string, number> | null, string | null, string | null>;
   };
   "geo.population_layer": {
