@@ -854,7 +854,9 @@ export async function railwayCheck(
   (Omit<RailEditDone, "doc" | "made"> & { streets: string | null; catalogue: RailCatalogue }) | null
 > {
   if (!railway || railway.stations.length + railway.tracks.length === 0) return null;
-  const e = naming(await loadRailEngine());
+  // Built without the map layers it never reads, as the railway writes are (SYR-B10): on the Syria railway
+  // (v3379) a build took 7.5 s with them and 2.9 s without, and check_railway builds twice.
+  const e = naming(await loadRailEngineUnmapped());
   try {
     const { view, terrain, streets } = await buildIt(e, railway, heights, streetTile);
     const reach = (railway.lines ?? []).flatMap((l) => unreachable(e, railway, l));

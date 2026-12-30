@@ -14,28 +14,31 @@ const layout = { broken: false, calls: 0 };
 
 vi.mock("../src/features/railways/engine", async (importOriginal) => {
   const real = await importOriginal<typeof import("../src/features/railways/engine")>();
+  // check_railway builds with the engine that leaves out the map layers (SYR-B10); both counted the same.
+  const counted = (load: typeof real.loadRailEngine) => async () => {
+    const e = await load();
+    return new Proxy(e, {
+      get(target, key, receiver) {
+        if (key !== "reachable") return Reflect.get(target, key, receiver) as unknown;
+        return (from: number, to: number) => {
+          layout.calls++;
+          if (!layout.broken) return target.reachable(from, to);
+          const err = new Error("the track layout cannot be used: track w157.0 end B is used by 3 nodes");
+          Object.assign(err, {
+            msg: {
+              key: "rail.plan.layout_unusable",
+              args: { errors: { text: "track w157.0 end B is used by 3 nodes" } },
+            },
+          });
+          throw err;
+        };
+      },
+    });
+  };
   return {
     ...real,
-    loadRailEngine: async () => {
-      const e = await real.loadRailEngine();
-      return new Proxy(e, {
-        get(target, key, receiver) {
-          if (key !== "reachable") return Reflect.get(target, key, receiver) as unknown;
-          return (from: number, to: number) => {
-            layout.calls++;
-            if (!layout.broken) return target.reachable(from, to);
-            const err = new Error("the track layout cannot be used: track w157.0 end B is used by 3 nodes");
-            Object.assign(err, {
-              msg: {
-                key: "rail.plan.layout_unusable",
-                args: { errors: { text: "track w157.0 end B is used by 3 nodes" } },
-              },
-            });
-            throw err;
-          };
-        },
-      });
-    },
+    loadRailEngine: counted(real.loadRailEngine),
+    loadRailEngineUnmapped: counted(real.loadRailEngineUnmapped),
   };
 });
 
