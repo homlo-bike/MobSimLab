@@ -534,12 +534,14 @@ export async function railwayChange(
       ask.action === "accept_finding" ||
       ask.action === "accept_findings" ||
       ask.action === "withdraw_finding";
+    // A take-over pins the switches drawn before on the build it joins the new tracks' ends on (takeOverChange).
+    const pinsItself = ask.action === "take_over";
     // Checked without saving: the railway's checks before the change, from the same build as the pins when there
     // is one (an empty railway has none).
     const hasRailway = !!railway && railway.stations.length + railway.tracks.length > 0;
     let viewBefore: RailView | null = null;
     let checkMs = 0;
-    if (!movesNothing && needsPins(doc)) {
+    if (!movesNothing && !pinsItself && needsPins(doc)) {
       viewBefore = (await buildIt(e, doc, heights)).view;
       doc = pinSwitches(doc, viewBefore);
     } else if (opts.check && hasRailway) {
