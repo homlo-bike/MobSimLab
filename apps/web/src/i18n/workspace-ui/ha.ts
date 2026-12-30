@@ -24,7 +24,7 @@ export const workspaceUiHa = {
   "fix.deleteTrack": "Share dogo",
   "fix.selectTrack": "Zaɓi dogo",
   "fix.removeExtraPoints": "Cire wuraren da suka yi yawa",
-  "fix.tidyPoints": "Gyara wuraren layin dogo: cire {count}, aƙalla {distance} nesa",
+  "fix.tidyPoints": "Gyara dukan layin ({count} wurare a cire)",
   "fix.addChangeover": "Ƙara wurin sauya tsari",
   "fix.matchLevel": "Daidaita da matakin da aka haɗa",
   "fix.deleteChangeover": "Share wurin sauya tsari",

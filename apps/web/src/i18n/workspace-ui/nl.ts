@@ -24,7 +24,7 @@ export const workspaceUiNl = {
   "fix.deleteTrack": "Spoor verwijderen",
   "fix.selectTrack": "Spoor selecteren",
   "fix.removeExtraPoints": "Overbodige punten verwijderen",
-  "fix.tidyPoints": "Punten van het spoor opschonen: {count} weghalen, hooguit {distance} verschoven",
+  "fix.tidyPoints": "Heel spoor opschonen ({count} punten weg)",
   "fix.addChangeover": "Systeemwisselpunt toevoegen",
   "fix.matchLevel": "Niveau van de aansluiting overnemen",
   "fix.deleteChangeover": "Systeemwisselpunt verwijderen",

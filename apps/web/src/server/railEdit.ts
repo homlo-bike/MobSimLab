@@ -270,6 +270,16 @@ export interface RailBatchMade {
   action: RailBatchAsk["action"];
   made: number | string | null;
   made_ids?: number[];
+  tidied?: TidiedMade;
+}
+
+/** What a change's `tidy_m` did to its track. */
+export interface TidiedMade {
+  track: number;
+  /** Corner points dropped. */
+  dropped: number;
+  /** Farthest the line moved from where it was drawn, m. */
+  moved_m: number;
 }
 
 /** Which existing railways of the project's OSM import an agent takes over, as the tool's filters choose them. */
@@ -350,6 +360,8 @@ export interface RailEditDone {
   skipped?: number[];
   /** Track ends a take-over or a join joined: pairs of tracks made one track, and switches added. */
   joined?: JoinMade;
+  /** Asked with `tidy_m`: how many corner points it dropped and how far the line moved at most. */
+  tidied?: TidiedMade;
   /** A batch: what each of its changes made, in order. */
   items?: RailBatchMade[];
   /** Asked with `check`: what the change does to the railway's checks, compared with the railway before it. */
@@ -561,6 +573,7 @@ export async function railwayChange(
         if (i > 0 && needsPins(ch.doc)) ch.doc = pinSwitches(ch.doc, e.build(ch.doc, null));
         ch.made = null;
         ch.madeIds = undefined;
+        ch.tidied = undefined;
         try {
           await applyChange(ch, one);
         } catch (err) {
@@ -574,12 +587,19 @@ export async function railwayChange(
         // Read again: the handler set them (the reset above narrows them for the compiler).
         const made = ch.made as number | string | null;
         const ids = ch.madeIds as number[] | undefined;
-        items.push({ action: one.action, made, ...(ids && ids.length > 1 ? { made_ids: [...ids] } : {}) });
+        const tidied = ch.tidied as TidiedMade | undefined;
+        items.push({
+          action: one.action,
+          made,
+          ...(ids && ids.length > 1 ? { made_ids: [...ids] } : {}),
+          ...(tidied ? { tidied } : {}),
+        });
       }
       ch.made = null;
       ch.madeIds = undefined;
+      ch.tidied = undefined;
     } else await applyChange(ch, ask);
-    const { made, madeIds, skipped, joinMade } = ch;
+    const { made, madeIds, skipped, joinMade, tidied } = ch;
     doc = rememberIds(before, ch.doc);
     const { view, terrain } = await buildIt(e, doc, heights);
     // Switches the change placed or moved pinned where they were built, and pinned ones at the chainage a
@@ -593,6 +613,7 @@ export async function railwayChange(
       ...(madeIds && madeIds.length > 1 ? { made_ids: madeIds } : {}),
       ...(skipped.length ? { skipped } : {}),
       ...(joinMade ? { joined: joinMade } : {}),
+      ...(tidied ? { tidied } : {}),
       ...(items ? { items } : {}),
       ...(opts.check ? { check: changeCheck(viewBefore, view) } : {}),
     };

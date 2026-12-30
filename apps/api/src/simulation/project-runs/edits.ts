@@ -87,6 +87,8 @@ export interface RailwayDone {
   skipped?: number[];
   /** Track ends a take-over or a join joined: pairs of tracks made one track, and switches added. */
   joined?: { joined: number; switches: number };
+  /** Asked with `tidy_m`: the corner points it dropped and how far the line moved at most, m. */
+  tidied?: { track: number; dropped: number; moved_m: number };
   /** New versions made for the stage worked in and the later ones (apps/web/src/features/scenarios/stages.ts). */
   versions?: { list: string; from: number | string; to: number | string; scenarios: string[] }[];
   /** A batch: what each of its changes made, in order (apps/web/src/server/railEdit.ts `RailBatchMade`). */
@@ -94,6 +96,7 @@ export interface RailwayDone {
     action: string;
     made: number | string | null;
     made_ids?: number[];
+    tidied?: { track: number; dropped: number; moved_m: number };
   }[];
   /** A dry run: what the change does to the railway's checks (apps/web/src/server/rail-edit/changeCheck.ts). */
   check?: Record<string, unknown>;
@@ -937,6 +940,7 @@ export class ProjectRunsEdits {
       ...(done.made_ids ? { made_ids: done.made_ids } : {}),
       ...(done.skipped ? { skipped: done.skipped } : {}),
       ...(done.joined ? { joined: done.joined } : {}),
+      ...(done.tidied ? { tidied: done.tidied } : {}),
       ...(done.versions && !unchanged ? { versions: done.versions } : {}),
       ...(done.items ? { items: done.items } : {}),
       summary: done.summary,

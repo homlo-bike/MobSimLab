@@ -24,7 +24,7 @@ export const workspaceUiTr = {
   "fix.deleteTrack": "Rayı sil",
   "fix.selectTrack": "Rayı seç",
   "fix.removeExtraPoints": "Fazla noktaları kaldır",
-  "fix.tidyPoints": "Hat noktalarını düzenle: {count} tanesini kaldır, en fazla {distance} sapma",
+  "fix.tidyPoints": "Tüm hattı düzenle ({count} nokta kalkar)",
   "fix.addChangeover": "Sistem değişim noktası ekle",
   "fix.matchLevel": "Bağlı seviyeyle eşitle",
   "fix.deleteChangeover": "Sistem değişim noktasını sil",

@@ -24,7 +24,7 @@ export const workspaceUiIg = {
   "fix.deleteTrack": "Hichapụ ụzọ ígwè",
   "fix.selectTrack": "Họrọ ụzọ ígwè",
   "fix.removeExtraPoints": "Wepụ isi ihe ndị ọzọ",
-  "fix.tidyPoints": "Hazie ntụpọ ụzọ ahụ: wepụ {count}, ọ karịa {distance}",
+  "fix.tidyPoints": "Hazie ụzọ niile (wepụ ntụpọ {count})",
   "fix.addChangeover": "Tinye isi ihe mgbanwe sistemụ",
   "fix.matchLevel": "Mee ka ọkwa ahụ dị ka nke jikọtara",
   "fix.deleteChangeover": "Hichapụ isi ihe mgbanwe sistemụ",

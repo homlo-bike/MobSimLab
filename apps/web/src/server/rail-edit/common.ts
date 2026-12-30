@@ -34,6 +34,7 @@ import type {
   RailFinding,
   StationProps,
   TakeoverAsk,
+  TidiedMade,
   TrackProps,
 } from "../railEdit";
 import { MAX_FINDINGS } from "@shared/railFindings";
@@ -256,6 +257,8 @@ export interface Change {
   madeIds: number[] | undefined;
   skipped: number[];
   joinMade: JoinMade | null;
+  /** What `tidy_m` did to a track: how many points it dropped and how far the line moved at most, m. */
+  tidied?: TidiedMade;
 }
 
 /** Purpose: a map position in the railway's local metres. */

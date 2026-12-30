@@ -24,7 +24,7 @@ export const workspaceUiUk = {
   "fix.deleteTrack": "Видалити колію",
   "fix.selectTrack": "Вибрати колію",
   "fix.removeExtraPoints": "Прибрати зайві точки",
-  "fix.tidyPoints": "Спростити точки колії: прибрати {count}, відхилення не більше {distance}",
+  "fix.tidyPoints": "Спростити всю колію (прибрати {count} точок)",
   "fix.addChangeover": "Додати точку зміни системи",
   "fix.matchLevel": "Вирівняти за рівнем стику",
   "fix.deleteChangeover": "Видалити точку зміни системи",

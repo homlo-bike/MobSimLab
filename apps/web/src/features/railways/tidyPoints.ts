@@ -5,7 +5,7 @@
  * within the given distance of the drawn one, and every point with its own radius, transition or a level change is
  * kept, so the drawing's shape and the planner's choices stay as drawn.
  */
-import type { Level, Pi, Track } from "./types";
+import type { Level, Network, Pi, Track } from "./types";
 
 /** How far the tidied line may lie from the drawn one by default, m. */
 export const TIDY_M = 20;
@@ -78,4 +78,105 @@ function offSegment(q: Pi, a: Pi, b: Pi): number {
   const len2 = dx * dx + dy * dy;
   const t = len2 < 1e-12 ? 0 : Math.min(1, Math.max(0, ((q.x - a.x) * dx + (q.y - a.y) * dy) / len2));
   return Math.hypot(q.x - (a.x + t * dx), q.y - (a.y + t * dy));
+}
+
+/** A line in local metres, as `[x, y]` points. */
+type Line = [number, number][];
+
+/** Purpose: the cumulative length at each point of a line, m (pure). */
+function lengths(line: Line): number[] {
+  const out = [0];
+  for (let i = 1; i < line.length; i++)
+    out.push(out[i - 1]! + Math.hypot(line[i]![0] - line[i - 1]![0], line[i]![1] - line[i - 1]![1]));
+  return out;
+}
+
+/** Purpose: the point `s` metres along a line, clamped to its ends (pure). */
+function pointAlong(line: Line, cum: number[], s: number): [number, number] {
+  if (s <= 0 || line.length < 2) return line[0]!;
+  for (let i = 1; i < line.length; i++) {
+    if (s <= cum[i]! || i === line.length - 1) {
+      const seg = cum[i]! - cum[i - 1]!;
+      const t = seg < 1e-9 ? 0 : Math.min(1, (s - cum[i - 1]!) / seg);
+      return [
+        line[i - 1]![0] + t * (line[i]![0] - line[i - 1]![0]),
+        line[i - 1]![1] + t * (line[i]![1] - line[i - 1]![1]),
+      ];
+    }
+  }
+  return line[line.length - 1]!;
+}
+
+/** Purpose: how far along a line its nearest place to `p` lies, m (pure). */
+function along(line: Line, cum: number[], p: [number, number]): number {
+  let best = Infinity;
+  let at = 0;
+  for (let i = 1; i < line.length; i++) {
+    const [ax, ay] = line[i - 1]!;
+    const dx = line[i]![0] - ax;
+    const dy = line[i]![1] - ay;
+    const len2 = dx * dx + dy * dy;
+    const t = len2 < 1e-12 ? 0 : Math.min(1, Math.max(0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / len2));
+    const d = Math.hypot(p[0] - (ax + t * dx), p[1] - (ay + t * dy));
+    if (d < best) [best, at] = [d, cum[i - 1]! + t * Math.sqrt(len2)];
+  }
+  return at;
+}
+
+/** What tidying a track of a drawing gives: the drawing, and what went. */
+export interface TidiedTrack extends Tidied {
+  doc: Network;
+}
+
+/**
+ * Purpose: a drawing with one track's points tidied (`tidyPoints`), and with what is saved on that track by
+ * chainage moved to the same place on the tidied track: its bridges, viaducts and tunnels, its single-track
+ * stretches, its imported design profile and the signals on its track lines. Dropping points shortens a hand-drawn
+ * track, so without this they would slide back along it (PR 1190 review: up to 49 m on a 10 km track). Each
+ * chainage is taken to its place on the track as built (`centre`, local metres, from the build of `doc`) and then
+ * to the nearest place on the tidied track, whose curves are gentle enough that the line through its ends and points
+ * stands for it within about a metre. Switches are pinned by position (`pinSwitches`) and stay put on their own.
+ * Inputs: the drawing, the track's id, the tolerance in metres, the track's built centre line. Output: null when
+ * tidying drops no point (pure).
+ */
+export function tidyTrack(doc: Network, id: number, tolerance: number, centre: Line): TidiedTrack | null {
+  const track = doc.tracks.find((t) => t.id === id);
+  if (!track || centre.length < 2) return null;
+  const tidied = tidyPoints(track, tolerance);
+  if (!tidied.dropped) return null;
+  const oldCum = lengths(centre);
+  const after: Line = [
+    centre[0]!,
+    ...tidied.points.map((p): [number, number] => [p.x, p.y]),
+    centre[centre.length - 1]!,
+  ];
+  const newCum = lengths(after);
+  const newLength = newCum[newCum.length - 1]!;
+  const move = (s: number) =>
+    Math.min(newLength, Math.max(0, along(after, newCum, pointAlong(centre, oldCum, s))));
+  const round = (s: number) => Math.round(move(s) * 10) / 10;
+  const next: Track = {
+    ...track,
+    points: tidied.points,
+    ...(track.structures
+      ? { structures: track.structures.map((x) => ({ ...x, from_m: round(x.from_m), to_m: round(x.to_m) })) }
+      : {}),
+    ...(track.single ? { single: track.single.map(([a, b]): [number, number] => [round(a), round(b)]) } : {}),
+    ...(track.design_profile
+      ? {
+          design_profile: {
+            ...track.design_profile,
+            length_m: Math.round(newLength * 10) / 10,
+            pvis: track.design_profile.pvis.map((v) => ({ ...v, s_m: round(v.s_m) })),
+          },
+        }
+      : {}),
+  };
+  const signals = doc.signals?.map((g) =>
+    g.at.type === "track" && g.at.track === id ? { ...g, at: { ...g.at, s: round(g.at.s) } } : g,
+  );
+  return {
+    ...tidied,
+    doc: { ...doc, tracks: doc.tracks.map((t) => (t.id === id ? next : t)), ...(signals ? { signals } : {}) },
+  };
 }

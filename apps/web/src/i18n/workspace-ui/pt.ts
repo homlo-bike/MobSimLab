@@ -24,7 +24,7 @@ export const workspaceUiPt = {
   "fix.deleteTrack": "Eliminar via",
   "fix.selectTrack": "Selecionar via",
   "fix.removeExtraPoints": "Remover pontos a mais",
-  "fix.tidyPoints": "Arrumar os pontos da via: retirar {count}, no máximo a {distance}",
+  "fix.tidyPoints": "Arrumar a via toda (tirar {count} pontos)",
   "fix.addChangeover": "Adicionar ponto de mudança de sistema",
   "fix.matchLevel": "Igualar o nível ligado",
   "fix.deleteChangeover": "Eliminar ponto de mudança de sistema",

@@ -24,7 +24,7 @@ export const workspaceUiJa = {
   "fix.deleteTrack": "線路を削除",
   "fix.selectTrack": "線路を選択",
   "fix.removeExtraPoints": "余分な点を削除",
-  "fix.tidyPoints": "線路の点を整理: {count} 個を削除、ずれは最大 {distance}",
+  "fix.tidyPoints": "線路全体を整理（{count} 点を削除）",
   "fix.addChangeover": "切替点を追加",
   "fix.matchLevel": "接続先の階層に合わせる",
   "fix.deleteChangeover": "切替点を削除",

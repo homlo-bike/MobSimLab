@@ -17,7 +17,7 @@ const tx: FixTexts = {
   deleteTrack: "Delete track",
   selectTrack: "Select track",
   removeExtraPoints: "Remove extra points",
-  tidyPoints: (count: string, distance: string) => `Tidy: drop ${count}, at most ${distance} off`,
+  tidyPoints: (count: string) => `Tidy whole track (drop ${count} points)`,
   addChangeover: "Add changeover point",
   matchLevel: "Match joined level",
   deleteChangeover: "Delete changeover point",
@@ -94,9 +94,19 @@ describe("fixes of the railway checks", () => {
   it("tidies a track drawn with many close points on a squeezed curve", () => {
     const d = drawing();
     const zig = Array.from({ length: 8 }, (_, i) => ({ x: 80 * (i + 1), y: i % 2 ? 8 : -8 }));
-    const a = actions({ ...d, tracks: [{ ...d.tracks[0]!, points: zig }] });
+    const centre: [number, number][] = [[0, 0], ...zig.map((p): [number, number] => [p.x, p.y]), [720, 0]];
+    const a = { ...actions({ ...d, tracks: [{ ...d.tracks[0]!, points: zig }] }), centreOf: () => centre };
     const f = railIssueFix(issue("rail.alignment.radius_below_minimum_squeezed", {}, [0.16, 0.008]), a, tx);
-    expect(f.fixes?.map((x) => x.label)).toEqual(["Show point", "Tidy: drop 6, at most 20 m off"]);
+    expect(f.fixes?.map((x) => x.label)).toEqual(["Show point", "Tidy whole track (drop 6 points)"]);
+    // Not offered on other findings of the track, nor without the built track to measure along.
+    const other = railIssueFix(issue("rail.terrain.street_track_above", {}, [0.16, 0.008]), a, tx);
+    expect(other.fixes?.some((x) => x.label.startsWith("Tidy"))).toBe(false);
+    const unbuilt = railIssueFix(
+      issue("rail.alignment.radius_below_minimum_squeezed", {}, [0.16, 0.008]),
+      actions(a.doc),
+      tx,
+    );
+    expect(unbuilt.fixes?.map((x) => x.label)).toEqual(["Show point"]);
     f.fixes![1]!.run();
     const next: Network = a.setDoc.mock.calls[0]![0];
     expect(next.tracks[0]!.points).toEqual([zig[0], zig[7]]);
