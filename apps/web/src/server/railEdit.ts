@@ -465,7 +465,7 @@ export async function railwayChange(
   clock: () => number = Date.now,
   opts: { check?: boolean } = {},
 ): Promise<RailEditDone> {
-  let began = clock();
+  const began = clock();
   // Its builds draw no map: the change reads the view's lists and findings only (SYR-B10).
   const e = naming(await loadRailEngineUnmapped());
   try {
@@ -519,14 +519,16 @@ export async function railwayChange(
     // is one (an empty railway has none).
     const hasRailway = !!railway && railway.stations.length + railway.tracks.length > 0;
     let viewBefore: RailView | null = null;
+    let checkMs = 0;
     if (!movesNothing && needsPins(doc)) {
       viewBefore = (await buildIt(e, doc, heights)).view;
       doc = pinSwitches(doc, viewBefore);
     } else if (opts.check && hasRailway) {
+      // The build for the check counts against the batch's time like any other (the worker's 5-minute limit
+      // covers the whole call); a batch it stops says so.
+      const from = clock();
       viewBefore = (await buildIt(e, doc, heights)).view;
-      // The build for the check is not part of the batch's time: its advice on how many changes to send is for
-      // the changes themselves.
-      began = clock();
+      checkMs = clock() - from;
     }
     if (!hasRailway) viewBefore = null;
     const before = railway;
@@ -541,7 +543,11 @@ export async function railwayChange(
           throw new Error(
             `change ${i + 1} of ${ask.changes.length} (${one.action}): the batch stopped, because this railway is ` +
               `too large to make all its changes in one call (${i} took ${Math.round((clock() - began) / 1000)} s). ` +
-              `Nothing was saved: send at most ${Math.max(1, i - 1)} changes per batch`,
+              `Nothing was saved: send at most ${Math.max(1, i - 1)} changes per batch` +
+              (checkMs
+                ? ` (this dry run first built the railway as it is, which took ${Math.round(checkMs / 1000)} s, so ` +
+                  "a save without dry_run fits more)"
+                : ""),
           );
         // Switches an earlier change placed stay where they were when a later one reshapes their track, as
         // between two calls.

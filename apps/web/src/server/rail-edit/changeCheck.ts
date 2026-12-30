@@ -74,7 +74,9 @@ function pairErrors(was: Issue[], now: Issue[]): { added: Issue[]; gone: number 
   const pool = new Map<string, Issue[]>();
   for (const i of was) {
     const k = about(i);
-    pool.set(k, [...(pool.get(k) ?? []), i]);
+    const list = pool.get(k);
+    if (list) list.push(i);
+    else pool.set(k, [i]);
   }
   const added: Issue[] = [];
   for (const i of now) {

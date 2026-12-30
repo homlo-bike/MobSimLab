@@ -177,6 +177,21 @@ describe("an agent's batch of railway changes", () => {
     );
     expect(ok.items).toHaveLength(4);
     expect(BATCH_BUDGET_MS).toBeLessThan(5 * 60_000);
+    // A dry run's build of the railway as it is counts too, and the advice says a save fits more.
+    t = 0;
+    const dry = await railwayChange(
+      twoTracks(),
+      null,
+      { action: "batch", changes },
+      heights,
+      undefined,
+      clock,
+      { check: true },
+    ).catch((e) => e);
+    expect(dry).toBeInstanceOf(Error);
+    expect(dry.message).toMatch(/^change 2 of 4 \(add_signal\): the batch stopped/);
+    expect(dry.message).toContain("send at most 1 changes per batch (this dry run first built the railway");
+    expect(dry.message).toContain("a save without dry_run fits more");
   });
 
   it("refuses an empty batch, one too long and a change a batch does not take", async () => {
