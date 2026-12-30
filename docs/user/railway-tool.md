@@ -324,3 +324,5 @@ Two kinds of finding can be accepted one by one, because on a line that already 
 - An accepted finding stays in the list as information with your reason. It no longer counts as an error or warning and no longer blocks planning.
 - An accepted curve is a speed restriction: trains take it at the speed its radius allows, and the run times use that speed.
 - **Withdraw** makes it count again. An acceptance belongs to its place on the track: move the curve's point and the finding counts again.
+
+To accept many findings of one kind at once, open one of them in the **Checks** tab of the message console. Under it, **Accept all similar** takes one **Shared reason**, kept with each finding: **Accept all** accepts every finding of the same rule on the railway (for example every curve below the recommended radius), and **Accept in view** only the ones in the part of the map you see. They are accepted as one change, which **Undo** takes back, and each can be withdrawn on its own afterwards.
