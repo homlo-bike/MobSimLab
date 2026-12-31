@@ -937,6 +937,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
               })),
             }
           : {}),
+        ...(r.joined ? { joined: r.joined } : {}),
         check: r.check,
         railway: r.summary,
         findings: r.findings,
@@ -1458,7 +1459,9 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "leaves it by a turnout there. Ends of tracks that differ (number of tracks, mode, power, construction, OSM " +
         "status, speed or gauge) stay two tracks that meet, except a double and a single track whose ends alone meet " +
         "on a spot: they meet in a merge on the double track's centre line. Owners and Editors; joined says how many " +
-        "pairs became one track and how many switches and merges were added.",
+        "pairs became one track and how many switches and merges were added. With dry_run the join is made on the " +
+        "railway as saved now and checked, and nothing is saved: joined and check (the errors and warnings before " +
+        "and after, as apply_rail_changes gives them) say what it would do.",
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
@@ -1470,11 +1473,19 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
           .max(20000)
           .optional()
           .describe("the tracks whose free ends to join (read_project_data railway); default every track"),
+        dry_run: z
+          .boolean()
+          .optional()
+          .describe(
+            "true: make and check the join on the railway as saved now, compare its checks before and after, and save nothing (base_version is then not needed to match)",
+          ),
       },
       annotations: write,
     },
-    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
-      edit("join_rail_track_ends", a, { action: "join_ends", ...rest(a) }),
+    run(
+      "project:write",
+      ({ dry_run, ...a }: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+        edit("join_rail_track_ends", a, { action: "join_ends", ...rest(a) }, dry_run === true),
     ),
   );
 

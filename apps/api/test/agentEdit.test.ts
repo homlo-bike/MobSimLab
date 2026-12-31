@@ -1546,6 +1546,55 @@ describe("railway tools", () => {
     expect((projectRuns.railwayEdit.mock.calls.at(-1)! as unknown[])[4]).toBe(false);
   });
 
+  it("check a join of track ends without saving it (dry run)", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    projectRuns.railwayEdit.mockImplementationOnce(
+      async () =>
+        ({
+          version: 5,
+          updatedAt: "2026-12-09T08:00:00.000Z",
+          dry_run: true,
+          made: null,
+          joined: { joined: 2, switches: 1 },
+          summary: { stations: 4, tracks: 7, lines: 1, track_km: 12, route_km: 10, errors: 0, warnings: 2 },
+          findings: [],
+          line_problems: [],
+          terrain: null,
+          check: {
+            errors_before: 2,
+            errors_after: 0,
+            adds_no_errors: true,
+            new_errors: [],
+            switches_moved: [],
+          },
+        }) as never,
+    );
+    const r = await call("join_rail_track_ends", {
+      project_id: PROJECT,
+      base_version: 2,
+      tracks: [3, 4],
+      dry_run: true,
+    });
+    expect(r.isError).toBe(false);
+    const last = projectRuns.railwayEdit.mock.calls.at(-1)! as unknown[];
+    // The change the bundle takes has no dry_run in it: the dry run is the call's own flag.
+    expect(last[2]).toEqual({ action: "join_ends", tracks: [3, 4] });
+    expect(last[4]).toBe(true);
+    expect(r.json).toMatchObject({
+      saved: false,
+      dry_run: true,
+      checked_on_version: 5,
+      joined: { joined: 2, switches: 1 },
+      check: { errors_before: 2, errors_after: 0, adds_no_errors: true },
+    });
+    expect(r.json.note).toContain("Not saved");
+    // Without dry_run the join saves as before.
+    await call("join_rail_track_ends", { project_id: PROJECT, base_version: 5, tracks: [3, 4] });
+    const saved = projectRuns.railwayEdit.mock.calls.at(-1)! as unknown[];
+    expect(saved[2]).toEqual({ action: "join_ends", tracks: [3, 4] });
+    expect(saved[4]).toBe(false);
+  });
+
   it("publish the timetable from the railway version the agent read", async () => {
     const { call, projectRuns } = await connect(["project:write"]);
     const r = await call("publish_rail_timetable", { project_id: PROJECT, base_version: 5 });

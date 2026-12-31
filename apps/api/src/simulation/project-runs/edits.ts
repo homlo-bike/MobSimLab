@@ -935,6 +935,7 @@ export class ProjectRunsEdits {
         made: done.made,
         ...(done.made_ids ? { made_ids: done.made_ids } : {}),
         ...(done.items ? { items: done.items } : {}),
+        ...(done.joined ? { joined: done.joined } : {}),
         summary: done.summary,
         findings: done.findings,
         line_problems: done.line_problems,
