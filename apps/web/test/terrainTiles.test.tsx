@@ -9,9 +9,11 @@ import { loadRailEngine } from "../src/features/railways/engine";
 import { addLine, engineLines } from "../src/features/railways/serviceLines";
 import {
   buildWithTerrain,
+  loadTerrainTiles,
   type HeightsFetcher,
   type TerrainTileAsk,
 } from "../src/features/railways/terrainTiles";
+import { MAX_TILES, wasmTilePoints } from "../src/features/railways/tilePoints";
 import type { Network } from "../src/features/railways/types";
 import { buildRailway, useRailBuild } from "../src/features/tables/railBuild";
 import { projectFeed } from "../src/features/timetables/feed";
@@ -176,6 +178,48 @@ describe("building a railway with its terrain heights", () => {
     expect(build).toHaveBeenCalledTimes(2);
     expect(lines).toHaveBeenCalledTimes(1);
     e.dispose();
+  });
+
+  it("makes the points of a few requests at a time, and keeps the tiles' order", async () => {
+    // As many tiles as a national railway has, four points each.
+    const want = Array.from({ length: 2_000 }, (_, i): [number, number] => [i, 7]);
+    let made = 0;
+    let answered = 0;
+    let most = 0;
+    const added: number[] = [];
+    const e = {
+      terrainTilePoints: (x: number, y: number): [number, number][] => {
+        made++;
+        most = Math.max(most, made - answered);
+        return [0, 1, 2, 3].map((k) => [x + k / 10, y]);
+      },
+      addTerrainTile: (x: number, _y: number, h: ArrayLike<number | null>) => {
+        expect(Array.from(h)).toEqual([x, x, x, x]);
+        added.push(x);
+      },
+    };
+    let asked = 0;
+    const tiles = async (asks: TerrainTileAsk[]) => {
+      if (!asks[0]!.points) return asks.map(() => null);
+      // Later requests are answered before earlier ones.
+      await new Promise((r) => setTimeout(r, 4 - (asked++ % 4)));
+      answered += asks.length;
+      return asks.map((a) => a.points!.map(([lon]) => Math.floor(lon)));
+    };
+    expect(await loadTerrainTiles(e, want, { tiles })).toEqual({ added: 2_000, failed: null });
+    expect(added).toEqual(want.map(([x]) => x));
+    // All of them at once filled a build's thread with 820 MB of points (SYR-B12).
+    expect(most).toBeLessThanOrEqual(8 * 18);
+  });
+
+  it("keeps the points of a limited number of tiles", () => {
+    const points = vi.fn((x: number, y: number) => JSON.stringify([[x, y]]));
+    const first = wasmTilePoints(-1, -1, points);
+    expect(wasmTilePoints(-1, -1, points)).toBe(first);
+    expect(points).toHaveBeenCalledTimes(1);
+    for (let i = 0; i < MAX_TILES; i++) wasmTilePoints(-2, i, points);
+    expect(wasmTilePoints(-1, -1, points)).not.toBe(first);
+    expect(wasmTilePoints(-1, -1, points)).toEqual([[-1, -1]]);
   });
 
   it("asks once for streets that do not load, says why, and asks again on the next build", async () => {

@@ -2,8 +2,11 @@ import type { LonLat } from "./types";
 
 /** Grid points of terrain tiles worked out so far, by tile (they depend on the tile alone). */
 const kept = new Map<string, LonLat[]>();
-/** Most tiles whose points are kept (a national railway needs a few thousand). */
-const MAX_TILES = 20_000;
+/**
+ * Most tiles whose points are kept, about 90 KB each. A railway with more works them out again for each build, a
+ * fraction of a second; the 9,000 tiles of the Syria railway held 820 MB, which slowed all that ran after (SYR-B12).
+ */
+export const MAX_TILES = 1_000;
 
 /**
  * Purpose: a terrain tile's grid points from the rail engine's own `terrain_tile_points`, worked out once: every
