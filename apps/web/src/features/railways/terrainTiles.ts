@@ -15,6 +15,13 @@ import { addStreetsUnder, type StreetTileFetcher } from "./streetsUnder";
 
 /** Terrain tiles fetched in one request (1,089 points each; the API takes up to 20,000). */
 const TERRAIN_TILES_PER_REQUEST = 18;
+/**
+ * Requests for terrain tiles one load has under way at once: as many as the API works on at once (its
+ * `HEIGHTS_AT_ONCE`). The points of a request are made when it is sent. Sent all at once, the points of the 9,000
+ * tiles of the Syria railway filled 820 MB of a build's thread, and each block of heights given to the engine then
+ * had it collect garbage over all of them: 107 s of the first change after a restart (SYR-B12).
+ */
+const TERRAIN_REQUESTS_AT_ONCE = 8;
 /** Rebuilds over new tiles at most: a profile now known can reach tiles the build did not need before. */
 const MAX_PASSES = 8;
 
@@ -132,13 +139,20 @@ export async function loadTerrainTiles(
   const batches: [number, number][][] = [];
   for (let i = 0; i < tiles.length; i += TERRAIN_TILES_PER_REQUEST)
     batches.push(tiles.slice(i, i + TERRAIN_TILES_PER_REQUEST));
-  const res = await Promise.allSettled(
-    batches.map(async (b) => {
-      const pts = b.map(([x, y]) => e.terrainTilePoints!(x, y));
-      const heights = await read(b, pts);
-      return b.map(([x, y], i) => ({ x, y, h: heights[i]! }));
-    }),
-  );
+  const load = async (b: [number, number][]) => {
+    const pts = b.map(([x, y]) => e.terrainTilePoints!(x, y));
+    const heights = await read(b, pts);
+    return b.map(([x, y], i) => ({ x, y, h: heights[i]! }));
+  };
+  const res: PromiseSettledResult<Awaited<ReturnType<typeof load>>>[] = [];
+  let next = 0;
+  const worker = async () => {
+    while (next < batches.length) {
+      const i = next++;
+      [res[i]] = await Promise.allSettled([load(batches[i]!)]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(TERRAIN_REQUESTS_AT_ONCE, batches.length) }, worker));
   let failed: string | null = null;
   for (const r of res) {
     if (r.status === "rejected") {

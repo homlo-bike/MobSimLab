@@ -837,14 +837,12 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
    * of its points, or null for a tile asked without points that is not kept. A kept tile comes as a copy of its
    * `Float64Array` (NaN where no source has data): a build thread gets it as one block of memory, where a list of
    * numbers and nulls took seconds of the API's own thread to make and send for the 4,400 tiles of the Syria
-   * railway on each change (SYR-B10). A tile read now comes as a list (null where no source has data).
+   * railway on each change (SYR-B10). A tile read now comes the same way: the lists of the 9,000 tiles read after a
+   * restart took over 200 MB of the build's thread, a number an object (SYR-B12).
    * Heights from a fallback source are not kept, as for `heights`. Side effects: reads heights; keeps tiles.
    */
-  async tileHeights(
-    projectId: string,
-    asks: TileAsk[],
-  ): Promise<Array<Float64Array | Array<number | null> | null>> {
-    const out = asks.map((a): Float64Array | Array<number | null> | null => {
+  async tileHeights(projectId: string, asks: TileAsk[]): Promise<Array<Float64Array | null>> {
+    const out = asks.map((a): Float64Array | null => {
       const id = `${projectId}\u0000${a.key}`;
       const h = this.keptTiles.get(id);
       if (!h || (a.points && a.points.length !== h.length)) return null;
@@ -862,9 +860,16 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
       if (h.sources.some((s) => s === TERRAIN_TILES_SOURCE || s === OPEN_ELEVATION_SOURCE)) keep = false;
     }
     let k = 0;
-    const got = read.map((i) => [asks[i]!.key, values.slice(k, (k += asks[i]!.points!.length))] as const);
-    read.forEach((i, n) => (out[i] = got[n]![1]));
-    if (keep) this.keepRailTiles(projectId, got);
+    for (const i of read) {
+      const from = k;
+      k += asks[i]!.points!.length;
+      out[i] = Float64Array.from({ length: k - from }, (_, j) => values[from + j] ?? NaN);
+    }
+    if (keep)
+      this.keepRailTiles(
+        projectId,
+        read.map((i) => [asks[i]!.key, out[i]!]),
+      );
     return out;
   }
 
@@ -882,13 +887,10 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
    * tiles than {@link MAX_KEPT_TILES} keeps those it has and reads the rest each time. Pushed out in turn, as
    * before, each change of the Syria railway (about 9,000 tiles, 29 Dec) pushed out the tiles it would ask for
    * next, so none were ever found and every change read all its heights again on the API's thread.
-   * Inputs: the project, and the tiles by key with their heights (null where no source has data).
-   * Side effects: changes `keptTiles`.
+   * Inputs: the project, and the tiles by key with their heights (NaN where no source has data), kept as
+   * copies. Side effects: changes `keptTiles`.
    */
-  private keepRailTiles(
-    projectId: string,
-    tiles: readonly (readonly [string, readonly (number | null)[]])[],
-  ): void {
+  private keepRailTiles(projectId: string, tiles: readonly (readonly [string, Float64Array])[]): void {
     const own = `${projectId}\u0000`;
     const fresh = tiles.filter(([key]) => !this.keptTiles.has(own + key)).length;
     if (this.keptTiles.size + fresh > MAX_KEPT_TILES)
@@ -900,10 +902,7 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
       const id = own + key;
       if (!this.keptTiles.has(id) && this.keptTiles.size >= MAX_KEPT_TILES) continue;
       this.keptTiles.delete(id);
-      this.keptTiles.set(
-        id,
-        Float64Array.from(h, (v) => v ?? NaN),
-      );
+      this.keptTiles.set(id, h.slice());
     }
   }
 

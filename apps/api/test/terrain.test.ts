@@ -546,12 +546,11 @@ describe("terrain tiles kept between the agents' railway changes (Syria take-ove
       { key: "1/1", points: tile(1) },
       { key: "6/1", points: tile(6) },
     ]);
-    expect(first).toEqual([
-      [100, 200, 300, 400],
-      [null, null, null, null],
-    ]);
+    expect(first).toEqual([Float64Array.of(100, 200, 300, 400), Float64Array.of(NaN, NaN, NaN, NaN)]);
     expect(reads()).toBe(8);
-    // Kept tiles come as numbers, NaN where no source has data, so a build thread gets each as one block.
+    // A caller's copy is its own: changing it does not change what is kept.
+    first[0]!.fill(0);
+    // Tiles come as numbers, NaN where no source has data, so a build thread gets each as one block.
     expect(await terrain.tileHeights("p", [{ key: "6/1" }, { key: "1/1" }, { key: "2/1" }])).toEqual([
       Float64Array.of(NaN, NaN, NaN, NaN),
       Float64Array.of(100, 200, 300, 400),
@@ -592,7 +591,9 @@ describe("terrain tiles kept between the agents' railway changes (Syria take-ove
 
   it("does not keep heights from a fallback source", async () => {
     const { terrain } = setup(true);
-    expect(await terrain.tileHeights("p", [{ key: "1/1", points: tile(1) }])).toEqual([[7, 7, 7, 7]]);
+    expect(await terrain.tileHeights("p", [{ key: "1/1", points: tile(1) }])).toEqual([
+      Float64Array.of(7, 7, 7, 7),
+    ]);
     expect(await terrain.tileHeights("p", [{ key: "1/1" }])).toEqual([null]);
   });
 });
