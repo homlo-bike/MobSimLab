@@ -498,6 +498,28 @@ describe("tracks", () => {
     await expect(change(doc, { action: "join_ends", tracks: [999] })).rejects.toThrow(/no track 999/);
   });
 
+  it("join_ends checked without saving (a dry run) gives what it joins and the checks before and after", async () => {
+    const base = oneTrack();
+    const t = base.tracks[0]!;
+    const doc: Network = {
+      ...base,
+      tracks: [
+        { ...t, end: { type: "free", x: 1500, y: 0 } },
+        { ...t, id: 11, start: { type: "free", x: 1500, y: 0 }, end: { type: "free", x: 3000, y: 0 } },
+      ],
+    };
+    const plain = await change(doc, { action: "join_ends" });
+    const checked = await railwayChange(doc, null, { action: "join_ends" }, heights, undefined, undefined, {
+      check: true,
+    });
+    expect(checked.joined).toEqual({ joined: 1, switches: 0 });
+    expect(checked.doc).toEqual(plain.doc);
+    expect(checked.check).toMatchObject({
+      errors_after: plain.summary.errors,
+      warnings_after: plain.summary.warnings,
+    });
+  });
+
   it("take_over says where to get the existing railways from when the project has none", async () => {
     await expect(
       railwayChange(null, null, { action: "take_over" }, heights, async () => null),
